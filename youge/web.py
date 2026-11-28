@@ -12,7 +12,7 @@ import sys
 from urllib.parse import parse_qs,urlsplit,unquote
 
 from .engine import InputError,build_report,compare_reports,load_config
-from . import v04,v05,questionnaires,recommendations
+from . import question_wording,v04,v05,questionnaires,recommendations
 from .access import AccessController
 
 ROOT=Path(__file__).resolve().parents[1]
@@ -121,6 +121,7 @@ class Handler(SimpleHTTPRequestHandler):
         if url.path=='/api/health':
             return self.json_response({'app':'youge-local','status':'ok','versions':v04.config()['versions'],
                                        'question_release':v05.bank()['version'],'authored_game_count':sum(len(p['game_ids']) for p in v05.bank()['packs']),
+                                       'question_wording_version':question_wording.for_version(question_wording.CURRENT_VERSION)['version'],
                                        'public_game_count':len(v04.public_game_ids())})
         if url.path.startswith('/api/'):
             if not self.require_access():return

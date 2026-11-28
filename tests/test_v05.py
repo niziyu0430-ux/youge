@@ -54,7 +54,7 @@ class AuthoredQuestionTests(unittest.TestCase):
             restored=v05.replace_question(replaced['response'],replaced['questions'][0]['id'],undo=True)
             self.assertEqual(restored['questions'][0]['options'],form['questions'][0]['options'])
 
-    def test_all_released_packs_have_twelve_slots_and_four_unchanged_shared_questions(self):
+    def test_all_released_packs_have_twelve_slots_and_four_shared_questions(self):
         self.assertTrue({'gi','lol','cs2','sv','er','bg3'}<={p['id'] for p in v05.bank()['packs']})
         old=[q for q in v04.config()['common'] if q['scope']=='cross']
         for pack in v05.bank()['packs']:
@@ -63,9 +63,9 @@ class AuthoredQuestionTests(unittest.TestCase):
                 form=questionnaires.questions(pack['game_ids'][0],mode_id=mode['id'])
                 self.assertEqual(len(form['questions']),16)
                 self.assertTrue(all(q['can_replace'] for q in form['questions'][:12]))
-                self.assertEqual([q['text'] for q in form['questions'][12:]],[q['text'] for q in old])
-                self.assertEqual([q['options'] for q in form['questions'][12:]],
-                                 [[{k:o[k] for k in ('id','label')} for o in q['options']] for q in old])
+                self.assertEqual([q['id'] for q in form['questions'][12:]],[q['id'] for q in old])
+                self.assertEqual([[o['id'] for o in q['options']] for q in form['questions'][12:]],
+                                 [[o['id'] for o in q['options']] for q in old])
                 self.assertTrue(all(set(o)=={'id','label'} for q in form['questions'] for o in q['options']))
 
     def test_aram_and_nondefusal_paths_do_not_require_the_other_mode(self):
@@ -111,9 +111,11 @@ class AuthoredQuestionTests(unittest.TestCase):
                 for q in internal:
                     choice=selected if q['id']==question_id else next(o for o in q['options'] if o['signal']!=excluded)
                     raw['answers'][q['id']]=choice['id']
+                visible=next(q for q in questionnaires.questions(raw=raw)['questions'] if q['id']==question_id)
                 report=finish(raw)['report'];ref='answer:'+question_id
                 self.assertEqual(report['evidence'][ref]['signal'],signal)
-                self.assertEqual(report['evidence'][ref]['label'],selected['label'])
+                self.assertEqual(report['evidence'][ref]['label'],
+                                 next(o['label'] for o in visible['options'] if o['id']==selected['id']))
                 self.assertEqual(report['audit']['uncapped_semantic_points'][excluded],0)
                 self.assertTrue(any(ref in tag['evidence_refs'] for tag in report['behavior_tags']))
                 self.assertTrue(any(ref in advice['evidence_refs'] and advice['scope']=='specific_scenario' for advice in report['advice']))
@@ -154,7 +156,10 @@ class AuthoredQuestionTests(unittest.TestCase):
                         form=questionnaires.questions(raw=raw)
                         raw['answers']={q['id']:'B' for q in form['questions']}
                         result=finish(raw)['report']
-                        self.assertEqual(result['evidence']['answer:'+variant['id']]['question'],variant['text'])
+                        visible=next(q for q in form['questions'] if q['id']==variant['id'])
+                        evidence=result['evidence']['answer:'+variant['id']]
+                        self.assertEqual(evidence['question'],visible['text'])
+                        self.assertEqual(evidence['label'],next(o['label'] for o in visible['options'] if o['id']=='B'))
                         self.assertLessEqual(result['question_count'],18)
                         self.assertNotIn('Mod',json.dumps(result['report_sections'],ensure_ascii=False))
 

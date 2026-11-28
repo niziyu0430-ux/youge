@@ -7,7 +7,7 @@ import json
 from pathlib import Path
 
 from .engine import InputError
-from . import v04
+from . import question_wording,v04
 
 ROOT=Path(__file__).resolve().parents[1]
 VERSIONS={'instrument':'0.5.0','scoring':'0.5.0','report_rules':'0.5.0','catalog':'0.5.0'}
@@ -47,7 +47,7 @@ def mode_for(pack,mode_id=None):
     return mode
 
 
-def _form(pack,mode,variants,history):
+def _form(pack,mode,variants,history,wording=None):
     slots={q['id']:q for q in pack['slots']}
     if not isinstance(variants,dict) or not isinstance(history,dict):raise InputError('题目替换记录不完整。')
     if (set(variants)|set(history))-set(slots):raise InputError('替换记录含有其他题包的问题。')
@@ -63,9 +63,11 @@ def _form(pack,mode,variants,history):
         if not isinstance(chosen,str) or chosen not in lookup or chosen in rejected:raise InputError('当前题目与换题记录不一致。')
         item=deepcopy(lookup[chosen]);item.update(slot_id=slot['id'],order=order,scope='anchor',
             can_replace=any(q not in rejected and q!=chosen for q in lookup),can_undo_replace=bool(rejected))
+        question_wording.apply(item,wording)
         result.append(item)
     for order,item in enumerate(deepcopy(bank()['shared_questions']),13):
         item.update(order=order,scope='cross',can_replace=False,can_undo_replace=False)
+        question_wording.apply(item,wording)
         result.append(item)
     return result
 
@@ -82,7 +84,8 @@ def _normalized_form(raw):
     if raw.get('pack_version')!=pack['version']:raise InputError('这份答卷的题包版本不匹配，不能用新题重算。')
     mode=mode_for(pack,raw.get('mode_id'))
     variants=raw.get('question_variants',{});history=raw.get('replacement_history',{})
-    form=_form(pack,mode,variants,history)
+    wording_version=raw.get('wording_version')
+    form=_form(pack,mode,variants,history,question_wording.for_version(wording_version))
     answers=raw.get('answers',{});extra=raw.get('extra_answers',[])
     if not isinstance(answers,dict) or not isinstance(extra,list) or len(extra)>2:raise InputError('答卷格式不正确，补问最多两题。')
     if set(answers)-{q['id'] for q in form}:raise InputError('答卷含有未展示或已被替换的问题。')
@@ -97,6 +100,7 @@ def _normalized_form(raw):
             'question_variants':deepcopy(variants),'replacement_history':deepcopy(history),
             'respondent_id':rid,'display_name':name.strip() or '玩家','game_id':gid,
             'answers':deepcopy(answers),'extra_answers':deepcopy(extra),'fictional':raw.get('fictional') is True}
+    if wording_version is not None:response['wording_version']=wording_version
     return response, pack, mode, form
 
 
@@ -108,7 +112,8 @@ def questions(game_id=None,raw=None,mode_id=None):
     if raw is None:
         pack=pack_for(game_id)
         if pack is None:raise InputError('这款游戏尚未接入本版专属题。')
-        raw={'versions':deepcopy(VERSIONS),'pack_version':pack['version'],'game_id':game_id,'mode_id':mode_id}
+        raw={'versions':deepcopy(VERSIONS),'pack_version':pack['version'],'game_id':game_id,'mode_id':mode_id,
+             'wording_version':question_wording.CURRENT_VERSION}
     response, pack, _, form = _normalized_form(raw)
     game=v04.find_game(response['game_id'])
     return {'versions':deepcopy(VERSIONS),'game':game | v04.current_game_identity(game),
@@ -180,6 +185,7 @@ def _points(selected,tie_points):
 
 def score(raw):
     response, pack, mode, items = _normalized_form(raw)
+    wording=question_wording.for_version(response.get('wording_version'))
     if len(response['answers'])!=16:raise InputError('请完成16道适用题目；没有体验过的情境可以换题。')
     selected=[];evidence={}
     def apply(item,answer):
@@ -206,6 +212,7 @@ def score(raw):
         item={'id':f'T{index+1:02d}.v05.{digest}',
               'text':['放眼你玩过的游戏，现在更想把时间留给哪件事？','再做一个取舍，你更想接着体验哪件事？'][index],
               'scope':'cross','order':17+index,'options':[{'id':chr(65+i),'label':v04.config()['tie_actions'][p][index],'signal':p} for i,p in enumerate(candidates)]}
+        if wording is not None:item['text']=wording['supplements'][index]
         if len(response['extra_answers'])<=index:return {'complete':False,'next_question':public_question(item),'answered':16+index,'response':response}
         answer=response['extra_answers'][index]
         if answer['question_id']!=item['id']:raise InputError('题目或答案已变化，请重新回答补问。')

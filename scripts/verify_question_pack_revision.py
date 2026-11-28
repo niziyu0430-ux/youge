@@ -9,7 +9,7 @@ import sys
 
 ROOT=Path(__file__).resolve().parents[1]
 sys.path[:0]=[str(ROOT),str(ROOT/'scripts')]
-from youge import v05,questionnaires
+from youge import question_wording,v05,questionnaires
 from verify_authored_batch import finish
 
 
@@ -37,9 +37,11 @@ def capture(previous=None, verification=None):
         assert verification['current_bank_sha256']==bank_sha
         assert verification['historical_form_and_report_pairs']==len(previous['rows'])
         previous_versions=previous['pack_versions']
-        reusable_packs={key for key,version in previous_versions.items() if pack_versions.get(key)==version}
-        assert set(verification['preserved_pack_ids'])==reusable_packs
-        assert set(verification['changed_pack_ids'])==set(previous_versions)-reusable_packs
+        unchanged_packs={key for key,version in previous_versions.items() if pack_versions.get(key)==version}
+        assert set(verification['preserved_pack_ids'])==unchanged_packs
+        assert set(verification['changed_pack_ids'])==set(previous_versions)-unchanged_packs
+        if previous.get('wording_version')==question_wording.CURRENT_VERSION:
+            reusable_packs=unchanged_packs
         for row in previous['rows']:
             if row['pack_id'] not in reusable_packs:
                 continue
@@ -73,6 +75,7 @@ def capture(previous=None, verification=None):
                                  'report_sha256':digest(report)})
     assert not previous_rows, '已验证基线中有未保留的历史题目'
     return {'fictional_fixtures_only':True,'bank_sha256':bank_sha,
+            'wording_version':question_wording.CURRENT_VERSION,
             'pack_versions':pack_versions,'rows':rows}
 
 

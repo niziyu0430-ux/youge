@@ -9,6 +9,7 @@ from wsgiref.validate import validator
 
 from youge.access import AccessController, password_record
 from youge.production import create_app, MAX_BODY
+from youge.question_wording import CURRENT_VERSION
 
 
 class ProductionTests(unittest.TestCase):
@@ -120,6 +121,7 @@ class ProductionTests(unittest.TestCase):
         response = self.request('/api/health')
         self.assertEqual(response['status'],200)
         self.assertEqual(json.loads(response['body'])['app'],'youge-local')
+        self.assertEqual(json.loads(response['body'])['question_wording_version'], CURRENT_VERSION)
         response = self.request('/', 'HEAD')
         self.assertEqual(response['status'],200)
         self.assertEqual(response['body'],b'')
