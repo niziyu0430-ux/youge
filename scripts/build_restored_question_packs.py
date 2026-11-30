@@ -2,6 +2,7 @@
 import argparse
 import importlib
 import json
+from os import link
 from pathlib import Path
 import re
 from tempfile import NamedTemporaryFile
@@ -65,14 +66,14 @@ def main():
     validate_restoration(packs, sources, v05.bank())
     history = []
     published = [snapshot(pack, history) for pack in packs]
-    shard = {'packs': published, 'sources': sources, 'pack_history': history}
+    shard = {'packs': published, 'sources': sources, 'pack_history': history, 'modules': args.modules}
     path.parent.mkdir(parents=True, exist_ok=True)
     data = json.dumps(shard, ensure_ascii=False, indent=2) + '\n'
     with NamedTemporaryFile(mode='w', encoding='utf-8', newline='\n', dir=path.parent,
                             suffix='.tmp', delete=False) as pending:
         pending.write(data)
     try:
-        Path(pending.name).rename(path)
+        link(pending.name, path)
     finally:
         Path(pending.name).unlink(missing_ok=True)
     print(json.dumps({'batch': path.name, 'games': [p['game_ids'][0] for p in published]}, ensure_ascii=False))

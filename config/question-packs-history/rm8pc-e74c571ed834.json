@@ -1,0 +1,1048 @@
+{
+  "id": "rm8pc",
+  "title": "大富翁8",
+  "game_ids": [
+    "steam-2185870"
+  ],
+  "scope": "Steam App 2185870《大富翁8》PC 原版本体的角色故事、关间储藏箱、地图、神明、小游戏和同机多人。",
+  "author_review": "edition_verified_official_mechanics_checked_and_copy_reviewed",
+  "player_trial": "not_performed",
+  "status": "released_exploratory",
+  "editorial_notes": [
+    "使用原版第八作的棋盘与故事。已出现的线索、已开放的服饰和小游戏以当前画面为准。",
+    "12 道专属题、4 道跨游戏题，最多补问 2 道。各专属题可换两次。"
+  ],
+  "modes": [
+    {
+      "id": "default",
+      "label": "大富翁8 · PC 本体",
+      "initial_variants": {}
+    }
+  ],
+  "slots": [
+    {
+      "id": "RM8PC01",
+      "number": 1,
+      "scene": "从谁的故事开始",
+      "variants": [
+        {
+          "id": "RM8PC01.V1",
+          "scene": "马戏团和办公室",
+          "text": "故事模式刚打开。孙小美是马戏团台柱，钱夫人从小职员做起。你想先看谁碰上幸运之星？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "RM8_GAME",
+            "RM8_PLOT",
+            "RM8_PEOPLE"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "先选孙小美，想从台柱的生活走进这段冒险",
+              "signal": "story_keeper"
+            },
+            {
+              "id": "B",
+              "label": "先选钱夫人，想知道这个小职员后来怎么变成大家熟悉的人",
+              "signal": "role_player"
+            }
+          ],
+          "design_purpose": "在第八代彼此相连的角色故事里选择入口。",
+          "interpretation_boundary": "两线可开，不推断角色强弱。"
+        },
+        {
+          "id": "RM8PC01.ALT1",
+          "scene": "从阿土伯换到阿土仔",
+          "text": "你已经看过阿土伯的一段故事，又看到他的孙子阿土仔也能玩。现在想开哪条线？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "RM8_GAME",
+            "RM8_PEOPLE",
+            "RM8_PLOT",
+            "RM8_UI"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "接着玩阿土伯，先把自己原来那条故事走完",
+              "signal": "stated_objective_progress"
+            },
+            {
+              "id": "B",
+              "label": "换阿土仔，想看看相连的人物从另一头怎么讲",
+              "signal": "story_keeper"
+            }
+          ],
+          "design_purpose": "在第八代彼此相连的角色故事里选择入口。",
+          "interpretation_boundary": "两角色可选，且当前存在可继续的阿土伯故事进度。"
+        },
+        {
+          "id": "RM8PC01.ALT2",
+          "scene": "忍太郎还是乌咪",
+          "text": "今晚想开一条没通关的故事线。忍太郎的出场你很熟，乌咪的故事还没开始。选谁？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "RM8_GAME",
+            "RM8_PLOT",
+            "RM8_DESIGN"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "开忍太郎，喜欢跟着熟悉的纸片角色接着闯关",
+              "signal": "cozy_resident"
+            },
+            {
+              "id": "B",
+              "label": "开乌咪，看看幸运之星和她的故事怎么连起来",
+              "signal": "story_keeper"
+            }
+          ],
+          "design_purpose": "在第八代彼此相连的角色故事里选择入口。",
+          "interpretation_boundary": "两位本体角色都在当前故事选角页。"
+        }
+      ]
+    },
+    {
+      "id": "RM8PC02",
+      "number": 2,
+      "scene": "储藏箱现在留哪张",
+      "variants": [
+        {
+          "id": "RM8PC02.V1",
+          "scene": "关还没过",
+          "text": "故事这关还没过，手上的封印卡现在能用，也能存进储藏箱。你会怎么放？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "RM8_CHEST",
+            "RM8_GODS",
+            "RM8_GAME"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "存进箱子，等换关选图时再把它取出来",
+              "signal": "mission_preparation_plan"
+            },
+            {
+              "id": "B",
+              "label": "先留在手上，这关遇到合适的神明就用",
+              "signal": "available_operation_trial"
+            }
+          ],
+          "design_purpose": "围绕关间存取限制决定把游戏卡留在这关还是下一关。",
+          "interpretation_boundary": "储藏箱有空位。存入后本关不能取出。"
+        },
+        {
+          "id": "RM8PC02.ALT1",
+          "scene": "选下张故事地图",
+          "text": "到了关间选图，储藏箱里有一张熟卡和一张剧情卡，手上只空一格。你取哪张？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "RM8_CHEST",
+            "RM8_PLOT",
+            "RM8_GAME"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "拿熟卡，下一关遇到老情况就知道怎么用",
+              "signal": "cozy_resident"
+            },
+            {
+              "id": "B",
+              "label": "拿剧情卡，想看看它能不能接上下一段故事",
+              "signal": "story_keeper"
+            }
+          ],
+          "design_purpose": "围绕关间存取限制决定把游戏卡留在这关还是下一关。",
+          "interpretation_boundary": "两卡可取且能带入下一张已开放的故事地图。"
+        },
+        {
+          "id": "RM8PC02.ALT2",
+          "scene": "忍太郎跳关之后",
+          "text": "忍太郎靠剧情里的遁地跳过一关。到了下一张图前，你会先翻储藏箱还是直接进关？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "RM8_PLOT",
+            "RM8_CHEST",
+            "RM8_GAME"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "先用现有手牌进关，想看遁地之后的故事接到哪儿",
+              "signal": "story_keeper"
+            },
+            {
+              "id": "B",
+              "label": "翻箱子，重新挑一张适合这关的卡带上",
+              "signal": "mission_preparation_plan"
+            }
+          ],
+          "design_purpose": "围绕关间存取限制决定把游戏卡留在这关还是下一关。",
+          "interpretation_boundary": "跳转由故事决定。以本次确有正常的关间取卡与入关选项为条件。"
+        }
+      ]
+    },
+    {
+      "id": "RM8PC03",
+      "number": 3,
+      "scene": "故事棋盘上的小线索",
+      "variants": [
+        {
+          "id": "RM8PC03.V1",
+          "scene": "阿土仔的夏威夷放大镜",
+          "text": "阿土仔走到夏威夷，建筑边露出一个放大镜。你会先点它，还是先走这回合？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "RM8_GAME",
+            "RM8_PLOT",
+            "RM8_HAWAII",
+            "RM8_CLUES"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "点开看看，想知道阿土仔这关还藏着什么人",
+              "signal": "wanderer"
+            },
+            {
+              "id": "B",
+              "label": "先让棋子走一轮，想接着玩当前故事进度",
+              "signal": "stated_objective_progress"
+            }
+          ],
+          "design_purpose": "把已看见的细节和正在走的回合放在一起取舍。",
+          "interpretation_boundary": "放大镜已经显示且仍可点，不假设回合结束后仍保留。"
+        },
+        {
+          "id": "RM8PC03.ALT1",
+          "scene": "孙小美在上海还少一张拼图",
+          "text": "孙小美的上海故事还没结束，你已经发现一点拼图线索。轮到你时先看哪儿？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "RM8_GAME",
+            "RM8_PLOT",
+            "RM8_SHANGHAI",
+            "RM8_UI"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "先继续当前棋盘回合，想把这一关的故事推下去",
+              "signal": "stated_objective_progress"
+            },
+            {
+              "id": "B",
+              "label": "先沿着上次发现线索的地图区域看看，还有没有漏掉",
+              "signal": "collector"
+            }
+          ],
+          "design_purpose": "把已看见的细节和正在走的回合放在一起取舍。",
+          "interpretation_boundary": "仍在这一关，地图可用鼠标查看，无需预设隐藏触发。"
+        },
+        {
+          "id": "RM8PC03.ALT2",
+          "scene": "忍太郎的东京街边",
+          "text": "忍太郎在东京点过一处放大镜，刚拿到支线送的卡。要先读卡，还是接着看街边？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "RM8_GAME",
+            "RM8_PLOT",
+            "RM8_CLUES"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "先打开手里的新卡，弄明白这次拿到的是什么",
+              "signal": "game_reference_first"
+            },
+            {
+              "id": "B",
+              "label": "先沿街看一眼，还有没有另一处没点过的线索",
+              "signal": "wanderer"
+            }
+          ],
+          "design_purpose": "把已看见的细节和正在走的回合放在一起取舍。",
+          "interpretation_boundary": "回合还没结束，该事件已发卡；不承诺附近一定有另一处。"
+        }
+      ]
+    },
+    {
+      "id": "RM8PC04",
+      "number": 4,
+      "scene": "地图里的神明怎么处理",
+      "variants": [
+        {
+          "id": "RM8PC04.V1",
+          "scene": "视窗里能封印福神",
+          "text": "还没掷骰，视窗里有福神，手中封印卡也能用。要先封成卡，还是照常走格？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "RM8_GODS",
+            "RM8_CARDS",
+            "RM8_GAME"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "先走这一轮，想看看地图上现成的神明会怎样出现",
+              "signal": "available_operation_trial"
+            },
+            {
+              "id": "B",
+              "label": "先封印，想把这个效果留到另一次走格再用",
+              "signal": "mission_preparation_plan"
+            }
+          ],
+          "design_purpose": "比较游戏内的封印、读状态和卡片使用。",
+          "interpretation_boundary": "屏内福神合法可选，照常前进不保证会同格。"
+        },
+        {
+          "id": "RM8PC04.ALT1",
+          "scene": "这轮可封印两位神明",
+          "text": "福神和土地公都在视窗里，也都能选。手上只有一张封印卡。你更想留哪张神明卡？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "RM8_GODS",
+            "RM8_CARDS"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "留福神卡，想下次用上以前玩过的附身效果",
+              "signal": "cozy_resident"
+            },
+            {
+              "id": "B",
+              "label": "留土地卡，想试一下还没用熟的神明效果",
+              "signal": "try_available_setup"
+            }
+          ],
+          "design_purpose": "比较游戏内的封印、读状态和卡片使用。",
+          "interpretation_boundary": "两种封印目标都真实可选；卡名只指游戏，不讨论地产收益。"
+        },
+        {
+          "id": "RM8PC04.ALT2",
+          "scene": "福神卡何时用掉",
+          "text": "你已经把福神封成卡，现在可给自己的棋子用，或者留到后面的回合。你怎么做？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "RM8_GODS",
+            "RM8_CARDS",
+            "RM8_GAME"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "先留在手上，等走到自己希望用的那段棋盘",
+              "signal": "mission_preparation_plan"
+            },
+            {
+              "id": "B",
+              "label": "现在用，想看看这轮棋子立刻换成神明的样子",
+              "signal": "feedback_engine"
+            }
+          ],
+          "design_purpose": "比较游戏内的封印、读状态和卡片使用。",
+          "interpretation_boundary": "仅在当前角色确为合法目标时作答。神明外观和效果是游戏内状态。"
+        }
+      ]
+    },
+    {
+      "id": "RM8PC05",
+      "number": 5,
+      "scene": "小游戏开了先做什么",
+      "variants": [
+        {
+          "id": "RM8PC05.V1",
+          "scene": "冰面快盖住了",
+          "text": "记忆挖宝快盖冰了，你还看得见中间和边角的宝物图案。最后一眼要记哪里？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "RM8_GAME",
+            "RM8_MINI"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "记中间相挨的几块，再按相对位置挖",
+              "signal": "puzzle_breaker"
+            },
+            {
+              "id": "B",
+              "label": "把边角那处记牢，等企鹅能动先从那边试",
+              "signal": "available_operation_trial"
+            }
+          ],
+          "design_purpose": "在短时间内选择注意的位置、游戏动作或观察时机。",
+          "interpretation_boundary": "这里是小游戏实际的看图阶段。挖掘只关乎虚拟冰格。"
+        },
+        {
+          "id": "RM8PC05.ALT1",
+          "scene": "托盘现在在左边",
+          "text": "快手小厨师里，盘子在左边，右边先掉下来一份食物。左边也有另一份刚露头。你先接哪头？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "RM8_GAME",
+            "RM8_MINI"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "留左边，认清刚出来的食物再用托盘接",
+              "signal": "navigation_information_review"
+            },
+            {
+              "id": "B",
+              "label": "移过去接右边，先处理已经落下的那份",
+              "signal": "available_operation_trial"
+            }
+          ],
+          "design_purpose": "在短时间内选择注意的位置、游戏动作或观察时机。",
+          "interpretation_boundary": "两边均为游戏食物，当前小厨师操作窗口可移动。"
+        },
+        {
+          "id": "RM8PC05.ALT2",
+          "scene": "彩蛋从另一边冒出来",
+          "text": "踩蛋里，你刚看顺左边出蛋的节奏，右边也有蛋冒出来。下次跳跃准备盯哪边？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "RM8_GAME",
+            "RM8_MINI"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "继续看左边，把熟悉的节奏再踩顺一次",
+              "signal": "practice_seeker"
+            },
+            {
+              "id": "B",
+              "label": "改看右边，想试一下另一侧的弹起节奏",
+              "signal": "try_available_setup"
+            }
+          ],
+          "design_purpose": "在短时间内选择注意的位置、游戏动作或观察时机。",
+          "interpretation_boundary": "玩家正在操控小丑，只讨论游戏屏幕上的跳跃。"
+        }
+      ]
+    },
+    {
+      "id": "RM8PC06",
+      "number": 6,
+      "scene": "第八代的地图与走格",
+      "variants": [
+        {
+          "id": "RM8PC06.V1",
+          "scene": "台北还是澳大利亚",
+          "text": "多人选图里台北和澳大利亚都能用。玩过台北街道，还没细看过澳大利亚那只无尾熊。这盘去哪？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "RM8_GAME",
+            "RM8_MAPS",
+            "RM8_PEOPLE"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "去澳大利亚，想看这盘棋盘的景物和路",
+              "signal": "wanderer"
+            },
+            {
+              "id": "B",
+              "label": "回台北，已经熟悉这张图的几段街道",
+              "signal": "cozy_resident"
+            }
+          ],
+          "design_purpose": "从明确的现有地图或实际卡片改变棋盘观察。",
+          "interpretation_boundary": "两张均是当前模式下实际可选的地图。"
+        },
+        {
+          "id": "RM8PC06.ALT1",
+          "scene": "夏威夷有个还没到的地标",
+          "text": "夏威夷棋盘上远处有一格还没去过，手里竹蜻蜓现在能用。你会飞过去还是照常走？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "RM8_MAPS",
+            "RM8_PEOPLE",
+            "RM8_CARDS"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "用竹蜻蜓，想直接去看那块没走过的地方",
+              "signal": "wanderer"
+            },
+            {
+              "id": "B",
+              "label": "正常走格，想把眼前这段海边格子一格格认完",
+              "signal": "cozy_resident"
+            }
+          ],
+          "design_purpose": "从明确的现有地图或实际卡片改变棋盘观察。",
+          "interpretation_boundary": "竹蜻蜓可用，目的地是游戏允许的地图格。普通走格不自选掷骰结果。"
+        },
+        {
+          "id": "RM8PC06.ALT2",
+          "scene": "乐园还是好莱坞",
+          "text": "索伏特斯达乐园和好莱坞都摆在选图页上。你只想再走一盘，准备选哪张？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "RM8_GAME",
+            "RM8_MAPS",
+            "RM8_ARCHIVE"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "选好莱坞，想再看它那套不同的建筑和画面",
+              "signal": "style_director"
+            },
+            {
+              "id": "B",
+              "label": "选乐园，想把自己还认不全的那几处格子走熟",
+              "signal": "navigation_information_review"
+            }
+          ],
+          "design_purpose": "从明确的现有地图或实际卡片改变棋盘观察。",
+          "interpretation_boundary": "两张都已在当前游戏菜单上开放。"
+        }
+      ]
+    },
+    {
+      "id": "RM8PC07",
+      "number": 7,
+      "scene": "同一张棋盘怎么开局",
+      "variants": [
+        {
+          "id": "RM8PC07.V1",
+          "scene": "点券目标还是地块目标",
+          "text": "同桌这盘已经选好东京。自定义胜利条件有“点券最多”和“地产最多”。你想选哪个目标？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "RM8_GAME",
+            "RM8_MAPS",
+            "RM8_RULES",
+            "RM8_MINI"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "点券最多，想试一局把注意力多放在小游戏分数",
+              "signal": "quest_board"
+            },
+            {
+              "id": "B",
+              "label": "地产最多，想盯着这张棋盘上有多少地块标记",
+              "signal": "growth_keeper"
+            }
+          ],
+          "design_purpose": "利用本体多人房的目标、选角与同机选项形成实际取舍。",
+          "interpretation_boundary": "只写本体自订棋局与游戏记录，不涉及任何实际现金或券兑换。"
+        },
+        {
+          "id": "RM8PC07.ALT1",
+          "scene": "同桌都想选孙小美",
+          "text": "两个人在同一个选角页都点了孙小美，也有不同颜色可以区分。你想怎么开？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "RM8_GAME",
+            "RM8_DESIGN",
+            "RM8_PEOPLE"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "我换一个常用角色，喜欢看不同人物的登场",
+              "signal": "style_director"
+            },
+            {
+              "id": "B",
+              "label": "都用孙小美，配两种颜色，想看她同桌出现两次",
+              "signal": "play_inventor"
+            }
+          ],
+          "design_purpose": "利用本体多人房的目标、选角与同机选项形成实际取舍。",
+          "interpretation_boundary": "多人同角色的不同衣色可选，另一个角色也已开放。"
+        },
+        {
+          "id": "RM8PC07.ALT2",
+          "scene": "一个朋友说现在愿意一起玩",
+          "text": "多人的同机入口和单人的故事存档都在。朋友愿意一起玩，也能等你。你会先开哪边？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "RM8_GAME",
+            "RM8_RULES",
+            "RM8_UI",
+            "RM8_PLOT"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "开同机多人，先和朋友一起选这一盘的目标",
+              "signal": "social_spark"
+            },
+            {
+              "id": "B",
+              "label": "读单人存档，想把停在一半的那段故事接完",
+              "signal": "stated_objective_progress"
+            }
+          ],
+          "design_purpose": "利用本体多人房的目标、选角与同机选项形成实际取舍。",
+          "interpretation_boundary": "朋友接受两种安排，故事进度已保存。"
+        }
+      ]
+    },
+    {
+      "id": "RM8PC08",
+      "number": 8,
+      "scene": "看一眼记录还是接着走",
+      "variants": [
+        {
+          "id": "RM8PC08.V1",
+          "scene": "孙小美过关刚拿到拼图",
+          "text": "孙小美刚拿到一块拼图。这段可以继续闯关，故事的资料查询也能看拼图。你先做什么？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "RM8_PLOT",
+            "RM8_UI",
+            "RM8_SHANGHAI"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "先闯下一关，想看看上海之后的故事往哪走",
+              "signal": "story_keeper"
+            },
+            {
+              "id": "B",
+              "label": "翻资料查询，看看这一块在收集记录里补到哪里",
+              "signal": "collector"
+            }
+          ],
+          "design_purpose": "根据确实可见的菜单决定这次继续什么。",
+          "interpretation_boundary": "已完成上海且能用故事存档继续，不要求在活动棋盘同时打开主菜单。"
+        },
+        {
+          "id": "RM8PC08.ALT1",
+          "scene": "短时间进练习还是开故事",
+          "text": "主菜单里有练习区。你想先试两次记忆挖宝，也能捡起停着的一盘故事。现在先做哪件？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "RM8_GAME",
+            "RM8_UI",
+            "RM8_MINI"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "先进练习区，把刚才记冰砖的手感走顺",
+              "signal": "practice_seeker"
+            },
+            {
+              "id": "B",
+              "label": "读故事存档，先接着做原来那个人物的关卡",
+              "signal": "stated_objective_progress"
+            }
+          ],
+          "design_purpose": "根据确实可见的菜单决定这次继续什么。",
+          "interpretation_boundary": "两项都可进入，有一盘未完故事存档。"
+        },
+        {
+          "id": "RM8PC08.ALT2",
+          "scene": "结局放映出现在故事页",
+          "text": "一个角色已经通关，结局放映已经可点；另一个角色的故事也能开。今晚先看哪头？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "RM8_GAME",
+            "RM8_PLOT",
+            "RM8_UI"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "换没走完的角色，想从开场再看一条线",
+              "signal": "wanderer"
+            },
+            {
+              "id": "B",
+              "label": "重看已通关角色的结局，想把幸运之星的那段接起来",
+              "signal": "story_keeper"
+            }
+          ],
+          "design_purpose": "根据确实可见的菜单决定这次继续什么。",
+          "interpretation_boundary": "放映仅指游戏菜单本身，角色已有可回看的结局。"
+        }
+      ]
+    },
+    {
+      "id": "RM8PC09",
+      "number": 9,
+      "scene": "这段故事为什么记得",
+      "variants": [
+        {
+          "id": "RM8PC09.V1",
+          "scene": "沙隆巴斯碰上钱夫人",
+          "text": "你见过沙隆巴斯和钱夫人棋盘碰面时的对话。那一下让你还想接着看的是什么？",
+          "question_type": "experience_reflection",
+          "source_ids": [
+            "RM8_PLOT",
+            "RM8_PEOPLE",
+            "RM8_ARCHIVE"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "好奇他们之后再撞见会怎么说，想继续听下去",
+              "signal": "story_keeper"
+            },
+            {
+              "id": "B",
+              "label": "喜欢听两位纸片人配音一来一回，想再听一次",
+              "signal": "style_director"
+            }
+          ],
+          "design_purpose": "回顾角色对白和实际过关记录。",
+          "interpretation_boundary": "两人的对白实际被玩家看过，题目只问体验。"
+        },
+        {
+          "id": "RM8PC09.ALT1",
+          "scene": "忍太郎直接接上下一关",
+          "text": "忍太郎的遁地情节让他少走了一关。回想那次，你更想试哪件事？",
+          "question_type": "experience_reflection",
+          "source_ids": [
+            "RM8_GAME",
+            "RM8_PLOT",
+            "RM8_DESIGN"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "继续忍太郎，想把这段突然往后跳的剧情看完整",
+              "signal": "story_keeper"
+            },
+            {
+              "id": "B",
+              "label": "换一个角色，看看别人的闯关顺序有什么不同",
+              "signal": "puzzle_breaker"
+            }
+          ],
+          "design_purpose": "回顾角色对白和实际过关记录。",
+          "interpretation_boundary": "确实看过该故事变化；换角色需开不同的故事。"
+        },
+        {
+          "id": "RM8PC09.ALT2",
+          "scene": "同一个宝石，两条线索",
+          "text": "两位角色的故事都提到幸运之星。读完开场后，是什么让你还想再开另一位？",
+          "question_type": "experience_reflection",
+          "source_ids": [
+            "RM8_GAME",
+            "RM8_PLOT",
+            "RM8_PEOPLE"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "想把两个人提到的宝石线索对起来",
+              "signal": "puzzle_breaker"
+            },
+            {
+              "id": "B",
+              "label": "想看看这位角色会怎样讲自己的故事",
+              "signal": "role_player"
+            }
+          ],
+          "design_purpose": "回顾角色对白和实际过关记录。",
+          "interpretation_boundary": "以玩过或看过两个角色故事开场为条件。"
+        }
+      ]
+    },
+    {
+      "id": "RM8PC10",
+      "number": 10,
+      "scene": "留下来的纸片角色画面",
+      "variants": [
+        {
+          "id": "RM8PC10.V1",
+          "scene": "东京开局的忍太郎",
+          "text": "还记得忍太郎从烟里遁地登场。下次开棋局，你更想看哪种画面？",
+          "question_type": "experience_reflection",
+          "source_ids": [
+            "RM8_GAME",
+            "RM8_DESIGN",
+            "RM8_ARCHIVE"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "选另一个开放角色，看看这一代给他设计了什么开场",
+              "signal": "wanderer"
+            },
+            {
+              "id": "B",
+              "label": "还选忍太郎，喜欢这个开场跟人物动作贴在一起",
+              "signal": "style_director"
+            }
+          ],
+          "design_purpose": "围绕这一代的纸片外观、舞台登场和可用装扮回顾。",
+          "interpretation_boundary": "仅使用本体角色已有的入场演出。"
+        },
+        {
+          "id": "RM8PC10.ALT1",
+          "scene": "解锁了同一角色的另一件衣服",
+          "text": "你的角色已经有普通衣服和隐藏泳装。下一次用同一个角色，会换哪件？",
+          "question_type": "experience_reflection",
+          "source_ids": [
+            "RM8_GAME",
+            "RM8_DESIGN",
+            "RM8_ARCHIVE"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "用泳装，想看看同一张棋盘上新的纸片造型",
+              "signal": "style_director"
+            },
+            {
+              "id": "B",
+              "label": "留原衣，熟悉的造型一出现就容易认出来",
+              "signal": "cozy_resident"
+            }
+          ],
+          "design_purpose": "围绕这一代的纸片外观、舞台登场和可用装扮回顾。",
+          "interpretation_boundary": "该角色的隐藏外观已解锁，两件现在可用。"
+        },
+        {
+          "id": "RM8PC10.ALT2",
+          "scene": "看纸片人物转身",
+          "text": "在棋盘的转弯处看过角色翻面。你记得那一段，主要是因为哪点？",
+          "question_type": "experience_reflection",
+          "source_ids": [
+            "RM8_GAME",
+            "RM8_DESIGN",
+            "RM8_ARCHIVE"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "认清了角色转过去后接的是哪一排格子",
+              "signal": "navigation_information_review"
+            },
+            {
+              "id": "B",
+              "label": "喜欢角色像纸片翻过去的动作",
+              "signal": "style_director"
+            }
+          ],
+          "design_purpose": "围绕这一代的纸片外观、舞台登场和可用装扮回顾。",
+          "interpretation_boundary": "只回顾已有的棋盘动画和可见路线。"
+        }
+      ]
+    },
+    {
+      "id": "RM8PC11",
+      "number": 11,
+      "scene": "打完小游戏还想留在哪儿",
+      "variants": [
+        {
+          "id": "RM8PC11.V1",
+          "scene": "记忆挖宝那局剩几块冰",
+          "text": "记忆挖宝结束，练习区还能看最高分。什么更容易让你再点一轮？",
+          "question_type": "experience_reflection",
+          "source_ids": [
+            "RM8_GAME",
+            "RM8_MINI",
+            "RM8_UI"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "想试着记另一组冰砖位置，看看这次能不能记准",
+              "signal": "practice_seeker"
+            },
+            {
+              "id": "B",
+              "label": "看到最高分，想为自己再试一次更高的分数",
+              "signal": "rank_worker"
+            }
+          ],
+          "design_purpose": "从本体练习记录、同桌互动或游戏反馈回顾想再玩的理由。",
+          "interpretation_boundary": "界面有练习记录，分值是游戏内记录。"
+        },
+        {
+          "id": "RM8PC11.ALT1",
+          "scene": "两个人在小厨师里接盘",
+          "text": "回想和朋友玩过一次快手小厨师。下一盘最想保留的是哪部分？",
+          "question_type": "experience_reflection",
+          "source_ids": [
+            "RM8_GAME",
+            "RM8_MINI",
+            "RM8_UI"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "再用接食物这一侧，想把盘子移动和接住的节奏玩顺",
+              "signal": "practice_seeker"
+            },
+            {
+              "id": "B",
+              "label": "还是和那个人一起玩，喜欢看他在旁边的反应",
+              "signal": "social_spark"
+            }
+          ],
+          "design_purpose": "从本体练习记录、同桌互动或游戏反馈回顾想再玩的理由。",
+          "interpretation_boundary": "双人小游戏且本局角色分工实际可以选择。"
+        },
+        {
+          "id": "RM8PC11.ALT2",
+          "scene": "踩蛋的一次连着得分",
+          "text": "有一回在踩蛋里连续落到彩蛋上。看过这轮分数后，什么更让你想再来？",
+          "question_type": "experience_reflection",
+          "source_ids": [
+            "RM8_GAME",
+            "RM8_MINI"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "喜欢小丑落下就有得分反馈，想再玩那种节奏",
+              "signal": "feedback_engine"
+            },
+            {
+              "id": "B",
+              "label": "想看清自己是在哪一处起跳接上的，再试着复现",
+              "signal": "puzzle_breaker"
+            }
+          ],
+          "design_purpose": "从本体练习记录、同桌互动或游戏反馈回顾想再玩的理由。",
+          "interpretation_boundary": "只讨论小游戏按钮、动画与分数。"
+        }
+      ]
+    },
+    {
+      "id": "RM8PC12",
+      "number": 12,
+      "scene": "下回进第八代先开哪一项",
+      "variants": [
+        {
+          "id": "RM8PC12.V1",
+          "scene": "收藏里出现了金泡菜",
+          "text": "金泡菜已经在选角页开放。回想发现她之后，你更想先做哪件事？",
+          "question_type": "experience_reflection",
+          "source_ids": [
+            "RM8_GAME",
+            "RM8_DESIGN",
+            "RM8_UI",
+            "RM8_PLOT"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "回之前的角色，想把还没在资料页看全的拼图补齐",
+              "signal": "collector"
+            },
+            {
+              "id": "B",
+              "label": "开金泡菜的故事，想看到这次轮到她找宝石的开场",
+              "signal": "story_keeper"
+            }
+          ],
+          "design_purpose": "把继续玩落在收藏、角色故事或本体同机棋盘。",
+          "interpretation_boundary": "金泡菜确已开放，此处不要求或说明怎么触发。"
+        },
+        {
+          "id": "RM8PC12.ALT1",
+          "scene": "阿土仔走过夏威夷",
+          "text": "阿土仔的夏威夷关已经通了一回。以后再开《大富翁8》，你更想找哪种体验？",
+          "question_type": "experience_reflection",
+          "source_ids": [
+            "RM8_GAME",
+            "RM8_HAWAII",
+            "RM8_RULES",
+            "RM8_UI"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "重走这张故事图，看看当时哪些卡或线索还没找到",
+              "signal": "collector"
+            },
+            {
+              "id": "B",
+              "label": "去多人模式，和朋友另挑一张能玩小游戏的棋盘",
+              "signal": "social_spark"
+            }
+          ],
+          "design_purpose": "把继续玩落在收藏、角色故事或本体同机棋盘。",
+          "interpretation_boundary": "已有开过的故事进度可重玩，也有朋友接受本地多人。"
+        },
+        {
+          "id": "RM8PC12.ALT2",
+          "scene": "已玩完一段故事",
+          "text": "一个人物的片段刚放完，故事和多人模式现在都在菜单上。下次最先点哪里？",
+          "question_type": "experience_reflection",
+          "source_ids": [
+            "RM8_GAME",
+            "RM8_PLOT",
+            "RM8_MAPS",
+            "RM8_RULES"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "开本地多人，想把另一张选好的地图变成大家这一盘",
+              "signal": "social_spark"
+            },
+            {
+              "id": "B",
+              "label": "接原故事，想把角色和宝石后面那一段看到结局",
+              "signal": "story_keeper"
+            }
+          ],
+          "design_purpose": "把继续玩落在收藏、角色故事或本体同机棋盘。",
+          "interpretation_boundary": "人物故事仍能继续，或可在多人入口选一张已开放的图。"
+        }
+      ]
+    }
+  ],
+  "version": "0.5.0+e74c571ed834"
+}

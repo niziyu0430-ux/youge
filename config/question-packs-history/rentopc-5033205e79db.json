@@ -1,0 +1,1023 @@
+{
+  "id": "rentopc",
+  "title": "Rento Fortune: Online Dice Board Game (大富翁)",
+  "game_ids": [
+    "steam-663390"
+  ],
+  "scope": "Steam App 663390《Rento Fortune》PC 本体的普通棋盘、开局设置、镜头、移动卡牌及单人与多人模式。",
+  "author_review": "edition_verified_official_mechanics_checked_and_copy_reviewed",
+  "player_trial": "not_performed",
+  "status": "released_exploratory",
+  "editorial_notes": [
+    "只用电子棋盘。以本局已启用的规则与当前可选界面为准。",
+    "12 道专属题、4 道跨游戏题，最多补问 2 道。各专属题可换两次。"
+  ],
+  "modes": [
+    {
+      "id": "default",
+      "label": "Rento Fortune · PC 本体",
+      "initial_variants": {}
+    }
+  ],
+  "slots": [
+    {
+      "id": "RENTOPC01",
+      "number": 1,
+      "scene": "单人或同机开局",
+      "variants": [
+        {
+          "id": "RENTOPC01.V1",
+          "scene": "朋友就在旁边",
+          "text": "朋友就在电脑旁，愿意接手也愿意观战。你会开同机轮流，还是自己和机器人玩？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "RENTO_STORE",
+            "RENTO_HOME"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "开同机轮流，一人一回合",
+              "signal": "social_spark"
+            },
+            {
+              "id": "B",
+              "label": "开单人对机器人，自己按熟悉的节奏玩",
+              "signal": "cozy_resident"
+            }
+          ],
+          "design_purpose": "按当天想要的游戏伙伴决定入口。",
+          "interpretation_boundary": "两种玩法都在 Steam 本体；同机时轮流用这一台电脑。"
+        },
+        {
+          "id": "RENTOPC01.ALT1",
+          "scene": "今晚只想自己下一盘",
+          "text": "今晚用这台电脑玩 Rento。你更想在单人模式和机器人玩，还是开一桌在线？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "RENTO_STORE",
+            "RENTO_HOME"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "开在线，想跟这次遇上的真人一起玩",
+              "signal": "social_spark"
+            },
+            {
+              "id": "B",
+              "label": "打单人，想在熟悉的节奏里慢慢看棋盘",
+              "signal": "cozy_resident"
+            }
+          ],
+          "design_purpose": "按当天想要的游戏伙伴决定入口。",
+          "interpretation_boundary": "两种模式均可在主菜单选，在线需要能正常连接。"
+        },
+        {
+          "id": "RENTOPC01.ALT2",
+          "scene": "各自带了电脑",
+          "text": "两个人各带电脑又坐在一桌。你会开局域网，还是让两个人在一台电脑上轮流？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "RENTO_STORE",
+            "RENTO_LAN"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "各开各的，用局域网在自己的屏幕看棋盘",
+              "signal": "try_available_setup"
+            },
+            {
+              "id": "B",
+              "label": "共用一个画面，轮到谁就换谁操作",
+              "signal": "social_spark"
+            }
+          ],
+          "design_purpose": "按当天想要的游戏伙伴决定入口。",
+          "interpretation_boundary": "只有两台电脑同网时比较局域网，否则可换题。"
+        }
+      ]
+    },
+    {
+      "id": "RENTOPC02",
+      "number": 2,
+      "scene": "决定棋盘",
+      "variants": [
+        {
+          "id": "RENTOPC02.V1",
+          "scene": "看到 BIG",
+          "text": "单人开局时，菜单有普通棋盘和 BIG 大棋盘。今天想走哪一张？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "RENTO_STORE",
+            "RENTO_BIG"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "回普通棋盘，格子的颜色和位置已经熟悉",
+              "signal": "cozy_resident"
+            },
+            {
+              "id": "B",
+              "label": "进 BIG，想看看多出来的棋盘区域",
+              "signal": "wanderer"
+            }
+          ],
+          "design_purpose": "在有效尺寸与熟悉程度之间选择。",
+          "interpretation_boundary": "BIG 和普通均已经在该电脑上可选。"
+        },
+        {
+          "id": "RENTOPC02.ALT1",
+          "scene": "几位玩家玩惯了一张",
+          "text": "大家都认得普通棋盘。再开一盘，有人提议试试 BIG。你会怎么带这一局？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "RENTO_STORE",
+            "RENTO_BIG",
+            "RENTO_LAN"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "开 BIG，和大家一起认还没走过的格子",
+              "signal": "wanderer"
+            },
+            {
+              "id": "B",
+              "label": "玩普通棋盘，大家能直接接着玩",
+              "signal": "social_spark"
+            }
+          ],
+          "design_purpose": "在有效尺寸与熟悉程度之间选择。",
+          "interpretation_boundary": "在支持两张棋盘的同类房间里选择。"
+        },
+        {
+          "id": "RENTOPC02.ALT2",
+          "scene": "看普通棋盘的四个角",
+          "text": "普通棋盘刚开局，你还认不全四个角。是先看一圈，还是让棋子带路？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "RENTO_CAMERA",
+            "RENTO_RULES"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "直接轮流掷骰，棋子走到哪个角就认哪个",
+              "signal": "available_operation_trial"
+            },
+            {
+              "id": "B",
+              "label": "开俯视，先把几个角的位置对上",
+              "signal": "navigation_information_review"
+            }
+          ],
+          "design_purpose": "在有效尺寸与熟悉程度之间选择。",
+          "interpretation_boundary": "俯视与正常游戏均可，玩家沿游戏决定的格数前进。"
+        }
+      ]
+    },
+    {
+      "id": "RENTOPC03",
+      "number": 3,
+      "scene": "找棋盘上的东西",
+      "variants": [
+        {
+          "id": "RENTOPC03.V1",
+          "scene": "桌上一排格子",
+          "text": "3D 棋盘边缘的格名看着有些挤。你想找一格，又喜欢现在的角度。先做什么？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "RENTO_CAMERA",
+            "RENTO_RULES"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "切到 2D 俯视，一排一排找格名",
+              "signal": "navigation_information_review"
+            },
+            {
+              "id": "B",
+              "label": "进自由视角，从边上转过去看这一格",
+              "signal": "available_operation_trial"
+            }
+          ],
+          "design_purpose": "比较不同镜头满足的信息和观感需求。",
+          "interpretation_boundary": "两种镜头均可用时作答，无需特定相机键。"
+        },
+        {
+          "id": "RENTOPC03.ALT1",
+          "scene": "第一次看棋盘的朋友",
+          "text": "朋友第一次看你玩。开局时，他问棋子会绕哪儿走，你会怎么给他看？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "RENTO_CAMERA",
+            "RENTO_RULES",
+            "RENTO_PAWNS"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "用 3D 下一个回合，让他看棋子自己走一段",
+              "signal": "feedback_engine"
+            },
+            {
+              "id": "B",
+              "label": "先开俯视，指给他看棋盘绕一圈的走向",
+              "signal": "navigation_information_review"
+            }
+          ],
+          "design_purpose": "比较不同镜头满足的信息和观感需求。",
+          "interpretation_boundary": "以同机观看为条件，只借游戏镜头说明此局。"
+        },
+        {
+          "id": "RENTOPC03.ALT2",
+          "scene": "从旧主视角切过去",
+          "text": "你一直用旧主视角玩。今天这盘开局前，想留在旧镜头，还是试自由镜头？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "RENTO_CAMERA"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "留旧主视角，棋子走到哪一眼就能找到",
+              "signal": "cozy_resident"
+            },
+            {
+              "id": "B",
+              "label": "试自由镜头，自己找一个喜欢看棋盘的角度",
+              "signal": "style_director"
+            }
+          ],
+          "design_purpose": "比较不同镜头满足的信息和观感需求。",
+          "interpretation_boundary": "选用游戏菜单提供的镜头。"
+        }
+      ]
+    },
+    {
+      "id": "RENTOPC04",
+      "number": 4,
+      "scene": "棋子和动画",
+      "variants": [
+        {
+          "id": "RENTOPC04.V1",
+          "scene": "两枚棋子颜色相近",
+          "text": "最喜欢的棋子跟朋友的颜色有点像，另一个颜色更醒目。开局你会选哪个？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "RENTO_PAWNS",
+            "RENTO_LAN",
+            "RENTO_STORE"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "选喜欢的棋子，就是想看它走格的动作",
+              "signal": "style_director"
+            },
+            {
+              "id": "B",
+              "label": "选更醒目的颜色，落在哪一格都容易认",
+              "signal": "navigation_information_review"
+            }
+          ],
+          "design_purpose": "观察识别习惯与外观趣味。",
+          "interpretation_boundary": "该局有造型不同的可用棋子。棋子动画用于辨认和观赏。"
+        },
+        {
+          "id": "RENTOPC04.ALT1",
+          "scene": "单人棋子换不换",
+          "text": "单人菜单里有你平常用的棋子，也有一个没看过动作的新造型。你会选谁？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "RENTO_PAWNS",
+            "RENTO_HOME",
+            "RENTO_STORE"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "用老棋子，习惯了它在棋盘上的样子",
+              "signal": "cozy_resident"
+            },
+            {
+              "id": "B",
+              "label": "换新造型，想看它在游戏里怎么动",
+              "signal": "style_director"
+            }
+          ],
+          "design_purpose": "观察识别习惯与外观趣味。",
+          "interpretation_boundary": "新造型是选单里已有的，不要求解锁。"
+        },
+        {
+          "id": "RENTOPC04.ALT2",
+          "scene": "看同一段走格",
+          "text": "同一枚 3D 棋子会走过几格才停。你想看动作，也想认着格名。准备选哪种画面？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "RENTO_CAMERA",
+            "RENTO_PAWNS",
+            "RENTO_RULES"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "选俯视，视线跟着格名走更省力",
+              "signal": "navigation_information_review"
+            },
+            {
+              "id": "B",
+              "label": "选 3D，想保留看棋子动起来的感觉",
+              "signal": "feedback_engine"
+            }
+          ],
+          "design_purpose": "观察识别习惯与外观趣味。",
+          "interpretation_boundary": "只比较画面偏好，不改变走格。"
+        }
+      ]
+    },
+    {
+      "id": "RENTOPC05",
+      "number": 5,
+      "scene": "开局的规则开关",
+      "variants": [
+        {
+          "id": "RENTOPC05.V1",
+          "scene": "第一场同机局",
+          "text": "一桌人刚学会轮流掷骰。房主问这盘要不要打开策略牌。你赞成哪种？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "RENTO_STRATEGY",
+            "RENTO_STORE",
+            "RENTO_RULES"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "先关着，大家把一轮走格玩顺再说",
+              "signal": "cozy_resident"
+            },
+            {
+              "id": "B",
+              "label": "打开，想看看牌会给走格以外加什么",
+              "signal": "try_available_setup"
+            }
+          ],
+          "design_purpose": "选择简洁的棋局或为一项新界面腾出注意力。",
+          "interpretation_boundary": "开局前确定，不要求个人在棋局中修改公共规则。"
+        },
+        {
+          "id": "RENTOPC05.ALT1",
+          "scene": "多骰选择刚出现",
+          "text": "单人开局看到“多骰选择”开关。你还没用过这个掷前菜单。这盘怎么开？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "RENTO_DICE",
+            "RENTO_STORE"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "关着，开局后直接玩惯常的掷骰操作",
+              "signal": "cozy_resident"
+            },
+            {
+              "id": "B",
+              "label": "打开，想亲自看掷之前怎么选",
+              "signal": "try_available_setup"
+            }
+          ],
+          "design_purpose": "选择简洁的棋局或为一项新界面腾出注意力。",
+          "interpretation_boundary": "只比较开关和菜单。"
+        },
+        {
+          "id": "RENTOPC05.ALT2",
+          "scene": "上一盘只开过策略牌",
+          "text": "上一局开了策略牌，其余用原设置。想再玩一盘，你打算怎样设置？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "RENTO_STRATEGY",
+            "RENTO_STORE"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "复用上一局，想接着玩这套熟起来的规则",
+              "signal": "cozy_resident"
+            },
+            {
+              "id": "B",
+              "label": "只关策略牌，想看看少了这些牌有什么不同",
+              "signal": "puzzle_breaker"
+            }
+          ],
+          "design_purpose": "选择简洁的棋局或为一项新界面腾出注意力。",
+          "interpretation_boundary": "新开下一局再调整，单人或全桌同意。"
+        }
+      ]
+    },
+    {
+      "id": "RENTOPC06",
+      "number": 6,
+      "scene": "牌改变棋盘上的位置",
+      "variants": [
+        {
+          "id": "RENTOPC06.V1",
+          "scene": "把另一枚棋子带到这里",
+          "text": "已开策略牌。你手里有张牌能把另一枚棋子移到你这格，现在可以打。你会怎么做？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "RENTO_STRATEGY",
+            "RENTO_RULES"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "先留着，想等到棋子分别走到不同位置再用",
+              "signal": "unit_movement_plan"
+            },
+            {
+              "id": "B",
+              "label": "就这回打，看看两枚棋子移到一起时的效果",
+              "signal": "available_operation_trial"
+            }
+          ],
+          "design_purpose": "区分亲自试游戏动作、保留选择和先读当前信息。",
+          "interpretation_boundary": "以实际持有、规则当前允许为前提；卡牌只移动虚拟棋子。"
+        },
+        {
+          "id": "RENTOPC06.ALT1",
+          "scene": "打开策略牌时发现没想好",
+          "text": "你打开了策略牌面板，还在想要不要用。棋盘上另一枚棋子的位置你没记牢。先做什么？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "RENTO_STRATEGY",
+            "RENTO_PANEL"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "先关掉面板，回到棋盘确认那枚棋子在哪",
+              "signal": "navigation_information_review"
+            },
+            {
+              "id": "B",
+              "label": "先把手上的牌文读完，再去看棋盘",
+              "signal": "game_reference_first"
+            }
+          ],
+          "design_purpose": "区分亲自试游戏动作、保留选择和先读当前信息。",
+          "interpretation_boundary": "以关闭按钮可见、尚未打出任何牌为前提。"
+        },
+        {
+          "id": "RENTOPC06.ALT2",
+          "scene": "金库牌指定下一格",
+          "text": "金库牌写着要把你的棋子移到另一格。你更想先记住牌上格名，还是直接看棋子走过去？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "RENTO_RULES",
+            "RENTO_PAWNS"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "先看落点，跟着棋子认识那个地方",
+              "signal": "feedback_engine"
+            },
+            {
+              "id": "B",
+              "label": "先读格名，等棋子停下时在盘上对一下",
+              "signal": "game_reference_first"
+            }
+          ],
+          "design_purpose": "区分亲自试游戏动作、保留选择和先读当前信息。",
+          "interpretation_boundary": "该牌效果固定，只问读牌和观察棋盘的先后。"
+        }
+      ]
+    },
+    {
+      "id": "RENTOPC07",
+      "number": 7,
+      "scene": "回合中的注意力",
+      "variants": [
+        {
+          "id": "RENTOPC07.V1",
+          "scene": "第一掷后还有一掷",
+          "text": "这回双骰同点，游戏让同一位玩家接着掷。你已看完他第一段走格。接着你会看什么？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "RENTO_RULES",
+            "RENTO_PAWNS"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "先确认他停在的格子，再看掷骰",
+              "signal": "navigation_information_review"
+            },
+            {
+              "id": "B",
+              "label": "先看第二次掷骰和随后的走格动画",
+              "signal": "feedback_engine"
+            }
+          ],
+          "design_purpose": "把规则确定的变化与玩家可选择的观察分开。",
+          "interpretation_boundary": "只用本轮首次双骰同点，且游戏已提示继续。"
+        },
+        {
+          "id": "RENTOPC07.ALT1",
+          "scene": "探访角上的棋子",
+          "text": "朋友的棋子正常走到了写着“探访”的角落。他以为下一轮要停。你们会怎么确认？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "RENTO_RULES",
+            "RENTO_STORE"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "接着玩，等轮到他时直接看游戏给什么操作",
+              "signal": "available_operation_trial"
+            },
+            {
+              "id": "B",
+              "label": "先对照这格的探访字样和游戏规则",
+              "signal": "game_reference_first"
+            }
+          ],
+          "design_purpose": "把规则确定的变化与玩家可选择的观察分开。",
+          "interpretation_boundary": "自然走到该格，有正常探访状态。两种做法都不改变游戏规则。"
+        },
+        {
+          "id": "RENTOPC07.ALT2",
+          "scene": "几枚棋子堆在一起",
+          "text": "快轮到你，几枚棋子挤在同一段棋盘。你有点认不出自己的。先怎么找？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "RENTO_RULES",
+            "RENTO_PAWNS",
+            "RENTO_CAMERA"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "先看相邻的格名，再找自己棋子的颜色",
+              "signal": "navigation_information_review"
+            },
+            {
+              "id": "B",
+              "label": "等自己的回合开始，直接认这次动起来的棋子",
+              "signal": "feedback_engine"
+            }
+          ],
+          "design_purpose": "把规则确定的变化与玩家可选择的观察分开。",
+          "interpretation_boundary": "两种是观察次序，没有自选回合顺序或棋子落点。"
+        }
+      ]
+    },
+    {
+      "id": "RENTOPC08",
+      "number": 8,
+      "scene": "凑一桌人和机器人",
+      "variants": [
+        {
+          "id": "RENTOPC08.V1",
+          "scene": "小桌加不加机器人",
+          "text": "两个人已进局域网房间，可以就两人开，也可以加机器人。你想怎么开？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "RENTO_LAN",
+            "RENTO_STORE"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "加机器人，想看多几枚棋子在同一张棋盘走",
+              "signal": "try_available_setup"
+            },
+            {
+              "id": "B",
+              "label": "就两个人，轮流得快，边玩边聊",
+              "signal": "social_spark"
+            }
+          ],
+          "design_purpose": "在开新局之前，从参与者和当前时间选择合适的设置。",
+          "interpretation_boundary": "以房主可开两人局、也有空位可加机器人为条件。"
+        },
+        {
+          "id": "RENTOPC08.ALT1",
+          "scene": "有人晚几分钟到",
+          "text": "同网的朋友马上才能进房。你们现在已够开一盘。会先开这盘，还是等他进来？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "RENTO_LAN",
+            "RENTO_STORE"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "等他进来，想让这一桌人从头一起走",
+              "signal": "social_spark"
+            },
+            {
+              "id": "B",
+              "label": "先玩眼前这桌，把现在能开的局开起来",
+              "signal": "available_operation_trial"
+            }
+          ],
+          "design_purpose": "在开新局之前，从参与者和当前时间选择合适的设置。",
+          "interpretation_boundary": "朋友尚未加入，选项不假设棋局中途可加入。"
+        },
+        {
+          "id": "RENTOPC08.ALT2",
+          "scene": "单人房里的难度选项",
+          "text": "你准备在熟悉的棋盘上开单人局，前几盘都设的简单。这次机器人用什么难度？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "RENTO_HOME",
+            "RENTO_STORE"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "升到中等，想看看同一张棋盘会有什么新局面",
+              "signal": "try_available_setup"
+            },
+            {
+              "id": "B",
+              "label": "保持简单，今晚想按平常的节奏下棋",
+              "signal": "cozy_resident"
+            }
+          ],
+          "design_purpose": "在开新局之前，从参与者和当前时间选择合适的设置。",
+          "interpretation_boundary": "两档均在单人开局界面可选；不评价输赢或把难度当能力。"
+        }
+      ]
+    },
+    {
+      "id": "RENTOPC09",
+      "number": 9,
+      "scene": "看别人的棋局",
+      "variants": [
+        {
+          "id": "RENTOPC09.V1",
+          "scene": "在线好友正在一局里",
+          "text": "你看到在线好友还在一局里，好友页能观战。哪种经历更像你平时做的？",
+          "question_type": "experience_reflection",
+          "source_ids": [
+            "RENTO_FRIENDS",
+            "RENTO_STORE"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "跟进观战，想一起看他这一盘怎么展开",
+              "signal": "social_spark"
+            },
+            {
+              "id": "B",
+              "label": "自己先开个单人局，玩完再回好友页看",
+              "signal": "cozy_resident"
+            }
+          ],
+          "design_purpose": "回顾你跟着别人玩或等人时最想做什么。",
+          "interpretation_boundary": "以选择好友后有 Watch Game 入口为条件。"
+        },
+        {
+          "id": "RENTOPC09.ALT1",
+          "scene": "还没轮到你",
+          "text": "同机轮到朋友掷骰时，什么最让你愿意继续盯着屏幕？",
+          "question_type": "experience_reflection",
+          "source_ids": [
+            "RENTO_STORE",
+            "RENTO_RULES"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "想看他走到我还没认全的哪一段棋盘",
+              "signal": "wanderer"
+            },
+            {
+              "id": "B",
+              "label": "喜欢一起猜他看到牌会怎么反应",
+              "signal": "social_spark"
+            }
+          ],
+          "design_purpose": "回顾你跟着别人玩或等人时最想做什么。",
+          "interpretation_boundary": "两边玩家轮流操作，观看不改变对方棋子。"
+        },
+        {
+          "id": "RENTOPC09.ALT2",
+          "scene": "单人局也会看对手走",
+          "text": "单人局轮到机器人。回想你愿意等它走完、一直看着棋盘的时候，通常在看什么？",
+          "question_type": "experience_reflection",
+          "source_ids": [
+            "RENTO_STORE",
+            "RENTO_RULES",
+            "RENTO_PAWNS"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "想顺着格名看它现在走到哪一边",
+              "signal": "navigation_information_review"
+            },
+            {
+              "id": "B",
+              "label": "看棋子的动作就觉得有意思，等它走完",
+              "signal": "feedback_engine"
+            }
+          ],
+          "design_purpose": "回顾你跟着别人玩或等人时最想做什么。",
+          "interpretation_boundary": "只问单人局的观看体验，不要求体验在线。"
+        }
+      ]
+    },
+    {
+      "id": "RENTOPC10",
+      "number": 10,
+      "scene": "辨得清和看得过瘾",
+      "variants": [
+        {
+          "id": "RENTOPC10.V1",
+          "scene": "格子突然好认了",
+          "text": "回想第一次弄清 Rento 的棋盘。是哪个瞬间让你愿意多玩一阵？",
+          "question_type": "experience_reflection",
+          "source_ids": [
+            "RENTO_CAMERA",
+            "RENTO_PAWNS",
+            "RENTO_RULES"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "第一次注意到 3D 棋子经过几格才停，画面很有意思",
+              "signal": "feedback_engine"
+            },
+            {
+              "id": "B",
+              "label": "切到俯视，原来看漏的格子都能串起来了",
+              "signal": "navigation_information_review"
+            }
+          ],
+          "design_purpose": "回顾当时帮助玩家理解或投入的具体画面。",
+          "interpretation_boundary": "只回顾已体验的画面。"
+        },
+        {
+          "id": "RENTOPC10.ALT1",
+          "scene": "棋子被牌带到另一边",
+          "text": "你见过一张牌把棋子直接挪到别的格。你当时更想弄明白哪部分？",
+          "question_type": "experience_reflection",
+          "source_ids": [
+            "RENTO_RULES",
+            "RENTO_CAMERA"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "牌上写的目标格与落点怎么对应",
+              "signal": "puzzle_breaker"
+            },
+            {
+              "id": "B",
+              "label": "落点的格子周围以前都有什么没看过",
+              "signal": "wanderer"
+            }
+          ],
+          "design_purpose": "回顾当时帮助玩家理解或投入的具体画面。",
+          "interpretation_boundary": "只问玩家注意的地方，不把固定移动当成可选路线。"
+        },
+        {
+          "id": "RENTOPC10.ALT2",
+          "scene": "为什么后来一直用一个角度",
+          "text": "几盘打下来，你总会回到某个棋盘视角。想一想，你更看重哪个理由？",
+          "question_type": "experience_reflection",
+          "source_ids": [
+            "RENTO_CAMERA",
+            "RENTO_PAWNS"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "这个角度看棋盘立体，棋子的动作也有意思",
+              "signal": "style_director"
+            },
+            {
+              "id": "B",
+              "label": "这个角度顺着就能找到格名和棋子",
+              "signal": "navigation_information_review"
+            }
+          ],
+          "design_purpose": "回顾当时帮助玩家理解或投入的具体画面。",
+          "interpretation_boundary": "可选择任意实际用过的游戏镜头。"
+        }
+      ]
+    },
+    {
+      "id": "RENTOPC11",
+      "number": 11,
+      "scene": "下一盘试什么",
+      "variants": [
+        {
+          "id": "RENTOPC11.V1",
+          "scene": "玩了一盘有策略牌的",
+          "text": "第一盘开了策略牌，你终于看明白一张牌会做什么。下一盘最吸引你的是？",
+          "question_type": "experience_reflection",
+          "source_ids": [
+            "RENTO_STRATEGY",
+            "RENTO_RULES",
+            "RENTO_STORE"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "还是开牌，想看看这回发到的牌在哪些格能用上",
+              "signal": "available_operation_trial"
+            },
+            {
+              "id": "B",
+              "label": "先不开牌，想专心认清普通走格的节奏",
+              "signal": "cozy_resident"
+            }
+          ],
+          "design_purpose": "回顾是复用所学还是有意试一项游戏变化。",
+          "interpretation_boundary": "开牌后以新局发到的牌为准，选项不承诺手牌不变。"
+        },
+        {
+          "id": "RENTOPC11.ALT1",
+          "scene": "想再换个位置观察",
+          "text": "你刚习惯了普通棋盘的格子。再点开局时，什么更能让你玩下去？",
+          "question_type": "experience_reflection",
+          "source_ids": [
+            "RENTO_BIG",
+            "RENTO_STORE",
+            "RENTO_RULES"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "选 BIG，想重新认一张配色不同的棋盘",
+              "signal": "wanderer"
+            },
+            {
+              "id": "B",
+              "label": "选原棋盘，想看同一排格子这次怎样被走到",
+              "signal": "cozy_resident"
+            }
+          ],
+          "design_purpose": "回顾是复用所学还是有意试一项游戏变化。",
+          "interpretation_boundary": "普通与 BIG 当前都可选择。"
+        },
+        {
+          "id": "RENTOPC11.ALT2",
+          "scene": "全桌觉得一项设置挺有意思",
+          "text": "你们试过一局掷前先选骰的棋局。再开局时，你更想保留什么？",
+          "question_type": "experience_reflection",
+          "source_ids": [
+            "RENTO_DICE",
+            "RENTO_STORE",
+            "RENTO_RULES"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "保留开关，想继续用掷前选择界面",
+              "signal": "try_available_setup"
+            },
+            {
+              "id": "B",
+              "label": "关掉它，想把注意力留给棋子怎么走",
+              "signal": "navigation_information_review"
+            }
+          ],
+          "design_purpose": "回顾是复用所学还是有意试一项游戏变化。",
+          "interpretation_boundary": "只比较界面是否保留，不评价任何骰子的结果。"
+        }
+      ]
+    },
+    {
+      "id": "RENTOPC12",
+      "number": 12,
+      "scene": "最想留下的棋桌记忆",
+      "variants": [
+        {
+          "id": "RENTOPC12.V1",
+          "scene": "一台电脑前的几个人",
+          "text": "想起一场同机轮流玩的 Rento。什么最让你还想约原来的人再开一局？",
+          "question_type": "experience_reflection",
+          "source_ids": [
+            "RENTO_STORE",
+            "RENTO_PAWNS",
+            "RENTO_RULES"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "大家对着同一张棋盘，已经各自认得常用棋子",
+              "signal": "cozy_resident"
+            },
+            {
+              "id": "B",
+              "label": "轮到谁就换谁，大家当场能接上话",
+              "signal": "social_spark"
+            }
+          ],
+          "design_purpose": "从实际发生过的桌游经历辨认重复游玩的动机。",
+          "interpretation_boundary": "只请玩家回顾体验，不推断现实关系。"
+        },
+        {
+          "id": "RENTOPC12.ALT1",
+          "scene": "昨天那盘还存在",
+          "text": "昨天留了一盘单人存档。今天打开游戏，你更想接着玩那盘，还是另开一盘？",
+          "question_type": "experience_reflection",
+          "source_ids": [
+            "RENTO_STORE",
+            "RENTO_SAVE",
+            "RENTO_PAWNS"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "读昨天的存档，想接着走完已经开头的那一盘",
+              "signal": "cozy_resident"
+            },
+            {
+              "id": "B",
+              "label": "另开一盘，换个没怎么用过的棋子看它怎么动",
+              "signal": "style_director"
+            }
+          ],
+          "design_purpose": "从实际发生过的桌游经历辨认重复游玩的动机。",
+          "interpretation_boundary": "已经保存过单人棋局，且有另一个棋子可选。"
+        },
+        {
+          "id": "RENTOPC12.ALT2",
+          "scene": "房间再开一回",
+          "text": "想起玩过的局域网桌。现在要照样再开一桌，你最想复刻的是哪部分？",
+          "question_type": "experience_reflection",
+          "source_ids": [
+            "RENTO_LAN",
+            "RENTO_STORE",
+            "RENTO_PAWNS"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "还是那几位一起玩，房间其他设置交给大家再定",
+              "signal": "social_spark"
+            },
+            {
+              "id": "B",
+              "label": "用原来的棋盘和外观，进局就找得着棋子",
+              "signal": "navigation_information_review"
+            }
+          ],
+          "design_purpose": "从实际发生过的桌游经历辨认重复游玩的动机。",
+          "interpretation_boundary": "条件是回顾已玩的局域网房。"
+        }
+      ]
+    }
+  ],
+  "version": "0.5.0+5033205e79db"
+}

@@ -1,0 +1,1063 @@
+{
+  "id": "f124pc",
+  "title": "F1 24（体育）",
+  "game_ids": [
+    "steam-2488620"
+  ],
+  "scope": "Steam App 2488620《F1 24》PC 标准本体，车手生涯、我的车队、练习和计时，双人生涯按实际体验作答。",
+  "author_review": "edition_verified_official_mechanics_checked_and_copy_reviewed",
+  "player_trial": "not_performed",
+  "status": "released_exploratory",
+  "editorial_notes": [
+    "重点涵盖 F1 24 的认识度、经纪人会面、专家关系、动态目标、研发和可用辅助。游戏内选项均按题面已出现为前提。",
+    "个人和双人无需拆成两条问卷。没体验合作、我的车队和特定生涯功能时，可换到已核实的其他本体情境。",
+    "12 道专属主问题，每道有两次换题。4 道跨游戏题，最多补问 2 道。"
+  ],
+  "modes": [
+    {
+      "id": "default",
+      "label": "PC 标准本体 · 生涯与赛道体验",
+      "initial_variants": {}
+    }
+  ],
+  "slots": [
+    {
+      "id": "F124PC01",
+      "number": 1,
+      "scene": "开哪份生涯",
+      "variants": [
+        {
+          "id": "F124PC01.V1",
+          "scene": "现役还是自建",
+          "text": "车手生涯的开档菜单里，能选现役车手，也能自建车手。第一份档开哪个？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "F124_STORE",
+            "F124_DEEP",
+            "F124_CAREER",
+            "F124_MYTEAM"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "选现役车手，想扮成他跑出一条自己的赛季线",
+              "signal": "role_player"
+            },
+            {
+              "id": "B",
+              "label": "建一个新车手，想从这份起点评价一路养上去",
+              "signal": "growth_keeper"
+            }
+          ],
+          "design_purpose": "在现役车手、自建角色和短场景之间选择游戏开局。",
+          "interpretation_boundary": "仅用本体现役车手和自建角色。游戏结果并非现实复刻。"
+        },
+        {
+          "id": "F124PC01.ALT1",
+          "scene": "每周只有一小段时间",
+          "text": "你只有时间玩几个短场景，菜单里却有一份想长玩的车手生涯。先开哪边？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "F124_DEEP",
+            "F124_RELEASE"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "开长档，先跑第一站，以后继续看这名车手怎么走",
+              "signal": "story_keeper"
+            },
+            {
+              "id": "B",
+              "label": "挑一项已经能进的挑战生涯，今天先完成它",
+              "signal": "stated_objective_progress"
+            }
+          ],
+          "design_purpose": "在现役车手、自建角色和短场景之间选择游戏开局。",
+          "interpretation_boundary": "挑战项目以游戏当时能进入为前提，长档可以分次玩。"
+        },
+        {
+          "id": "F124PC01.ALT2",
+          "scene": "从低级别开还是直接去熟悉的队",
+          "text": "建档时有 F2 起点，也有你常用的 F1 车队。你准备从哪边开始？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "F124_DEEP",
+            "F124_CAREER",
+            "F124_STORE"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "先跑 F2，想看车手这一路怎么成长",
+              "signal": "growth_keeper"
+            },
+            {
+              "id": "B",
+              "label": "直接进熟悉的 F1 车队，按自己想扮演的角色开赛季",
+              "signal": "role_player"
+            }
+          ],
+          "design_purpose": "在现役车手、自建角色和短场景之间选择游戏开局。",
+          "interpretation_boundary": "可选起点按当前建档菜单。没有预设晋升或签约结果。"
+        }
+      ]
+    },
+    {
+      "id": "F124PC02",
+      "number": 2,
+      "scene": "合同目标与认识度",
+      "variants": [
+        {
+          "id": "F124PC02.V1",
+          "scene": "动态目标滑出来",
+          "text": "车手生涯正赛里，游戏弹出一个动态目标。你自己还想守住赛季积分计划。这一站先盯哪件？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "F124_OSD",
+            "F124_ACCESS",
+            "F124_DEEP"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "先完成自己打算拿到的这一站成绩，再回来看任务",
+              "signal": "score_goal_attempt"
+            },
+            {
+              "id": "B",
+              "label": "先看动态目标的条件，按面板要求试着做完",
+              "signal": "stated_objective_progress"
+            }
+          ],
+          "design_purpose": "选择盯一站的任务还是一整季的车手进展。",
+          "interpretation_boundary": "只采用本局出现的界面目标。题面不讨论赛道动作。"
+        },
+        {
+          "id": "F124PC02.ALT1",
+          "scene": "给赛季定哪个总体评分",
+          "text": "合约界面能定车手评分目标。一个离现在很近，另一个更高。你想把哪项写进这季计划？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "F124_GOALS",
+            "F124_CAREER",
+            "F124_DEEP"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "先定近一点的，想看这名车手能不能稳定往上走",
+              "signal": "growth_keeper"
+            },
+            {
+              "id": "B",
+              "label": "选更高的目标，实际试一次自己能追到哪里",
+              "signal": "score_goal_attempt"
+            }
+          ],
+          "design_purpose": "选择盯一站的任务还是一整季的车手进展。",
+          "interpretation_boundary": "两档目标均为题面可选项。分差和值不要求固定。"
+        },
+        {
+          "id": "F124PC02.ALT2",
+          "scene": "赛后两处数字都更新了",
+          "text": "一站结束，车手评分和车队认识度都变了。你打算先翻哪一块？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "F124_MYTEAM",
+            "F124_CAREER",
+            "F124_DEEP"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "看车队认识度和下个目标，核对这份合同做到哪一步",
+              "signal": "quest_progress_review"
+            },
+            {
+              "id": "B",
+              "label": "看评分分项，弄清这次主要是哪一项变了",
+              "signal": "puzzle_breaker"
+            }
+          ],
+          "design_purpose": "选择盯一站的任务还是一整季的车手进展。",
+          "interpretation_boundary": "只比较结算后的游戏内容，不预设变化原因。"
+        }
+      ]
+    },
+    {
+      "id": "F124PC03",
+      "number": 3,
+      "scene": "秘密会面与续约",
+      "variants": [
+        {
+          "id": "F124PC03.V1",
+          "scene": "经纪人送来会面通知",
+          "text": "赛季还没结束，经纪人带来一次秘密会面邀请。你在现队也还有目标在做。你怎么选？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "F124_DEEP",
+            "F124_CAREER",
+            "F124_GOALS"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "去会面，看看另一队会给什么样的下一季",
+              "signal": "wanderer"
+            },
+            {
+              "id": "B",
+              "label": "先不去，继续做这份档里留下的车队目标",
+              "signal": "self_selected_goal_progress"
+            }
+          ],
+          "design_purpose": "权衡现有关系、换队机会和比较条款。",
+          "interpretation_boundary": "只问明确已有邀请的车手生涯。不保证后面得到另一份合同。"
+        },
+        {
+          "id": "F124PC03.ALT1",
+          "scene": "两个合约摆在一起",
+          "text": "季末有两份可签的合同。一份来自熟悉的队，另一份是新队。你怎么定下一季？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "F124_DEEP",
+            "F124_PATCH",
+            "F124_CAREER"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "先对照条款和认识度预期，再决定签哪一份",
+              "signal": "management_status_review"
+            },
+            {
+              "id": "B",
+              "label": "选新队，想看这个车手换个环境会发生什么",
+              "signal": "story_keeper"
+            },
+            {
+              "id": "C",
+              "label": "留队，把自己已经在做的车手计划接下去",
+              "signal": "growth_keeper"
+            }
+          ],
+          "design_purpose": "权衡现有关系、换队机会和比较条款。",
+          "interpretation_boundary": "系统已显示两份可签合同。没有固定认识度变化。"
+        },
+        {
+          "id": "F124PC03.ALT2",
+          "scene": "续一年还是多留几年",
+          "text": "车手生涯里，同一支车队给了你可选的合约年限。短签或长签，你倾向哪一项？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "F124_GOALS",
+            "F124_DEEP",
+            "F124_CAREER"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "短签，把下一季当成看看其他机会的一年",
+              "signal": "wanderer"
+            },
+            {
+              "id": "B",
+              "label": "长签，想在这一队慢慢做完车手成长计划",
+              "signal": "growth_keeper"
+            }
+          ],
+          "design_purpose": "权衡现有关系、换队机会和比较条款。",
+          "interpretation_boundary": "只适用界面已提供这两种年限的存档。"
+        }
+      ]
+    },
+    {
+      "id": "F124PC04",
+      "number": 4,
+      "scene": "研发先点哪里",
+      "variants": [
+        {
+          "id": "F124PC04.V1",
+          "scene": "新资源只够先做一件事",
+          "text": "车手生涯的研发页刚到账一笔点数。集中投一个部门和先补两个入门项目都够。你怎么花？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "F124_DEEP",
+            "F124_CAREER"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "先补两个部门，给接下来几站留两条可继续的路",
+              "signal": "systems_builder"
+            },
+            {
+              "id": "B",
+              "label": "集中到一个想试的方向，看看那条研发线能做到什么样",
+              "signal": "build_alchemist"
+            }
+          ],
+          "design_purpose": "把资源投入一个方向、多个部门或等待可选项目。",
+          "interpretation_boundary": "两个投入方案均已显示可开。没有固定研发成功率或圈速收益。"
+        },
+        {
+          "id": "F124PC04.ALT1",
+          "scene": "现有项目还是留点数",
+          "text": "研发页有一个买得起的小项目，也有一个你惦记很久、现在还差点数的项目。先做哪个？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "F124_DEEP",
+            "F124_CAREER",
+            "F124_MYTEAM"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "开能买的小项，把眼下已经开放的提升用起来",
+              "signal": "purchase_available_upgrade"
+            },
+            {
+              "id": "B",
+              "label": "先存点数，想把那条自己挑的研发方向做出来",
+              "signal": "self_selected_goal_progress"
+            }
+          ],
+          "design_purpose": "把资源投入一个方向、多个部门或等待可选项目。",
+          "interpretation_boundary": "资源只在游戏内使用。不预设之后拿到多少点数。"
+        },
+        {
+          "id": "F124PC04.ALT2",
+          "scene": "两个升级都能开始",
+          "text": "研发树里，已经开放的两个项目都买得起。你只想先排一个。你怎么选？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "F124_DEEP",
+            "F124_CAREER",
+            "F124_MYTEAM"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "选和这辆游戏赛车现有配置搭得上的项目，围绕一套做",
+              "signal": "build_alchemist"
+            },
+            {
+              "id": "B",
+              "label": "先对比说明、点数和预计完成时间，再决定",
+              "signal": "management_status_review"
+            }
+          ],
+          "design_purpose": "把资源投入一个方向、多个部门或等待可选项目。",
+          "interpretation_boundary": "以存档已显示的项目和信息为准，不提供赛车实际调校。"
+        }
+      ]
+    },
+    {
+      "id": "F124PC05",
+      "number": 5,
+      "scene": "专家目标和特权",
+      "variants": [
+        {
+          "id": "F124PC05.V1",
+          "scene": "同周两个专家目标",
+          "text": "车手生涯同一周末，两个专家目标都能做，你只想专门追一个。怎么挑？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "F124_GOALS",
+            "F124_DEEP",
+            "F124_OSD"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "选经常合作的专家那项，想把关系继续往上做",
+              "signal": "growth_keeper"
+            },
+            {
+              "id": "B",
+              "label": "选离完成更近的那个，先处理掉一项眼前的目标",
+              "signal": "stated_objective_progress"
+            }
+          ],
+          "design_purpose": "在已有专家关系、赛周任务和普通目标间分配游戏投入。",
+          "interpretation_boundary": "两个专家目标都是该存档实际显示的项目。"
+        },
+        {
+          "id": "F124PC05.ALT1",
+          "scene": "刚看到专家给的特权",
+          "text": "赛周结束后，专家页出现一项新特权。你先试这项，还是先去看其他专家的目标？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "F124_GOALS",
+            "F124_DEEP"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "先去另一位专家那边，看看还有什么没接触过的目标",
+              "signal": "wanderer"
+            },
+            {
+              "id": "B",
+              "label": "先看新特权的内容，再决定下周是否要用它",
+              "signal": "game_reference_first"
+            }
+          ],
+          "design_purpose": "在已有专家关系、赛周任务和普通目标间分配游戏投入。",
+          "interpretation_boundary": "只确认查看菜单，不保证特权可与哪些目标组合。"
+        },
+        {
+          "id": "F124PC05.ALT2",
+          "scene": "不看专家页也能选的任务",
+          "text": "生涯主界面上，下一站有一个短任务，赛季目标页也还有一项在做。你先给哪个留时间？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "F124_CAREER",
+            "F124_DEEP",
+            "F124_ACCESS"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "先处理下一站写明的小任务",
+              "signal": "stated_objective_progress"
+            },
+            {
+              "id": "B",
+              "label": "先翻长线目标，照原来想完成的一整季计划走",
+              "signal": "self_selected_goal_progress"
+            }
+          ],
+          "design_purpose": "在已有专家关系、赛周任务和普通目标间分配游戏投入。",
+          "interpretation_boundary": "这道替换只需要玩过本体生涯目标，不依赖专家关系进度。"
+        }
+      ]
+    },
+    {
+      "id": "F124PC06",
+      "number": 6,
+      "scene": "练习周末怎么用",
+      "variants": [
+        {
+          "id": "F124PC06.V1",
+          "scene": "练习页开哪个入口",
+          "text": "比赛周末的练习页能进完整练习，也能用快速练习。你今天只想占用一个练习段。选哪个？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "F124_PATCH",
+            "F124_GOALS",
+            "F124_ACCESS"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "用快速练习，早点推进到后面的场次",
+              "signal": "self_selected_goal_progress"
+            },
+            {
+              "id": "B",
+              "label": "进完整练习，亲自试一个界面已列的项目",
+              "signal": "available_operation_trial"
+            }
+          ],
+          "design_purpose": "在练习清单、快速练习和个人重复尝试之间选择。",
+          "interpretation_boundary": "题面只取同时有两个入口的游戏场景。"
+        },
+        {
+          "id": "F124PC06.ALT1",
+          "scene": "一个做过，一个还没碰",
+          "text": "练习计划里，有一项上回只做了一次，还有一项从没试过。你先开哪项？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "F124_PATCH",
+            "F124_ACCESS",
+            "F124_DEEP"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "回第一项，把同一个游戏练习反复跑熟",
+              "signal": "practice_seeker"
+            },
+            {
+              "id": "B",
+              "label": "先试没碰过的项目，看看游戏会给什么目标",
+              "signal": "wanderer"
+            }
+          ],
+          "design_purpose": "在练习清单、快速练习和个人重复尝试之间选择。",
+          "interpretation_boundary": "两项均显示可选择，不提供真实比赛驾车方法。"
+        },
+        {
+          "id": "F124PC06.ALT2",
+          "scene": "没人催你开下一节",
+          "text": "练习项目结算出来了，还能再进一节。你是先回看，还是立刻再试？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "F124_PATCH",
+            "F124_ACCESS",
+            "F124_GOALS"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "直接重复同一个项目，想比较练习几回后的变化",
+              "signal": "practice_seeker"
+            },
+            {
+              "id": "B",
+              "label": "先翻项目反馈，弄清自己在哪一项没做完",
+              "signal": "quest_progress_review"
+            }
+          ],
+          "design_purpose": "在练习清单、快速练习和个人重复尝试之间选择。",
+          "interpretation_boundary": "题面假定同一项目仍有重试入口。"
+        }
+      ]
+    },
+    {
+      "id": "F124PC07",
+      "number": 7,
+      "scene": "比赛界面设置",
+      "variants": [
+        {
+          "id": "F124PC07.V1",
+          "scene": "目标栏和全图只能先改一项",
+          "text": "比赛界面上，目标栏有时不在眼前，小地图也看不全。设置能调。你先改什么？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "F124_ACCESS",
+            "F124_OSD"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "让目标栏一直显示，下次能随时看任务",
+              "signal": "available_operation_trial"
+            },
+            {
+              "id": "B",
+              "label": "把小地图改成全赛道图，想多看点全局位置",
+              "signal": "available_operation_trial"
+            }
+          ],
+          "design_purpose": "调整 HUD、游戏难度或声音时选择先处理的一项。",
+          "interpretation_boundary": "两个选项均为游戏设置，不推导真实比赛策略。"
+        },
+        {
+          "id": "F124PC07.ALT1",
+          "scene": "先改对手还是改自己的辅助",
+          "text": "下一场单人比赛开赛前，AI 难度和辅助预设都能改。你想先动哪一项？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "F124_ACCESS"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "先换辅助预设，亲自试一下另一套游戏操作感",
+              "signal": "try_available_setup"
+            },
+            {
+              "id": "B",
+              "label": "只改 AI，看看同样的游戏设定下差距会怎样",
+              "signal": "puzzle_breaker"
+            }
+          ],
+          "design_purpose": "调整 HUD、游戏难度或声音时选择先处理的一项。",
+          "interpretation_boundary": "只用该场游戏模式允许设置的范围。题面不规定要改到哪个档。"
+        },
+        {
+          "id": "F124PC07.ALT2",
+          "scene": "耳边的声音挤在一起",
+          "text": "比赛时你想听清游戏里工程师讲话。音频页能改独立音量，也能开启工程师讲话时压低其他声音。先试哪种？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "F124_ACCESS"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "先调语音和其他声音的相对音量",
+              "signal": "available_operation_trial"
+            },
+            {
+              "id": "B",
+              "label": "开启自动压低其他声音，看看讲话时清不清楚",
+              "signal": "available_operation_trial"
+            }
+          ],
+          "design_purpose": "调整 HUD、游戏难度或声音时选择先处理的一项。",
+          "interpretation_boundary": "只使用音量菜单。效果包含个人设备与感受差异。"
+        }
+      ]
+    },
+    {
+      "id": "F124PC08",
+      "number": 8,
+      "scene": "闪回、存档与继续",
+      "variants": [
+        {
+          "id": "F124PC08.V1",
+          "scene": "回放里有刚才那段",
+          "text": "这一局单人允许闪回。你在回放里看到了刚才那段，成绩已经受影响。现在怎么选？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "F124_ACCESS",
+            "F124_OSD"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "接受现在的进度，把这段结果当成这站经历的一部分",
+              "signal": "accept_story_outcome"
+            },
+            {
+              "id": "B",
+              "label": "用闪回重试那一段，看看能不能做得更顺",
+              "signal": "available_operation_trial"
+            }
+          ],
+          "design_purpose": "用本体已有的回退和保存功能决定这一次怎么接。",
+          "interpretation_boundary": "仅限题面允许由回放回到某一点的游戏模式。"
+        },
+        {
+          "id": "F124PC08.ALT1",
+          "scene": "这一站要先停一会",
+          "text": "单人生涯玩到中间，你暂时得走。这场能中途保存。下回你从哪儿接？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "F124_ACCESS",
+            "F124_STORE"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "存下来，下次从现在的位置接着跑完这站",
+              "signal": "self_selected_goal_progress"
+            },
+            {
+              "id": "B",
+              "label": "下次从场次入口另开，想把整个过程再练一遍",
+              "signal": "practice_seeker"
+            }
+          ],
+          "design_purpose": "用本体已有的回退和保存功能决定这一次怎么接。",
+          "interpretation_boundary": "只在支持中途保存的场次回答。另开取决于菜单，不要求删除存档。"
+        },
+        {
+          "id": "F124PC08.ALT2",
+          "scene": "回放能继续看或直接回比赛",
+          "text": "游戏的即时回放停在刚才那一段，能继续看，也能回到原来的比赛。你先做什么？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "F124_ACCESS"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "回到比赛接着玩，这次更想把这一站收尾",
+              "signal": "self_selected_goal_progress"
+            },
+            {
+              "id": "B",
+              "label": "再看一遍画面，想弄清成绩是从哪里掉的",
+              "signal": "puzzle_breaker"
+            }
+          ],
+          "design_purpose": "用本体已有的回退和保存功能决定这一次怎么接。",
+          "interpretation_boundary": "这道替换不要求使用闪回，只用题面已打开的回放。"
+        }
+      ]
+    },
+    {
+      "id": "F124PC09",
+      "number": 9,
+      "scene": "赛道与计时赛",
+      "variants": [
+        {
+          "id": "F124PC09.V1",
+          "scene": "银石的个人一圈",
+          "text": "回想你刷过的银石计时赛。结束时已经有一圈有效时间。什么最容易让你再开？",
+          "question_type": "experience_reflection",
+          "source_ids": [
+            "F124_RELEASE",
+            "F124_TIMES",
+            "F124_ACCESS"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "想试同一赛道另一套游戏设置，看看两次差在哪",
+              "signal": "puzzle_breaker"
+            },
+            {
+              "id": "B",
+              "label": "想超过自己的纪录，实际再跑几圈试一次",
+              "signal": "score_goal_attempt"
+            },
+            {
+              "id": "C",
+              "label": "想重复同一个游戏练习，把整圈玩得更连贯",
+              "signal": "practice_seeker"
+            }
+          ],
+          "design_purpose": "从银石、斯帕和任一已玩赛道回顾计时目标。",
+          "interpretation_boundary": "按自己看过的有效成绩和可用设置，不要求线上榜单。"
+        },
+        {
+          "id": "F124PC09.ALT1",
+          "scene": "从斯帕换到别的场地",
+          "text": "想起在斯帕留下成绩以后。下次打开计时赛，你更被哪个想法拉住？",
+          "question_type": "experience_reflection",
+          "source_ids": [
+            "F124_RELEASE",
+            "F124_TIMES",
+            "F124_STORE"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "换到自己没跑熟的赛道，想看看关卡是什么样",
+              "signal": "wanderer"
+            },
+            {
+              "id": "B",
+              "label": "留在斯帕，想把那圈的个人目标实际追一追",
+              "signal": "score_goal_attempt"
+            }
+          ],
+          "design_purpose": "从银石、斯帕和任一已玩赛道回顾计时目标。",
+          "interpretation_boundary": "这道题可以按已记录的游戏体验回答，不涉及现实赛道操作。"
+        },
+        {
+          "id": "F124PC09.ALT2",
+          "scene": "看到了本人的圈速",
+          "text": "回想你看到自己圈速的那次，计时赛榜单或排位结算都行。看到数字之后，你最愿意做什么？",
+          "question_type": "experience_reflection",
+          "source_ids": [
+            "F124_TIMES",
+            "F124_STORE",
+            "F124_MYTEAM"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "给自己挑一个相邻的时间作目标，再试几圈",
+              "signal": "score_goal_attempt"
+            },
+            {
+              "id": "B",
+              "label": "先记下当时这条赛道和自己的有效圈时间，留份记录",
+              "signal": "game_recording"
+            }
+          ],
+          "design_purpose": "从银石、斯帕和任一已玩赛道回顾计时目标。",
+          "interpretation_boundary": "计时赛与排位均按玩家确实看到的圈速作答，不假设排行榜始终在线。"
+        }
+      ]
+    },
+    {
+      "id": "F124PC10",
+      "number": 10,
+      "scene": "我的车队",
+      "variants": [
+        {
+          "id": "F124PC10.V1",
+          "scene": "车手市场有两个合适人选",
+          "text": "回想你在我的车队里挑队友。市场有两名报价都付得起的人。你当时最在意哪一项？",
+          "question_type": "experience_reflection",
+          "source_ids": [
+            "F124_MYTEAM",
+            "F124_PATCH"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "想挑能和队里原有计划配合的车手，一起建长期阵容",
+              "signal": "systems_builder"
+            },
+            {
+              "id": "B",
+              "label": "想签一个自己愿意养几季的年轻人，后面看成长",
+              "signal": "growth_keeper"
+            },
+            {
+              "id": "C",
+              "label": "先比较两人的游戏评分分项和报价，再做决定",
+              "signal": "compare_management_options"
+            }
+          ],
+          "design_purpose": "回顾本体 My Team 的队友、研发和经营投入。",
+          "interpretation_boundary": "模式为 F1 24 我的车队。候选和资金以当时菜单为准。"
+        },
+        {
+          "id": "F124PC10.ALT1",
+          "scene": "自己建队第一笔研发",
+          "text": "想起自己建车队后第一次在研发页分点数。比起跑完一站，哪件事更让你想接着进这个档？",
+          "question_type": "experience_reflection",
+          "source_ids": [
+            "F124_MYTEAM",
+            "F124_GOALS",
+            "F124_DEEP"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "想把部门间的研发安排接起来，看看一季后车队怎样",
+              "signal": "systems_builder"
+            },
+            {
+              "id": "B",
+              "label": "想把眼下这辆赛车配成一套自己喜欢的游戏配置",
+              "signal": "build_alchemist"
+            }
+          ],
+          "design_purpose": "回顾本体 My Team 的队友、研发和经营投入。",
+          "interpretation_boundary": "只回想游戏研发与管理安排，不提供真实赛车配置。"
+        },
+        {
+          "id": "F124PC10.ALT2",
+          "scene": "只玩车手也有进展",
+          "text": "想想一份你玩过的普通车手生涯。一站结束后，是成绩还是角色的下一季更让你挂念？",
+          "question_type": "experience_reflection",
+          "source_ids": [
+            "F124_DEEP",
+            "F124_CAREER"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "下一季，想看看这个车手在队里接下来会怎样",
+              "signal": "story_keeper"
+            },
+            {
+              "id": "B",
+              "label": "成绩，想在下一站再实际试一个自己定的目标",
+              "signal": "score_goal_attempt"
+            }
+          ],
+          "design_purpose": "回顾本体 My Team 的队友、研发和经营投入。",
+          "interpretation_boundary": "未玩过我的车队时可换到这题，只需普通车手生涯。"
+        }
+      ]
+    },
+    {
+      "id": "F124PC11",
+      "number": 11,
+      "scene": "和朋友跑一份生涯",
+      "variants": [
+        {
+          "id": "F124PC11.V1",
+          "scene": "双人生涯同队或分开",
+          "text": "你和朋友以前开过双人生涯。如果再开一份，你更想同队还是分开？",
+          "question_type": "experience_reflection",
+          "source_ids": [
+            "F124_DEEP",
+            "F124_RELEASE",
+            "F124_GOALS"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "同队，想跟朋友一起商量要追的车队成绩",
+              "signal": "social_spark"
+            },
+            {
+              "id": "B",
+              "label": "分开，想和朋友在不同队比一季的成绩",
+              "signal": "rank_worker"
+            }
+          ],
+          "design_purpose": "回想合作或对照两份成绩，再给单人体验留替换。",
+          "interpretation_boundary": "只采已有双人生涯体验。不要求加好友、开语音或当前联网。"
+        },
+        {
+          "id": "F124PC11.ALT1",
+          "scene": "联机周末回到下一站",
+          "text": "回想跟朋友跑完的一个双人生涯周末。开下一站前，哪件事你更想做？",
+          "question_type": "experience_reflection",
+          "source_ids": [
+            "F124_DEEP",
+            "F124_RELEASE",
+            "F124_PATCH"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "把自己两站间的游戏目标记下来，接着做一次对照",
+              "signal": "management_process_recording"
+            },
+            {
+              "id": "B",
+              "label": "跟朋友聊聊上一站的配合，先约好这站怎么玩",
+              "signal": "social_spark"
+            }
+          ],
+          "design_purpose": "回想合作或对照两份成绩，再给单人体验留替换。",
+          "interpretation_boundary": "只讨论游戏内共同体验。题面记录可以自行保存。"
+        },
+        {
+          "id": "F124PC11.ALT2",
+          "scene": "自己开过的短挑战",
+          "text": "想起你玩过的生涯短场景。没有搭档时，哪件事也会让你想再开一次？",
+          "question_type": "experience_reflection",
+          "source_ids": [
+            "F124_DEEP",
+            "F124_RELEASE",
+            "F124_ACCESS"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "想把场景给定的任务再完成一遍",
+              "signal": "stated_objective_progress"
+            },
+            {
+              "id": "B",
+              "label": "想超过上次成绩，自己再追一局",
+              "signal": "score_goal_attempt"
+            },
+            {
+              "id": "C",
+              "label": "想回到那段自己喜欢的游戏节奏，照熟悉的设定玩",
+              "signal": "cozy_resident"
+            }
+          ],
+          "design_purpose": "回想合作或对照两份成绩，再给单人体验留替换。",
+          "interpretation_boundary": "可用普通单人生涯里的短场次作答，不要求限时挑战仍开放。"
+        }
+      ]
+    },
+    {
+      "id": "F124PC12",
+      "number": 12,
+      "scene": "整个赛季留下什么",
+      "variants": [
+        {
+          "id": "F124PC12.V1",
+          "scene": "刚拿到一项车手成就",
+          "text": "想起车手生涯拿到一项成就的时候。出了结算页，你最想接着做什么？",
+          "question_type": "experience_reflection",
+          "source_ids": [
+            "F124_GOALS",
+            "F124_CAREER",
+            "F124_DEEP"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "把这项成就和在哪一站拿到的记下来",
+              "signal": "game_recording"
+            },
+            {
+              "id": "B",
+              "label": "打开成就清单，挑另一个还没完成的目标",
+              "signal": "quest_board"
+            },
+            {
+              "id": "C",
+              "label": "继续看看这名车手留在这支队之后的故事",
+              "signal": "story_keeper"
+            }
+          ],
+          "design_purpose": "回顾车手成就、对手关系和已有的游戏目标。",
+          "interpretation_boundary": "按实际已结算的成就答，不采用固定数量或阈值。"
+        },
+        {
+          "id": "F124PC12.ALT1",
+          "scene": "对手关系又升了一档",
+          "text": "回想一个生涯里总遇到的对手。游戏提示你们的对手关系有变化，你主要想接着看什么？",
+          "question_type": "experience_reflection",
+          "source_ids": [
+            "F124_GOALS",
+            "F124_DEEP",
+            "F124_CAREER"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "想看两个人下一站又遇到时，生涯会怎么写下去",
+              "signal": "story_keeper"
+            },
+            {
+              "id": "B",
+              "label": "想在后面几站亲自跟他比，追一个自己定的排名",
+              "signal": "rank_worker"
+            }
+          ],
+          "design_purpose": "回顾车手成就、对手关系和已有的游戏目标。",
+          "interpretation_boundary": "只用已有游戏对手关系，不预设现实关系或结果。"
+        },
+        {
+          "id": "F124PC12.ALT2",
+          "scene": "不是最快也愿意重跑",
+          "text": "想起一站你没有拿到最快圈，但后来还愿意再开一遍。为什么？",
+          "question_type": "experience_reflection",
+          "source_ids": [
+            "F124_ACCESS",
+            "F124_RELEASE",
+            "F124_DEEP"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "想重练自己记得不连贯的游戏片段，把整站玩熟",
+              "signal": "practice_seeker"
+            },
+            {
+              "id": "B",
+              "label": "想把以前没试过的界面或游戏设置带进去跑一回",
+              "signal": "play_inventor"
+            },
+            {
+              "id": "C",
+              "label": "想照当时那段节奏再玩一回，舒服就够了",
+              "signal": "cozy_resident"
+            }
+          ],
+          "design_purpose": "回顾车手成就、对手关系和已有的游戏目标。",
+          "interpretation_boundary": "只回想游戏体验和可用设置。不用真实比赛驾驶指导。"
+        }
+      ]
+    }
+  ],
+  "version": "0.5.0+b627af6cfd36"
+}

@@ -1,0 +1,3421 @@
+{
+  "packs": [
+    {
+      "id": "f123pc",
+      "title": "F1 23（竞速）",
+      "game_ids": [
+        "steam-2108330"
+      ],
+      "scope": "Steam App 2108330《F1 23》PC 标准本体，按剧情、F1 World 与单人赛道模式实际体验作答。",
+      "author_review": "edition_verified_official_mechanics_checked_and_copy_reviewed",
+      "player_trial": "not_performed",
+      "status": "released_exploratory",
+      "editorial_notes": [
+        "使用该年度的 Braking Point 2、F1 World 与 35% 赛长等机制，仅限电子游戏决策。",
+        "12 道专属题、4 道跨游戏题、最多 2 道补问。主问题各有两次换题。"
+      ],
+      "modes": [
+        {
+          "id": "default",
+          "label": "F1 23 · PC 标准本体",
+          "initial_variants": {}
+        }
+      ],
+      "slots": [
+        {
+          "id": "F123PC01",
+          "number": 1,
+          "scene": "剧情还是开自己的比赛",
+          "variants": [
+            {
+              "id": "F123PC01.V1",
+              "scene": "Konnersport 还有一章",
+              "text": "主菜单里，Konnersport 的故事还有下一章，大奖赛也能开。你只有半小时，先点哪边？",
+              "question_type": "situational_action",
+              "source_ids": [
+                "F123_STORE",
+                "F123_RELEASE",
+                "F123_STORY"
+              ],
+              "modes": [],
+              "options": [
+                {
+                  "id": "A",
+                  "label": "接着看剧情，想知道队友的关系怎么变",
+                  "signal": "story_keeper"
+                },
+                {
+                  "id": "B",
+                  "label": "开自选大奖赛，先完成自己挑的一站",
+                  "signal": "self_selected_goal_progress"
+                }
+              ],
+              "design_purpose": "在 Konnersport 的章节和自选赛程间选择。",
+              "interpretation_boundary": "只选当前本体中可开的入口。"
+            },
+            {
+              "id": "F123PC01.ALT1",
+              "scene": "开局有三档剧情难度",
+              "text": "刚开 Braking Point 2，菜单给了故事难度。你先用顺手的一档，还是换更难的试？",
+              "question_type": "situational_action",
+              "source_ids": [
+                "F123_ACCESS",
+                "F123_STORY"
+              ],
+              "modes": [],
+              "options": [
+                {
+                  "id": "A",
+                  "label": "试高一档，打算把游戏给的开场目标练熟",
+                  "signal": "practice_seeker"
+                },
+                {
+                  "id": "B",
+                  "label": "用顺手的一档，想连着把这段故事看下去",
+                  "signal": "story_keeper"
+                }
+              ],
+              "design_purpose": "在 Konnersport 的章节和自选赛程间选择。",
+              "interpretation_boundary": "只在开局菜单已给档位的情况。没有要求在章节中改变难度。"
+            },
+            {
+              "id": "F123PC01.ALT2",
+              "scene": "不接剧情也能开比赛",
+              "text": "你只有一小段空闲。游戏里能开单站大奖赛，也能直接开始计时赛。先点哪个？",
+              "question_type": "situational_action",
+              "source_ids": [
+                "F123_RELEASE",
+                "F123_WORLD"
+              ],
+              "modes": [],
+              "options": [
+                {
+                  "id": "A",
+                  "label": "开一站大奖赛，试着完成一项自己的比赛目标",
+                  "signal": "self_selected_goal_progress"
+                },
+                {
+                  "id": "B",
+                  "label": "进计时赛，专心刷自己的一个有效圈",
+                  "signal": "score_goal_attempt"
+                }
+              ],
+              "design_purpose": "在 Konnersport 的章节和自选赛程间选择。",
+              "interpretation_boundary": "此替换只用普通比赛入口，不要求有剧情进度。"
+            }
+          ]
+        },
+        {
+          "id": "F123PC02",
+          "number": 2,
+          "scene": "章内目标与额外内容",
+          "variants": [
+            {
+              "id": "F123PC02.V1",
+              "scene": "看着就能选的附加目标",
+              "text": "剧情一开场就列了主要目标，还给了额外目标。手上时间只想先顾一个。先盯哪项？",
+              "question_type": "situational_action",
+              "source_ids": [
+                "F123_RELEASE",
+                "F123_STORY"
+              ],
+              "modes": [],
+              "options": [
+                {
+                  "id": "A",
+                  "label": "想试一试额外目标，照面板列的条件做",
+                  "signal": "optional_objective"
+                },
+                {
+                  "id": "B",
+                  "label": "先照主要目标做，把下一段剧情接起来",
+                  "signal": "story_keeper"
+                }
+              ],
+              "design_purpose": "在当前任务、附加条件和剧情之间分配注意。",
+              "interpretation_boundary": "只用本章已经显示的两种任务，不默认都能完成。"
+            },
+            {
+              "id": "F123PC02.ALT1",
+              "scene": "新目标和剧情提示一起出现",
+              "text": "章节给了一个没见过的目标，暂停页还有教程。你会先读一下，还是直接试这段？",
+              "question_type": "situational_action",
+              "source_ids": [
+                "F123_ACCESS",
+                "F123_STORY",
+                "F123_RELEASE"
+              ],
+              "modes": [],
+              "options": [
+                {
+                  "id": "A",
+                  "label": "先翻暂停页教程，弄懂这个界面提示再继续",
+                  "signal": "game_reference_first"
+                },
+                {
+                  "id": "B",
+                  "label": "直接按眼前的目标开始，给自己留一次试错",
+                  "signal": "available_operation_trial"
+                }
+              ],
+              "design_purpose": "在当前任务、附加条件和剧情之间分配注意。",
+              "interpretation_boundary": "只选择游戏教程和继续入口，不写实际车辆操作。"
+            },
+            {
+              "id": "F123PC02.ALT2",
+              "scene": "普通大奖赛设一项目标",
+              "text": "你准备开本体大奖赛，还没开始。想给这局定一件事。你先想的是成绩还是体验？",
+              "question_type": "situational_action",
+              "source_ids": [
+                "F123_RELEASE",
+                "F123_WORLD",
+                "F123_STORE"
+              ],
+              "modes": [],
+              "options": [
+                {
+                  "id": "A",
+                  "label": "选一条没玩过的赛道，先看看游戏把它做成什么样",
+                  "signal": "wanderer"
+                },
+                {
+                  "id": "B",
+                  "label": "给自己定一个名次目标，进这站实际追一回",
+                  "signal": "score_goal_attempt"
+                }
+              ],
+              "design_purpose": "在当前任务、附加条件和剧情之间分配注意。",
+              "interpretation_boundary": "普通大奖赛替代，不要求章节目标。"
+            }
+          ]
+        },
+        {
+          "id": "F123PC03",
+          "number": 3,
+          "scene": "F1 World 的系列赛",
+          "variants": [
+            {
+              "id": "F123PC03.V1",
+              "scene": "系列项目有主次目标",
+              "text": "F1 World 单人系列赛的两项都已开放，一项你熟，另一项有没试过的附加目标。先开哪项？",
+              "question_type": "situational_action",
+              "source_ids": [
+                "F123_WORLD",
+                "F123_RELEASE"
+              ],
+              "modes": [],
+              "options": [
+                {
+                  "id": "A",
+                  "label": "做熟的，把还没完成的主目标补上",
+                  "signal": "stated_objective_progress"
+                },
+                {
+                  "id": "B",
+                  "label": "进新的一项，专门试它列的附加目标",
+                  "signal": "optional_objective"
+                }
+              ],
+              "design_purpose": "在已开启的单人项目中选择下一项。",
+              "interpretation_boundary": "使用已开放系列项目。没有上线日期或活动依赖。"
+            },
+            {
+              "id": "F123PC03.ALT1",
+              "scene": "相近和更高的技术级别",
+              "text": "F1 World 有两项可以进，一项和你车的技术级别接近，另一项要求更高。你选哪个？",
+              "question_type": "situational_action",
+              "source_ids": [
+                "F123_WORLD",
+                "F123_STORY"
+              ],
+              "modes": [],
+              "options": [
+                {
+                  "id": "A",
+                  "label": "试高一级的那项，实际跑一局看看能达到自己的目标不",
+                  "signal": "score_goal_attempt"
+                },
+                {
+                  "id": "B",
+                  "label": "先开接近的一项，照游戏任务完成它",
+                  "signal": "stated_objective_progress"
+                }
+              ],
+              "design_purpose": "在已开启的单人项目中选择下一项。",
+              "interpretation_boundary": "以当时界面确实给出两个可进入项目为前提。"
+            },
+            {
+              "id": "F123PC03.ALT2",
+              "scene": "进熟场还是换一个赛道",
+              "text": "单人赛事菜单里，眼前有已经通关的赛道，也有你还没跑过的。今晚先开哪边？",
+              "question_type": "situational_action",
+              "source_ids": [
+                "F123_STORE",
+                "F123_RELEASE",
+                "F123_WORLD"
+              ],
+              "modes": [],
+              "options": [
+                {
+                  "id": "A",
+                  "label": "回熟场，按平时的节奏接着玩",
+                  "signal": "cozy_resident"
+                },
+                {
+                  "id": "B",
+                  "label": "去没跑过的，想先看看游戏里的赛道环境",
+                  "signal": "wanderer"
+                }
+              ],
+              "design_purpose": "在已开启的单人项目中选择下一项。",
+              "interpretation_boundary": "可用任一普通单人比赛，不要求进入 F1 World。"
+            }
+          ]
+        },
+        {
+          "id": "F123PC04",
+          "number": 4,
+          "scene": "装新件还是留旧搭配",
+          "variants": [
+            {
+              "id": "F123PC04.V1",
+              "scene": "装备给了数值不一样的两件",
+              "text": "F1 World 结算后拿到一件能装的新部件。它的技术级别更高，旧件和你现在的配置更搭。先用哪个？",
+              "question_type": "situational_action",
+              "source_ids": [
+                "F123_WORLD",
+                "F123_RELEASE",
+                "F123_STORY"
+              ],
+              "modes": [],
+              "options": [
+                {
+                  "id": "A",
+                  "label": "留旧件，把现在这套搭配再玩一场看看",
+                  "signal": "build_alchemist"
+                },
+                {
+                  "id": "B",
+                  "label": "装新件，先试一下这份升级",
+                  "signal": "try_available_setup"
+                }
+              ],
+              "design_purpose": "围绕 F1 World 车的部件和个人配置选择。",
+              "interpretation_boundary": "两件均在同一游戏装备栏并可装，不指定效果。"
+            },
+            {
+              "id": "F123PC04.ALT1",
+              "scene": "库存的备用件",
+              "text": "F1 World 有件备用零件已不用，也能拆成制作资源。你先拆，还是先留？",
+              "question_type": "situational_action",
+              "source_ids": [
+                "F123_WORLD",
+                "F123_STORY"
+              ],
+              "modes": [],
+              "options": [
+                {
+                  "id": "A",
+                  "label": "拆这件，把资源用去做自己想试的配置",
+                  "signal": "self_selected_goal_progress"
+                },
+                {
+                  "id": "B",
+                  "label": "先留着，打算下次换两套装备对比看看",
+                  "signal": "puzzle_breaker"
+                }
+              ],
+              "design_purpose": "围绕 F1 World 车的部件和个人配置选择。",
+              "interpretation_boundary": "只处理游戏已允许拆解的库存。题面不涉及真实付费。"
+            },
+            {
+              "id": "F123PC04.ALT2",
+              "scene": "只想要熟悉的游戏手感",
+              "text": "普通单人赛前，你能留上回用的辅助预设，也能换一套。哪种更想先试？",
+              "question_type": "situational_action",
+              "source_ids": [
+                "F123_ACCESS",
+                "F123_STORE"
+              ],
+              "modes": [],
+              "options": [
+                {
+                  "id": "A",
+                  "label": "换一套预设，想看同一赛道的手感怎样变",
+                  "signal": "try_available_setup"
+                },
+                {
+                  "id": "B",
+                  "label": "留旧的，想沿着熟悉的节奏开这一站",
+                  "signal": "cozy_resident"
+                }
+              ],
+              "design_purpose": "围绕 F1 World 车的部件和个人配置选择。",
+              "interpretation_boundary": "未玩 F1 World 可换。只改变游戏预设。"
+            }
+          ]
+        },
+        {
+          "id": "F123PC05",
+          "number": 5,
+          "scene": "目标与收藏册",
+          "variants": [
+            {
+              "id": "F123PC05.V1",
+              "scene": "目标页和收藏册",
+              "text": "你在 F1 World 领完一份已有奖励。现在能看目标页，也能看收藏册。先去哪儿？",
+              "question_type": "situational_action",
+              "source_ids": [
+                "F123_WORLD",
+                "F123_RELEASE"
+              ],
+              "modes": [],
+              "options": [
+                {
+                  "id": "A",
+                  "label": "先回目标页，挑另一个想在游戏里做完的目标",
+                  "signal": "quest_board"
+                },
+                {
+                  "id": "B",
+                  "label": "先开收藏册，看看一套贴纸还差哪几个",
+                  "signal": "collector"
+                }
+              ],
+              "design_purpose": "选择推进一个已知目标、查看奖励或者整理游戏收藏。",
+              "interpretation_boundary": "只用当前已显示的目标和数字贴纸，不设奖励次数。"
+            },
+            {
+              "id": "F123PC05.ALT1",
+              "scene": "新成员带来新的目标",
+              "text": "F1 World 的团队栏里，现有成员和新成员都可用，合同带来的游戏目标也不一样。你先放谁？",
+              "question_type": "situational_action",
+              "source_ids": [
+                "F123_WORLD",
+                "F123_STORY"
+              ],
+              "modes": [],
+              "options": [
+                {
+                  "id": "A",
+                  "label": "换新成员，想试一套没搭过的游戏配置",
+                  "signal": "build_alchemist"
+                },
+                {
+                  "id": "B",
+                  "label": "留原来的成员，把那条已经做了一半的目标接下去",
+                  "signal": "stated_objective_progress"
+                }
+              ],
+              "design_purpose": "选择推进一个已知目标、查看奖励或者整理游戏收藏。",
+              "interpretation_boundary": "按题面已装备和可选成员，合同目标实际可查看。"
+            },
+            {
+              "id": "F123PC05.ALT2",
+              "scene": "一张单人任务卡",
+              "text": "你翻到一张单人赛任务卡，正好是自己熟的地方。先按卡片的目标玩，还是换另一条路线？",
+              "question_type": "situational_action",
+              "source_ids": [
+                "F123_RELEASE",
+                "F123_WORLD",
+                "F123_STORE"
+              ],
+              "modes": [],
+              "options": [
+                {
+                  "id": "A",
+                  "label": "开同一条赛道，按现有任务尝试一局",
+                  "signal": "stated_objective_progress"
+                },
+                {
+                  "id": "B",
+                  "label": "换没去过的赛道，先熟悉这一站",
+                  "signal": "wanderer"
+                }
+              ],
+              "design_purpose": "选择推进一个已知目标、查看奖励或者整理游戏收藏。",
+              "interpretation_boundary": "允许普通单人玩法，无须在线领取。"
+            }
+          ]
+        },
+        {
+          "id": "F123PC06",
+          "number": 6,
+          "scene": "35% 赛程与规则菜单",
+          "variants": [
+            {
+              "id": "F123PC06.V1",
+              "scene": "赛长菜单里的 35%",
+              "text": "大奖赛设置里，35% 和更长的赛程都能选。今晚想只开一站。你用哪档？",
+              "question_type": "situational_action",
+              "source_ids": [
+                "F123_RELEASE",
+                "F123_ACCESS"
+              ],
+              "modes": [],
+              "options": [
+                {
+                  "id": "A",
+                  "label": "选长一点，想多待在一场游戏的节奏里",
+                  "signal": "cozy_resident"
+                },
+                {
+                  "id": "B",
+                  "label": "选 35%，想今天把这一站玩完",
+                  "signal": "self_selected_goal_progress"
+                }
+              ],
+              "design_purpose": "根据可用时间和玩法兴趣选择游戏比赛选项。",
+              "interpretation_boundary": "只适用菜单确实能选两档的比赛。"
+            },
+            {
+              "id": "F123PC06.ALT1",
+              "scene": "游戏红旗菜单",
+              "text": "这场单人赛允许开或关红旗规则。你以前没试过改这一项，这局怎么设？",
+              "question_type": "situational_action",
+              "source_ids": [
+                "F123_RELEASE",
+                "F123_ACCESS"
+              ],
+              "modes": [],
+              "options": [
+                {
+                  "id": "A",
+                  "label": "按平时的设置开局，用原来熟悉的节奏跑一场",
+                  "signal": "cozy_resident"
+                },
+                {
+                  "id": "B",
+                  "label": "改一次开关，进同一场景看看游戏里会有什么不同",
+                  "signal": "available_operation_trial"
+                }
+              ],
+              "design_purpose": "根据可用时间和玩法兴趣选择游戏比赛选项。",
+              "interpretation_boundary": "只改游戏菜单开关，不描述实际赛车规则或应急动作，也不保证触发。"
+            },
+            {
+              "id": "F123PC06.ALT2",
+              "scene": "先改比赛长短还是换掉赛道",
+              "text": "你决定再开上次那站。现在可以只改游戏赛程长度，也可以留原长度、换个场地。先动哪里？",
+              "question_type": "situational_action",
+              "source_ids": [
+                "F123_RELEASE",
+                "F123_WORLD"
+              ],
+              "modes": [],
+              "options": [
+                {
+                  "id": "A",
+                  "label": "留原来的距离，去一个自己还没玩过的场地",
+                  "signal": "wanderer"
+                },
+                {
+                  "id": "B",
+                  "label": "只改距离，看看同一场地的体验差多少",
+                  "signal": "puzzle_breaker"
+                }
+              ],
+              "design_purpose": "根据可用时间和玩法兴趣选择游戏比赛选项。",
+              "interpretation_boundary": "条件均取自游戏当前可设菜单。"
+            }
+          ]
+        },
+        {
+          "id": "F123PC07",
+          "number": 7,
+          "scene": "镜头和界面位置",
+          "variants": [
+            {
+              "id": "F123PC07.V1",
+              "scene": "HUD 和镜头挤在一起",
+              "text": "游戏画面上有一项信息挡住你想看的位置。你能移动这项 HUD，也能调视野。先动哪边？",
+              "question_type": "situational_action",
+              "source_ids": [
+                "F123_ACCESS"
+              ],
+              "modes": [],
+              "options": [
+                {
+                  "id": "A",
+                  "label": "挪 HUD，先把画面中的信息重新放好",
+                  "signal": "available_operation_trial"
+                },
+                {
+                  "id": "B",
+                  "label": "保持 HUD，改一档视野看看画面怎么变",
+                  "signal": "style_director"
+                }
+              ],
+              "design_purpose": "按游戏需要调整界面或保留熟悉画面。",
+              "interpretation_boundary": "只改游戏屏幕位置和镜头。"
+            },
+            {
+              "id": "F123PC07.ALT1",
+              "scene": "字幕和声音",
+              "text": "这次玩剧情，你想听清一些台词。独立音量可调，字幕也能开启。你先用哪项？",
+              "question_type": "situational_action",
+              "source_ids": [
+                "F123_ACCESS",
+                "F123_STORY"
+              ],
+              "modes": [],
+              "options": [
+                {
+                  "id": "A",
+                  "label": "先调台词和其他声音之间的音量差",
+                  "signal": "available_operation_trial"
+                },
+                {
+                  "id": "B",
+                  "label": "先开字幕，下次可以直接在画面里读",
+                  "signal": "available_operation_trial"
+                }
+              ],
+              "design_purpose": "按游戏需要调整界面或保留熟悉画面。",
+              "interpretation_boundary": "字幕和音量为已显示游戏选项，不要求特定设备。"
+            },
+            {
+              "id": "F123PC07.ALT2",
+              "scene": "设置筛选能换档",
+              "text": "设置页能选休闲、标准或专家一类的筛选。你玩熟一项，现在怎么开这局？",
+              "question_type": "situational_action",
+              "source_ids": [
+                "F123_ACCESS"
+              ],
+              "modes": [],
+              "options": [
+                {
+                  "id": "A",
+                  "label": "留原来熟悉的设置，直接开始今天的项目",
+                  "signal": "cozy_resident"
+                },
+                {
+                  "id": "B",
+                  "label": "换菜单筛选，看之前没接触过的设置项",
+                  "signal": "wanderer"
+                }
+              ],
+              "design_purpose": "按游戏需要调整界面或保留熟悉画面。",
+              "interpretation_boundary": "只问游戏菜单所列预设，不规定驾驶参数。"
+            }
+          ]
+        },
+        {
+          "id": "F123PC08",
+          "number": 8,
+          "scene": "本体赛道的选择",
+          "variants": [
+            {
+              "id": "F123PC08.V1",
+              "scene": "同晚选拉斯维加斯或卢赛尔",
+              "text": "你能在本体大赛菜单选拉斯维加斯或卡塔尔卢赛尔，两条都还没开过。今晚先在哪儿玩？",
+              "question_type": "situational_action",
+              "source_ids": [
+                "F123_RELEASE",
+                "F123_STORE"
+              ],
+              "modes": [],
+              "options": [
+                {
+                  "id": "A",
+                  "label": "开卢赛尔，先把陌生赛道的样子看一遍",
+                  "signal": "wanderer"
+                },
+                {
+                  "id": "B",
+                  "label": "开拉斯维加斯，想看看夜景在游戏里是什么样",
+                  "signal": "style_director"
+                }
+              ],
+              "design_purpose": "使用当年的游戏场地，而非后续年份或额外内容。",
+              "interpretation_boundary": "两个场地来自本体选单。只讨论模拟画面。"
+            },
+            {
+              "id": "F123PC08.ALT1",
+              "scene": "上海和波尔蒂芒",
+              "text": "大奖赛里，上海是你很熟的游戏赛道，波尔蒂芒还没认真玩过。只开一站，先选哪条？",
+              "question_type": "situational_action",
+              "source_ids": [
+                "F123_RELEASE",
+                "F123_STORE"
+              ],
+              "modes": [],
+              "options": [
+                {
+                  "id": "A",
+                  "label": "回上海，想按熟悉的节奏玩一场",
+                  "signal": "cozy_resident"
+                },
+                {
+                  "id": "B",
+                  "label": "开波尔蒂芒，去看自己没玩过的部分",
+                  "signal": "wanderer"
+                }
+              ],
+              "design_purpose": "使用当年的游戏场地，而非后续年份或额外内容。",
+              "interpretation_boundary": "两条均来自本体，熟悉度是本题情境。"
+            },
+            {
+              "id": "F123PC08.ALT2",
+              "scene": "游戏目前能重开熟悉的赛道",
+              "text": "任一条熟图都能重开。这次你还可以改个赛程或换一条没去过的线。你先试什么？",
+              "question_type": "situational_action",
+              "source_ids": [
+                "F123_RELEASE",
+                "F123_ACCESS"
+              ],
+              "modes": [],
+              "options": [
+                {
+                  "id": "A",
+                  "label": "开新赛道，想第一次进去看看场景",
+                  "signal": "wanderer"
+                },
+                {
+                  "id": "B",
+                  "label": "留熟图改赛程，看看同一地点的游戏节奏差多少",
+                  "signal": "puzzle_breaker"
+                }
+              ],
+              "design_purpose": "使用当年的游戏场地，而非后续年份或额外内容。",
+              "interpretation_boundary": "任一本体场地都适用。"
+            }
+          ]
+        },
+        {
+          "id": "F123PC09",
+          "number": 9,
+          "scene": "记得 Konnersport 哪段",
+          "variants": [
+            {
+              "id": "F123PC09.V1",
+              "scene": "两名对手后来成队友",
+              "text": "Aiden 和 Devon 变成 Konnersport 的队友。你玩到他们同队时，更想盯住哪件事？",
+              "question_type": "experience_reflection",
+              "source_ids": [
+                "F123_STORY",
+                "F123_RECAP",
+                "F123_RELEASE"
+              ],
+              "modes": [],
+              "options": [
+                {
+                  "id": "A",
+                  "label": "想完成本章节明确列出的游戏目标",
+                  "signal": "stated_objective_progress"
+                },
+                {
+                  "id": "B",
+                  "label": "想看看从对手变队友后，两个人的相处会怎么变",
+                  "signal": "story_keeper"
+                },
+                {
+                  "id": "C",
+                  "label": "想跟着自己当前扮演的角色玩，感受他的处境",
+                  "signal": "role_player"
+                }
+              ],
+              "design_purpose": "回顾具体剧情中的车手和队内关系。",
+              "interpretation_boundary": "不假定玩家可以任选角色或改变剧本。"
+            },
+            {
+              "id": "F123PC09.ALT1",
+              "scene": "Callie 要走向更大的舞台",
+              "text": "Callie Mayer 从 F2 走进 Konnersport 的故事。想起她那几段，你当时更想看什么？",
+              "question_type": "experience_reflection",
+              "source_ids": [
+                "F123_STORY",
+                "F123_RECAP",
+                "F123_RELEASE"
+              ],
+              "modes": [],
+              "options": [
+                {
+                  "id": "A",
+                  "label": "想站在她的位置想这段角色会怎么回应",
+                  "signal": "role_player"
+                },
+                {
+                  "id": "B",
+                  "label": "想追她接下来的经历，看看新车队怎么接纳她",
+                  "signal": "story_keeper"
+                }
+              ],
+              "design_purpose": "回顾具体剧情中的车手和队内关系。",
+              "interpretation_boundary": "用官方故事关系。没有设定玩家能改变剧情事件。"
+            },
+            {
+              "id": "F123PC09.ALT2",
+              "scene": "自己的生涯也有一条故事线",
+              "text": "想起你自己开过的普通车队生涯。玩过几站之后，是什么让你第二天还想回来？",
+              "question_type": "experience_reflection",
+              "source_ids": [
+                "F123_RELEASE",
+                "F123_STORE"
+              ],
+              "modes": [],
+              "options": [
+                {
+                  "id": "A",
+                  "label": "想看看自己捏的角色能不能在队里留下故事",
+                  "signal": "story_keeper"
+                },
+                {
+                  "id": "B",
+                  "label": "给自己设了一个成绩目标，想下次进游戏实际追一回",
+                  "signal": "score_goal_attempt"
+                }
+              ],
+              "design_purpose": "回顾具体剧情中的车手和队内关系。",
+              "interpretation_boundary": "此替换供没玩剧情模式的玩家，按已有存档体验。"
+            }
+          ]
+        },
+        {
+          "id": "F123PC10",
+          "number": 10,
+          "scene": "排位和计时的数字",
+          "variants": [
+            {
+              "id": "F123PC10.V1",
+              "scene": "同性能车辆的排位",
+              "text": "想想你曾玩过的 F1 World 排位。如果看到自己离组内下一个名次不远，你更想怎样？",
+              "question_type": "experience_reflection",
+              "source_ids": [
+                "F123_WORLD",
+                "F123_STORY"
+              ],
+              "modes": [],
+              "options": [
+                {
+                  "id": "A",
+                  "label": "到单人项目先重复练几回，再决定要不要继续排",
+                  "signal": "practice_seeker"
+                },
+                {
+                  "id": "B",
+                  "label": "接着跑几场，想实际竞争那个名次",
+                  "signal": "rank_worker"
+                }
+              ],
+              "design_purpose": "回顾个人纪录、排位和可测的比赛结果。",
+              "interpretation_boundary": "只问已玩过的排位，不保证服务和每周结算仍可用。"
+            },
+            {
+              "id": "F123PC10.ALT1",
+              "scene": "计时赛留下一圈",
+              "text": "回想计时赛有效圈出结果之后。你通常想再做什么？",
+              "question_type": "experience_reflection",
+              "source_ids": [
+                "F123_RELEASE",
+                "F123_WORLD"
+              ],
+              "modes": [],
+              "options": [
+                {
+                  "id": "A",
+                  "label": "选自己定的目标秒数，再进游戏试几圈",
+                  "signal": "score_goal_attempt"
+                },
+                {
+                  "id": "B",
+                  "label": "记下自己玩的场地和有效圈时间，给之后留对照",
+                  "signal": "game_recording"
+                },
+                {
+                  "id": "C",
+                  "label": "重复同一段游戏练习，把这一圈越跑越熟",
+                  "signal": "practice_seeker"
+                }
+              ],
+              "design_purpose": "回顾个人纪录、排位和可测的比赛结果。",
+              "interpretation_boundary": "只用游戏里的有效成绩，无在线榜要求。"
+            },
+            {
+              "id": "F123PC10.ALT2",
+              "scene": "普通大奖赛有过一份结果",
+              "text": "一场大奖赛结束了，你还记得那份游戏排名。什么最值得你以后打开同一站？",
+              "question_type": "experience_reflection",
+              "source_ids": [
+                "F123_RELEASE",
+                "F123_STORE"
+              ],
+              "modes": [],
+              "options": [
+                {
+                  "id": "A",
+                  "label": "想实际追到自己给这站定的名次",
+                  "signal": "score_goal_attempt"
+                },
+                {
+                  "id": "B",
+                  "label": "想把同一场景按熟悉的感觉再玩一回",
+                  "signal": "cozy_resident"
+                }
+              ],
+              "design_purpose": "回顾个人纪录、排位和可测的比赛结果。",
+              "interpretation_boundary": "不需要玩过排位或计时。"
+            }
+          ]
+        },
+        {
+          "id": "F123PC11",
+          "number": 11,
+          "scene": "一次结果要不要闪回",
+          "variants": [
+            {
+              "id": "F123PC11.V1",
+              "scene": "画面回到刚才那几秒",
+              "text": "某场单人比赛允许闪回，画面刚好停在失去成绩之前。你那时更愿怎么接？",
+              "question_type": "experience_reflection",
+              "source_ids": [
+                "F123_ACCESS"
+              ],
+              "modes": [],
+              "options": [
+                {
+                  "id": "A",
+                  "label": "回那几秒再试一遍",
+                  "signal": "available_operation_trial"
+                },
+                {
+                  "id": "B",
+                  "label": "按原来的现状继续，让结果成为这一站的经历",
+                  "signal": "accept_story_outcome"
+                }
+              ],
+              "design_purpose": "回想若干单人功能和真实选择偏好。",
+              "interpretation_boundary": "只适用已显示闪回功能的游戏。无真实动作描述。"
+            },
+            {
+              "id": "F123PC11.ALT1",
+              "scene": "完赛后还记得异常的一段",
+              "text": "一站结束后，你还记得游戏里有一段结果和预想不同。什么最让你愿意重新开这站？",
+              "question_type": "experience_reflection",
+              "source_ids": [
+                "F123_ACCESS",
+                "F123_RELEASE"
+              ],
+              "modes": [],
+              "options": [
+                {
+                  "id": "A",
+                  "label": "想把整场作为熟悉的游戏体验再来一遍",
+                  "signal": "cozy_resident"
+                },
+                {
+                  "id": "B",
+                  "label": "想固定同样的比赛选项，查一次差别从哪里来",
+                  "signal": "puzzle_breaker"
+                }
+              ],
+              "design_purpose": "回想若干单人功能和真实选择偏好。",
+              "interpretation_boundary": "不依赖闪回或可重播文件。"
+            },
+            {
+              "id": "F123PC11.ALT2",
+              "scene": "一项游戏辅助改过之后",
+              "text": "想想你只换过一项游戏辅助的那回。最后什么让你觉得那次值得再试？",
+              "question_type": "experience_reflection",
+              "source_ids": [
+                "F123_ACCESS"
+              ],
+              "modes": [],
+              "options": [
+                {
+                  "id": "A",
+                  "label": "想反复试几局，让自己的游戏操作更熟",
+                  "signal": "practice_seeker"
+                },
+                {
+                  "id": "B",
+                  "label": "想对照两份结果，弄清改没改那一项有什么差别",
+                  "signal": "puzzle_breaker"
+                }
+              ],
+              "design_purpose": "回想若干单人功能和真实选择偏好。",
+              "interpretation_boundary": "仅问已调过的游戏设置和反馈。"
+            }
+          ]
+        },
+        {
+          "id": "F123PC12",
+          "number": 12,
+          "scene": "回到 F1 World 或熟悉的生涯",
+          "variants": [
+            {
+              "id": "F123PC12.V1",
+              "scene": "F1 World 车终于配成样子",
+              "text": "回想 F1 World 车配好一套的时候。第二天真正让你重新打开游戏的是什么？",
+              "question_type": "experience_reflection",
+              "source_ids": [
+                "F123_WORLD",
+                "F123_STORY"
+              ],
+              "modes": [],
+              "options": [
+                {
+                  "id": "A",
+                  "label": "想再完成一项目标，把剩下的游戏进度接下去",
+                  "signal": "quest_board"
+                },
+                {
+                  "id": "B",
+                  "label": "想试现在这套部件，看看换个项目实际是什么感觉",
+                  "signal": "build_alchemist"
+                }
+              ],
+              "design_purpose": "回顾投入进度、继续和停下来时的感受。",
+              "interpretation_boundary": "只回想确实装备过的内容，不假设需要新物品。"
+            },
+            {
+              "id": "F123PC12.ALT1",
+              "scene": "一套贴纸只差一张",
+              "text": "想起收藏册里有一套只差最后一张。你当时更想继续开比赛，还是先整理已经拿到的？",
+              "question_type": "experience_reflection",
+              "source_ids": [
+                "F123_WORLD"
+              ],
+              "modes": [],
+              "options": [
+                {
+                  "id": "A",
+                  "label": "继续玩已经开放的目标，想慢慢凑齐这套收藏",
+                  "signal": "collector"
+                },
+                {
+                  "id": "B",
+                  "label": "先记下已有贴纸和取得的经历，再去玩自己最喜欢的比赛",
+                  "signal": "game_recording"
+                }
+              ],
+              "design_purpose": "回顾投入进度、继续和停下来时的感受。",
+              "interpretation_boundary": "按已见的游戏收藏作答，不要求某项奖励今天能获得。"
+            },
+            {
+              "id": "F123PC12.ALT2",
+              "scene": "没有收藏也会回到某个赛程",
+              "text": "想起你愿意重复玩的那一站。身边没有任何新目标，你为什么还想再玩一局？",
+              "question_type": "experience_reflection",
+              "source_ids": [
+                "F123_RELEASE",
+                "F123_ACCESS"
+              ],
+              "modes": [],
+              "options": [
+                {
+                  "id": "A",
+                  "label": "想用一个从没在这站试过的游戏界面，看看新感觉",
+                  "signal": "play_inventor"
+                },
+                {
+                  "id": "B",
+                  "label": "喜欢回来时的熟悉节奏，就想照老办法开一场",
+                  "signal": "cozy_resident"
+                }
+              ],
+              "design_purpose": "回顾投入进度、继续和停下来时的感受。",
+              "interpretation_boundary": "任何已玩的本体单人比赛都能回答。"
+            }
+          ]
+        }
+      ],
+      "version": "0.5.0+72a846ed45b2"
+    },
+    {
+      "id": "native.sherlock-crimes-punishments-pc",
+      "title": "福尔摩斯：罪与罚",
+      "game_ids": [
+        "steam-241260"
+      ],
+      "scope": "Windows 本体 · 六案单人",
+      "author_review": "source_checked_and_editorially_revised",
+      "player_trial": "not_performed",
+      "status": "released_exploratory",
+      "editorial_notes": [
+        "Steam App 241260，Windows 公开 build 4257477，使用官方简体中文本体。",
+        "范围为本体六案，不包括《恶魔之女》《第一章》、小说原文和数字画册。",
+        "可选操作按已经解锁的地点、证词或菜单描述；接受结案前的回放与通关后的章节重开是不同功能。"
+      ],
+      "modes": [
+        {
+          "id": "default",
+          "label": "Windows 本体 · 六案单人",
+          "initial_variants": {}
+        }
+      ],
+      "slots": [
+        {
+          "id": "NATIVE.SHERLOCK-CRIMES-PUNISHMENTS-PC01",
+          "number": 1,
+          "variants": [
+            {
+              "text": "黑彼得的小屋能进了，外面又亮起足迹提示。你在门口会先做什么？",
+              "scene": "黑彼得案的第一趟调查",
+              "question_type": "situational_action",
+              "source_ids": [
+                "SCP241260_BLACK",
+                "SCP241260_GUIDE",
+                "SCP241260_TOOLS"
+              ],
+              "modes": [],
+              "options": [
+                {
+                  "id": "A",
+                  "label": "先查脚印，看小屋外还有什么线索",
+                  "signal": "wanderer"
+                },
+                {
+                  "id": "B",
+                  "label": "先进小屋，从屋里的陈设查起",
+                  "signal": "puzzle_breaker"
+                }
+              ],
+              "design_purpose": "区分靠现场位置、物件来源或人物进入同一案件。",
+              "interpretation_boundary": "按自己玩过的这一案件和已解锁的游戏选项作答。",
+              "id": "NATIVE.SHERLOCK-CRIMES-PUNISHMENTS-PC01.V1"
+            },
+            {
+              "text": "小屋里，墙上船名牌和桌上的烟袋都能看。黑彼得这条线你先拿哪件开头？",
+              "scene": "黑彼得案的第一趟调查",
+              "question_type": "situational_action",
+              "source_ids": [
+                "SCP241260_BLACK",
+                "SCP241260_GUIDE"
+              ],
+              "modes": [],
+              "options": [
+                {
+                  "id": "A",
+                  "label": "先翻烟袋，从桌上那点细节查起",
+                  "signal": "puzzle_breaker"
+                },
+                {
+                  "id": "B",
+                  "label": "先看船名牌，追一追他以前的船",
+                  "signal": "story_keeper"
+                }
+              ],
+              "design_purpose": "区分靠现场位置、物件来源或人物进入同一案件。",
+              "interpretation_boundary": "按自己玩过的这一案件和已解锁的游戏选项作答。",
+              "id": "NATIVE.SHERLOCK-CRIMES-PUNISHMENTS-PC01.ALT1"
+            },
+            {
+              "text": "苏格兰场里，奈里根能问，随身物品也能检查。你会先点哪边？",
+              "scene": "黑彼得案的第一趟调查",
+              "question_type": "situational_action",
+              "source_ids": [
+                "SCP241260_SUSPECT",
+                "SCP241260_TOOLS"
+              ],
+              "modes": [],
+              "options": [
+                {
+                  "id": "A",
+                  "label": "先找奈里根说话，听听他自己的话",
+                  "signal": "role_player"
+                },
+                {
+                  "id": "B",
+                  "label": "先翻他的东西，再带着疑问去问",
+                  "signal": "puzzle_breaker"
+                }
+              ],
+              "design_purpose": "区分靠现场位置、物件来源或人物进入同一案件。",
+              "interpretation_boundary": "按自己玩过的这一案件和已解锁的游戏选项作答。",
+              "id": "NATIVE.SHERLOCK-CRIMES-PUNISHMENTS-PC01.ALT2"
+            }
+          ]
+        },
+        {
+          "id": "NATIVE.SHERLOCK-CRIMES-PUNISHMENTS-PC02",
+          "number": 2,
+          "variants": [
+            {
+              "text": "伊夫舍姆站里，电报和站长都能查看。列车刚失踪，你想先看哪边？",
+              "scene": "失踪列车的车站",
+              "question_type": "situational_action",
+              "source_ids": [
+                "SCP241260_RAIL",
+                "SCP241260_GUIDE"
+              ],
+              "modes": [],
+              "options": [
+                {
+                  "id": "A",
+                  "label": "先去问站长，听他怎么讲列车那晚的事",
+                  "signal": "role_player"
+                },
+                {
+                  "id": "B",
+                  "label": "先看电报，弄清车站收到过什么",
+                  "signal": "puzzle_breaker"
+                }
+              ],
+              "design_purpose": "区分从记录、证词和场景入手。",
+              "interpretation_boundary": "按自己玩过的这一案件和已解锁的游戏选项作答。",
+              "id": "NATIVE.SHERLOCK-CRIMES-PUNISHMENTS-PC02.V1"
+            },
+            {
+              "text": "你在查失踪列车，已经能去布里德灵顿。伊夫舍姆轨道边还有痕迹没看，你会先去哪儿？",
+              "scene": "失踪列车的车站",
+              "question_type": "situational_action",
+              "source_ids": [
+                "SCP241260_RAIL",
+                "SCP241260_GUIDE"
+              ],
+              "modes": [],
+              "options": [
+                {
+                  "id": "A",
+                  "label": "先留在伊夫舍姆，把轨道边走一遍",
+                  "signal": "quest_board"
+                },
+                {
+                  "id": "B",
+                  "label": "从地图去布里德灵顿，问问另一站",
+                  "signal": "wanderer"
+                }
+              ],
+              "design_purpose": "区分从记录、证词和场景入手。",
+              "interpretation_boundary": "按自己玩过的这一案件和已解锁的游戏选项作答。",
+              "id": "NATIVE.SHERLOCK-CRIMES-PUNISHMENTS-PC02.ALT1"
+            },
+            {
+              "text": "切斯特菲尔德站，眼前的站长能问，车站外也能逛。出了车厢之后，你先做哪件？",
+              "scene": "失踪列车的车站",
+              "question_type": "situational_action",
+              "source_ids": [
+                "SCP241260_RAIL",
+                "SCP241260_GUIDE"
+              ],
+              "modes": [],
+              "options": [
+                {
+                  "id": "A",
+                  "label": "先看站外的轨道和空地",
+                  "signal": "wanderer"
+                },
+                {
+                  "id": "B",
+                  "label": "先跟站长说话，听听他的版本",
+                  "signal": "role_player"
+                }
+              ],
+              "design_purpose": "区分从记录、证词和场景入手。",
+              "interpretation_boundary": "按自己玩过的这一案件和已解锁的游戏选项作答。",
+              "id": "NATIVE.SHERLOCK-CRIMES-PUNISHMENTS-PC02.ALT2"
+            }
+          ]
+        },
+        {
+          "id": "NATIVE.SHERLOCK-CRIMES-PUNISHMENTS-PC03",
+          "number": 3,
+          "variants": [
+            {
+              "text": "罗马浴场的发掘区开了。现场有标着区域的地图，桌上有神庙文献。你先翻哪样？",
+              "scene": "罗马浴场和发掘区",
+              "question_type": "situational_action",
+              "source_ids": [
+                "SCP241260_BATH",
+                "SCP241260_GUIDE"
+              ],
+              "modes": [],
+              "options": [
+                {
+                  "id": "A",
+                  "label": "先看地图，弄清各片遗迹怎么连",
+                  "signal": "systems_builder"
+                },
+                {
+                  "id": "B",
+                  "label": "先读文献，知道自己要找的是哪座神庙",
+                  "signal": "story_keeper"
+                }
+              ],
+              "design_purpose": "区分了解遗迹背景、亲试机关和调查进度。",
+              "interpretation_boundary": "按自己玩过的这一案件和已解锁的游戏选项作答。",
+              "id": "NATIVE.SHERLOCK-CRIMES-PUNISHMENTS-PC03.V1"
+            },
+            {
+              "text": "进罗马浴场的发掘区，你能先去看地面壁画，也能先进屋找发掘资料。你走哪边？",
+              "scene": "罗马浴场和发掘区",
+              "question_type": "situational_action",
+              "source_ids": [
+                "SCP241260_BATH",
+                "SCP241260_GUIDE"
+              ],
+              "modes": [],
+              "options": [
+                {
+                  "id": "A",
+                  "label": "先进屋读资料，从记录里找调查方向",
+                  "signal": "puzzle_breaker"
+                },
+                {
+                  "id": "B",
+                  "label": "先去看壁画，看看遗迹里画了什么",
+                  "signal": "style_director"
+                }
+              ],
+              "design_purpose": "区分了解遗迹背景、亲试机关和调查进度。",
+              "interpretation_boundary": "按自己玩过的这一案件和已解锁的游戏选项作答。",
+              "id": "NATIVE.SHERLOCK-CRIMES-PUNISHMENTS-PC03.ALT1"
+            },
+            {
+              "text": "罗马浴场后面的绳桥小游戏又失手了。游戏已经允许跳过，你接下来怎么做？",
+              "scene": "罗马浴场和发掘区",
+              "question_type": "situational_action",
+              "source_ids": [
+                "SCP241260_LOCALE",
+                "SCP241260_GUIDE"
+              ],
+              "modes": [],
+              "options": [
+                {
+                  "id": "A",
+                  "label": "再试一次，自己把这段过掉",
+                  "signal": "practice_seeker"
+                },
+                {
+                  "id": "B",
+                  "label": "跳过绳桥，把时间留给后面的调查",
+                  "signal": "story_keeper"
+                }
+              ],
+              "design_purpose": "区分了解遗迹背景、亲试机关和调查进度。",
+              "interpretation_boundary": "按自己玩过的这一案件和已解锁的游戏选项作答。",
+              "id": "NATIVE.SHERLOCK-CRIMES-PUNISHMENTS-PC03.ALT2"
+            }
+          ]
+        },
+        {
+          "id": "NATIVE.SHERLOCK-CRIMES-PUNISHMENTS-PC04",
+          "number": 4,
+          "variants": [
+            {
+              "text": "格兰奇庄园已开两处调查点，餐厅的酒杯和夫人的房间。你会先往哪边？",
+              "scene": "格兰奇庄园的线索",
+              "question_type": "situational_action",
+              "source_ids": [
+                "SCP241260_ABBEY",
+                "SCP241260_GUIDE"
+              ],
+              "modes": [],
+              "options": [
+                {
+                  "id": "A",
+                  "label": "先见夫人，听她怎么讲昨晚的事",
+                  "signal": "role_player"
+                },
+                {
+                  "id": "B",
+                  "label": "先查餐厅，看看几只杯子有什么差别",
+                  "signal": "puzzle_breaker"
+                }
+              ],
+              "design_purpose": "区分顺着物件查、听人的说法和处理结案选项。",
+              "interpretation_boundary": "按自己玩过的这一案件和已解锁的游戏选项作答。",
+              "id": "NATIVE.SHERLOCK-CRIMES-PUNISHMENTS-PC04.V1"
+            },
+            {
+              "text": "格兰奇庄园的餐桌上有几个酒杯、醒酒器和酒瓶。你第一眼想仔细查哪样？",
+              "scene": "格兰奇庄园的线索",
+              "question_type": "situational_action",
+              "source_ids": [
+                "SCP241260_ABBEY",
+                "SCP241260_GUIDE"
+              ],
+              "modes": [],
+              "options": [
+                {
+                  "id": "A",
+                  "label": "逐个看酒杯，找几只杯子的差异",
+                  "signal": "feedback_engine"
+                },
+                {
+                  "id": "B",
+                  "label": "先看整套酒具，看看它们和杯子怎么摆的",
+                  "signal": "systems_builder"
+                }
+              ],
+              "design_purpose": "区分顺着物件查、听人的说法和处理结案选项。",
+              "interpretation_boundary": "按自己玩过的这一案件和已解锁的游戏选项作答。",
+              "id": "NATIVE.SHERLOCK-CRIMES-PUNISHMENTS-PC04.ALT1"
+            },
+            {
+              "text": "格兰奇庄园案推到克罗克船长的结局，两个处理选项都亮了。你会怎么收尾？",
+              "scene": "格兰奇庄园的线索",
+              "question_type": "situational_action",
+              "source_ids": [
+                "SCP241260_LOCALE",
+                "SCP241260_GUIDE",
+                "SCP241260_CHOICES"
+              ],
+              "modes": [],
+              "options": [
+                {
+                  "id": "A",
+                  "label": "宽免船长，把他的处境也算进去",
+                  "signal": "role_player"
+                },
+                {
+                  "id": "B",
+                  "label": "把船长交给警方，由他们处理",
+                  "signal": "quest_board"
+                }
+              ],
+              "design_purpose": "区分顺着物件查、听人的说法和处理结案选项。",
+              "interpretation_boundary": "按自己玩过的这一案件和已解锁的游戏选项作答。",
+              "id": "NATIVE.SHERLOCK-CRIMES-PUNISHMENTS-PC04.ALT2"
+            }
+          ]
+        },
+        {
+          "id": "NATIVE.SHERLOCK-CRIMES-PUNISHMENTS-PC05",
+          "number": 5,
+          "variants": [
+            {
+              "text": "皇家植物园里，花房的阿尔伯特可以问，种子房的怀特小姐也在。你先听谁？",
+              "scene": "皇家植物园的几扇门",
+              "question_type": "situational_action",
+              "source_ids": [
+                "SCP241260_KEW",
+                "SCP241260_GUIDE"
+              ],
+              "modes": [],
+              "options": [
+                {
+                  "id": "A",
+                  "label": "先问阿尔伯特，听他怎么说父亲的事",
+                  "signal": "role_player"
+                },
+                {
+                  "id": "B",
+                  "label": "先问怀特小姐，从失踪植物查起",
+                  "signal": "puzzle_breaker"
+                }
+              ],
+              "design_purpose": "区分去花房访谈、查看工作区和用已开的记录查证。",
+              "interpretation_boundary": "按自己玩过的这一案件和已解锁的游戏选项作答。",
+              "id": "NATIVE.SHERLOCK-CRIMES-PUNISHMENTS-PC05.V1"
+            },
+            {
+              "text": "在皇家植物园的实验室，两只留声机滚筒放着，工作台也能查。你会先做什么？",
+              "scene": "皇家植物园的几扇门",
+              "question_type": "situational_action",
+              "source_ids": [
+                "SCP241260_KEW",
+                "SCP241260_GUIDE"
+              ],
+              "modes": [],
+              "options": [
+                {
+                  "id": "A",
+                  "label": "先把工作台查一遍，找刚被动过的东西",
+                  "signal": "puzzle_breaker"
+                },
+                {
+                  "id": "B",
+                  "label": "先播放录音，听听之前留下的话",
+                  "signal": "story_keeper"
+                }
+              ],
+              "design_purpose": "区分去花房访谈、查看工作区和用已开的记录查证。",
+              "interpretation_boundary": "按自己玩过的这一案件和已解锁的游戏选项作答。",
+              "id": "NATIVE.SHERLOCK-CRIMES-PUNISHMENTS-PC05.ALT1"
+            },
+            {
+              "text": "皇家植物园查到后半段，可重听那段留声机录音，也可以去花房找雷斯垂德排时间线。你先做哪件？",
+              "scene": "皇家植物园的几扇门",
+              "question_type": "situational_action",
+              "source_ids": [
+                "SCP241260_TIME",
+                "SCP241260_KEW"
+              ],
+              "modes": [],
+              "options": [
+                {
+                  "id": "A",
+                  "label": "先把录音听一遍，确认怀特的说法",
+                  "signal": "role_player"
+                },
+                {
+                  "id": "B",
+                  "label": "先去排时间线，看几个人的记录哪里对得上",
+                  "signal": "systems_builder"
+                }
+              ],
+              "design_purpose": "区分去花房访谈、查看工作区和用已开的记录查证。",
+              "interpretation_boundary": "按自己玩过的这一案件和已解锁的游戏选项作答。",
+              "id": "NATIVE.SHERLOCK-CRIMES-PUNISHMENTS-PC05.ALT2"
+            }
+          ]
+        },
+        {
+          "id": "NATIVE.SHERLOCK-CRIMES-PUNISHMENTS-PC06",
+          "number": 6,
+          "variants": [
+            {
+              "text": "马罗警员就在半月街，旁边的小巷也能查。第一次到这儿，你先做什么？",
+              "scene": "半月街证词和线索",
+              "question_type": "situational_action",
+              "source_ids": [
+                "SCP241260_HALF",
+                "SCP241260_GUIDE"
+              ],
+              "modes": [],
+              "options": [
+                {
+                  "id": "A",
+                  "label": "先沿巷子看看，再带着现场印象去问",
+                  "signal": "wanderer"
+                },
+                {
+                  "id": "B",
+                  "label": "先找马罗，听听他看到了什么",
+                  "signal": "role_player"
+                }
+              ],
+              "design_purpose": "区分先走现场、先听证人和先带物证去查。",
+              "interpretation_boundary": "按自己玩过的这一案件和已解锁的游戏选项作答。",
+              "id": "NATIVE.SHERLOCK-CRIMES-PUNISHMENTS-PC06.V1"
+            },
+            {
+              "text": "维金斯来找福尔摩斯，说莱顿被关在苏格兰场。等苏格兰场和半月街都能去时，你先去哪？",
+              "scene": "半月街证词和线索",
+              "question_type": "situational_action",
+              "source_ids": [
+                "SCP241260_HALF",
+                "SCP241260_GUIDE",
+                "SCP241260_PLAY"
+              ],
+              "modes": [],
+              "options": [
+                {
+                  "id": "A",
+                  "label": "先去警局见莱顿，听他的说法",
+                  "signal": "role_player"
+                },
+                {
+                  "id": "B",
+                  "label": "先回半月街，看看现场能补出什么",
+                  "signal": "puzzle_breaker"
+                }
+              ],
+              "design_purpose": "区分先走现场、先听证人和先带物证去查。",
+              "interpretation_boundary": "按自己玩过的这一案件和已解锁的游戏选项作答。",
+              "id": "NATIVE.SHERLOCK-CRIMES-PUNISHMENTS-PC06.ALT1"
+            },
+            {
+              "text": "半月街的手镯来历查到了。贝克街还有篇旧报纸，当铺也已经能去。你先查哪边？",
+              "scene": "半月街证词和线索",
+              "question_type": "situational_action",
+              "source_ids": [
+                "SCP241260_ARCH",
+                "SCP241260_HALF",
+                "SCP241260_GUIDE"
+              ],
+              "modes": [],
+              "options": [
+                {
+                  "id": "A",
+                  "label": "先去当铺，亲自看那里还留着什么",
+                  "signal": "wanderer"
+                },
+                {
+                  "id": "B",
+                  "label": "先翻旧报纸，把以前那桩事弄明白",
+                  "signal": "story_keeper"
+                }
+              ],
+              "design_purpose": "区分先走现场、先听证人和先带物证去查。",
+              "interpretation_boundary": "按自己玩过的这一案件和已解锁的游戏选项作答。",
+              "id": "NATIVE.SHERLOCK-CRIMES-PUNISHMENTS-PC06.ALT2"
+            }
+          ]
+        },
+        {
+          "id": "NATIVE.SHERLOCK-CRIMES-PUNISHMENTS-PC07",
+          "number": 7,
+          "variants": [
+            {
+              "text": "黑彼得案的奈里根和赫特里两条结论都点亮了。还能继续查时，你想先看哪边？",
+              "scene": "推理空间已有一条线",
+              "question_type": "situational_action",
+              "source_ids": [
+                "SCP241260_SUSPECT",
+                "SCP241260_LOCALE",
+                "SCP241260_TOOLS"
+              ],
+              "modes": [],
+              "options": [
+                {
+                  "id": "A",
+                  "label": "先从推理空间切过去，看看两条线靠什么成立",
+                  "signal": "puzzle_breaker"
+                },
+                {
+                  "id": "B",
+                  "label": "先留在现场，把没看过的物件补齐",
+                  "signal": "collector"
+                }
+              ],
+              "design_purpose": "区分验证另一种可选解释和保留尚能验证的调查方向。",
+              "interpretation_boundary": "按自己玩过的这一案件和已解锁的游戏选项作答。",
+              "id": "NATIVE.SHERLOCK-CRIMES-PUNISHMENTS-PC07.V1"
+            },
+            {
+              "text": "格兰奇庄园的三只杯子同一组线索能推出两人或三人喝酒。你更想怎样核对？",
+              "scene": "推理空间已有一条线",
+              "question_type": "situational_action",
+              "source_ids": [
+                "SCP241260_ABBEY",
+                "SCP241260_GUIDE",
+                "SCP241260_TOOLS"
+              ],
+              "modes": [],
+              "options": [
+                {
+                  "id": "A",
+                  "label": "回到酒杯边，再看看那只杯里的差异",
+                  "signal": "feedback_engine"
+                },
+                {
+                  "id": "B",
+                  "label": "切换推理选项，对照结论怎么变",
+                  "signal": "play_inventor"
+                }
+              ],
+              "design_purpose": "区分验证另一种可选解释和保留尚能验证的调查方向。",
+              "interpretation_boundary": "按自己玩过的这一案件和已解锁的游戏选项作答。",
+              "id": "NATIVE.SHERLOCK-CRIMES-PUNISHMENTS-PC07.ALT1"
+            },
+            {
+              "text": "皇家植物园已能把哈米什和不同人的时间线相连。你会先对哪一个人的时间？",
+              "scene": "推理空间已有一条线",
+              "question_type": "situational_action",
+              "source_ids": [
+                "SCP241260_TIME",
+                "SCP241260_TOOLS",
+                "SCP241260_LOCALE"
+              ],
+              "modes": [],
+              "options": [
+                {
+                  "id": "A",
+                  "label": "先对阿尔伯特，看他和哈米什的时间在哪儿重合",
+                  "signal": "systems_builder"
+                },
+                {
+                  "id": "B",
+                  "label": "先对怀特，验证听到的证词和钟点",
+                  "signal": "puzzle_breaker"
+                }
+              ],
+              "design_purpose": "区分验证另一种可选解释和保留尚能验证的调查方向。",
+              "interpretation_boundary": "按自己玩过的这一案件和已解锁的游戏选项作答。",
+              "id": "NATIVE.SHERLOCK-CRIMES-PUNISHMENTS-PC07.ALT2"
+            }
+          ]
+        },
+        {
+          "id": "NATIVE.SHERLOCK-CRIMES-PUNISHMENTS-PC08",
+          "number": 8,
+          "variants": [
+            {
+              "text": "黑彼得案看完结案短片，屏幕上能接受决定，也能重放结局。你会点哪个？",
+              "scene": "接受决定前的最后一刻",
+              "question_type": "situational_action",
+              "source_ids": [
+                "SCP241260_GUIDE",
+                "SCP241260_LOCALE",
+                "SCP241260_CHOICES"
+              ],
+              "modes": [],
+              "options": [
+                {
+                  "id": "A",
+                  "label": "重放结局，回去看看另一种处理会怎样",
+                  "signal": "play_inventor"
+                },
+                {
+                  "id": "B",
+                  "label": "接受决定，把这次做出的判断保留下来",
+                  "signal": "role_player"
+                }
+              ],
+              "design_purpose": "区分当场完成、延后补查和验证另一种收尾。",
+              "interpretation_boundary": "按自己玩过的这一案件和已解锁的游戏选项作答。",
+              "id": "NATIVE.SHERLOCK-CRIMES-PUNISHMENTS-PC08.V1"
+            },
+            {
+              "text": "失踪列车案到结案菜单，已找到一条能交代经过的结论，还能返回调查。你会怎么收尾？",
+              "scene": "接受决定前的最后一刻",
+              "question_type": "situational_action",
+              "source_ids": [
+                "SCP241260_GUIDE",
+                "SCP241260_LOCALE"
+              ],
+              "modes": [],
+              "options": [
+                {
+                  "id": "A",
+                  "label": "接着做处理选择，完成这次查案",
+                  "signal": "quest_board"
+                },
+                {
+                  "id": "B",
+                  "label": "先回去，再看看还有哪条证据没进推理空间",
+                  "signal": "puzzle_breaker"
+                }
+              ],
+              "design_purpose": "区分当场完成、延后补查和验证另一种收尾。",
+              "interpretation_boundary": "按自己玩过的这一案件和已解锁的游戏选项作答。",
+              "id": "NATIVE.SHERLOCK-CRIMES-PUNISHMENTS-PC08.ALT1"
+            },
+            {
+              "text": "半月街结算还没接受决定。你可以看线索总数，也能重放结局改选择。你先用哪项？",
+              "scene": "接受决定前的最后一刻",
+              "question_type": "situational_action",
+              "source_ids": [
+                "SCP241260_GUIDE",
+                "SCP241260_LOCALE"
+              ],
+              "modes": [],
+              "options": [
+                {
+                  "id": "A",
+                  "label": "先重放，看看另一种决定怎么收尾",
+                  "signal": "play_inventor"
+                },
+                {
+                  "id": "B",
+                  "label": "先看总数，确认还有多少线索没查到",
+                  "signal": "collector"
+                }
+              ],
+              "design_purpose": "区分当场完成、延后补查和验证另一种收尾。",
+              "interpretation_boundary": "按自己玩过的这一案件和已解锁的游戏选项作答。",
+              "id": "NATIVE.SHERLOCK-CRIMES-PUNISHMENTS-PC08.ALT2"
+            }
+          ]
+        },
+        {
+          "id": "NATIVE.SHERLOCK-CRIMES-PUNISHMENTS-PC09",
+          "number": 9,
+          "variants": [
+            {
+              "text": "去乡间查失踪列车前，贝克街那一小段你还记得吗？哪一幕想再看一次？",
+              "scene": "记住的搭档",
+              "question_type": "experience_reflection",
+              "source_ids": [
+                "SCP241260_GUIDE",
+                "SCP241260_LOCALE",
+                "SCP241260_PLAY"
+              ],
+              "modes": [],
+              "options": [
+                {
+                  "id": "A",
+                  "label": "出发前先蹲下来摸摸托比",
+                  "signal": "cozy_resident"
+                },
+                {
+                  "id": "B",
+                  "label": "华生劝福尔摩斯去乡间休息的对话",
+                  "signal": "role_player"
+                }
+              ],
+              "design_purpose": "区分角色互动、共同探索和视角变化。",
+              "interpretation_boundary": "按自己玩过的这一案件和已解锁的游戏选项作答。",
+              "id": "NATIVE.SHERLOCK-CRIMES-PUNISHMENTS-PC09.V1"
+            },
+            {
+              "text": "皇家植物园要用托比时，你既回贝克街接过它，也亲自切到它的视角。更喜欢哪段？",
+              "scene": "记住的搭档",
+              "question_type": "experience_reflection",
+              "source_ids": [
+                "SCP241260_TOBY",
+                "SCP241260_GUIDE"
+              ],
+              "modes": [],
+              "options": [
+                {
+                  "id": "A",
+                  "label": "切到托比视角，跟着气味走进花房外的小路",
+                  "signal": "wanderer"
+                },
+                {
+                  "id": "B",
+                  "label": "在贝克街喊上托比，一起从家出门",
+                  "signal": "cozy_resident"
+                }
+              ],
+              "design_purpose": "区分角色互动、共同探索和视角变化。",
+              "interpretation_boundary": "按自己玩过的这一案件和已解锁的游戏选项作答。",
+              "id": "NATIVE.SHERLOCK-CRIMES-PUNISHMENTS-PC09.ALT1"
+            },
+            {
+              "text": "你玩过罗马浴场那段华生检查福尔摩斯，也走过两人一起开的神庙迷宫。更想重温哪段？",
+              "scene": "记住的搭档",
+              "question_type": "experience_reflection",
+              "source_ids": [
+                "SCP241260_GUIDE",
+                "SCP241260_LOCALE",
+                "SCP241260_PLAY"
+              ],
+              "modes": [],
+              "options": [
+                {
+                  "id": "A",
+                  "label": "看华生刚发现福尔摩斯不对劲时的反应",
+                  "signal": "role_player"
+                },
+                {
+                  "id": "B",
+                  "label": "在迷宫里换着操作两个人，让机关配合起来",
+                  "signal": "systems_builder"
+                }
+              ],
+              "design_purpose": "区分角色互动、共同探索和视角变化。",
+              "interpretation_boundary": "按自己玩过的这一案件和已解锁的游戏选项作答。",
+              "id": "NATIVE.SHERLOCK-CRIMES-PUNISHMENTS-PC09.ALT2"
+            }
+          ]
+        },
+        {
+          "id": "NATIVE.SHERLOCK-CRIMES-PUNISHMENTS-PC10",
+          "number": 10,
+          "variants": [
+            {
+              "text": "在黑彼得案，你用过观察能力看足迹，也做过奈里根的人物肖像。哪件事更有侦探感？",
+              "scene": "不同的调查手感",
+              "question_type": "experience_reflection",
+              "source_ids": [
+                "SCP241260_BLACK",
+                "SCP241260_SUSPECT",
+                "SCP241260_TOOLS"
+              ],
+              "modes": [],
+              "options": [
+                {
+                  "id": "A",
+                  "label": "看一个人的细节拼成一张人物肖像",
+                  "signal": "puzzle_breaker"
+                },
+                {
+                  "id": "B",
+                  "label": "路过时自己留意到鞋印留下的细节",
+                  "signal": "wanderer"
+                }
+              ],
+              "design_purpose": "区分观察人物、观察地方和验证一次现场判断。",
+              "interpretation_boundary": "按自己玩过的这一案件和已解锁的游戏选项作答。",
+              "id": "NATIVE.SHERLOCK-CRIMES-PUNISHMENTS-PC10.V1"
+            },
+            {
+              "text": "你问过伊夫舍姆的站长，也看过车站电报。回想列车案，哪种发现让你更满意？",
+              "scene": "不同的调查手感",
+              "question_type": "experience_reflection",
+              "source_ids": [
+                "SCP241260_RAIL",
+                "SCP241260_TOOLS"
+              ],
+              "modes": [],
+              "options": [
+                {
+                  "id": "A",
+                  "label": "听站长说到另一站，案子一下有了新方向",
+                  "signal": "role_player"
+                },
+                {
+                  "id": "B",
+                  "label": "从电报这样的旧物读出列车经过的线索",
+                  "signal": "collector"
+                }
+              ],
+              "design_purpose": "区分观察人物、观察地方和验证一次现场判断。",
+              "interpretation_boundary": "按自己玩过的这一案件和已解锁的游戏选项作答。",
+              "id": "NATIVE.SHERLOCK-CRIMES-PUNISHMENTS-PC10.ALT1"
+            },
+            {
+              "text": "皇家植物园里，你既看过花房，也在时间线里点过重演。哪种画面最想回去看？",
+              "scene": "不同的调查手感",
+              "question_type": "experience_reflection",
+              "source_ids": [
+                "SCP241260_KEW",
+                "SCP241260_TIME"
+              ],
+              "modes": [],
+              "options": [
+                {
+                  "id": "A",
+                  "label": "重播自己排好的经过，看前后能不能接上",
+                  "signal": "feedback_engine"
+                },
+                {
+                  "id": "B",
+                  "label": "沿玻璃温室再逛一遍看看陈列",
+                  "signal": "style_director"
+                }
+              ],
+              "design_purpose": "区分观察人物、观察地方和验证一次现场判断。",
+              "interpretation_boundary": "按自己玩过的这一案件和已解锁的游戏选项作答。",
+              "id": "NATIVE.SHERLOCK-CRIMES-PUNISHMENTS-PC10.ALT2"
+            }
+          ]
+        },
+        {
+          "id": "NATIVE.SHERLOCK-CRIMES-PUNISHMENTS-PC11",
+          "number": 11,
+          "variants": [
+            {
+              "text": "格兰奇庄园开场，在贝克街能读探长的信，也能翻过来看纹章。你记得哪一点？",
+              "scene": "从书架到随身物件",
+              "question_type": "experience_reflection",
+              "source_ids": [
+                "SCP241260_GUIDE",
+                "SCP241260_PLAY"
+              ],
+              "modes": [],
+              "options": [
+                {
+                  "id": "A",
+                  "label": "记得信里那几句请福尔摩斯过去的话",
+                  "signal": "story_keeper"
+                },
+                {
+                  "id": "B",
+                  "label": "记得把信翻过来，自己认出纹章的那一刻",
+                  "signal": "puzzle_breaker"
+                }
+              ],
+              "design_purpose": "区分找齐记录、验证眼前证据和留意住处陈设。",
+              "interpretation_boundary": "按自己玩过的这一案件和已解锁的游戏选项作答。",
+              "id": "NATIVE.SHERLOCK-CRIMES-PUNISHMENTS-PC11.V1"
+            },
+            {
+              "text": "皇家植物园查过邓恩，也在贝克街的百科分类里查过罕见植物。最想回看哪类资料？",
+              "scene": "从书架到随身物件",
+              "question_type": "experience_reflection",
+              "source_ids": [
+                "SCP241260_KEW",
+                "SCP241260_GUIDE"
+              ],
+              "modes": [],
+              "options": [
+                {
+                  "id": "A",
+                  "label": "回贝克街重翻百科里那页植物条目",
+                  "signal": "collector"
+                },
+                {
+                  "id": "B",
+                  "label": "回花园重看员工和工作区的东西",
+                  "signal": "role_player"
+                }
+              ],
+              "design_purpose": "区分找齐记录、验证眼前证据和留意住处陈设。",
+              "interpretation_boundary": "按自己玩过的这一案件和已解锁的游戏选项作答。",
+              "id": "NATIVE.SHERLOCK-CRIMES-PUNISHMENTS-PC11.ALT1"
+            },
+            {
+              "text": "玩到后面的案子，回贝克街既能看看旧案留下的纪念品，也会收到跟前案有关的信。你会先停在哪儿？",
+              "scene": "从书架到随身物件",
+              "question_type": "experience_reflection",
+              "source_ids": [
+                "SCP241260_GUIDE",
+                "SCP241260_LOCALE"
+              ],
+              "modes": [],
+              "options": [
+                {
+                  "id": "A",
+                  "label": "看看旧案的纪念品，让以前去过的地方浮现出来",
+                  "signal": "collector"
+                },
+                {
+                  "id": "B",
+                  "label": "先读信，看看上一个案子后来怎么样了",
+                  "signal": "story_keeper"
+                }
+              ],
+              "design_purpose": "区分找齐记录、验证眼前证据和留意住处陈设。",
+              "interpretation_boundary": "按自己玩过的这一案件和已解锁的游戏选项作答。",
+              "id": "NATIVE.SHERLOCK-CRIMES-PUNISHMENTS-PC11.ALT2"
+            }
+          ]
+        },
+        {
+          "id": "NATIVE.SHERLOCK-CRIMES-PUNISHMENTS-PC12",
+          "number": 12,
+          "variants": [
+            {
+              "text": "通关后能单独重开一案。黑彼得的船员线和失踪列车的几座站，你更想重走哪段？",
+              "scene": "六案之后的回看",
+              "question_type": "experience_reflection",
+              "source_ids": [
+                "SCP241260_GUIDE",
+                "SCP241260_LOCALE",
+                "SCP241260_PLAY"
+              ],
+              "modes": [],
+              "options": [
+                {
+                  "id": "A",
+                  "label": "重开列车案，把几站重新走一遍",
+                  "signal": "wanderer"
+                },
+                {
+                  "id": "B",
+                  "label": "重开黑彼得案，看看航海日志和人物怎么接上",
+                  "signal": "story_keeper"
+                }
+              ],
+              "design_purpose": "区分重看推理、找另一种道德决定和回到喜欢的叙事。",
+              "interpretation_boundary": "按自己玩过的这一案件和已解锁的游戏选项作答。",
+              "id": "NATIVE.SHERLOCK-CRIMES-PUNISHMENTS-PC12.V1"
+            },
+            {
+              "text": "你留着格兰奇庄园的原结局，也能重开试一次船长的另一种处理。回看时更想做什么？",
+              "scene": "六案之后的回看",
+              "question_type": "experience_reflection",
+              "source_ids": [
+                "SCP241260_GUIDE",
+                "SCP241260_LOCALE",
+                "SCP241260_CHOICES"
+              ],
+              "modes": [],
+              "options": [
+                {
+                  "id": "A",
+                  "label": "翻案件记录，认一认自己第一次作的选择",
+                  "signal": "role_player"
+                },
+                {
+                  "id": "B",
+                  "label": "重开庄园案，试另一种处理后会发生什么",
+                  "signal": "play_inventor"
+                }
+              ],
+              "design_purpose": "区分重看推理、找另一种道德决定和回到喜欢的叙事。",
+              "interpretation_boundary": "按自己玩过的这一案件和已解锁的游戏选项作答。",
+              "id": "NATIVE.SHERLOCK-CRIMES-PUNISHMENTS-PC12.ALT1"
+            },
+            {
+              "text": "重开半月街前，你更想补上当时漏掉的物证，还是重新听一遍维金斯来请求帮忙的开场？",
+              "scene": "六案之后的回看",
+              "question_type": "experience_reflection",
+              "source_ids": [
+                "SCP241260_HALF",
+                "SCP241260_GUIDE",
+                "SCP241260_LOCALE"
+              ],
+              "modes": [],
+              "options": [
+                {
+                  "id": "A",
+                  "label": "重看维金斯开口的场景，记起自己为什么接案",
+                  "signal": "role_player"
+                },
+                {
+                  "id": "B",
+                  "label": "补上漏掉的物证，再看推理空间多了什么",
+                  "signal": "collector"
+                }
+              ],
+              "design_purpose": "区分重看推理、找另一种道德决定和回到喜欢的叙事。",
+              "interpretation_boundary": "按自己玩过的这一案件和已解锁的游戏选项作答。",
+              "id": "NATIVE.SHERLOCK-CRIMES-PUNISHMENTS-PC12.ALT2"
+            }
+          ]
+        }
+      ],
+      "version": "0.5.0+a5909dc909f2"
+    },
+    {
+      "id": "anno259",
+      "title": "纪元：变异",
+      "game_ids": [
+        "steam-1368030"
+      ],
+      "scope": "Steam PC 本体 · 城市探索、支线与故事",
+      "author_review": "source_checked_and_editorially_revised",
+      "player_trial": "not_performed",
+      "status": "released_exploratory",
+      "editorial_notes": [
+        "使用可亲自看到的道具、存档、城镇和分支，跳过资料中的谜底、账号与实际工具步骤。"
+      ],
+      "modes": [
+        {
+          "id": "default",
+          "label": "Steam PC 本体 · 城市探索、支线与故事",
+          "initial_variants": {}
+        }
+      ],
+      "slots": [
+        {
+          "id": "ANNO25901",
+          "number": 1,
+          "variants": [
+            {
+              "text": "安刚回斯柯普的公寓。电脑上有邮件，桌上也放着家人的照片。你先看什么？",
+              "scene": "公寓先碰哪样",
+              "question_type": "situational_action",
+              "source_ids": [
+                "ANNO259_CITY",
+                "ANNO259_STORE"
+              ],
+              "modes": [],
+              "options": [
+                {
+                  "id": "A",
+                  "label": "打开电脑，看 N540 的回信",
+                  "signal": "stated_objective_progress"
+                },
+                {
+                  "id": "B",
+                  "label": "先把几张家人照片都看一遍",
+                  "signal": "story_keeper"
+                }
+              ],
+              "design_purpose": "分清推进线索、了解家庭和走访房间。",
+              "interpretation_boundary": "只解释这次情境的偏好；不由效率、胜负或未体验推断能力与现实人格。",
+              "id": "ANNO25901.V1"
+            },
+            {
+              "text": "卧室电脑已经能用，走廊也能继续探索。你打算先干什么？",
+              "scene": "公寓先碰哪样的另一情境",
+              "question_type": "situational_action",
+              "source_ids": [
+                "ANNO259_CITY"
+              ],
+              "modes": [],
+              "options": [
+                {
+                  "id": "A",
+                  "label": "把现在的进度存一下再出去",
+                  "signal": "quest_progress_review"
+                },
+                {
+                  "id": "B",
+                  "label": "先去看看公寓这一层有没有可互动的东西",
+                  "signal": "wanderer"
+                }
+              ],
+              "design_purpose": "分清推进线索、了解家庭和走访房间。",
+              "interpretation_boundary": "只解释这次情境的偏好；不由效率、胜负或未体验推断能力与现实人格。",
+              "id": "ANNO25901.ALT1"
+            },
+            {
+              "text": "衣柜能打开。房里还有一只你没拿过的 Cyber Neko+。你先停在哪？",
+              "scene": "公寓先碰哪样的第三个场景",
+              "question_type": "situational_action",
+              "source_ids": [
+                "ANNO259_CITY",
+                "ANNO259_COLLECT"
+              ],
+              "modes": [],
+              "options": [
+                {
+                  "id": "A",
+                  "label": "打开衣柜看看目前能换哪些衣服",
+                  "signal": "style_director"
+                },
+                {
+                  "id": "B",
+                  "label": "把这只猫先拿了，再做别的",
+                  "signal": "collector"
+                }
+              ],
+              "design_purpose": "分清推进线索、了解家庭和走访房间。",
+              "interpretation_boundary": "只解释这次情境的偏好；不由效率、胜负或未体验推断能力与现实人格。",
+              "id": "ANNO25901.ALT2"
+            }
+          ]
+        },
+        {
+          "id": "ANNO25902",
+          "number": 2,
+          "variants": [
+            {
+              "text": "到了玛格丽塔的酒吧。中村在等安，柜台另一头还有只没拿的猫。你先去哪边？",
+              "scene": "进酒吧先干哪件",
+              "question_type": "situational_action",
+              "source_ids": [
+                "ANNO259_BAR"
+              ],
+              "modes": [],
+              "options": [
+                {
+                  "id": "A",
+                  "label": "先绕到柜台那头，把收藏补上",
+                  "signal": "collector"
+                },
+                {
+                  "id": "B",
+                  "label": "先找中村，把这段对话接上",
+                  "signal": "story_keeper"
+                }
+              ],
+              "design_purpose": "问可选互动、存档和开始主线的先后。",
+              "interpretation_boundary": "只解释这次情境的偏好；不由效率、胜负或未体验推断能力与现实人格。",
+              "id": "ANNO25902.V1"
+            },
+            {
+              "text": "酒保制服到手。去换衣会经过游戏机，之后也能回柜台开始调酒。你先去哪？",
+              "scene": "进酒吧先干哪件的另一情境",
+              "question_type": "situational_action",
+              "source_ids": [
+                "ANNO259_BAR",
+                "ANNO259_UPDATES"
+              ],
+              "modes": [],
+              "options": [
+                {
+                  "id": "A",
+                  "label": "先在游戏机打几球，再回去换衣",
+                  "signal": "play_inventor"
+                },
+                {
+                  "id": "B",
+                  "label": "先换制服，直接回柜台帮忙",
+                  "signal": "stated_objective_progress"
+                }
+              ],
+              "design_purpose": "问可选互动、存档和开始主线的先后。",
+              "interpretation_boundary": "只解释这次情境的偏好；不由效率、胜负或未体验推断能力与现实人格。",
+              "id": "ANNO25902.ALT1"
+            },
+            {
+              "text": "酒吧墙上有张可调查的海报。回家上楼也能看小客厅的全息影像。你想先看哪件？",
+              "scene": "进酒吧先干哪件的第三个场景",
+              "question_type": "situational_action",
+              "source_ids": [
+                "ANNO259_BAR"
+              ],
+              "modes": [],
+              "options": [
+                {
+                  "id": "A",
+                  "label": "回小客厅，看安小时候那段影像",
+                  "signal": "story_keeper"
+                },
+                {
+                  "id": "B",
+                  "label": "看海报，补档案里的收藏",
+                  "signal": "collector"
+                }
+              ],
+              "design_purpose": "问可选互动、存档和开始主线的先后。",
+              "interpretation_boundary": "只解释这次情境的偏好；不由效率、胜负或未体验推断能力与现实人格。",
+              "id": "ANNO25902.ALT2"
+            }
+          ]
+        },
+        {
+          "id": "ANNO25903",
+          "number": 3,
+          "variants": [
+            {
+              "text": "调酒机显示颜色顺序，屏幕上也在倒计时。你开始一局时先留意什么？",
+              "scene": "调酒台还要不要再来一轮",
+              "question_type": "situational_action",
+              "source_ids": [
+                "ANNO259_BAR",
+                "ANNO259_UPDATES"
+              ],
+              "modes": [],
+              "options": [
+                {
+                  "id": "A",
+                  "label": "逐个看清这轮的颜色顺序，再按下去",
+                  "signal": "puzzle_action_plan"
+                },
+                {
+                  "id": "B",
+                  "label": "边做边记住每一组给出的提示",
+                  "signal": "practice_seeker"
+                }
+              ],
+              "design_purpose": "把游戏小游戏反馈、记忆和熟练分开，不写真实调酒方法。",
+              "interpretation_boundary": "只解释这次情境的偏好；不由效率、胜负或未体验推断能力与现实人格。",
+              "id": "ANNO25903.V1"
+            },
+            {
+              "text": "调酒局里第一杯刚做好。下一次又能试，界面上有判定条。你愿意怎么玩？",
+              "scene": "调酒台还要不要再来一轮的另一情境",
+              "question_type": "situational_action",
+              "source_ids": [
+                "ANNO259_BAR",
+                "ANNO259_UPDATES"
+              ],
+              "modes": [],
+              "options": [
+                {
+                  "id": "A",
+                  "label": "再开一回，自己练熟那个判定",
+                  "signal": "practice_seeker"
+                },
+                {
+                  "id": "B",
+                  "label": "先找中村，把酒吧剧情往下走",
+                  "signal": "story_keeper"
+                }
+              ],
+              "design_purpose": "把游戏小游戏反馈、记忆和熟练分开，不写真实调酒方法。",
+              "interpretation_boundary": "只解释这次情境的偏好；不由效率、胜负或未体验推断能力与现实人格。",
+              "id": "ANNO25903.ALT1"
+            },
+            {
+              "text": "你已经能过一轮调酒小游戏。今晚手边只留一小会。先做什么？",
+              "scene": "调酒台还要不要再来一轮的第三个场景",
+              "question_type": "situational_action",
+              "source_ids": [
+                "ANNO259_BAR"
+              ],
+              "modes": [],
+              "options": [
+                {
+                  "id": "A",
+                  "label": "再压一轮失误，试试结算能不能更好",
+                  "signal": "score_goal_attempt"
+                },
+                {
+                  "id": "B",
+                  "label": "回到柜台边，去看之前留着没查的海报",
+                  "signal": "collector"
+                }
+              ],
+              "design_purpose": "把游戏小游戏反馈、记忆和熟练分开，不写真实调酒方法。",
+              "interpretation_boundary": "只解释这次情境的偏好；不由效率、胜负或未体验推断能力与现实人格。",
+              "id": "ANNO25903.ALT2"
+            }
+          ]
+        },
+        {
+          "id": "ANNO25904",
+          "number": 4,
+          "variants": [
+            {
+              "text": "斯柯普街角有个没去过的入口。任务方向已经在地图上。你先怎么走？",
+              "scene": "扫描还是自己看",
+              "question_type": "situational_action",
+              "source_ids": [
+                "ANNO259_CITY",
+                "ANNO259_STORE"
+              ],
+              "modes": [],
+              "options": [
+                {
+                  "id": "A",
+                  "label": "拐进新入口，扫一下附近什么能碰",
+                  "signal": "wanderer"
+                },
+                {
+                  "id": "B",
+                  "label": "打开地图，按主任务指向走",
+                  "signal": "navigation_information_review"
+                }
+              ],
+              "design_purpose": "区分使用游戏扫描、自己探索和以任务为主的现场取舍。",
+              "interpretation_boundary": "只解释这次情境的偏好；不由效率、胜负或未体验推断能力与现实人格。",
+              "id": "ANNO25904.V1"
+            },
+            {
+              "text": "安走进新房间，门边和桌上都摆着东西。你打算从哪里开始？",
+              "scene": "扫描还是自己看的另一情境",
+              "question_type": "situational_action",
+              "source_ids": [
+                "ANNO259_CITY"
+              ],
+              "modes": [],
+              "options": [
+                {
+                  "id": "A",
+                  "label": "先沿房间边上走一圈，自己看看布置",
+                  "signal": "wanderer"
+                },
+                {
+                  "id": "B",
+                  "label": "先开一次扫描，挑有提示的物件看",
+                  "signal": "scene_inspection"
+                }
+              ],
+              "design_purpose": "区分使用游戏扫描、自己探索和以任务为主的现场取舍。",
+              "interpretation_boundary": "只解释这次情境的偏好；不由效率、胜负或未体验推断能力与现实人格。",
+              "id": "ANNO25904.ALT1"
+            },
+            {
+              "text": "公寓谜案已经开了。走廊有可看的提示，你也知道哪儿继续主线。你现在去哪？",
+              "scene": "扫描还是自己看的第三个场景",
+              "question_type": "situational_action",
+              "source_ids": [
+                "ANNO259_LEADS",
+                "ANNO259_CITY"
+              ],
+              "modes": [],
+              "options": [
+                {
+                  "id": "A",
+                  "label": "先走主线，留着这条支线以后再回",
+                  "signal": "stated_objective_progress"
+                },
+                {
+                  "id": "B",
+                  "label": "先按公寓里的线索查这栋楼",
+                  "signal": "puzzle_breaker"
+                }
+              ],
+              "design_purpose": "区分使用游戏扫描、自己探索和以任务为主的现场取舍。",
+              "interpretation_boundary": "只解释这次情境的偏好；不由效率、胜负或未体验推断能力与现实人格。",
+              "id": "ANNO25904.ALT2"
+            }
+          ]
+        },
+        {
+          "id": "ANNO25905",
+          "number": 5,
+          "variants": [
+            {
+              "text": "同一套装备可以继续用。你手上的材料够做一种东西，商店也有现货。你先试哪边？",
+              "scene": "收东西还是买现成的",
+              "question_type": "situational_action",
+              "source_ids": [
+                "ANNO259_STORE"
+              ],
+              "modes": [],
+              "options": [
+                {
+                  "id": "A",
+                  "label": "先试在制造里做自己想要的那种",
+                  "signal": "crafting_action_sequence"
+                },
+                {
+                  "id": "B",
+                  "label": "在商店看现成的，挑一件马上能用的",
+                  "signal": "purchase_available_upgrade"
+                }
+              ],
+              "design_purpose": "使用游戏内资源和装备界面，选项只到游戏配装。",
+              "interpretation_boundary": "只解释这次情境的偏好；不由效率、胜负或未体验推断能力与现实人格。",
+              "id": "ANNO25905.V1"
+            },
+            {
+              "text": "捡到一块新芯片，安身上的旧配置已经用顺。你要怎么处理新芯片？",
+              "scene": "收东西还是买现成的的另一情境",
+              "question_type": "situational_action",
+              "source_ids": [
+                "ANNO259_STORE"
+              ],
+              "modes": [],
+              "options": [
+                {
+                  "id": "A",
+                  "label": "换到可装的位置，接下来用一段比比",
+                  "signal": "try_available_setup"
+                },
+                {
+                  "id": "B",
+                  "label": "先留在背包，沿用当前的装备搭配",
+                  "signal": "compare_available_setup"
+                }
+              ],
+              "design_purpose": "使用游戏内资源和装备界面，选项只到游戏配装。",
+              "interpretation_boundary": "只解释这次情境的偏好；不由效率、胜负或未体验推断能力与现实人格。",
+              "id": "ANNO25905.ALT1"
+            },
+            {
+              "text": "接下来要离开城镇。你还能用资源做补给，也够先改一个常用部件。先做哪样？",
+              "scene": "收东西还是买现成的的第三个场景",
+              "question_type": "situational_action",
+              "source_ids": [
+                "ANNO259_STORE",
+                "ANNO259_LEADS"
+              ],
+              "modes": [],
+              "options": [
+                {
+                  "id": "A",
+                  "label": "先拿补给，把要带的东西备足",
+                  "signal": "mission_preparation_plan"
+                },
+                {
+                  "id": "B",
+                  "label": "先改常用配置，下一段就想试它",
+                  "signal": "build_alchemist"
+                }
+              ],
+              "design_purpose": "使用游戏内资源和装备界面，选项只到游戏配装。",
+              "interpretation_boundary": "只解释这次情境的偏好；不由效率、胜负或未体验推断能力与现实人格。",
+              "id": "ANNO25905.ALT2"
+            }
+          ]
+        },
+        {
+          "id": "ANNO25906",
+          "number": 6,
+          "variants": [
+            {
+              "text": "研究基地里看见了存档电脑，附近还有一间没进过的房。你先干什么？",
+              "scene": "快到门口还有可看的东西",
+              "question_type": "situational_action",
+              "source_ids": [
+                "ANNO259_COLLECT",
+                "ANNO259_LEADS"
+              ],
+              "modes": [],
+              "options": [
+                {
+                  "id": "A",
+                  "label": "先去旁边那间看看，有没有猫或档案",
+                  "signal": "collector"
+                },
+                {
+                  "id": "B",
+                  "label": "先存现在这一步，再继续向出口走",
+                  "signal": "quest_progress_review"
+                }
+              ],
+              "design_purpose": "比较进度、收藏和按场景留下存档。",
+              "interpretation_boundary": "只解释这次情境的偏好；不由效率、胜负或未体验推断能力与现实人格。",
+              "id": "ANNO25906.V1"
+            },
+            {
+              "text": "公寓后巷的井盖能互动。包里有商人卖的薄荷点心，主任务还在远处。先去哪？",
+              "scene": "快到门口还有可看的东西的另一情境",
+              "question_type": "situational_action",
+              "source_ids": [
+                "ANNO259_CITY",
+                "ANNO259_COLLECT"
+              ],
+              "modes": [],
+              "options": [
+                {
+                  "id": "A",
+                  "label": "把它留着，先按主任务走",
+                  "signal": "stated_objective_progress"
+                },
+                {
+                  "id": "B",
+                  "label": "在井盖边试一试那份点心有什么用",
+                  "signal": "wanderer"
+                }
+              ],
+              "design_purpose": "比较进度、收藏和按场景留下存档。",
+              "interpretation_boundary": "只解释这次情境的偏好；不由效率、胜负或未体验推断能力与现实人格。",
+              "id": "ANNO25906.ALT1"
+            },
+            {
+              "text": "上楼的电梯就在眼前。楼层另一头还有个能进去的门。你愿意先走哪边？",
+              "scene": "快到门口还有可看的东西的第三个场景",
+              "question_type": "situational_action",
+              "source_ids": [
+                "ANNO259_COLLECT",
+                "ANNO259_LEADS"
+              ],
+              "modes": [],
+              "options": [
+                {
+                  "id": "A",
+                  "label": "先上电梯，把研究基地这段接下去",
+                  "signal": "stated_objective_progress"
+                },
+                {
+                  "id": "B",
+                  "label": "去旁边的房间看一眼，免得漏了收藏",
+                  "signal": "collector"
+                }
+              ],
+              "design_purpose": "比较进度、收藏和按场景留下存档。",
+              "interpretation_boundary": "只解释这次情境的偏好；不由效率、胜负或未体验推断能力与现实人格。",
+              "id": "ANNO25906.ALT2"
+            }
+          ]
+        },
+        {
+          "id": "ANNO25907",
+          "number": 7,
+          "variants": [
+            {
+              "text": "任务表里已经出现了调查虚拟主播的支线，主线也能继续。你这次先跟哪条？",
+              "scene": "开到港镇后先支线还是主线",
+              "question_type": "situational_action",
+              "source_ids": [
+                "ANNO259_STORE",
+                "ANNO259_LEADS"
+              ],
+              "modes": [],
+              "options": [
+                {
+                  "id": "A",
+                  "label": "去了解主播的身份，想看这条支线往哪走",
+                  "signal": "wanderer"
+                },
+                {
+                  "id": "B",
+                  "label": "先找安的弟弟，继续当前故事",
+                  "signal": "story_keeper"
+                }
+              ],
+              "design_purpose": "利用玩家确实遇到的具体支线，让不同追求成立。",
+              "interpretation_boundary": "只解释这次情境的偏好；不由效率、胜负或未体验推断能力与现实人格。",
+              "id": "ANNO25907.V1"
+            },
+            {
+              "text": "地图里能去港镇，也有一条城里没做完的委托。你先往哪边？",
+              "scene": "开到港镇后先支线还是主线的另一情境",
+              "question_type": "situational_action",
+              "source_ids": [
+                "ANNO259_LEADS"
+              ],
+              "modes": [],
+              "options": [
+                {
+                  "id": "A",
+                  "label": "先去港镇，把眼前这边的路走开",
+                  "signal": "wanderer"
+                },
+                {
+                  "id": "B",
+                  "label": "回城把委托做完，再进下一段主线",
+                  "signal": "quest_progress_review"
+                }
+              ],
+              "design_purpose": "利用玩家确实遇到的具体支线，让不同追求成立。",
+              "interpretation_boundary": "只解释这次情境的偏好；不由效率、胜负或未体验推断能力与现实人格。",
+              "id": "ANNO25907.ALT1"
+            },
+            {
+              "text": "离终点不远时，游戏还让你回头找卡斯托和梅丽莎。你打算怎么选？",
+              "scene": "开到港镇后先支线还是主线的第三个场景",
+              "question_type": "situational_action",
+              "source_ids": [
+                "ANNO259_END",
+                "ANNO259_LEADS"
+              ],
+              "modes": [],
+              "options": [
+                {
+                  "id": "A",
+                  "label": "先完成那条调查，弄清这两个人的事",
+                  "signal": "story_keeper"
+                },
+                {
+                  "id": "B",
+                  "label": "直接进现在打开的终局，先看这条路走到哪",
+                  "signal": "accept_story_outcome"
+                }
+              ],
+              "design_purpose": "利用玩家确实遇到的具体支线，让不同追求成立。",
+              "interpretation_boundary": "只解释这次情境的偏好；不由效率、胜负或未体验推断能力与现实人格。",
+              "id": "ANNO25907.ALT2"
+            }
+          ]
+        },
+        {
+          "id": "ANNO25908",
+          "number": 8,
+          "variants": [
+            {
+              "text": "现在能换安的服装。你要回玛格丽塔逛一圈。会先做什么？",
+              "scene": "选装扮还是换个玩法",
+              "question_type": "situational_action",
+              "source_ids": [
+                "ANNO259_BAR",
+                "ANNO259_UPDATES"
+              ],
+              "modes": [],
+              "options": [
+                {
+                  "id": "A",
+                  "label": "带原来的装束过去，先做没玩够的小游戏",
+                  "signal": "play_inventor"
+                },
+                {
+                  "id": "B",
+                  "label": "试新衣服，想看搭酒吧灯光是什么样",
+                  "signal": "style_director"
+                }
+              ],
+              "design_purpose": "比较已解锁的服装、小游戏和已确认存在的独立入口。",
+              "interpretation_boundary": "只解释这次情境的偏好；不由效率、胜负或未体验推断能力与现实人格。",
+              "id": "ANNO25908.V1"
+            },
+            {
+              "text": "通关后，菜单上已看到 Boss Rogue，也可以回故事继续补完。今晚先去哪？",
+              "scene": "选装扮还是换个玩法的另一情境",
+              "question_type": "situational_action",
+              "source_ids": [
+                "ANNO259_UPDATES",
+                "ANNO259_END"
+              ],
+              "modes": [],
+              "options": [
+                {
+                  "id": "A",
+                  "label": "回故事档，把之前没走完的两段再看看",
+                  "signal": "story_keeper"
+                },
+                {
+                  "id": "B",
+                  "label": "先进新模式，试试以前没用的搭配",
+                  "signal": "try_available_setup"
+                }
+              ],
+              "design_purpose": "比较已解锁的服装、小游戏和已确认存在的独立入口。",
+              "interpretation_boundary": "只解释这次情境的偏好；不由效率、胜负或未体验推断能力与现实人格。",
+              "id": "ANNO25908.ALT1"
+            },
+            {
+              "text": "回公寓时楼下还有街机，电脑也能打开。你想先停在什么地方？",
+              "scene": "选装扮还是换个玩法的第三个场景",
+              "question_type": "situational_action",
+              "source_ids": [
+                "ANNO259_CITY",
+                "ANNO259_BAR"
+              ],
+              "modes": [],
+              "options": [
+                {
+                  "id": "A",
+                  "label": "回到电脑，再看一遍以前读过的那封信",
+                  "signal": "story_keeper"
+                },
+                {
+                  "id": "B",
+                  "label": "留在街机上打一会儿，试试更好的结算",
+                  "signal": "score_goal_attempt"
+                }
+              ],
+              "design_purpose": "比较已解锁的服装、小游戏和已确认存在的独立入口。",
+              "interpretation_boundary": "只解释这次情境的偏好；不由效率、胜负或未体验推断能力与现实人格。",
+              "id": "ANNO25908.ALT2"
+            }
+          ]
+        },
+        {
+          "id": "ANNO25909",
+          "number": 9,
+          "variants": [
+            {
+              "text": "第一次从安的公寓出门后，哪种东西更让你愿意再逛斯柯普？",
+              "scene": "最记得哪次城市里绕路",
+              "question_type": "experience_reflection",
+              "source_ids": [
+                "ANNO259_CITY",
+                "ANNO259_STORE"
+              ],
+              "modes": [],
+              "options": [
+                {
+                  "id": "A",
+                  "label": "扫描时才发现角落还有能查的物件",
+                  "signal": "scene_inspection"
+                },
+                {
+                  "id": "B",
+                  "label": "路边有见过的人和店，想看看能不能多聊几句",
+                  "signal": "story_keeper"
+                }
+              ],
+              "design_purpose": "回忆具体的城市探索互动，不以进度判断表现。",
+              "interpretation_boundary": "只解释这次情境的偏好；不由效率、胜负或未体验推断能力与现实人格。",
+              "id": "ANNO25909.V1"
+            },
+            {
+              "text": "想起你走进玛格丽塔酒吧时，印象最深的是哪一件？",
+              "scene": "最记得哪次城市里绕路的另一情境",
+              "question_type": "experience_reflection",
+              "source_ids": [
+                "ANNO259_BAR",
+                "ANNO259_UPDATES"
+              ],
+              "modes": [],
+              "options": [
+                {
+                  "id": "A",
+                  "label": "去柜台帮中村调酒，画面变成小游戏",
+                  "signal": "play_inventor"
+                },
+                {
+                  "id": "B",
+                  "label": "离开柜台后慢慢看海报和灯光",
+                  "signal": "style_director"
+                }
+              ],
+              "design_purpose": "回忆具体的城市探索互动，不以进度判断表现。",
+              "interpretation_boundary": "只解释这次情境的偏好；不由效率、胜负或未体验推断能力与现实人格。",
+              "id": "ANNO25909.ALT1"
+            },
+            {
+              "text": "回想通关前沿途的港镇和研究区域，哪个回访像你平时会做的事？",
+              "scene": "最记得哪次城市里绕路的第三个场景",
+              "question_type": "experience_reflection",
+              "source_ids": [
+                "ANNO259_LEADS",
+                "ANNO259_END"
+              ],
+              "modes": [],
+              "options": [
+                {
+                  "id": "A",
+                  "label": "回旧地图，专挑此前没进去的小房间",
+                  "signal": "wanderer"
+                },
+                {
+                  "id": "B",
+                  "label": "追最后一条没听完的角色故事",
+                  "signal": "story_keeper"
+                }
+              ],
+              "design_purpose": "回忆具体的城市探索互动，不以进度判断表现。",
+              "interpretation_boundary": "只解释这次情境的偏好；不由效率、胜负或未体验推断能力与现实人格。",
+              "id": "ANNO25909.ALT2"
+            }
+          ]
+        },
+        {
+          "id": "ANNO25910",
+          "number": 10,
+          "variants": [
+            {
+              "text": "想到你捡到的一只 Cyber Neko+。什么最值得记？",
+              "scene": "收藏是怎么补上的",
+              "question_type": "experience_reflection",
+              "source_ids": [
+                "ANNO259_COLLECT"
+              ],
+              "modes": [],
+              "options": [
+                {
+                  "id": "A",
+                  "label": "我是在不经意拐进一间屋时看见它",
+                  "signal": "wanderer"
+                },
+                {
+                  "id": "B",
+                  "label": "这只刚好补上我一直差的一份收藏",
+                  "signal": "collector"
+                }
+              ],
+              "design_purpose": "回顾寻找特定物件、看档案和环境中偶然发现。",
+              "interpretation_boundary": "只解释这次情境的偏好；不由效率、胜负或未体验推断能力与现实人格。",
+              "id": "ANNO25910.V1"
+            },
+            {
+              "text": "酒吧里调查过海报之后，你更愿意再回去找什么？",
+              "scene": "收藏是怎么补上的的另一情境",
+              "question_type": "experience_reflection",
+              "source_ids": [
+                "ANNO259_BAR",
+                "ANNO259_STORE"
+              ],
+              "modes": [],
+              "options": [
+                {
+                  "id": "A",
+                  "label": "再看墙上的像素布置和灯牌",
+                  "signal": "style_director"
+                },
+                {
+                  "id": "B",
+                  "label": "补另一张没见过的档案海报",
+                  "signal": "collector"
+                }
+              ],
+              "design_purpose": "回顾寻找特定物件、看档案和环境中偶然发现。",
+              "interpretation_boundary": "只解释这次情境的偏好；不由效率、胜负或未体验推断能力与现实人格。",
+              "id": "ANNO25910.ALT1"
+            },
+            {
+              "text": "你走过许多场景，开扫描时经常能看到一闪。什么最吸引你继续查？",
+              "scene": "收藏是怎么补上的的第三个场景",
+              "question_type": "experience_reflection",
+              "source_ids": [
+                "ANNO259_CITY",
+                "ANNO259_COLLECT"
+              ],
+              "modes": [],
+              "options": [
+                {
+                  "id": "A",
+                  "label": "想知道背景物件和人物生活之间有没有关系",
+                  "signal": "story_keeper"
+                },
+                {
+                  "id": "B",
+                  "label": "发现连续几处藏着自己要集的东西",
+                  "signal": "collector"
+                }
+              ],
+              "design_purpose": "回顾寻找特定物件、看档案和环境中偶然发现。",
+              "interpretation_boundary": "只解释这次情境的偏好；不由效率、胜负或未体验推断能力与现实人格。",
+              "id": "ANNO25910.ALT2"
+            }
+          ]
+        },
+        {
+          "id": "ANNO25911",
+          "number": 11,
+          "variants": [
+            {
+              "text": "从三维街巷切到二维的关卡后，你最常记得哪种变化？",
+              "scene": "二维与三维切换",
+              "question_type": "experience_reflection",
+              "source_ids": [
+                "ANNO259_STORE",
+                "ANNO259_LEADS"
+              ],
+              "modes": [],
+              "options": [
+                {
+                  "id": "A",
+                  "label": "镜头变过来以后，安的移动和画面手感",
+                  "signal": "feedback_engine"
+                },
+                {
+                  "id": "B",
+                  "label": "同一座城市从街面和侧面看不一样",
+                  "signal": "style_director"
+                }
+              ],
+              "design_purpose": "区分二维到三维的视觉、交互反馈与叙事记忆。",
+              "interpretation_boundary": "只解释这次情境的偏好；不由效率、胜负或未体验推断能力与现实人格。",
+              "id": "ANNO25911.V1"
+            },
+            {
+              "text": "想起从酒吧上楼，看完全息影像那次。哪点让你还惦记？",
+              "scene": "二维与三维切换的另一情境",
+              "question_type": "experience_reflection",
+              "source_ids": [
+                "ANNO259_BAR",
+                "ANNO259_STORE"
+              ],
+              "modes": [],
+              "options": [
+                {
+                  "id": "A",
+                  "label": "原来安和家人以前是这样相处的",
+                  "signal": "story_keeper"
+                },
+                {
+                  "id": "B",
+                  "label": "生活场景里的像素细节和灯光",
+                  "signal": "style_director"
+                }
+              ],
+              "design_purpose": "区分二维到三维的视觉、交互反馈与叙事记忆。",
+              "interpretation_boundary": "只解释这次情境的偏好；不由效率、胜负或未体验推断能力与现实人格。",
+              "id": "ANNO25911.ALT1"
+            },
+            {
+              "text": "你看过不止一个结尾。回想哪种内容对你更重要？",
+              "scene": "二维与三维切换的第三个场景",
+              "question_type": "experience_reflection",
+              "source_ids": [
+                "ANNO259_END"
+              ],
+              "modes": [],
+              "options": [
+                {
+                  "id": "A",
+                  "label": "一些看似可绕开的支线，后来接回了故事",
+                  "signal": "story_keeper"
+                },
+                {
+                  "id": "B",
+                  "label": "发展到了自己的结局，想记下我是怎么选的",
+                  "signal": "accept_story_outcome"
+                }
+              ],
+              "design_purpose": "区分二维到三维的视觉、交互反馈与叙事记忆。",
+              "interpretation_boundary": "只解释这次情境的偏好；不由效率、胜负或未体验推断能力与现实人格。",
+              "id": "ANNO25911.ALT2"
+            }
+          ]
+        },
+        {
+          "id": "ANNO25912",
+          "number": 12,
+          "variants": [
+            {
+              "text": "如果再从斯柯普出门，你最想先改动哪一段经历？",
+              "scene": "下一周目想换哪件事",
+              "question_type": "experience_reflection",
+              "source_ids": [
+                "ANNO259_CITY",
+                "ANNO259_COLLECT"
+              ],
+              "modes": [],
+              "options": [
+                {
+                  "id": "A",
+                  "label": "多走巷子，把以前没碰到的收藏找出来",
+                  "signal": "collector"
+                },
+                {
+                  "id": "B",
+                  "label": "更多读邮件和相片，弄清安身上的旧事",
+                  "signal": "story_keeper"
+                }
+              ],
+              "design_purpose": "从明确可重玩的楼层、城镇、调酒选择收束偏好。",
+              "interpretation_boundary": "只解释这次情境的偏好；不由效率、胜负或未体验推断能力与现实人格。",
+              "id": "ANNO25912.V1"
+            },
+            {
+              "text": "下次再来玛格丽塔，哪件事会让你想多停一晚？",
+              "scene": "下一周目想换哪件事的另一情境",
+              "question_type": "experience_reflection",
+              "source_ids": [
+                "ANNO259_BAR",
+                "ANNO259_UPDATES"
+              ],
+              "modes": [],
+              "options": [
+                {
+                  "id": "A",
+                  "label": "去看容易错过的全息片段和店里的人",
+                  "signal": "story_keeper"
+                },
+                {
+                  "id": "B",
+                  "label": "在吧台把小游戏再练顺一点",
+                  "signal": "practice_seeker"
+                }
+              ],
+              "design_purpose": "从明确可重玩的楼层、城镇、调酒选择收束偏好。",
+              "interpretation_boundary": "只解释这次情境的偏好；不由效率、胜负或未体验推断能力与现实人格。",
+              "id": "ANNO25912.ALT1"
+            },
+            {
+              "text": "从研究基地回头还有些空余。你想重做哪种决定？",
+              "scene": "下一周目想换哪件事的第三个场景",
+              "question_type": "experience_reflection",
+              "source_ids": [
+                "ANNO259_LEADS",
+                "ANNO259_COLLECT",
+                "ANNO259_STORE"
+              ],
+              "modes": [],
+              "options": [
+                {
+                  "id": "A",
+                  "label": "重配一块芯片，看看同一段走起来有什么变化",
+                  "signal": "build_alchemist"
+                },
+                {
+                  "id": "B",
+                  "label": "走上次直接路过的旁边房间",
+                  "signal": "wanderer"
+                }
+              ],
+              "design_purpose": "从明确可重玩的楼层、城镇、调酒选择收束偏好。",
+              "interpretation_boundary": "只解释这次情境的偏好；不由效率、胜负或未体验推断能力与现实人格。",
+              "id": "ANNO25912.ALT2"
+            }
+          ]
+        }
+      ],
+      "version": "0.5.0+44cdda8bf242"
+    }
+  ],
+  "sources": [
+    {
+      "id": "F123_STORE",
+      "title": "EA / Codemasters · Steam F1 23（2108330）",
+      "url": "https://store.steampowered.com/app/2108330/F1_23/",
+      "kind": "official_store",
+      "supports": [
+        "PC 标准版身份",
+        "Braking Point 2、F1 World、比赛模式"
+      ],
+      "limits": "仅用 2023 本体体验，不要求豪华版、付费内容或其他年份作品。",
+      "checked_at": "2026-12-01"
+    },
+    {
+      "id": "F123_RELEASE",
+      "title": "EA · F1 23 正式发行说明",
+      "url": "https://news.ea.com/press-releases/press-releases-details/2023/Be-the-Last-to-Brake-and-Race-to-Your-Legacy-EA-SPORTSF1-23-Available-Now-Worldwide/default.aspx",
+      "kind": "official_news",
+      "supports": [
+        "35% 比赛长度、红旗设置、F1 与 F2 赛道内容",
+        "拉斯维加斯、卢赛尔、上海和波尔蒂芒等游戏赛道",
+        "剧情人物、附加目标和 F1 World 进度"
+      ],
+      "limits": "只按已经玩过的游戏界面、规则和赛道，不当作现实驾驶资料。",
+      "checked_at": "2026-12-01"
+    },
+    {
+      "id": "F123_STORY",
+      "title": "EA SPORTS F1 · Braking Point 2 与 F1 World 官方介绍",
+      "url": "https://www.youtube.com/watch?v=UovIvKq6794",
+      "kind": "official_gameplay",
+      "supports": [
+        "剧情章节、Konnersport 车队、车手剧情与表现目标",
+        "F1 World 升级和排位"
+      ],
+      "limits": "题面用玩家所见进展，不预设重新选择已完成章节、分支后果或特定奖励。",
+      "checked_at": "2026-12-01"
+    },
+    {
+      "id": "F123_RECAP",
+      "title": "EA SPORTS F1 · Braking Point 官方前情回顾",
+      "url": "https://www.youtube.com/watch?v=gBqUAxr4YeM",
+      "kind": "official_gameplay",
+      "supports": [
+        "Aiden Jackson、Devon Butler、Callie Mayer 与 Konnersport"
+      ],
+      "limits": "只复述 EA 所列角色关系。问题不声称能任意切换视角或改写官方剧情。",
+      "checked_at": "2026-12-01"
+    },
+    {
+      "id": "F123_WORLD",
+      "title": "EA / Codemasters · Steam 上的 Discover F1 World",
+      "url": "https://steamcommunity.com/games/2108330/announcements/detail/3692435565219731186",
+      "kind": "official_news",
+      "supports": [
+        "Tech Level、系列赛、零件和团队成员",
+        "回收为制作资源、团队合同、目标和收藏册",
+        "排位分组与同等性能规则"
+      ],
+      "limits": "只用实际已显示的游戏功能。没有活动有效期、开箱或消费假设。",
+      "checked_at": "2026-12-01"
+    },
+    {
+      "id": "F123_ACCESS",
+      "title": "EA · F1 23 的 PC 辅助功能与界面",
+      "url": "https://www.ea.com/able/resources/f1-23",
+      "kind": "official_manual",
+      "supports": [
+        "剧情难度及暂停页教程",
+        "选项筛选和 AI 难度",
+        "OSD 位置、视野、图形、字幕、音量及语言",
+        "部分游戏可闪回"
+      ],
+      "limits": "只问游戏设置。按题面可调功能、模式及版本，不描述驾驶方法。",
+      "checked_at": "2026-12-01"
+    },
+    {
+      "id": "SCP241260_STEAM",
+      "title": "Frogwares：Steam 本体简体中文页",
+      "url": "https://store.steampowered.com/app/241260/Sherlock_Holmes_Crimes_and_Punishments/?l=schinese",
+      "kind": "publisher",
+      "checked_at": "2026-12-01",
+      "supports": [
+        "Steam App 241260，Windows 单人",
+        "六案和可选结论"
+      ],
+      "limits": "范围为本体六案。"
+    },
+    {
+      "id": "SCP241260_BUILD",
+      "title": "SteamDB：Frogwares Windows 本体公开构建",
+      "url": "https://steamdb.info/app/241260/depots/",
+      "kind": "store_build_history",
+      "checked_at": "2026-12-01",
+      "supports": [
+        "2019-10-04 的 public build 4257477"
+      ],
+      "limits": "与旧低配测试分支和数字书区分。"
+    },
+    {
+      "id": "SCP241260_ZH",
+      "title": "Frogwares：本体官方简体中文公告",
+      "url": "https://store.steampowered.com/news/posts/?appids=241260&enddate=1612944811&feed=steam_community_announcements",
+      "kind": "developer",
+      "checked_at": "2026-12-01",
+      "supports": [
+        "官方中文题名及简中界面"
+      ],
+      "limits": "用来核对版本语言。"
+    },
+    {
+      "id": "SCP241260_TOOLS",
+      "title": "Frogwares 原文：观察、人物肖像、想象和推理空间",
+      "url": "https://blog.playstation.com/archive/2014/01/31/new-sherlock-holmes-crimes-punishments-trailer-shows-ps3-ps4-gameplay/",
+      "kind": "developer",
+      "checked_at": "2026-12-01",
+      "supports": [
+        "可观察人物和现场，使用已收集的线索回应对话",
+        "推理空间、结论和道德评价"
+      ],
+      "limits": "依 PC 本体流程核对这些跨平台共用机制。"
+    },
+    {
+      "id": "SCP241260_CHOICES",
+      "title": "Frogwares 原文：调查分支和结案选择",
+      "url": "https://blog.playstation.com/archive/2014/06/06/new-sherlock-holmes-crimes-punishments-trailer-debuts",
+      "kind": "developer",
+      "checked_at": "2026-12-01",
+      "supports": [
+        "多找线索能解锁更多推理，结案可选择结论及处理"
+      ],
+      "limits": "只使用游戏内交互。"
+    },
+    {
+      "id": "SCP241260_PLAY",
+      "title": "六案完整 PC 实录",
+      "url": "https://www.youtube.com/watch?v=DXnuzdxf4Lc",
+      "kind": "firsthand_gameplay",
+      "checked_at": "2026-12-01",
+      "supports": [
+        "完整本体案件顺序及环境演出"
+      ],
+      "limits": "不考画面中的暴力细节。"
+    },
+    {
+      "id": "SCP241260_GUIDE",
+      "title": "GameBoomers 作者实玩：本体六案和 UI",
+      "url": "https://www.gameboomers.com/wtcheats/pcSs/SH7/SH7.htm",
+      "kind": "firsthand_gameplay",
+      "checked_at": "2026-12-01",
+      "supports": [
+        "案件地图与互动、贝克街档案和托比、结案回放和案件记录"
+      ],
+      "limits": "依具体案件的 PC 顺序使用；不使用攻略所列实际作案或危险手段。"
+    },
+    {
+      "id": "SCP241260_LOCALE",
+      "title": "Steam 简中玩家本体实测：推理、结局与案件回放",
+      "url": "https://steamcommunity.com/sharedfiles/filedetails/?id=2186447280",
+      "kind": "firsthand_gameplay",
+      "checked_at": "2026-12-01",
+      "supports": [
+        "罗马浴场、格兰奇庄园、皇家植物园、半月街",
+        "已确认章节重玩，确认结案前可重选结局",
+        "人物肖像、有跳过提示的小游戏、托比和来信"
+      ],
+      "limits": "半月街结案的部分中文说明曾有错位，题中不引用其描述。"
+    },
+    {
+      "id": "SCP241260_BLACK",
+      "title": "Gamepressure 实玩截图：黑彼得案住处与初始物件",
+      "url": "https://www.gamepressure.com/sherlock/inspect-the-crime-scene-at-woodmans-lee/z8685e",
+      "kind": "firsthand_gameplay",
+      "checked_at": "2026-12-01",
+      "supports": [
+        "小屋的航船铭牌和烟袋、室外脚印"
+      ],
+      "limits": "场景里只取物件与游戏观察菜单。"
+    },
+    {
+      "id": "SCP241260_SUSPECT",
+      "title": "Gamepressure 实玩截图：黑彼得案警局线索",
+      "url": "https://www.gamepressure.com/sherlock/examine-liam-hurtleys-and-john-neligans-belongings-and-talk-to-t/z66862",
+      "kind": "firsthand_gameplay",
+      "checked_at": "2026-12-01",
+      "supports": [
+        "奈里根、赫特里及他们的物品"
+      ],
+      "limits": "题中问查看物件和人物观察的顺序。"
+    },
+    {
+      "id": "SCP241260_RAIL",
+      "title": "Gamepressure 实玩截图：列车案的站长、电报和轨道",
+      "url": "https://www.gamepressure.com/sherlock/inspect-the-scene-and-find-more-information-about-the-vanished-t/zd6869",
+      "kind": "firsthand_gameplay",
+      "checked_at": "2026-12-01",
+      "supports": [
+        "伊夫舍姆、布里德灵顿等车站调查",
+        "站长肖像、车站电报和车轨痕迹"
+      ],
+      "limits": "不使用铁路破坏或作案的实施线索。"
+    },
+    {
+      "id": "SCP241260_BATH",
+      "title": "Gamepressure 实玩截图：罗马浴场发掘区",
+      "url": "https://www.gamepressure.com/sherlock/search-the-excavation-site/z9687d",
+      "kind": "firsthand_gameplay",
+      "checked_at": "2026-12-01",
+      "supports": [
+        "发掘区地图、可调查的神庙文献和地面壁画"
+      ],
+      "limits": "只用探索点及游戏内图像。"
+    },
+    {
+      "id": "SCP241260_ABBEY",
+      "title": "Gamepressure 实玩截图：格兰奇庄园餐厅",
+      "url": "https://www.gamepressure.com/sherlock/inspect-the-crime-scene-in-the-dining-room/zc6886",
+      "kind": "firsthand_gameplay",
+      "checked_at": "2026-12-01",
+      "supports": [
+        "餐厅酒杯、酒瓶、现场切换与庄园调查"
+      ],
+      "limits": "不考现场的暴力细节。"
+    },
+    {
+      "id": "SCP241260_KEW",
+      "title": "Gamepressure 实玩截图：皇家植物园的花房与员工区",
+      "url": "https://www.gamepressure.com/sherlock/inspect-kew-gardens-staff-buildings-and-gather-information-on-mo/zc688f",
+      "kind": "firsthand_gameplay",
+      "checked_at": "2026-12-01",
+      "supports": [
+        "员工肖像、温室、留声机、员工桌、回住所翻百科书架"
+      ],
+      "limits": "说法以已到当前调查阶段为条件。"
+    },
+    {
+      "id": "SCP241260_TOBY",
+      "title": "Gamepressure 实玩截图：切换托比追踪虚拟气味",
+      "url": "https://www.gamepressure.com/sherlock/use-toby-to-track-the-strange-scent-from-the-laboratory/z76890",
+      "kind": "firsthand_gameplay",
+      "checked_at": "2026-12-01",
+      "supports": [
+        "皇家植物园的托比视角、气味路线和埋藏瓶子"
+      ],
+      "limits": "只取电子游戏的视角与追踪画面。"
+    },
+    {
+      "id": "SCP241260_TIME",
+      "title": "Gamepressure 实玩截图：皇家植物园的录音和时间线",
+      "url": "https://www.gamepressure.com/sherlock/set-out-the-timeline-of-the-murder-at-kew-gardens/zc6895",
+      "kind": "firsthand_gameplay",
+      "checked_at": "2026-12-01",
+      "supports": [
+        "留声机录音、让时间线重演、比较不同人物时间"
+      ],
+      "limits": "不提供解谜标准答案。"
+    },
+    {
+      "id": "SCP241260_HALF",
+      "title": "Gamepressure 实玩截图：半月街证人和涉案饰品",
+      "url": "https://www.gamepressure.com/sherlock/a-half-moon-walk/zf6898",
+      "kind": "firsthand_gameplay",
+      "checked_at": "2026-12-01",
+      "supports": [
+        "半月街对话和物件、小巷重演、莱顿在苏格兰场、古手镯"
+      ],
+      "limits": "沿章节的独立截图核对地点和物件。"
+    },
+    {
+      "id": "SCP241260_ARCH",
+      "title": "Gamepressure 实玩截图：半月街手镯的档案线索",
+      "url": "https://www.gamepressure.com/sherlock/investigate-the-ancient-bracelet-and-find-out-how-it-could-have-/za689c",
+      "kind": "firsthand_gameplay",
+      "checked_at": "2026-12-01",
+      "supports": [
+        "贝克街书架百科和旧报纸、可去当铺检查物件"
+      ],
+      "limits": "只取游戏内调查顺序与地点。"
+    },
+    {
+      "id": "ANNO259_STORE",
+      "title": "ThinkingStars：纪元：变异官方 Steam 简中商店",
+      "url": "https://store.steampowered.com/app/1368030/ANNO_Mutationem/?l=schinese",
+      "kind": "official_store",
+      "checked_at": "2026-12-01",
+      "supports": [
+        "安与绫音、寻找弟弟",
+        "三维探索和二维关卡",
+        "换装备、芯片和物资",
+        "酒吧兼职、义体柯基、虚拟主播"
+      ],
+      "limits": "不用于证明人格信号；不采用易变价格、伤害或数量。"
+    },
+    {
+      "id": "ANNO259_UPDATES",
+      "title": "ThinkingStars：Steam 正式版更新与街机内容",
+      "url": "https://steamcommunity.com/app/1368030/eventcomments/",
+      "kind": "official_release_notes",
+      "checked_at": "2026-12-01",
+      "supports": [
+        "正式版街机和调酒小游戏更新",
+        "新服装",
+        "Boss Rogue 独立玩法入口"
+      ],
+      "limits": "小游戏沿用本体可玩的内容，不使用更新前的分数、判定或按键。"
+    },
+    {
+      "id": "ANNO259_CITY",
+      "title": "实玩记录：斯柯普城开场",
+      "url": "https://www.neoseeker.com/anno-mutationem/walkthrough/Skopp_City",
+      "kind": "firsthand_gameplay_documentation",
+      "checked_at": "2026-12-01",
+      "supports": [
+        "卧室电脑可存档和读邮件",
+        "相片、扫描选项、衣柜、猫收藏与街边商人"
+      ],
+      "limits": "不用于证明人格信号；不采用易变价格、伤害或数量。"
+    },
+    {
+      "id": "ANNO259_BAR",
+      "title": "实玩记录：玛格丽塔与酒吧",
+      "url": "https://www.neoseeker.com/anno-mutationem/walkthrough/Margaritia",
+      "kind": "firsthand_gameplay_documentation",
+      "checked_at": "2026-12-01",
+      "supports": [
+        "酒保制服、调酒和存档",
+        "二楼全息影像",
+        "TonG 游戏机、柜台猫收藏、海报"
+      ],
+      "limits": "不用于证明人格信号；不采用易变价格、伤害或数量。"
+    },
+    {
+      "id": "ANNO259_LEADS",
+      "title": "实玩记录：主线和各条支线",
+      "url": "https://www.neoseeker.com/anno-mutationem/walkthrough",
+      "kind": "firsthand_gameplay_documentation",
+      "checked_at": "2026-12-01",
+      "supports": [
+        "公寓谜案、虚拟主播、港镇、货船与研究基地等可达场景",
+        "可查看任务与地图"
+      ],
+      "limits": "不用于证明人格信号；不采用易变价格、伤害或数量。"
+    },
+    {
+      "id": "ANNO259_COLLECT",
+      "title": "实玩记录：Cyber Neko+ 及主线线索",
+      "url": "https://www.neoseeker.com/anno-mutationem/Collectibles/Cyber_Neko%2B",
+      "kind": "firsthand_gameplay_documentation",
+      "checked_at": "2026-12-01",
+      "supports": [
+        "家里、公寓后巷、研究基地房间等有 Cyber Neko+ 收藏物",
+        "处于可进状态时可探索收藏和支线"
+      ],
+      "limits": "不用于证明人格信号；不采用易变价格、伤害或数量。"
+    },
+    {
+      "id": "ANNO259_END",
+      "title": "实玩记录：结局前回访和不同结尾",
+      "url": "https://www.neoseeker.com/anno-mutationem/walkthrough/Tying_Loose_Ends",
+      "kind": "firsthand_gameplay_documentation",
+      "checked_at": "2026-12-01",
+      "supports": [
+        "终局前可先回访收集",
+        "卡斯托和梅丽莎的同行调查是结尾分支条件之一"
+      ],
+      "limits": "只在题中已清楚提示可回访时问玩家先做什么，不代替玩家选择剧情。"
+    }
+  ],
+  "pack_history": [
+    {
+      "game_ids": [
+        "steam-2108330"
+      ],
+      "version": "0.5.0+72a846ed45b2",
+      "path": "config/question-packs-history/f123pc-72a846ed45b2.json"
+    },
+    {
+      "game_ids": [
+        "steam-241260"
+      ],
+      "version": "0.5.0+a5909dc909f2",
+      "path": "config/question-packs-history/native.sherlock-crimes-punishments-pc-a5909dc909f2.json"
+    },
+    {
+      "game_ids": [
+        "steam-1368030"
+      ],
+      "version": "0.5.0+44cdda8bf242",
+      "path": "config/question-packs-history/anno259-44cdda8bf242.json"
+    }
+  ],
+  "modules": [
+    "question_batch257_f123",
+    "question_batch257_crimespunishments",
+    "question_batch259_anno"
+  ]
+}

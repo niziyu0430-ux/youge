@@ -1,0 +1,986 @@
+{
+  "id": "windblown260",
+  "title": "风中行者",
+  "game_ids": [
+    "steam-1911610"
+  ],
+  "scope": "Steam PC · 0.99 轮次和方舟",
+  "author_review": "source_checked_and_editorially_revised",
+  "player_trial": "not_performed",
+  "status": "released_exploratory",
+  "editorial_notes": [
+    "围绕 0.99 已有的路线、记忆、礼物和合作系统。联机经历和后期物品均可换题。"
+  ],
+  "modes": [
+    {
+      "id": "default",
+      "label": "Steam PC · 0.99 轮次和方舟",
+      "initial_variants": {}
+    }
+  ],
+  "slots": [
+    {
+      "id": "WINDBLOWN26001",
+      "number": 1,
+      "variants": [
+        {
+          "text": "浮岛上有两条岔路。熟悉的方向能快点走，另一边还没看过。你往哪边？",
+          "scene": "岛上的岔口怎么走",
+          "question_type": "situational_action",
+          "source_ids": [
+            "WIND260_CORE",
+            "WIND260_PATCH"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "顺熟路走，先接着往传送口去",
+              "signal": "route_choice"
+            },
+            {
+              "id": "B",
+              "label": "跳到没看过那边，找这一轮才有的岔路",
+              "signal": "wanderer"
+            }
+          ],
+          "design_purpose": "比较探图、优化路线和先拿显示的收益。",
+          "interpretation_boundary": "只解释这次情境的偏好；不由效率、胜负或未体验推断能力与现实人格。",
+          "id": "WINDBLOWN26001.V1"
+        },
+        {
+          "text": "出口这次有两个。一个奖励适合手里的搭配，另一个岛你没怎么去过。你选哪个？",
+          "scene": "岛上的岔口怎么走的另一情境",
+          "question_type": "situational_action",
+          "source_ids": [
+            "WIND260_PATCH",
+            "WIND260_MEMORY"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "按出口提示挑适合这套配置的",
+              "signal": "build_alchemist"
+            },
+            {
+              "id": "B",
+              "label": "走不熟的岛，看看它的路线和东西",
+              "signal": "wanderer"
+            }
+          ],
+          "design_purpose": "比较探图、优化路线和先拿显示的收益。",
+          "interpretation_boundary": "只解释这次情境的偏好；不由效率、胜负或未体验推断能力与现实人格。",
+          "id": "WINDBLOWN26001.ALT1"
+        },
+        {
+          "text": "看到一个快返传送器。不远处还有个刚才路过的支路。现在怎么走？",
+          "scene": "岛上的岔口怎么走的第三个场景",
+          "question_type": "situational_action",
+          "source_ids": [
+            "WIND260_PATCH"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "先去支路看看，再用快返接回正路",
+              "signal": "wanderer"
+            },
+            {
+              "id": "B",
+              "label": "不绕支路，直接往本来要去的出口跑",
+              "signal": "route_choice"
+            }
+          ],
+          "design_purpose": "比较探图、优化路线和先拿显示的收益。",
+          "interpretation_boundary": "只解释这次情境的偏好；不由效率、胜负或未体验推断能力与现实人格。",
+          "id": "WINDBLOWN26001.ALT2"
+        }
+      ]
+    },
+    {
+      "id": "WINDBLOWN26002",
+      "number": 2,
+      "variants": [
+        {
+          "text": "已经带了两件用顺的装备。新捡到的那件也能和其中一件配。你怎么选？",
+          "scene": "两套物件留下哪一套",
+          "question_type": "situational_action",
+          "source_ids": [
+            "WIND260_CORE",
+            "WIND260_PRESS"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "换一件试新的组合，看看切换手感",
+              "signal": "build_alchemist"
+            },
+            {
+              "id": "B",
+              "label": "先留老搭配，照熟悉的提示往下走",
+              "signal": "compare_available_setup"
+            }
+          ],
+          "design_purpose": "问游戏内装备栏换法，区分惯用节奏与试新搭配。",
+          "interpretation_boundary": "只解释这次情境的偏好；不由效率、胜负或未体验推断能力与现实人格。",
+          "id": "WINDBLOWN26002.V1"
+        },
+        {
+          "text": "第一份礼物能加强刚在用的东西，也刷到一个愿意围绕它重配的。你拿哪个？",
+          "scene": "两套物件留下哪一套的另一情境",
+          "question_type": "situational_action",
+          "source_ids": [
+            "WIND260_PRESS",
+            "WIND260_PATCH"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "拿新的，后面再找机会补齐另一种玩法",
+              "signal": "build_alchemist"
+            },
+            {
+              "id": "B",
+              "label": "先强化自己现在用得顺的搭配",
+              "signal": "stated_objective_progress"
+            }
+          ],
+          "design_purpose": "问游戏内装备栏换法，区分惯用节奏与试新搭配。",
+          "interpretation_boundary": "只解释这次情境的偏好；不由效率、胜负或未体验推断能力与现实人格。",
+          "id": "WINDBLOWN26002.ALT1"
+        },
+        {
+          "text": "你在装备栏能比较两件不同的物件。一个稀有度高，另一个是一直想用的组合。你优先试哪个？",
+          "scene": "两套物件留下哪一套的第三个场景",
+          "question_type": "situational_action",
+          "source_ids": [
+            "WIND260_PRESS",
+            "WIND260_PATCH"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "先把熟悉的那套组合配起来",
+              "signal": "build_alchemist"
+            },
+            {
+              "id": "B",
+              "label": "先试稀有的，看它多出来的变化",
+              "signal": "try_available_setup"
+            }
+          ],
+          "design_purpose": "问游戏内装备栏换法，区分惯用节奏与试新搭配。",
+          "interpretation_boundary": "只解释这次情境的偏好；不由效率、胜负或未体验推断能力与现实人格。",
+          "id": "WINDBLOWN26002.ALT2"
+        }
+      ]
+    },
+    {
+      "id": "WINDBLOWN26003",
+      "number": 3,
+      "variants": [
+        {
+          "text": "方舟的记忆牌组可以保存。下一轮你想偏向熟悉的礼物，还是多留些不同的？",
+          "scene": "为什么停下来翻记忆牌组",
+          "question_type": "situational_action",
+          "source_ids": [
+            "WIND260_PATCH",
+            "WIND260_MEMORY"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "挑常用的礼物，给自己准备一套明确的方向",
+              "signal": "systems_builder"
+            },
+            {
+              "id": "B",
+              "label": "多留下用得少的，进岛看看能抽出什么组合",
+              "signal": "wanderer"
+            }
+          ],
+          "design_purpose": "涵盖方舟可用的牌组配置与路线偏好。",
+          "interpretation_boundary": "只解释这次情境的偏好；不由效率、胜负或未体验推断能力与现实人格。",
+          "id": "WINDBLOWN26003.V1"
+        },
+        {
+          "text": "上次保存的牌组还在，另一个位置也能存。你想怎么试新的搭配？",
+          "scene": "为什么停下来翻记忆牌组的另一情境",
+          "question_type": "situational_action",
+          "source_ids": [
+            "WIND260_MEMORY",
+            "WIND260_PATCH"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "保留旧套，另存一套以便回来对比",
+              "signal": "systems_builder"
+            },
+            {
+              "id": "B",
+              "label": "先在原套里只换一两件，看下一局抽到什么",
+              "signal": "try_action_variant"
+            }
+          ],
+          "design_purpose": "涵盖方舟可用的牌组配置与路线偏好。",
+          "interpretation_boundary": "只解释这次情境的偏好；不由效率、胜负或未体验推断能力与现实人格。",
+          "id": "WINDBLOWN26003.ALT1"
+        },
+        {
+          "text": "新拿到一段记忆已经解锁。你准备出征，还能停在方舟上多一会。先怎么做？",
+          "scene": "为什么停下来翻记忆牌组的第三个场景",
+          "question_type": "situational_action",
+          "source_ids": [
+            "WIND260_CORE",
+            "WIND260_MEMORY"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "看新记忆放进哪个位置合适",
+              "signal": "creative_workflow_plan"
+            },
+            {
+              "id": "B",
+              "label": "保持牌组，直接再开一轮认熟上一条路",
+              "signal": "practice_seeker"
+            }
+          ],
+          "design_purpose": "涵盖方舟可用的牌组配置与路线偏好。",
+          "interpretation_boundary": "只解释这次情境的偏好；不由效率、胜负或未体验推断能力与现实人格。",
+          "id": "WINDBLOWN26003.ALT2"
+        }
+      ]
+    },
+    {
+      "id": "WINDBLOWN26004",
+      "number": 4,
+      "variants": [
+        {
+          "text": "时限宝箱还有计时，你也看到没走过的边岛。先做哪件？",
+          "scene": "限时箱旁要不要另走一段",
+          "question_type": "situational_action",
+          "source_ids": [
+            "WIND260_PATCH"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "先上边岛，看看这一把还能发现什么",
+              "signal": "wanderer"
+            },
+            {
+              "id": "B",
+              "label": "先走能到宝箱的路，争取赶上计时",
+              "signal": "score_goal_attempt"
+            }
+          ],
+          "design_purpose": "以明确可见的时限和绕路呈现有成本的选择。",
+          "interpretation_boundary": "只解释这次情境的偏好；不由效率、胜负或未体验推断能力与现实人格。",
+          "id": "WINDBLOWN26004.V1"
+        },
+        {
+          "text": "地图上已经找到出口，下一段还有时间找可选宝箱。你想怎么走？",
+          "scene": "限时箱旁要不要另走一段的另一情境",
+          "question_type": "situational_action",
+          "source_ids": [
+            "WIND260_PATCH",
+            "WIND260_CORE"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "回头查一下宝箱和没看过的支路",
+              "signal": "optional_objective"
+            },
+            {
+              "id": "B",
+              "label": "沿当前方向把这段收完，先去出口",
+              "signal": "stated_objective_progress"
+            }
+          ],
+          "design_purpose": "以明确可见的时限和绕路呈现有成本的选择。",
+          "interpretation_boundary": "只解释这次情境的偏好；不由效率、胜负或未体验推断能力与现实人格。",
+          "id": "WINDBLOWN26004.ALT1"
+        },
+        {
+          "text": "到了剧情房，宝箱计时暂停。你现在有空站一会，会留给什么？",
+          "scene": "限时箱旁要不要另走一段的第三个场景",
+          "question_type": "situational_action",
+          "source_ids": [
+            "WIND260_PATCH"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "先想好出去后怎么接上跑宝箱的路线",
+              "signal": "puzzle_action_plan"
+            },
+            {
+              "id": "B",
+              "label": "多看看房间里刚遇到的一段记录",
+              "signal": "story_keeper"
+            }
+          ],
+          "design_purpose": "以明确可见的时限和绕路呈现有成本的选择。",
+          "interpretation_boundary": "只解释这次情境的偏好；不由效率、胜负或未体验推断能力与现实人格。",
+          "id": "WINDBLOWN26004.ALT2"
+        }
+      ]
+    },
+    {
+      "id": "WINDBLOWN26005",
+      "number": 5,
+      "variants": [
+        {
+          "text": "商店有合用的新物件，也能用资源把手上的路数再补一点。但只够一项。你选哪个？",
+          "scene": "商店先花在哪",
+          "question_type": "situational_action",
+          "source_ids": [
+            "WIND260_PRESS",
+            "WIND260_PATCH"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "买新物件，想把这一轮换个玩法",
+              "signal": "try_available_setup"
+            },
+            {
+              "id": "B",
+              "label": "优先补现有配置，继续做自己这一把的目标",
+              "signal": "self_selected_goal_progress"
+            }
+          ],
+          "design_purpose": "使用游戏内奖励预算和强化界面作真实取舍。",
+          "interpretation_boundary": "只解释这次情境的偏好；不由效率、胜负或未体验推断能力与现实人格。",
+          "id": "WINDBLOWN26005.V1"
+        },
+        {
+          "text": "现在可以买商店里的东西，还没知道下一块岛会出什么。你先怎么处理？",
+          "scene": "商店先花在哪的另一情境",
+          "question_type": "situational_action",
+          "source_ids": [
+            "WIND260_PATCH"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "先把当前看中的买下，下段就用",
+              "signal": "purchase_available_upgrade"
+            },
+            {
+              "id": "B",
+              "label": "先把资源留下，等更接近自己想要的搭配",
+              "signal": "mission_preparation_plan"
+            }
+          ],
+          "design_purpose": "使用游戏内奖励预算和强化界面作真实取舍。",
+          "interpretation_boundary": "只解释这次情境的偏好；不由效率、胜负或未体验推断能力与现实人格。",
+          "id": "WINDBLOWN26005.ALT1"
+        },
+        {
+          "text": "强化界面给出不止一项备选。同一类里有常用物件，也有刚捡到的。先把机会给谁？",
+          "scene": "商店先花在哪的第三个场景",
+          "question_type": "situational_action",
+          "source_ids": [
+            "WIND260_PATCH",
+            "WIND260_PRESS"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "给这轮用得最多的，把效果补好",
+              "signal": "growth_keeper"
+            },
+            {
+              "id": "B",
+              "label": "给刚捡到的，顺便看看能不能改成新组合",
+              "signal": "build_alchemist"
+            }
+          ],
+          "design_purpose": "使用游戏内奖励预算和强化界面作真实取舍。",
+          "interpretation_boundary": "只解释这次情境的偏好；不由效率、胜负或未体验推断能力与现实人格。",
+          "id": "WINDBLOWN26005.ALT2"
+        }
+      ]
+    },
+    {
+      "id": "WINDBLOWN26006",
+      "number": 6,
+      "variants": [
+        {
+          "text": "终于遇到温泉。出口也快到了。这段你打算怎么用？",
+          "scene": "温泉和补给怎么用",
+          "question_type": "situational_action",
+          "source_ids": [
+            "WIND260_PATCH"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "先看下一段走什么路，决定要不要多停",
+              "signal": "navigation_information_review"
+            },
+            {
+              "id": "B",
+              "label": "进温泉停一下，准备再往下走",
+              "signal": "survival_status_review"
+            }
+          ],
+          "design_purpose": "游戏内休息、看资料和下一站计划各有真实入口。",
+          "interpretation_boundary": "只解释这次情境的偏好；不由效率、胜负或未体验推断能力与现实人格。",
+          "id": "WINDBLOWN26006.V1"
+        },
+        {
+          "text": "刚走完一座岛，出口旁显示下一段奖励。你还想留一下看看本轮身上的东西。先查什么？",
+          "scene": "温泉和补给怎么用的另一情境",
+          "question_type": "situational_action",
+          "source_ids": [
+            "WIND260_PATCH",
+            "WIND260_MEMORY"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "先看出口奖励，选一个符合当前情况的入口",
+              "signal": "route_choice"
+            },
+            {
+              "id": "B",
+              "label": "先看自己已经有的礼物，想好下一个想补哪类",
+              "signal": "material_stock_review"
+            }
+          ],
+          "design_purpose": "游戏内休息、看资料和下一站计划各有真实入口。",
+          "interpretation_boundary": "只解释这次情境的偏好；不由效率、胜负或未体验推断能力与现实人格。",
+          "id": "WINDBLOWN26006.ALT1"
+        },
+        {
+          "text": "下一段可看见两个出去的方向。一个给补给类奖励，另一个是你更想逛的区域。选哪项？",
+          "scene": "温泉和补给怎么用的第三个场景",
+          "question_type": "situational_action",
+          "source_ids": [
+            "WIND260_PATCH",
+            "WIND260_MEMORY"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "选我想逛的那座岛，试试另一条路",
+              "signal": "wanderer"
+            },
+            {
+              "id": "B",
+              "label": "先选补给那边，给下几段留空间",
+              "signal": "survival_status_review"
+            }
+          ],
+          "design_purpose": "游戏内休息、看资料和下一站计划各有真实入口。",
+          "interpretation_boundary": "只解释这次情境的偏好；不由效率、胜负或未体验推断能力与现实人格。",
+          "id": "WINDBLOWN26006.ALT2"
+        }
+      ]
+    },
+    {
+      "id": "WINDBLOWN26007",
+      "number": 7,
+      "variants": [
+        {
+          "text": "看见时光鱼，你平时带的那份鱼也能继续用。你怎样选？",
+          "scene": "遇到新礼物和魔法鱼",
+          "question_type": "situational_action",
+          "source_ids": [
+            "WIND260_PATCH"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "换上时光鱼，接着跑一段看看它的反馈",
+              "signal": "try_action_variant"
+            },
+            {
+              "id": "B",
+              "label": "保留原来的鱼，沿用这一轮已经熟悉的路数",
+              "signal": "compare_available_setup"
+            }
+          ],
+          "design_purpose": "区分熟悉物件、实验构筑和为既有计划补空缺。",
+          "interpretation_boundary": "只解释这次情境的偏好；不由效率、胜负或未体验推断能力与现实人格。",
+          "id": "WINDBLOWN26007.V1"
+        },
+        {
+          "text": "有个礼物和你现有的一项效果能配上，另一份礼物是没见过的。拿哪份？",
+          "scene": "遇到新礼物和魔法鱼的另一情境",
+          "question_type": "situational_action",
+          "source_ids": [
+            "WIND260_PATCH",
+            "WIND260_PRESS"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "拿能接上的这份，先把已有组合补完整",
+              "signal": "build_alchemist"
+            },
+            {
+              "id": "B",
+              "label": "先试没见过的那份，下段再想怎么配",
+              "signal": "wanderer"
+            }
+          ],
+          "design_purpose": "区分熟悉物件、实验构筑和为既有计划补空缺。",
+          "interpretation_boundary": "只解释这次情境的偏好；不由效率、胜负或未体验推断能力与现实人格。",
+          "id": "WINDBLOWN26007.ALT1"
+        },
+        {
+          "text": "候选里有一张礼物想看看。你也还有机会再刷一次。现在怎么选？",
+          "scene": "遇到新礼物和魔法鱼的第三个场景",
+          "question_type": "situational_action",
+          "source_ids": [
+            "WIND260_PATCH"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "拿已经看到的，继续按这把的计划走",
+              "signal": "stated_objective_progress"
+            },
+            {
+              "id": "B",
+              "label": "再刷一次，给自己找另一种搭配的机会",
+              "signal": "optional_objective"
+            }
+          ],
+          "design_purpose": "区分熟悉物件、实验构筑和为既有计划补空缺。",
+          "interpretation_boundary": "只解释这次情境的偏好；不由效率、胜负或未体验推断能力与现实人格。",
+          "id": "WINDBLOWN26007.ALT2"
+        }
+      ]
+    },
+    {
+      "id": "WINDBLOWN26008",
+      "number": 8,
+      "variants": [
+        {
+          "text": "联机时有人停在分支，你眼前也有一个可查的奖励。接下来怎么走？",
+          "scene": "朋友走到另一边了",
+          "question_type": "situational_action",
+          "source_ids": [
+            "WIND260_CORE",
+            "WIND260_PATCH"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "先查眼前的奖励，等走到出口再汇合",
+              "signal": "optional_objective"
+            },
+            {
+              "id": "B",
+              "label": "先回去跟上队友，把这段一起看",
+              "signal": "social_spark"
+            }
+          ],
+          "design_purpose": "让联机情境有可以换作单人遗迹或地图取舍的备用题。",
+          "interpretation_boundary": "只解释这次情境的偏好；不由效率、胜负或未体验推断能力与现实人格。",
+          "id": "WINDBLOWN26008.V1"
+        },
+        {
+          "text": "队友提议换去另一座岛，你已经看懂了熟悉出口的奖励。投票时更愿意选哪边？",
+          "scene": "朋友走到另一边了的另一情境",
+          "question_type": "situational_action",
+          "source_ids": [
+            "WIND260_CORE",
+            "WIND260_PATCH"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "投比较熟的出口，让这套配装有机会跑顺",
+              "signal": "systems_builder"
+            },
+            {
+              "id": "B",
+              "label": "跟大家去新岛，一起试这次的路线",
+              "signal": "social_spark"
+            }
+          ],
+          "design_purpose": "让联机情境有可以换作单人遗迹或地图取舍的备用题。",
+          "interpretation_boundary": "只解释这次情境的偏好；不由效率、胜负或未体验推断能力与现实人格。",
+          "id": "WINDBLOWN26008.ALT1"
+        },
+        {
+          "text": "单人遇到一个快返点，左右还有两处没看。你打算先去哪？",
+          "scene": "朋友走到另一边了的第三个场景",
+          "question_type": "situational_action",
+          "source_ids": [
+            "WIND260_PATCH"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "远一点的那边，看看这轮的地图边缘",
+              "signal": "wanderer"
+            },
+            {
+              "id": "B",
+              "label": "近的一边，逛完回到这条熟路",
+              "signal": "route_choice"
+            }
+          ],
+          "design_purpose": "让联机情境有可以换作单人遗迹或地图取舍的备用题。",
+          "interpretation_boundary": "只解释这次情境的偏好；不由效率、胜负或未体验推断能力与现实人格。",
+          "id": "WINDBLOWN26008.ALT2"
+        }
+      ]
+    },
+    {
+      "id": "WINDBLOWN26009",
+      "number": 9,
+      "variants": [
+        {
+          "text": "想起第一次连续跨过好几座浮岛。哪个画面你最清楚？",
+          "scene": "最记得哪次飞过岛缝",
+          "question_type": "experience_reflection",
+          "source_ids": [
+            "WIND260_CORE",
+            "WIND260_PRESS"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "从一块地接到下一块时的连贯手感",
+              "signal": "feedback_engine"
+            },
+            {
+              "id": "B",
+              "label": "绕出去才看见的岛边和远处景色",
+              "signal": "style_director"
+            }
+          ],
+          "design_purpose": "回顾浮岛动作反馈、环境和路线规划。",
+          "interpretation_boundary": "只解释这次情境的偏好；不由效率、胜负或未体验推断能力与现实人格。",
+          "id": "WINDBLOWN26009.V1"
+        },
+        {
+          "text": "在前面忽然多发现一块可以落脚的小岛。那一轮让你继续跑的是哪一点？",
+          "scene": "最记得哪次飞过岛缝的另一情境",
+          "question_type": "experience_reflection",
+          "source_ids": [
+            "WIND260_CORE",
+            "WIND260_PATCH"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "原来岔过去还有个没进过的角落",
+              "signal": "wanderer"
+            },
+            {
+              "id": "B",
+              "label": "我想试同一条路线能不能再走得熟一点",
+              "signal": "practice_seeker"
+            }
+          ],
+          "design_purpose": "回顾浮岛动作反馈、环境和路线规划。",
+          "interpretation_boundary": "只解释这次情境的偏好；不由效率、胜负或未体验推断能力与现实人格。",
+          "id": "WINDBLOWN26009.ALT1"
+        },
+        {
+          "text": "你用过快返传送器。想起那时，最喜欢哪种感觉？",
+          "scene": "最记得哪次飞过岛缝的第三个场景",
+          "question_type": "experience_reflection",
+          "source_ids": [
+            "WIND260_PATCH"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "能回到熟路，方便先把支路查一遍",
+              "signal": "wanderer"
+            },
+            {
+              "id": "B",
+              "label": "两次脚下的地形接起来，路线一下顺了",
+              "signal": "route_choice"
+            }
+          ],
+          "design_purpose": "回顾浮岛动作反馈、环境和路线规划。",
+          "interpretation_boundary": "只解释这次情境的偏好；不由效率、胜负或未体验推断能力与现实人格。",
+          "id": "WINDBLOWN26009.ALT2"
+        }
+      ]
+    },
+    {
+      "id": "WINDBLOWN26010",
+      "number": 10,
+      "variants": [
+        {
+          "text": "有一轮把不常用的两件东西配起来了。哪种体验让你愿意接着试？",
+          "scene": "一轮配置为什么想再试",
+          "question_type": "experience_reflection",
+          "source_ids": [
+            "WIND260_PRESS",
+            "WIND260_PATCH"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "反复用几次，自己终于认得何时能切换",
+              "signal": "practice_seeker"
+            },
+            {
+              "id": "B",
+              "label": "突然发现两件东西正好能搭上",
+              "signal": "build_alchemist"
+            }
+          ],
+          "design_purpose": "回顾明确的牌和道具获得后的兴趣。",
+          "interpretation_boundary": "只解释这次情境的偏好；不由效率、胜负或未体验推断能力与现实人格。",
+          "id": "WINDBLOWN26010.V1"
+        },
+        {
+          "text": "回想一次拿到不同稀有度的礼物。你后来最想再看哪个变化？",
+          "scene": "一轮配置为什么想再试的另一情境",
+          "question_type": "experience_reflection",
+          "source_ids": [
+            "WIND260_PATCH"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "重看原来那套搭配，想知道是哪一件最适合",
+              "signal": "scene_inspection"
+            },
+            {
+              "id": "B",
+              "label": "拿回那份更稀有的礼物，看看还会配出什么",
+              "signal": "collector"
+            }
+          ],
+          "design_purpose": "回顾明确的牌和道具获得后的兴趣。",
+          "interpretation_boundary": "只解释这次情境的偏好；不由效率、胜负或未体验推断能力与现实人格。",
+          "id": "WINDBLOWN26010.ALT1"
+        },
+        {
+          "text": "回想一把在方舟先配好牌组的经历。让你最愿意再这样开的是哪件事？",
+          "scene": "一轮配置为什么想再试的第三个场景",
+          "question_type": "experience_reflection",
+          "source_ids": [
+            "WIND260_MEMORY",
+            "WIND260_PRESS"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "出发后即使配过，也还能碰到自己意外喜欢的东西",
+              "signal": "wanderer"
+            },
+            {
+              "id": "B",
+              "label": "进岛之前就能把想试的方向先排好",
+              "signal": "systems_builder"
+            }
+          ],
+          "design_purpose": "回顾明确的牌和道具获得后的兴趣。",
+          "interpretation_boundary": "只解释这次情境的偏好；不由效率、胜负或未体验推断能力与现实人格。",
+          "id": "WINDBLOWN26010.ALT2"
+        }
+      ]
+    },
+    {
+      "id": "WINDBLOWN26011",
+      "number": 11,
+      "variants": [
+        {
+          "text": "从方舟出发又回来时，你会想重看什么？",
+          "scene": "记住了哪座岛的样子",
+          "question_type": "experience_reflection",
+          "source_ids": [
+            "WIND260_CORE",
+            "WIND260_PATCH"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "前一次没进的剧情房，想补它留下的故事",
+              "signal": "story_keeper"
+            },
+            {
+              "id": "B",
+              "label": "岛边背景突然换了层次的那一处",
+              "signal": "style_director"
+            }
+          ],
+          "design_purpose": "把视觉、叙事房和同伴体验写得可区分。",
+          "interpretation_boundary": "只解释这次情境的偏好；不由效率、胜负或未体验推断能力与现实人格。",
+          "id": "WINDBLOWN26011.V1"
+        },
+        {
+          "text": "去过孵化区或圣所的新岛。下次你最想留意什么？",
+          "scene": "记住了哪座岛的样子的另一情境",
+          "question_type": "experience_reflection",
+          "source_ids": [
+            "WIND260_PATCH"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "绕岛找一个以前没下去的落脚处",
+              "signal": "wanderer"
+            },
+            {
+              "id": "B",
+              "label": "从原来的入口再走一遍，看看线路怎么连上出口",
+              "signal": "route_choice"
+            }
+          ],
+          "design_purpose": "把视觉、叙事房和同伴体验写得可区分。",
+          "interpretation_boundary": "只解释这次情境的偏好；不由效率、胜负或未体验推断能力与现实人格。",
+          "id": "WINDBLOWN26011.ALT1"
+        },
+        {
+          "text": "和朋友一起逛岛以后，最惦记的是哪件事？",
+          "scene": "记住了哪座岛的样子的第三个场景",
+          "question_type": "experience_reflection",
+          "source_ids": [
+            "WIND260_CORE",
+            "WIND260_PRESS"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "两个人各找到一段路，后来汇合",
+              "signal": "social_spark"
+            },
+            {
+              "id": "B",
+              "label": "朋友拿的东西和我这边临时配出了新组合",
+              "signal": "build_alchemist"
+            }
+          ],
+          "design_purpose": "把视觉、叙事房和同伴体验写得可区分。",
+          "interpretation_boundary": "只解释这次情境的偏好；不由效率、胜负或未体验推断能力与现实人格。",
+          "id": "WINDBLOWN26011.ALT2"
+        }
+      ]
+    },
+    {
+      "id": "WINDBLOWN26012",
+      "number": 12,
+      "variants": [
+        {
+          "text": "上一轮刚回方舟。看到难度选项和可继续用的牌组。你下次先动什么？",
+          "scene": "回到方舟后先做哪项",
+          "question_type": "experience_reflection",
+          "source_ids": [
+            "WIND260_PATCH",
+            "WIND260_MEMORY"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "保留难度，另存一套不同的记忆牌组",
+              "signal": "creative_edit_trial"
+            },
+            {
+              "id": "B",
+              "label": "改难度，同样的牌再试一把",
+              "signal": "environment_setting_options_review"
+            }
+          ],
+          "design_purpose": "回顾跨轮次调难度、换路线或保留构筑的习惯。",
+          "interpretation_boundary": "只解释这次情境的偏好；不由效率、胜负或未体验推断能力与现实人格。",
+          "id": "WINDBLOWN26012.V1"
+        },
+        {
+          "text": "你想重开刚去过的那条路线。下次最想改变哪一件？",
+          "scene": "回到方舟后先做哪项的另一情境",
+          "question_type": "experience_reflection",
+          "source_ids": [
+            "WIND260_CORE",
+            "WIND260_PATCH",
+            "WIND260_PRESS"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "还走之前的路，换一套想验证的装备组合",
+              "signal": "build_alchemist"
+            },
+            {
+              "id": "B",
+              "label": "到同一处岔口时，试上次没走的那个出口",
+              "signal": "wanderer"
+            }
+          ],
+          "design_purpose": "回顾跨轮次调难度、换路线或保留构筑的习惯。",
+          "interpretation_boundary": "只解释这次情境的偏好；不由效率、胜负或未体验推断能力与现实人格。",
+          "id": "WINDBLOWN26012.ALT1"
+        },
+        {
+          "text": "剩一会儿时间够开一轮。你最希望这一把留下什么？",
+          "scene": "回到方舟后先做哪项的第三个场景",
+          "question_type": "experience_reflection",
+          "source_ids": [
+            "WIND260_PATCH",
+            "WIND260_PRESS"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "遇到一件没试过的礼物，围绕它玩一把",
+              "signal": "build_alchemist"
+            },
+            {
+              "id": "B",
+              "label": "把想冲的那只计时箱赶上",
+              "signal": "score_goal_attempt"
+            }
+          ],
+          "design_purpose": "回顾跨轮次调难度、换路线或保留构筑的习惯。",
+          "interpretation_boundary": "只解释这次情境的偏好；不由效率、胜负或未体验推断能力与现实人格。",
+          "id": "WINDBLOWN26012.ALT2"
+        }
+      ]
+    }
+  ],
+  "version": "0.5.0+9475f4ff5758"
+}

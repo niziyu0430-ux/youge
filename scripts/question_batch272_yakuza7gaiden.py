@@ -1,0 +1,252 @@
+"""Like a Dragon Gaiden questionnaire for the standalone Steam PC game."""
+
+from question_authoring import SIGNALS, pack
+
+
+PREFIX = 'GAIDEN2375550'
+
+
+def reference(key, title, url, kind, supports, limits):
+    return {
+        'id': f'{PREFIX}_{key}', 'title': title, 'url': url,
+        'kind': kind, 'checked_at': '2026-12-01', 'supports': supports, 'limits': limits,
+    }
+
+
+SOURCES = [
+    reference('SEGA', '世嘉：简体中文原作官网',
+              'https://ryu-ga-gotoku.com/gaiden/cn/', 'developer',
+              ['《人中之龙7外传 无名之龙》PC Steam 版；桐生的代号净龙', '苍天堀、伊势佐木异人町和故事角色'],
+              '仅 Steam App 2375550 本体，独立作品内的主线与城市。'),
+    reference('BUILD', 'SteamDB：Windows 正式构建 17235513',
+              'https://steamdb.info/patchnotes/17235513/', 'store_build_history',
+              ['构建 17235513 于 2025-03-24 推送'], '用来标识公开分支构建，不推定内部版本或剧情变动。'),
+    reference('MANUAL', '世嘉：正式版说明书的地图、手机、赤目和小游戏',
+              'https://manual.sega.jp/ryu-gaiden/ct/index.html', 'developer',
+              ['赤目任务和点数、手机相机与相册', '小酒馆新桃子、Kiss Shot、将棋残局、横堀高尔夫与 CourStar'],
+              '以同版本官方繁体说明核验，游戏内名字优先用简体文字。'),
+    reference('PLAY', '世嘉：简体官网的四驱车、卡拉 OK、换装和机台',
+              'https://ryu-ga-gotoku.com/gaiden/cn/adventure/', 'developer',
+              ['CourStar 和兰、竞速赛与劲敌对战、再见了Silent Night、精品店配搭',
+               'Master System 的 Flicky 和 Galaxy Force、SEGA RACING CLASSIC2'],
+              '仅使用本体中非博彩的小游戏及人物交互。'),
+    reference('CAST', '世嘉：净龙、赤目和花轮的故事',
+              'https://ryu-ga-gotoku.com/gaiden/cn/characters/', 'developer',
+              ['桐生和牵牛花的旧事、赤目经营苍天堀的求助网络、花轮是桐生与外界的联系'],
+              '只使用人物关系、代号和可直接观看的叙事。'),
+    reference('AKAME', 'k753732 实机：第二章的网络、投资和两套搭配',
+              'https://www.gamersky.com/handbook/202311/1669396.shtml', 'firsthand_gameplay',
+              ['街头赤目标记、可花游戏内金钱做情报网投资', 'CourStar 解锁、日常搭配和场内搭配分开'],
+              '使用作者玩到的公开地图、菜单与商店，不涉及其他操作。'),
+    reference('HELP', 'CyricZ 实机：赤目情报网街头求助条目',
+              'https://gamefaqs.gamespot.com/ps5/380362-like-a-dragon-gaiden-the-man-who-erased-his-name/faqs/80966/akame-network-stroll-n-patrol',
+              'firsthand_gameplay', ['便利店便当求助、夹玩偶与衣装求助', '赤目情报网的街头求助和完成反馈'],
+              '同一作品的交互与委托，按 Steam 对应的游戏功能使用，不套用主机按键。'),
+    reference('PHOTO', 'NightlyGamingBinge 实机：相机委托实录',
+              'https://nightlygamingbinge.com/like-a-dragon-gaiden-stroll-n-patrol-requests/', 'firsthand_gameplay',
+              ['拍食倒太郎、飞天章鱼小丸子、Four Shine 招牌等公共场景'],
+              '只核对游戏内公共地标和回交照片，无需按攻略走。'),
+    reference('PHOTOZH', '中文玩家实录：Four Shine 招牌的拍照任务',
+              'https://www.youtube.com/watch?v=5Goec2_yW-U', 'firsthand_gameplay',
+              ['Four Shine 招牌的游戏内照片与委托'], '中文两版界面同场景，结合官方说明核对相机行为。'),
+    reference('QUIZ', '游民游戏实测：给情报贩子的战贴',
+              'https://www.gamersky.com/handbook/202311/1670706.shtml', 'firsthand_gameplay',
+              ['野性杰克森二楼问答大叔、Poppo 饭团、世嘉游艺厅入口七福神等题目'],
+              '只取询问主题，不写正确答案。'),
+    reference('RACE', 'CyricZ 实机：车身、零件、计时和竞速界面',
+              'https://gamefaqs.gamespot.com/ps5/380362-like-a-dragon-gaiden-the-man-who-erased-his-name/faqs/80966/pocket-circuit',
+              'firsthand_gameplay', ['兰可对战，车型上可装车贴换颜色；竞速项目与换部件'],
+              '只取同作品各平台共有的四驱车玩法和可选菜单。'),
+    reference('MUSIC', 'PowerPyx 实机：卡拉 OK、小游戏和寄存箱成就',
+              'https://www.powerpyx.com/like-a-dragon-gaiden-trophy-guide-roadmap/', 'firsthand_gameplay',
+              ['与赤目同台演出 Like a Butterfly、四驱车劲敌、寄存箱和 Master System'],
+              '仅核对小游戏选项与收集记录，不写打斗或付费玩法。'),
+    reference('KEYS', 'PC 游玩记录：苍天堀和城堡里的寄存箱钥匙',
+              'https://www.gamersky.com/handbook/202311/1668827_13.shtml', 'firsthand_gameplay',
+              ['D2 寄存箱隐形眼镜、地图钥匙提示、城堡与苍天堀的金珠'],
+              '只取游戏道具与地图标记，不采用路径捷径。'),
+    reference('BALL', 'PowerPyx 实机：七枚金珠的收集和兑换',
+              'https://www.powerpyx.com/like-a-dragon-gaiden-all-gold-ball-locations/', 'firsthand_gameplay',
+              ['Kiss Shot 可用台球积分换金珠，赤目商店和其他店铺有金珠', '集齐七枚能回赤目处交差'],
+              '只使用剧情和游戏积分，不介绍现实财务、博彩或其他可迁移操作。'),
+    reference('RETRO', 'PowerPyx 实机：Master System 卡带和完成记录',
+              'https://www.powerpyx.com/like-a-dragon-gaiden-all-master-system-game-locations/', 'firsthand_gameplay',
+              ['苍天堀当铺出售 Galaxy Force；Flicky 可在苍天堀找到', '自带 Penguin Land 等游戏，游玩记录可累计'],
+              '只问体验内置作品和找卡带，不提供现实游戏文件。'),
+    reference('END', 'PC 实机：花轮递来的影片和牵牛花的画',
+              'https://www.youtube.com/watch?v=LDHwu-NAzcc', 'firsthand_gameplay',
+              ['花轮在终章送来牵牛花的近况录像和孩子的画'],
+              '配合简体中文人物资料核实，仅用虚构故事演出。'),
+    reference('CREDITS', '游民流程实录：大道寺终章和片尾戒指',
+              'https://www.gamersky.com/handbook/202311/1668700_32.shtml', 'firsthand_gameplay',
+              ['大道寺最终一段剧情、由美的戒指出现在夏威夷教堂'], '仅取剧情末尾与片尾彩蛋。'),
+]
+
+
+SLOTS = [
+    ('刚认识赤目，街上有人求助', '区分回应附近的人、看长一点的委托和把游戏资源先用到眼下。', [
+        ('赤目情报网刚开，路边有人要便当，赤目那边也有正经委托。你先做什么？',
+         'MANUAL HELP AKAME', [('先去便利店买盒便当送过去，眼前就能帮', 'o'),
+                               ('先回赤目那里接委托，想看会碰到谁', 's')]),
+        ('情报网里能花钱投资，城堡精品店也有你想给净龙买的衣服。手头只够一边，选哪个？',
+         'AKAME MANUAL PLAY', [('先投赤目情报网，打算在苍天堀多做委托', 'g'),
+                               ('先拿下这件衣服，想让净龙下次出门就穿', 'a')]),
+        ('走到苍天堀街的世嘉游艺厅，赤目标记里有人想要抓娃娃机的玩偶。你会现在帮忙吗？',
+         'HELP AKAME PLAY', [('进去夹那个玩偶，正好来都来了', 'o'),
+                             ('先按地图去赤目那儿，回头再玩夹娃娃', 'q')]),
+    ]),
+    ('替街坊拍一张照片', '区分先交差、顺便收照片和观察游戏里看过的地标。', [
+        ('要拍机械小丑食倒太郎。手机提示这张能交差时，你会直接收起来，还是再拍一张留在相册？',
+         'MANUAL PHOTO', [('就用这张，早点带照片回去', 'q'),
+                          ('先再拍一张，想留住小丑和旁边街景', 'a')]),
+        ('赤目情报网还差两张照片。Four Shine 招牌和飞天章鱼小丸子，你先拍哪张？',
+         'PHOTO PHOTOZH MANUAL', [('先找 Four Shine，这一带逛过，想凭记忆认门口', 'h'),
+                                  ('先找飞天章鱼，想亲眼看看那块招牌有多显眼', 'w')]),
+        ('已经拍到 Four Shine 的招牌，附近还有想拍的霓虹。你想怎么安排这点空档？',
+         'PHOTO PHOTOZH MANUAL', [('就近再逛一圈，用手机试两种取景', 'a'),
+                                  ('回去交 Four Shine 的照片，先了结这件事', 'o')]),
+    ]),
+    ('野性杰克森楼上的问答', '区分实地核对、凭记忆应答和按当前计划先走。', [
+        ('二楼的大叔问哪种饭团在苍天堀三家 Poppo 都不卖。你会凭印象答，还是出门看各店菜单？',
+         'QUIZ MANUAL', [('凭自己刚才逛店的印象答一次', 'i'),
+                         ('先去看看三家店的货，再回来作答', 'p')]),
+        ('问答大叔提到世嘉游艺厅入口的七福神。你现在想回去看招牌，还是先回答这一题？',
+         'QUIZ MANUAL', [('走回去仔细看招牌，平时都从底下直接过去', 'p'),
+                         ('先答，想看看以前逛街时记住了没有', 'f')]),
+        ('答完一道后，“给情报贩子的战贴”还能继续做。你会回二楼接着答，还是去处理街上刚亮的求助？',
+         'QUIZ MANUAL AKAME', [('继续答，想看看大叔下回会考哪家店', 'k'),
+                               ('先去看看街坊需要什么，等回来再上楼', 'o')]),
+    ]),
+    ('CourStar 的四驱车菜单', '区分改装、比个人纪录和挑战具体劲敌。', [
+        ('CourStar 的竞速赛只差一点就能刷新纪录，另一边亮起“与劲敌对战”。你这把跑哪个？',
+         'PLAY RACE', [('再跑竞速赛，想把那个成绩追回来', 'f'),
+                       ('找劲敌对战，想看看换个人一起跑是什么样', 'w')]),
+        ('兰那儿开了新车贴，你也正想换零件跑下一场。现在把手头这点时间用在哪？',
+         'PLAY RACE', [('先贴车贴配颜色，弄成一眼能认出来的车', 'a'),
+                       ('先装零件，想知道这条赛道能少用多少时间', 't')]),
+        ('兰的劲敌对战开了。以前跑熟的配装还能用，也可以临场换件。你想怎么跟她比这一场？',
+         'PLAY RACE', [('保留熟悉的车，想看看以前练的能跑到哪', 'h'),
+                       ('改一个部件，想亲眼看这场会有什么变化', 't')]),
+    ]),
+    ('小酒馆新桃子点歌', '区分听歌、磨节奏分数和重温和赤目在一起的片段。', [
+        ('在新桃子，你会请赤目唱《Like a Butterfly》，还是点桐生的圣诞歌？',
+         'MANUAL PLAY MUSIC', [('请赤目来，我想给她伴唱', 'o'),
+                              ('点《再见了Silent Night》，想听桐生唱这首', 's')]),
+        ('桐生刚唱完《再见了Silent Night》，成绩还有上升空间。你会在这首上重试，还是换歌？',
+         'PLAY MANUAL', [('重唱这首，想把上次漏掉的节拍接上', 'k'),
+                         ('换首没选过的，来这里就是想多听两首歌', 'w')]),
+        ('赤目已经能来唱歌，你也能自己在新桃子练节奏。结束这一趟逛街前，你想安排哪一首？',
+         'MANUAL MUSIC PLAY', [('找赤目唱她的歌，想再看看两个人的演出', 'h'),
+                              ('自己选一首还没打好的，把节拍走顺再走', 'f')]),
+    ]),
+    ('台球、将棋和高尔夫', '区分用小游戏积累目标道具、磨单项成绩和尝试新规则。', [
+        ('Kiss Shot 的台球积分能换金珠。你快攒够了，旁边又能选另一套台球规则。你这局怎么打？',
+         'MANUAL BALL', [('先打熟悉的项目，把换金珠的分凑齐', 'c'),
+                         ('换个没试过的规则，金珠可以下次再拿', 't')]),
+        ('路边的将棋玩家能对弈，也能给净龙一道残局。你只来得及玩一会儿，会选什么？',
+         'MANUAL', [('下一盘棋，看看自己能不能把一局走完整', 'f'),
+                    ('挑一道残局，想先弄明白这个局面该怎么解', 'p')]),
+        ('横堀高尔夫中心和 Kiss Shot 今天都能去，档里还有一项台球挑战没做。你愿意去哪一边？',
+         'MANUAL MUSIC', [('去打高尔夫，刚好换个没怎么碰过的游戏', 'w'),
+                          ('去 Kiss Shot，把上次那一杆的挑战接上', 'g')]),
+    ]),
+    ('城堡精品店里的两套搭配', '区分日常形象、完成特定衣装委托和留钱等下一件。', [
+        ('第一次在城堡精品店换装。桐生能换轻便西装，也能配件风格完全不同的衬衣。你给净龙挑哪种？',
+         'PLAY AKAME', [('穿轻便西装，净龙穿这个逛苍天堀就很顺眼', 'h'),
+                        ('换一身醒目的衬衣，想看看他穿得不一样的样子', 'a')]),
+        ('精品店能分别改日常和场内的穿搭。刚入手一件喜欢的上衣，你打算先配哪套？',
+         'PLAY AKAME', [('配日常，平时在街上逛得最多', 'a'),
+                        ('先配场内，想把两种场合打扮得不一样', 'i')]),
+        ('城堡有居民想看指定的衣装。精品店里那件衣服可以买，但它和你想留的钱刚好撞上。怎么选？',
+         'HELP PLAY AKAME', [('现在去配齐那套，想看看对方怎么评价', 'o'),
+                             ('先把钱留给自己想买的那件，下回再做请求', 'b')]),
+    ]),
+    ('寄存箱和金珠怎么找', '区分把地图做成收集记录、碰见再拿和给小游戏留出时间。', [
+        ('苍天堀 D2 寄存箱里拿到了隐形眼镜，能显示钥匙位置。你接下来要戴它专门去找吗？',
+         'KEYS MUSIC', [('戴上，开地图补一趟漏掉的钥匙', 'c'),
+                        ('先留着，想边逛边发现发亮的东西', 'w')]),
+        ('走到苍天堀的寄存箱，背包有几把还没开的钥匙。你习惯现在全开，还是等再攒几把一起开？',
+         'KEYS MUSIC', [('当场开，想看看净龙这趟找到了什么', 't'),
+                        ('先攒一攒，等走完这一带再回来', 'p')]),
+        ('赤目商店已经摆出一颗金珠，Kiss Shot 还有一颗能用台球积分换。你先拿哪一颗？',
+         'BALL KEYS MANUAL', [('先从赤目商店换，眼前能补一颗就先补', 'q'),
+                               ('去打台球，想靠成绩把那一颗换来', 'f')]),
+    ]),
+    ('藏身处的世嘉怀旧卡带', '区分回味喜欢的旧作、补单个收集或比街机成绩。', [
+        ('回藏身处开机。新拿的《Flicky》和玩熟的《Penguin Land》，先开哪盘？',
+         'RETRO PLAY', [('先试《Flicky》，刚捡到就想知道怎么玩', 'w'),
+                        ('还是打开《Penguin Land》，想回味熟悉的关卡', 'h')]),
+        ('苍天堀当铺有《Galaxy Force》。你会买下这盘卡带，还是先玩藏身处已有的卡带？',
+         'RETRO PLAY', [('买下它，今天就想把这盘加进藏身处的列表', 'c'),
+                        ('先玩已有的，手头的钱留作下次用', 'b')]),
+        ('在苍天堀，你想再跑一次《SEGA RACING CLASSIC2》，还是回去试卡带？',
+         'PLAY RETRO', [('去跑街机，想看熟悉的赛道这回能跑到哪', 'f'),
+                        ('回藏身处，把没碰过的卡带试一遍', 'c')]),
+    ]),
+    ('苍天堀逛完后翻相册', '区分记住街道和游戏里的人，或愿意再回去拍一眼。', [
+        ('翻桐生的手机相册。飞天章鱼小丸子和 Four Shine 的招牌，你想多看哪张？',
+         'PHOTO PHOTOZH MANUAL', [('看飞天章鱼，喜欢一眼看出是苍天堀的热闹劲', 'a'),
+                                  ('看 Four Shine，想起自己当时怎么找到那扇门', 'p')]),
+        ('拍完食倒太郎那次，你还想回到苍天堀街重拍一张，还是回新桃子听赤目的歌？',
+         'PHOTO PLAY MANUAL', [('回街上拍，想把小丑和招牌一起留在相册', 'a'),
+                               ('去新桃子，更想重温和赤目同台那一段', 'o')]),
+        ('游戏里从横滨异人町转到苍天堀，再认识赤目。重温这部分，你更想回哪个时候？',
+         'SEGA CAST AKAME', [('回横滨那一段，想看看净龙刚露面时是什么状态', 's'),
+                            ('回刚到苍天堀的街上，想再认一遍熟悉的地标', 'h')]),
+    ]),
+    ('桐生用哪个名字生活', '区分人物之间建立的信任、回看外传开场和理解过去。', [
+        ('花轮最初称桐生为“净龙”，结尾又带来牵牛花的片子。想重温两人这段关系，你先看哪头？',
+         'CAST END SEGA', [('看开场，想找找花轮最初怎么和净龙说话', 'p'),
+                           ('看结尾，想再听花轮把这个消息说给他', 'o')]),
+        ('在苍天堀，赤目既会给净龙委托，也能和他唱歌。重玩时你想先去哪儿找她？',
+         'CAST PLAY MANUAL', [('再接她交代的事，喜欢从街坊的事认识她', 'g'),
+                              ('去新桃子听她唱，想重看他们下班似的那一刻', 'o')]),
+        ('在大道寺他得用“净龙”的代号，在苍天堀的街头却可以帮人跑腿。回想桐生这段日子，你记得哪面更清楚？',
+         'CAST SEGA MANUAL', [('想到他在大道寺怎样说话，想多理解他改名后的生活', 's'),
+                              ('想到他跟街坊聊起来，喜欢那些短短的求助', 'o')]),
+    ]),
+    ('看完“无名之龙”之后', '区分被一段关系打动、回味无台词的画面和回去继续完成街头小事。', [
+        ('终章里，桐生看完孩子们报近况的录像，又看到孩子画的画。哪一处更让你想停下来细看？',
+         'END CAST', [('看孩子们讲自己的生活，想听清大家过得怎样', 'o'),
+                      ('停在那张画，想多看一会桐生看到它时的反应', 'a')]),
+        ('牵牛花的录像播完，字幕之后还有夏威夷教堂的戒指。重看收尾时，你最愿意在哪停一会儿？',
+         'END CREDITS', [('停在牵牛花的录像，想把孩子们的话再听一遍', 'o'),
+                          ('等到教堂的戒指，想再想想这个旧约', 's')]),
+        ('看完净龙离开大道寺的收尾，你会重看这段告别，还是读回旧档把苍天堀的街头求助做几个？',
+         'CREDITS MANUAL AKAME', [('重看这场告别，再看一遍他怎样启程', 's'),
+                                 ('回苍天堀，先去帮地图上还挂着请求的街坊', 'o')]),
+    ]),
+]
+
+
+def authored_slot(number, scene, purpose, rows):
+    variants = []
+    for index, (key, (prompt, references, choices)) in enumerate(zip(('V1', 'ALT1', 'ALT2'), rows, strict=True)):
+        offset = (number + index - 1) % len(choices)
+        ordered = choices[offset:] + choices[:offset]
+        variants.append({
+            'key': key,
+            'text': prompt,
+            'scene': scene,
+            'question_type': 'situational_action' if number <= 8 else 'experience_reflection',
+            'source_ids': [f'{PREFIX}_{source_key}' for source_key in references.split()],
+            'modes': [],
+            'options': [
+                {'id': letter, 'label': label, 'signal': SIGNALS[signal]}
+                for letter, (label, signal) in zip('ABCD', ordered)
+            ],
+            'design_purpose': purpose,
+            'interpretation_boundary': '按《人中之龙7外传 无名之龙》的实际 PC 体验作答。',
+        })
+    return {'number': number, 'scene': scene, 'variants': variants}
+
+
+PACKS = [pack(
+    'native.like-a-dragon-gaiden-pc', '人中之龙7外传 无名之龙', ['steam-2375550'],
+    'Steam Windows 单机本体与公开构建 17235513',
+    [authored_slot(number, *row) for number, row in enumerate(SLOTS, 1)],
+    notes=(
+        'Steam App 2375550，构建 17235513 于 2025-03-24 推送。本作以净龙为主角，不包含其他作品或另外的试玩内容。',
+        '日常探索与后期故事交错，允许玩家按自己的进度换题。选项仅涉及本体小游戏、剧情、衣装、收集与公共地图。',
+    ),
+)]

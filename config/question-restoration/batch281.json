@@ -1,0 +1,2372 @@
+{
+  "packs": [
+    {
+      "id": "nba2k16pc",
+      "title": "NBA 2K16",
+      "game_ids": [
+        "steam-370240"
+      ],
+      "scope": "Steam Windows 原版离线。快速比赛、离线 MyCAREER、MyGM、MyLEAGUE，按手头能读取的本地档与已体验场景答题。",
+      "author_review": "edition_verified_official_mechanics_checked_and_copy_reviewed",
+      "player_trial": "not_performed",
+      "status": "released_exploratory",
+      "editorial_notes": [
+        "2K16 的线上服务在 2017-12-31 关闭。联机模式和需要 2K 服务器的旧生涯档不能作为可用体验。",
+        "离线生涯可用本地档或新开离线档。赛后训练和能力题以游戏实际开放的项目为准。",
+        "12 道专属题与 4 道跨游戏题，最多补问 2 道。每个专属位置有两道替代情境。"
+      ],
+      "modes": [
+        {
+          "id": "default",
+          "label": "NBA 2K16 · PC 离线",
+          "initial_variants": {}
+        }
+      ],
+      "slots": [
+        {
+          "id": "NBA16PC01",
+          "number": 1,
+          "scene": "给经典队排一场",
+          "variants": [
+            {
+              "id": "NBA16PC01.V1",
+              "scene": "00–01 湖人排对手",
+              "text": "快速比赛已经选了 00–01 湖人。对面是 03–04 活塞，还是 07–08 凯尔特人？",
+              "question_type": "situational_action",
+              "source_ids": [
+                "NBA16_PLAY",
+                "NBA16_CLASSIC",
+                "NBA16_LAUNCH"
+              ],
+              "modes": [],
+              "options": [
+                {
+                  "id": "A",
+                  "label": "选活塞，想看那组内线在游戏里能打成什么样",
+                  "signal": "puzzle_breaker"
+                },
+                {
+                  "id": "B",
+                  "label": "选凯尔特人，想自己拼一场跨年代的对决",
+                  "signal": "play_inventor"
+                }
+              ],
+              "design_purpose": "比较安排经典对手、先看阵容和换队重来的理由。",
+              "interpretation_boundary": "两队均来自 2K16 本体经典队，比赛不读取实时赛程。"
+            },
+            {
+              "id": "NBA16PC01.ALT1",
+              "scene": "99–00 猛龙的开场",
+              "text": "选了 99–00 猛龙。开球就在眼前，你会先打开阵容页，还是先进比赛？",
+              "question_type": "situational_action",
+              "source_ids": [
+                "NBA16_PLAY",
+                "NBA16_CLASSIC",
+                "NBA16_STILLS"
+              ],
+              "modes": [],
+              "options": [
+                {
+                  "id": "A",
+                  "label": "直接跳球，想从场上摸清这套阵容",
+                  "signal": "available_operation_trial"
+                },
+                {
+                  "id": "B",
+                  "label": "先看看卡特、麦迪和其他人的位置，再决定怎么用这队",
+                  "signal": "management_status_review"
+                }
+              ],
+              "design_purpose": "比较安排经典对手、先看阵容和换队重来的理由。",
+              "interpretation_boundary": "可查看本地名单或球队开场阵容，均来自 2K16 经典队。"
+            },
+            {
+              "id": "NBA16PC01.ALT2",
+              "scene": "同一套湖人阵容还打不打",
+              "text": "刚用 00–01 湖人对 03–04 活塞打完一场。还有时间打一把，你想换边还是留湖人？",
+              "question_type": "situational_action",
+              "source_ids": [
+                "NBA16_PLAY",
+                "NBA16_CLASSIC"
+              ],
+              "modes": [],
+              "options": [
+                {
+                  "id": "A",
+                  "label": "换活塞，试试刚才电脑用的那几个熟面孔",
+                  "signal": "try_available_setup"
+                },
+                {
+                  "id": "B",
+                  "label": "留湖人，接着练自己刚找到手感的那套阵容",
+                  "signal": "practice_seeker"
+                }
+              ],
+              "design_purpose": "比较安排经典对手、先看阵容和换队重来的理由。",
+              "interpretation_boundary": "单机快速赛可新开同一对阵并更换己方。"
+            }
+          ]
+        },
+        {
+          "id": "NBA16PC02",
+          "number": 2,
+          "scene": "比赛只剩这点时间",
+          "variants": [
+            {
+              "id": "NBA16PC02.V1",
+              "scene": "第二节前重排一组人",
+              "text": "快速比赛第二节要开始了。先发刚跑顺，替补也能上。暂停菜单里你怎么安排？",
+              "question_type": "situational_action",
+              "source_ids": [
+                "NBA16_PLAY",
+                "NBA16_STILLS"
+              ],
+              "modes": [],
+              "options": [
+                {
+                  "id": "A",
+                  "label": "保留现在的五个人，先把这节开头打几回合",
+                  "signal": "route_choice"
+                },
+                {
+                  "id": "B",
+                  "label": "换两名替补上来，看他们和留场的首发能不能配合上",
+                  "signal": "build_alchemist"
+                }
+              ],
+              "design_purpose": "借真实的比赛界面、暂停和时长选项比较玩家的节奏。",
+              "interpretation_boundary": "可换人死球，人员可用，不指派特定现实球队策略。"
+            },
+            {
+              "id": "NBA16PC02.ALT1",
+              "scene": "今晚还有一场的时间",
+              "text": "你打开离线赛的每节时长设置，今晚只够玩一会儿。缩短每节，还是留平时的时长？",
+              "question_type": "situational_action",
+              "source_ids": [
+                "NBA16_PLAY",
+                "NBA16_QUARTER",
+                "NBA16_STILLS"
+              ],
+              "modes": [],
+              "options": [
+                {
+                  "id": "A",
+                  "label": "缩短，想今天打完四节，让这场有结算",
+                  "signal": "pace_flexible"
+                },
+                {
+                  "id": "B",
+                  "label": "保持原样，想多留几个回合试这套阵容",
+                  "signal": "practice_seeker"
+                }
+              ],
+              "design_purpose": "借真实的比赛界面、暂停和时长选项比较玩家的节奏。",
+              "interpretation_boundary": "一般可调长度的正常游戏，不套用剧情固定赛制或模拟时长。"
+            },
+            {
+              "id": "NBA16PC02.ALT2",
+              "scene": "末节有个暂停",
+              "text": "快速比赛第四节打到平分。下一回合还没开始，你可以叫暂停。你会按下去吗？",
+              "question_type": "situational_action",
+              "source_ids": [
+                "NBA16_PLAY",
+                "NBA16_STILLS",
+                "NBA16_PCCLIENT"
+              ],
+              "modes": [],
+              "options": [
+                {
+                  "id": "A",
+                  "label": "把暂停留着，让场上这五个人接着打一回合",
+                  "signal": "route_choice"
+                },
+                {
+                  "id": "B",
+                  "label": "先叫暂停，看暂停画面里五个人谁该换下",
+                  "signal": "management_status_review"
+                }
+              ],
+              "design_purpose": "借真实的比赛界面、暂停和时长选项比较玩家的节奏。",
+              "interpretation_boundary": "是游戏里本来允许的暂停时点，双方阵容都能正常比赛。"
+            }
+          ]
+        },
+        {
+          "id": "NBA16PC03",
+          "number": 3,
+          "scene": "用 SimCast 还是自己打",
+          "variants": [
+            {
+              "id": "NBA16PC03.V1",
+              "scene": "SimCast Live 到了末节",
+              "text": "MyGM 的 SimCast Live 跑到第四节，比分很近。你愿意接过操控，还是继续用场上图标看？",
+              "question_type": "situational_action",
+              "source_ids": [
+                "NBA16_FRANCHISE",
+                "NBA16_GM",
+                "NBA16_STILLS"
+              ],
+              "modes": [],
+              "options": [
+                {
+                  "id": "A",
+                  "label": "手动上场，想亲自把最后这一段打完",
+                  "signal": "available_operation_trial"
+                },
+                {
+                  "id": "B",
+                  "label": "留在 Live，想试一次只用教练界面安排换人",
+                  "signal": "systems_builder"
+                }
+              ],
+              "design_purpose": "在正常球队模式的三种观赛与操控方式间做选择。",
+              "interpretation_boundary": "在正常队伍赛程里可从模拟切到实打。"
+            },
+            {
+              "id": "NBA16PC03.ALT1",
+              "scene": "坐在 Live 界面等换人",
+              "text": "SimCast Live 刚到第二节。替补上场了，你想慢慢看，还是调快模拟？",
+              "question_type": "situational_action",
+              "source_ids": [
+                "NBA16_FRANCHISE",
+                "NBA16_STILLS"
+              ],
+              "modes": [],
+              "options": [
+                {
+                  "id": "A",
+                  "label": "调快模拟，先把更多球队赛程跑过去",
+                  "signal": "pace_flexible"
+                },
+                {
+                  "id": "B",
+                  "label": "保持现在的速度，从球员图标看这组人怎么跑",
+                  "signal": "management_status_review"
+                }
+              ],
+              "design_purpose": "在正常球队模式的三种观赛与操控方式间做选择。",
+              "interpretation_boundary": "只调整 SimCast Live 模拟速度，不改变他队线上比赛。"
+            },
+            {
+              "id": "NBA16PC03.ALT2",
+              "scene": "平时都用原版 SimCast",
+              "text": "MyLEAGUE 的下一场还没开。你常用 SimCast 看进度，这场要不要试有球员图标的 SimCast Live？",
+              "question_type": "situational_action",
+              "source_ids": [
+                "NBA16_FRANCHISE",
+                "NBA16_GM",
+                "NBA16_STILLS"
+              ],
+              "modes": [],
+              "options": [
+                {
+                  "id": "A",
+                  "label": "继续 SimCast，想照原来的方式看比分往前走",
+                  "signal": "cozy_resident"
+                },
+                {
+                  "id": "B",
+                  "label": "切 SimCast Live，想在教练界面边看边安排轮换",
+                  "signal": "try_available_setup"
+                }
+              ],
+              "design_purpose": "在正常球队模式的三种观赛与操控方式间做选择。",
+              "interpretation_boundary": "本地联赛中两种模拟都可用，Live 是模式名并非联网。"
+            }
+          ]
+        },
+        {
+          "id": "NBA16PC04",
+          "number": 4,
+          "scene": "把同一份 MyLEAGUE 怎么玩下去",
+          "variants": [
+            {
+              "id": "NBA16PC04.V1",
+              "scene": "同一轮开两个档试试吗",
+              "text": "MyLEAGUE 拿不准这套新轮换。你会另存一份试，还是直接在主档里打？",
+              "question_type": "situational_action",
+              "source_ids": [
+                "NBA16_FRANCHISE",
+                "NBA16_PCCLIENT"
+              ],
+              "modes": [],
+              "options": [
+                {
+                  "id": "A",
+                  "label": "继续用主档，一直跟同一份球队进度走",
+                  "signal": "growth_keeper"
+                },
+                {
+                  "id": "B",
+                  "label": "用另存档试新轮换，想保留原来的阵容供回看",
+                  "signal": "play_inventor"
+                }
+              ],
+              "design_purpose": "根据另存、任务自动化和控制设置选择自己的控制范围。",
+              "interpretation_boundary": "只使用 MyLEAGUE 正常另存功能，均为本地档。"
+            },
+            {
+              "id": "NBA16PC04.ALT1",
+              "scene": "锁球员还是锁位置",
+              "text": "联赛的 Position Settings 里，能锁一名球员，也能锁控卫这个位置。你想怎么开下一场？",
+              "question_type": "situational_action",
+              "source_ids": [
+                "NBA16_FRANCHISE",
+                "NBA16_GM"
+              ],
+              "modes": [],
+              "options": [
+                {
+                  "id": "A",
+                  "label": "锁住那名球员，想跟着他一个人把比赛走完",
+                  "signal": "role_player"
+                },
+                {
+                  "id": "B",
+                  "label": "锁控卫位置，想试替补换上来后操作有什么不同",
+                  "signal": "play_inventor"
+                }
+              ],
+              "design_purpose": "根据另存、任务自动化和控制设置选择自己的控制范围。",
+              "interpretation_boundary": "本题为 MyLEAGUE 正常选项；按不同锁定的实际轮换接手。"
+            },
+            {
+              "id": "NBA16PC04.ALT2",
+              "scene": "几队的日程都在等你",
+              "text": "离线 MyLEAGUE 管了两队。自动管理里能交出一部分任务。你会交出去吗？",
+              "question_type": "situational_action",
+              "source_ids": [
+                "NBA16_FRANCHISE",
+                "NBA16_GM"
+              ],
+              "modes": [],
+              "options": [
+                {
+                  "id": "A",
+                  "label": "留在自己手里，想亲自理顺两队的安排",
+                  "signal": "systems_builder"
+                },
+                {
+                  "id": "B",
+                  "label": "交给电脑一部分，今晚集中弄一队的轮换和赛程",
+                  "signal": "stated_objective_progress"
+                }
+              ],
+              "design_purpose": "根据另存、任务自动化和控制设置选择自己的控制范围。",
+              "interpretation_boundary": "该档已经选择多队控制并可调自动化。"
+            }
+          ]
+        },
+        {
+          "id": "NBA16PC05",
+          "number": 5,
+          "scene": "MyGM 一开门先见谁",
+          "variants": [
+            {
+              "id": "NBA16PC05.V1",
+              "scene": "老板叫你去谈目标",
+              "text": "刚接 MyGM，老板给了本季目标和以后几季的目标。会议出来你先打开哪页？",
+              "question_type": "situational_action",
+              "source_ids": [
+                "NBA16_GM",
+                "NBA16_FRANCHISE",
+                "NBA16_STILLS"
+              ],
+              "modes": [],
+              "options": [
+                {
+                  "id": "A",
+                  "label": "看眼前本季目标，挑现在就能着手的一项",
+                  "signal": "stated_objective_progress"
+                },
+                {
+                  "id": "B",
+                  "label": "看阵容，想先认清哪些年轻球员可以陪这队走几年",
+                  "signal": "growth_keeper"
+                }
+              ],
+              "design_purpose": "在角色对话、目标查看和球队安排之间选择先后。",
+              "interpretation_boundary": "目标以该档老板实际提出的要求为准。"
+            },
+            {
+              "id": "NBA16PC05.ALT1",
+              "scene": "球员和数据都在等",
+              "text": "MyGM 有位替补想聊上场时间，你还能先去看阵容。现在先聊，还是先查轮换？",
+              "question_type": "situational_action",
+              "source_ids": [
+                "NBA16_GM",
+                "NBA16_STILLS"
+              ],
+              "modes": [],
+              "options": [
+                {
+                  "id": "A",
+                  "label": "先看轮换表里他的上场时间，再回去回答",
+                  "signal": "management_status_review"
+                },
+                {
+                  "id": "B",
+                  "label": "去和他聊，听听他这次到底在意什么",
+                  "signal": "role_player"
+                }
+              ],
+              "design_purpose": "在角色对话、目标查看和球队安排之间选择先后。",
+              "interpretation_boundary": "情境是阵容与球员会面同时待办，在系统锁定前选择先后。"
+            },
+            {
+              "id": "NBA16PC05.ALT2",
+              "scene": "准备给球队试新队色",
+              "text": "MyGM 的搬迁申请做到队伍设计，你已经能用本地预设。你想留原色，还是试套新颜色？",
+              "question_type": "situational_action",
+              "source_ids": [
+                "NBA16_GM",
+                "NBA16_DESIGN",
+                "NBA16_PCCLIENT"
+              ],
+              "modes": [],
+              "options": [
+                {
+                  "id": "A",
+                  "label": "留原色，搬到哪儿我都想认得出还是原来那队",
+                  "signal": "role_player"
+                },
+                {
+                  "id": "B",
+                  "label": "试新颜色，想看同一队换一整套样子",
+                  "signal": "style_director"
+                }
+              ],
+              "design_purpose": "在角色对话、目标查看和球队安排之间选择先后。",
+              "interpretation_boundary": "以已进入设计流程为条件，只使用本地编辑与预设，不假定申请成功。"
+            }
+          ]
+        },
+        {
+          "id": "NBA16PC06",
+          "number": 6,
+          "scene": "休赛期先管哪件事",
+          "variants": [
+            {
+              "id": "NBA16PC06.V1",
+              "scene": "夏季联赛在日历上",
+              "text": "MyGM 选来的新人进了夏季联赛阵容。首场你想亲自打，还是模拟后看数据？",
+              "question_type": "situational_action",
+              "source_ids": [
+                "NBA16_FRANCHISE",
+                "NBA16_GM",
+                "NBA16_STILLS"
+              ],
+              "modes": [],
+              "options": [
+                {
+                  "id": "A",
+                  "label": "先模拟，再看新人这场的上场时间和数据",
+                  "signal": "management_status_review"
+                },
+                {
+                  "id": "B",
+                  "label": "亲自打，让新人进轮换，想看他在游戏里怎么跑",
+                  "signal": "available_operation_trial"
+                }
+              ],
+              "design_purpose": "围绕本代的休赛期菜单安排观察、模拟或亲自上阵。",
+              "interpretation_boundary": "休赛期进入游戏允许的夏季联赛球员与赛程。"
+            },
+            {
+              "id": "NBA16PC06.ALT1",
+              "scene": "Hoops Summit 进入日程",
+              "text": "休赛期轮到 2K Hoops Summit。下一届选秀还没到，你想下场试玩新秀，还是让游戏推进？",
+              "question_type": "situational_action",
+              "source_ids": [
+                "NBA16_FRANCHISE",
+                "NBA16_GM"
+              ],
+              "modes": [],
+              "options": [
+                {
+                  "id": "A",
+                  "label": "亲自打，想先摸一下这批新秀的手感",
+                  "signal": "available_operation_trial"
+                },
+                {
+                  "id": "B",
+                  "label": "推进日程，下次选秀时再在招募资料里看他们",
+                  "signal": "pace_flexible"
+                }
+              ],
+              "design_purpose": "围绕本代的休赛期菜单安排观察、模拟或亲自上阵。",
+              "interpretation_boundary": "游戏自带的青年球员展示赛，未发生未来选秀和签约。"
+            },
+            {
+              "id": "NBA16PC06.ALT2",
+              "scene": "教练席可能要变",
+              "text": "休赛期的教练列表里有两位可查看的人，一位是本队助教，一位熟面孔刚离开别队。先查谁？",
+              "question_type": "situational_action",
+              "source_ids": [
+                "NBA16_FRANCHISE",
+                "NBA16_GM"
+              ],
+              "modes": [],
+              "options": [
+                {
+                  "id": "A",
+                  "label": "查外面那位，想看看他能给游戏里的球队带来什么改变",
+                  "signal": "management_status_review"
+                },
+                {
+                  "id": "B",
+                  "label": "查本队助教，想看看能不能沿用原班人马",
+                  "signal": "growth_keeper"
+                }
+              ],
+              "design_purpose": "围绕本代的休赛期菜单安排观察、模拟或亲自上阵。",
+              "interpretation_boundary": "实际人选和职位变化由存档运作决定。"
+            }
+          ]
+        },
+        {
+          "id": "NBA16PC07",
+          "number": 7,
+          "scene": "进场前留一点练习时间",
+          "variants": [
+            {
+              "id": "NBA16PC07.V1",
+              "scene": "休息日有球队训练",
+              "text": "离线生涯的 NEXT 菜单有 Live Practice，之后还有常规赛。你想先去训练，还是往比赛走？",
+              "question_type": "situational_action",
+              "source_ids": [
+                "NBA16_OFFDAY",
+                "NBA16_PCCLIENT",
+                "NBA16_OFFLINEPC"
+              ],
+              "modes": [],
+              "options": [
+                {
+                  "id": "A",
+                  "label": "去球队训练，想把上一场老出错的手柄操作再过一遍",
+                  "signal": "practice_seeker"
+                },
+                {
+                  "id": "B",
+                  "label": "直接推进到下一场，想接着看自己的赛季",
+                  "signal": "stated_objective_progress"
+                }
+              ],
+              "design_purpose": "用生涯当天的可用入口和本地练习比较想练的事。",
+              "interpretation_boundary": "已有可载入的 PC 离线档，且本休息日确实显示可用训练。"
+            },
+            {
+              "id": "NBA16PC07.ALT1",
+              "scene": "只够练几分钟出手",
+              "text": "想试试新队员的出手。你会先去自由练习，还是直接开快速赛？",
+              "question_type": "situational_action",
+              "source_ids": [
+                "NBA16_PRACTICE",
+                "NBA16_PLAY",
+                "NBA16_STILLS"
+              ],
+              "modes": [],
+              "options": [
+                {
+                  "id": "A",
+                  "label": "进快速比赛，想直接看他在有电脑对手时的手感",
+                  "signal": "available_operation_trial"
+                },
+                {
+                  "id": "B",
+                  "label": "进自由练习，对着投篮反馈反复试几次",
+                  "signal": "practice_seeker"
+                }
+              ],
+              "design_purpose": "用生涯当天的可用入口和本地练习比较想练的事。",
+              "interpretation_boundary": "只用离线练习与可用队员，比赛选队以界面为准。"
+            },
+            {
+              "id": "NBA16PC07.ALT2",
+              "scene": "本地点数够升一次",
+              "text": "离线生涯的 SP 够升一组。你的控卫常传球，也想多自己投。先升哪组？",
+              "question_type": "situational_action",
+              "source_ids": [
+                "NBA16_SKILLPC",
+                "NBA16_OFFLINEPC",
+                "NBA16_ATTRIBUTES"
+              ],
+              "modes": [],
+              "options": [
+                {
+                  "id": "A",
+                  "label": "升组织能力，把常用的传球打法做稳",
+                  "signal": "growth_keeper"
+                },
+                {
+                  "id": "B",
+                  "label": "升跳投，想试试自己出手的打法",
+                  "signal": "play_inventor"
+                }
+              ],
+              "design_purpose": "用生涯当天的可用入口和本地练习比较想练的事。",
+              "interpretation_boundary": "两组能力都已解锁且有足够本地 SP，不涉及服务器货币、徽章或外观。"
+            }
+          ]
+        },
+        {
+          "id": "NBA16PC08",
+          "number": 8,
+          "scene": "球场这回想用哪个画面",
+          "variants": [
+            {
+              "id": "NBA16PC08.V1",
+              "scene": "转播镜头与看台镜头",
+              "text": "快速比赛暂停后，能选转播和高处看台镜头。下一段你想用哪个？",
+              "question_type": "situational_action",
+              "source_ids": [
+                "NBA16_CAMERA",
+                "NBA16_STILLS",
+                "NBA16_PLAY"
+              ],
+              "modes": [],
+              "options": [
+                {
+                  "id": "A",
+                  "label": "看台，想尽量看见远端的队员位置",
+                  "signal": "navigation_information_review"
+                },
+                {
+                  "id": "B",
+                  "label": "转播，想让这场像自己平常看球的画面",
+                  "signal": "style_director"
+                }
+              ],
+              "design_purpose": "根据可选镜头、当局回放和设置作选择。",
+              "interpretation_boundary": "同一场的两个镜头模式均出现在暂停菜单。"
+            },
+            {
+              "id": "NBA16PC08.ALT1",
+              "scene": "回放还是马上接下一回合",
+              "text": "离线比赛刚打出一球，暂停时可以开即时回放。想先回看，还是继续下一回合？",
+              "question_type": "situational_action",
+              "source_ids": [
+                "NBA16_CAMERA",
+                "NBA16_PCCLIENT",
+                "NBA16_STILLS"
+              ],
+              "modes": [],
+              "options": [
+                {
+                  "id": "A",
+                  "label": "开回放，换个角度看看刚才的人都在哪儿",
+                  "signal": "navigation_information_review"
+                },
+                {
+                  "id": "B",
+                  "label": "先往下打，想让这一波节奏接着走",
+                  "signal": "route_choice"
+                }
+              ],
+              "design_purpose": "根据可选镜头、当局回放和设置作选择。",
+              "interpretation_boundary": "题设当下可打开即时回放，不依赖自动精彩集锦。"
+            },
+            {
+              "id": "NBA16PC08.ALT2",
+              "scene": "自己的键位要不要改",
+              "text": "PC 版键盘上的传球键用着别扭。菜单支持自定义键位。你想先换键，还是再用原键打一场？",
+              "question_type": "situational_action",
+              "source_ids": [
+                "NBA16_PCCLIENT",
+                "NBA16_PLAY"
+              ],
+              "modes": [],
+              "options": [
+                {
+                  "id": "A",
+                  "label": "留着原键，想练到自己下意识就能用",
+                  "signal": "practice_seeker"
+                },
+                {
+                  "id": "B",
+                  "label": "换到自己容易按到的键，再试一次传球",
+                  "signal": "try_available_setup"
+                }
+              ],
+              "design_purpose": "根据可选镜头、当局回放和设置作选择。",
+              "interpretation_boundary": "只谈原版 PC 输入设置，当前正使用键盘，角色未锁定任何输入设备。"
+            }
+          ]
+        },
+        {
+          "id": "NBA16PC09",
+          "number": 9,
+          "scene": "Freq 从高中打到职业",
+          "variants": [
+            {
+              "id": "NBA16PC09.V1",
+              "scene": "听大学代表介绍的时候",
+              "text": "Freq 高中赛打完，几所大学摆在选校画面里。当时哪个理由最影响你？",
+              "question_type": "experience_reflection",
+              "source_ids": [
+                "NBA16_STORY",
+                "NBA16_SCHOOL",
+                "NBA16_STILLS"
+              ],
+              "modes": [],
+              "options": [
+                {
+                  "id": "A",
+                  "label": "想选自己认得的队，穿那套大学球衣上场",
+                  "signal": "role_player"
+                },
+                {
+                  "id": "B",
+                  "label": "想让 Freq 去一个自己没见过的球场，看看那里怎么呈现",
+                  "signal": "wanderer"
+                }
+              ],
+              "design_purpose": "回顾 Spike Lee 生涯不同阶段留下的印象与真实选校。",
+              "interpretation_boundary": "只回顾真实选校选项，不推断剧情可以任意分支。"
+            },
+            {
+              "id": "NBA16PC09.ALT1",
+              "scene": "一场高中赛和一段过场",
+              "text": "想到 Freq 的高中开头，你先记得球场上那几分钟，还是回到家人和朋友身边的戏？",
+              "question_type": "experience_reflection",
+              "source_ids": [
+                "NBA16_STORY",
+                "NBA16_STILLS"
+              ],
+              "modes": [],
+              "options": [
+                {
+                  "id": "A",
+                  "label": "记得家人和朋友，觉得上场打球之外他还有自己的日子",
+                  "signal": "story_keeper"
+                },
+                {
+                  "id": "B",
+                  "label": "记得高中比赛，想起自己第一次把球投进的感觉",
+                  "signal": "feedback_engine"
+                }
+              ],
+              "design_purpose": "回顾 Spike Lee 生涯不同阶段留下的印象与真实选校。",
+              "interpretation_boundary": "使用原版已有叙事，回顾玩家确实见过的内容。"
+            },
+            {
+              "id": "NBA16PC09.ALT2",
+              "scene": "进入 NBA 以后还有赛程",
+              "text": "Freq 从大学走到 NBA。那段你更有印象的是第一次穿职业球衣，还是后来慢慢得到上场时间？",
+              "question_type": "experience_reflection",
+              "source_ids": [
+                "NBA16_STORY",
+                "NBA16_STILLS",
+                "NBA16_OFFLINEPC"
+              ],
+              "modes": [],
+              "options": [
+                {
+                  "id": "A",
+                  "label": "第一次穿上职业球衣，看着他终于走到了那里",
+                  "signal": "role_player"
+                },
+                {
+                  "id": "B",
+                  "label": "后来一场场累积比赛，想接着看自己能打多久",
+                  "signal": "growth_keeper"
+                }
+              ],
+              "design_purpose": "回顾 Spike Lee 生涯不同阶段留下的印象与真实选校。",
+              "interpretation_boundary": "题面为本人见过的剧情与职业进程，出场由实际存档决定。"
+            }
+          ]
+        },
+        {
+          "id": "NBA16PC10",
+          "number": 10,
+          "scene": "从能读到的离线档回去",
+          "variants": [
+            {
+              "id": "NBA16PC10.V1",
+              "scene": "退休的服务器不再是入口",
+              "text": "回想打开《NBA 2K16》离线菜单的一次。能新开离线生涯，也能直接比赛，哪个更想重温？",
+              "question_type": "experience_reflection",
+              "source_ids": [
+                "NBA16_SUNSET",
+                "NBA16_CURRENT",
+                "NBA16_SAVE",
+                "NBA16_OFFLINEPC",
+                "NBA16_STORY",
+                "NBA16_PLAY"
+              ],
+              "modes": [],
+              "options": [
+                {
+                  "id": "A",
+                  "label": "直接开快速赛，从老阵容里找一组以前喜欢的队",
+                  "signal": "cozy_resident"
+                },
+                {
+                  "id": "B",
+                  "label": "新开离线生涯，从 Freq 的高中开头走一遍",
+                  "signal": "story_keeper"
+                }
+              ],
+              "design_purpose": "回顾已拥有的本地存档与单场选择，区分不同尺度的兴趣。",
+              "interpretation_boundary": "仅比较离线新档与本地单场；绑服务器的旧档不作为可供选择。"
+            },
+            {
+              "id": "NBA16PC10.ALT1",
+              "scene": "还能正常打开的球队存档",
+              "text": "想起以前有个能正常载入的本地 MyLEAGUE 档。它最让你惦记的是哪件事？",
+              "question_type": "experience_reflection",
+              "source_ids": [
+                "NBA16_FRANCHISE",
+                "NBA16_PCCLIENT",
+                "NBA16_SUNSET"
+              ],
+              "modes": [],
+              "options": [
+                {
+                  "id": "A",
+                  "label": "那几名一直跟我打到下一季的球员",
+                  "signal": "growth_keeper"
+                },
+                {
+                  "id": "B",
+                  "label": "一开始亲自设过的比赛和自动管理规则",
+                  "signal": "systems_builder"
+                }
+              ],
+              "design_purpose": "回顾已拥有的本地存档与单场选择，区分不同尺度的兴趣。",
+              "interpretation_boundary": "本来就能读取的本地档，未假设已丢档案可恢复。"
+            },
+            {
+              "id": "NBA16PC10.ALT2",
+              "scene": "偏爱的开局长度",
+              "text": "回想只想打一会儿《NBA 2K16》的时候，你更舍不得结束手里的哪种进度？",
+              "question_type": "experience_reflection",
+              "source_ids": [
+                "NBA16_PLAY",
+                "NBA16_OFFDAY",
+                "NBA16_OFFLINEPC",
+                "NBA16_PCCLIENT"
+              ],
+              "modes": [],
+              "options": [
+                {
+                  "id": "A",
+                  "label": "离线生涯的下一场已经排好，还想接着走那段赛程",
+                  "signal": "stated_objective_progress"
+                },
+                {
+                  "id": "B",
+                  "label": "快速赛刚把比分追回来，希望把第四节打完",
+                  "signal": "rank_worker"
+                }
+              ],
+              "design_purpose": "回顾已拥有的本地存档与单场选择，区分不同尺度的兴趣。",
+              "interpretation_boundary": "两种是玩家已体验的离线菜单进度，不保证实时 NBA 赛事。"
+            }
+          ]
+        },
+        {
+          "id": "NBA16PC11",
+          "number": 11,
+          "scene": "回想自己管过的队",
+          "variants": [
+            {
+              "id": "NBA16PC11.V1",
+              "scene": "第一次看到自家球馆",
+              "text": "你在 MyGM 看到改过的主场。还记得的是木地板的颜色，还是那天球队终于在新场地上场？",
+              "question_type": "experience_reflection",
+              "source_ids": [
+                "NBA16_DESIGN",
+                "NBA16_GM",
+                "NBA16_STILLS"
+              ],
+              "modes": [],
+              "options": [
+                {
+                  "id": "A",
+                  "label": "先记得地板，配完颜色我想多看几眼",
+                  "signal": "style_director"
+                },
+                {
+                  "id": "B",
+                  "label": "先记得队伍出来，想看这班人还能在新场馆打几季",
+                  "signal": "growth_keeper"
+                }
+              ],
+              "design_purpose": "借 MyGM 的设计与人员记录找出玩家最关心的赛季记忆。",
+              "interpretation_boundary": "以自己的 MyGM 存档实际完成场馆方案为前提。"
+            },
+            {
+              "id": "NBA16PC11.ALT1",
+              "scene": "球衣已经做出两个版本",
+              "text": "回想 2K16 的球衣编辑器。做完主场和客场两件后，你更满意哪件事？",
+              "question_type": "experience_reflection",
+              "source_ids": [
+                "NBA16_DESIGN",
+                "NBA16_PCCLIENT",
+                "NBA16_STILLS"
+              ],
+              "modes": [],
+              "options": [
+                {
+                  "id": "A",
+                  "label": "进比赛终于看到两套衣服分别上场，想把这个赛季接下去",
+                  "signal": "growth_keeper"
+                },
+                {
+                  "id": "B",
+                  "label": "两件颜色不一样，一眼还是能认出一支队",
+                  "signal": "style_director"
+                }
+              ],
+              "design_purpose": "借 MyGM 的设计与人员记录找出玩家最关心的赛季记忆。",
+              "interpretation_boundary": "本地比赛启用已保存的预设球衣，不需要上传图案。"
+            },
+            {
+              "id": "NBA16PC11.ALT2",
+              "scene": "老板目标过了一季",
+              "text": "做了 MyGM 一季以后，你会先想起老板当初交代的目标，还是自己坚持留下的球员？",
+              "question_type": "experience_reflection",
+              "source_ids": [
+                "NBA16_GM",
+                "NBA16_FRANCHISE",
+                "NBA16_STILLS"
+              ],
+              "modes": [],
+              "options": [
+                {
+                  "id": "A",
+                  "label": "先想起目标，回看赛季结束有没有做到",
+                  "signal": "stated_objective_progress"
+                },
+                {
+                  "id": "B",
+                  "label": "先想起留下来的球员，觉得这队慢慢有了自己的样子",
+                  "signal": "growth_keeper"
+                }
+              ],
+              "design_purpose": "借 MyGM 的设计与人员记录找出玩家最关心的赛季记忆。",
+              "interpretation_boundary": "依据已经经历的模拟赛季，不指定老板一定会提出哪个条件。"
+            }
+          ]
+        },
+        {
+          "id": "NBA16PC12",
+          "number": 12,
+          "scene": "比赛结束后留下哪个画面",
+          "variants": [
+            {
+              "id": "NBA16PC12.V1",
+              "scene": "投篮图和最后一个球",
+              "text": "一场落后又追回来的比赛打完。你记住得更多的是投篮图，还是刚好追平那球？",
+              "question_type": "experience_reflection",
+              "source_ids": [
+                "NBA16_STILLS",
+                "NBA16_PCCLIENT",
+                "NBA16_PLAY"
+              ],
+              "modes": [],
+              "options": [
+                {
+                  "id": "A",
+                  "label": "追平那球，我记得分数跳成平分的一下",
+                  "signal": "feedback_engine"
+                },
+                {
+                  "id": "B",
+                  "label": "投篮图那一片点，想弄明白这局都从哪儿出手",
+                  "signal": "management_status_review"
+                }
+              ],
+              "design_purpose": "用投篮图、比分和经理赛程回顾愿意放在心上的反馈。",
+              "interpretation_boundary": "限看到过单场投篮图和比分的 PC 本体。"
+            },
+            {
+              "id": "NBA16PC12.ALT1",
+              "scene": "结束从哪种比赛回主菜单",
+              "text": "你在 MyGM 用过可换人的 SimCast Live，也手动打过整场。什么更容易让你下一天还想再开？",
+              "question_type": "experience_reflection",
+              "source_ids": [
+                "NBA16_FRANCHISE",
+                "NBA16_GM",
+                "NBA16_STILLS"
+              ],
+              "modes": [],
+              "options": [
+                {
+                  "id": "A",
+                  "label": "记着 Live 上那次调整轮换，看五个图标跑出了配合",
+                  "signal": "systems_builder"
+                },
+                {
+                  "id": "B",
+                  "label": "记着自己打过的一整节，想把那个手感带到下一把",
+                  "signal": "practice_seeker"
+                }
+              ],
+              "design_purpose": "用投篮图、比分和经理赛程回顾愿意放在心上的反馈。",
+              "interpretation_boundary": "在本地队伍赛程中确实体验过两种比赛。"
+            },
+            {
+              "id": "NBA16PC12.ALT2",
+              "scene": "读队员数据还是去看下一场",
+              "text": "回想 MyLEAGUE 赛程刚打完一周，你最想点开的通常是哪页？",
+              "question_type": "experience_reflection",
+              "source_ids": [
+                "NBA16_FRANCHISE",
+                "NBA16_PCCLIENT",
+                "NBA16_STILLS"
+              ],
+              "modes": [],
+              "options": [
+                {
+                  "id": "A",
+                  "label": "日历里的下一场，看看自己这次又遇到谁",
+                  "signal": "wanderer"
+                },
+                {
+                  "id": "B",
+                  "label": "阵容或球员数据，看看这几场谁真的增加了出场",
+                  "signal": "management_status_review"
+                }
+              ],
+              "design_purpose": "用投篮图、比分和经理赛程回顾愿意放在心上的反馈。",
+              "interpretation_boundary": "只涉及存档当前模拟赛程和统计界面。"
+            }
+          ]
+        }
+      ],
+      "version": "0.5.0+4e0722b3c098"
+    },
+    {
+      "id": "waterparksimpc281",
+      "title": "水上乐园模拟器",
+      "game_ids": [
+        "steam-3293260"
+      ],
+      "scope": "Steam PC《水上乐园模拟器》1.0 正式版",
+      "author_review": "source_checked_and_editorially_revised",
+      "player_trial": "not_performed",
+      "status": "released_exploratory",
+      "editorial_notes": [
+        "以正式版的天气、夜间和新园区为准。",
+        "所有设施、顾客和经营均为游戏内情境。"
+      ],
+      "modes": [
+        {
+          "id": "default",
+          "label": "Steam PC《水上乐园模拟器》1.0 正式版",
+          "initial_variants": {}
+        }
+      ],
+      "slots": [
+        {
+          "id": "WATERPARKSIMPC28101",
+          "number": 1,
+          "variants": [
+            {
+              "text": "刚开园，售票处有人，池边也有提示。你会先守售票处，还是先去看池边？",
+              "scene": "开门以后这几分钟",
+              "question_type": "situational_action",
+              "source_ids": [
+                "WP_PC",
+                "WP_CN"
+              ],
+              "modes": [],
+              "options": [
+                {
+                  "id": "A",
+                  "label": "先把这几个游客的票办好",
+                  "signal": "quest_board"
+                },
+                {
+                  "id": "B",
+                  "label": "先去池边看一眼，再回入口",
+                  "signal": "growth_keeper"
+                }
+              ],
+              "design_purpose": "比较售票、场内环境和处理已开放的工作。",
+              "interpretation_boundary": "只解释这次情境的偏好；不由效率、胜负或未体验推断能力与现实人格。",
+              "id": "WATERPARKSIMPC28101.V1"
+            },
+            {
+              "text": "清洁做了一半，入口又来了一拨游客。你会先把这块做完，还是回售票窗口？",
+              "scene": "开门以后这几分钟的另一情境",
+              "question_type": "situational_action",
+              "source_ids": [
+                "WP_PC",
+                "WP_CN"
+              ],
+              "modes": [],
+              "options": [
+                {
+                  "id": "A",
+                  "label": "把眼前这一块做完，再回去卖票",
+                  "signal": "growth_keeper"
+                },
+                {
+                  "id": "B",
+                  "label": "回窗口接待，做完这拨再去清洁",
+                  "signal": "quest_board"
+                }
+              ],
+              "design_purpose": "比较售票、场内环境和处理已开放的工作。",
+              "interpretation_boundary": "只解释这次情境的偏好；不由效率、胜负或未体验推断能力与现实人格。",
+              "id": "WATERPARKSIMPC28101.ALT1"
+            },
+            {
+              "text": "热狗摊要补东西，箱子已经能从店里买。手上还想留钱换一件装饰，你先办哪个？",
+              "scene": "开门以后这几分钟的第三个场景",
+              "question_type": "situational_action",
+              "source_ids": [
+                "WP_PC",
+                "WP_CN"
+              ],
+              "modes": [],
+              "options": [
+                {
+                  "id": "A",
+                  "label": "先补吃的，今天开园马上能用",
+                  "signal": "systems_builder"
+                },
+                {
+                  "id": "B",
+                  "label": "先换计划里的装饰，把摊位放到晚一点",
+                  "signal": "style_director"
+                }
+              ],
+              "design_purpose": "比较售票、场内环境和处理已开放的工作。",
+              "interpretation_boundary": "只解释这次情境的偏好；不由效率、胜负或未体验推断能力与现实人格。",
+              "id": "WATERPARKSIMPC28101.ALT2"
+            }
+          ]
+        },
+        {
+          "id": "WATERPARKSIMPC28102",
+          "number": 2,
+          "variants": [
+            {
+              "text": "你能招第一位员工了。入口队伍长，池边也一直要清洁。你想先让人负责什么？",
+              "scene": "什么时候交给员工",
+              "question_type": "situational_action",
+              "source_ids": [
+                "WP_PC",
+                "WP_UP"
+              ],
+              "modes": [],
+              "options": [
+                {
+                  "id": "A",
+                  "label": "让他负责清洁，我先把入口这一块做顺",
+                  "signal": "quest_board"
+                },
+                {
+                  "id": "B",
+                  "label": "让他守售票，我去园里跑",
+                  "signal": "systems_builder"
+                }
+              ],
+              "design_purpose": "观察把一项工作交给员工、亲自体验和先区分岗位。",
+              "interpretation_boundary": "只解释这次情境的偏好；不由效率、胜负或未体验推断能力与现实人格。",
+              "id": "WATERPARKSIMPC28102.V1"
+            },
+            {
+              "text": "售票员已经上岗。你到园里以后，是先查看员工的分工，还是亲自看餐摊的情况？",
+              "scene": "什么时候交给员工的另一情境",
+              "question_type": "situational_action",
+              "source_ids": [
+                "WP_PC",
+                "WP_UP",
+                "WP_CN"
+              ],
+              "modes": [],
+              "options": [
+                {
+                  "id": "A",
+                  "label": "先到餐摊看现场，想知道下一步补什么",
+                  "signal": "puzzle_breaker"
+                },
+                {
+                  "id": "B",
+                  "label": "先翻员工页，确认目前谁在忙哪边",
+                  "signal": "systems_builder"
+                }
+              ],
+              "design_purpose": "观察把一项工作交给员工、亲自体验和先区分岗位。",
+              "interpretation_boundary": "只解释这次情境的偏好；不由效率、胜负或未体验推断能力与现实人格。",
+              "id": "WATERPARKSIMPC28102.ALT1"
+            },
+            {
+              "text": "双人经营时，朋友准备去试滑道，入口窗口也需要有人。你打算怎么分？",
+              "scene": "什么时候交给员工的第三个场景",
+              "question_type": "situational_action",
+              "source_ids": [
+                "WP_FULL",
+                "WP_UP"
+              ],
+              "modes": [],
+              "options": [
+                {
+                  "id": "A",
+                  "label": "先把能交给员工的安排好，再一起去看滑道",
+                  "signal": "social_spark"
+                },
+                {
+                  "id": "B",
+                  "label": "让我先管售票，等他试完回来",
+                  "signal": "quest_board"
+                }
+              ],
+              "design_purpose": "观察把一项工作交给员工、亲自体验和先区分岗位。",
+              "interpretation_boundary": "只解释这次情境的偏好；不由效率、胜负或未体验推断能力与现实人格。",
+              "id": "WATERPARKSIMPC28102.ALT2"
+            }
+          ]
+        },
+        {
+          "id": "WATERPARKSIMPC28103",
+          "number": 3,
+          "variants": [
+            {
+              "text": "自定义滑道刚接出一小段，后面能加环也能直接落到泳池。你会先试什么？",
+              "scene": "自己接一段滑道",
+              "question_type": "situational_action",
+              "source_ids": [
+                "WP_PC",
+                "WP_SLIDE"
+              ],
+              "modes": [],
+              "options": [
+                {
+                  "id": "A",
+                  "label": "先接一个环，看看路线变成什么样",
+                  "signal": "play_inventor"
+                },
+                {
+                  "id": "B",
+                  "label": "先做一条简单的，跑通之后再加花样",
+                  "signal": "growth_keeper"
+                }
+              ],
+              "design_purpose": "比较一次试一段、完整造型及使用已知组合。",
+              "interpretation_boundary": "只解释这次情境的偏好；不由效率、胜负或未体验推断能力与现实人格。",
+              "id": "WATERPARKSIMPC28103.V1"
+            },
+            {
+              "text": "旧滑道已经能用，新区域还有一片空地。你会先回头改旧滑道，还是先搭一条新的？",
+              "scene": "自己接一段滑道的另一情境",
+              "question_type": "situational_action",
+              "source_ids": [
+                "WP_PC",
+                "WP_FULL",
+                "WP_SLIDE"
+              ],
+              "modes": [],
+              "options": [
+                {
+                  "id": "A",
+                  "label": "在旧滑道只改一小段，想比改前改后",
+                  "signal": "feedback_engine"
+                },
+                {
+                  "id": "B",
+                  "label": "用空地从第一段开始，试没搭过的形状",
+                  "signal": "build_alchemist"
+                }
+              ],
+              "design_purpose": "比较一次试一段、完整造型及使用已知组合。",
+              "interpretation_boundary": "只解释这次情境的偏好；不由效率、胜负或未体验推断能力与现实人格。",
+              "id": "WATERPARKSIMPC28103.ALT1"
+            },
+            {
+              "text": "新滑道画好了大致走向，落点处还没装饰。你先试这一趟，还是先把终点附近布置出来？",
+              "scene": "自己接一段滑道的第三个场景",
+              "question_type": "situational_action",
+              "source_ids": [
+                "WP_SLIDE",
+                "WP_FULL"
+              ],
+              "modes": [],
+              "options": [
+                {
+                  "id": "A",
+                  "label": "先试一趟，想确认路线实际怎么走",
+                  "signal": "feedback_engine"
+                },
+                {
+                  "id": "B",
+                  "label": "先布置泳池周围，让终点看起来像自己想的",
+                  "signal": "style_director"
+                }
+              ],
+              "design_purpose": "比较一次试一段、完整造型及使用已知组合。",
+              "interpretation_boundary": "只解释这次情境的偏好；不由效率、胜负或未体验推断能力与现实人格。",
+              "id": "WATERPARKSIMPC28103.ALT2"
+            }
+          ]
+        },
+        {
+          "id": "WATERPARKSIMPC28104",
+          "number": 4,
+          "variants": [
+            {
+              "text": "能扩泳池区，也能在入口添一个方便游客的设施。预算够一项，你先放在哪里？",
+              "scene": "要先做泳池还是入口",
+              "question_type": "situational_action",
+              "source_ids": [
+                "WP_PC",
+                "WP_FULL"
+              ],
+              "modes": [],
+              "options": [
+                {
+                  "id": "A",
+                  "label": "先补入口，让等着进来的人更方便",
+                  "signal": "systems_builder"
+                },
+                {
+                  "id": "B",
+                  "label": "拿去扩泳池，让园里多一项能玩",
+                  "signal": "build_alchemist"
+                }
+              ],
+              "design_purpose": "比较扩建新的用途、处理已有需求或留意游客反馈。",
+              "interpretation_boundary": "只解释这次情境的偏好；不由效率、胜负或未体验推断能力与现实人格。",
+              "id": "WATERPARKSIMPC28104.V1"
+            },
+            {
+              "text": "泳池边还有一处空地，能放主题装饰也能先留出走道。你会先做什么？",
+              "scene": "要先做泳池还是入口的另一情境",
+              "question_type": "situational_action",
+              "source_ids": [
+                "WP_PC",
+                "WP_FULL"
+              ],
+              "modes": [],
+              "options": [
+                {
+                  "id": "A",
+                  "label": "先把路让出来，看看游客实际从哪儿走",
+                  "signal": "puzzle_breaker"
+                },
+                {
+                  "id": "B",
+                  "label": "先把那块地方布置成一个主题",
+                  "signal": "style_director"
+                }
+              ],
+              "design_purpose": "比较扩建新的用途、处理已有需求或留意游客反馈。",
+              "interpretation_boundary": "只解释这次情境的偏好；不由效率、胜负或未体验推断能力与现实人格。",
+              "id": "WATERPARKSIMPC28104.ALT1"
+            },
+            {
+              "text": "夜间准备开园，入口和池边都可以调整。你先看售票安排，还是先去池边看看灯？",
+              "scene": "要先做泳池还是入口的第三个场景",
+              "question_type": "situational_action",
+              "source_ids": [
+                "WP_FULL",
+                "WP_UP"
+              ],
+              "modes": [],
+              "options": [
+                {
+                  "id": "A",
+                  "label": "去池边走一圈，看看实际晚上是什么样",
+                  "signal": "style_director"
+                },
+                {
+                  "id": "B",
+                  "label": "先看售票处安排好没有",
+                  "signal": "systems_builder"
+                }
+              ],
+              "design_purpose": "比较扩建新的用途、处理已有需求或留意游客反馈。",
+              "interpretation_boundary": "只解释这次情境的偏好；不由效率、胜负或未体验推断能力与现实人格。",
+              "id": "WATERPARKSIMPC28104.ALT2"
+            }
+          ]
+        },
+        {
+          "id": "WATERPARKSIMPC28105",
+          "number": 5,
+          "variants": [
+            {
+              "text": "这一轮评价里，清洁没跟上，新滑道的建设也做到一半。开下一天前先做什么？",
+              "scene": "哪项星级先补",
+              "question_type": "situational_action",
+              "source_ids": [
+                "WP_PC",
+                "WP_CN",
+                "WP_SLIDE"
+              ],
+              "modes": [],
+              "options": [
+                {
+                  "id": "A",
+                  "label": "先回园区把清洁这块收好",
+                  "signal": "growth_keeper"
+                },
+                {
+                  "id": "B",
+                  "label": "先把滑道接完，看看下一轮评价会不会变",
+                  "signal": "build_alchemist"
+                }
+              ],
+              "design_purpose": "围绕可见运营和花费顺序比较偏向。",
+              "interpretation_boundary": "只解释这次情境的偏好；不由效率、胜负或未体验推断能力与现实人格。",
+              "id": "WATERPARKSIMPC28105.V1"
+            },
+            {
+              "text": "评级还差一些。你会先把餐食选项补齐，还是先检查游客怎么评价滑道？",
+              "scene": "哪项星级先补的另一情境",
+              "question_type": "situational_action",
+              "source_ids": [
+                "WP_PC",
+                "WP_FULL"
+              ],
+              "modes": [],
+              "options": [
+                {
+                  "id": "A",
+                  "label": "去餐摊补目前缺的品项",
+                  "signal": "systems_builder"
+                },
+                {
+                  "id": "B",
+                  "label": "先去看看已有滑道哪一处想再改",
+                  "signal": "feedback_engine"
+                }
+              ],
+              "design_purpose": "围绕可见运营和花费顺序比较偏向。",
+              "interpretation_boundary": "只解释这次情境的偏好；不由效率、胜负或未体验推断能力与现实人格。",
+              "id": "WATERPARKSIMPC28105.ALT1"
+            },
+            {
+              "text": "钻石评级那页还有两个目标，你也已经存下一些收入。你打算先追一个目标，还是自己定一处扩建？",
+              "scene": "哪项星级先补的第三个场景",
+              "question_type": "situational_action",
+              "source_ids": [
+                "WP_FULL"
+              ],
+              "modes": [],
+              "options": [
+                {
+                  "id": "A",
+                  "label": "先把一项评级条件做齐",
+                  "signal": "quest_board"
+                },
+                {
+                  "id": "B",
+                  "label": "先建已经想了很久的园区角落",
+                  "signal": "play_inventor"
+                }
+              ],
+              "design_purpose": "围绕可见运营和花费顺序比较偏向。",
+              "interpretation_boundary": "只解释这次情境的偏好；不由效率、胜负或未体验推断能力与现实人格。",
+              "id": "WATERPARKSIMPC28105.ALT2"
+            }
+          ]
+        },
+        {
+          "id": "WATERPARKSIMPC28106",
+          "number": 6,
+          "variants": [
+            {
+              "text": "换到有城市背景的新园区。你想先看看新入口，还是去找 Caymart？",
+              "scene": "城市园区到了以后",
+              "question_type": "situational_action",
+              "source_ids": [
+                "WP_CITY",
+                "WP_FULL"
+              ],
+              "modes": [],
+              "options": [
+                {
+                  "id": "A",
+                  "label": "先去 Caymart，想熟悉新园区附近能买到什么",
+                  "signal": "wanderer"
+                },
+                {
+                  "id": "B",
+                  "label": "留在入口，先看游客进园会看到什么",
+                  "signal": "style_director"
+                }
+              ],
+              "design_purpose": "比较先认店铺、摆入口、沿用旧园经验与重排。",
+              "interpretation_boundary": "只解释这次情境的偏好；不由效率、胜负或未体验推断能力与现实人格。",
+              "id": "WATERPARKSIMPC28106.V1"
+            },
+            {
+              "text": "新园区有几块可以设置设施的地。开园之前，你会照旧园的位置排，还是从入口重新想一次？",
+              "scene": "城市园区到了以后的另一情境",
+              "question_type": "situational_action",
+              "source_ids": [
+                "WP_CITY",
+                "WP_FULL"
+              ],
+              "modes": [],
+              "options": [
+                {
+                  "id": "A",
+                  "label": "从新入口开始重新配路线和设施",
+                  "signal": "build_alchemist"
+                },
+                {
+                  "id": "B",
+                  "label": "沿用开过一遍的分区，先把能动的摆出来",
+                  "signal": "growth_keeper"
+                }
+              ],
+              "design_purpose": "比较先认店铺、摆入口、沿用旧园经验与重排。",
+              "interpretation_boundary": "只解释这次情境的偏好；不由效率、胜负或未体验推断能力与现实人格。",
+              "id": "WATERPARKSIMPC28106.ALT1"
+            },
+            {
+              "text": "Caymart 在夜间有新的霓虹。你还有一项设施没买，出园后会按清单直走，还是顺路看看新街景？",
+              "scene": "城市园区到了以后的第三个场景",
+              "question_type": "situational_action",
+              "source_ids": [
+                "WP_CITY",
+                "WP_FULL"
+              ],
+              "modes": [],
+              "options": [
+                {
+                  "id": "A",
+                  "label": "绕一段看看夜景，再去买缺的东西",
+                  "signal": "style_director"
+                },
+                {
+                  "id": "B",
+                  "label": "直接去买设施，回来接着搭",
+                  "signal": "quest_board"
+                }
+              ],
+              "design_purpose": "比较先认店铺、摆入口、沿用旧园经验与重排。",
+              "interpretation_boundary": "只解释这次情境的偏好；不由效率、胜负或未体验推断能力与现实人格。",
+              "id": "WATERPARKSIMPC28106.ALT2"
+            }
+          ]
+        },
+        {
+          "id": "WATERPARKSIMPC28107",
+          "number": 7,
+          "variants": [
+            {
+              "text": "博物馆菜单出现了新任务，园里还有一项售票安排没做。你会先点哪个？",
+              "scene": "馆藏里的一个任务",
+              "question_type": "situational_action",
+              "source_ids": [
+                "WP_MUSEUM",
+                "WP_UP"
+              ],
+              "modes": [],
+              "options": [
+                {
+                  "id": "A",
+                  "label": "先去看看这项馆藏任务需要什么",
+                  "signal": "collector"
+                },
+                {
+                  "id": "B",
+                  "label": "先去处理入口，晚点再看博物馆",
+                  "signal": "quest_board"
+                }
+              ],
+              "design_purpose": "比较收集、经营和查看名目。",
+              "interpretation_boundary": "只解释这次情境的偏好；不由效率、胜负或未体验推断能力与现实人格。",
+              "id": "WATERPARKSIMPC28107.V1"
+            },
+            {
+              "text": "刚完成一项能让博物馆多一条记录的事。你会立刻去看变化，还是先完成今天的经营？",
+              "scene": "馆藏里的一个任务的另一情境",
+              "question_type": "situational_action",
+              "source_ids": [
+                "WP_MUSEUM",
+                "WP_FULL"
+              ],
+              "modes": [],
+              "options": [
+                {
+                  "id": "A",
+                  "label": "立刻去看看馆里添了什么",
+                  "signal": "collector"
+                },
+                {
+                  "id": "B",
+                  "label": "接着跑园区，关门后再去慢慢看",
+                  "signal": "systems_builder"
+                }
+              ],
+              "design_purpose": "比较收集、经营和查看名目。",
+              "interpretation_boundary": "只解释这次情境的偏好；不由效率、胜负或未体验推断能力与现实人格。",
+              "id": "WATERPARKSIMPC28107.ALT1"
+            },
+            {
+              "text": "博物馆有第一次看见的目标，滑道也刚多了一段可改。今晚只做一项，你选哪里？",
+              "scene": "馆藏里的一个任务的第三个场景",
+              "question_type": "situational_action",
+              "source_ids": [
+                "WP_MUSEUM",
+                "WP_SLIDE"
+              ],
+              "modes": [],
+              "options": [
+                {
+                  "id": "A",
+                  "label": "先沿着馆藏目标做一件事",
+                  "signal": "collector"
+                },
+                {
+                  "id": "B",
+                  "label": "回滑道，想把一处弯接成自己的样子",
+                  "signal": "build_alchemist"
+                }
+              ],
+              "design_purpose": "比较收集、经营和查看名目。",
+              "interpretation_boundary": "只解释这次情境的偏好；不由效率、胜负或未体验推断能力与现实人格。",
+              "id": "WATERPARKSIMPC28107.ALT2"
+            }
+          ]
+        },
+        {
+          "id": "WATERPARKSIMPC28108",
+          "number": 8,
+          "variants": [
+            {
+              "text": "白天营业做得差不多了，今天能延到晚上。你准备继续开吗？",
+              "scene": "晚班开不开",
+              "question_type": "situational_action",
+              "source_ids": [
+                "WP_FULL",
+                "WP_UP"
+              ],
+              "modes": [],
+              "options": [
+                {
+                  "id": "A",
+                  "label": "今天到这里，给下一轮经营留好安排",
+                  "signal": "growth_keeper"
+                },
+                {
+                  "id": "B",
+                  "label": "延到晚上，想看看游客在夜里怎么逛",
+                  "signal": "wanderer"
+                }
+              ],
+              "design_purpose": "从时间、灯光和营业节奏观察取舍。",
+              "interpretation_boundary": "只解释这次情境的偏好；不由效率、胜负或未体验推断能力与现实人格。",
+              "id": "WATERPARKSIMPC28108.V1"
+            },
+            {
+              "text": "入口灯已经搭好，沙盒里也有还想改的滑道。你接下来想在晚上留哪件事？",
+              "scene": "晚班开不开的另一情境",
+              "question_type": "situational_action",
+              "source_ids": [
+                "WP_FULL",
+                "WP_SLIDE"
+              ],
+              "modes": [],
+              "options": [
+                {
+                  "id": "A",
+                  "label": "回编辑，先把没接完的滑道补起来",
+                  "signal": "build_alchemist"
+                },
+                {
+                  "id": "B",
+                  "label": "沿园区走一圈，看看开灯后的入口",
+                  "signal": "style_director"
+                }
+              ],
+              "design_purpose": "从时间、灯光和营业节奏观察取舍。",
+              "interpretation_boundary": "只解释这次情境的偏好；不由效率、胜负或未体验推断能力与现实人格。",
+              "id": "WATERPARKSIMPC28108.ALT1"
+            },
+            {
+              "text": "玩这个园区时有雨，也有一段夜景。你想先回到白天看清几处设施，还是继续现在这段？",
+              "scene": "晚班开不开的第三个场景",
+              "question_type": "situational_action",
+              "source_ids": [
+                "WP_SLIDE",
+                "WP_CITY",
+                "WP_FULL"
+              ],
+              "modes": [],
+              "options": [
+                {
+                  "id": "A",
+                  "label": "再待一会儿，想看看变化之后的样子",
+                  "signal": "wanderer"
+                },
+                {
+                  "id": "B",
+                  "label": "先找个白天，把几个地点看清楚",
+                  "signal": "puzzle_breaker"
+                }
+              ],
+              "design_purpose": "从时间、灯光和营业节奏观察取舍。",
+              "interpretation_boundary": "只解释这次情境的偏好；不由效率、胜负或未体验推断能力与现实人格。",
+              "id": "WATERPARKSIMPC28108.ALT2"
+            }
+          ]
+        },
+        {
+          "id": "WATERPARKSIMPC28109",
+          "number": 9,
+          "variants": [
+            {
+              "text": "回想头一天自己卖票又要去池边，你最想复看的是收到第一笔票钱，还是第一次把池边清好？",
+              "scene": "园里忙起来的样子",
+              "question_type": "experience_reflection",
+              "source_ids": [
+                "WP_PC",
+                "WP_CN"
+              ],
+              "modes": [],
+              "options": [
+                {
+                  "id": "A",
+                  "label": "想起开园后第一拨人买票进去",
+                  "signal": "growth_keeper"
+                },
+                {
+                  "id": "B",
+                  "label": "想再看看池边从乱到恢复整齐的过程",
+                  "signal": "systems_builder"
+                }
+              ],
+              "design_purpose": "回顾玩家印象中的第一趟工作、运营安排和游客反馈。",
+              "interpretation_boundary": "只解释这次情境的偏好；不由效率、胜负或未体验推断能力与现实人格。",
+              "id": "WATERPARKSIMPC28109.V1"
+            },
+            {
+              "text": "员工开始替你看窗口以后，你最怀念亲手做哪件事？",
+              "scene": "园里忙起来的样子的另一情境",
+              "question_type": "experience_reflection",
+              "source_ids": [
+                "WP_PC",
+                "WP_UP",
+                "WP_CN"
+              ],
+              "modes": [],
+              "options": [
+                {
+                  "id": "A",
+                  "label": "回入口，看看第一批游客的反应",
+                  "signal": "role_player"
+                },
+                {
+                  "id": "B",
+                  "label": "在餐摊忙上几次，觉得这边的节奏更有意思",
+                  "signal": "cozy_resident"
+                }
+              ],
+              "design_purpose": "回顾玩家印象中的第一趟工作、运营安排和游客反馈。",
+              "interpretation_boundary": "只解释这次情境的偏好；不由效率、胜负或未体验推断能力与现实人格。",
+              "id": "WATERPARKSIMPC28109.ALT1"
+            },
+            {
+              "text": "朋友和你一起经营过，也有一局自己从头忙到尾。哪一次更想再开？",
+              "scene": "园里忙起来的样子的第三个场景",
+              "question_type": "experience_reflection",
+              "source_ids": [
+                "WP_FULL",
+                "WP_UP"
+              ],
+              "modes": [],
+              "options": [
+                {
+                  "id": "A",
+                  "label": "找回朋友，想把当时两个人的分工再试一下",
+                  "signal": "social_spark"
+                },
+                {
+                  "id": "B",
+                  "label": "自己开，慢慢把那块一直想做的地方建完",
+                  "signal": "build_alchemist"
+                }
+              ],
+              "design_purpose": "回顾玩家印象中的第一趟工作、运营安排和游客反馈。",
+              "interpretation_boundary": "只解释这次情境的偏好；不由效率、胜负或未体验推断能力与现实人格。",
+              "id": "WATERPARKSIMPC28109.ALT2"
+            }
+          ]
+        },
+        {
+          "id": "WATERPARKSIMPC28110",
+          "number": 10,
+          "variants": [
+            {
+              "text": "新城市园区晚上有一片霓虹。你最愿回去看的是入口，还是 Caymart 外面的街？",
+              "scene": "想留哪张夜景",
+              "question_type": "experience_reflection",
+              "source_ids": [
+                "WP_CITY",
+                "WP_FULL"
+              ],
+              "modes": [],
+              "options": [
+                {
+                  "id": "A",
+                  "label": "走出去看 Caymart 那边的城市夜景",
+                  "signal": "style_director"
+                },
+                {
+                  "id": "B",
+                  "label": "站入口看自己园里亮起来",
+                  "signal": "build_alchemist"
+                }
+              ],
+              "design_purpose": "回顾城市背景、入园视角和自己布置的结果。",
+              "interpretation_boundary": "只解释这次情境的偏好；不由效率、胜负或未体验推断能力与现实人格。",
+              "id": "WATERPARKSIMPC28110.V1"
+            },
+            {
+              "text": "同一座池区在白天看过，晚场也开过。你最喜欢哪种回看方式？",
+              "scene": "想留哪张夜景的另一情境",
+              "question_type": "experience_reflection",
+              "source_ids": [
+                "WP_SLIDE",
+                "WP_FULL"
+              ],
+              "modes": [],
+              "options": [
+                {
+                  "id": "A",
+                  "label": "夜里沿泳池走一圈，看灯和颜色怎么变",
+                  "signal": "style_director"
+                },
+                {
+                  "id": "B",
+                  "label": "白天看清滑道弯了几次，想起自己怎么搭的",
+                  "signal": "puzzle_breaker"
+                }
+              ],
+              "design_purpose": "回顾城市背景、入园视角和自己布置的结果。",
+              "interpretation_boundary": "只解释这次情境的偏好；不由效率、胜负或未体验推断能力与现实人格。",
+              "id": "WATERPARKSIMPC28110.ALT1"
+            },
+            {
+              "text": "你试过自定义滑道的环，也看过游客从入口到那边。什么最想再看看？",
+              "scene": "想留哪张夜景的第三个场景",
+              "question_type": "experience_reflection",
+              "source_ids": [
+                "WP_SLIDE",
+                "WP_FULL"
+              ],
+              "modes": [],
+              "options": [
+                {
+                  "id": "A",
+                  "label": "沿游客走过的路，看看从哪里第一次露出滑道",
+                  "signal": "style_director"
+                },
+                {
+                  "id": "B",
+                  "label": "自己做的那个环实际跑起来的样子",
+                  "signal": "feedback_engine"
+                }
+              ],
+              "design_purpose": "回顾城市背景、入园视角和自己布置的结果。",
+              "interpretation_boundary": "只解释这次情境的偏好；不由效率、胜负或未体验推断能力与现实人格。",
+              "id": "WATERPARKSIMPC28110.ALT2"
+            }
+          ]
+        },
+        {
+          "id": "WATERPARKSIMPC28111",
+          "number": 11,
+          "variants": [
+            {
+              "text": "第一次把星级往上做，最想记住的是完成任务后那个提示，还是新设施有人用？",
+              "scene": "哪件事让园区变好玩",
+              "question_type": "experience_reflection",
+              "source_ids": [
+                "WP_PC",
+                "WP_FULL"
+              ],
+              "modes": [],
+              "options": [
+                {
+                  "id": "A",
+                  "label": "记住评级那一格终于亮起来",
+                  "signal": "collector"
+                },
+                {
+                  "id": "B",
+                  "label": "记住游客进了新设施，园里多了一处有人的地方",
+                  "signal": "role_player"
+                }
+              ],
+              "design_purpose": "回顾成长、创造和从不同位置观察。",
+              "interpretation_boundary": "只解释这次情境的偏好；不由效率、胜负或未体验推断能力与现实人格。",
+              "id": "WATERPARKSIMPC28111.V1"
+            },
+            {
+              "text": "你开过沙盒自制滑道，也在经营档里分配过售票员。哪一幕最值得接着玩？",
+              "scene": "哪件事让园区变好玩的另一情境",
+              "question_type": "experience_reflection",
+              "source_ids": [
+                "WP_FULL",
+                "WP_UP"
+              ],
+              "modes": [],
+              "options": [
+                {
+                  "id": "A",
+                  "label": "沙盒继续试没接过的弯",
+                  "signal": "play_inventor"
+                },
+                {
+                  "id": "B",
+                  "label": "回经营档，改一次几个人负责的地方",
+                  "signal": "systems_builder"
+                }
+              ],
+              "design_purpose": "回顾成长、创造和从不同位置观察。",
+              "interpretation_boundary": "只解释这次情境的偏好；不由效率、胜负或未体验推断能力与现实人格。",
+              "id": "WATERPARKSIMPC28111.ALT1"
+            },
+            {
+              "text": "已经开过新城市的门，也留过旧园区的存档。再开游戏会先回哪里？",
+              "scene": "哪件事让园区变好玩的第三个场景",
+              "question_type": "experience_reflection",
+              "source_ids": [
+                "WP_CITY",
+                "WP_FULL"
+              ],
+              "modes": [],
+              "options": [
+                {
+                  "id": "A",
+                  "label": "回旧园区，把没完成的项目收好",
+                  "signal": "growth_keeper"
+                },
+                {
+                  "id": "B",
+                  "label": "回新园区，想把刚开的地多逛一圈",
+                  "signal": "wanderer"
+                }
+              ],
+              "design_purpose": "回顾成长、创造和从不同位置观察。",
+              "interpretation_boundary": "只解释这次情境的偏好；不由效率、胜负或未体验推断能力与现实人格。",
+              "id": "WATERPARKSIMPC28111.ALT2"
+            }
+          ]
+        },
+        {
+          "id": "WATERPARKSIMPC28112",
+          "number": 12,
+          "variants": [
+            {
+              "text": "关门后路过博物馆，今天有一条记录已经添进去。最想记的是得到记录，还是在园里做的那件事？",
+              "scene": "关门前想多留一件事",
+              "question_type": "experience_reflection",
+              "source_ids": [
+                "WP_MUSEUM",
+                "WP_UP"
+              ],
+              "modes": [],
+              "options": [
+                {
+                  "id": "A",
+                  "label": "想起这一步是怎么在忙的时候做成的",
+                  "signal": "growth_keeper"
+                },
+                {
+                  "id": "B",
+                  "label": "馆里终于有一条以前空着的记录",
+                  "signal": "collector"
+                }
+              ],
+              "design_purpose": "回顾收集、继续设计和积累经营的理由。",
+              "interpretation_boundary": "只解释这次情境的偏好；不由效率、胜负或未体验推断能力与现实人格。",
+              "id": "WATERPARKSIMPC28112.V1"
+            },
+            {
+              "text": "你有一套很喜欢的泳池和滑道组合。如果再给一块地，你更愿意复做它，还是从不同的泳池开始？",
+              "scene": "关门前想多留一件事的另一情境",
+              "question_type": "experience_reflection",
+              "source_ids": [
+                "WP_PC",
+                "WP_SLIDE"
+              ],
+              "modes": [],
+              "options": [
+                {
+                  "id": "A",
+                  "label": "从不同的池形开始，想做一条不一样的路线",
+                  "signal": "play_inventor"
+                },
+                {
+                  "id": "B",
+                  "label": "先按喜欢的组合搭，再试另一种颜色",
+                  "signal": "style_director"
+                }
+              ],
+              "design_purpose": "回顾收集、继续设计和积累经营的理由。",
+              "interpretation_boundary": "只解释这次情境的偏好；不由效率、胜负或未体验推断能力与现实人格。",
+              "id": "WATERPARKSIMPC28112.ALT1"
+            },
+            {
+              "text": "最后一批游客已经走了。想到明天回来，你最想先做哪一件？",
+              "scene": "关门前想多留一件事的第三个场景",
+              "question_type": "experience_reflection",
+              "source_ids": [
+                "WP_FULL",
+                "WP_UP"
+              ],
+              "modes": [],
+              "options": [
+                {
+                  "id": "A",
+                  "label": "打开员工页，把来不及分配的岗位排好",
+                  "signal": "systems_builder"
+                },
+                {
+                  "id": "B",
+                  "label": "看看夜场结束前一直想改的装饰",
+                  "signal": "style_director"
+                }
+              ],
+              "design_purpose": "回顾收集、继续设计和积累经营的理由。",
+              "interpretation_boundary": "只解释这次情境的偏好；不由效率、胜负或未体验推断能力与现实人格。",
+              "id": "WATERPARKSIMPC28112.ALT2"
+            }
+          ]
+        }
+      ],
+      "version": "0.5.0+b7f65dae2a79"
+    }
+  ],
+  "sources": [
+    {
+      "id": "NBA16_LAUNCH",
+      "title": "2K 正式发行公告 · Windows PC 和《Livin’ Da Dream》",
+      "url": "https://ir.take2games.com/static-files/f46c9839-03c5-4df4-85c5-979fde529ad4",
+      "kind": "official_product",
+      "checked_at": "2026-12-01",
+      "supports": [
+        "正式 Windows PC 版",
+        "Spike Lee 的《Livin’ Da Dream》生涯剧情",
+        "00–01 湖人、03–04 活塞与 07–08 凯尔特人"
+      ],
+      "limits": "只用本体，发行时介绍的在线模式已停服。"
+    },
+    {
+      "id": "NBA16_PCCLIENT",
+      "title": "2K Steam PC 更新公告 · App 370240",
+      "url": "https://steamcommunity.com/games/370240/announcements/detail/55527102433878115?l=english",
+      "kind": "developer",
+      "checked_at": "2026-12-01",
+      "supports": [
+        "PC 版 MyCAREER NEXT、MyGM、MyLEAGUE、编辑球馆与球衣、回放与键位设置"
+      ],
+      "limits": "只核对 PC 拥有的本地功能，不采用历史线上功能或当时的版本故障。"
+    },
+    {
+      "id": "NBA16_SUNSET",
+      "title": "Take-Two 停服公告 · 日本金融厅留存",
+      "url": "https://www.fsa.go.jp/policy/prepaid/shohinken/20180223take2.pdf#page=1",
+      "kind": "official_support",
+      "checked_at": "2026-12-01",
+      "supports": [
+        "NBA 2K16 于 2017 年 12 月 31 日关闭多人及游戏在线服务器服务",
+        "涉及 PC 版"
+      ],
+      "limits": "证据仅用第一页的停运通知，不讨论虚拟币、退款或其他支付内容。"
+    },
+    {
+      "id": "NBA16_CURRENT",
+      "title": "2K 客服 · 老版本及当前离线服务范围",
+      "url": "https://support.nba2k.com/hc/en-us/articles/43449201607187-NBA-2K-Server-Sunsets",
+      "kind": "official_support",
+      "checked_at": "2026-12-01",
+      "supports": [
+        "旧版已下架、持有者可使用离线模式",
+        "依赖 2K 服务器的功能不可用"
+      ],
+      "limits": "客服举例涉及其他代，题面以 2K16 自己的离线功能为准。"
+    },
+    {
+      "id": "NBA16_SAVE",
+      "title": "2K 同代说明书 · 连接服务器创建的生涯存档",
+      "url": "https://dlassets-ssl.xboxlive.com/public/content/0e537d85-e14d-43b2-9b17-4d32e839e9e2/GameManual/c9ce33c8-b7fc-4df3-8a05-d528212b548c/en-IN/index.html#article2345",
+      "kind": "official_manual",
+      "checked_at": "2026-12-01",
+      "supports": [
+        "联网创建的 MyCAREER 存档再次载入需要服务器"
+      ],
+      "limits": "以 PC 停服实录进一步确认，离线仅用本地已可载入档或新开离线档。"
+    },
+    {
+      "id": "NBA16_OFFLINEPC",
+      "title": "停服后 Steam 版亲历 · 生涯提示开离线档",
+      "url": "https://steamcommunity.com/app/370240/discussions/0/2132869574276989462/",
+      "kind": "firsthand_gameplay",
+      "checked_at": "2026-12-01",
+      "supports": [
+        "停服后 PC 玩家看到创建离线生涯提示，部分联网旧生涯无法载入"
+      ],
+      "limits": "帖子对旧档各执一词，依官方手册，不承诺任何旧联网档能继续或转换。"
+    },
+    {
+      "id": "NBA16_SKILLPC",
+      "title": "停服后 Steam 版亲历 · 本地 SP 能力成长",
+      "url": "https://steamcommunity.com/app/370240/discussions/0/3194742149946773963/",
+      "kind": "firsthand_gameplay",
+      "checked_at": "2026-12-01",
+      "supports": [
+        "PC 离线 MyCAREER 可使用 SP 升级可选能力"
+      ],
+      "limits": "只写默认本地能力提升，不涉及徽章上限、线上货币或外观的可用性。"
+    },
+    {
+      "id": "NBA16_PLAY",
+      "title": "2K 同代说明书 · Play Now 快速比赛",
+      "url": "https://dlassets-ssl.xboxlive.com/public/content/0e537d85-e14d-43b2-9b17-4d32e839e9e2/GameManual/c9ce33c8-b7fc-4df3-8a05-d528212b548c/en-IN/index.html#article4444",
+      "kind": "official_manual",
+      "checked_at": "2026-12-01",
+      "supports": [
+        "Play Now 可选单场对阵，比赛界面支持暂停、阵容换人和战术菜单"
+      ],
+      "limits": "手册另列在线赛，这里只用本地开球的单场。"
+    },
+    {
+      "id": "NBA16_CLASSIC",
+      "title": "2K 官方发布图留档 · 经典湖人、活塞、凯尔特人与猛龙",
+      "url": "https://www.nba2k.org/2015/08/nba-2k16-adds-2000-01-lakers-and-2003-04-pistons.html",
+      "kind": "official_gameplay",
+      "checked_at": "2026-12-01",
+      "supports": [
+        "原版经典队伍有 2000–01 湖人、2003–04 活塞、1999–00 猛龙及 2007–08 凯尔特人"
+      ],
+      "limits": "只引用随正文留档的 2K 经典队公告和名单，不把历史阵容当成当前球员资料。"
+    },
+    {
+      "id": "NBA16_STILLS",
+      "title": "Windows 原版实机画面 · 比赛、MyCAREER 与 MyGM",
+      "url": "https://www.mobygames.com/game/76999/nba-2k16/screenshots/",
+      "kind": "firsthand_gameplay",
+      "checked_at": "2026-12-01",
+      "supports": [
+        "Windows 画面有单场选队、暂停换人、战术菜单、投篮图、大学选校、老板谈目标、赛程与 SimCast Live"
+      ],
+      "limits": "只用其 Windows 截图项，条件以菜单实际显示为准。"
+    },
+    {
+      "id": "NBA16_SCHOOL",
+      "title": "《NBA 2K16》实机 · 生涯高中比赛和大学选择界面",
+      "url": "https://www.youtube.com/watch?v=1IIlB0RZtNA",
+      "kind": "firsthand_gameplay",
+      "checked_at": "2026-12-01",
+      "supports": [
+        "Freq 的高中比赛和随后出现的大学选校界面"
+      ],
+      "limits": "由同代官方手册与 PC 版证据交叉核对；可选学校以本次档案为准。"
+    },
+    {
+      "id": "NBA16_STORY",
+      "title": "2K 官方 PC 同代预告 · 《Livin’ Da Dream》",
+      "url": "https://www.youtube.com/watch?v=_gTSmUB3_mI",
+      "kind": "official_gameplay",
+      "checked_at": "2026-12-01",
+      "supports": [
+        "Freq 从高中、大学到职业，比赛间有家庭和朋友的过场"
+      ],
+      "limits": "只回顾实有镜头和选择，不把固定剧情描述为可自由改结局。"
+    },
+    {
+      "id": "NBA16_OFFDAY",
+      "title": "Steam PC 生涯 NEXT 实录 · 休息日与 Live Practice",
+      "url": "https://steamcommunity.com/app/370240/discussions/0/517142892065992826/",
+      "kind": "firsthand_gameplay",
+      "checked_at": "2026-12-01",
+      "supports": [
+        "PC 生涯会出现休息日训练入口和训练反馈"
+      ],
+      "limits": "题面仅限题中训练入口已出现且可用，避免承诺联网奖励或商店。"
+    },
+    {
+      "id": "NBA16_PRACTICE",
+      "title": "Steam PC 亲历 · 自由练习入口",
+      "url": "https://steamcommunity.com/app/370240/discussions/0/483366528908851297/",
+      "kind": "firsthand_gameplay",
+      "checked_at": "2026-12-01",
+      "supports": [
+        "本地自由练习从选项菜单进入，可练游戏内投篮"
+      ],
+      "limits": "只用离线的自由练习，训练项目按当前游戏菜单判断。"
+    },
+    {
+      "id": "NBA16_QUARTER",
+      "title": "Steam PC 亲历 · 单节时长与比赛画面",
+      "url": "https://steamcommunity.com/app/370240/discussions/0/490125103625089139/",
+      "kind": "firsthand_gameplay",
+      "checked_at": "2026-12-01",
+      "supports": [
+        "PC 用户可为亲自打的常规 MyCAREER 比赛设置单节时长和难度"
+      ],
+      "limits": "只设亲自操控的 2K 比赛，不设剧情场或其他电脑比赛的模拟时长。"
+    },
+    {
+      "id": "NBA16_ATTRIBUTES",
+      "title": "同代玩家实机 · Jump Shooter、Playmaker 能力分类",
+      "url": "https://www.youtube.com/watch?v=HccP0ePhIQ8",
+      "kind": "firsthand_gameplay",
+      "checked_at": "2026-12-01",
+      "supports": [
+        "球员能力界面按不同类别升级，可区分投篮和组织能力"
+      ],
+      "limits": "只核对游戏分类；离线可操作性由 Steam PC 停服后使用 SP 的实录佐证。"
+    },
+    {
+      "id": "NBA16_CAMERA",
+      "title": "2K 原版证据 · 转播、看台、记者席与高中机位",
+      "url": "https://www.sdnyblog.com/files/2017/08/16-Civ.-00714-2017.08.09-Solid-Oak-v.-Take-Two-Motion-for-Judgment-on-the-Pleadings.pdf#page=12",
+      "kind": "developer",
+      "checked_at": "2026-12-01",
+      "supports": [
+        "2K 内部取证画面可见 Broadcast、Skybox、Press 和 High School 等镜头"
+      ],
+      "limits": "只读取 2K 提交的游戏画面和菜单，按对应场次可用角度。"
+    },
+    {
+      "id": "NBA16_FRANCHISE",
+      "title": "2K 制作人原文留档 · 休赛期、SimCast 和赛季管理",
+      "url": "https://www.sportsgamersonline.com/games/basketball/nba-2k16-myleague-and-mygm-details/2/amp/",
+      "kind": "developer",
+      "checked_at": "2026-12-01",
+      "supports": [
+        "SimCast 与 SimCast Live 可切换，能加入或退出手动比赛",
+        "SimCast Live 用图标表现球员、可以换人和调整模拟速度",
+        "MyLEAGUE 可另存、调自动管理、锁球员或位置",
+        "休赛期有员工变动、夏季联赛和 Hoops Summit"
+      ],
+      "limits": "存读档仅使用本地，手动环节限允许切换的季赛。"
+    },
+    {
+      "id": "NBA16_GM",
+      "title": "2K 同代说明书 · MyGM、MyLEAGUE",
+      "url": "https://dlassets-ssl.xboxlive.com/public/content/0e537d85-e14d-43b2-9b17-4d32e839e9e2/GameManual/c9ce33c8-b7fc-4df3-8a05-d528212b548c/en-IN/index.html#article6666",
+      "kind": "official_manual",
+      "checked_at": "2026-12-01",
+      "supports": [
+        "MyGM 有老板目标、球员和员工互动、新闻滚动、球队搬迁与休赛期"
+      ],
+      "limits": "同代手册与实际 PC 菜单互证，不采用 Kinect 或在线操作。"
+    },
+    {
+      "id": "NBA16_DESIGN",
+      "title": "2K 制作人原文留档 · 队色、球馆与球衣",
+      "url": "https://www.sportsgamersonline.com/games/basketball/nba-2k16-myleague-and-mygm-details/2/amp/",
+      "kind": "developer",
+      "checked_at": "2026-12-01",
+      "supports": [
+        "MyGM 搬迁要得到游戏内老板支持",
+        "可使用本地预设队标、木地板色、球衣颜色和字样"
+      ],
+      "limits": "只比较本地内置素材与预设，不依赖上传、下载和后续作品编辑功能。"
+    },
+    {
+      "id": "WP_PC",
+      "title": "CayPlay Steam 简中正式版",
+      "url": "https://store.steampowered.com/app/3293260/?l=schinese",
+      "kind": "official_product",
+      "checked_at": "2026-12-01",
+      "supports": [
+        "PC 1.0；售票、清洁、餐食、滑道、员工、星级、夜景和新园区"
+      ],
+      "limits": "不用于证明人格信号；不采用易变价格、伤害或数量。"
+    },
+    {
+      "id": "WP_FULL",
+      "title": "CayPlay Steam 1.0 英文展示",
+      "url": "https://store.steampowered.com/app/3293260/Waterpark_Simulator",
+      "kind": "official_product",
+      "checked_at": "2026-12-01",
+      "supports": [
+        "夜间营业、开放新城市园区、不同池形、自制滑道和钻石评级"
+      ],
+      "limits": "不用于证明人格信号；不采用易变价格、伤害或数量。"
+    },
+    {
+      "id": "WP_CITY",
+      "title": "CayPlay 官方日志：城市园区、Caymart 与馆藏",
+      "url": "https://store.steampowered.com/news/posts/?appids=3293260&enddate=1783194106&feed=steam_community_announcements",
+      "kind": "developer_gameplay",
+      "checked_at": "2026-12-01",
+      "supports": [
+        "新城市区的入口、视觉、建筑范围与 Caymart"
+      ],
+      "limits": "不用于证明人格信号；不采用易变价格、伤害或数量。"
+    },
+    {
+      "id": "WP_SLIDE",
+      "title": "CayPlay 1.0 滑道与天气的开发说明",
+      "url": "https://store.steampowered.com/news/app/3293260/view/70327151316644989",
+      "kind": "developer_gameplay",
+      "checked_at": "2026-12-01",
+      "supports": [
+        "正式版自定义滑水道与天气",
+        "不同弯环组合"
+      ],
+      "limits": "不用于证明人格信号；不采用易变价格、伤害或数量。"
+    },
+    {
+      "id": "WP_MUSEUM",
+      "title": "CayPlay 的馆藏和正式版内容公告",
+      "url": "https://store.steampowered.com/news/app/3293260/view/677376450273214465",
+      "kind": "developer_gameplay",
+      "checked_at": "2026-12-01",
+      "supports": [
+        "正式版博物馆、任务与馆藏进度"
+      ],
+      "limits": "不用于证明人格信号；不采用易变价格、伤害或数量。"
+    },
+    {
+      "id": "WP_UP",
+      "title": "CayPlay Steam 公告：PC 正式版更新",
+      "url": "https://steamcommunity.com/app/3293260/announcements/",
+      "kind": "developer_patch_notes",
+      "checked_at": "2026-12-01",
+      "supports": [
+        "正式版售票员、联机窗口、员工页、任务与沙盒"
+      ],
+      "limits": "不用于证明人格信号；不采用易变价格、伤害或数量。"
+    },
+    {
+      "id": "WP_CN",
+      "title": "中文 PC 实玩：售票、食物、清洁和人员",
+      "url": "https://www.youtube.com/watch?v=ml15ck3T1jA",
+      "kind": "firsthand_gameplay",
+      "checked_at": "2026-12-01",
+      "supports": [
+        "基础的售票、食物补货、亲手清洁、设施与员工界面，与正式商品页交叉核对"
+      ],
+      "limits": "不用于证明人格信号；不采用易变价格、伤害或数量。"
+    }
+  ],
+  "pack_history": [
+    {
+      "game_ids": [
+        "steam-370240"
+      ],
+      "version": "0.5.0+4e0722b3c098",
+      "path": "config/question-packs-history/nba2k16pc-4e0722b3c098.json"
+    },
+    {
+      "game_ids": [
+        "steam-3293260"
+      ],
+      "version": "0.5.0+b7f65dae2a79",
+      "path": "config/question-packs-history/waterparksimpc281-b7f65dae2a79.json"
+    }
+  ],
+  "modules": [
+    "question_batch275_nba2k16",
+    "question_batch281_waterpark"
+  ]
+}

@@ -1,0 +1,1038 @@
+{
+  "id": "carcpc",
+  "title": "Carcassonne - Tiles & Tactics（卡牌及桌游）",
+  "game_ids": [
+    "steam-598810"
+  ],
+  "scope": "Steam App 598810《卡卡颂》PC 本体、可选田地规则、免费 The Abbot 规则与数字棋盘界面。",
+  "author_review": "edition_verified_official_mechanics_checked_and_copy_reviewed",
+  "player_trial": "not_performed",
+  "status": "released_exploratory",
+  "editorial_notes": [
+    "司铎、田地和棋盘辅助界面按本局启用状态作答，均有普通回合情境可换。",
+    "12 道专属题、4 道跨游戏题，最多补问 2 道。各专属题可换两次。"
+  ],
+  "modes": [
+    {
+      "id": "default",
+      "label": "卡卡颂 · PC 本体",
+      "initial_variants": {}
+    }
+  ],
+  "slots": [
+    {
+      "id": "CARCPC01",
+      "number": 1,
+      "scene": "手上这片往哪里拼",
+      "variants": [
+        {
+          "id": "CARCPC01.V1",
+          "scene": "路弯朝两边都能接",
+          "text": "抽到一片弯路。接左边能把自己的路封住，接右边能开出一段空路。你放哪边？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "CARCAS_GAME",
+            "CARCAS_ROAD"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "接左边，先结算自己的路，把棋子收回来",
+              "signal": "stated_objective_progress"
+            },
+            {
+              "id": "B",
+              "label": "接右边，再放个棋子，想看看新路能铺多远",
+              "signal": "wanderer"
+            }
+          ],
+          "design_purpose": "从同一片的合法落位看玩家眼下更想完成什么。",
+          "interpretation_boundary": "两处都算合法落位，左边的路会闭合，右边空路可放棋子。"
+        },
+        {
+          "id": "CARCPC01.ALT1",
+          "scene": "一片城墙两段去处",
+          "text": "一片带城墙的板块，两处都拼得上。能封一座自己的小城，也能给自己的大城多接一截。你怎么选？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "CARCAS_GAME",
+            "CARCAS_BUILDING"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "先接大城，想把已经铺开的城墙接成一圈",
+              "signal": "growth_keeper"
+            },
+            {
+              "id": "B",
+              "label": "先把小城拼完，这回合就能结算",
+              "signal": "stated_objective_progress"
+            }
+          ],
+          "design_purpose": "从同一片的合法落位看玩家眼下更想完成什么。",
+          "interpretation_boundary": "两座城各有自己的棋子，第二处落位不能立即封城。"
+        },
+        {
+          "id": "CARCPC01.ALT2",
+          "scene": "边缘一角与中间缺口",
+          "text": "抽到草地板块。能补地图中间的空格，也能接到地图外缘。你想怎么摆？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "CARCAS_GAME",
+            "CARCAS_ROAD",
+            "CARCAS_VIEW"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "补中间，希望摊开的地图整齐一些",
+              "signal": "style_director"
+            },
+            {
+              "id": "B",
+              "label": "接外缘，给下面几轮留一条新的拼接方向",
+              "signal": "route_variant"
+            }
+          ],
+          "design_purpose": "从同一片的合法落位看玩家眼下更想完成什么。",
+          "interpretation_boundary": "两个位置相邻且所有相贴边匹配，此回合都不自动结算。"
+        }
+      ]
+    },
+    {
+      "id": "CARCPC02",
+      "number": 2,
+      "scene": "这回合把棋子给谁",
+      "variants": [
+        {
+          "id": "CARCPC02.V1",
+          "scene": "一片上既有城也有路",
+          "text": "新拼的板块带城墙和路，两处都没人。路只差一头，城墙还能接大。你把棋子放哪？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "CARCAS_GAME",
+            "CARCAS_ROAD",
+            "CARCAS_BUILDING"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "放进城里，想继续把这里拼成一座大城",
+              "signal": "growth_keeper"
+            },
+            {
+              "id": "B",
+              "label": "放路上，想接着找机会把路封住",
+              "signal": "stated_objective_progress"
+            }
+          ],
+          "design_purpose": "在同一块板上的不同角色或不同时间投入棋子。",
+          "interpretation_boundary": "只有本回合新片上的可选地形，且两处全段都无人。"
+        },
+        {
+          "id": "CARCPC02.ALT1",
+          "scene": "最后一个小人",
+          "text": "你手里只剩最后一个棋子。新片上有一座空着的修道院，但周围还很空。你会放吗？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "CARCAS_GAME",
+            "CARCAS_ROAD",
+            "CARCAS_BUILDING"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "放进修道院，接下来留意这里能不能围起来",
+              "signal": "growth_keeper"
+            },
+            {
+              "id": "B",
+              "label": "先不放，留给以后抽到的别处",
+              "signal": "compare_available_setup"
+            }
+          ],
+          "design_purpose": "在同一块板上的不同角色或不同时间投入棋子。",
+          "interpretation_boundary": "该修道院未占，其他在场棋子暂不会结算返回。"
+        },
+        {
+          "id": "CARCPC02.ALT2",
+          "scene": "一片有两段独立的路",
+          "text": "新板块上有两段还没连通的路，都没人站。一段向着中心，一段伸向外缘。你想站哪段？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "CARCAS_GAME",
+            "CARCAS_ROAD"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "站往外的那段，想看看棋盘能再铺向哪里",
+              "signal": "wanderer"
+            },
+            {
+              "id": "B",
+              "label": "站朝中心的那段，想把它接进已有地形",
+              "signal": "route_variant"
+            }
+          ],
+          "design_purpose": "在同一块板上的不同角色或不同时间投入棋子。",
+          "interpretation_boundary": "两段由分隔地形断开，都在本回合新板块上，且落位合法。"
+        }
+      ]
+    },
+    {
+      "id": "CARCPC03",
+      "number": 3,
+      "scene": "接上别人的地形之前",
+      "variants": [
+        {
+          "id": "CARCPC03.V1",
+          "scene": "把两段有棋子的路并起来",
+          "text": "一片直路能接通你和对手的两段路，并当场结算。另一个合法位置能把你自己的路往外延。你怎么摆？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "CARCAS_ROAD",
+            "CARCAS_MERGE"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "接通，两个人一起得分，棋子这轮就拿回来",
+              "signal": "stated_objective_progress"
+            },
+            {
+              "id": "B",
+              "label": "往外延，留着自己的那段继续接",
+              "signal": "route_variant"
+            }
+          ],
+          "design_purpose": "比较共享地形或保留分开的选择。",
+          "interpretation_boundary": "两段各有一个棋子，合并后整条路闭合；延长时不并路。"
+        },
+        {
+          "id": "CARCPC03.ALT1",
+          "scene": "小城要不要并入大城",
+          "text": "拼这片能把你的小城接进对手的大城，两边各一个棋子。也能留着两座城分开。你打算怎么拼？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "CARCAS_GAME",
+            "CARCAS_BUILDING",
+            "CARCAS_MERGE"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "给自己的城另接一边，继续单独围它",
+              "signal": "construction_action_plan"
+            },
+            {
+              "id": "B",
+              "label": "拼成一座，想看看同一座城接下来怎么封",
+              "signal": "puzzle_breaker"
+            }
+          ],
+          "design_purpose": "比较共享地形或保留分开的选择。",
+          "interpretation_boundary": "两处合法，前者连接两城但不立即完工，后者只扩自己的独立城。"
+        },
+        {
+          "id": "CARCPC03.ALT2",
+          "scene": "已经占了的路和另一块空地",
+          "text": "你能把新片接到对手已有棋子的路上，也能在另一处开出一段空路。这回合你想怎么走？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "CARCAS_GAME",
+            "CARCAS_ROAD",
+            "CARCAS_MERGE"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "接去对手那边，不加棋子，先把地图那段拼顺",
+              "signal": "style_director"
+            },
+            {
+              "id": "B",
+              "label": "另开一段路，把自己的棋子放上去",
+              "signal": "available_operation_trial"
+            }
+          ],
+          "design_purpose": "比较共享地形或保留分开的选择。",
+          "interpretation_boundary": "直接延伸已有棋子的路不能在该路放棋子；另一处的新路未占。"
+        }
+      ]
+    },
+    {
+      "id": "CARCPC04",
+      "number": 4,
+      "scene": "看看地图上的空格",
+      "variants": [
+        {
+          "id": "CARCPC04.V1",
+          "scene": "两处都放得下",
+          "text": "两处都能接出城墙，只有其中一处会留复杂的空格。剩余板块列表已开启。你先做什么？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "CARCAS_UI",
+            "CARCAS_ROAD",
+            "CARCAS_BUILDING"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "在另外一处直接落下，给城墙留朝外的开口",
+              "signal": "construction_action_plan"
+            },
+            {
+              "id": "B",
+              "label": "先查列表，看有哪些板块能补那个缺口",
+              "signal": "game_reference_first"
+            }
+          ],
+          "design_purpose": "在界面给出线索时选择先验证还是直接落位。",
+          "interpretation_boundary": "两处当前都合法，列表只描述当前剩余板块。"
+        },
+        {
+          "id": "CARCPC04.ALT1",
+          "scene": "看见一个堵死格",
+          "text": "棋盘上标出一个补不上的空位。你手上的板块仍有两处能拼，下一步你更想做什么？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "CARCAS_GAME",
+            "CARCAS_UI",
+            "CARCAS_ROAD"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "看一圈这个死格的四条边，弄清哪个方向卡住了",
+              "signal": "puzzle_breaker"
+            },
+            {
+              "id": "B",
+              "label": "把板块接到另一头，继续铺那边的地图",
+              "signal": "route_variant"
+            }
+          ],
+          "design_purpose": "在界面给出线索时选择先验证还是直接落位。",
+          "interpretation_boundary": "不尝试往已堵死的格放片，另一侧有合法落位。"
+        },
+        {
+          "id": "CARCPC04.ALT2",
+          "scene": "立体画面叠在一起",
+          "text": "3D 棋盘上，两段靠得很近的城墙看着像连在一起。你还没确认手上的板块。先怎么做？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "CARCAS_GAME",
+            "CARCAS_UI",
+            "CARCAS_VIEW",
+            "CARCAS_BUILDING"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "保持 3D，沿准备落片的位置看贴边",
+              "signal": "available_operation_trial"
+            },
+            {
+              "id": "B",
+              "label": "切 2D 看接缝，认清两座城的边界",
+              "signal": "navigation_information_review"
+            }
+          ],
+          "design_purpose": "在界面给出线索时选择先验证还是直接落位。",
+          "interpretation_boundary": "选合法位置后再确认落位，不改变匹配规则。"
+        }
+      ]
+    },
+    {
+      "id": "CARCPC05",
+      "number": 5,
+      "scene": "修道院差几格",
+      "variants": [
+        {
+          "id": "CARCPC05.V1",
+          "scene": "九宫格少一角",
+          "text": "你的修道院只缺最后一个角。手上这片能补角，也能封住一条自己的长路。先放哪里？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "CARCAS_BUILDING",
+            "CARCAS_ROAD"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "补角，先把修道院结算",
+              "signal": "stated_objective_progress"
+            },
+            {
+              "id": "B",
+              "label": "封路，先让那条长路走到底",
+              "signal": "route_choice"
+            }
+          ],
+          "design_purpose": "在补邻位和推进地图其他部分之间取舍。",
+          "interpretation_boundary": "两处均合法，只会完成二者之一。"
+        },
+        {
+          "id": "CARCPC05.ALT1",
+          "scene": "新修道院摆里面还是外面",
+          "text": "这回抽到修道院。可以塞进已有很多邻格的凹处，也能拼到空旷的外缘。你会怎么落位？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "CARCAS_GAME",
+            "CARCAS_BUILDING",
+            "CARCAS_ROAD"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "放外缘，想从这座修道院再铺出一片新地图",
+              "signal": "play_inventor"
+            },
+            {
+              "id": "B",
+              "label": "放在凹处，想顺着周围已经拼好的地形围满",
+              "signal": "construction_action_plan"
+            }
+          ],
+          "design_purpose": "在补邻位和推进地图其他部分之间取舍。",
+          "interpretation_boundary": "两个位置均满足贴边。外缘在地图上留有继续扩展的空间。"
+        },
+        {
+          "id": "CARCPC05.ALT2",
+          "scene": "同一片能照顾两边",
+          "text": "靠近两座修道院的同一个空格能补上，你和朋友的修道院都会完成。也能往另一边接自己的城。选哪儿？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "CARCAS_ROAD",
+            "CARCAS_BUILDING",
+            "CARCAS_MERGE"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "补共同缺口，想看两座修道院同时结算",
+              "signal": "feedback_engine"
+            },
+            {
+              "id": "B",
+              "label": "接自己的城墙，让正在拼的城再往前一截",
+              "signal": "construction_action_plan"
+            }
+          ],
+          "design_purpose": "在补邻位和推进地图其他部分之间取舍。",
+          "interpretation_boundary": "两座修道院均已有棋子，共享的空格是各自最后一格。"
+        }
+      ]
+    },
+    {
+      "id": "CARCPC06",
+      "number": 6,
+      "scene": "棋子要留到终局吗",
+      "variants": [
+        {
+          "id": "CARCPC06.V1",
+          "scene": "田地边已经有两座完工的城",
+          "text": "开了田地。新片上的空田挨着几座完工城，片上还有一条能立刻结算的空路。放哪边？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "CARCAS_FIELD",
+            "CARCAS_FIELD_UI",
+            "CARCAS_ROAD"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "站路上，这回合先得分并拿回棋子",
+              "signal": "stated_objective_progress"
+            },
+            {
+              "id": "B",
+              "label": "放农夫，愿意把这个棋子留到终局",
+              "signal": "growth_keeper"
+            }
+          ],
+          "design_purpose": "依据已知棋盘比较短期回收和长期留置。",
+          "interpretation_boundary": "两个地形均无人，路在本回合放片后闭合。"
+        },
+        {
+          "id": "CARCPC06.ALT1",
+          "scene": "绿地隔着一条路",
+          "text": "开了田地。路两边各有一片不同的空田，地图一侧已有完工城，另一边的城还差几块。你选哪边？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "CARCAS_FIELD",
+            "CARCAS_FIELD_UI",
+            "CARCAS_UI"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "放到挨着完工城的田，先把现成的连通关系用上",
+              "signal": "puzzle_breaker"
+            },
+            {
+              "id": "B",
+              "label": "放另一侧，想看还在拼的几座城能不能封起来",
+              "signal": "growth_keeper"
+            }
+          ],
+          "design_purpose": "依据已知棋盘比较短期回收和长期留置。",
+          "interpretation_boundary": "两片田都在新板块上并在全段无人，即时只投放棋子。"
+        },
+        {
+          "id": "CARCPC06.ALT2",
+          "scene": "快到末盘还要不要放",
+          "text": "剩下的板块不多了。新片上能站一条没走完的空路，也能站一小段空城墙。你选哪处？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "CARCAS_MERGE",
+            "CARCAS_BUILDING",
+            "CARCAS_UI"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "站城里，想看看最后几轮能不能把城围上",
+              "signal": "available_operation_trial"
+            },
+            {
+              "id": "B",
+              "label": "站路上，路就算没接完也照已有路段计分",
+              "signal": "stated_objective_progress"
+            }
+          ],
+          "design_purpose": "依据已知棋盘比较短期回收和长期留置。",
+          "interpretation_boundary": "两处都在新片且未占。未完成的城也按终局规则计分。"
+        }
+      ]
+    },
+    {
+      "id": "CARCPC07",
+      "number": 7,
+      "scene": "这回合要不要收回棋子",
+      "variants": [
+        {
+          "id": "CARCPC07.V1",
+          "scene": "花园周围已经铺了不少",
+          "text": "启用了司铎。板块放好后，花园还没满。你可以收回花园里的司铎，也可以把普通棋子放上新路。选哪个？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "CARCAS_GAME",
+            "CARCAS_ABBOT",
+            "CARCAS_ROAD"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "收回司铎，先结算花园现在已铺出的分",
+              "signal": "stated_objective_progress"
+            },
+            {
+              "id": "B",
+              "label": "在新路放棋子，把花园留着等剩余几格",
+              "signal": "try_available_setup"
+            }
+          ],
+          "design_purpose": "比较继续留在地图上和本回合可执行的结算动作。",
+          "interpretation_boundary": "司铎在未完成花园；新路在刚放的片上且未占。两种动作互斥。"
+        },
+        {
+          "id": "CARCPC07.ALT1",
+          "scene": "要给司铎腾出下次机会吗",
+          "text": "修道院四周还缺两格，司铎在里面。你已放好这轮的板块，也没有再放棋子。现在收不收？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "CARCAS_GAME",
+            "CARCAS_ABBOT",
+            "CARCAS_BUILDING"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "继续留下，我想等着看这座修道院能不能围全",
+              "signal": "growth_keeper"
+            },
+            {
+              "id": "B",
+              "label": "现在收回，下回合如果抽到花园就能用",
+              "signal": "compare_available_setup"
+            }
+          ],
+          "design_purpose": "比较继续留在地图上和本回合可执行的结算动作。",
+          "interpretation_boundary": "此局司铎可收回，保留时也能结束当前回合。"
+        },
+        {
+          "id": "CARCPC07.ALT2",
+          "scene": "把棋子从路上结算回来",
+          "text": "普通局里你只剩一个棋子。这片能封上已有棋子的路，也能先接到自己未完成的城墙上。你放哪边？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "CARCAS_GAME",
+            "CARCAS_ROAD",
+            "CARCAS_BUILDING"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "封路结算，先把那枚棋子收回来",
+              "signal": "stated_objective_progress"
+            },
+            {
+              "id": "B",
+              "label": "去接城墙，这一轮先让正在拼的城往外长",
+              "signal": "growth_keeper"
+            }
+          ],
+          "design_purpose": "比较继续留在地图上和本回合可执行的结算动作。",
+          "interpretation_boundary": "是普通棋子，非司铎；回收随道路结算。"
+        }
+      ]
+    },
+    {
+      "id": "CARCPC08",
+      "number": 8,
+      "scene": "开下一桌的设置",
+      "variants": [
+        {
+          "id": "CARCPC08.V1",
+          "scene": "单人先试还是一起认田",
+          "text": "你还没玩过田地，朋友愿意等，也愿意在同机局试这条规则。你会怎么开始？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "CARCAS_GAME",
+            "CARCAS_FIELD_UI",
+            "CARCAS_FIELD"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "直接同机轮流开，跟朋友边摆边认草地",
+              "signal": "social_spark"
+            },
+            {
+              "id": "B",
+              "label": "先开一盘单人，把田地的边界看明白",
+              "signal": "practice_seeker"
+            }
+          ],
+          "design_purpose": "用软件里现成的开局选择辨别表面偏好背后的体验。",
+          "interpretation_boundary": "两种模式均可开，桌上同意启用田地。"
+        },
+        {
+          "id": "CARCPC08.ALT1",
+          "scene": "朋友就在电脑前",
+          "text": "朋友来了，也想看这一盘怎么拼。可以同机轮流，也可以你自己开单人局。你更想怎么玩？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "CARCAS_GAME",
+            "CARCAS_ROAD"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "用同机轮流，等他落板块时一起聊走向",
+              "signal": "social_spark"
+            },
+            {
+              "id": "B",
+              "label": "和电脑下单人，想按自己的节奏慢慢选位置",
+              "signal": "cozy_resident"
+            }
+          ],
+          "design_purpose": "用软件里现成的开局选择辨别表面偏好背后的体验。",
+          "interpretation_boundary": "朋友两种都接受。此时未开局。"
+        },
+        {
+          "id": "CARCPC08.ALT2",
+          "scene": "看不看板块列表",
+          "text": "你刚学会用剩余板块列表。下盘单人只改一个设置，你会保留它吗？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "CARCAS_GAME",
+            "CARCAS_UI",
+            "CARCAS_ROAD"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "关掉，想按当下地图来摆，抽到什么就看什么",
+              "signal": "available_operation_trial"
+            },
+            {
+              "id": "B",
+              "label": "保留，拼到奇怪的缺口时想先查还有哪些板块",
+              "signal": "game_reference_first"
+            }
+          ],
+          "design_purpose": "用软件里现成的开局选择辨别表面偏好背后的体验。",
+          "interpretation_boundary": "玩家已能正常使用开局选项；只比较可见界面。"
+        }
+      ]
+    },
+    {
+      "id": "CARCPC09",
+      "number": 9,
+      "scene": "你记得那次并在一起",
+      "variants": [
+        {
+          "id": "CARCPC09.V1",
+          "scene": "两段原本各走各的路",
+          "text": "你见过两段路拼成一段，还让两个人同时得分。哪一幕让你记得最清楚？",
+          "question_type": "experience_reflection",
+          "source_ids": [
+            "CARCAS_ROAD",
+            "CARCAS_MERGE",
+            "CARCAS_GAME"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "一直留着的两个路口终于被那片接上了",
+              "signal": "puzzle_breaker"
+            },
+            {
+              "id": "B",
+              "label": "和朋友看着两个棋子一起结算时的反应",
+              "signal": "social_spark"
+            }
+          ],
+          "design_purpose": "从确实发生过的合并或收尾回顾玩家在意的具体时刻。",
+          "interpretation_boundary": "回想实际同机或多人并路和并列结算经历。"
+        },
+        {
+          "id": "CARCPC09.ALT1",
+          "scene": "城里出现两色棋子",
+          "text": "看到一座合并后的城有两色棋子时，你一般会接着看什么？",
+          "question_type": "experience_reflection",
+          "source_ids": [
+            "CARCAS_BUILDING",
+            "CARCAS_MERGE"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "把视线移到城墙开口，看看它还会往哪里长",
+              "signal": "wanderer"
+            },
+            {
+              "id": "B",
+              "label": "先数两种颜色，弄清最后的分会给谁",
+              "signal": "game_reference_first"
+            }
+          ],
+          "design_purpose": "从确实发生过的合并或收尾回顾玩家在意的具体时刻。",
+          "interpretation_boundary": "城仍未完成，当前棋子分布可以看清。"
+        },
+        {
+          "id": "CARCPC09.ALT2",
+          "scene": "单人局里的最后一片城墙",
+          "text": "单人局中，好几块城墙终于围成一座城。你记住它主要是因为什么？",
+          "question_type": "experience_reflection",
+          "source_ids": [
+            "CARCAS_GAME",
+            "CARCAS_VIEW",
+            "CARCAS_BUILDING"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "看出最后一片同时填上两条边，那一下确实巧",
+              "signal": "puzzle_breaker"
+            },
+            {
+              "id": "B",
+              "label": "3D 画面里的城终于连成完整一片，看着舒服",
+              "signal": "style_director"
+            }
+          ],
+          "design_purpose": "从确实发生过的合并或收尾回顾玩家在意的具体时刻。",
+          "interpretation_boundary": "回顾已经出现过的城墙闭合与数字棋盘观感。"
+        }
+      ]
+    },
+    {
+      "id": "CARCPC10",
+      "number": 10,
+      "scene": "结算时先看哪里",
+      "variants": [
+        {
+          "id": "CARCPC10.V1",
+          "scene": "片发完了，城没封上",
+          "text": "末盘有一座占着的大城没封上，也有一条没接完的长路。你在结算时更想先对什么？",
+          "question_type": "experience_reflection",
+          "source_ids": [
+            "CARCAS_MERGE",
+            "CARCAS_ROAD",
+            "CARCAS_BUILDING"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "看长路最后延到了哪儿，把铺过的几段串起来",
+              "signal": "navigation_information_review"
+            },
+            {
+              "id": "B",
+              "label": "看大城和盾徽这一轮是怎么折算的",
+              "signal": "game_reference_first"
+            }
+          ],
+          "design_purpose": "在数字结算把多处进展汇总时辨认自然注意力。",
+          "interpretation_boundary": "回顾终局的两种未完成地形，界面自动评分。"
+        },
+        {
+          "id": "CARCPC10.ALT1",
+          "scene": "田地只在最后一起算",
+          "text": "回想用了农夫的那盘。快到最后结算时，你更关心哪件事？",
+          "question_type": "experience_reflection",
+          "source_ids": [
+            "CARCAS_FIELD",
+            "CARCAS_FIELD_UI",
+            "CARCAS_UI"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "点开田地图层，找哪几座完工城真挨着自己的田",
+              "signal": "navigation_information_review"
+            },
+            {
+              "id": "B",
+              "label": "看那个从中盘躺到最后的农夫，终于帮这片地计了分",
+              "signal": "feedback_engine"
+            }
+          ],
+          "design_purpose": "在数字结算把多处进展汇总时辨认自然注意力。",
+          "interpretation_boundary": "田地视图已启用，玩家回顾确有计分的一盘。"
+        },
+        {
+          "id": "CARCPC10.ALT2",
+          "scene": "路和修道院一起完成",
+          "text": "有次一片摆下去，自己的路和修道院都完成了。你会先去看哪部分？",
+          "question_type": "experience_reflection",
+          "source_ids": [
+            "CARCAS_ROAD",
+            "CARCAS_BUILDING",
+            "CARCAS_MERGE"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "看棋子一起收回来，再接着为下一轮找放处",
+              "signal": "compare_available_setup"
+            },
+            {
+              "id": "B",
+              "label": "追一下这片为什么同时接住路和修道院的空格",
+              "signal": "puzzle_breaker"
+            }
+          ],
+          "design_purpose": "在数字结算把多处进展汇总时辨认自然注意力。",
+          "interpretation_boundary": "实际出现两处同时闭合且均有自己的棋子。"
+        }
+      ]
+    },
+    {
+      "id": "CARCPC11",
+      "number": 11,
+      "scene": "喜欢怎样看这张地图",
+      "variants": [
+        {
+          "id": "CARCPC11.V1",
+          "scene": "板块多了以后",
+          "text": "地图越拼越大。回想你最常用的视角，你喜欢它哪一点？",
+          "question_type": "experience_reflection",
+          "source_ids": [
+            "CARCAS_GAME",
+            "CARCAS_VIEW",
+            "CARCAS_BUILDING"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "2D 里接缝和格子看着直接，下片好找位置",
+              "signal": "navigation_information_review"
+            },
+            {
+              "id": "B",
+              "label": "3D 里几座城和修道院像在地上长出来",
+              "signal": "style_director"
+            }
+          ],
+          "design_purpose": "区分使用不同的数字镜头时最在意的画面。",
+          "interpretation_boundary": "两种现有镜头均可作参考，画面不改变玩法。"
+        },
+        {
+          "id": "CARCPC11.ALT1",
+          "scene": "看田还是看城墙",
+          "text": "开了田地视图的那盘，你更喜欢哪一步？",
+          "question_type": "experience_reflection",
+          "source_ids": [
+            "CARCAS_FIELD_UI",
+            "CARCAS_UI",
+            "CARCAS_FIELD"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "回到完整景观，看看一桌人到底拼成了什么样",
+              "signal": "style_director"
+            },
+            {
+              "id": "B",
+              "label": "看不同玩家占的绿地到底连到了哪几块",
+              "signal": "puzzle_breaker"
+            }
+          ],
+          "design_purpose": "区分使用不同的数字镜头时最在意的画面。",
+          "interpretation_boundary": "回顾同一局中实际体验过的两种表现。"
+        },
+        {
+          "id": "CARCPC11.ALT2",
+          "scene": "想起一处地图留白",
+          "text": "回想一局你特别记得的棋盘，桌面上一处一直没填的空格。你先想起来的是什么？",
+          "question_type": "experience_reflection",
+          "source_ids": [
+            "CARCAS_GAME",
+            "CARCAS_UI",
+            "CARCAS_ROAD"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "它周围那几条边怎么拼的，为什么隔出这个缺口",
+              "signal": "puzzle_breaker"
+            },
+            {
+              "id": "B",
+              "label": "城、路、草地围出那一块的样子",
+              "signal": "style_director"
+            }
+          ],
+          "design_purpose": "区分使用不同的数字镜头时最在意的画面。",
+          "interpretation_boundary": "可答任意一局完整看到的地图，不要求有死格提示。"
+        }
+      ]
+    },
+    {
+      "id": "CARCPC12",
+      "number": 12,
+      "scene": "打完还想再拼一张",
+      "variants": [
+        {
+          "id": "CARCPC12.V1",
+          "scene": "下一桌还是叫原来的朋友",
+          "text": "同机玩完后，你还想再约同一桌。通常是什么让你愿意马上再开一次？",
+          "question_type": "experience_reflection",
+          "source_ids": [
+            "CARCAS_GAME",
+            "CARCAS_ROAD"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "想再看看这一桌会共同拼成怎样的一张地图",
+              "signal": "wanderer"
+            },
+            {
+              "id": "B",
+              "label": "轮流一片片接下去，喜欢那群人自然就聊起来",
+              "signal": "social_spark"
+            }
+          ],
+          "design_purpose": "用回顾过的操作说明重复游玩的理由。",
+          "interpretation_boundary": "只考察一次同机经历，不要求在线账户。"
+        },
+        {
+          "id": "CARCPC12.ALT1",
+          "scene": "单人拼完一张地图",
+          "text": "单人拼完一盘，什么最容易让你又想看看下一张地图？",
+          "question_type": "experience_reflection",
+          "source_ids": [
+            "CARCAS_GAME",
+            "CARCAS_BUILDING",
+            "CARCAS_ROAD"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "想试试把修道院优先放在已有邻格多的位置",
+              "signal": "puzzle_breaker"
+            },
+            {
+              "id": "B",
+              "label": "想看看随机抽片这次会让整张地图长成什么样",
+              "signal": "wanderer"
+            }
+          ],
+          "design_purpose": "用回顾过的操作说明重复游玩的理由。",
+          "interpretation_boundary": "只用普通单人局体验。"
+        },
+        {
+          "id": "CARCPC12.ALT2",
+          "scene": "下盘还开不开司铎",
+          "text": "你用司铎结算过一座没围满的花园。下次开局时，你哪种玩法更想再试？",
+          "question_type": "experience_reflection",
+          "source_ids": [
+            "CARCAS_GAME",
+            "CARCAS_ABBOT",
+            "CARCAS_BUILDING"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "回普通规则，专心把路、城和修道院接完整",
+              "signal": "cozy_resident"
+            },
+            {
+              "id": "B",
+              "label": "继续开司铎，想安排两轮之间什么时候拿回它",
+              "signal": "puzzle_breaker"
+            }
+          ],
+          "design_purpose": "用回顾过的操作说明重复游玩的理由。",
+          "interpretation_boundary": "在新局选择是否启用免费自带的司铎规则。"
+        }
+      ]
+    }
+  ],
+  "version": "0.5.0+645258f972bd"
+}

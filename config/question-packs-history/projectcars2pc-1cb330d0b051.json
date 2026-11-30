@@ -1,0 +1,1042 @@
+{
+  "id": "projectcars2pc",
+  "title": "赛车计划2",
+  "game_ids": [
+    "steam-378860"
+  ],
+  "scope": "Steam Windows 本体。单人职业赛、自定义赛事、私人测试和本地回放，计时赛只回顾以前体验。",
+  "author_review": "edition_verified_official_mechanics_checked_and_copy_reviewed",
+  "player_trial": "not_performed",
+  "status": "released_exploratory",
+  "editorial_notes": [
+    "计时赛入口有持有者报告无法使用，对应槽还有两道本地私人测试替代。",
+    "只用赛制、游戏画面和菜单手感，没有在线排行与 DLC 要求。",
+    "12 道专属题与 4 道跨游戏题，最多补问 2 道，每一槽可连续替换两次。"
+  ],
+  "modes": [
+    {
+      "id": "default",
+      "label": "赛车计划2 · PC 单人本体",
+      "initial_variants": {}
+    }
+  ],
+  "slots": [
+    {
+      "id": "PC2PC01",
+      "number": 1,
+      "scene": "挑职业赛的起点",
+      "variants": [
+        {
+          "id": "PC2PC01.V1",
+          "scene": "卡丁车还是方程式新人",
+          "text": "新职业档能从卡丁车起跑，也能直接选 Formula Rookie。今天你想从哪边开始？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "PC2_FAQ",
+            "PC2_CAREER",
+            "PC2_PATH"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "从卡丁车起步，想留下一级级升上去的过程",
+              "signal": "growth_keeper"
+            },
+            {
+              "id": "B",
+              "label": "选 Formula Rookie，想先试这台入门方程式",
+              "signal": "available_operation_trial"
+            }
+          ],
+          "design_purpose": "按真实的职业分支和赛季长度配置选择比赛路径。",
+          "interpretation_boundary": "同一新档实际显示两项可选的正篇入口。"
+        },
+        {
+          "id": "PC2PC01.ALT1",
+          "scene": "本赛季跑长还是跑短",
+          "text": "所选职业系列有长短赛历。你想早点看到赛季结算，还是把这几站都留下？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "PC2_FAQ",
+            "PC2_CAREER"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "选长赛历，想把多出来的赛道也跑到",
+              "signal": "wanderer"
+            },
+            {
+              "id": "B",
+              "label": "用短赛历，想在有限的空闲里把一季推进完",
+              "signal": "pace_flexible"
+            }
+          ],
+          "design_purpose": "按真实的职业分支和赛季长度配置选择比赛路径。",
+          "interpretation_boundary": "选择的是赛季内场次选项，并非擅改职业赛的天气或赛道。"
+        },
+        {
+          "id": "PC2PC01.ALT2",
+          "scene": "完成一季之后选合同",
+          "text": "刚跑完一季，职业菜单里出现了更高级别的合同。原来的级别也能再参加，你挑哪里？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "PC2_FAQ",
+            "PC2_CAREER",
+            "PC2_PATH"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "接新合同，想试还没开过的那类车",
+              "signal": "wanderer"
+            },
+            {
+              "id": "B",
+              "label": "留一级，先把这类赛事还没做好的那站跑好",
+              "signal": "practice_seeker"
+            }
+          ],
+          "design_purpose": "按真实的职业分支和赛季长度配置选择比赛路径。",
+          "interpretation_boundary": "仅限当前职业档已显示并可选的两条路线。"
+        }
+      ]
+    },
+    {
+      "id": "PC2PC02",
+      "number": 2,
+      "scene": "主赛历之外的入口",
+      "variants": [
+        {
+          "id": "PC2PC02.V1",
+          "scene": "一封邀请就在赛历旁边",
+          "text": "下一站职业赛在等你，邀请赛也亮了一场复古车比赛。今晚你只想开一场，先点哪项？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "PC2_CAREER",
+            "PC2_FAQ",
+            "PC2_PATH"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "接下一站，把正在走的车队赛季接上",
+              "signal": "stated_objective_progress"
+            },
+            {
+              "id": "B",
+              "label": "点邀请赛，试一台自己主赛季还没开过的复古车",
+              "signal": "wanderer"
+            }
+          ],
+          "design_purpose": "对照职业主线、邀请赛和厂商车手选择的先后。",
+          "interpretation_boundary": "邀请赛先前已经解锁，一场只指当前想游玩的场次。"
+        },
+        {
+          "id": "PC2PC02.ALT1",
+          "scene": "厂商试驾有入口了",
+          "text": "厂商车手页面亮了一个你熟悉品牌的试驾入口。已经排好的职业赛也还在。你会先去哪边？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "PC2_FAQ",
+            "PC2_CAREER",
+            "PC2_PROFILE"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "去厂商试驾，想看常开的牌子还有什么任务",
+              "signal": "role_player"
+            },
+            {
+              "id": "B",
+              "label": "留在职业赛历，先做完原来排好的下一站",
+              "signal": "stated_objective_progress"
+            }
+          ],
+          "design_purpose": "对照职业主线、邀请赛和厂商车手选择的先后。",
+          "interpretation_boundary": "厂商活动已解锁，本题不预设品牌门槛与奖励。"
+        },
+        {
+          "id": "PC2PC02.ALT2",
+          "scene": "主赛线和旁支哪个先收尾",
+          "text": "职业赛历快收尾了。刚完成的厂商试驾也开放了后续一场，你今天想推进哪边？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "PC2_FAQ",
+            "PC2_CAREER"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "试厂商后续，想顺着同一个品牌做下去",
+              "signal": "growth_keeper"
+            },
+            {
+              "id": "B",
+              "label": "先推赛历，想看目前这季最后能排到哪",
+              "signal": "rank_worker"
+            }
+          ],
+          "design_purpose": "对照职业主线、邀请赛和厂商车手选择的先后。",
+          "interpretation_boundary": "厂商后续已可选，赛程安排各自处理。"
+        }
+      ]
+    },
+    {
+      "id": "PC2PC03",
+      "number": 3,
+      "scene": "用天气槽安排这一场",
+      "variants": [
+        {
+          "id": "PC2PC03.V1",
+          "scene": "红牛环只用一个天气槽吗",
+          "text": "自定义红牛环，晴天已经填好。你会只留这一格，还是再加一格雨天？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "PC2_FAQ",
+            "PC2_TRACKS",
+            "PC2_RACESET",
+            "PC2_LIVETRACK"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "只留晴天，用一样的画面对照几圈时间",
+              "signal": "practice_seeker"
+            },
+            {
+              "id": "B",
+              "label": "加一格雨天，想看 LiveTrack 怎么把画面从干变湿",
+              "signal": "puzzle_breaker"
+            }
+          ],
+          "design_purpose": "从比赛设置页判断对固定条件和赛中变化的偏好。",
+          "interpretation_boundary": "离线自定义所选天气均可用，赛中切换由所设天气推进决定。"
+        },
+        {
+          "id": "PC2PC03.ALT1",
+          "scene": "勒芒几点开场",
+          "text": "在勒芒 24 小时赛道开单人自定义。开始时间还没选，你想用下午，还是把时间推向黄昏？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "PC2_TRACKS",
+            "PC2_RACESET",
+            "PC2_LIVETRACK"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "选黄昏，想看场景的光慢慢暗下去",
+              "signal": "style_director"
+            },
+            {
+              "id": "B",
+              "label": "选下午，想按自己熟悉的画面跑这条线",
+              "signal": "cozy_resident"
+            }
+          ],
+          "design_purpose": "从比赛设置页判断对固定条件和赛中变化的偏好。",
+          "interpretation_boundary": "指赛道名称，不要求真实跑 24 小时；时段都能选择。"
+        },
+        {
+          "id": "PC2PC03.ALT2",
+          "scene": "天气要不要跟赛程一起走",
+          "text": "你把晴、雨两格天气都排好了。这场赛比较短，你想让天气同步赛程，还是留实时推进？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "PC2_RACESET",
+            "PC2_LIVETRACK"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "同步赛程，这一场就想看到天气换过来",
+              "signal": "available_operation_trial"
+            },
+            {
+              "id": "B",
+              "label": "留实时，愿意让开场的天气多留一会儿",
+              "signal": "cozy_resident"
+            }
+          ],
+          "design_purpose": "从比赛设置页判断对固定条件和赛中变化的偏好。",
+          "interpretation_boundary": "两种天气进度选项来自游戏，不预言特定圈的实际天气。"
+        }
+      ]
+    },
+    {
+      "id": "PC2PC04",
+      "number": 4,
+      "scene": "组出一场单机自定义",
+      "variants": [
+        {
+          "id": "PC2PC04.V1",
+          "scene": "勒芒只要一个组别吗",
+          "text": "勒芒自定义名单能加另一个组别。你希望这一把只比同组车，还是跑混合组别？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "PC2_FAQ",
+            "PC2_TRACKS",
+            "PC2_RACESET",
+            "PC2_PIT"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "开混合组别，想看看总榜和组别榜会怎么分开",
+              "signal": "systems_builder"
+            },
+            {
+              "id": "B",
+              "label": "只开同组，结算时想直接比较同一类车",
+              "signal": "rank_worker"
+            }
+          ],
+          "design_purpose": "给本体赛事决定组别、电脑对手和比赛节奏。",
+          "interpretation_boundary": "采用 PC 本体已拥有的两个组别，不预设后续车型或在线设置。"
+        },
+        {
+          "id": "PC2PC04.ALT1",
+          "scene": "电脑对手只改一项",
+          "text": "自定义的电脑对手有水平和进攻性两个滑条。这次你只想改一项，要动哪一条？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "PC2_FAQ",
+            "PC2_RACESET"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "调对手水平，想看同组里的名次会不会更接近",
+              "signal": "rank_worker"
+            },
+            {
+              "id": "B",
+              "label": "试对手进攻性，想看队伍在屏幕里的互动会怎么变",
+              "signal": "puzzle_breaker"
+            }
+          ],
+          "design_purpose": "给本体赛事决定组别、电脑对手和比赛节奏。",
+          "interpretation_boundary": "只允许单人菜单里的一次改动，不给出合适档位或现实行为。"
+        },
+        {
+          "id": "PC2PC04.ALT2",
+          "scene": "印地椭圆还是公路布局",
+          "text": "自定义比赛在印第安纳波利斯。已经选了可跑两种布局的车，你想开椭圆还是公路赛？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "PC2_TRACKS",
+            "PC2_CARS",
+            "PC2_RACESET"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "选公路赛，想再看一遍场地另一边的路线",
+              "signal": "wanderer"
+            },
+            {
+              "id": "B",
+              "label": "选椭圆，想尝试车队总绕同一圈的画面",
+              "signal": "available_operation_trial"
+            }
+          ],
+          "design_purpose": "给本体赛事决定组别、电脑对手和比赛节奏。",
+          "interpretation_boundary": "只用本体布局与游戏允许的车型。"
+        }
+      ]
+    },
+    {
+      "id": "PC2PC05",
+      "number": 5,
+      "scene": "离开车库前还有几分钟",
+      "variants": [
+        {
+          "id": "PC2PC05.V1",
+          "scene": "Mugello 排位剩几分钟",
+          "text": "穆杰洛 GP 排位还剩几分钟。你会再跑一圈，还是跳到排位结束？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "PC2_PIT",
+            "PC2_UPDATE"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "再出一次，想看看能不能改掉自己这圈成绩",
+              "signal": "practice_seeker"
+            },
+            {
+              "id": "B",
+              "label": "跳到结束，想先看这一场正赛怎样开始",
+              "signal": "pace_flexible"
+            }
+          ],
+          "design_purpose": "在离线排位车库里权衡练习、看板与开赛。",
+          "interpretation_boundary": "题设排位里能完成有效尝试，且单人菜单可跳至本节结束。"
+        },
+        {
+          "id": "PC2PC05.ALT1",
+          "scene": "监视器和返回赛道都能点",
+          "text": "自定义排位回到车库，重新上场和看成绩都来得及。你先做哪个？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "PC2_PIT",
+            "PC2_FAQ"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "直接出车，想趁这节还没结束自己再跑一次",
+              "signal": "available_operation_trial"
+            },
+            {
+              "id": "B",
+              "label": "留在车库看成绩，弄清自己现在是组里第几",
+              "signal": "management_status_review"
+            }
+          ],
+          "design_purpose": "在离线排位车库里权衡练习、看板与开赛。",
+          "interpretation_boundary": "已处于游戏车库，非要求现实出站操作。"
+        },
+        {
+          "id": "PC2PC05.ALT2",
+          "scene": "照片按钮就在车库里",
+          "text": "穆杰洛排位车库里能拍照，也能继续。今天刚换了车，你要先看它的镜头还是马上回赛道？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "PC2_PIT",
+            "PC2_REPLAY"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "开照片模式，先找个自己喜欢的机位",
+              "signal": "style_director"
+            },
+            {
+              "id": "B",
+              "label": "马上回赛道，想把这节剩余时间用来认识那台车",
+              "signal": "practice_seeker"
+            }
+          ],
+          "design_purpose": "在离线排位车库里权衡练习、看板与开赛。",
+          "interpretation_boundary": "使用车库照片模式与当前排位入口。"
+        }
+      ]
+    },
+    {
+      "id": "PC2PC06",
+      "number": 6,
+      "scene": "车库怎么留一套配置",
+      "variants": [
+        {
+          "id": "PC2PC06.V1",
+          "scene": "Stable 和 Loose 都在列表",
+          "text": "私人测试的车库里，这台车同时有 Stable 和 Loose。你想留现用的 Stable，还是换另一套试一遍？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "PC2_GARAGE",
+            "PC2_TEST",
+            "PC2_UPDATE"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "读入 Loose，看看预设一换，游戏里感觉差多少",
+              "signal": "play_inventor"
+            },
+            {
+              "id": "B",
+              "label": "先留 Stable，想继续用同一套看圈时",
+              "signal": "cozy_resident"
+            }
+          ],
+          "design_purpose": "用原作赛车预设、保存和赛前标签处理记录。",
+          "interpretation_boundary": "选项均为当前车辆可读取的内置预设，不涉及参数调校。"
+        },
+        {
+          "id": "PC2PC06.ALT1",
+          "scene": "一套已经给赛道单独命名",
+          "text": "刚试的配置只给红牛环用。游戏能另存一份，车库已有常用档。你想怎么留？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "PC2_GARAGE",
+            "PC2_TRACKS",
+            "PC2_UPDATE"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "给红牛环另存，保留这次测试的版本",
+              "signal": "game_recording"
+            },
+            {
+              "id": "B",
+              "label": "先只留常用档，下一站也用这套做对照",
+              "signal": "cozy_resident"
+            }
+          ],
+          "design_purpose": "用原作赛车预设、保存和赛前标签处理记录。",
+          "interpretation_boundary": "题设有空的本地存档栏；保持旧档不要求覆盖。"
+        },
+        {
+          "id": "PC2PC06.ALT2",
+          "scene": "赛前看到用的不是常用配置",
+          "text": "赛前按钮显示，游戏加载的是上次留下的新配置。现在想用它继续，还是读回以前那套？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "PC2_GARAGE",
+            "PC2_UPDATE"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "读回以前那套，今天想用自己已经熟的版本",
+              "signal": "cozy_resident"
+            },
+            {
+              "id": "B",
+              "label": "保留刚显示的配置，把上次没跑够的圈数补上",
+              "signal": "stated_objective_progress"
+            }
+          ],
+          "design_purpose": "用原作赛车预设、保存和赛前标签处理记录。",
+          "interpretation_boundary": "两份均已存在当前车辆和赛事可用的本地预设列表里。"
+        }
+      ]
+    },
+    {
+      "id": "PC2PC07",
+      "number": 7,
+      "scene": "私人测试换哪张图",
+      "variants": [
+        {
+          "id": "PC2PC07.V1",
+          "scene": "银石 National 与 GP",
+          "text": "私人测试只够跑一阵。你熟悉银石 National，也能打开 GP。要用哪张？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "PC2_TRACKS",
+            "PC2_TEST",
+            "PC2_UPDATE"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "留 National，想在熟图上多记几圈时间",
+              "signal": "practice_seeker"
+            },
+            {
+              "id": "B",
+              "label": "换 GP，走一遍短布局里没有的那段",
+              "signal": "wanderer"
+            }
+          ],
+          "design_purpose": "让已收录的赛道布局和车型组合形成可读的选择。",
+          "interpretation_boundary": "仅选择基础版的实际界面布局。"
+        },
+        {
+          "id": "PC2PC07.ALT1",
+          "scene": "第一次选纽北布局",
+          "text": "纽博格林菜单里有纽北全长，也有 GP 布局。今晚你想先用哪一个开私人测试？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "PC2_FAQ",
+            "PC2_TRACKS",
+            "PC2_TEST"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "选 GP，想用一条较短的布局先多做几圈",
+              "signal": "practice_seeker"
+            },
+            {
+              "id": "B",
+              "label": "选纽北全长，想一次跑过还不熟的完整路线",
+              "signal": "wanderer"
+            }
+          ],
+          "design_purpose": "让已收录的赛道布局和车型组合形成可读的选择。",
+          "interpretation_boundary": "限定基础版的 Nordschleife 与 Nürburgring GP，不使用历史联动。"
+        },
+        {
+          "id": "PC2PC07.ALT2",
+          "scene": "红牛环只换车不换图",
+          "text": "红牛环 GP 已经选好。488 GT3 和 Formula Renault 3.5 都在本体车单，你会换哪类？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "PC2_REDBULL",
+            "PC2_TRACKS",
+            "PC2_CARS",
+            "PC2_TEST"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "用自己熟悉的 488 GT3，接着对照原来的圈时",
+              "signal": "practice_seeker"
+            },
+            {
+              "id": "B",
+              "label": "换成 Formula Renault 3.5，想试开轮车的游戏视角",
+              "signal": "available_operation_trial"
+            }
+          ],
+          "design_purpose": "让已收录的赛道布局和车型组合形成可读的选择。",
+          "interpretation_boundary": "这两台本体车均可在当前私人测试使用。"
+        }
+      ]
+    },
+    {
+      "id": "PC2PC08",
+      "number": 8,
+      "scene": "屏幕上留哪些信息",
+      "variants": [
+        {
+          "id": "PC2PC08.V1",
+          "scene": "驾驶舱的方向盘挡住一点画面",
+          "text": "还是同一台赛车。设置能隐藏驾驶舱的方向盘和车手模型。你想把模型留着吗？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "PC2_FAQ",
+            "PC2_HUD"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "隐藏，我想用更干净的仪表视野看这一圈",
+              "signal": "navigation_information_review"
+            },
+            {
+              "id": "B",
+              "label": "留着，我喜欢看车内的动作跟这一圈一起走",
+              "signal": "style_director"
+            }
+          ],
+          "design_purpose": "选择机位、地图和圈时等游戏显示元素。",
+          "interpretation_boundary": "只变更画面对象，不改变车辆，也不是现实驾驶视野建议。"
+        },
+        {
+          "id": "PC2PC08.ALT1",
+          "scene": "私人测试的小地图",
+          "text": "私人测试刚换到红牛环 Club。眼前的小地图设置能关掉。第一次跑你会留着吗？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "PC2_HUD",
+            "PC2_TRACKS",
+            "PC2_TEST"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "留着，先让小地图把两段弯的位置串起来",
+              "signal": "navigation_information_review"
+            },
+            {
+              "id": "B",
+              "label": "关掉，想自己把这一圈的路顺着认一遍",
+              "signal": "wanderer"
+            }
+          ],
+          "design_purpose": "选择机位、地图和圈时等游戏显示元素。",
+          "interpretation_boundary": "在该场允许修改 HUD，当前布局可单人反复尝试。"
+        },
+        {
+          "id": "PC2PC08.ALT2",
+          "scene": "圈时和分段都显示",
+          "text": "私人测试的圈时信息已经显示。你想保留分段反馈盯一小段，还是把视线放回整圈？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "PC2_HUD",
+            "PC2_UPDATE",
+            "PC2_TEST"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "少看分段，先一口气把整圈跑顺",
+              "signal": "practice_seeker"
+            },
+            {
+              "id": "B",
+              "label": "保留分段，看看刚才是哪段在掉时间",
+              "signal": "management_status_review"
+            }
+          ],
+          "design_purpose": "选择机位、地图和圈时等游戏显示元素。",
+          "interpretation_boundary": "选项只比较游戏内圈时信息与个人注意力。"
+        }
+      ]
+    },
+    {
+      "id": "PC2PC09",
+      "number": 9,
+      "scene": "和自己的时间比",
+      "variants": [
+        {
+          "id": "PC2PC09.V1",
+          "scene": "还用私人测试看时间",
+          "text": "私人测试跑了几圈。一段变快了，还是每圈时间更接近了，哪个更有意思？",
+          "question_type": "experience_reflection",
+          "source_ids": [
+            "PC2_TEST",
+            "PC2_UPDATE",
+            "PC2_HUD"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "那一段终于快了，想看看分段还能缩到哪儿",
+              "signal": "practice_seeker"
+            },
+            {
+              "id": "B",
+              "label": "每圈接近，喜欢摸到稳定节奏以后继续一圈",
+              "signal": "cozy_resident"
+            }
+          ],
+          "design_purpose": "回顾私人测试时间反馈或历史计时赛已经体验过的要素。",
+          "interpretation_boundary": "问同一场私人测试屏幕上的圈时记录，无需联网。"
+        },
+        {
+          "id": "PC2PC09.ALT1",
+          "scene": "以前的计时赛幽灵",
+          "text": "如果你用过旧计时赛的幽灵，更让你记得的是哪种反馈？",
+          "question_type": "experience_reflection",
+          "source_ids": [
+            "PC2_UPDATE",
+            "PC2_LEGACY"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "看见完赛时间变了，想继续磨自己的成绩",
+              "signal": "practice_seeker"
+            },
+            {
+              "id": "B",
+              "label": "看到幽灵慢慢拉远或被追近",
+              "signal": "feedback_engine"
+            }
+          ],
+          "design_purpose": "回顾私人测试时间反馈或历史计时赛已经体验过的要素。",
+          "interpretation_boundary": "只回顾确实体验过的历史功能；另有本地私人测试题。"
+        },
+        {
+          "id": "PC2PC09.ALT2",
+          "scene": "熟悉组合和全新组合",
+          "text": "在私人测试刚改过自己的圈时。回想那次结束，你更想接着看哪种结果？",
+          "question_type": "experience_reflection",
+          "source_ids": [
+            "PC2_TEST",
+            "PC2_CARS",
+            "PC2_UPDATE"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "用刚才那台车再试，看个人时间能不能再动一点",
+              "signal": "practice_seeker"
+            },
+            {
+              "id": "B",
+              "label": "换一台本体车，想知道同一条赛道还能跑成什么样",
+              "signal": "play_inventor"
+            }
+          ],
+          "design_purpose": "回顾私人测试时间反馈或历史计时赛已经体验过的要素。",
+          "interpretation_boundary": "当前会话有实际圈时，换车不假定成绩跨车辆比较或持久保存。"
+        }
+      ]
+    },
+    {
+      "id": "PC2PC10",
+      "number": 10,
+      "scene": "回放留住哪一段",
+      "variants": [
+        {
+          "id": "PC2PC10.V1",
+          "scene": "雨刚停的那一段",
+          "text": "看回放时，路边镜头里还看得见积水，驾驶舱又能看到仪表。你最想停在哪个镜头？",
+          "question_type": "experience_reflection",
+          "source_ids": [
+            "PC2_REPLAY",
+            "PC2_LIVETRACK",
+            "PC2_REPLAYRUN"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "留驾驶舱，想看同一段当时车里是什么样",
+              "signal": "navigation_information_review"
+            },
+            {
+              "id": "B",
+              "label": "停在路边，看赛道上雨过后的颜色和反光",
+              "signal": "style_director"
+            }
+          ],
+          "design_purpose": "按单人局实际的回放、重看机位和照片选择回顾。",
+          "interpretation_boundary": "题设是 PC 本地回放中实际发生过的雨后画面。"
+        },
+        {
+          "id": "PC2PC10.ALT1",
+          "scene": "赛后可以保存那一整场",
+          "text": "你遇到一场想留个纪念的比赛。结算时，哪一种保存更合你意？",
+          "question_type": "experience_reflection",
+          "source_ids": [
+            "PC2_REPLAY",
+            "PC2_REPLAYRUN"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "保存完整回放，以后从头看看比赛是怎么变化的",
+              "signal": "game_recording"
+            },
+            {
+              "id": "B",
+              "label": "进回放找个机位，留下一张最喜欢的照片",
+              "signal": "style_director"
+            }
+          ],
+          "design_purpose": "按单人局实际的回放、重看机位和照片选择回顾。",
+          "interpretation_boundary": "赛后单人回放与照片可用，只操作本地文件。"
+        },
+        {
+          "id": "PC2PC10.ALT2",
+          "scene": "暂停里看了近期回放",
+          "text": "回想你暂停后看过刚过去的一段。最想确认的是自己的车在哪里，还是前后车的位置？",
+          "question_type": "experience_reflection",
+          "source_ids": [
+            "PC2_REPLAY",
+            "PC2_REPLAYRUN",
+            "PC2_UPDATE"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "想切到路边机位，看前后两台车当时隔多远",
+              "signal": "management_status_review"
+            },
+            {
+              "id": "B",
+              "label": "想用车上画面认出这段里自己在哪里",
+              "signal": "navigation_information_review"
+            }
+          ],
+          "design_purpose": "按单人局实际的回放、重看机位和照片选择回顾。",
+          "interpretation_boundary": "只回看菜单可调机位，最近的片段范围由游戏决定。"
+        }
+      ]
+    },
+    {
+      "id": "PC2PC11",
+      "number": 11,
+      "scene": "那条赛道为什么记得",
+      "variants": [
+        {
+          "id": "PC2PC11.V1",
+          "scene": "瑞典冰场看到的东西",
+          "text": "玩过梅赛德斯冰场的话，最让你想回去看一眼的是什么？",
+          "question_type": "experience_reflection",
+          "source_ids": [
+            "PC2_ICETRACK",
+            "PC2_FAQ",
+            "PC2_TRACKS",
+            "PC2_TEST"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "冰面、远处的雪和这片场地原来的样子",
+              "signal": "style_director"
+            },
+            {
+              "id": "B",
+              "label": "回到一条熟悉的冰面布局，试试看这回能跑成什么样",
+              "signal": "practice_seeker"
+            }
+          ],
+          "design_purpose": "让具体赛道环境唤起玩家确实见过的差异。",
+          "interpretation_boundary": "只回顾游戏中的冰场，不描述现实冰雪驾驶。"
+        },
+        {
+          "id": "PC2PC11.ALT1",
+          "scene": "长滩的街道围起来了",
+          "text": "长滩街道赛里，你比较想重温的是从车内看这些街道，还是看相同赛道上几辆车交替经过？",
+          "question_type": "experience_reflection",
+          "source_ids": [
+            "PC2_LONG",
+            "PC2_REPLAY",
+            "PC2_TRACKS"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "看路边回放，想再看那一组车一起经过",
+              "signal": "feedback_engine"
+            },
+            {
+              "id": "B",
+              "label": "回到车内，想再看看那些街角从窗边划过去",
+              "signal": "style_director"
+            }
+          ],
+          "design_purpose": "让具体赛道环境唤起玩家确实见过的差异。",
+          "interpretation_boundary": "游戏的封闭赛道路段与已有比赛回放。"
+        },
+        {
+          "id": "PC2PC11.ALT2",
+          "scene": "Lydden Hill 从铺装到泥地",
+          "text": "想起跑过 Lydden Hill 的 Rallycross 布局。最让你记住的是赛道样子，还是这种赛事节奏？",
+          "question_type": "experience_reflection",
+          "source_ids": [
+            "PC2_FAQ",
+            "PC2_TRACKS",
+            "PC2_CARS"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "记得游戏画面里路面一段一段变过去",
+              "signal": "style_director"
+            },
+            {
+              "id": "B",
+              "label": "记得短短几圈就有一场结果，想再开一次",
+              "signal": "pace_flexible"
+            }
+          ],
+          "design_purpose": "让具体赛道环境唤起玩家确实见过的差异。",
+          "interpretation_boundary": "仅回顾已体验过的跨界拉力短赛程，不写真实技术或每日活动。"
+        }
+      ]
+    },
+    {
+      "id": "PC2PC12",
+      "number": 12,
+      "scene": "回驾驶员档案看什么",
+      "variants": [
+        {
+          "id": "PC2PC12.V1",
+          "scene": "最常回去的一张图",
+          "text": "驾驶员档案里有赛道偏好的记录。看到那张常玩的图，你最愿意回去做什么？",
+          "question_type": "experience_reflection",
+          "source_ids": [
+            "PC2_PROFILE",
+            "PC2_AFFINITY",
+            "PC2_CARS",
+            "PC2_TEST"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "同一张图换一种车，看看原本熟的画面会变多少",
+              "signal": "play_inventor"
+            },
+            {
+              "id": "B",
+              "label": "还是用常开的车，顺手把那张熟图跑一遍",
+              "signal": "cozy_resident"
+            }
+          ],
+          "design_purpose": "用可见的个人记录理解想保留的游玩方向。",
+          "interpretation_boundary": "只看本地已有的赛道记录，所换车辆为 PC 本体可用。"
+        },
+        {
+          "id": "PC2PC12.ALT1",
+          "scene": "常用车型里常见的品牌",
+          "text": "翻到偏好页，常用车型里有一台自己经常选的车。最容易想起什么？",
+          "question_type": "experience_reflection",
+          "source_ids": [
+            "PC2_PROFILE",
+            "PC2_AFFINITY",
+            "PC2_FAQ",
+            "PC2_CARS"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "以前老选这个牌子，想再接着试它的其他车",
+              "signal": "role_player"
+            },
+            {
+              "id": "B",
+              "label": "和不同品牌车一起比赛过，想挑一个较少用的试试",
+              "signal": "wanderer"
+            }
+          ],
+          "design_purpose": "用可见的个人记录理解想保留的游玩方向。",
+          "interpretation_boundary": "按本地存档中自己看见的常用车作答。"
+        },
+        {
+          "id": "PC2PC12.ALT2",
+          "scene": "留下一季还是留一场",
+          "text": "回想关闭游戏那天，你更有印象的是职业档又过一站，还是自定义里那场天气刚好一路变完？",
+          "question_type": "experience_reflection",
+          "source_ids": [
+            "PC2_FAQ",
+            "PC2_CAREER",
+            "PC2_RACESET",
+            "PC2_REPLAY"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "自定义那场天气很特别，想把回放留下来",
+              "signal": "style_director"
+            },
+            {
+              "id": "B",
+              "label": "职业档过了一站，想看长期留着的车队赛季",
+              "signal": "growth_keeper"
+            }
+          ],
+          "design_purpose": "用可见的个人记录理解想保留的游玩方向。",
+          "interpretation_boundary": "两个都是正常单人会话，需玩家已经体验对应场景。"
+        }
+      ]
+    }
+  ],
+  "version": "0.5.0+1cb330d0b051"
+}

@@ -1,0 +1,992 @@
+{
+  "id": "deathinc258",
+  "title": "祝你好死",
+  "game_ids": [
+    "steam-1740720"
+  ],
+  "scope": "PC 正式版 · 死亡公司常规轮次",
+  "author_review": "source_checked_and_editorially_revised",
+  "player_trial": "not_performed",
+  "status": "released_exploratory",
+  "editorial_notes": [
+    "本轮灵魂币与彩晶、办公室金锭、诅咒及楼层选项分别核对。",
+    "条件只依赖玩家确实看到或经历过的原版机制，未知路线可换题。"
+  ],
+  "modes": [
+    {
+      "id": "default",
+      "label": "PC 正式版 · 死亡公司常规轮次",
+      "initial_variants": {}
+    }
+  ],
+  "slots": [
+    {
+      "id": "DEATHINC25801",
+      "number": 1,
+      "variants": [
+        {
+          "text": "电梯上显示装备储藏和生命／法力部门。手上的搭配能用，生命上限还没加。你选哪层？",
+          "scene": "电梯里先去哪层",
+          "question_type": "situational_action",
+          "source_ids": [
+            "DINC258_BASE",
+            "DINC258_FLOORS"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "去生命／法力部门，给这轮多留一点余地",
+              "signal": "survival_status_review"
+            },
+            {
+              "id": "B",
+              "label": "去装备储藏，找能改变当前搭配的东西",
+              "signal": "build_alchemist"
+            }
+          ],
+          "design_purpose": "用显示在电梯内的实际奖励取舍开局。",
+          "interpretation_boundary": "只解释这次情境的偏好；不由效率、胜负或未体验推断能力与现实人格。",
+          "id": "DEATHINC25801.V1"
+        },
+        {
+          "text": "准备去下一层。电梯一边是金库，一边是以前没选过的高风险楼层。你怎么走？",
+          "scene": "电梯里先去哪层的另一情境",
+          "question_type": "situational_action",
+          "source_ids": [
+            "DINC258_FLOORS",
+            "DINC258_ITEMS"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "去金库，给后面的商店留预算",
+              "signal": "mission_preparation_plan"
+            },
+            {
+              "id": "B",
+              "label": "去以前没选过的楼层，看这一轮会遇上什么",
+              "signal": "wanderer"
+            }
+          ],
+          "design_purpose": "用显示在电梯内的实际奖励取舍开局。",
+          "interpretation_boundary": "只解释这次情境的偏好；不由效率、胜负或未体验推断能力与现实人格。",
+          "id": "DEATHINC25801.ALT1"
+        },
+        {
+          "text": "电梯同时能去装备储藏和灵魂币／彩晶层。你手里的装备还不错。往哪儿走？",
+          "scene": "电梯里先去哪层的第三个场景",
+          "question_type": "situational_action",
+          "source_ids": [
+            "DINC258_FLOORS",
+            "DINC258_ITEMS"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "走装备储藏，看看要不要改一套",
+              "signal": "try_action_variant"
+            },
+            {
+              "id": "B",
+              "label": "去拿资源，考虑下次在控制室怎样升",
+              "signal": "work_task_preparation_plan"
+            }
+          ],
+          "design_purpose": "用显示在电梯内的实际奖励取舍开局。",
+          "interpretation_boundary": "只解释这次情境的偏好；不由效率、胜负或未体验推断能力与现实人格。",
+          "id": "DEATHINC25801.ALT2"
+        }
+      ]
+    },
+    {
+      "id": "DEATHINC25802",
+      "number": 2,
+      "variants": [
+        {
+          "text": "一张诅咒正配现在的法术，但带着你不喜欢的代价。另一张没这个代价。你怎么选？",
+          "scene": "诅咒先看加成还是代价",
+          "question_type": "situational_action",
+          "source_ids": [
+            "DINC258_BASE"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "选代价更合适的那张，继续按现在的路线走",
+              "signal": "compare_available_setup"
+            },
+            {
+              "id": "B",
+              "label": "接下代价，先让这套法术变完整",
+              "signal": "build_alchemist"
+            }
+          ],
+          "design_purpose": "区别比较面板、扩展搭配和接受玩法代价。",
+          "interpretation_boundary": "只解释这次情境的偏好；不由效率、胜负或未体验推断能力与现实人格。",
+          "id": "DEATHINC25802.V1"
+        },
+        {
+          "text": "出现三张诅咒，其中两张都能用。一张加强已经顺手的这套，一张适合试另一个方向。挑哪张？",
+          "scene": "诅咒先看加成还是代价的另一情境",
+          "question_type": "situational_action",
+          "source_ids": [
+            "DINC258_BASE"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "改选另一张，试试能不能凑出新组合",
+              "signal": "build_alchemist"
+            },
+            {
+              "id": "B",
+              "label": "给顺手的这套继续加一张",
+              "signal": "stated_objective_progress"
+            }
+          ],
+          "design_purpose": "区别比较面板、扩展搭配和接受玩法代价。",
+          "interpretation_boundary": "只解释这次情境的偏好；不由效率、胜负或未体验推断能力与现实人格。",
+          "id": "DEATHINC25802.ALT1"
+        },
+        {
+          "text": "选诅咒的界面刚出来。两张看着都合用，其中一张会把你带到另一条分支。先做什么？",
+          "scene": "诅咒先看加成还是代价的第三个场景",
+          "question_type": "situational_action",
+          "source_ids": [
+            "DINC258_BASE"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "选没走过的分支，让后面遇到的牌变一变",
+              "signal": "wanderer"
+            },
+            {
+              "id": "B",
+              "label": "看当前诅咒树，顺着已经点的分支补",
+              "signal": "puzzle_action_plan"
+            }
+          ],
+          "design_purpose": "区别比较面板、扩展搭配和接受玩法代价。",
+          "interpretation_boundary": "只解释这次情境的偏好；不由效率、胜负或未体验推断能力与现实人格。",
+          "id": "DEATHINC25802.ALT2"
+        }
+      ]
+    },
+    {
+      "id": "DEATHINC25803",
+      "number": 3,
+      "variants": [
+        {
+          "text": "到了当轮商店。灵魂币只够拿一份补给，也可以买一张诅咒。你选哪个？",
+          "scene": "商店一笔钱怎么买",
+          "question_type": "situational_action",
+          "source_ids": [
+            "DINC258_FLOORS",
+            "DINC258_ITEMS"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "先补给，解决眼前状态",
+              "signal": "survival_status_review"
+            },
+            {
+              "id": "B",
+              "label": "买诅咒，把这轮的搭配接下去",
+              "signal": "build_alchemist"
+            }
+          ],
+          "design_purpose": "用物品栏和本轮零钱呈现立刻用与留预算。",
+          "interpretation_boundary": "只解释这次情境的偏好；不由效率、胜负或未体验推断能力与现实人格。",
+          "id": "DEATHINC25803.V1"
+        },
+        {
+          "text": "商店有件装备你想换着试，两件旧装备也都能继续用。你会怎么做？",
+          "scene": "商店一笔钱怎么买的另一情境",
+          "question_type": "situational_action",
+          "source_ids": [
+            "DINC258_FLOORS",
+            "DINC258_ITEMS"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "拿一件旧装备去处理掉，换个新组合",
+              "signal": "build_alchemist"
+            },
+            {
+              "id": "B",
+              "label": "照原搭配离开，把钱留给控制室",
+              "signal": "work_task_preparation_plan"
+            }
+          ],
+          "design_purpose": "用物品栏和本轮零钱呈现立刻用与留预算。",
+          "interpretation_boundary": "只解释这次情境的偏好；不由效率、胜负或未体验推断能力与现实人格。",
+          "id": "DEATHINC25803.ALT1"
+        },
+        {
+          "text": "已经到了当轮商店，喜欢的东西可以现在买，还有没去的控制室。你要先怎么花？",
+          "scene": "商店一笔钱怎么买的第三个场景",
+          "question_type": "situational_action",
+          "source_ids": [
+            "DINC258_FLOORS",
+            "DINC258_ITEMS"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "买眼前这件，拿出去先用几层",
+              "signal": "try_available_setup"
+            },
+            {
+              "id": "B",
+              "label": "留灵魂币，等能升级手上熟悉的东西",
+              "signal": "stated_objective_progress"
+            }
+          ],
+          "design_purpose": "用物品栏和本轮零钱呈现立刻用与留预算。",
+          "interpretation_boundary": "只解释这次情境的偏好；不由效率、胜负或未体验推断能力与现实人格。",
+          "id": "DEATHINC25803.ALT2"
+        }
+      ]
+    },
+    {
+      "id": "DEATHINC25804",
+      "number": 4,
+      "variants": [
+        {
+          "text": "进了控制室，只够先升一项。手上最常用的装备和刚换的法术都能升。给谁？",
+          "scene": "控制室先动哪一块",
+          "question_type": "situational_action",
+          "source_ids": [
+            "DINC258_FLOORS",
+            "DINC258_ITEMS"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "给新法术，想让接下来的搭配成型",
+              "signal": "build_alchemist"
+            },
+            {
+              "id": "B",
+              "label": "给这一轮已经用顺手的装备",
+              "signal": "stated_objective_progress"
+            }
+          ],
+          "design_purpose": "引用游戏内升级界面上的实际按钮，不问真实攻击操作。",
+          "interpretation_boundary": "只解释这次情境的偏好；不由效率、胜负或未体验推断能力与现实人格。",
+          "id": "DEATHINC25804.V1"
+        },
+        {
+          "text": "你手里只有一颗彩晶。控制室能用它，之后商店也可能用得上。现在怎么定？",
+          "scene": "控制室先动哪一块的另一情境",
+          "question_type": "situational_action",
+          "source_ids": [
+            "DINC258_ITEMS",
+            "DINC258_FLOORS"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "把彩晶留着，下一次到店多看一栏",
+              "signal": "work_task_preparation_plan"
+            },
+            {
+              "id": "B",
+              "label": "先在控制室用，当前配置刚好缺这一项",
+              "signal": "purchase_available_upgrade"
+            }
+          ],
+          "design_purpose": "引用游戏内升级界面上的实际按钮，不问真实攻击操作。",
+          "interpretation_boundary": "只解释这次情境的偏好；不由效率、胜负或未体验推断能力与现实人格。",
+          "id": "DEATHINC25804.ALT1"
+        },
+        {
+          "text": "控制室显示普通升级和镰刀改造。两项你都带了合用的东西。先看哪一栏？",
+          "scene": "控制室先动哪一块的第三个场景",
+          "question_type": "situational_action",
+          "source_ids": [
+            "DINC258_FLOORS",
+            "DINC258_ITEMS"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "先看普通升级，找我现在最常用的那件",
+              "signal": "objective_requirement_review"
+            },
+            {
+              "id": "B",
+              "label": "先看这把镰刀可以改成什么形态",
+              "signal": "build_alchemist"
+            }
+          ],
+          "design_purpose": "引用游戏内升级界面上的实际按钮，不问真实攻击操作。",
+          "interpretation_boundary": "只解释这次情境的偏好；不由效率、胜负或未体验推断能力与现实人格。",
+          "id": "DEATHINC25804.ALT2"
+        }
+      ]
+    },
+    {
+      "id": "DEATHINC25805",
+      "number": 5,
+      "variants": [
+        {
+          "text": "在休息室，员工还在聊天，冰箱也还没看。你先进哪边？",
+          "scene": "休息室要留给什么",
+          "question_type": "situational_action",
+          "source_ids": [
+            "DINC258_FLOORS",
+            "DINC258_DEPT"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "走过去听完他们说的那段事",
+              "signal": "story_keeper"
+            },
+            {
+              "id": "B",
+              "label": "先看冰箱里有什么能补给",
+              "signal": "survival_status_review"
+            }
+          ],
+          "design_purpose": "用休息室补给、闲聊和带往下一层产生实际停留差异。",
+          "interpretation_boundary": "只解释这次情境的偏好；不由效率、胜负或未体验推断能力与现实人格。",
+          "id": "DEATHINC25805.V1"
+        },
+        {
+          "text": "休息室的冰箱你已经拿过，手上还有可用的资源。你这段空闲怎么过？",
+          "scene": "休息室要留给什么的另一情境",
+          "question_type": "situational_action",
+          "source_ids": [
+            "DINC258_FLOORS",
+            "DINC258_ITEMS"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "看看别的补给装置还有没有我用得上的",
+              "signal": "objective_requirement_review"
+            },
+            {
+              "id": "B",
+              "label": "把资源留着，去听员工聊今天的事",
+              "signal": "story_keeper"
+            }
+          ],
+          "design_purpose": "用休息室补给、闲聊和带往下一层产生实际停留差异。",
+          "interpretation_boundary": "只解释这次情境的偏好；不由效率、胜负或未体验推断能力与现实人格。",
+          "id": "DEATHINC25805.ALT1"
+        },
+        {
+          "text": "刚过一个部门，你在休息室停下。补给找到了，出口也在眼前。还会留多久？",
+          "scene": "休息室要留给什么的第三个场景",
+          "question_type": "situational_action",
+          "source_ids": [
+            "DINC258_FLOORS",
+            "DINC258_DEPT"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "看一看房间和员工，今天第一次走到这",
+              "signal": "wanderer"
+            },
+            {
+              "id": "B",
+              "label": "把补给带上，继续走剩下的部门",
+              "signal": "stated_objective_progress"
+            }
+          ],
+          "design_purpose": "用休息室补给、闲聊和带往下一层产生实际停留差异。",
+          "interpretation_boundary": "只解释这次情境的偏好；不由效率、胜负或未体验推断能力与现实人格。",
+          "id": "DEATHINC25805.ALT2"
+        }
+      ]
+    },
+    {
+      "id": "DEATHINC25806",
+      "number": 6,
+      "variants": [
+        {
+          "text": "乔瑟琳的合同里，一张符合你平时做的事，一张会逼你试个新玩法。你签哪张？",
+          "scene": "合同带着哪个进门",
+          "question_type": "situational_action",
+          "source_ids": [
+            "DINC258_CONTRACTS"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "选要换个玩法的，给这轮一个新目标",
+              "signal": "self_selected_goal_progress"
+            },
+            {
+              "id": "B",
+              "label": "选顺手的，先按自己熟悉的方式玩",
+              "signal": "compare_available_setup"
+            }
+          ],
+          "design_purpose": "把新一轮的合同目标和套组目标放在真实选项上。",
+          "interpretation_boundary": "只解释这次情境的偏好；不由效率、胜负或未体验推断能力与现实人格。",
+          "id": "DEATHINC25806.V1"
+        },
+        {
+          "text": "眼前几张合同都差一点意思。可以直接挑一张，也能用金锭换一组。你选哪个？",
+          "scene": "合同带着哪个进门的另一情境",
+          "question_type": "situational_action",
+          "source_ids": [
+            "DINC258_CONTRACTS",
+            "DINC258_OFFICE"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "用金锭换一组，想找个能配这轮计划的",
+              "signal": "purchase_available_upgrade"
+            },
+            {
+              "id": "B",
+              "label": "最合适的那张签了，留着金锭",
+              "signal": "management_status_review"
+            }
+          ],
+          "design_purpose": "把新一轮的合同目标和套组目标放在真实选项上。",
+          "interpretation_boundary": "只解释这次情境的偏好；不由效率、胜负或未体验推断能力与现实人格。",
+          "id": "DEATHINC25806.ALT1"
+        },
+        {
+          "text": "办公室里有商店和合同区。你今天先想给下一轮加一个条件，还是加一份以后能刷到的物品？",
+          "scene": "合同带着哪个进门的第三个场景",
+          "question_type": "situational_action",
+          "source_ids": [
+            "DINC258_CONTRACTS",
+            "DINC258_OFFICE"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "去乔那里，选想在以后轮次遇到的物品",
+              "signal": "collector"
+            },
+            {
+              "id": "B",
+              "label": "去看合同，先给这轮定件想完成的事",
+              "signal": "self_selected_goal_progress"
+            }
+          ],
+          "design_purpose": "把新一轮的合同目标和套组目标放在真实选项上。",
+          "interpretation_boundary": "只解释这次情境的偏好；不由效率、胜负或未体验推断能力与现实人格。",
+          "id": "DEATHINC25806.ALT2"
+        }
+      ]
+    },
+    {
+      "id": "DEATHINC25807",
+      "number": 7,
+      "variants": [
+        {
+          "text": "回办公室了，乔那里有一份食物能解锁，也有喜欢的新东西可以往道具池里加。你先选什么？",
+          "scene": "办公室金锭付给什么",
+          "question_type": "situational_action",
+          "source_ids": [
+            "DINC258_OFFICE",
+            "DINC258_ITEMS"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "解锁食物，想让休息室多一种补给",
+              "signal": "survival_status_review"
+            },
+            {
+              "id": "B",
+              "label": "解锁新东西，想在下一轮试试它",
+              "signal": "build_alchemist"
+            }
+          ],
+          "design_purpose": "分清永久解锁与本轮花费，用玩家看见的进度作答。",
+          "interpretation_boundary": "只解释这次情境的偏好；不由效率、胜负或未体验推断能力与现实人格。",
+          "id": "DEATHINC25807.V1"
+        },
+        {
+          "text": "乔的商店里，想要的物品现在买得起，继续完成条件还能看到折扣。你怎么安排？",
+          "scene": "办公室金锭付给什么的另一情境",
+          "question_type": "situational_action",
+          "source_ids": [
+            "DINC258_OFFICE"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "现在先解锁，早点把它加进轮次里",
+              "signal": "purchase_available_upgrade"
+            },
+            {
+              "id": "B",
+              "label": "先做折扣条件，把金锭留给别的项目",
+              "signal": "quest_progress_review"
+            }
+          ],
+          "design_purpose": "分清永久解锁与本轮花费，用玩家看见的进度作答。",
+          "interpretation_boundary": "只解释这次情境的偏好；不由效率、胜负或未体验推断能力与现实人格。",
+          "id": "DEATHINC25807.ALT1"
+        },
+        {
+          "text": "金锭够先买一项。合同容量和一个想收进池子的道具都可选。你会买什么？",
+          "scene": "办公室金锭付给什么的第三个场景",
+          "question_type": "situational_action",
+          "source_ids": [
+            "DINC258_OFFICE",
+            "DINC258_CONTRACTS"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "先加合同容量，以后能带更多目标",
+              "signal": "systems_builder"
+            },
+            {
+              "id": "B",
+              "label": "先解锁那个道具，给之后的搭配多一项",
+              "signal": "collector"
+            }
+          ],
+          "design_purpose": "分清永久解锁与本轮花费，用玩家看见的进度作答。",
+          "interpretation_boundary": "只解释这次情境的偏好；不由效率、胜负或未体验推断能力与现实人格。",
+          "id": "DEATHINC25807.ALT2"
+        }
+      ]
+    },
+    {
+      "id": "DEATHINC25808",
+      "number": 8,
+      "variants": [
+        {
+          "text": "毒废部门这层的出口已经到了，你看到沿路还有个没走到的开口。现在怎么走？",
+          "scene": "这个楼层要不要多转一圈",
+          "question_type": "situational_action",
+          "source_ids": [
+            "DINC258_DEPT",
+            "DINC258_FLOORS"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "就坐电梯，先去计划里要拿奖励的一层",
+              "signal": "stated_objective_progress"
+            },
+            {
+              "id": "B",
+              "label": "回头看看那边，想知道这一层生成了什么",
+              "signal": "wanderer"
+            }
+          ],
+          "design_purpose": "把探索、对话和下一楼资源写成实际选择。",
+          "interpretation_boundary": "只解释这次情境的偏好；不由效率、胜负或未体验推断能力与现实人格。",
+          "id": "DEATHINC25808.V1"
+        },
+        {
+          "text": "部门入口有人在说话，去电梯的路也通了。你先做什么？",
+          "scene": "这个楼层要不要多转一圈的另一情境",
+          "question_type": "situational_action",
+          "source_ids": [
+            "DINC258_BASE",
+            "DINC258_FLOORS"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "去电梯看下一层能选哪些奖励",
+              "signal": "objective_requirement_review"
+            },
+            {
+              "id": "B",
+              "label": "停下听这次员工在说什么",
+              "signal": "story_keeper"
+            }
+          ],
+          "design_purpose": "把探索、对话和下一楼资源写成实际选择。",
+          "interpretation_boundary": "只解释这次情境的偏好；不由效率、胜负或未体验推断能力与现实人格。",
+          "id": "DEATHINC25808.ALT1"
+        },
+        {
+          "text": "这层已经走过最熟悉的那条路，刚发现另一处能落脚的平台。你还会做什么？",
+          "scene": "这个楼层要不要多转一圈的第三个场景",
+          "question_type": "situational_action",
+          "source_ids": [
+            "DINC258_BASE",
+            "DINC258_FLOORS"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "先走电梯，保持这一轮目前的节奏",
+              "signal": "pace_flexible"
+            },
+            {
+              "id": "B",
+              "label": "过去看一眼，补自己没见过的角落",
+              "signal": "wanderer"
+            }
+          ],
+          "design_purpose": "把探索、对话和下一楼资源写成实际选择。",
+          "interpretation_boundary": "只解释这次情境的偏好；不由效率、胜负或未体验推断能力与现实人格。",
+          "id": "DEATHINC25808.ALT2"
+        }
+      ]
+    },
+    {
+      "id": "DEATHINC25809",
+      "number": 9,
+      "variants": [
+        {
+          "text": "想起一次很想重开。你最期待下一轮先发生什么？",
+          "scene": "回想最舒展的一次重开",
+          "question_type": "experience_reflection",
+          "source_ids": [
+            "DINC258_CONTRACTS",
+            "DINC258_BASE"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "看到乔瑟琳给了什么新合同",
+              "signal": "self_selected_goal_progress"
+            },
+            {
+              "id": "B",
+              "label": "重新在诅咒树上搭一套不同的配置",
+              "signal": "build_alchemist"
+            }
+          ],
+          "design_purpose": "具体到合同、部门分支或诅咒，回顾复玩动力。",
+          "interpretation_boundary": "只解释这次情境的偏好；不由效率、胜负或未体验推断能力与现实人格。",
+          "id": "DEATHINC25809.V1"
+        },
+        {
+          "text": "回想有一轮折返好几次，才找到想试的搭配。什么让你愿意再来？",
+          "scene": "回想最舒展的一次重开的另一情境",
+          "question_type": "experience_reflection",
+          "source_ids": [
+            "DINC258_BASE",
+            "DINC258_ITEMS"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "新拿的法术和已经选的诅咒接上了",
+              "signal": "build_alchemist"
+            },
+            {
+              "id": "B",
+              "label": "把同一套配置越用越熟，后面走得更顺",
+              "signal": "practice_seeker"
+            }
+          ],
+          "design_purpose": "具体到合同、部门分支或诅咒，回顾复玩动力。",
+          "interpretation_boundary": "只解释这次情境的偏好；不由效率、胜负或未体验推断能力与现实人格。",
+          "id": "DEATHINC25809.ALT1"
+        },
+        {
+          "text": "第一次进一个新部门时，最让你想再找机会去的是哪点？",
+          "scene": "回想最舒展的一次重开的第三个场景",
+          "question_type": "experience_reflection",
+          "source_ids": [
+            "DINC258_BASE",
+            "DINC258_DEPT"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "想看这个部门下一次会生成怎样的楼层",
+              "signal": "wanderer"
+            },
+            {
+              "id": "B",
+              "label": "想把刚看到的员工对话和前面的事接起来",
+              "signal": "story_keeper"
+            }
+          ],
+          "design_purpose": "具体到合同、部门分支或诅咒，回顾复玩动力。",
+          "interpretation_boundary": "只解释这次情境的偏好；不由效率、胜负或未体验推断能力与现实人格。",
+          "id": "DEATHINC25809.ALT2"
+        }
+      ]
+    },
+    {
+      "id": "DEATHINC25810",
+      "number": 10,
+      "variants": [
+        {
+          "text": "想起毒废部门，哪种细节最先回来？",
+          "scene": "最记得的是哪一层的样子",
+          "question_type": "experience_reflection",
+          "source_ids": [
+            "DINC258_BASE",
+            "DINC258_DEPT",
+            "DINC258_FLOORS"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "我那轮在电梯里特地选了哪类补给",
+              "signal": "mission_preparation_plan"
+            },
+            {
+              "id": "B",
+              "label": "和其他楼层不一样的颜色和背景",
+              "signal": "style_director"
+            }
+          ],
+          "design_purpose": "评价美术、职场叙事和使用楼层工具的感受。",
+          "interpretation_boundary": "只解释这次情境的偏好；不由效率、胜负或未体验推断能力与现实人格。",
+          "id": "DEATHINC25810.V1"
+        },
+        {
+          "text": "回想疾病部门，那一轮你最愿意再看看什么？",
+          "scene": "最记得的是哪一层的样子的另一情境",
+          "question_type": "experience_reflection",
+          "source_ids": [
+            "DINC258_BASE",
+            "DINC258_DEPT"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "当时我用什么配置继续到了下一层",
+              "signal": "try_available_setup"
+            },
+            {
+              "id": "B",
+              "label": "部门里这次遇到的员工和工作的样子",
+              "signal": "story_keeper"
+            }
+          ],
+          "design_purpose": "评价美术、职场叙事和使用楼层工具的感受。",
+          "interpretation_boundary": "只解释这次情境的偏好；不由效率、胜负或未体验推断能力与现实人格。",
+          "id": "DEATHINC25810.ALT1"
+        },
+        {
+          "text": "想到休息室的时候，你印象更深的是哪件？",
+          "scene": "最记得的是哪一层的样子的第三个场景",
+          "question_type": "experience_reflection",
+          "source_ids": [
+            "DINC258_DEPT",
+            "DINC258_FLOORS"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "看一眼补给就知道下一段想走哪里",
+              "signal": "mission_preparation_plan"
+            },
+            {
+              "id": "B",
+              "label": "结束一层后，停下来听见办公室的闲聊",
+              "signal": "cozy_resident"
+            }
+          ],
+          "design_purpose": "评价美术、职场叙事和使用楼层工具的感受。",
+          "interpretation_boundary": "只解释这次情境的偏好；不由效率、胜负或未体验推断能力与现实人格。",
+          "id": "DEATHINC25810.ALT2"
+        }
+      ]
+    },
+    {
+      "id": "DEATHINC25811",
+      "number": 11,
+      "variants": [
+        {
+          "text": "回想你升级过的一次老装备。什么最值得再试？",
+          "scene": "一次好搭配怎么记住",
+          "question_type": "experience_reflection",
+          "source_ids": [
+            "DINC258_FLOORS",
+            "DINC258_ITEMS"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "换另一个升级，比较下一层的感觉",
+              "signal": "try_action_variant"
+            },
+            {
+              "id": "B",
+              "label": "维持原升级，试试能多走到哪个部门",
+              "signal": "score_goal_attempt"
+            }
+          ],
+          "design_purpose": "回顾确实可见的升级、新路线和获得物品。",
+          "interpretation_boundary": "只解释这次情境的偏好；不由效率、胜负或未体验推断能力与现实人格。",
+          "id": "DEATHINC25811.V1"
+        },
+        {
+          "text": "你有一次选诅咒选到了平时不碰的一支。最想保留哪段？",
+          "scene": "一次好搭配怎么记住的另一情境",
+          "question_type": "experience_reflection",
+          "source_ids": [
+            "DINC258_BASE"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "看它和我原来拿的法术什么时候接上",
+              "signal": "build_alchemist"
+            },
+            {
+              "id": "B",
+              "label": "看接受了那条代价，后面怎么换了走法",
+              "signal": "accept_story_outcome"
+            }
+          ],
+          "design_purpose": "回顾确实可见的升级、新路线和获得物品。",
+          "interpretation_boundary": "只解释这次情境的偏好；不由效率、胜负或未体验推断能力与现实人格。",
+          "id": "DEATHINC25811.ALT1"
+        },
+        {
+          "text": "你曾为一轮特地攒资源到控制室。想起那次，先记得什么？",
+          "scene": "一次好搭配怎么记住的第三个场景",
+          "question_type": "experience_reflection",
+          "source_ids": [
+            "DINC258_FLOORS",
+            "DINC258_ITEMS"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "我从电梯开始就想好资源留给哪一件",
+              "signal": "puzzle_action_plan"
+            },
+            {
+              "id": "B",
+              "label": "到了控制室，看到它真的换了一个样子",
+              "signal": "feedback_engine"
+            }
+          ],
+          "design_purpose": "回顾确实可见的升级、新路线和获得物品。",
+          "interpretation_boundary": "只解释这次情境的偏好；不由效率、胜负或未体验推断能力与现实人格。",
+          "id": "DEATHINC25811.ALT2"
+        }
+      ]
+    },
+    {
+      "id": "DEATHINC25812",
+      "number": 12,
+      "variants": [
+        {
+          "text": "下次回办公室，要重新开始一轮，你最想先看什么？",
+          "scene": "下一轮想从哪里开始",
+          "question_type": "experience_reflection",
+          "source_ids": [
+            "DINC258_OFFICE",
+            "DINC258_CONTRACTS"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "先找乔瑟琳，看看今天能带什么合同",
+              "signal": "self_selected_goal_progress"
+            },
+            {
+              "id": "B",
+              "label": "先看乔那里还有哪件可以解锁",
+              "signal": "collector"
+            }
+          ],
+          "design_purpose": "回顾合同、员工故事和解锁名单中的长期取舍。",
+          "interpretation_boundary": "只解释这次情境的偏好；不由效率、胜负或未体验推断能力与现实人格。",
+          "id": "DEATHINC25812.V1"
+        },
+        {
+          "text": "想起有一轮没走到你原来想去的部门。下一轮你会把注意力放哪儿？",
+          "scene": "下一轮想从哪里开始的另一情境",
+          "question_type": "experience_reflection",
+          "source_ids": [
+            "DINC258_BASE",
+            "DINC258_DEPT"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "沿途停下来看看那个部门前面漏掉的故事",
+              "signal": "story_keeper"
+            },
+            {
+              "id": "B",
+              "label": "准备一套路上能维持下去的配置",
+              "signal": "build_alchemist"
+            }
+          ],
+          "design_purpose": "回顾合同、员工故事和解锁名单中的长期取舍。",
+          "interpretation_boundary": "只解释这次情境的偏好；不由效率、胜负或未体验推断能力与现实人格。",
+          "id": "DEATHINC25812.ALT1"
+        },
+        {
+          "text": "有个员工只见过一回，还有一套诅咒只配了一半。真要再开一轮，你更想等哪次重遇？",
+          "scene": "下一轮想从哪里开始的第三个场景",
+          "question_type": "experience_reflection",
+          "source_ids": [
+            "DINC258_BASE",
+            "DINC258_DEPT"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "再遇到另一张能跟诅咒配成一套的牌",
+              "signal": "build_alchemist"
+            },
+            {
+              "id": "B",
+              "label": "再听那个员工，看看还会说什么",
+              "signal": "story_keeper"
+            }
+          ],
+          "design_purpose": "回顾合同、员工故事和解锁名单中的长期取舍。",
+          "interpretation_boundary": "只解释这次情境的偏好；不由效率、胜负或未体验推断能力与现实人格。",
+          "id": "DEATHINC25812.ALT2"
+        }
+      ]
+    }
+  ],
+  "version": "0.5.0+57a44148063d"
+}

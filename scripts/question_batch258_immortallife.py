@@ -1,0 +1,252 @@
+"""The original Immortal Life campaign, valley routines and free content updates."""
+
+from question_authoring import SIGNALS, pack
+
+
+PREFIX = 'IML1201230'
+
+
+def reference(key, title, url, kind, supports, limits):
+    return {
+        'id': f'{PREFIX}_{key}', 'title': title, 'url': url,
+        'kind': kind, 'checked_at': '2026-12-01', 'supports': supports, 'limits': limits,
+    }
+
+
+SOURCES = [
+    reference('STEAM', '一方工作室与 2P Games：Steam 正式版本体',
+              'https://store.steampowered.com/app/1201230/Immortal_Life/?l=schinese', 'publisher',
+              ['Windows 单人、山岚谷、归云派重建', '农耕、钓鱼、烹饪、门派与家园'], '只使用本体。'),
+    reference('BUILD', 'SteamDB：Windows 正式公开构建 17861603',
+              'https://steamdb.info/app/1201230/depots/', 'store_build_history',
+              ['Steam App 1201230，public build 17861603，2025-04-03 发布'],
+              '较后的构建未见单独编号；与商店试玩及测试版本区分。'),
+    reference('JADE', '一方工作室：玉佩之灵与星轨石正式更新',
+              'https://store.steampowered.com/news/app/1201230/view/4474983568033972244?l=schinese', 'developer',
+              ['2024-11-14 免费更新，客栈供奉玉佩之灵', '菜谱可筛选材料够的菜',
+               '星轨石联通存档点且可访问仓库'], '只使用进入正式构建的内容。'),
+    reference('PATCH', '一方工作室：后续免费补丁与客栈菜单',
+              'https://steamcommunity.com/app/1201230/announcements/?l=schinese', 'developer',
+              ['已公开小型更新 V1.0.41 的客栈点菜动画选项', '星轨石及玉佩之灵的交互细节'],
+              '公告时间与较后 Steam build 的日期分别记录。'),
+    reference('PENDANT', '玩家实测：玉佩之灵的祈愿与耕作协助',
+              'https://immortallife.wiki.gg/wiki/Ancient_jade_pendant', 'firsthand_gameplay',
+              ['按祈愿提供收获、浇水照料、蜂蜜蚕茧、宴席等不同效果'],
+              '只问菜单中已具备的祈愿，不承诺掉落与倍率。'),
+    reference('PENDQUEST', '玩家实录：山岚谷找到玉佩的前期任务',
+              'https://immortallife.wiki.gg/wiki/Quest%3A_Misty_Valley_Jade_Pendant', 'firsthand_gameplay',
+              ['屋旁找到玉佩，种地累计达到要求后再唤醒，不限完成日期'],
+              '只问是否在本轮耕作多种，不要求固定数量。'),
+    reference('FARM', '玩家实测：种植季节、作物与洒水葫',
+              'https://immortallife.wiki.gg/wiki/Farming', 'firsthand_gameplay',
+              ['作物可以跨季生长但可能减产，云葱宜春，灵麦可四季种', '不同洒水葫及田地'],
+              '按正式版规则，省去容易随版本变化的产量。'),
+    reference('TILL', '玩家实录：山岚谷灵麦和洒水葫教程',
+              'https://immortallife.wiki.gg/wiki/Quest%3A_Till_the_soil', 'firsthand_gameplay',
+              ['种灵麦、单格浇水、召云、丰熟符', '交灵麦给纪瑶华'],
+              '使用解锁之后的实际可选操作，不把教学强制顺序写成选择。'),
+    reference('VALLEY', '中文玩家正式版记录：种植、节气及山岚谷资源',
+              'https://forum.gamer.com.tw/C.php?bsn=38653&snA=38&tnum=1', 'firsthand_gameplay',
+              ['下雨免浇水', '芒种进入夏季前云葱减产风险', '山岚谷换季与灵力分配'],
+              '具体更新内容以官方网站为准；不采用旧版数值。'),
+    reference('SHOP', '玩家实测：告示板、角色委托和原料',
+              'https://immortallife.wiki.gg/wiki/Bulletin_Board', 'firsthand_gameplay',
+              ['稻米、灵麦、青菜、鱼及家具相关委托', '部分委托有早交额外奖励'],
+              '只用委托确实出现在当前节气的条件，不承诺固定奖励。'),
+    reference('KITCHEN', '玩家实录：牧夏借厨房及快速烹饪',
+              'https://immortallife.wiki.gg/wiki/Quest%3A_Borrow_the_Kitchen', 'firsthand_gameplay',
+              ['红烧鲢鱼、馒头和番茄炒蛋', '蒸炒可并行，完美表现后可快捷做菜'],
+              '使用游戏里已解锁的菜谱与游戏站台。'),
+    reference('HELP', '玩家实录：落霞客栈帮厨第二次的菜谱卡',
+              'https://immortallife.wiki.gg/wiki/Quest%3A_Kitchen_Helper_%28II%29', 'firsthand_gameplay',
+              ['牧夏给的炒青菜和蒸鱼头订单，可换菜谱卡和分别使用站台'],
+              '只使用真实订单和取舍，不照录操作步骤。'),
+    reference('LUNCH', '玩家实录：牧夏托付饭盒和同门地图',
+              'https://immortallife.wiki.gg/wiki/Quest%3A_Deliver_meals_to_fellow_members', 'firsthand_gameplay',
+              ['饭盒给纪瑶华、卫泓、李梦卿等人，地图可查同门位置'],
+              '不把送饭顺序写成任务硬性要求。'),
+    reference('MEAL', '玩家实测：落霞客栈学菜谱与加工配方',
+              'https://immortallife.wiki.gg/wiki/Sunset_Inn', 'firsthand_gameplay',
+              ['牧夏可教加工和菜谱；发酵缸与石磨用途', '可去客栈点菜和使用厨房'],
+              '按已学配方与已开放的客栈功能设问。'),
+    reference('FISH', '玩家实测：各处水域鱼种及钓鱼',
+              'https://immortallife.wiki.gg/wiki/Fishing', 'firsthand_gameplay',
+              ['南侧山岚谷与渡口等不同鱼点', '水域掉落与竿的差异'],
+              '钓到什么由实际游戏决定，不保证稀有鱼。'),
+    reference('GROW', '玩家实测：门派建造及设施功用',
+              'https://immortallife.wiki.gg/wiki/Building', 'firsthand_gameplay',
+              ['大殿预算、讲堂、仓库、琼珍阁研发所和仙云镜'],
+              '在相应施工选项已开放时才讨论建造优先级。'),
+    reference('WORK', '玩家实测：山岚谷工坊图纸与加工设施',
+              'https://immortallife.wiki.gg/wiki/Workshop', 'firsthand_gameplay',
+              ['仓库、石磨、晾晒架、发酵缸和室外设施'], '避免写死建造所需材料量。'),
+    reference('MILL', '玩家实测：灵麦磨面与菜摊购买',
+              'https://immortallife.wiki.gg/wiki/Wheat_Flour', 'firsthand_gameplay',
+              ['灵麦可在石磨加工面粉，占用体力；菜摊可购买面粉'],
+              '只取游戏内可选项目，不比较固定收益。'),
+    reference('RND', '玩家实测：琼珍阁研发、上架与商路',
+              'https://immortallife.wiki.gg/wiki/Qiongzhen_Pavilion', 'firsthand_gameplay',
+              ['纪瑶华、可研发商品；已有种子、家具及建造样式'], '选项以相关配方已出现为条件。'),
+    reference('TRADE', '玩家实测：琼珍阁研发所开放的商路',
+              'https://immortallife.wiki.gg/wiki/Trade_Routes', 'firsthand_gameplay',
+              ['商路需要研究和本金；青竹镇竹家具、繁花商路花种和陈设'],
+              '问优先考虑的用途，不使用固定材料量。'),
+    reference('TIPS', '游戏实录：门派提示、打坐和讲堂',
+              'https://immortallife.wiki.gg/wiki/Loading_Screen_Tips', 'game_interface_transcription',
+              ['打坐台恢复灵力，讲堂课程增加属性，门派大殿领预算'],
+              '只按游戏界面提供的机制作答。'),
+    reference('CLASS', '玩家实测：归云派讲堂的课程选择',
+              'https://immortallife.wiki.gg/wiki/Lecture_Hall', 'firsthand_gameplay',
+              ['讲堂每节气课程、授课属性和邀请讲师'], '避开不同版本的具体数值。'),
+    reference('HOME', '玩家实测：山岚谷可用庭院家具',
+              'https://immortallife.wiki.gg/wiki/Furniture', 'firsthand_gameplay',
+              ['莲花缸、石池、步道、白墙和盆栽'], '只使用确认存在的画面与放置项。'),
+    reference('BANQUET', '玩家实测：湖心岛宴饮菜单及同门评价',
+              'https://immortallife.wiki.gg/wiki/Banquet', 'firsthand_gameplay',
+              ['小聚、多人宴请、各人的口味、菜品评价与图画奖励'],
+              '不固定人次、菜品数量或奖励进度。'),
+    reference('JOURNAL', '玩家本体流程：归云派门派日志',
+              'https://immortallife.wiki.gg/wiki/Sect_Journal', 'firsthand_gameplay',
+              ['山岚谷借住，灵麦教程，牧夏入派，大殿完工，湖岸长桥，谢闻天与纸鹤'],
+              '只取本体发生的章节点，不把主线条件当作玩家必选偏好。'),
+    reference('LETTERS', '玩家实录：李梦卿的纸鹤与商路发现',
+              'https://immortallife.wiki.gg/wiki/Li_Mengqing/Letters', 'firsthand_gameplay',
+              ['纸鹤来信有新地图或商路消息', '同门会带回地方特产'], '只问游戏内来信和探索。'),
+    reference('PLAY', 'PC 正式版本体实录：进入山岚谷',
+              'https://www.youtube.com/watch?v=-_v69CWPit4', 'firsthand_gameplay',
+              ['初入山岚谷、田地与居所、复兴归云派的开局'], '以 PC 正式版体验为准。'),
+]
+
+
+SLOTS = [
+    ('云葱和洒水葫', '区分快到换季时的收成、手工照料和下一批安排。', [
+        ('芒种最后一天，山岚谷的云葱能收了，你也想腾一片地给夏种。天快黑了，先忙什么？',
+         'FARM VALLEY', [('先把当季的云葱收起来，再盘算下茬', 'g'), ('先整理夏种的地，剩下的葱晚点收', 'y')]),
+        ('山岚谷一片地还没浇。洒水葫能一格一格浇，也能召云。你打算怎么浇完？',
+         'TILL FARM', [('沿边走一圈，哪格干就补哪格', 'h'), ('召一朵云过田，顺着成片的地浇', 'y')]),
+        ('春尾还有一片空田，灵麦和云葱的种子都在包里。等这茬成熟可能就入夏了，你种什么？',
+         'FARM VALLEY', [('种四季都合适的灵麦，收了拿去加工', 'g'), ('种云葱，现在想种的就是它，少收也行', 'i')]),
+    ]),
+    ('这一批收成留不留', '区分交目前的委托、花钱省工和把原料投入加工。', [
+        ('灵麦刚收，告示板的粮食委托能交，石磨也能开。灵麦只够先干一件，你选哪样？',
+         'SHOP MILL', [('先把粮食交了，顺手拿上委托回报', 'q'), ('先磨面，留给已经学会的菜谱', 'b')]),
+        ('牧夏的菜谱要面粉。菜摊还有货，自家的灵麦也够磨。接下来还想出门，你怎么准备？',
+         'MILL MEAL', [('从菜摊买，留着体力做别的活', 'y'), ('回山岚谷自己磨，碎灵石留给别处用', 'g')]),
+        ('发酵缸已经放好，青菜也收了。手头这一批够做腌菜，直接卖也能换碎灵石。你怎么分？',
+         'MEAL SHOP WORK', [('先留一批进缸，等出菜再拿去用', 'b'), ('先把今天的青菜卖了，回头再加工', 'y')]),
+    ]),
+    ('牧夏厨房的两张单', '区分多站并行、按熟悉步骤和重复练出稳定结果。', [
+        ('牧夏借你厨房，单子上是馒头和番茄炒蛋。馒头已经在蒸，你现在会做什么？',
+         'KITCHEN', [('趁蒸笼计时，转身去准备另一道', 'y'), ('先盯着馒头出笼，端完再做炒蛋', 'q')]),
+        ('牧夏第二次请你帮厨，菜谱卡上是炒青菜和蒸鱼头。看完两张卡，你先动哪个灶台？',
+         'HELP', [('先动蒸笼，空出来的时间再做青菜', 'y'), ('先做操作更熟的炒青菜，再转蒸笼', 'h')]),
+        ('这道菜已经做过完美，今天食材也齐。你想直接快速烹饪，还是再进一次厨房？',
+         'KITCHEN JADE', [('快速做好这份，接着去办谷里的事', 'q'), ('进厨房再跑一遍，看看出菜能不能更快', 't')]),
+    ]),
+    ('山岚谷和渡口的鱼', '区分去新鱼点、留手边鱼获和完成当前委托。', [
+        ('只剩一小段空闲，山岚谷南边和渡口都能钓。你想去哪边甩一竿？',
+         'FISH STEAM', [('去谷里，守着离家近的老钓点', 'h'), ('去渡口，看看和谷里能钓到的有何区别', 'w')]),
+        ('你在山岚谷钓到一条符合告示板委托要求的鲢鱼，厨房的鱼菜也用得上。你打算留给哪边？',
+         'FISH SHOP KITCHEN', [('带去交委托，把当前这条单结了', 'q'), ('留下做菜，在客栈再练练出餐', 't')]),
+        ('星轨石已经能走已开的存档点。你在渡口钓完一轮，谷里还有没钓到的鱼。接下来去哪？',
+         'FISH JADE', [('在渡口再等等，看这一处还会出什么', 'c'), ('传回山岚谷，换一处水面试试', 'w')]),
+    ]),
+    ('归云派再建一处', '区分眼前生活设施、门派学习和长线建设。', [
+        ('归云大殿刚修好，讲堂和屋外仓库的建造都能安排。材料只够先做一项，你先起什么？',
+         'GROW WORK TIPS', [('起讲堂，下个节气好好上课', 'g'), ('先做仓库，给每次出门带回的东西腾地方', 'y')]),
+        ('讲堂已开，本节气可以上课；手上的材料也够在工坊做个新设施。下午只来得及跑一趟，你去哪？',
+         'CLASS WORK TIPS', [('去讲堂，把这个节气的课先学了', 'g'), ('去工坊，把接下来天天要用的设施做好', 'b')]),
+        ('大殿的预算领到了，琼珍阁研发所和仙云镜也都能安排。你想先做什么？',
+         'GROW RND TIPS', [('开研发所，先让琼珍阁多几样能卖的', 'y'), ('建仙云镜，想先去归云山庄看看', 'w')]),
+    ]),
+    ('琼珍阁研发和开商路', '区分营业、开新贸易和为自己的田与庭院备东西。', [
+        ('纪瑶华的琼珍阁能研究新商品。新种子和新家具两项都能点，资源只够选一个。你先点哪个？',
+         'RND GROW', [('先研究种子，拿回山岚谷试种', 'g'), ('先研究家具，给现在的院子补几样', 'a')]),
+        ('琼珍阁研发所里，青竹镇和繁花商路都能开。只够先投一条，你想看哪批货？',
+         'TRADE RND', [('开青竹镇，想给院里换竹家具', 'a'), ('开繁花商路，想挑没种过的花', 'w')]),
+        ('琼珍阁已有合适的种子可买，研发所还差一笔本金开新商路。手里的钱先用在哪边？',
+         'RND TRADE', [('买这批种子，先把空着的田种起来', 'g'), ('留给商路，等后面能选更多商品', 'y')]),
+    ]),
+    ('山岚谷的玉佩之灵', '区分投入耕作、委托日常活和尝试当日祈愿。', [
+        ('明早打算很早出门，客栈的玉佩之灵能帮忙浇水。你会供奉请它照料，还是留食材、自己浇？',
+         'JADE PENDANT TILL', [('请玉佩之灵照料，腾出整个早上出门', 'y'), ('留着食材，明早自己在谷里浇一遍', 'h')]),
+        ('今天一茬菜熟了，也有蜂蜜能收。玉佩的增产祈愿里，这两项都能选。你把机会用在哪边？',
+         'JADE PENDANT FARM', [('用给收菜，想给这片田多攒一份', 'g'), ('用给蜂蜜，看看这趟能带回多少', 'f')]),
+        ('屋旁找到了玉佩，它让你多播一些种。手上还有种子，你会现在多种一片吗？',
+         'PENDQUEST TILL', [('再种一片，想早点知道玉佩还会说什么', 'w'), ('按平时的量种，过几茬自然会种够', 'g')]),
+    ]),
+    ('家边放什么', '区分动线、外观和厨房用料。', [
+        ('山岚谷门前这块地既摆得下石磨，也能做一方小庭院。你现在最想怎么改？',
+         'WORK HOME MILL', [('摆石磨，收完灵麦过来就能磨', 'y'), ('先摆花盆和石饰，进门时有个景', 'a')]),
+        ('白墙和石池的图纸都能用，今天只准备开始做一处。你会先在山岚谷摆哪样？',
+         'HOME WORK', [('先用白墙分出一小块院子', 'y'), ('先放石池，顺着它去挑其他陈设', 'a')]),
+        ('你从渡口回到谷里，身上有要留的种子和农货。家边能放储物箱，仓库也开了。你想怎么整理？',
+         'WORK HOME', [('门口放储物箱，装下天天要取的种子', 'h'), ('用仓库归类，把这趟带回来的都理一下', 'y')]),
+    ]),
+    ('刚来山岚谷的时候', '区分记得同门相助、学会游戏机制和亲手建立家园。', [
+        ('刚进归云派的那几天，你更记得哪一段？',
+         'PLAY TILL JOURNAL', [('刚住进山岚谷，第一次把门前四块田开出来', 'g'), ('遇到留下的同门，听他们安顿你住下', 'r')]),
+        ('牧夏教完做菜，让你给同门送饭盒。你更想重温哪段？',
+         'KITCHEN LUNCH', [('在客栈的几个灶台间自己端出那顿饭', 't'), ('拿着饭盒去找卫泓和纪瑶华，看他们收到时怎么说', 'o')]),
+        ('从第一批灵麦到能去大殿领预算，哪个变化最让你觉得山岚谷站稳了？',
+         'TILL GROW TIPS', [('谷里的田开始一茬接一茬长起来', 'g'), ('归云派的大殿终于能用，知道有下一步可建了', 'q')]),
+    ]),
+    ('走过的路和学过的课', '区分走路探索、记住新地点和反思修炼的节奏。', [
+        ('你曾沿湖绕山岚谷，也用过星轨石在存档点之间走。再出门时更留恋哪种走法？',
+         'JADE PLAY', [('走湖边的老路，顺便看看田和水面', 'h'), ('用星轨石先到远处，再去没细逛过的地方', 'w')]),
+        ('你建过仙云镜，也进去过归云山庄。想起这一段，最想重温哪一刻？',
+         'GROW JOURNAL', [('谷里立起仙云镜，多了一样新景物', 'a'), ('从镜里走进山庄，发现原来还有地方可逛', 'w')]),
+        ('你在谷里用过打坐台，也在归云讲堂上过课。回想第一次练得有起色，哪个片段更深刻？',
+         'TIPS CLASS', [('在打坐台边看灵力回来，再出门干活', 'h'), ('上完一堂课，看自己培养的属性又涨了一点', 'g')]),
+    ]),
+    ('同门吃到的那顿饭', '区分照顾当次的客人、记住喜欢的味道和收集反馈。', [
+        ('在湖心岛请过同门之后，再翻宴席记录，你会先找自己没试过的菜，还是先看谁说了什么？',
+         'BANQUET JOURNAL', [('看看少做了哪些菜，下次换一桌试试', 'i'), ('先看同门的评语，想记住各人爱吃什么', 'r')]),
+        ('你在湖心岛办过小聚，也解锁过能邀更多人的宴席。再办一次，最想重温哪种？',
+         'BANQUET', [('小聚，几个人坐下吃顿熟悉的菜', 'h'), ('多邀几个同门，看同桌的人怎么聊菜', 'o')]),
+        ('还记得刚学做菜时，牧夏托你送饭盒，卫泓和纪瑶华都收到了。哪种回礼让你印象更深？',
+         'LUNCH JOURNAL', [('卫泓给的种子，回谷就想看看能种出什么', 'g'), ('纪瑶华给的家具，刚住下就有东西摆了', 'a')]),
+    ]),
+    ('同门一路留下的事', '区分在主线关口记住人、保留来信和回想自己开拓的地方。', [
+        ('走过谢师兄醒来这段，你更想记住哪个变化？',
+         'JOURNAL STEAM', [('看谢闻天醒来、能再和同门说话', 'r'), ('归云派从四处凑资源到能接下后面的事', 'g')]),
+        ('你收到过李梦卿从外地发回来的纸鹤，也实地走过她说的新地方。更想重温哪一段？',
+         'LETTERS JOURNAL', [('重读纸鹤，看看她在外头时见了什么', 's'), ('沿她带回的消息出门，自己去找新风景', 'w')]),
+        ('你看过牧夏在落霞客栈教做菜，也看过她加入归云派。哪个片段更让你想起她？',
+         'JOURNAL KITCHEN LUNCH', [('她把客栈的厨房借给大家时', 'h'), ('从镇里一位熟人到真正成了同门时', 'r')]),
+    ]),
+]
+
+
+def authored_slot(number, scene, design_purpose, rows):
+    variants = []
+    for index, (key, (prompt, references, choices)) in enumerate(zip(('V1', 'ALT1', 'ALT2'), rows, strict=True)):
+        offset = (number + index - 1) % len(choices)
+        ordered = choices[offset:] + choices[:offset]
+        variants.append({
+            'key': key,
+            'text': prompt,
+            'scene': scene,
+            'question_type': 'situational_action' if number <= 8 else 'experience_reflection',
+            'source_ids': [f'{PREFIX}_{reference_key}' for reference_key in references.split()],
+            'modes': [],
+            'options': [
+                {'id': letter, 'label': label, 'signal': SIGNALS[signal]}
+                for letter, (label, signal) in zip('ABCD', ordered)
+            ],
+            'design_purpose': design_purpose,
+            'interpretation_boundary': '按自己玩过的山岚谷、门派设施和已解锁的任务作答。',
+        })
+    return {'number': number, 'scene': scene, 'variants': variants}
+
+
+PACKS = [pack(
+    'native.immortal-life-pc', '一方灵田', ['steam-1201230'],
+    'Windows 正式版本体 · 单人',
+    [authored_slot(number, *row) for number, row in enumerate(SLOTS, 1)],
+    notes=(
+        'Steam App 1201230，2025-04-03 的 Windows 公开 build 17861603，含已上线的本体免费系统。',
+        '按山岚谷种田、归云派、落霞客栈、琼珍阁和湖心岛制作；联动捆绑的其他作品不纳入。',
+        '不同节气、进度与菜单按题面的已解锁条件作答，换题沿用同题位的其他本体情境。',
+    ),
+)]

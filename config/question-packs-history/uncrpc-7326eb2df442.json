@@ -1,0 +1,1015 @@
+{
+  "id": "uncrpc",
+  "title": "Uncrashed : FPV Drone Simulator（模拟）",
+  "game_ids": [
+    "steam-1682970"
+  ],
+  "scope": "Steam App 1682970《Uncrashed : FPV Drone Simulator》桌面本体已安装版本的地图、竞速菜单、虚拟机型、显示、编辑及回放。",
+  "author_review": "edition_verified_official_mechanics_checked_and_copy_reviewed",
+  "player_trial": "not_performed",
+  "status": "released_exploratory",
+  "editorial_notes": [
+    "各版本按实际已有功能。未体验新版地图、编辑、联机或新版竞速菜单时可以换到本体基础模式。",
+    "只问软件内虚拟内容。12 道专属、4 道跨游戏题，专属题可连续换两次，最多补问两道。"
+  ],
+  "modes": [
+    {
+      "id": "default",
+      "label": "PC 本体 · 自由飞行与竞速",
+      "initial_variants": {}
+    }
+  ],
+  "slots": [
+    {
+      "id": "UNCRPC01",
+      "number": 1,
+      "scene": "自由飞行还是计时",
+      "variants": [
+        {
+          "id": "UNCRPC01.V1",
+          "scene": "同图不同入口",
+          "text": "进 Uncrashed 的地图菜单，同一张图能自由飞行，也能开一条计时赛。今晚先开哪个？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "UNCR_STORE",
+            "UNCR_RACE"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "先自由飞行，去看看这张图还有哪些角落",
+              "signal": "wanderer"
+            },
+            {
+              "id": "B",
+              "label": "先开计时赛，实际追一次自己的目标圈速",
+              "signal": "score_goal_attempt"
+            }
+          ],
+          "design_purpose": "用同一张游戏地图选择一局的目标。",
+          "interpretation_boundary": "按题面同时存在的游戏入口。"
+        },
+        {
+          "id": "UNCRPC01.ALT1",
+          "scene": "只有一小段时间",
+          "text": "只剩一小会儿能玩。计时列表里有一项没跑过，自由飞行也能直接进旧图。你先开哪边？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "UNCR_STORE",
+            "UNCR_BROWSER"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "开还没试过的计时场景，先看看它长什么样",
+              "signal": "wanderer"
+            },
+            {
+              "id": "B",
+              "label": "进旧图，回到我习惯的地图节奏",
+              "signal": "cozy_resident"
+            }
+          ],
+          "design_purpose": "用同一张游戏地图选择一局的目标。",
+          "interpretation_boundary": "两项均已显示可开。"
+        },
+        {
+          "id": "UNCRPC01.ALT2",
+          "scene": "一圈之后继续哪边",
+          "text": "单人竞速刚结束，你能重开，也能回地图菜单选自由飞行。你接下来做什么？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "UNCR_STORE",
+            "UNCR_RACE"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "重开，想试着超过刚才的一圈",
+              "signal": "score_goal_attempt"
+            },
+            {
+              "id": "B",
+              "label": "回地图菜单选自由飞行，看看刚才没留意的景物",
+              "signal": "wanderer"
+            }
+          ],
+          "design_purpose": "用同一张游戏地图选择一局的目标。",
+          "interpretation_boundary": "不假定单人结束后会自动切模式。"
+        }
+      ]
+    },
+    {
+      "id": "UNCRPC02",
+      "number": 2,
+      "scene": "本体地图的选择",
+      "variants": [
+        {
+          "id": "UNCRPC02.V1",
+          "scene": "Office 或室外",
+          "text": "地图列表里，你还没去过 Office，City Park 倒是常开。两张都能进。今晚先去哪张？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "UNCR_STORE",
+            "UNCR_WORLD"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "回 City Park，按熟悉节奏玩一局",
+              "signal": "cozy_resident"
+            },
+            {
+              "id": "B",
+              "label": "开 Office，想看看室内游戏场景是怎么做的",
+              "signal": "wanderer"
+            }
+          ],
+          "design_purpose": "比较本体的 Office、City Park、Desert 和 Drift Track。",
+          "interpretation_boundary": "Office 属更新后的本体地图。没有该地图可换题。"
+        },
+        {
+          "id": "UNCRPC02.ALT1",
+          "scene": "漂移城市还是沙漠赛道",
+          "text": "本体菜单有 Drift Track 和 Desert。你没认真玩过其中一张，今晚只能进一张。怎么选？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "UNCR_STORE",
+            "UNCR_WORLD",
+            "UNCR_DRIFT"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "选 Drift Track，想看这张虚拟街景的画面",
+              "signal": "style_director"
+            },
+            {
+              "id": "B",
+              "label": "选 Desert 的比赛，想先完成一圈",
+              "signal": "self_selected_goal_progress"
+            }
+          ],
+          "design_purpose": "比较本体的 Office、City Park、Desert 和 Drift Track。",
+          "interpretation_boundary": "只选游戏显示的地图与比赛，不模仿实际追踪。"
+        },
+        {
+          "id": "UNCRPC02.ALT2",
+          "scene": "旧图换成没见过的图",
+          "text": "自由飞行的地图卡片上，两张都已安装。一张你很熟，另一张只看过预览。先开哪张？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "UNCR_STORE",
+            "UNCR_BROWSER"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "旧图，想用自己习惯的节奏玩一小会儿",
+              "signal": "cozy_resident"
+            },
+            {
+              "id": "B",
+              "label": "先去新图，想找出预览里没见到的部分",
+              "signal": "wanderer"
+            }
+          ],
+          "design_purpose": "比较本体的 Office、City Park、Desert 和 Drift Track。",
+          "interpretation_boundary": "任何内置地图都能作答，不必用新版本内容。"
+        }
+      ]
+    },
+    {
+      "id": "UNCRPC03",
+      "number": 3,
+      "scene": "竞速列表怎么挑",
+      "variants": [
+        {
+          "id": "UNCRPC03.V1",
+          "scene": "列表按奖牌还是按难度",
+          "text": "竞速列表能按奖牌排序，也能按难度排。你要挑下一局。先看哪种顺序？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "UNCR_BROWSER",
+            "UNCR_STORE"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "按奖牌找一条自己想补成绩的，再进去试",
+              "signal": "score_goal_attempt"
+            },
+            {
+              "id": "B",
+              "label": "按难度找一条还没接触过的，先看看新赛道",
+              "signal": "wanderer"
+            }
+          ],
+          "design_purpose": "利用游戏栏里的难度、奖牌和已知成绩。",
+          "interpretation_boundary": "只用已更新菜单中的两个排序选项。"
+        },
+        {
+          "id": "UNCRPC03.ALT1",
+          "scene": "刚赢得游戏里的奖牌",
+          "text": "竞速结算刚给了一枚奖牌。还能重开同一条，也能换下一条。你先去哪儿？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "UNCR_BROWSER",
+            "UNCR_RACE",
+            "UNCR_STORE"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "换一个项目，看看已经开了什么新内容",
+              "signal": "wanderer"
+            },
+            {
+              "id": "B",
+              "label": "原赛道再跑一次，想试那个还没拿到的个人成绩",
+              "signal": "score_goal_attempt"
+            }
+          ],
+          "design_purpose": "利用游戏栏里的难度、奖牌和已知成绩。",
+          "interpretation_boundary": "奖牌是模拟器的游戏结算，不保证开放下一项。"
+        },
+        {
+          "id": "UNCRPC03.ALT2",
+          "scene": "选显示的两种赛道",
+          "text": "游戏赛道列表里，有一条熟的，也有一条没开过的，只够玩一个。你今天选哪个？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "UNCR_STORE",
+            "UNCR_RACE"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "回熟的那条，把同一局反复玩熟一点",
+              "signal": "practice_seeker"
+            },
+            {
+              "id": "B",
+              "label": "先开新的，想看看它把游戏竞速门摆在哪儿",
+              "signal": "wanderer"
+            }
+          ],
+          "design_purpose": "利用游戏栏里的难度、奖牌和已知成绩。",
+          "interpretation_boundary": "不依赖新版本排序和奖牌。"
+        }
+      ]
+    },
+    {
+      "id": "UNCRPC04",
+      "number": 4,
+      "scene": "无限竞速的上一圈与最好一圈",
+      "variants": [
+        {
+          "id": "UNCRPC04.V1",
+          "scene": "两份时间都在屏上",
+          "text": "无限竞速同时显示上一圈和最好一圈。你还想再跑下去。先用哪个数字作参照？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "UNCR_RACE",
+            "UNCR_STORE"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "盯上一圈，看重复几次同一个游戏流程后稳不稳",
+              "signal": "practice_seeker"
+            },
+            {
+              "id": "B",
+              "label": "盯最好一圈，给自己一次真的刷纪录机会",
+              "signal": "score_goal_attempt"
+            }
+          ],
+          "design_purpose": "按游戏已显示的上一圈、最佳圈或影子选择下一次尝试。",
+          "interpretation_boundary": "两项数据都是游戏当前有效记录。"
+        },
+        {
+          "id": "UNCRPC04.ALT1",
+          "scene": "自定义赛道可看到影子",
+          "text": "这条游戏赛道里能看见影子记录，自己的上一圈也还在。下一次更想对照哪边？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "UNCR_RACE",
+            "UNCR_DRIFT",
+            "UNCR_STORE"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "看影子，试着找出和自己圈速开始拉开的位置",
+              "signal": "puzzle_breaker"
+            },
+            {
+              "id": "B",
+              "label": "不用影子，就对照自己刚才的成绩再试一次",
+              "signal": "score_goal_attempt"
+            }
+          ],
+          "design_purpose": "按游戏已显示的上一圈、最佳圈或影子选择下一次尝试。",
+          "interpretation_boundary": "依题面确实有可见影子。只比较虚拟记录，不说明飞行动作。"
+        },
+        {
+          "id": "UNCRPC04.ALT2",
+          "scene": "普通计时刚出分",
+          "text": "单人计时给了你这一圈的结果。能继续同一场，也能出去换一条。怎么选？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "UNCR_STORE",
+            "UNCR_RACE"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "换另一条地图，先看看没见过的赛道画面",
+              "signal": "wanderer"
+            },
+            {
+              "id": "B",
+              "label": "再做同一场，实际试一下自己的圈速目标",
+              "signal": "score_goal_attempt"
+            }
+          ],
+          "design_purpose": "按游戏已显示的上一圈、最佳圈或影子选择下一次尝试。",
+          "interpretation_boundary": "替换题不依赖无限竞速或影子功能。"
+        }
+      ]
+    },
+    {
+      "id": "UNCRPC05",
+      "number": 5,
+      "scene": "游戏叠层与镜头",
+      "variants": [
+        {
+          "id": "UNCRPC05.V1",
+          "scene": "OSD 挪一点还是先换预设",
+          "text": "一个 OSD 信息挡住你喜欢的画面。你可以挪它，也能先换游戏镜头预设。先改哪项？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "UNCR_BROWSER",
+            "UNCR_WORLD"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "挪 OSD，把这一块信息放到看起来舒服的位置",
+              "signal": "style_director"
+            },
+            {
+              "id": "B",
+              "label": "先试另一套已列出的镜头预设，看看画面变化",
+              "signal": "try_available_setup"
+            }
+          ],
+          "design_purpose": "只调整软件里第一视角的显示与画面。",
+          "interpretation_boundary": "只移动游戏界面和预设，不修改实体设备。"
+        },
+        {
+          "id": "UNCRPC05.ALT1",
+          "scene": "赛用布局还是干净画面",
+          "text": "你有两种已经能用的显示法。一个留着圈速等信息，另一个画面更干净。开局先用哪种？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "UNCR_BROWSER",
+            "UNCR_RACE",
+            "UNCR_STORE"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "用干净的画面，想多看点游戏环境的构图",
+              "signal": "style_director"
+            },
+            {
+              "id": "B",
+              "label": "用圈速布局，随时看自己的游戏结果",
+              "signal": "available_operation_trial"
+            }
+          ],
+          "design_purpose": "只调整软件里第一视角的显示与画面。",
+          "interpretation_boundary": "已由玩家选择的游戏布局均可用。"
+        },
+        {
+          "id": "UNCRPC05.ALT2",
+          "scene": "换虚拟画面效果",
+          "text": "设置页面列了不同的画面效果。你已经玩熟一种，还没点过另一种。现在想先用哪个？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "UNCR_WORLD",
+            "UNCR_REPLAY"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "留原来那种，按熟悉的画面进老地图",
+              "signal": "cozy_resident"
+            },
+            {
+              "id": "B",
+              "label": "换另一种，打开同一张图看看屏幕效果",
+              "signal": "available_operation_trial"
+            }
+          ],
+          "design_purpose": "只调整软件里第一视角的显示与画面。",
+          "interpretation_boundary": "只试软件模拟画面，不给真实信号和设备配置。"
+        }
+      ]
+    },
+    {
+      "id": "UNCRPC06",
+      "number": 6,
+      "scene": "本体里选虚拟机型",
+      "variants": [
+        {
+          "id": "UNCRPC06.V1",
+          "scene": "游戏里的小型或竞速预设",
+          "text": "机型菜单里你可以选 Tiny Whoop，也可以选另一套已用过的虚拟竞速预设。今晚先点哪个？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "UNCR_WORLD",
+            "UNCR_STORE"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "用熟悉的竞速预设，想从一场有自己目标的比赛开始",
+              "signal": "score_goal_attempt"
+            },
+            {
+              "id": "B",
+              "label": "先点 Whoop，想看换个游戏机型后画面有什么不同",
+              "signal": "try_available_setup"
+            }
+          ],
+          "design_purpose": "只在游戏机库的现成选项中比较。",
+          "interpretation_boundary": "只用已安装的游戏预设，不拆谈部件或飞法。"
+        },
+        {
+          "id": "UNCRPC06.ALT1",
+          "scene": "熟图换个游戏型号",
+          "text": "同一张游戏地图上，两份机型预设都能用。一份已玩熟，另一份刚试过一次。你怎么选？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "UNCR_STORE",
+            "UNCR_WORLD"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "留熟悉的一份，用原来习惯的配置玩",
+              "signal": "cozy_resident"
+            },
+            {
+              "id": "B",
+              "label": "换另一份，同图试一局看看能不能辨别体验差别",
+              "signal": "puzzle_breaker"
+            }
+          ],
+          "design_purpose": "只在游戏机库的现成选项中比较。",
+          "interpretation_boundary": "只比较两份已可用的游戏体验。"
+        },
+        {
+          "id": "UNCRPC06.ALT2",
+          "scene": "只改外观还是改所选预设",
+          "text": "你只想在进图前改一件事。机库里能换外观，也能选另一份现成预设。先改哪块？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "UNCR_STORE",
+            "UNCR_REPLAY",
+            "UNCR_WORLD"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "换另一份可用预设，进去试一个不同的游戏体验",
+              "signal": "try_available_setup"
+            },
+            {
+              "id": "B",
+              "label": "先换游戏外观，想留一段好看的画面",
+              "signal": "style_director"
+            }
+          ],
+          "design_purpose": "只在游戏机库的现成选项中比较。",
+          "interpretation_boundary": "以题面已有的外观和预设为准，没有部件参数。"
+        }
+      ]
+    },
+    {
+      "id": "UNCRPC07",
+      "number": 7,
+      "scene": "编辑器里怎样摆游戏标志",
+      "variants": [
+        {
+          "id": "UNCRPC07.V1",
+          "scene": "先放起点门还是先摆装饰",
+          "text": "地图编辑器刚开一份空白版本。你能先放游戏竞速门，也能先摆几件装饰。怎么开始？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "UNCR_EDITOR",
+            "UNCR_RACE",
+            "UNCR_REPLAY"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "先放起点门，再排之后的游戏标志",
+              "signal": "creative_workflow_plan"
+            },
+            {
+              "id": "B",
+              "label": "先摆装饰，把第一眼的场景样子找出来",
+              "signal": "style_director"
+            }
+          ],
+          "design_purpose": "只组装数字场景中的现成道具。",
+          "interpretation_boundary": "只编辑游戏道具，不设计现实无人机路线。"
+        },
+        {
+          "id": "UNCRPC07.ALT1",
+          "scene": "门的位置改过一格",
+          "text": "自建关卡的两件虚拟道具都能移动。你已看过上一版画面。下一次先试哪个变化？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "UNCR_EDITOR",
+            "UNCR_BROWSER"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "试一个新构图，把其中一件装饰放到别处",
+              "signal": "play_inventor"
+            },
+            {
+              "id": "B",
+              "label": "只挪游戏标志的一格，再打开关卡看前后的画面差别",
+              "signal": "puzzle_breaker"
+            }
+          ],
+          "design_purpose": "只组装数字场景中的现成道具。",
+          "interpretation_boundary": "只观察编辑后的数字关卡构图。"
+        },
+        {
+          "id": "UNCRPC07.ALT2",
+          "scene": "不进编辑器也能选赛道",
+          "text": "同一内置地图能进自由飞行，也有官方排好标志的竞速。你想先玩哪一种？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "UNCR_STORE",
+            "UNCR_RACE"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "进自由飞行，看游戏环境原来的样子",
+              "signal": "cozy_resident"
+            },
+            {
+              "id": "B",
+              "label": "打开现成竞速，按它列的游戏目标跑一圈",
+              "signal": "stated_objective_progress"
+            }
+          ],
+          "design_purpose": "只组装数字场景中的现成道具。",
+          "interpretation_boundary": "没有编辑器经历也能换这题。"
+        }
+      ]
+    },
+    {
+      "id": "UNCRPC08",
+      "number": 8,
+      "scene": "即时回放和已有录像",
+      "variants": [
+        {
+          "id": "UNCRPC08.V1",
+          "scene": "喜欢的片段刚经过",
+          "text": "刚过了一小段你很喜欢的游戏画面。即时回放和继续这局都能选。先做什么？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "UNCR_REPLAY",
+            "UNCR_STORE"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "留在这一局，继续看周围还有没有喜欢的画面",
+              "signal": "wanderer"
+            },
+            {
+              "id": "B",
+              "label": "把即时回放留下来，给这段画面留个记录",
+              "signal": "game_recording"
+            }
+          ],
+          "design_purpose": "选择如何用游戏回放保存一段已经发生的画面。",
+          "interpretation_boundary": "有即时回放按钮且画面仍在其记录范围内。"
+        },
+        {
+          "id": "UNCRPC08.ALT1",
+          "scene": "回放暂停在游戏门旁",
+          "text": "回放停在你记得的一处游戏竞速门。你现在可以慢放，也能从回放系统录一段。先选哪项？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "UNCR_REPLAY",
+            "UNCR_DRIFT"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "先慢放，想找出差别是在哪个画面开始的",
+              "signal": "puzzle_breaker"
+            },
+            {
+              "id": "B",
+              "label": "用游戏录制留这段，想以后能再回来看",
+              "signal": "game_recording"
+            }
+          ],
+          "design_purpose": "选择如何用游戏回放保存一段已经发生的画面。",
+          "interpretation_boundary": "两项均按当前游戏已提供。仅保存虚拟画面。"
+        },
+        {
+          "id": "UNCRPC08.ALT2",
+          "scene": "完整一局还有印象",
+          "text": "一局结束后你还记得最喜欢的一小段。现在能打开一次回放，或者重开同一张图。先做什么？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "UNCR_STORE",
+            "UNCR_REPLAY"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "重进原地图，再看一次自己喜欢的场景",
+              "signal": "cozy_resident"
+            },
+            {
+              "id": "B",
+              "label": "打开回放，把那段想再看的游戏画面找出来",
+              "signal": "scene_inspection"
+            }
+          ],
+          "design_purpose": "选择如何用游戏回放保存一段已经发生的画面。",
+          "interpretation_boundary": "用实际可查看的游戏回放，不依赖导出功能。"
+        }
+      ]
+    },
+    {
+      "id": "UNCRPC09",
+      "number": 9,
+      "scene": "结伴还是自己玩",
+      "variants": [
+        {
+          "id": "UNCRPC09.V1",
+          "scene": "朋友同时看到两个入口",
+          "text": "你和朋友以前开过多人房。如果重来一局，你想约他一起逛同一张图，还是进同一场比赛？",
+          "question_type": "experience_reflection",
+          "source_ids": [
+            "UNCR_STORE",
+            "UNCR_MULTI"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "先一起逛，想交换各自在这张图发现的地方",
+              "signal": "social_spark"
+            },
+            {
+              "id": "B",
+              "label": "先进比赛，想和同伴实打实比一次游戏成绩",
+              "signal": "rank_worker"
+            }
+          ],
+          "design_purpose": "回想多人和单人都能发生的游戏选择。",
+          "interpretation_boundary": "只问已体验的游戏房间，不要求实现新的外部联系。"
+        },
+        {
+          "id": "UNCRPC09.ALT1",
+          "scene": "比完之后还能留下",
+          "text": "回想多人赛结束那次，菜单还让你留在房里自由飞行。你更想留下来做什么？",
+          "question_type": "experience_reflection",
+          "source_ids": [
+            "UNCR_WORLD",
+            "UNCR_MULTI",
+            "UNCR_STORE"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "看看刚才的游戏赛道，找一处自己一直没留意的布景",
+              "signal": "wanderer"
+            },
+            {
+              "id": "B",
+              "label": "跟朋友接着逛地图，看看他喜欢哪个游戏角落",
+              "signal": "social_spark"
+            }
+          ],
+          "design_purpose": "回想多人和单人都能发生的游戏选择。",
+          "interpretation_boundary": "功能以当时版本真实显示。只在游戏内回想。"
+        },
+        {
+          "id": "UNCRPC09.ALT2",
+          "scene": "单人进来时没有比赛表",
+          "text": "想起自己单人玩得开心的那局。和别人比不比都行。让你愿意再来的是什么？",
+          "question_type": "experience_reflection",
+          "source_ids": [
+            "UNCR_STORE",
+            "UNCR_RACE"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "可以一个人慢慢看熟悉的游戏场景",
+              "signal": "cozy_resident"
+            },
+            {
+              "id": "B",
+              "label": "可以给自己设一个新圈速，再实际试一回",
+              "signal": "score_goal_attempt"
+            }
+          ],
+          "design_purpose": "回想多人和单人都能发生的游戏选择。",
+          "interpretation_boundary": "不依赖联机或好友。"
+        }
+      ]
+    },
+    {
+      "id": "UNCRPC10",
+      "number": 10,
+      "scene": "游戏场景里的视觉印象",
+      "variants": [
+        {
+          "id": "UNCRPC10.V1",
+          "scene": "Drift Track 那处街景",
+          "text": "回想内置 Drift Track，游戏里的车和街景刚好同框。哪一点让你最想再进这张图？",
+          "question_type": "experience_reflection",
+          "source_ids": [
+            "UNCR_DRIFT",
+            "UNCR_STORE"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "想打开地图自带的竞速项目，按那份游戏目标跑完",
+              "signal": "stated_objective_progress"
+            },
+            {
+              "id": "B",
+              "label": "想再去看这段游戏画面，试一个不同的取景",
+              "signal": "style_director"
+            }
+          ],
+          "design_purpose": "回想内置街景、车和图层，不模拟现实追踪。",
+          "interpretation_boundary": "仅回想街景及软件内置游戏对象，不涉及实际路线或追踪行为。"
+        },
+        {
+          "id": "UNCRPC10.ALT1",
+          "scene": "地图的贴纸挡住了一点画面",
+          "text": "你曾玩过一张带贴纸的自定义地图。能开关贴纸时，更想先看哪种画面？",
+          "question_type": "experience_reflection",
+          "source_ids": [
+            "UNCR_BROWSER",
+            "UNCR_WORLD",
+            "UNCR_EDITOR"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "关掉贴纸，想看看剩下的色彩和布景",
+              "signal": "style_director"
+            },
+            {
+              "id": "B",
+              "label": "保留贴纸，先看作者原来怎样布置场景",
+              "signal": "scene_inspection"
+            }
+          ],
+          "design_purpose": "回想内置街景、车和图层，不模拟现实追踪。",
+          "interpretation_boundary": "只操作游戏菜单显示。没有新订阅或上传。"
+        },
+        {
+          "id": "UNCRPC10.ALT2",
+          "scene": "朋友不在也想回看的图",
+          "text": "回想一张单人玩过的地图。想起那张图时，哪样东西最容易让你重新打开？",
+          "question_type": "experience_reflection",
+          "source_ids": [
+            "UNCR_STORE"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "想找一处游戏里还没看过的摆设",
+              "signal": "wanderer"
+            },
+            {
+              "id": "B",
+              "label": "想再看看熟悉的那些颜色和背景，按自己的节奏玩",
+              "signal": "cozy_resident"
+            }
+          ],
+          "design_purpose": "回想内置街景、车和图层，不模拟现实追踪。",
+          "interpretation_boundary": "任一本体自由飞行场景都可回答。"
+        }
+      ]
+    },
+    {
+      "id": "UNCRPC11",
+      "number": 11,
+      "scene": "一张自建图的布景",
+      "variants": [
+        {
+          "id": "UNCRPC11.V1",
+          "scene": "编辑器里有光和贴纸",
+          "text": "想起你在编辑器给一张图收尾。贴纸能加，灯光也能调。你更喜欢先做哪件？",
+          "question_type": "experience_reflection",
+          "source_ids": [
+            "UNCR_REPLAY",
+            "UNCR_EDITOR"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "先调灯光，让整张图的颜色变成自己想看的样子",
+              "signal": "style_director"
+            },
+            {
+              "id": "B",
+              "label": "先加一张贴纸，挪个位置看看画面合不合适",
+              "signal": "creative_edit_trial"
+            }
+          ],
+          "design_purpose": "回想布光、贴纸和是否先自己试。",
+          "interpretation_boundary": "虚拟布景编辑，不导入个人资料或真实地图。"
+        },
+        {
+          "id": "UNCRPC11.ALT1",
+          "scene": "先藏面板看完整画面",
+          "text": "想起编辑一份场景时，面板能暂时隐藏。剩一点时间，你更想再看哪种状态？",
+          "question_type": "experience_reflection",
+          "source_ids": [
+            "UNCR_REPLAY",
+            "UNCR_EDITOR"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "留面板，给刚改过的一点位置再做一次对照",
+              "signal": "puzzle_breaker"
+            },
+            {
+              "id": "B",
+              "label": "先隐藏面板，看看游戏里完整的构图",
+              "signal": "style_director"
+            }
+          ],
+          "design_purpose": "回想布光、贴纸和是否先自己试。",
+          "interpretation_boundary": "只用编辑器已有的界面按钮。"
+        },
+        {
+          "id": "UNCRPC11.ALT2",
+          "scene": "没自己做过图也能选风格",
+          "text": "回想你玩过的两张图，一张布景很简洁，一张细节很多。再进游戏你更想点哪种？",
+          "question_type": "experience_reflection",
+          "source_ids": [
+            "UNCR_STORE",
+            "UNCR_BROWSER"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "简洁的，喜欢画面里只留下自己想看的那些东西",
+              "signal": "style_director"
+            },
+            {
+              "id": "B",
+              "label": "细节更多的，想看看上次没留意到的物件",
+              "signal": "wanderer"
+            }
+          ],
+          "design_purpose": "回想布光、贴纸和是否先自己试。",
+          "interpretation_boundary": "可用本体图，不要求曾创作或下载。"
+        }
+      ]
+    },
+    {
+      "id": "UNCRPC12",
+      "number": 12,
+      "scene": "为什么会再开一局",
+      "variants": [
+        {
+          "id": "UNCRPC12.V1",
+          "scene": "曾经留下一圈",
+          "text": "想想你刚刷到一圈像样的成绩。关游戏前，哪件事更让你有劲儿？",
+          "question_type": "experience_reflection",
+          "source_ids": [
+            "UNCR_RACE",
+            "UNCR_STORE"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "把这次的赛道和有效圈时间记下来，以后再看",
+              "signal": "game_recording"
+            },
+            {
+              "id": "B",
+              "label": "想接着挑战自己定的时间，实际再尝试一回",
+              "signal": "score_goal_attempt"
+            }
+          ],
+          "design_purpose": "通过回顾游戏成绩、地图和保存内容辨认投入。",
+          "interpretation_boundary": "只用游戏内个人成绩。"
+        },
+        {
+          "id": "UNCRPC12.ALT1",
+          "scene": "回放有了想留下的小片段",
+          "text": "回想你重看某次游戏录像的晚上。接下来最想做什么？",
+          "question_type": "experience_reflection",
+          "source_ids": [
+            "UNCR_REPLAY",
+            "UNCR_DRIFT"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "换个回放画面，想留一段自认为好看的版本",
+              "signal": "style_director"
+            },
+            {
+              "id": "B",
+              "label": "接着播完，给真正喜欢的那小段记个位置",
+              "signal": "game_recording"
+            }
+          ],
+          "design_purpose": "通过回顾游戏成绩、地图和保存内容辨认投入。",
+          "interpretation_boundary": "只选择个人本地游戏回放和记录。"
+        },
+        {
+          "id": "UNCRPC12.ALT2",
+          "scene": "没计时也有理由回来",
+          "text": "想起一局你没看成绩也玩得挺开心的游戏。下次想按原样接着玩吗？",
+          "question_type": "experience_reflection",
+          "source_ids": [
+            "UNCR_STORE"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "换一张已装地图，去看看自己没玩过的布景",
+              "signal": "wanderer"
+            },
+            {
+              "id": "B",
+              "label": "按原样进熟图，想回到它的节奏和画面",
+              "signal": "cozy_resident"
+            }
+          ],
+          "design_purpose": "通过回顾游戏成绩、地图和保存内容辨认投入。",
+          "interpretation_boundary": "任一本体自由飞行均可回答。"
+        }
+      ]
+    }
+  ],
+  "version": "0.5.0+7326eb2df442"
+}

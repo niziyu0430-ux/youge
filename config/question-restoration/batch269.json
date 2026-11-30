@@ -1,0 +1,2379 @@
+{
+  "packs": [
+    {
+      "id": "armelpc",
+      "title": "Armello（卡牌及桌游）",
+      "game_ids": [
+        "steam-290340"
+      ],
+      "scope": "Steam App 290340《阿门罗》PC 本体的四氏族英雄、戒指与护符、任务、地形与游戏面板。",
+      "author_review": "edition_verified_official_mechanics_checked_and_copy_reviewed",
+      "player_trial": "not_performed",
+      "status": "released_exploratory",
+      "editorial_notes": [
+        "所有题均使用数字棋盘。已解锁戒指、用过的英雄或联机经历以玩家实际状态为准。",
+        "12 道专属题、4 道跨游戏题，最多补问 2 道。各专属题可换两次。"
+      ],
+      "modes": [
+        {
+          "id": "default",
+          "label": "阿门罗 · PC 本体",
+          "initial_variants": {}
+        }
+      ],
+      "slots": [
+        {
+          "id": "ARMELPC01",
+          "number": 1,
+          "scene": "这局派哪个氏族的英雄",
+          "variants": [
+            {
+              "id": "ARMELPC01.V1",
+              "scene": "兔族两个老面孔",
+              "text": "开局想选兔族。你常用 Amber，也想试会把旧装备换回手里的 Barnaby。用谁？",
+              "question_type": "situational_action",
+              "source_ids": [
+                "ARMEL_GAME",
+                "ARMEL_CLANS",
+                "ARMEL_HEROES",
+                "ARMEL_BARNABY"
+              ],
+              "modes": [],
+              "options": [
+                {
+                  "id": "A",
+                  "label": "换 Barnaby，想边走边试几套能换回来的装备",
+                  "signal": "build_alchemist"
+                },
+                {
+                  "id": "B",
+                  "label": "继续用 Amber，按熟悉的任务和地牢路线走",
+                  "signal": "cozy_resident"
+                }
+              ],
+              "design_purpose": "比较本体英雄自带的玩法与熟悉程度。",
+              "interpretation_boundary": "两位都是本体英雄，只在开局选定其中一人。"
+            },
+            {
+              "id": "ARMELPC01.ALT1",
+              "scene": "Sana 与 River",
+              "text": "今晚想把单人局走成一段故事。你会派熟悉的狼族 River，还是换没试过的熊族 Sana？",
+              "question_type": "situational_action",
+              "source_ids": [
+                "ARMEL_GAME",
+                "ARMEL_HEROES",
+                "ARMEL_CLANS"
+              ],
+              "modes": [],
+              "options": [
+                {
+                  "id": "A",
+                  "label": "用 Sana，想从另一个氏族出发看看棋局",
+                  "signal": "wanderer"
+                },
+                {
+                  "id": "B",
+                  "label": "用 River，喜欢从熟悉的狼族英雄视角去完成任务",
+                  "signal": "role_player"
+                }
+              ],
+              "design_purpose": "比较本体英雄自带的玩法与熟悉程度。",
+              "interpretation_boundary": "只问两个本体英雄开局可选时。"
+            },
+            {
+              "id": "ARMELPC01.ALT2",
+              "scene": "从鼠族换到狼族",
+              "text": "上一盘用鼠族 Zosha，下一盘你也能选狼族 Thane。开局前，哪种变化更想试？",
+              "question_type": "situational_action",
+              "source_ids": [
+                "ARMEL_GAME",
+                "ARMEL_CLANS",
+                "ARMEL_HEROES",
+                "ARMEL_RINGS"
+              ],
+              "modes": [],
+              "options": [
+                {
+                  "id": "A",
+                  "label": "保留 Zosha，这次只换一枚已能用的戒指",
+                  "signal": "puzzle_breaker"
+                },
+                {
+                  "id": "B",
+                  "label": "选 Thane，想体验换一个氏族的开局",
+                  "signal": "wanderer"
+                }
+              ],
+              "design_purpose": "比较本体英雄自带的玩法与熟悉程度。",
+              "interpretation_boundary": "Zosha 所属氏族已经有另一枚可选戒指。"
+            }
+          ]
+        },
+        {
+          "id": "ARMELPC02",
+          "number": 2,
+          "scene": "开局戴哪枚戒指",
+          "variants": [
+            {
+              "id": "ARMELPC02.V1",
+              "scene": "试天青石吗",
+              "text": "狼族选角时，天青石戒指已经可用。你要试免去山格额外行动点，还是沿用上一局的戒指？",
+              "question_type": "situational_action",
+              "source_ids": [
+                "ARMEL_GAME",
+                "ARMEL_RINGS",
+                "ARMEL_AP"
+              ],
+              "modes": [],
+              "options": [
+                {
+                  "id": "A",
+                  "label": "保留惯用戒指，照原来熟悉的走格方式开局",
+                  "signal": "cozy_resident"
+                },
+                {
+                  "id": "B",
+                  "label": "换天青石，想试着把山地也当作普通一步来走",
+                  "signal": "try_available_setup"
+                }
+              ],
+              "design_purpose": "根据看得见的戒指说明或熟悉配置选用装备。",
+              "interpretation_boundary": "这里的天青石指 Celestite。它只取消进入山格的额外行动点。"
+            },
+            {
+              "id": "ARMELPC02.ALT1",
+              "scene": "改戒指还是改护符",
+              "text": "下一盘想用同一位兔族英雄，只换一件开局配置。你会动戒指还是护符？",
+              "question_type": "situational_action",
+              "source_ids": [
+                "ARMEL_GAME",
+                "ARMEL_RINGS",
+                "ARMEL_AMULETS"
+              ],
+              "modes": [],
+              "options": [
+                {
+                  "id": "A",
+                  "label": "换本族另一枚戒指，想试试同一个角色的新搭法",
+                  "signal": "try_available_setup"
+                },
+                {
+                  "id": "B",
+                  "label": "沿用原戒指，只换个基础护符观察属性变化",
+                  "signal": "puzzle_breaker"
+                }
+              ],
+              "design_purpose": "根据看得见的戒指说明或熟悉配置选用装备。",
+              "interpretation_boundary": "开局前根据已解锁的装备选择，各项都能改。"
+            },
+            {
+              "id": "ARMELPC02.ALT2",
+              "scene": "只有默认戒指",
+              "text": "熊族英雄这次只能带默认戒指。开局前，你会先读戒指效果，还是先看看英雄的能力？",
+              "question_type": "situational_action",
+              "source_ids": [
+                "ARMEL_GAME",
+                "ARMEL_CLANS",
+                "ARMEL_RINGS",
+                "ARMEL_QUEST"
+              ],
+              "modes": [],
+              "options": [
+                {
+                  "id": "A",
+                  "label": "先看英雄能力，想好用这个角色去走哪类任务",
+                  "signal": "mission_preparation_plan"
+                },
+                {
+                  "id": "B",
+                  "label": "先读戒指，想弄清戴着它会在哪些格或回合生效",
+                  "signal": "game_reference_first"
+                }
+              ],
+              "design_purpose": "根据看得见的戒指说明或熟悉配置选用装备。",
+              "interpretation_boundary": "本题只需要初始戒指和英雄的正常说明。"
+            }
+          ]
+        },
+        {
+          "id": "ARMELPC03",
+          "number": 3,
+          "scene": "护符加在哪项属性",
+          "variants": [
+            {
+              "id": "ARMELPC03.V1",
+              "scene": "才智或精神",
+              "text": "你打算再用 Sana 打一局。Think 提升才智，Feel 提升精神。你更想换哪一类开局？",
+              "question_type": "situational_action",
+              "source_ids": [
+                "ARMEL_GAME",
+                "ARMEL_HEROES",
+                "ARMEL_AMULETS",
+                "ARMEL_STATS"
+              ],
+              "modes": [],
+              "options": [
+                {
+                  "id": "A",
+                  "label": "戴 Think，想试一下这盘的才智属性和手牌",
+                  "signal": "try_available_setup"
+                },
+                {
+                  "id": "B",
+                  "label": "戴 Feel，继续玩这位熊族英雄熟悉的法术配置",
+                  "signal": "cozy_resident"
+                }
+              ],
+              "design_purpose": "从可选基础护符中给这局准备一个方向。",
+              "interpretation_boundary": "两个基础护符皆可用。只谈游戏中的属性和现有牌。"
+            },
+            {
+              "id": "ARMELPC03.ALT1",
+              "scene": "同一英雄两种基础项",
+              "text": "这盘用 Amber，在提升体魄的 Soak 和提升才智的 Think 里选一个。你怎么配？",
+              "question_type": "situational_action",
+              "source_ids": [
+                "ARMEL_GAME",
+                "ARMEL_HEROES",
+                "ARMEL_AMULETS",
+                "ARMEL_STATS"
+              ],
+              "modes": [],
+              "options": [
+                {
+                  "id": "A",
+                  "label": "用 Think，想把精力放在手上能保留哪些牌",
+                  "signal": "compare_available_setup"
+                },
+                {
+                  "id": "B",
+                  "label": "用 Soak，想用体魄配置走这一盘的任务点",
+                  "signal": "try_available_setup"
+                }
+              ],
+              "design_purpose": "从可选基础护符中给这局准备一个方向。",
+              "interpretation_boundary": "都是开场属性调整，不比较任务额外奖励结果。"
+            },
+            {
+              "id": "ARMELPC03.ALT2",
+              "scene": "护符选择完先看什么",
+              "text": "下局还是同一张英雄面板。刚选了提升精神的 Feel，你会先确认什么？",
+              "question_type": "situational_action",
+              "source_ids": [
+                "ARMEL_GAME",
+                "ARMEL_AMULETS",
+                "ARMEL_PATCH"
+              ],
+              "modes": [],
+              "options": [
+                {
+                  "id": "A",
+                  "label": "看精神栏的变化，想把这项护符效果弄清楚",
+                  "signal": "puzzle_breaker"
+                },
+                {
+                  "id": "B",
+                  "label": "看其他两种护符的说明，准备下回换一种试",
+                  "signal": "game_reference_first"
+                }
+              ],
+              "design_purpose": "从可选基础护符中给这局准备一个方向。",
+              "interpretation_boundary": "仅使用开局可见的属性栏和护符说明。"
+            }
+          ]
+        },
+        {
+          "id": "ARMELPC04",
+          "number": 4,
+          "scene": "行动点有限往哪走",
+          "variants": [
+            {
+              "id": "ARMELPC04.V1",
+              "scene": "山格和绕行的平地",
+              "text": "还够走一步。山格要花两点，前面一格平地能到。你会走哪条路线？",
+              "question_type": "situational_action",
+              "source_ids": [
+                "ARMEL_GAME",
+                "ARMEL_AP",
+                "ARMEL_QUEST"
+              ],
+              "modes": [],
+              "options": [
+                {
+                  "id": "A",
+                  "label": "在这格结束，想留在山口等下轮直接进山",
+                  "signal": "route_choice"
+                },
+                {
+                  "id": "B",
+                  "label": "先走平地，沿这条路接着靠近任务点",
+                  "signal": "route_variant"
+                }
+              ],
+              "design_purpose": "在真实存在的地形和行动预算之间选择目的地。",
+              "interpretation_boundary": "没有减免山地费用，也不假定行动点会结转。两条路线都最终通向任务。"
+            },
+            {
+              "id": "ARMELPC04.ALT1",
+              "scene": "地牢和平地都能到",
+              "text": "只剩最后一点行动。左边地牢没走过，右边平地能让你更靠近任务点。走哪边？",
+              "question_type": "situational_action",
+              "source_ids": [
+                "ARMEL_GAME",
+                "ARMEL_PUZZLE",
+                "ARMEL_AP",
+                "ARMEL_QUEST"
+              ],
+              "modes": [],
+              "options": [
+                {
+                  "id": "A",
+                  "label": "进地牢，让这盘多一段还没见过的探索",
+                  "signal": "wanderer"
+                },
+                {
+                  "id": "B",
+                  "label": "走平地，想按当前目标接着往任务点走",
+                  "signal": "stated_objective_progress"
+                }
+              ],
+              "design_purpose": "在真实存在的地形和行动预算之间选择目的地。",
+              "interpretation_boundary": "同为合法相邻格，地牢触发游戏探索；不预设任何结果。"
+            },
+            {
+              "id": "ARMELPC04.ALT2",
+              "scene": "绕一步去石阵",
+              "text": "你缺一点体力，这一步可走石阵回血，也能直走离任务点更近的格。你去哪儿？",
+              "question_type": "situational_action",
+              "source_ids": [
+                "ARMEL_AP",
+                "ARMEL_STONE",
+                "ARMEL_QUEST"
+              ],
+              "modes": [],
+              "options": [
+                {
+                  "id": "A",
+                  "label": "直接沿任务路线走，想先把这段任务完成",
+                  "signal": "stated_objective_progress"
+                },
+                {
+                  "id": "B",
+                  "label": "进石阵补一点，下一轮再朝任务点走",
+                  "signal": "available_operation_trial"
+                }
+              ],
+              "design_purpose": "在真实存在的地形和行动预算之间选择目的地。",
+              "interpretation_boundary": "英雄未腐化，石阵能回复，且两格都可达。"
+            }
+          ]
+        },
+        {
+          "id": "ARMELPC05",
+          "number": 5,
+          "scene": "任务到哪儿接",
+          "variants": [
+            {
+              "id": "ARMELPC05.V1",
+              "scene": "两个地点都在附近",
+              "text": "新任务一项在地牢、一项在树林。地牢那条故事你更好奇，树林那条位置更近。选哪个？",
+              "question_type": "situational_action",
+              "source_ids": [
+                "ARMEL_GAME",
+                "ARMEL_CLANS",
+                "ARMEL_QUEST"
+              ],
+              "modes": [],
+              "options": [
+                {
+                  "id": "A",
+                  "label": "接地牢那条，想看这段故事到地方怎么接着讲",
+                  "signal": "story_keeper"
+                },
+                {
+                  "id": "B",
+                  "label": "接树林那条，想把起手几轮放在看得准的路线",
+                  "signal": "route_choice"
+                }
+              ],
+              "design_purpose": "比较任务文本、目标地点和已列出的奖励。",
+              "interpretation_boundary": "两种任务实际都显示为可选，地点以当前棋盘为准。"
+            },
+            {
+              "id": "ARMELPC05.ALT1",
+              "scene": "面板上刚好写着灵石",
+              "text": "新任务的奖励页上，一条预览列了灵石，另一条正合你想接着看的故事。你会接哪条？",
+              "question_type": "situational_action",
+              "source_ids": [
+                "ARMEL_GAME",
+                "ARMEL_STONE",
+                "ARMEL_QUEST",
+                "ARMEL_QUEST_PREVIEW"
+              ],
+              "modes": [],
+              "options": [
+                {
+                  "id": "A",
+                  "label": "接刚才想追的故事，看看任务角色会给出什么选择",
+                  "signal": "story_keeper"
+                },
+                {
+                  "id": "B",
+                  "label": "接列了灵石的任务，先围绕这盘想收集的东西走",
+                  "signal": "collector"
+                }
+              ],
+              "design_purpose": "比较任务文本、目标地点和已列出的奖励。",
+              "interpretation_boundary": "灵石只是面板列出的可能奖励，做决定时尚未获得。"
+            },
+            {
+              "id": "ARMELPC05.ALT2",
+              "scene": "到了任务格",
+              "text": "走到自己的任务格，两种剧情回应都能选。一条会直接收尾，另一条还会试一段新情节。你怎么选？",
+              "question_type": "situational_action",
+              "source_ids": [
+                "ARMEL_GAME",
+                "ARMEL_QUEST",
+                "ARMEL_PUZZLE"
+              ],
+              "modes": [],
+              "options": [
+                {
+                  "id": "A",
+                  "label": "把这里收尾，接着看下一站任务在哪",
+                  "signal": "stated_objective_progress"
+                },
+                {
+                  "id": "B",
+                  "label": "试另一种回应，想看看同一件事还能怎么讲",
+                  "signal": "story_keeper"
+                }
+              ],
+              "design_purpose": "比较任务文本、目标地点和已列出的奖励。",
+              "interpretation_boundary": "只在双方文本和相应选项均已出现时。角色故事结果由游戏结算。"
+            }
+          ]
+        },
+        {
+          "id": "ARMELPC06",
+          "number": 6,
+          "scene": "抽牌或出牌时留什么",
+          "variants": [
+            {
+              "id": "ARMELPC06.V1",
+              "scene": "抽一张补空手牌",
+              "text": "轮到你补牌，只能再抽一张。人物还有空装备栏，不过你这盘也想试几张法术。先抽哪个牌堆？",
+              "question_type": "situational_action",
+              "source_ids": [
+                "ARMEL_GAME",
+                "ARMEL_PATCH"
+              ],
+              "modes": [],
+              "options": [
+                {
+                  "id": "A",
+                  "label": "抽法术，想要这盘有一张新的咒语可用",
+                  "signal": "wanderer"
+                },
+                {
+                  "id": "B",
+                  "label": "抽道具，先看看能往空栏放什么装备",
+                  "signal": "compare_available_setup"
+                }
+              ],
+              "design_purpose": "从当前抽卡来源和卡片使用时机里选一个真实动作。",
+              "interpretation_boundary": "本次补牌允许从两个牌堆选，具体牌不预定。"
+            },
+            {
+              "id": "ARMELPC06.ALT1",
+              "scene": "道具和诡计之间",
+              "text": "出发前手牌还空一个位置。你已经装备了道具，下一抽会继续抽道具还是换到诡计牌堆？",
+              "question_type": "situational_action",
+              "source_ids": [
+                "ARMEL_GAME",
+                "ARMEL_PATCH"
+              ],
+              "modes": [],
+              "options": [
+                {
+                  "id": "A",
+                  "label": "继续抽道具，想为这套装备准备可替换的牌",
+                  "signal": "build_alchemist"
+                },
+                {
+                  "id": "B",
+                  "label": "换诡计牌堆，这盘想试这种不同的手牌",
+                  "signal": "try_available_setup"
+                }
+              ],
+              "design_purpose": "从当前抽卡来源和卡片使用时机里选一个真实动作。",
+              "interpretation_boundary": "轮到可补牌时，各牌堆均可选择。"
+            },
+            {
+              "id": "ARMELPC06.ALT2",
+              "scene": "别人的回合手边还有一张",
+              "text": "另一位英雄还在走棋。你现在能对自己用 Haste 加下轮行动点。放这张法术，还是先留着？",
+              "question_type": "situational_action",
+              "source_ids": [
+                "ARMEL_GAME",
+                "ARMEL_HASTE",
+                "ARMEL_AP"
+              ],
+              "modes": [],
+              "options": [
+                {
+                  "id": "A",
+                  "label": "先留手里，下回合看清棋盘再定什么时候用",
+                  "signal": "navigation_information_review"
+                },
+                {
+                  "id": "B",
+                  "label": "现在打出去，下回合打算多走一步去任务格",
+                  "signal": "mission_preparation_plan"
+                }
+              ],
+              "design_purpose": "从当前抽卡来源和卡片使用时机里选一个真实动作。",
+              "interpretation_boundary": "以当前卡片、目标和资源均允许非本人回合施放为前提。"
+            }
+          ]
+        },
+        {
+          "id": "ARMELPC07",
+          "number": 7,
+          "scene": "装备栏里的决定",
+          "variants": [
+            {
+              "id": "ARMELPC07.V1",
+              "scene": "换下来的旧牌还会回来",
+              "text": "Barnaby 装备栏满了，新道具能换掉一件，换下来的牌会回手。你会现在换吗？",
+              "question_type": "situational_action",
+              "source_ids": [
+                "ARMEL_GAME",
+                "ARMEL_HEROES",
+                "ARMEL_BARNABY"
+              ],
+              "modes": [],
+              "options": [
+                {
+                  "id": "A",
+                  "label": "先换，想让这套装备试着动起来",
+                  "signal": "build_alchemist"
+                },
+                {
+                  "id": "B",
+                  "label": "留着原来的组合，等到下一段任务再决定",
+                  "signal": "cozy_resident"
+                }
+              ],
+              "design_purpose": "以可用的卡和已有装备比较更换或保留。",
+              "interpretation_boundary": "以新道具符合目前装备规则和资源为前提。"
+            },
+            {
+              "id": "ARMELPC07.ALT1",
+              "scene": "手上拿到羽翼靴",
+              "text": "羽翼靴能取消进山额外花的一点行动。你已能装备，手上也有原来那条平路可走。选哪个？",
+              "question_type": "situational_action",
+              "source_ids": [
+                "ARMEL_GAME",
+                "ARMEL_AP",
+                "ARMEL_PUZZLE"
+              ],
+              "modes": [],
+              "options": [
+                {
+                  "id": "A",
+                  "label": "留原装备，继续沿熟悉的平路走",
+                  "signal": "cozy_resident"
+                },
+                {
+                  "id": "B",
+                  "label": "装靴子，改走山格去看另一边的地图",
+                  "signal": "route_variant"
+                }
+              ],
+              "design_purpose": "以可用的卡和已有装备比较更换或保留。",
+              "interpretation_boundary": "游戏的 Winged Boots 已在手，装备和两条走法均可实施。"
+            },
+            {
+              "id": "ARMELPC07.ALT2",
+              "scene": "这张卡读过还没试过",
+              "text": "手里有一张以前留着没用的普通装备，人物栏刚好空一格。本轮要试吗？",
+              "question_type": "situational_action",
+              "source_ids": [
+                "ARMEL_GAME",
+                "ARMEL_PATCH",
+                "ARMEL_BARNABY"
+              ],
+              "modes": [],
+              "options": [
+                {
+                  "id": "A",
+                  "label": "现在装上，用这轮观察它给的不同效果",
+                  "signal": "available_operation_trial"
+                },
+                {
+                  "id": "B",
+                  "label": "先空着，保留这张卡，等看完下一步任务再挑",
+                  "signal": "mission_preparation_plan"
+                }
+              ],
+              "design_purpose": "以可用的卡和已有装备比较更换或保留。",
+              "interpretation_boundary": "该装备本轮满足条件；本题不依赖 Barnaby 的换回效果。"
+            }
+          ]
+        },
+        {
+          "id": "ARMELPC08",
+          "number": 8,
+          "scene": "夜色和棋盘上的生物",
+          "variants": [
+            {
+              "id": "ARMELPC08.V1",
+              "scene": "发光的地牢旁边还有平地",
+              "text": "入夜前，地牢格已泛紫光，旁边的平地也能走。你要继续自己的任务路线，还是先看这一格？",
+              "question_type": "situational_action",
+              "source_ids": [
+                "ARMEL_GAME",
+                "ARMEL_PUZZLE",
+                "ARMEL_AP"
+              ],
+              "modes": [],
+              "options": [
+                {
+                  "id": "A",
+                  "label": "停在能看清地牢的位置，想看看入夜后会出现什么",
+                  "signal": "puzzle_breaker"
+                },
+                {
+                  "id": "B",
+                  "label": "沿平地走，先接着去任务标记",
+                  "signal": "stated_objective_progress"
+                }
+              ],
+              "design_purpose": "根据看得见的时间、地形标记和行动点调整这一轮。",
+              "interpretation_boundary": "紫光是游戏地牢的提示，选留下观察无需走入该格。"
+            },
+            {
+              "id": "ARMELPC08.ALT1",
+              "scene": "石阵里可以先看看",
+              "text": "天黑了，你已经站进石阵。旁边能看见一只 Bane，任务格还在远处。这轮怎么走？",
+              "question_type": "situational_action",
+              "source_ids": [
+                "ARMEL_GAME",
+                "ARMEL_STONE",
+                "ARMEL_AP",
+                "ARMEL_QUEST"
+              ],
+              "modes": [],
+              "options": [
+                {
+                  "id": "A",
+                  "label": "先留在石阵，想看清这一轮棋盘的变化",
+                  "signal": "navigation_information_review"
+                },
+                {
+                  "id": "B",
+                  "label": "还有行动点，就朝另一边的任务格走一格",
+                  "signal": "stated_objective_progress"
+                }
+              ],
+              "design_purpose": "根据看得见的时间、地形标记和行动点调整这一轮。",
+              "interpretation_boundary": "角色可停在石阵，去任务的下一格是合法空格，离开不保证任何后续结果。"
+            },
+            {
+              "id": "ARMELPC08.ALT2",
+              "scene": "看到一颗已经出现的灵石",
+              "text": "入夜时，近处石阵里已经亮出灵石。你本来想继续去任务格。剩下这几步怎么用？",
+              "question_type": "situational_action",
+              "source_ids": [
+                "ARMEL_GAME",
+                "ARMEL_STONE",
+                "ARMEL_AP",
+                "ARMEL_QUEST"
+              ],
+              "modes": [],
+              "options": [
+                {
+                  "id": "A",
+                  "label": "继续走当前任务，先把原来的目标推进一格",
+                  "signal": "stated_objective_progress"
+                },
+                {
+                  "id": "B",
+                  "label": "改去那座石阵，先拾起地图上已经看见的灵石",
+                  "signal": "collector"
+                }
+              ],
+              "design_purpose": "根据看得见的时间、地形标记和行动点调整这一轮。",
+              "interpretation_boundary": "灵石可见且当前可达，英雄未受腐化；原任务路也可正常走。"
+            }
+          ]
+        },
+        {
+          "id": "ARMELPC09",
+          "number": 9,
+          "scene": "图鉴与卡面记忆",
+          "variants": [
+            {
+              "id": "ARMELPC09.V1",
+              "scene": "翻到用过的侍从牌",
+              "text": "图鉴里翻到你见过的侍从牌。还想点进去看时，你更关心哪一点？",
+              "question_type": "experience_reflection",
+              "source_ids": [
+                "ARMEL_GAME",
+                "ARMEL_WORLD",
+                "ARMEL_GALLERY"
+              ],
+              "modes": [],
+              "options": [
+                {
+                  "id": "A",
+                  "label": "想读清它在棋局里是怎么生效的",
+                  "signal": "game_reference_first"
+                },
+                {
+                  "id": "B",
+                  "label": "想再看这张牌的画和动作，喜欢这张卡的样子",
+                  "signal": "style_director"
+                }
+              ],
+              "design_purpose": "从同一张卡或面板回顾反复查看的真正原因。",
+              "interpretation_boundary": "只问图鉴里已可查看的侍从牌。"
+            },
+            {
+              "id": "ARMELPC09.ALT1",
+              "scene": "陌生法术留在手上一整夜",
+              "text": "有一盘你留着一张陌生法术过了一夜。这次在图鉴再看到它，会先想起什么？",
+              "question_type": "experience_reflection",
+              "source_ids": [
+                "ARMEL_GAME",
+                "ARMEL_GALLERY",
+                "ARMEL_WORLD",
+                "ARMEL_PATCH"
+              ],
+              "modes": [],
+              "options": [
+                {
+                  "id": "A",
+                  "label": "这张牌的图案和当时夜里那段棋盘很搭",
+                  "signal": "style_director"
+                },
+                {
+                  "id": "B",
+                  "label": "想对照说明，弄清当时为什么没找到合适的时机",
+                  "signal": "puzzle_breaker"
+                }
+              ],
+              "design_purpose": "从同一张卡或面板回顾反复查看的真正原因。",
+              "interpretation_boundary": "以实际用过或读过的法术牌为条件。"
+            },
+            {
+              "id": "ARMELPC09.ALT2",
+              "scene": "在棋盘上看牌亮起来",
+              "text": "想起一次出牌后，棋盘马上变了。为什么那一下让你还想再开一局？",
+              "question_type": "experience_reflection",
+              "source_ids": [
+                "ARMEL_GAME",
+                "ARMEL_WORLD",
+                "ARMEL_PATCH"
+              ],
+              "modes": [],
+              "options": [
+                {
+                  "id": "A",
+                  "label": "想弄清是手牌上的哪条说明让格子发生了变化",
+                  "signal": "puzzle_breaker"
+                },
+                {
+                  "id": "B",
+                  "label": "喜欢动画贴着格子冒出来的那一下",
+                  "signal": "feedback_engine"
+                }
+              ],
+              "design_purpose": "从同一张卡或面板回顾反复查看的真正原因。",
+              "interpretation_boundary": "以确实玩到能作用于棋盘的游戏卡为前提。"
+            }
+          ]
+        },
+        {
+          "id": "ARMELPC10",
+          "number": 10,
+          "scene": "晨间诏令与声望提示",
+          "variants": [
+            {
+              "id": "ARMELPC10.V1",
+              "scene": "轮到你选两道诏令",
+              "text": "有一次清晨你是声望领袖，国王给出两道诏令。想起那次，你先看的是哪部分？",
+              "question_type": "experience_reflection",
+              "source_ids": [
+                "ARMEL_GAME",
+                "ARMEL_PRESTIGE",
+                "ARMEL_CLANS"
+              ],
+              "modes": [],
+              "options": [
+                {
+                  "id": "A",
+                  "label": "先看各自会改动哪个棋盘规则，再比较眼前局面",
+                  "signal": "puzzle_breaker"
+                },
+                {
+                  "id": "B",
+                  "label": "先读两道诏令，看看哪段剧情让我想选",
+                  "signal": "story_keeper"
+                }
+              ],
+              "design_purpose": "观察声望牵出的故事和桌面变化。",
+              "interpretation_boundary": "仅为游戏提供的两项；不问现实治理。"
+            },
+            {
+              "id": "ARMELPC10.ALT1",
+              "scene": "另一位英雄成了声望领袖",
+              "text": "清晨面板显示别的英雄拿了声望领袖。那一轮你更想留意哪件事？",
+              "question_type": "experience_reflection",
+              "source_ids": [
+                "ARMEL_GAME",
+                "ARMEL_PRESTIGE",
+                "ARMEL_QUEST"
+              ],
+              "modes": [],
+              "options": [
+                {
+                  "id": "A",
+                  "label": "看看他的诏令选择会怎么改变接下来一轮",
+                  "signal": "puzzle_breaker"
+                },
+                {
+                  "id": "B",
+                  "label": "回头看看自己地图上哪条任务还没有完成",
+                  "signal": "quest_progress_review"
+                }
+              ],
+              "design_purpose": "观察声望牵出的故事和桌面变化。",
+              "interpretation_boundary": "声望和任务记录均为当局已显示状态。"
+            },
+            {
+              "id": "ARMELPC10.ALT2",
+              "scene": "任务一结算就多了一点",
+              "text": "做完一次个人任务，声望也变了。事后想起这一轮，更容易记住哪件事？",
+              "question_type": "experience_reflection",
+              "source_ids": [
+                "ARMEL_QUEST",
+                "ARMEL_PRESTIGE",
+                "ARMEL_GAME"
+              ],
+              "modes": [],
+              "options": [
+                {
+                  "id": "A",
+                  "label": "想起任务人物最后说的话，想继续那段故事",
+                  "signal": "story_keeper"
+                },
+                {
+                  "id": "B",
+                  "label": "面板上声望跟着任务有了进展，还想接下一站",
+                  "signal": "growth_keeper"
+                }
+              ],
+              "design_purpose": "观察声望牵出的故事和桌面变化。",
+              "interpretation_boundary": "只回顾确实完成过的普通个人任务。"
+            }
+          ]
+        },
+        {
+          "id": "ARMELPC11",
+          "number": 11,
+          "scene": "最后把这盘收在哪",
+          "variants": [
+            {
+              "id": "ARMELPC11.V1",
+              "scene": "还差一颗灵石",
+              "text": "曾有一盘你攒了三颗灵石，同时还有任务可做。真想再玩一次的话，会选哪种目标？",
+              "question_type": "experience_reflection",
+              "source_ids": [
+                "ARMEL_GAME",
+                "ARMEL_PUZZLE",
+                "ARMEL_QUEST",
+                "ARMEL_STONE"
+              ],
+              "modes": [],
+              "options": [
+                {
+                  "id": "A",
+                  "label": "想专门再找一颗，试一次完整的灵石结局",
+                  "signal": "quest_board"
+                },
+                {
+                  "id": "B",
+                  "label": "想把手里已经接的任务做完，看完这段故事",
+                  "signal": "story_keeper"
+                }
+              ],
+              "design_purpose": "以已经发生的中后局为背景辨认收尾目标。",
+              "interpretation_boundary": "第四颗的获得与进入王宫由实际棋局决定。"
+            },
+            {
+              "id": "ARMELPC11.ALT1",
+              "scene": "到过王宫外围",
+              "text": "记得一次走到王宫外围。下盘再走到这里，你想先看哪一项信息？",
+              "question_type": "experience_reflection",
+              "source_ids": [
+                "ARMEL_GAME",
+                "ARMEL_AP",
+                "ARMEL_PUZZLE",
+                "ARMEL_QUEST"
+              ],
+              "modes": [],
+              "options": [
+                {
+                  "id": "A",
+                  "label": "先看看地图上还有哪个自己想走完的任务地",
+                  "signal": "quest_progress_review"
+                },
+                {
+                  "id": "B",
+                  "label": "看王宫格的任务或险境提示，能不能走近中央",
+                  "signal": "game_reference_first"
+                }
+              ],
+              "design_purpose": "以已经发生的中后局为背景辨认收尾目标。",
+              "interpretation_boundary": "以王宫外围可看到的提示为准。"
+            },
+            {
+              "id": "ARMELPC11.ALT2",
+              "scene": "收官时看自己的声望",
+              "text": "后半盘你一直盯着声望栏。下一局，你更想继续留意声望，还是多走几个没去过的地形？",
+              "question_type": "experience_reflection",
+              "source_ids": [
+                "ARMEL_GAME",
+                "ARMEL_PRESTIGE",
+                "ARMEL_QUEST",
+                "ARMEL_CLANS"
+              ],
+              "modes": [],
+              "options": [
+                {
+                  "id": "A",
+                  "label": "继续关注声望是在哪几个任务里变化的",
+                  "signal": "puzzle_breaker"
+                },
+                {
+                  "id": "B",
+                  "label": "去新棋盘上的地牢和石阵转转",
+                  "signal": "wanderer"
+                }
+              ],
+              "design_purpose": "以已经发生的中后局为背景辨认收尾目标。",
+              "interpretation_boundary": "新局生成自己的棋盘，只比较可重试的玩法。"
+            }
+          ]
+        },
+        {
+          "id": "ARMELPC12",
+          "number": 12,
+          "scene": "下一次打开阿门罗",
+          "variants": [
+            {
+              "id": "ARMELPC12.V1",
+              "scene": "继续单人还是另开地图",
+              "text": "主菜单还有一盘单人可继续。你打开游戏时，哪种开始更合你心意？",
+              "question_type": "experience_reflection",
+              "source_ids": [
+                "ARMEL_GAME",
+                "ARMEL_GALLERY",
+                "ARMEL_QUEST"
+              ],
+              "modes": [],
+              "options": [
+                {
+                  "id": "A",
+                  "label": "另开一盘，想看到一张重新排好的棋盘",
+                  "signal": "wanderer"
+                },
+                {
+                  "id": "B",
+                  "label": "继续这一盘，想把停下前那条任务线走完",
+                  "signal": "stated_objective_progress"
+                }
+              ],
+              "design_purpose": "通过单人继续、重选英雄和共享棋局回顾再次游玩的偏好。",
+              "interpretation_boundary": "已有可继续的单人局；选新局按游戏实际菜单进行。"
+            },
+            {
+              "id": "ARMELPC12.ALT1",
+              "scene": "英雄熟练度里看到常用角色",
+              "text": "英雄熟练度页里，最熟的还是原来那位。哪件事会让你想再开一局？",
+              "question_type": "experience_reflection",
+              "source_ids": [
+                "ARMEL_GAME",
+                "ARMEL_PATCH",
+                "ARMEL_HEROES"
+              ],
+              "modes": [],
+              "options": [
+                {
+                  "id": "A",
+                  "label": "继续用这位英雄，想看见专门给熟练度的进展",
+                  "signal": "growth_keeper"
+                },
+                {
+                  "id": "B",
+                  "label": "换一个本体氏族，尝试另一个英雄开局",
+                  "signal": "wanderer"
+                }
+              ],
+              "design_purpose": "通过单人继续、重选英雄和共享棋局回顾再次游玩的偏好。",
+              "interpretation_boundary": "只在确实显示英雄熟练度的游戏条件下，不承诺所有离线局都推进熟练度。"
+            },
+            {
+              "id": "ARMELPC12.ALT2",
+              "scene": "和朋友曾在一张棋盘",
+              "text": "你和朋友打过一盘。那盘结束后，是什么让你还想再约同一桌？",
+              "question_type": "experience_reflection",
+              "source_ids": [
+                "ARMEL_GAME",
+                "ARMEL_WORLD",
+                "ARMEL_RINGS"
+              ],
+              "modes": [],
+              "options": [
+                {
+                  "id": "A",
+                  "label": "想在生成的新棋盘上试另一位英雄的戒指搭法",
+                  "signal": "build_alchemist"
+                },
+                {
+                  "id": "B",
+                  "label": "大家记得的是各自英雄碰上哪段故事，想再聊一回",
+                  "signal": "social_spark"
+                }
+              ],
+              "design_purpose": "通过单人继续、重选英雄和共享棋局回顾再次游玩的偏好。",
+              "interpretation_boundary": "回想实际联机过的棋盘，不要求另一平台或额外内容。"
+            }
+          ]
+        }
+      ],
+      "version": "0.5.0+3962aa1fadc8"
+    },
+    {
+      "id": "lostjudgmentpc269",
+      "title": "审判之逝：湮灭的记忆",
+      "game_ids": [
+        "steam-2058190"
+      ],
+      "scope": "Steam PC《审判之逝：湮灭的记忆》本体 · 八神与青春群像剧",
+      "author_review": "source_checked_and_editorially_revised",
+      "player_trial": "not_performed",
+      "status": "released_exploratory",
+      "editorial_notes": [
+        "章节按存档已开启的社团与城市功能作答。",
+        "只用 PC 本体八神视角和游戏内侧写，独立海藤篇另计。"
+      ],
+      "modes": [
+        {
+          "id": "default",
+          "label": "Steam PC《审判之逝：湮灭的记忆》本体 · 八神与青春群像剧",
+          "initial_variants": {}
+        }
+      ],
+      "slots": [
+        {
+          "id": "LOSTJUDGMENTPC26901",
+          "number": 1,
+          "variants": [
+            {
+              "text": "天泽让八神帮悬研社查“教授”的传闻，热舞社刚能参加。你先去哪儿？",
+              "scene": "放学后去哪个社团",
+              "question_type": "situational_action",
+              "source_ids": [
+                "LJ_SCHOOL",
+                "LJ_PLAY"
+              ],
+              "modes": [],
+              "options": [
+                {
+                  "id": "A",
+                  "label": "去热舞社，先和成员面对面认识",
+                  "signal": "role_player"
+                },
+                {
+                  "id": "B",
+                  "label": "再找天泽聊一会儿，把她知道的事听完",
+                  "signal": "puzzle_breaker"
+                }
+              ],
+              "design_purpose": "比较先跟人物、试新玩法或在已经熟悉的活动再练一次。",
+              "interpretation_boundary": "只解释这次情境的偏好；不由效率、胜负或未体验推断能力与现实人格。",
+              "id": "LOSTJUDGMENTPC26901.V1"
+            },
+            {
+              "text": "在诚棱高中，热舞社还可以练一遍，机器人社也刚开。今天只留一会儿，你去哪？",
+              "scene": "放学后去哪个社团的另一情境",
+              "question_type": "situational_action",
+              "source_ids": [
+                "LJ_SCHOOL",
+                "LJ_PLAY"
+              ],
+              "modes": [],
+              "options": [
+                {
+                  "id": "A",
+                  "label": "再练一首曲子，想让这回跟得更稳",
+                  "signal": "practice_seeker"
+                },
+                {
+                  "id": "B",
+                  "label": "先进机器人社，看看新的比赛怎么玩",
+                  "signal": "wanderer"
+                }
+              ],
+              "design_purpose": "比较先跟人物、试新玩法或在已经熟悉的活动再练一次。",
+              "interpretation_boundary": "只解释这次情境的偏好；不由效率、胜负或未体验推断能力与现实人格。",
+              "id": "LOSTJUDGMENTPC26901.ALT1"
+            },
+            {
+              "text": "回到悬研社，已经办过几个社团的事，墙上也添了材料。你先做什么？",
+              "scene": "放学后去哪个社团的第三个场景",
+              "question_type": "situational_action",
+              "source_ids": [
+                "LJ_SCHOOL",
+                "LJ_PLAY"
+              ],
+              "modes": [],
+              "options": [
+                {
+                  "id": "A",
+                  "label": "把新增的线索和旧照片对一遍",
+                  "signal": "puzzle_breaker"
+                },
+                {
+                  "id": "B",
+                  "label": "先挑一个还没走完的社团故事接着玩",
+                  "signal": "story_keeper"
+                }
+              ],
+              "design_purpose": "比较先跟人物、试新玩法或在已经熟悉的活动再练一次。",
+              "interpretation_boundary": "只解释这次情境的偏好；不由效率、胜负或未体验推断能力与现实人格。",
+              "id": "LOSTJUDGMENTPC26901.ALT2"
+            }
+          ]
+        },
+        {
+          "id": "LOSTJUDGMENTPC26902",
+          "number": 2,
+          "variants": [
+            {
+              "text": "热舞社上一曲还有几个节拍没跟上，列表也有新曲。练习时间只够一首，你选哪首？",
+              "scene": "热舞社练哪一曲",
+              "question_type": "situational_action",
+              "source_ids": [
+                "LJ_PLAY",
+                "LJ_WEST"
+              ],
+              "modes": [],
+              "options": [
+                {
+                  "id": "A",
+                  "label": "开新曲，先感受它的节奏",
+                  "signal": "wanderer"
+                },
+                {
+                  "id": "B",
+                  "label": "练刚才那首，把老掉的节拍接顺",
+                  "signal": "practice_seeker"
+                }
+              ],
+              "design_purpose": "从舞蹈练习、界面曲目和社团人物中观察优先项。",
+              "interpretation_boundary": "只解释这次情境的偏好；不由效率、胜负或未体验推断能力与现实人格。",
+              "id": "LOSTJUDGMENTPC26902.V1"
+            },
+            {
+              "text": "热舞社练了一阵，滨北公园又开了法月的对话。你先继续练，还是出门找她？",
+              "scene": "热舞社练哪一曲的另一情境",
+              "question_type": "situational_action",
+              "source_ids": [
+                "LJ_PLAY"
+              ],
+              "modes": [],
+              "options": [
+                {
+                  "id": "A",
+                  "label": "去和法月说话，想看看她这次怎么想",
+                  "signal": "role_player"
+                },
+                {
+                  "id": "B",
+                  "label": "先把这首练顺，晚点再过去",
+                  "signal": "practice_seeker"
+                }
+              ],
+              "design_purpose": "从舞蹈练习、界面曲目和社团人物中观察优先项。",
+              "interpretation_boundary": "只解释这次情境的偏好；不由效率、胜负或未体验推断能力与现实人格。",
+              "id": "LOSTJUDGMENTPC26902.ALT1"
+            },
+            {
+              "text": "热舞社刚有新舞蹈技能可以选，旧的也能留着。下一场练习你先用哪套？",
+              "scene": "热舞社练哪一曲的第三个场景",
+              "question_type": "situational_action",
+              "source_ids": [
+                "LJ_WEST",
+                "LJ_PLAY"
+              ],
+              "modes": [],
+              "options": [
+                {
+                  "id": "A",
+                  "label": "留着已经用熟的，专心跟这首歌",
+                  "signal": "practice_seeker"
+                },
+                {
+                  "id": "B",
+                  "label": "用新技能看效果",
+                  "signal": "play_inventor"
+                }
+              ],
+              "design_purpose": "从舞蹈练习、界面曲目和社团人物中观察优先项。",
+              "interpretation_boundary": "只解释这次情境的偏好；不由效率、胜负或未体验推断能力与现实人格。",
+              "id": "LOSTJUDGMENTPC26902.ALT2"
+            }
+          ]
+        },
+        {
+          "id": "LOSTJUDGMENTPC26903",
+          "number": 3,
+          "variants": [
+            {
+              "text": "机器人社刚拿到新零件，下一场练习已开放。你先装新零件，还是跑一盘熟配置？",
+              "scene": "机器人社的下一局",
+              "question_type": "situational_action",
+              "source_ids": [
+                "LJ_PLAY",
+                "LJ_ROBOT"
+              ],
+              "modes": [],
+              "options": [
+                {
+                  "id": "A",
+                  "label": "先装新零件，去看这盘区别在哪儿",
+                  "signal": "build_alchemist"
+                },
+                {
+                  "id": "B",
+                  "label": "先跑熟配置，把上次没做成的事再试一次",
+                  "signal": "practice_seeker"
+                }
+              ],
+              "design_purpose": "区分到游戏内试手感、调整零件或先读比赛局面。",
+              "interpretation_boundary": "只解释这次情境的偏好；不由效率、胜负或未体验推断能力与现实人格。",
+              "id": "LOSTJUDGMENTPC26903.V1"
+            },
+            {
+              "text": "练习赛里还有几块可以往棋盘摆。你会先看看空位，还是按刚才想好的地方放？",
+              "scene": "机器人社的下一局的另一情境",
+              "question_type": "situational_action",
+              "source_ids": [
+                "LJ_WEST",
+                "LJ_ROBOT"
+              ],
+              "modes": [],
+              "options": [
+                {
+                  "id": "A",
+                  "label": "先看几处还能接起来的格子",
+                  "signal": "puzzle_breaker"
+                },
+                {
+                  "id": "B",
+                  "label": "趁一眼认得这块，先接到刚想好的位置",
+                  "signal": "quest_board"
+                }
+              ],
+              "design_purpose": "区分到游戏内试手感、调整零件或先读比赛局面。",
+              "interpretation_boundary": "只解释这次情境的偏好；不由效率、胜负或未体验推断能力与现实人格。",
+              "id": "LOSTJUDGMENTPC26903.ALT1"
+            },
+            {
+              "text": "机器人社刚输了一场，还能再练。你会原配置重开，还是回部室先换零件？",
+              "scene": "机器人社的下一局的第三个场景",
+              "question_type": "situational_action",
+              "source_ids": [
+                "LJ_PLAY",
+                "LJ_ROBOT"
+              ],
+              "modes": [],
+              "options": [
+                {
+                  "id": "A",
+                  "label": "原样重来，看看哪一步能做得更好",
+                  "signal": "practice_seeker"
+                },
+                {
+                  "id": "B",
+                  "label": "先回部室换个零件，看这局会变在哪儿",
+                  "signal": "build_alchemist"
+                }
+              ],
+              "design_purpose": "区分到游戏内试手感、调整零件或先读比赛局面。",
+              "interpretation_boundary": "只解释这次情境的偏好；不由效率、胜负或未体验推断能力与现实人格。",
+              "id": "LOSTJUDGMENTPC26903.ALT2"
+            }
+          ]
+        },
+        {
+          "id": "LOSTJUDGMENTPC26904",
+          "number": 4,
+          "variants": [
+            {
+              "text": "滑板社团刚见过敷岛，异人町的滑板场能去了。你先留在场里，还是回街上滑一段？",
+              "scene": "异人町的滑板",
+              "question_type": "situational_action",
+              "source_ids": [
+                "LJ_MAP",
+                "LJ_SKATE"
+              ],
+              "modes": [],
+              "options": [
+                {
+                  "id": "A",
+                  "label": "先回异人町街上滑，顺路认识附近的地方",
+                  "signal": "wanderer"
+                },
+                {
+                  "id": "B",
+                  "label": "进场开一局，想看看这块场地怎么连",
+                  "signal": "practice_seeker"
+                }
+              ],
+              "design_purpose": "区分街区旅行、追游戏内收集和练场地。",
+              "interpretation_boundary": "只解释这次情境的偏好；不由效率、胜负或未体验推断能力与现实人格。",
+              "id": "LOSTJUDGMENTPC26904.V1"
+            },
+            {
+              "text": "滑板场的挑战还差一点。今天只想试一趟，你会续打刚才那关，还是换新场地？",
+              "scene": "异人町的滑板的另一情境",
+              "question_type": "situational_action",
+              "source_ids": [
+                "LJ_MAP",
+                "LJ_SKATE"
+              ],
+              "modes": [],
+              "options": [
+                {
+                  "id": "A",
+                  "label": "换个能选的场地，看看还没滑过的地方",
+                  "signal": "wanderer"
+                },
+                {
+                  "id": "B",
+                  "label": "续刚才那关，想把差的那截补上",
+                  "signal": "practice_seeker"
+                }
+              ],
+              "design_purpose": "区分街区旅行、追游戏内收集和练场地。",
+              "interpretation_boundary": "只解释这次情境的偏好；不由效率、胜负或未体验推断能力与现实人格。",
+              "id": "LOSTJUDGMENTPC26904.ALT1"
+            },
+            {
+              "text": "异人町猎犬那边能再比一次，商店里也有可以换的板。现在先忙哪件事？",
+              "scene": "异人町的滑板的第三个场景",
+              "question_type": "situational_action",
+              "source_ids": [
+                "LJ_PLAY",
+                "LJ_SKATE"
+              ],
+              "modes": [],
+              "options": [
+                {
+                  "id": "A",
+                  "label": "先回滑板场，再跑一盘现在这块板",
+                  "signal": "practice_seeker"
+                },
+                {
+                  "id": "B",
+                  "label": "先去商店看看有哪些板面",
+                  "signal": "collector"
+                }
+              ],
+              "design_purpose": "区分街区旅行、追游戏内收集和练场地。",
+              "interpretation_boundary": "只解释这次情境的偏好；不由效率、胜负或未体验推断能力与现实人格。",
+              "id": "LOSTJUDGMENTPC26904.ALT2"
+            }
+          ]
+        },
+        {
+          "id": "LOSTJUDGMENTPC26905",
+          "number": 5,
+          "variants": [
+            {
+              "text": "回到八神侦探事务所，Master System 在手边。你想开一局旧游戏，还是出门走走？",
+              "scene": "案子外的十分钟",
+              "question_type": "situational_action",
+              "source_ids": [
+                "LJ_MAP",
+                "LJ_WEST"
+              ],
+              "modes": [],
+              "options": [
+                {
+                  "id": "A",
+                  "label": "开旧机，先试一个以前没玩过的游戏",
+                  "signal": "collector"
+                },
+                {
+                  "id": "B",
+                  "label": "去神室町街上走一段，想看看现在的街",
+                  "signal": "wanderer"
+                }
+              ],
+              "design_purpose": "比较收藏、看街区或花时间在另一种活动。",
+              "interpretation_boundary": "只解释这次情境的偏好；不由效率、胜负或未体验推断能力与现实人格。",
+              "id": "LOSTJUDGMENTPC26905.V1"
+            },
+            {
+              "text": "神内站附近有空，你能去无人机大赛柜台，也能去中华街。你把这段时间留给哪里？",
+              "scene": "案子外的十分钟的另一情境",
+              "question_type": "situational_action",
+              "source_ids": [
+                "LJ_MAP"
+              ],
+              "modes": [],
+              "options": [
+                {
+                  "id": "A",
+                  "label": "去柜台看看下一场是哪条赛道",
+                  "signal": "quest_board"
+                },
+                {
+                  "id": "B",
+                  "label": "去中华街逛，今天想留意那一带的街景",
+                  "signal": "style_director"
+                }
+              ],
+              "design_purpose": "比较收藏、看街区或花时间在另一种活动。",
+              "interpretation_boundary": "只解释这次情境的偏好；不由效率、胜负或未体验推断能力与现实人格。",
+              "id": "LOSTJUDGMENTPC26905.ALT1"
+            },
+            {
+              "text": "走到横滨九十九课附近，手里还有支线可跑。你会先回事务所看委托，还是继续在港边走？",
+              "scene": "案子外的十分钟的第三个场景",
+              "question_type": "situational_action",
+              "source_ids": [
+                "LJ_MAP"
+              ],
+              "modes": [],
+              "options": [
+                {
+                  "id": "A",
+                  "label": "回事务所看看眼下有没有能接着做的案子",
+                  "signal": "story_keeper"
+                },
+                {
+                  "id": "B",
+                  "label": "沿海湾多走一段，再回来找人",
+                  "signal": "wanderer"
+                }
+              ],
+              "design_purpose": "比较收藏、看街区或花时间在另一种活动。",
+              "interpretation_boundary": "只解释这次情境的偏好；不由效率、胜负或未体验推断能力与现实人格。",
+              "id": "LOSTJUDGMENTPC26905.ALT2"
+            }
+          ]
+        },
+        {
+          "id": "LOSTJUDGMENTPC26906",
+          "number": 6,
+          "variants": [
+            {
+              "text": "阿柴乱步刚能跟八神出门，异人町还有原来想做的任务。你会先带它逛一圈吗？",
+              "scene": "和乱步出门",
+              "question_type": "situational_action",
+              "source_ids": [
+                "LJ_DOG",
+                "LJ_PLAY"
+              ],
+              "modes": [],
+              "options": [
+                {
+                  "id": "A",
+                  "label": "先做原来的任务，有空再叫它出来",
+                  "signal": "quest_board"
+                },
+                {
+                  "id": "B",
+                  "label": "带它走一圈，想看看它会在哪儿停下",
+                  "signal": "wanderer"
+                }
+              ],
+              "design_purpose": "比较在冒险里走已开的故事、留意虚构支线或陪角色。",
+              "interpretation_boundary": "只解释这次情境的偏好；不由效率、胜负或未体验推断能力与现实人格。",
+              "id": "LOSTJUDGMENTPC26906.V1"
+            },
+            {
+              "text": "悬研社照片已经对过，接下来的游戏提示叫你去找乱步。你先出门，还是再核对一遍？",
+              "scene": "和乱步出门的另一情境",
+              "question_type": "situational_action",
+              "source_ids": [
+                "LJ_DOG",
+                "LJ_PLAY"
+              ],
+              "modes": [],
+              "options": [
+                {
+                  "id": "A",
+                  "label": "再看照片，想先搞清社团的线怎么接上",
+                  "signal": "puzzle_breaker"
+                },
+                {
+                  "id": "B",
+                  "label": "现在就去找乱步，看它下一步带去哪",
+                  "signal": "story_keeper"
+                }
+              ],
+              "design_purpose": "比较在冒险里走已开的故事、留意虚构支线或陪角色。",
+              "interpretation_boundary": "只解释这次情境的偏好；不由效率、胜负或未体验推断能力与现实人格。",
+              "id": "LOSTJUDGMENTPC26906.ALT1"
+            },
+            {
+              "text": "带乱步在神内一带走时，游戏里的支线提示已经出现。你先把事情接起来，还是逛完这一段？",
+              "scene": "和乱步出门的第三个场景",
+              "question_type": "situational_action",
+              "source_ids": [
+                "LJ_DOG",
+                "LJ_MAP"
+              ],
+              "modes": [],
+              "options": [
+                {
+                  "id": "A",
+                  "label": "先继续散步，之后再回来做",
+                  "signal": "cozy_resident"
+                },
+                {
+                  "id": "B",
+                  "label": "先接上支线，来都来了",
+                  "signal": "quest_board"
+                }
+              ],
+              "design_purpose": "比较在冒险里走已开的故事、留意虚构支线或陪角色。",
+              "interpretation_boundary": "只解释这次情境的偏好；不由效率、胜负或未体验推断能力与现实人格。",
+              "id": "LOSTJUDGMENTPC26906.ALT2"
+            }
+          ]
+        },
+        {
+          "id": "LOSTJUDGMENTPC26907",
+          "number": 7,
+          "variants": [
+            {
+              "text": "无人机就在实验室，赛道柜台那边也能报名。你会先看配件，还是用现在的机体试一圈？",
+              "scene": "横滨娱乐设施",
+              "question_type": "situational_action",
+              "source_ids": [
+                "LJ_MAP",
+                "LJ_WEST"
+              ],
+              "modes": [],
+              "options": [
+                {
+                  "id": "A",
+                  "label": "先回实验室翻配件栏",
+                  "signal": "build_alchemist"
+                },
+                {
+                  "id": "B",
+                  "label": "先报名，用现有的配置体会这条赛道",
+                  "signal": "feedback_engine"
+                }
+              ],
+              "design_purpose": "从游戏内店铺切换看关注玩法、收藏和新体验。",
+              "interpretation_boundary": "只解释这次情境的偏好；不由效率、胜负或未体验推断能力与现实人格。",
+              "id": "LOSTJUDGMENTPC26907.V1"
+            },
+            {
+              "text": "Club SEGA 已经玩过几盘《SONIC THE FIGHTERS》，事务所里还有刚看到的旧游戏。你下一局开哪个？",
+              "scene": "横滨娱乐设施的另一情境",
+              "question_type": "situational_action",
+              "source_ids": [
+                "LJ_MAP"
+              ],
+              "modes": [],
+              "options": [
+                {
+                  "id": "A",
+                  "label": "回街机厅，再玩一次熟悉的",
+                  "signal": "cozy_resident"
+                },
+                {
+                  "id": "B",
+                  "label": "回去开旧主机，尝一款没见过的",
+                  "signal": "wanderer"
+                }
+              ],
+              "design_purpose": "从游戏内店铺切换看关注玩法、收藏和新体验。",
+              "interpretation_boundary": "只解释这次情境的偏好；不由效率、胜负或未体验推断能力与现实人格。",
+              "id": "LOSTJUDGMENTPC26907.ALT1"
+            },
+            {
+              "text": "在异人町，地图上滑板场和无人机比赛都已经开了。八神今天能畅玩一项，你选哪边？",
+              "scene": "横滨娱乐设施的第三个场景",
+              "question_type": "situational_action",
+              "source_ids": [
+                "LJ_MAP",
+                "LJ_WEST"
+              ],
+              "modes": [],
+              "options": [
+                {
+                  "id": "A",
+                  "label": "去滑板场，想把上次看见的一段接起来",
+                  "signal": "play_inventor"
+                },
+                {
+                  "id": "B",
+                  "label": "去玩无人机比赛，想熟悉一条新赛道",
+                  "signal": "practice_seeker"
+                }
+              ],
+              "design_purpose": "从游戏内店铺切换看关注玩法、收藏和新体验。",
+              "interpretation_boundary": "只解释这次情境的偏好；不由效率、胜负或未体验推断能力与现实人格。",
+              "id": "LOSTJUDGMENTPC26907.ALT2"
+            }
+          ]
+        },
+        {
+          "id": "LOSTJUDGMENTPC26908",
+          "number": 8,
+          "variants": [
+            {
+              "text": "悬研社墙上摆着几张社团照片，八神刚打完一条故事。你先看刚拿到的证物，还是先看旧照片？",
+              "scene": "线索挂回墙上",
+              "question_type": "situational_action",
+              "source_ids": [
+                "LJ_PLAY"
+              ],
+              "modes": [],
+              "options": [
+                {
+                  "id": "A",
+                  "label": "先过一遍那些旧照片，看新线索该放在哪儿",
+                  "signal": "puzzle_breaker"
+                },
+                {
+                  "id": "B",
+                  "label": "先把新的证物读完",
+                  "signal": "quest_board"
+                }
+              ],
+              "design_purpose": "看把证据串起来、听社员讲完或继续进度哪项优先。",
+              "interpretation_boundary": "只解释这次情境的偏好；不由效率、胜负或未体验推断能力与现实人格。",
+              "id": "LOSTJUDGMENTPC26908.V1"
+            },
+            {
+              "text": "八神当上悬研社顾问后，天泽的进展能继续，也能去热舞社再听成员说话。你先去哪？",
+              "scene": "线索挂回墙上的另一情境",
+              "question_type": "situational_action",
+              "source_ids": [
+                "LJ_SCHOOL",
+                "LJ_PLAY"
+              ],
+              "modes": [],
+              "options": [
+                {
+                  "id": "A",
+                  "label": "去热舞社听听成员自己的说法",
+                  "signal": "role_player"
+                },
+                {
+                  "id": "B",
+                  "label": "跟着天泽把调查进一段",
+                  "signal": "story_keeper"
+                }
+              ],
+              "design_purpose": "看把证据串起来、听社员讲完或继续进度哪项优先。",
+              "interpretation_boundary": "只解释这次情境的偏好；不由效率、胜负或未体验推断能力与现实人格。",
+              "id": "LOSTJUDGMENTPC26908.ALT1"
+            },
+            {
+              "text": "游戏叫你在悬研社给相片配证据。有一张已经认得，有一张没想通。你先点哪张？",
+              "scene": "线索挂回墙上的第三个场景",
+              "question_type": "situational_action",
+              "source_ids": [
+                "LJ_PLAY"
+              ],
+              "modes": [],
+              "options": [
+                {
+                  "id": "A",
+                  "label": "先翻手头材料，想通剩下的那张",
+                  "signal": "puzzle_breaker"
+                },
+                {
+                  "id": "B",
+                  "label": "先配自己已经能认出来的那张",
+                  "signal": "quest_board"
+                }
+              ],
+              "design_purpose": "看把证据串起来、听社员讲完或继续进度哪项优先。",
+              "interpretation_boundary": "只解释这次情境的偏好；不由效率、胜负或未体验推断能力与现实人格。",
+              "id": "LOSTJUDGMENTPC26908.ALT2"
+            }
+          ]
+        },
+        {
+          "id": "LOSTJUDGMENTPC26909",
+          "number": 9,
+          "variants": [
+            {
+              "text": "第一次见天泽，她不信八神能当顾问。回想这里，你更愿重看她出题，还是两人真正开始合作？",
+              "scene": "最想再听谁说话",
+              "question_type": "experience_reflection",
+              "source_ids": [
+                "LJ_SCHOOL",
+                "LJ_PLAY"
+              ],
+              "modes": [],
+              "options": [
+                {
+                  "id": "A",
+                  "label": "再看她怎么问，感觉她看人很认真",
+                  "signal": "puzzle_breaker"
+                },
+                {
+                  "id": "B",
+                  "label": "再看两人开始能把各自查到的事合起来",
+                  "signal": "role_player"
+                }
+              ],
+              "design_purpose": "回顾成员声音、关系变化与社团故事收束。",
+              "interpretation_boundary": "只解释这次情境的偏好；不由效率、胜负或未体验推断能力与现实人格。",
+              "id": "LOSTJUDGMENTPC26909.V1"
+            },
+            {
+              "text": "热舞社的比赛和法月私下的对话都看过了。你最想重新看哪一段？",
+              "scene": "最想再听谁说话的另一情境",
+              "question_type": "experience_reflection",
+              "source_ids": [
+                "LJ_PLAY"
+              ],
+              "modes": [],
+              "options": [
+                {
+                  "id": "A",
+                  "label": "正式比赛的演出",
+                  "signal": "style_director"
+                },
+                {
+                  "id": "B",
+                  "label": "滨北公园里，两人终于能好好说话的时候",
+                  "signal": "role_player"
+                }
+              ],
+              "design_purpose": "回顾成员声音、关系变化与社团故事收束。",
+              "interpretation_boundary": "只解释这次情境的偏好；不由效率、胜负或未体验推断能力与现实人格。",
+              "id": "LOSTJUDGMENTPC26909.ALT1"
+            },
+            {
+              "text": "想起异人町猎犬，你更愿意回看敷岛聊起这群人的时候，还是刚进滑板场的那段？",
+              "scene": "最想再听谁说话的第三个场景",
+              "question_type": "experience_reflection",
+              "source_ids": [
+                "LJ_SKATE",
+                "LJ_PLAY"
+              ],
+              "modes": [],
+              "options": [
+                {
+                  "id": "A",
+                  "label": "听敷岛讲社团里的人",
+                  "signal": "role_player"
+                },
+                {
+                  "id": "B",
+                  "label": "看第一次滑进场里时，周围到处是能走的新线",
+                  "signal": "wanderer"
+                }
+              ],
+              "design_purpose": "回顾成员声音、关系变化与社团故事收束。",
+              "interpretation_boundary": "只解释这次情境的偏好；不由效率、胜负或未体验推断能力与现实人格。",
+              "id": "LOSTJUDGMENTPC26909.ALT2"
+            }
+          ]
+        },
+        {
+          "id": "LOSTJUDGMENTPC26910",
+          "number": 10,
+          "variants": [
+            {
+              "text": "八神从神室町走到伊势佐木异人町。回想两边，你更想重回哪一个地方？",
+              "scene": "这两座城哪里不同",
+              "question_type": "experience_reflection",
+              "source_ids": [
+                "LJ_MAP"
+              ],
+              "modes": [],
+              "options": [
+                {
+                  "id": "A",
+                  "label": "沿横滨海湾多走一段，想再看看那里的颜色",
+                  "signal": "style_director"
+                },
+                {
+                  "id": "B",
+                  "label": "去神室町事务所，见见认识的人",
+                  "signal": "role_player"
+                }
+              ],
+              "design_purpose": "回顾场景氛围与游玩意义。",
+              "interpretation_boundary": "只解释这次情境的偏好；不由效率、胜负或未体验推断能力与现实人格。",
+              "id": "LOSTJUDGMENTPC26910.V1"
+            },
+            {
+              "text": "走过神内站，也逛过中华街。哪一段更让你想慢慢走回来？",
+              "scene": "这两座城哪里不同的另一情境",
+              "question_type": "experience_reflection",
+              "source_ids": [
+                "LJ_MAP"
+              ],
+              "modes": [],
+              "options": [
+                {
+                  "id": "A",
+                  "label": "中华街，想沿街多看两眼招牌和街面",
+                  "signal": "style_director"
+                },
+                {
+                  "id": "B",
+                  "label": "神内站附近，想看以前忙着赶路时没看清的店",
+                  "signal": "wanderer"
+                }
+              ],
+              "design_purpose": "回顾场景氛围与游玩意义。",
+              "interpretation_boundary": "只解释这次情境的偏好；不由效率、胜负或未体验推断能力与现实人格。",
+              "id": "LOSTJUDGMENTPC26910.ALT1"
+            },
+            {
+              "text": "一次是和乱步一起穿过横滨，一次是自己在街上滑。你最想重温哪种走法？",
+              "scene": "这两座城哪里不同的第三个场景",
+              "question_type": "experience_reflection",
+              "source_ids": [
+                "LJ_DOG",
+                "LJ_MAP",
+                "LJ_SKATE"
+              ],
+              "modes": [],
+              "options": [
+                {
+                  "id": "A",
+                  "label": "独自滑一遍，让相同的街变成另一条路",
+                  "signal": "play_inventor"
+                },
+                {
+                  "id": "B",
+                  "label": "跟着乱步，看看它什么时候会停",
+                  "signal": "role_player"
+                }
+              ],
+              "design_purpose": "回顾场景氛围与游玩意义。",
+              "interpretation_boundary": "只解释这次情境的偏好；不由效率、胜负或未体验推断能力与现实人格。",
+              "id": "LOSTJUDGMENTPC26910.ALT2"
+            }
+          ]
+        },
+        {
+          "id": "LOSTJUDGMENTPC26911",
+          "number": 11,
+          "variants": [
+            {
+              "text": "机器人社终于赢过一场。回想这回，你更记得改零件那步，还是最后拼出的棋盘？",
+              "scene": "活动已经会玩了",
+              "question_type": "experience_reflection",
+              "source_ids": [
+                "LJ_ROBOT",
+                "LJ_PLAY"
+              ],
+              "modes": [],
+              "options": [
+                {
+                  "id": "A",
+                  "label": "改完零件，第一次发现它和旧配置手感不同",
+                  "signal": "build_alchemist"
+                },
+                {
+                  "id": "B",
+                  "label": "拼好最后几格，看到棋盘整个连起来",
+                  "signal": "puzzle_breaker"
+                }
+              ],
+              "design_purpose": "识别掌握、调整与另找乐趣的回顾偏好。",
+              "interpretation_boundary": "只解释这次情境的偏好；不由效率、胜负或未体验推断能力与现实人格。",
+              "id": "LOSTJUDGMENTPC26911.V1"
+            },
+            {
+              "text": "第一次在热舞社把一整首练顺，你最愿意重看什么？",
+              "scene": "活动已经会玩了的另一情境",
+              "question_type": "experience_reflection",
+              "source_ids": [
+                "LJ_WEST",
+                "LJ_PLAY"
+              ],
+              "modes": [],
+              "options": [
+                {
+                  "id": "A",
+                  "label": "跑练习时终于不再掉那几个节拍",
+                  "signal": "practice_seeker"
+                },
+                {
+                  "id": "B",
+                  "label": "正式演出时大家动作对在一起",
+                  "signal": "style_director"
+                }
+              ],
+              "design_purpose": "识别掌握、调整与另找乐趣的回顾偏好。",
+              "interpretation_boundary": "只解释这次情境的偏好；不由效率、胜负或未体验推断能力与现实人格。",
+              "id": "LOSTJUDGMENTPC26911.ALT1"
+            },
+            {
+              "text": "已经跑过无人机大赛一条赛道。再开这局，你更想继续练，还是回实验室改配置？",
+              "scene": "活动已经会玩了的第三个场景",
+              "question_type": "experience_reflection",
+              "source_ids": [
+                "LJ_MAP",
+                "LJ_WEST"
+              ],
+              "modes": [],
+              "options": [
+                {
+                  "id": "A",
+                  "label": "先再跑几回同一条",
+                  "signal": "practice_seeker"
+                },
+                {
+                  "id": "B",
+                  "label": "换一个现有配件，看看手感会怎么变",
+                  "signal": "build_alchemist"
+                }
+              ],
+              "design_purpose": "识别掌握、调整与另找乐趣的回顾偏好。",
+              "interpretation_boundary": "只解释这次情境的偏好；不由效率、胜负或未体验推断能力与现实人格。",
+              "id": "LOSTJUDGMENTPC26911.ALT2"
+            }
+          ]
+        },
+        {
+          "id": "LOSTJUDGMENTPC26912",
+          "number": 12,
+          "variants": [
+            {
+              "text": "悬研社收齐别的社团照片以后，夜里再来会接到后续。你更想补哪段回忆？",
+              "scene": "留哪条进度到明天",
+              "question_type": "experience_reflection",
+              "source_ids": [
+                "LJ_PLAY"
+              ],
+              "modes": [],
+              "options": [
+                {
+                  "id": "A",
+                  "label": "回悬研社重看几条线一起接上的那晚",
+                  "signal": "puzzle_breaker"
+                },
+                {
+                  "id": "B",
+                  "label": "去补某个社团以前错看的对话",
+                  "signal": "role_player"
+                }
+              ],
+              "design_purpose": "比较填完群像、收藏娱乐和把一块城市玩深。",
+              "interpretation_boundary": "只解释这次情境的偏好；不由效率、胜负或未体验推断能力与现实人格。",
+              "id": "LOSTJUDGMENTPC26912.V1"
+            },
+            {
+              "text": "在事务所已经开过几盘 Master System，另有几款还没试。回去时你想按哪种方式玩？",
+              "scene": "留哪条进度到明天的另一情境",
+              "question_type": "experience_reflection",
+              "source_ids": [
+                "LJ_MAP",
+                "LJ_WEST"
+              ],
+              "modes": [],
+              "options": [
+                {
+                  "id": "A",
+                  "label": "每款挑一小段都试一下，弄清哪款喜欢",
+                  "signal": "collector"
+                },
+                {
+                  "id": "B",
+                  "label": "续一款熟的，慢慢玩到以前没到过的地方",
+                  "signal": "practice_seeker"
+                }
+              ],
+              "design_purpose": "比较填完群像、收藏娱乐和把一块城市玩深。",
+              "interpretation_boundary": "只解释这次情境的偏好；不由效率、胜负或未体验推断能力与现实人格。",
+              "id": "LOSTJUDGMENTPC26912.ALT1"
+            },
+            {
+              "text": "想起逛了很久的异人町，什么时候最让你愿意再回来一次？",
+              "scene": "留哪条进度到明天的第三个场景",
+              "question_type": "experience_reflection",
+              "source_ids": [
+                "LJ_MAP",
+                "LJ_SCHOOL",
+                "LJ_PLAY"
+              ],
+              "modes": [],
+              "options": [
+                {
+                  "id": "A",
+                  "label": "看到悬研社又多了条要回学校聊的人物进展",
+                  "signal": "role_player"
+                },
+                {
+                  "id": "B",
+                  "label": "城里驻足时，想到还有个没去过的娱乐点",
+                  "signal": "wanderer"
+                }
+              ],
+              "design_purpose": "比较填完群像、收藏娱乐和把一块城市玩深。",
+              "interpretation_boundary": "只解释这次情境的偏好；不由效率、胜负或未体验推断能力与现实人格。",
+              "id": "LOSTJUDGMENTPC26912.ALT2"
+            }
+          ]
+        }
+      ],
+      "version": "0.5.0+87daec18a586"
+    }
+  ],
+  "sources": [
+    {
+      "id": "ARMEL_GAME",
+      "title": "League of Geeks · Steam《Armello》本体（App 290340）",
+      "url": "https://store.steampowered.com/app/290340/Armello/?l=schinese",
+      "kind": "official_store",
+      "supports": [
+        "PC 原生简中与繁中、单人与联机",
+        "本体八位英雄，戒指与护符可配",
+        "六角棋盘、昼夜、任务、行动点",
+        "部分卡允许非本人回合使用",
+        "英雄熟练度与动画卡面"
+      ],
+      "limits": "只用 Steam 版游戏规则、已可用的本体英雄和普通模式。",
+      "checked_at": "2026-12-01"
+    },
+    {
+      "id": "ARMEL_WORLD",
+      "title": "League of Geeks · Armello 世界和棋盘",
+      "url": "https://armello.com/",
+      "kind": "official_support",
+      "supports": [
+        "幻想动物王国、动态任务路线、动画角色和卡面",
+        "六角棋盘与昼夜表现"
+      ],
+      "limits": "只核实游戏主题和画面。",
+      "checked_at": "2026-12-01"
+    },
+    {
+      "id": "ARMEL_CLANS",
+      "title": "League of Geeks · 开发者博客介绍四个起始氏族",
+      "url": "https://leagueofgeeks.com/blog/#:~:text=four%20animal%20clans",
+      "kind": "official_support",
+      "supports": [
+        "鼠、兔、熊、狼四个本体氏族",
+        "地形包含森林、山脉、沼泽和地牢"
+      ],
+      "limits": "以现行 Steam 版中的本体氏族为准。",
+      "checked_at": "2026-12-01"
+    },
+    {
+      "id": "ARMEL_HEROES",
+      "title": "Armello Steam 玩法记录 · 本体英雄能力",
+      "url": "https://steamcommunity.com/sharedfiles/filedetails/?id=2980622900#:~:text=Barnaby%3A%20Screwloose",
+      "kind": "firsthand_gameplay",
+      "supports": [
+        "兔族的 Amber 和 Barnaby、熊族的 Sana、狼族的 Thane 和 River、鼠族的 Zosha",
+        "Barnaby 换装备可收回原卡"
+      ],
+      "limits": "玩家实测作为现版交叉参考。具体装备替换仍以英雄自己的能力说明为准。",
+      "checked_at": "2026-12-01"
+    },
+    {
+      "id": "ARMEL_BARNABY",
+      "title": "Steam 商店所链接的游戏手册 · Barnaby",
+      "url": "https://wiki.armello.com/index.php/Barnaby",
+      "kind": "official_support",
+      "supports": [
+        "Barnaby 用新装备盖过已有装备时，旧卡回手"
+      ],
+      "limits": "只涉及可装备的虚构卡片；题目按实际装备面板条件作答。",
+      "checked_at": "2026-12-01"
+    },
+    {
+      "id": "ARMEL_RINGS",
+      "title": "Steam 商店所链接的游戏手册 · 印戒",
+      "url": "https://wiki.armello.com/index.php/Rings",
+      "kind": "official_support",
+      "supports": [
+        "开局选氏族戒指",
+        "英雄可配本族戒指"
+      ],
+      "limits": "只比较开局可用项，不沿用历史的解锁次数。",
+      "checked_at": "2026-12-01"
+    },
+    {
+      "id": "ARMEL_AMULETS",
+      "title": "Steam 商店所链接的游戏手册 · 基础护符",
+      "url": "https://wiki.armello.com/index.php/Amulets",
+      "kind": "official_support",
+      "supports": [
+        "Think 提升才智，Feel 提升精神，Soak 提升体魄"
+      ],
+      "limits": "只用和现版实玩资料一致的三个基础效果。",
+      "checked_at": "2026-12-01"
+    },
+    {
+      "id": "ARMEL_STATS",
+      "title": "Steam 商店所链接的游戏手册 · 英雄属性",
+      "url": "https://wiki.armello.com/index.php/Stats",
+      "kind": "official_support",
+      "supports": [
+        "才智决定回合补牌补到几张",
+        "精神影响法力值和施法距离",
+        "装备与随从分别有持续效果"
+      ],
+      "limits": "只用面板可核对的属性；不采用任务判定的概率公式。",
+      "checked_at": "2026-12-01"
+    },
+    {
+      "id": "ARMEL_HASTE",
+      "title": "Steam 商店所链接的游戏手册 · Haste",
+      "url": "https://wiki.armello.com/index.php/Haste",
+      "kind": "official_support",
+      "supports": [
+        "Haste 可以施用于英雄，增加之后回合的行动点"
+      ],
+      "limits": "只问卡片在当前局允许的使用时机，不引用旧版数值。",
+      "checked_at": "2026-12-01"
+    },
+    {
+      "id": "ARMEL_AP",
+      "title": "Steam 商店所链接的游戏手册 · 行动点",
+      "url": "https://wiki.armello.com/index.php/Action_Points",
+      "kind": "official_support",
+      "supports": [
+        "走相邻格消耗行动点",
+        "普通山格多用一点",
+        "狼族 Celestite 与 Winged Boots 取消进山的额外花费",
+        "进入王宫区域会耗去剩余行动点"
+      ],
+      "limits": "题面注明当前行动点及装备状态，采用仍与 PC 现版一致的格子规则。",
+      "checked_at": "2026-12-01"
+    },
+    {
+      "id": "ARMEL_STONE",
+      "title": "Steam 商店所链接的游戏手册 · 石阵",
+      "url": "https://wiki.armello.com/index.php/Stone_Circles",
+      "kind": "official_support",
+      "supports": [
+        "普通受伤英雄走进石阵可回复",
+        "石阵可能出现可见灵石",
+        "Bane 不会进入石阵"
+      ],
+      "limits": "只使用棋盘上已经出现的标记，回复题要求本局角色未受腐化。",
+      "checked_at": "2026-12-01"
+    },
+    {
+      "id": "ARMEL_PUZZLE",
+      "title": "Armello Steam 玩法记录 · 地形、险境与终局",
+      "url": "https://steamcommunity.com/sharedfiles/filedetails/?id=2980622900#:~:text=Land%20Tiles",
+      "kind": "firsthand_gameplay",
+      "supports": [
+        "地牢入格触发探索",
+        "地图危险格可预览或绕开",
+        "王宫地块",
+        "四颗灵石是灵石胜利的条件之一"
+      ],
+      "limits": "保留能在 PC UI 上直接核对的事实。走格取舍只涉及棋盘。",
+      "checked_at": "2026-12-01"
+    },
+    {
+      "id": "ARMEL_PRESTIGE",
+      "title": "Steam 商店所链接的游戏手册 · 声望",
+      "url": "https://wiki.armello.com/index.php/Prestige",
+      "kind": "official_support",
+      "supports": [
+        "完成任务可获声望",
+        "晨间声望领袖可选两道诏令之一",
+        "声望结算有特定终局前提"
+      ],
+      "limits": "不承诺暂时领先就会赢，不写涉及虚构冲突以外的手法。",
+      "checked_at": "2026-12-01"
+    },
+    {
+      "id": "ARMEL_PATCH",
+      "title": "League of Geeks · v2.0.2 游戏手册、卡组与护符更新",
+      "url": "https://steamcommunity.com/games/290340/announcements/detail/1606011765126234719",
+      "kind": "official_patch",
+      "supports": [
+        "道具、法术、诡计三类牌堆",
+        "基础属性护符开局可选",
+        "游戏指南有氏族与英雄熟练度页"
+      ],
+      "limits": "只用界面和类别，不采用公告的历史数值或旧牌平衡。",
+      "checked_at": "2026-12-01"
+    },
+    {
+      "id": "ARMEL_GALLERY",
+      "title": "League of Geeks · v2.2p1 卡片图鉴和单人继续",
+      "url": "https://steamcommunity.com/games/290340/announcements/detail/3137318082754806160",
+      "kind": "official_patch",
+      "supports": [
+        "卡片图鉴",
+        "主菜单单人继续入口",
+        "自订规则菜单"
+      ],
+      "limits": "只使用菜单中已可用的功能与卡面。",
+      "checked_at": "2026-12-01"
+    },
+    {
+      "id": "ARMEL_QUEST",
+      "title": "Armello Steam 实玩速查 · 个人任务",
+      "url": "https://steamcommunity.com/sharedfiles/filedetails/?id=375225543#:~:text=Once%20you%20reach%20a%20quest",
+      "kind": "firsthand_gameplay",
+      "supports": [
+        "有多个可选任务，任务目标标在棋盘",
+        "完成推进属性与声望，可能提供灵石或随从"
+      ],
+      "limits": "只使用现版仍一致的基础任务规则，奖励以实际预览为准。",
+      "checked_at": "2026-12-01"
+    },
+    {
+      "id": "ARMEL_QUEST_PREVIEW",
+      "title": "League of Geeks · v2.1.1p1 任务奖励预览",
+      "url": "https://steamcommunity.com/games/290340/announcements/detail/1591385213101516856",
+      "kind": "official_patch",
+      "supports": [
+        "任务奖励支持预览"
+      ],
+      "limits": "核实可读奖励预览，不引用公告的旧界面缺陷。",
+      "checked_at": "2026-12-01"
+    },
+    {
+      "id": "LJ_PC",
+      "title": "SEGA Steam 简中 PC 本体",
+      "url": "https://store.steampowered.com/app/2058190/?l=schinese",
+      "kind": "official_product",
+      "checked_at": "2026-12-01",
+      "supports": [
+        "审判之逝本体、八神、新社团和地图",
+        "海藤正治的事件簿为另外条目"
+      ],
+      "limits": "不用于证明人格信号；不采用易变价格、伤害或数量。"
+    },
+    {
+      "id": "LJ_SCHOOL",
+      "title": "SEGA 简中青春群像剧",
+      "url": "https://judgment.sega.com/cn/adventure/youth/",
+      "kind": "official_gameplay",
+      "checked_at": "2026-12-01",
+      "supports": [
+        "诚棱高中、悬疑小说研究社、天泽镜子",
+        "热舞、机器人、滑板、电竞等社团"
+      ],
+      "limits": "不用于证明人格信号；不采用易变价格、伤害或数量。"
+    },
+    {
+      "id": "LJ_MAP",
+      "title": "SEGA 简中城市与游玩地点",
+      "url": "https://judgment.sega.com/cn/adventure/",
+      "kind": "official_gameplay",
+      "checked_at": "2026-12-01",
+      "supports": [
+        "神室町、伊势佐木异人町、中華街与海湾",
+        "两间侦探事务所",
+        "无人机实验室、滑板场、Master System"
+      ],
+      "limits": "不用于证明人格信号；不采用易变价格、伤害或数量。"
+    },
+    {
+      "id": "LJ_DOG",
+      "title": "SEGA 简中调查功能",
+      "url": "https://judgment.sega.com/cn/action/",
+      "kind": "official_gameplay",
+      "checked_at": "2026-12-01",
+      "supports": [
+        "侦探狗、搜查模式和游戏内证据"
+      ],
+      "limits": "不用于证明人格信号；不采用易变价格、伤害或数量。"
+    },
+    {
+      "id": "LJ_WEST",
+      "title": "SEGA RGG Studio 英文玩法说明",
+      "url": "https://games.sega.com/lostjudgment/",
+      "kind": "official_gameplay",
+      "checked_at": "2026-12-01",
+      "supports": [
+        "社团舞蹈、机器人比赛、滑板、俱乐部设施和游戏内娱乐"
+      ],
+      "limits": "不用于证明人格信号；不采用易变价格、伤害或数量。"
+    },
+    {
+      "id": "LJ_PLAY",
+      "title": "中文实玩：大部分青春群像剧与悬研社进度",
+      "url": "https://gamegene.cn/wiki/537",
+      "kind": "firsthand_gameplay",
+      "checked_at": "2026-12-01",
+      "supports": [
+        "热舞社曲目与练习、滨北公园的对话",
+        "机器人零件和棋盘",
+        "异人町猎犬",
+        "悬研社照片与阿柴乱步"
+      ],
+      "limits": "不用于证明人格信号；不采用易变价格、伤害或数量。"
+    },
+    {
+      "id": "LJ_ROBOT",
+      "title": "玩家实录：机器人社面板与占格比赛",
+      "url": "https://www.youtube.com/watch?v=AKrWCbeygJc",
+      "kind": "firsthand_gameplay",
+      "checked_at": "2026-12-01",
+      "supports": [
+        "比赛棋盘、练习赛与零件组合的游戏面板"
+      ],
+      "limits": "不用于证明人格信号；不采用易变价格、伤害或数量。"
+    },
+    {
+      "id": "LJ_SKATE",
+      "title": "玩家主机实录交叉核对滑板社团",
+      "url": "https://www.youtube.com/watch?v=VfKkGICmFuc",
+      "kind": "firsthand_gameplay",
+      "checked_at": "2026-12-01",
+      "supports": [
+        "异人町猎犬、敷岛、比赛与滑板场",
+        "玩法同 Steam 本体，无平台按键"
+      ],
+      "limits": "不用于证明人格信号；不采用易变价格、伤害或数量。"
+    }
+  ],
+  "pack_history": [
+    {
+      "game_ids": [
+        "steam-290340"
+      ],
+      "version": "0.5.0+3962aa1fadc8",
+      "path": "config/question-packs-history/armelpc-3962aa1fadc8.json"
+    },
+    {
+      "game_ids": [
+        "steam-2058190"
+      ],
+      "version": "0.5.0+87daec18a586",
+      "path": "config/question-packs-history/lostjudgmentpc269-87daec18a586.json"
+    }
+  ],
+  "modules": [
+    "question_batch268_armello",
+    "question_batch269_lostjudgment"
+  ]
+}

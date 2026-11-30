@@ -1,0 +1,1043 @@
+{
+  "id": "rm4pc",
+  "title": "大富翁4",
+  "game_ids": [
+    "steam-2059810"
+  ],
+  "scope": "Steam App 2059810《大富翁4》PC 原版四图的棋盘、原作卡片与道具、查询、同机和小游戏。",
+  "author_review": "edition_verified_official_mechanics_checked_and_copy_reviewed",
+  "player_trial": "not_performed",
+  "status": "released_exploratory",
+  "editorial_notes": [
+    "用关卡一至四标明 Steam 当前编号。原版地图名在需要时用于识别。",
+    "12 道专属题、4 道跨游戏题，最多补问 2 道。各专属题可换两次。"
+  ],
+  "modes": [
+    {
+      "id": "default",
+      "label": "大富翁4 · PC 本体",
+      "initial_variants": {}
+    }
+  ],
+  "slots": [
+    {
+      "id": "RM4PC01",
+      "number": 1,
+      "scene": "四张原版图选哪张",
+      "variants": [
+        {
+          "id": "RM4PC01.V1",
+          "scene": "关卡一的预览和关卡二",
+          "text": "你在新局里看到关卡一和关卡二。以前常在关卡一走格，这次想去哪张？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "RM4_GAME",
+            "RM4_SETUP",
+            "RM4_ONE",
+            "RM4_TWO"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "选关卡一，从熟悉的台湾棋盘开始",
+              "signal": "cozy_resident"
+            },
+            {
+              "id": "B",
+              "label": "选关卡二，想去原版大陆地图认几条新路",
+              "signal": "wanderer"
+            }
+          ],
+          "design_purpose": "在当前游戏版本的选关范围里比较熟悉路线和新棋盘。",
+          "interpretation_boundary": "附带的原版地图名用于识图。"
+        },
+        {
+          "id": "RM4PC01.ALT1",
+          "scene": "关卡三和关卡四",
+          "text": "关卡三是你已经玩过的日本图，关卡四是还不熟的美国图。今晚走哪一张？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "RM4_GAME",
+            "RM4_SETUP",
+            "RM4_THREE",
+            "RM4_FOUR"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "去关卡四，想先看看新街道在预览里怎么铺开",
+              "signal": "wanderer"
+            },
+            {
+              "id": "B",
+              "label": "回关卡三，把以前没看清的几段路线补齐",
+              "signal": "navigation_information_review"
+            }
+          ],
+          "design_purpose": "在当前游戏版本的选关范围里比较熟悉路线和新棋盘。",
+          "interpretation_boundary": "两处都是原版游戏的选关项。"
+        },
+        {
+          "id": "RM4PC01.ALT2",
+          "scene": "先看背景还是先落子",
+          "text": "同桌挑好关卡三，选关小窗已经换成那张图的背景了。你想怎么开始？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "RM4_GAME",
+            "RM4_SETUP",
+            "RM4_THREE"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "先看一眼预览，把关卡和本轮选的人物对上",
+              "signal": "management_status_review"
+            },
+            {
+              "id": "B",
+              "label": "直接点开始，想把第一段景色留到棋子走起来再看",
+              "signal": "style_director"
+            }
+          ],
+          "design_purpose": "在当前游戏版本的选关范围里比较熟悉路线和新棋盘。",
+          "interpretation_boundary": "人物和地图已在新局页选好。"
+        }
+      ]
+    },
+    {
+      "id": "RM4PC02",
+      "number": 2,
+      "scene": "开局面板改一个选项",
+      "variants": [
+        {
+          "id": "RM4PC02.V1",
+          "scene": "一人带几个电脑",
+          "text": "单人选关时，你只点了阿土伯。对局人数还能设两人或四人。你想开哪种桌？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "RM4_GAME",
+            "RM4_SETUP",
+            "RM4_PEOPLE"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "四人局，想看更多电脑角色在同一张图走动",
+              "signal": "try_available_setup"
+            },
+            {
+              "id": "B",
+              "label": "两人局，想让自己的下一轮来得快一点",
+              "signal": "pace_flexible"
+            }
+          ],
+          "design_purpose": "利用原版设置区的活动规则决定怎么玩这一桌。",
+          "interpretation_boundary": "空位由电脑补齐，不指定随机角色。"
+        },
+        {
+          "id": "RM4PC02.ALT1",
+          "scene": "固定期限还是长桌",
+          "text": "大家只能玩一小段时间。新局能设一段较短的游戏期限，也能保留原来的长局。你提议哪种？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "RM4_GAME",
+            "RM4_SETUP",
+            "RM4_MENU"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "改成较短的游戏期限，想在这一桌看到结算",
+              "signal": "pace_flexible"
+            },
+            {
+              "id": "B",
+              "label": "保留长局，把今天没走完的先存下来",
+              "signal": "cozy_resident"
+            }
+          ],
+          "design_purpose": "利用原版设置区的活动规则决定怎么玩这一桌。",
+          "interpretation_boundary": "游戏期限以棋盘日数计算，保存是正常本地存档。"
+        },
+        {
+          "id": "RM4PC02.ALT2",
+          "scene": "地产会到期吗",
+          "text": "下一盘只有这一项要定。地块是永久保留，还是按设置的期限到期？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "RM4_GAME",
+            "RM4_SETUP",
+            "RM4_DISTRICT"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "设永久，想把自己早先留下的地块一路盖下去",
+              "signal": "growth_keeper"
+            },
+            {
+              "id": "B",
+              "label": "设有限期，想看这一项改变后棋盘上的地块怎么换",
+              "signal": "puzzle_breaker"
+            }
+          ],
+          "design_purpose": "利用原版设置区的活动规则决定怎么玩这一桌。",
+          "interpretation_boundary": "从新局菜单实际可用的两种规则里选。"
+        }
+      ]
+    },
+    {
+      "id": "RM4PC03",
+      "number": 3,
+      "scene": "找格子先用哪个画面",
+      "variants": [
+        {
+          "id": "RM4PC03.V1",
+          "scene": "楼挡着了几个格",
+          "text": "棋盘上的一排楼挡住了后面的格子。轮到你时，先转地图还是先开地图总览？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "RM4_INPUT",
+            "RM4_MENU"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "转个角度，就地看清旁边还连着哪格",
+              "signal": "navigation_information_review"
+            },
+            {
+              "id": "B",
+              "label": "开地图总览，先看看这条街在整张图的哪一头",
+              "signal": "game_reference_first"
+            }
+          ],
+          "design_purpose": "在本体的地图、旋转和查询之间挑快读方式。",
+          "interpretation_boundary": "游戏中原版地图两种指令均可用。"
+        },
+        {
+          "id": "RM4PC03.ALT1",
+          "scene": "街上看着有两家连锁店",
+          "text": "看到两家颜色相似的连锁店。想确认自己那一家，你会先看地产清单还是看街上？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "RM4_STATUS",
+            "RM4_MENU",
+            "RM4_DISTRICT"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "转个角度看这排店，在原棋盘里认它的位置",
+              "signal": "navigation_information_review"
+            },
+            {
+              "id": "B",
+              "label": "开地产清单，核对自己名下是哪一格",
+              "signal": "management_status_review"
+            }
+          ],
+          "design_purpose": "在本体的地图、旋转和查询之间挑快读方式。",
+          "interpretation_boundary": "地产归属以当前游戏资料为准。"
+        },
+        {
+          "id": "RM4PC03.ALT2",
+          "scene": "道具能不能指到那格",
+          "text": "你的视窗里有想看清的一格，已经能开道具栏。是先看地图位置，还是先读道具图示？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "RM4_INPUT",
+            "RM4_MENU",
+            "RM4_INV"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "找清楚这格接着哪一条街，再回道具栏",
+              "signal": "navigation_information_review"
+            },
+            {
+              "id": "B",
+              "label": "先看道具能选什么对象，再决定要不要找过去",
+              "signal": "game_reference_first"
+            }
+          ],
+          "design_purpose": "在本体的地图、旋转和查询之间挑快读方式。",
+          "interpretation_boundary": "仅用地图查看与道具选择界面，不要求使用未拥有的道具。"
+        }
+      ]
+    },
+    {
+      "id": "RM4PC04",
+      "number": 4,
+      "scene": "商业用地变成什么",
+      "variants": [
+        {
+          "id": "RM4PC04.V1",
+          "scene": "自己的商业地还空着",
+          "text": "又走回自己的空商业地，公园和研究所都可建。你希望棋盘上先出现哪个？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "RM4_GAME",
+            "RM4_DISTRICT",
+            "RM4_RESEARCH"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "建研究所，想试试之后能出现哪些专属道具",
+              "signal": "play_inventor"
+            },
+            {
+              "id": "B",
+              "label": "建公园，想让这段街边多出一块绿地",
+              "signal": "style_director"
+            }
+          ],
+          "design_purpose": "从本作允许的建造和改建选项挑自己想看到的棋盘变化。",
+          "interpretation_boundary": "两项都可选，研究产物由以后游戏决定。"
+        },
+        {
+          "id": "RM4PC04.ALT1",
+          "scene": "商场换公园还是保留",
+          "text": "你回到一栋自己的商场，已有合法的改建卡。能换公园，也能留原类型加盖。你怎么选？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "RM4_GAME",
+            "RM4_DISTRICT",
+            "RM4_CARDS"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "换成公园，想看看这段街景和图标变成什么样",
+              "signal": "style_director"
+            },
+            {
+              "id": "B",
+              "label": "保留并加盖，想把自己已经开始的那栋继续做完",
+              "signal": "growth_keeper"
+            }
+          ],
+          "design_purpose": "从本作允许的建造和改建选项挑自己想看到的棋盘变化。",
+          "interpretation_boundary": "现有商场未满级，改建为公园和原类型加盖均可。"
+        },
+        {
+          "id": "RM4PC04.ALT2",
+          "scene": "这栋普通房还没盖完",
+          "text": "普通地块上有一栋自己的房，手中有改建卡。现在能继续盖，也能换成连锁店。你更想做哪件？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "RM4_GAME",
+            "RM4_DISTRICT",
+            "RM4_CARDS"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "换成连锁店，想看看它和图上已有的店会怎样连起来",
+              "signal": "puzzle_breaker"
+            },
+            {
+              "id": "B",
+              "label": "继续盖这一栋，想把原本那条街接着建完",
+              "signal": "growth_keeper"
+            }
+          ],
+          "design_purpose": "从本作允许的建造和改建选项挑自己想看到的棋盘变化。",
+          "interpretation_boundary": "该房未达上限，允许改建；只比较棋盘上的建筑效果。"
+        }
+      ]
+    },
+    {
+      "id": "RM4PC05",
+      "number": 5,
+      "scene": "研究所道具现在动不动",
+      "variants": [
+        {
+          "id": "RM4PC05.V1",
+          "scene": "两栋房都在机器工人范围内",
+          "text": "你拿到了机器工人。刚盖的平房还矮，另一栋老楼只差一级盖满。先升哪栋？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "RM4_GAME",
+            "RM4_RESEARCH",
+            "RM4_DISTRICT"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "先升平房，把刚起步的这段街也盖高一些",
+              "signal": "growth_keeper"
+            },
+            {
+              "id": "B",
+              "label": "先升老楼，想把做了好几轮的那栋盖完",
+              "signal": "stated_objective_progress"
+            }
+          ],
+          "design_purpose": "按游戏里实际可用的道具选择行动时点。",
+          "interpretation_boundary": "两个都是可加盖的自己的地块，且在道具允许的范围。"
+        },
+        {
+          "id": "RM4PC05.ALT1",
+          "scene": "传送自己的棋子",
+          "text": "传送机能送自己的棋子去远处一格空路，不过过去就不能再走。你会现在用吗？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "RM4_RESEARCH",
+            "RM4_INPUT"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "先留着，沿这轮当前的道路接着走",
+              "signal": "route_choice"
+            },
+            {
+              "id": "B",
+              "label": "用它过去，想看看那块还没去过的棋盘",
+              "signal": "wanderer"
+            }
+          ],
+          "design_purpose": "按游戏里实际可用的道具选择行动时点。",
+          "interpretation_boundary": "远处目标确为空道路，只问对自己使用。"
+        },
+        {
+          "id": "RM4PC05.ALT2",
+          "scene": "已经玩过的这一轮要留吗",
+          "text": "你有时光机。上一回合有张牌能用，你当时留着了。现在会回去试那张牌吗？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "RM4_RESEARCH",
+            "RM4_INV"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "回上一回合，想试试当时没用的那张牌",
+              "signal": "try_available_setup"
+            },
+            {
+              "id": "B",
+              "label": "留在现在，照这轮的棋盘接着玩",
+              "signal": "stated_objective_progress"
+            }
+          ],
+          "design_purpose": "按游戏里实际可用的道具选择行动时点。",
+          "interpretation_boundary": "单人局正常使用道具，上一回合已持有且可用该卡。"
+        }
+      ]
+    },
+    {
+      "id": "RM4PC06",
+      "number": 6,
+      "scene": "卡片和道具分开找",
+      "variants": [
+        {
+          "id": "RM4PC06.V1",
+          "scene": "又拿到一张，卡片满了",
+          "text": "卡片栏满了，又拿到一张。系统给你挑丢哪张，里面有一张用惯的牌和一张刚拿的。你留哪张？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "RM4_GAME",
+            "RM4_INV"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "留下刚拿的，想给它留个位置，下回试一试",
+              "signal": "try_available_setup"
+            },
+            {
+              "id": "B",
+              "label": "留原来顺手的卡，知道什么场合会用到",
+              "signal": "cozy_resident"
+            }
+          ],
+          "design_purpose": "按本体的现有牌与道具列表处理当前一次需要。",
+          "interpretation_boundary": "两张都在本轮可选择去留的列表里。"
+        },
+        {
+          "id": "RM4PC06.ALT1",
+          "scene": "天使卡亮着",
+          "text": "手里天使卡可用，视窗内两段自己的街都有能加盖的房。先升哪一段？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "RM4_GAME",
+            "RM4_CARDS",
+            "RM4_DISTRICT"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "选自己一向在盖的那排，想把它继续做高",
+              "signal": "growth_keeper"
+            },
+            {
+              "id": "B",
+              "label": "选刚接起来的新街，想看这张卡会点亮哪些房",
+              "signal": "puzzle_breaker"
+            }
+          ],
+          "design_purpose": "按本体的现有牌与道具列表处理当前一次需要。",
+          "interpretation_boundary": "两段不相连，都有本卡能加盖的住宅。"
+        },
+        {
+          "id": "RM4PC06.ALT2",
+          "scene": "前面是自己放的路障",
+          "text": "前面是你放的路障，机器娃娃清得到。先清掉，还是留着看这一轮会走到哪儿？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "RM4_INPUT",
+            "RM4_INV",
+            "RM4_TOOLS"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "留着路障，看棋子这一轮会不会碰到它",
+              "signal": "puzzle_breaker"
+            },
+            {
+              "id": "B",
+              "label": "用机器娃娃清掉路障，再走这一轮",
+              "signal": "available_operation_trial"
+            }
+          ],
+          "design_purpose": "按本体的现有牌与道具列表处理当前一次需要。",
+          "interpretation_boundary": "棋盘当前路线内仅有这件可清除道具，正常走格由游戏决定。"
+        }
+      ]
+    },
+    {
+      "id": "RM4PC07",
+      "number": 7,
+      "scene": "请来的和附在身上的神明",
+      "variants": [
+        {
+          "id": "RM4PC07.V1",
+          "scene": "离自己最近的是天使",
+          "text": "视窗里离你最近的是天使，你有能用的请神符。现在请过来，还是暂时保留这张符？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "RM4_GODS",
+            "RM4_SIGILS"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "现在请，想看这轮天使附身后棋盘怎么变",
+              "signal": "feedback_engine"
+            },
+            {
+              "id": "B",
+              "label": "把符留到后面，想按原来的角色先过这一轮",
+              "signal": "cozy_resident"
+            }
+          ],
+          "design_purpose": "按第四代已有的神明状态和符卡做局内选择。",
+          "interpretation_boundary": "天使为实际最近的合法对象，只比较当前能用或保留。"
+        },
+        {
+          "id": "RM4PC07.ALT1",
+          "scene": "送神符现在能用",
+          "text": "你身上正附着游戏里的衰神。送神符可以用，你也能先等它自然离开。你怎么选？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "RM4_GODS",
+            "RM4_SIGILS"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "等它离开，想看这一类附身接下来怎样变化",
+              "signal": "puzzle_breaker"
+            },
+            {
+              "id": "B",
+              "label": "用送神符，想先把棋子恢复到平常状态",
+              "signal": "available_operation_trial"
+            }
+          ],
+          "design_purpose": "按第四代已有的神明状态和符卡做局内选择。",
+          "interpretation_boundary": "以当前附身与送神符均正常可用为条件。"
+        },
+        {
+          "id": "RM4PC07.ALT2",
+          "scene": "刚看到土地公的特写",
+          "text": "刚跳出土地公附身的画面。你还没走下一轮。想先查状态，还是直接走格看看？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "RM4_GAME",
+            "RM4_GODS",
+            "RM4_INPUT"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "先看游戏说明，把土地公作用的时机认清",
+              "signal": "game_reference_first"
+            },
+            {
+              "id": "B",
+              "label": "下一轮直接走格，留意附身后的地图变化",
+              "signal": "available_operation_trial"
+            }
+          ],
+          "design_purpose": "按第四代已有的神明状态和符卡做局内选择。",
+          "interpretation_boundary": "刚触发该状态，菜单帮助和继续走格均能正常使用。"
+        }
+      ]
+    },
+    {
+      "id": "RM4PC08",
+      "number": 8,
+      "scene": "同一台电脑上的局怎么继续",
+      "variants": [
+        {
+          "id": "RM4PC08.V1",
+          "scene": "一个人暂时离开桌边",
+          "text": "同桌朋友要离开一会儿，愿意交给电脑，也愿意回来再继续。你会怎么处理这一局？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "RM4_GAME",
+            "RM4_MENU"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "先把进度存下来，等原来的人都回来再接着玩",
+              "signal": "social_spark"
+            },
+            {
+              "id": "B",
+              "label": "把他的角色暂交电脑，其他人接着走几轮",
+              "signal": "available_operation_trial"
+            }
+          ],
+          "design_purpose": "利用真实的本地托管、储存与新局菜单做时间安排。",
+          "interpretation_boundary": "原作多人同机，且朋友同意两个安排。"
+        },
+        {
+          "id": "RM4PC08.ALT1",
+          "scene": "上次玩到关卡二一半",
+          "text": "主菜单有一盘关卡二的存档。今晚也能开一盘关卡三。你会先继续还是换图？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "RM4_GAME",
+            "RM4_MENU",
+            "RM4_SETUP",
+            "RM4_TWO",
+            "RM4_THREE"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "先读上回的档，想把玩到一半的棋盘走完",
+              "signal": "stated_objective_progress"
+            },
+            {
+              "id": "B",
+              "label": "先换关卡三，想从不同的街景重新排一桌",
+              "signal": "wanderer"
+            }
+          ],
+          "design_purpose": "利用真实的本地托管、储存与新局菜单做时间安排。",
+          "interpretation_boundary": "已有可读取存档，另开不替玩家决定要覆盖旧档。"
+        },
+        {
+          "id": "RM4PC08.ALT2",
+          "scene": "要一起选自己的棋子吗",
+          "text": "你和朋友坐在一台电脑前，两人也都愿意看对方玩。开新局会只点自己，还是给朋友也选一位？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "RM4_GAME",
+            "RM4_SETUP"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "只选我一个，其余位置交给电脑，先试一局设置",
+              "signal": "try_available_setup"
+            },
+            {
+              "id": "B",
+              "label": "两人都选角色，喜欢轮到谁就由谁走格",
+              "signal": "social_spark"
+            }
+          ],
+          "design_purpose": "利用真实的本地托管、储存与新局菜单做时间安排。",
+          "interpretation_boundary": "选角前尚未开局，电脑可补空位。"
+        }
+      ]
+    },
+    {
+      "id": "RM4PC09",
+      "number": 9,
+      "scene": "记得哪种小游戏",
+      "variants": [
+        {
+          "id": "RM4PC09.V1",
+          "scene": "企鹅下面压着冰格",
+          "text": "想起企鹅挖宝的一次，你先记住几块冰下的东西，随后让企鹅过去挖。哪一刻更想再玩一次？",
+          "question_type": "experience_reflection",
+          "source_ids": [
+            "RM4_GAME",
+            "RM4_MINI",
+            "RM4_PLAY"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "想再试试把几个位置记连贯之后，能不能挖对",
+              "signal": "practice_seeker"
+            },
+            {
+              "id": "B",
+              "label": "喜欢企鹅一路过去、冰格一个接一个打开的反馈",
+              "signal": "feedback_engine"
+            }
+          ],
+          "design_purpose": "从确实落过的小游戏格回顾快节奏和记路线的乐趣。",
+          "interpretation_boundary": "玩家实际进过企鹅挖宝，不保证下次还开到同一排列。"
+        },
+        {
+          "id": "RM4PC09.ALT1",
+          "scene": "喜从天降的一轮",
+          "text": "你玩过喜从天降，画面上有东西落下来，角色在底下接。你想再试一轮，是为了什么？",
+          "question_type": "experience_reflection",
+          "source_ids": [
+            "RM4_GAME",
+            "RM4_MINI",
+            "RM4_PLAY"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "喜欢看到接到东西的那一下和分数一起跳出来",
+              "signal": "feedback_engine"
+            },
+            {
+              "id": "B",
+              "label": "想把角色横向移动和接住的节奏再熟悉一下",
+              "signal": "practice_seeker"
+            }
+          ],
+          "design_purpose": "从确实落过的小游戏格回顾快节奏和记路线的乐趣。",
+          "interpretation_boundary": "只回顾实际进过的游戏关卡和分数显示。"
+        },
+        {
+          "id": "RM4PC09.ALT2",
+          "scene": "七彩气球的得分",
+          "text": "到过七彩气球格以后，哪一点更容易让你记住那个回合？",
+          "question_type": "experience_reflection",
+          "source_ids": [
+            "RM4_GAME",
+            "RM4_MINI",
+            "RM4_PLAY"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "喜欢满屏气球出现时和棋盘不一样的画面",
+              "signal": "style_director"
+            },
+            {
+              "id": "B",
+              "label": "记住那次的分数，想下次再来挑战自己的记录",
+              "signal": "rank_worker"
+            }
+          ],
+          "design_purpose": "从确实落过的小游戏格回顾快节奏和记路线的乐趣。",
+          "interpretation_boundary": "分数是当场小游戏反馈，不假定有永久排名。"
+        }
+      ]
+    },
+    {
+      "id": "RM4PC10",
+      "number": 10,
+      "scene": "那页资料给你留下什么",
+      "variants": [
+        {
+          "id": "RM4PC10.V1",
+          "scene": "从日历切到月历",
+          "text": "有一盘你把屏幕底下从日历切到了月历。下次碰到设了时限的局，你还会怎么用它？",
+          "question_type": "experience_reflection",
+          "source_ids": [
+            "RM4_SETUP",
+            "RM4_STATUS"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "留日历，看眼下这一天跟着大家轮流走完",
+              "signal": "cozy_resident"
+            },
+            {
+              "id": "B",
+              "label": "切月历，先看看这轮在整个月的哪个位置",
+              "signal": "management_status_review"
+            }
+          ],
+          "design_purpose": "回顾第四代棋盘边缘的游戏日历和查询资料。",
+          "interpretation_boundary": "只比较游戏界面的两种日期显示。"
+        },
+        {
+          "id": "RM4PC10.ALT1",
+          "scene": "地图上有了几种新建筑",
+          "text": "看见一条街越盖越满了。回想那时候，你更想核对清单还是想多看一眼画面？",
+          "question_type": "experience_reflection",
+          "source_ids": [
+            "RM4_GAME",
+            "RM4_MENU",
+            "RM4_STATUS",
+            "RM4_DISTRICT"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "开地产清单，看看刚才新增的设施归在哪处",
+              "signal": "management_status_review"
+            },
+            {
+              "id": "B",
+              "label": "留在棋盘，把视角转过来看看这一排楼长成什么样",
+              "signal": "style_director"
+            }
+          ],
+          "design_purpose": "回顾第四代棋盘边缘的游戏日历和查询资料。",
+          "interpretation_boundary": "查询、地图与旋转均为本体正常功能。"
+        },
+        {
+          "id": "RM4PC10.ALT2",
+          "scene": "游戏日期只进了一天",
+          "text": "有一局你刚注意到，所有角色各走一次，日期才翻到第二天。哪一点更让你想继续？",
+          "question_type": "experience_reflection",
+          "source_ids": [
+            "RM4_GAME",
+            "RM4_STATUS",
+            "RM4_SETUP"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "喜欢大家走完一圈再翻一天的棋局节奏",
+              "signal": "cozy_resident"
+            },
+            {
+              "id": "B",
+              "label": "想弄懂日期和每个人回合的先后怎么对上",
+              "signal": "puzzle_breaker"
+            }
+          ],
+          "design_purpose": "回顾第四代棋盘边缘的游戏日历和查询资料。",
+          "interpretation_boundary": "只涉及虚拟日历与轮流走格。"
+        }
+      ]
+    },
+    {
+      "id": "RM4PC11",
+      "number": 11,
+      "scene": "为什么总选那个人",
+      "variants": [
+        {
+          "id": "RM4PC11.V1",
+          "scene": "熟练的阿土伯还是孙小美",
+          "text": "阿土伯和孙小美你都用过。下次打开《大富翁4》选角，哪个理由更像你？",
+          "question_type": "experience_reflection",
+          "source_ids": [
+            "RM4_GAME",
+            "RM4_SETUP",
+            "RM4_PEOPLE"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "选用惯的阿土伯，看见熟悉的头像就能进入节奏",
+              "signal": "cozy_resident"
+            },
+            {
+              "id": "B",
+              "label": "换孙小美，喜欢这位会转盘子的角色在地图上的样子",
+              "signal": "style_director"
+            }
+          ],
+          "design_purpose": "用实际本体角色的头像和棋局记忆辨认选角偏好。",
+          "interpretation_boundary": "只用原版人物，不要求角色剧情模式。"
+        },
+        {
+          "id": "RM4PC11.ALT1",
+          "scene": "乌咪的头像",
+          "text": "你用乌咪和电脑走过一局。再想起她时，哪种理由会让你再选一次？",
+          "question_type": "experience_reflection",
+          "source_ids": [
+            "RM4_GAME",
+            "RM4_SETUP",
+            "RM4_PEOPLE"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "想沿上次那张熟悉的地图，再用她走熟没看过的一段",
+              "signal": "wanderer"
+            },
+            {
+              "id": "B",
+              "label": "喜欢这个有野狼伙伴的人物设定，想再用她走格",
+              "signal": "role_player"
+            }
+          ],
+          "design_purpose": "用实际本体角色的头像和棋局记忆辨认选角偏好。",
+          "interpretation_boundary": "人物资料中的野狼不作为棋盘上的可控随从。"
+        },
+        {
+          "id": "RM4PC11.ALT2",
+          "scene": "同一个人换一张图",
+          "text": "你用钱夫人走过关卡三和关卡四了。再开一盘，想保留哪一点？",
+          "question_type": "experience_reflection",
+          "source_ids": [
+            "RM4_GAME",
+            "RM4_SETUP",
+            "RM4_THREE",
+            "RM4_FOUR"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "保留钱夫人，喜欢跟着这个熟悉的角色去别的地图",
+              "signal": "role_player"
+            },
+            {
+              "id": "B",
+              "label": "保留比较熟的关卡三，换另一位可用角色看看",
+              "signal": "try_available_setup"
+            }
+          ],
+          "design_purpose": "用实际本体角色的头像和棋局记忆辨认选角偏好。",
+          "interpretation_boundary": "选择的是下一局的合法选角和选关。"
+        }
+      ]
+    },
+    {
+      "id": "RM4PC12",
+      "number": 12,
+      "scene": "下一次再走一盘",
+      "variants": [
+        {
+          "id": "RM4PC12.V1",
+          "scene": "一个人完成关卡一",
+          "text": "单人赢过关卡一，画面可以接下一关。你更想顺势走下去，还是再开一次关卡一？",
+          "question_type": "experience_reflection",
+          "source_ids": [
+            "RM4_GAME",
+            "RM4_SETUP",
+            "RM4_ONE",
+            "RM4_TWO"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "重开关卡一，想再玩一盘熟悉街道上的走格",
+              "signal": "cozy_resident"
+            },
+            {
+              "id": "B",
+              "label": "接下一关，想看看下一张棋盘铺开的样子",
+              "signal": "wanderer"
+            }
+          ],
+          "design_purpose": "比较原版连续关卡、同桌收尾和当前棋盘变化。",
+          "interpretation_boundary": "单人本局已经获胜，可从正常菜单选择下一关或重新开。"
+        },
+        {
+          "id": "RM4PC12.ALT1",
+          "scene": "屋顶和地图造型留下来",
+          "text": "回想一盘自己盖过的街。下次你更想继续试同一种建筑，还是换另一张原版地图？",
+          "question_type": "experience_reflection",
+          "source_ids": [
+            "RM4_GAME",
+            "RM4_SETUP",
+            "RM4_DISTRICT"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "重回原图，想把同一排建筑盖到自己设的目标",
+              "signal": "growth_keeper"
+            },
+            {
+              "id": "B",
+              "label": "换张原版图，想看看同样走格会遇到什么新景色",
+              "signal": "wanderer"
+            }
+          ],
+          "design_purpose": "比较原版连续关卡、同桌收尾和当前棋盘变化。",
+          "interpretation_boundary": "新局地块从新棋盘开始；不继承旧局建筑。"
+        },
+        {
+          "id": "RM4PC12.ALT2",
+          "scene": "记得那次和朋友接手",
+          "text": "你和朋友在一台电脑上玩完过一盘。下次想再开时，最想保留什么？",
+          "question_type": "experience_reflection",
+          "source_ids": [
+            "RM4_GAME",
+            "RM4_MENU",
+            "RM4_SETUP"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "想重新选较短的游戏期限，试试看这桌怎么收尾",
+              "signal": "pace_flexible"
+            },
+            {
+              "id": "B",
+              "label": "还是那桌人轮流走格，喜欢听每个人的反应",
+              "signal": "social_spark"
+            }
+          ],
+          "design_purpose": "比较原版连续关卡、同桌收尾和当前棋盘变化。",
+          "interpretation_boundary": "只比较同机和开局时限设置。"
+        }
+      ]
+    }
+  ],
+  "version": "0.5.0+27d87f9c32bf"
+}

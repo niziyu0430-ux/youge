@@ -31,6 +31,21 @@ def question(number,scene,text,labels,signals,purpose,sources,alternative,bounda
         variant('V1',text,labels,scene,signals),variant('ALT1',alt_text,alt_labels,scene+'的另一情境',alt_signals)]}
 
 
+def three_situations(number, scene, purpose, primary, second, third):
+    """Package three explicitly authored situations, each with its own sources."""
+    text, labels, signals, sources = primary
+    alt_text, alt_labels, alt_signals, alt_sources = second
+    third_text, third_labels, third_signals, third_sources = third
+    alternative = (alt_text, alt_labels, alt_signals)
+    item = question(number, scene, text, labels, signals, purpose, sources, alternative)
+    item['variants'][1]['source_ids'] = alt_sources.split()
+    replacement = question(number, scene, third_text, third_labels, third_signals,
+                           purpose, third_sources, alternative)['variants'][0]
+    replacement.update(key='ALT2', scene=scene+'的第三个场景')
+    item['variants'].append(replacement)
+    return item
+
+
 def pack(identifier,title,game_ids,scope,questions,notes=()):
     assert len(questions)==12 and [q['number'] for q in questions]==list(range(1,13))
     slots=[]

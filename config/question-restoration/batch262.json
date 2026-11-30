@@ -1,0 +1,2235 @@
+{
+  "packs": [
+    {
+      "id": "gowpc",
+      "title": "Gems of War - Puzzle RPG（解谜）",
+      "game_ids": [
+        "steam-329110"
+      ],
+      "scope": "Steam App 329110《Gems of War》PC 本体消除、已持有角色、普通王国剧情、探索、寻宝与地底。",
+      "author_review": "edition_verified_official_mechanics_checked_and_copy_reviewed",
+      "player_trial": "not_performed",
+      "status": "released_exploratory",
+      "editorial_notes": [
+        "只用常规消除和已开放的游戏模式。未体验寻宝、地底或升级后的探索支线时可换到普通玩法。",
+        "12 道专属题、4 道跨游戏题，最多补问 2 道。各专属题可换两次。"
+      ],
+      "modes": [
+        {
+          "id": "default",
+          "label": "Gems of War · PC 本体",
+          "initial_variants": {}
+        }
+      ],
+      "slots": [
+        {
+          "id": "GOWPC01",
+          "number": 1,
+          "scene": "消除当下的一手",
+          "variants": [
+            {
+              "id": "GOWPC01.V1",
+              "scene": "四连还是骷髅",
+              "text": "在普通对战里，蓝宝石能四连，旁边三颗骷髅也能消。没有冻结。你先走哪一手？",
+              "question_type": "situational_action",
+              "source_ids": [
+                "GOW_MANA",
+                "GOW_TURNS",
+                "GOW_BUILD"
+              ],
+              "modes": [],
+              "options": [
+                {
+                  "id": "A",
+                  "label": "消蓝色四连，先补法力再看下一手",
+                  "signal": "puzzle_breaker"
+                },
+                {
+                  "id": "B",
+                  "label": "先消骷髅，让排头现在打出这一下",
+                  "signal": "available_operation_trial"
+                }
+              ],
+              "design_purpose": "盘面上实际存在两种动作时选择着力点。",
+              "interpretation_boundary": "两手都能消，排头正常且接收蓝色的单位还没满。"
+            },
+            {
+              "id": "GOWPC01.ALT1",
+              "scene": "一边冻结了两种颜色还可消",
+              "text": "红色单位冻住了，棋盘能消红色四连和不受冻的蓝色四连。你更想先拿什么？",
+              "question_type": "situational_action",
+              "source_ids": [
+                "GOW_MANA",
+                "GOW_TURNS"
+              ],
+              "modes": [],
+              "options": [
+                {
+                  "id": "A",
+                  "label": "拿红色法力，先给快充满的那张牌补一手",
+                  "signal": "self_selected_goal_progress"
+                },
+                {
+                  "id": "B",
+                  "label": "拿蓝色四连，保住接着走的机会",
+                  "signal": "puzzle_breaker"
+                }
+              ],
+              "design_purpose": "盘面上实际存在两种动作时选择着力点。",
+              "interpretation_boundary": "红色冻结影响额外回合，题面蓝色不受冻。没有要求预测掉落。"
+            },
+            {
+              "id": "GOWPC01.ALT2",
+              "scene": "两种彩色都能充能",
+              "text": "能消蓝也能消绿。用蓝色的队员差一点就能放法术，绿色能给另一张牌起手充能。先消哪个？",
+              "question_type": "situational_action",
+              "source_ids": [
+                "GOW_MANA",
+                "GOW_BUILD"
+              ],
+              "modes": [],
+              "options": [
+                {
+                  "id": "A",
+                  "label": "先拿蓝，让这张牌下一步有机会放法术",
+                  "signal": "available_operation_trial"
+                },
+                {
+                  "id": "B",
+                  "label": "先补绿，想让下一轮还有别的棋子可用",
+                  "signal": "systems_builder"
+                }
+              ],
+              "design_purpose": "盘面上实际存在两种动作时选择着力点。",
+              "interpretation_boundary": "牌位、颜色和当前法力如题面，均能接收颜色。"
+            }
+          ]
+        },
+        {
+          "id": "GOWPC02",
+          "number": 2,
+          "scene": "卡牌与盘面怎么接",
+          "variants": [
+            {
+              "id": "GOWPC02.V1",
+              "scene": "哥布林另有一手",
+              "text": "没被冻的哥布林法术已满，卡面明写会多一回合。棋盘也有能补另一张牌的消除。先选什么？",
+              "question_type": "situational_action",
+              "source_ids": [
+                "GOW_EXAMPLE",
+                "GOW_TURNS",
+                "GOW_MANA"
+              ],
+              "modes": [],
+              "options": [
+                {
+                  "id": "A",
+                  "label": "先消那组宝石，让另一张牌也能接上这一轮",
+                  "signal": "build_alchemist"
+                },
+                {
+                  "id": "B",
+                  "label": "先放哥布林法术，看盘面变化后还有哪些手",
+                  "signal": "available_operation_trial"
+                }
+              ],
+              "design_purpose": "在准备好的法术和当前棋组之间选。",
+              "interpretation_boundary": "只在当前技能和无冻结状态支持时答。"
+            },
+            {
+              "id": "GOWPC02.ALT1",
+              "scene": "爆破还是眼前能连的宝石",
+              "text": "爆破宝石的法术已满，盘面也有一个你能看清的彩色连组。你先用哪个？",
+              "question_type": "situational_action",
+              "source_ids": [
+                "GOW_BUILD",
+                "GOW_MANA",
+                "GOW_TURNS"
+              ],
+              "modes": [],
+              "options": [
+                {
+                  "id": "A",
+                  "label": "放爆破法术，试这张牌带来的新盘面",
+                  "signal": "try_available_setup"
+                },
+                {
+                  "id": "B",
+                  "label": "先消眼前那组，想知道这一手会给谁补法力",
+                  "signal": "puzzle_breaker"
+                }
+              ],
+              "design_purpose": "在准备好的法术和当前棋组之间选。",
+              "interpretation_boundary": "只用题面可施放法术与有效消除。"
+            },
+            {
+              "id": "GOWPC02.ALT2",
+              "scene": "先换队员还是保留这一套",
+              "text": "开打前，队伍里有已经用熟的卡，也有一张能补绿色法力的备用牌。先用哪套？",
+              "question_type": "situational_action",
+              "source_ids": [
+                "GOW_MANA",
+                "GOW_BUILD",
+                "GOW_FILTER"
+              ],
+              "modes": [],
+              "options": [
+                {
+                  "id": "A",
+                  "label": "换上备用牌，看看能接上哪张卡的法术",
+                  "signal": "build_alchemist"
+                },
+                {
+                  "id": "B",
+                  "label": "保留原队，按自己熟悉的消除方式开局",
+                  "signal": "cozy_resident"
+                }
+              ],
+              "design_purpose": "在准备好的法术和当前棋组之间选。",
+              "interpretation_boundary": "在开战前更换队员，不保证能改战斗中队伍。"
+            }
+          ]
+        },
+        {
+          "id": "GOWPC03",
+          "number": 3,
+          "scene": "四个队位怎么排",
+          "variants": [
+            {
+              "id": "GOWPC03.V1",
+              "scene": "谁先接蓝色",
+              "text": "两张同需蓝色的牌前后站着。你发现常用的那张总站在后面等法力。下场怎么排？",
+              "question_type": "situational_action",
+              "source_ids": [
+                "GOW_BUILD",
+                "GOW_MANA",
+                "GOW_FILTER"
+              ],
+              "modes": [],
+              "options": [
+                {
+                  "id": "A",
+                  "label": "把常用牌提前，先试它能不能早点蓄满",
+                  "signal": "puzzle_breaker"
+                },
+                {
+                  "id": "B",
+                  "label": "换掉前面那张，改用已拥有的另一色队员",
+                  "signal": "build_alchemist"
+                }
+              ],
+              "design_purpose": "考虑首位、同色冲突及板面节奏。",
+              "interpretation_boundary": "两套都可在开战前选择。"
+            },
+            {
+              "id": "GOWPC03.ALT1",
+              "scene": "首位放英雄还是守得住的队员",
+              "text": "编辑队伍时，英雄武器和一张带骷髅减伤的牌都能放首位。你怎么排？",
+              "question_type": "situational_action",
+              "source_ids": [
+                "GOW_BUILD",
+                "GOW_FILTER"
+              ],
+              "modes": [],
+              "options": [
+                {
+                  "id": "A",
+                  "label": "让英雄先站前排，试试这把武器接这套队伍是什么样",
+                  "signal": "available_operation_trial"
+                },
+                {
+                  "id": "B",
+                  "label": "让减伤牌站前面，给后面蓄法力的队员留时间",
+                  "signal": "systems_builder"
+                }
+              ],
+              "design_purpose": "考虑首位、同色冲突及板面节奏。",
+              "interpretation_boundary": "依据已有牌的实际特性，不推断赢输。"
+            },
+            {
+              "id": "GOWPC03.ALT2",
+              "scene": "空出来的最后一格",
+              "text": "四人队还有一个空位。一张同族牌能补套队奖励，另一张牌能产生队伍缺的颜色。你放谁？",
+              "question_type": "situational_action",
+              "source_ids": [
+                "GOW_BUILD",
+                "GOW_FILTER",
+                "GOW_MANA"
+              ],
+              "modes": [],
+              "options": [
+                {
+                  "id": "A",
+                  "label": "补同族牌，想围绕原来的种族搭配继续做",
+                  "signal": "build_alchemist"
+                },
+                {
+                  "id": "B",
+                  "label": "补造宝石的牌，试着把前后的法力供应接起来",
+                  "signal": "systems_builder"
+                }
+              ],
+              "design_purpose": "考虑首位、同色冲突及板面节奏。",
+              "interpretation_boundary": "两张均已拥有，奖励或技能确实在界面可见。"
+            }
+          ]
+        },
+        {
+          "id": "GOWPC04",
+          "number": 4,
+          "scene": "旗帜和配色",
+          "variants": [
+            {
+              "id": "GOWPC04.V1",
+              "scene": "旗帜有加法也有减法",
+              "text": "两面旗都能用。一面重点加队伍主色，另一面分给两个常用颜色。你先选哪个？",
+              "question_type": "situational_action",
+              "source_ids": [
+                "GOW_BUILD",
+                "GOW_FILTER",
+                "GOW_MANA"
+              ],
+              "modes": [],
+              "options": [
+                {
+                  "id": "A",
+                  "label": "分别补两色，想让前后两张牌都尽快有法力",
+                  "signal": "systems_builder"
+                },
+                {
+                  "id": "B",
+                  "label": "先集中主色，想让自己选的核心牌先蓄满",
+                  "signal": "build_alchemist"
+                }
+              ],
+              "design_purpose": "根据已有配队，在不同旗帜和筛选方式中选。",
+              "interpretation_boundary": "旗帜增减以当前界面为准，两面旗均已解锁。"
+            },
+            {
+              "id": "GOWPC04.ALT1",
+              "scene": "先看推荐还是自己试",
+              "text": "队伍已经齐了。旗帜页能给推荐，也有你熟悉的一面旗。你先做什么？",
+              "question_type": "situational_action",
+              "source_ids": [
+                "GOW_FILTER",
+                "GOW_BUILD"
+              ],
+              "modes": [],
+              "options": [
+                {
+                  "id": "A",
+                  "label": "打开推荐，先看游戏给这支队列了哪些旗",
+                  "signal": "game_reference_first"
+                },
+                {
+                  "id": "B",
+                  "label": "装上自己熟悉的，想看现有搭配能不能继续用",
+                  "signal": "try_available_setup"
+                }
+              ],
+              "design_purpose": "根据已有配队，在不同旗帜和筛选方式中选。",
+              "interpretation_boundary": "两种选择都属于玩家已开放的界面。"
+            },
+            {
+              "id": "GOWPC04.ALT2",
+              "scene": "筛颜色还是筛王国",
+              "text": "换队前，你在收藏页想找一张没常用过的牌。能先按颜色筛，也能按王国筛。你先看哪边？",
+              "question_type": "situational_action",
+              "source_ids": [
+                "GOW_FILTER",
+                "GOW_KINGDOM",
+                "GOW_BUILD"
+              ],
+              "modes": [],
+              "options": [
+                {
+                  "id": "A",
+                  "label": "先筛一个没认真看过的王国，看看有哪些已有牌",
+                  "signal": "wanderer"
+                },
+                {
+                  "id": "B",
+                  "label": "筛这队缺的颜色，找能接入配色的那张牌",
+                  "signal": "build_alchemist"
+                }
+              ],
+              "design_purpose": "根据已有配队，在不同旗帜和筛选方式中选。",
+              "interpretation_boundary": "只查看已有收藏，不引导获得新牌。"
+            }
+          ]
+        },
+        {
+          "id": "GOWPC05",
+          "number": 5,
+          "scene": "英雄武器或职业",
+          "variants": [
+            {
+              "id": "GOWPC05.V1",
+              "scene": "武器和职业各有一个可换",
+              "text": "这支队的英雄能换已解锁武器，也能切另一个职业。你想先试哪项？",
+              "question_type": "situational_action",
+              "source_ids": [
+                "GOW_CLASS",
+                "GOW_FILTER",
+                "GOW_BUILD"
+              ],
+              "modes": [],
+              "options": [
+                {
+                  "id": "A",
+                  "label": "先换武器，让英雄法术接进这套配队",
+                  "signal": "build_alchemist"
+                },
+                {
+                  "id": "B",
+                  "label": "武器不动，先换职业对比同一支队的体验",
+                  "signal": "puzzle_breaker"
+                }
+              ],
+              "design_purpose": "按已解锁的武器和职业配置一支队伍。",
+              "interpretation_boundary": "英雄的武器和职业均已解锁。"
+            },
+            {
+              "id": "GOWPC05.ALT1",
+              "scene": "另一队有自己的职业",
+              "text": "你给第二支队挑职业。第一队那套已经玩熟，也有个没用过的职业可选。先装哪个？",
+              "question_type": "situational_action",
+              "source_ids": [
+                "GOW_CLASS",
+                "GOW_FILTER"
+              ],
+              "modes": [],
+              "options": [
+                {
+                  "id": "A",
+                  "label": "给第二队装没用过的，想看看另一种搭配",
+                  "signal": "try_available_setup"
+                },
+                {
+                  "id": "B",
+                  "label": "沿用熟职业，先照熟悉的方式打一盘",
+                  "signal": "cozy_resident"
+                }
+              ],
+              "design_purpose": "按已解锁的武器和职业配置一支队伍。",
+              "interpretation_boundary": "两支队预设都在，职业可各自装备。"
+            },
+            {
+              "id": "GOWPC05.ALT2",
+              "scene": "英雄位和普通队员",
+              "text": "战前还有最后一个队位。能放带武器的英雄，也能加一张你常用的兵种牌。你留给谁？",
+              "question_type": "situational_action",
+              "source_ids": [
+                "GOW_BUILD",
+                "GOW_FILTER",
+                "GOW_CLASS"
+              ],
+              "modes": [],
+              "options": [
+                {
+                  "id": "A",
+                  "label": "留英雄，想用手边武器填上队伍的小缺口",
+                  "signal": "build_alchemist"
+                },
+                {
+                  "id": "B",
+                  "label": "留常用兵种，按自己熟的四人组合开打",
+                  "signal": "cozy_resident"
+                }
+              ],
+              "design_purpose": "按已解锁的武器和职业配置一支队伍。",
+              "interpretation_boundary": "没玩过职业页也能选；两种队员已可用。"
+            }
+          ]
+        },
+        {
+          "id": "GOWPC06",
+          "number": 6,
+          "scene": "世界地图上的任务",
+          "variants": [
+            {
+              "id": "GOWPC06.V1",
+              "scene": "旧任务和新王国",
+              "text": "世界地图里，一个已开的王国还剩一段剧情，另一个刚出现可打任务。只玩几局先去哪？",
+              "question_type": "situational_action",
+              "source_ids": [
+                "GOW_KINGDOM",
+                "GOW_STORE"
+              ],
+              "modes": [],
+              "options": [
+                {
+                  "id": "A",
+                  "label": "进新王国，想看看这边第一段任务会怎样",
+                  "signal": "wanderer"
+                },
+                {
+                  "id": "B",
+                  "label": "先回旧王国，想看这段剧情最后怎么收尾",
+                  "signal": "story_keeper"
+                }
+              ],
+              "design_purpose": "用王国任务链选择接着做什么。",
+              "interpretation_boundary": "两个任务入口都已经开放。"
+            },
+            {
+              "id": "GOWPC06.ALT1",
+              "scene": "离王国任务结束近了",
+              "text": "王国任务快到最后一站。你已经看到了关底，也能回收藏调整队伍。现在先干什么？",
+              "question_type": "situational_action",
+              "source_ids": [
+                "GOW_KINGDOM",
+                "GOW_FILTER",
+                "GOW_BUILD"
+              ],
+              "modes": [],
+              "options": [
+                {
+                  "id": "A",
+                  "label": "先打最后一站，想把这个王国的任务线收起来",
+                  "signal": "stated_objective_progress"
+                },
+                {
+                  "id": "B",
+                  "label": "回去试一套新配队，再用它打关底",
+                  "signal": "build_alchemist"
+                }
+              ],
+              "design_purpose": "用王国任务链选择接着做什么。",
+              "interpretation_boundary": "战斗尚未开始，题面可提前改队。"
+            },
+            {
+              "id": "GOWPC06.ALT2",
+              "scene": "另一条队伍已经配好",
+              "text": "游戏准备进入已经开的王国战斗，两支备选队都能用。你想用熟队接任务，还是试刚配好的？",
+              "question_type": "situational_action",
+              "source_ids": [
+                "GOW_KINGDOM",
+                "GOW_FILTER",
+                "GOW_BUILD"
+              ],
+              "modes": [],
+              "options": [
+                {
+                  "id": "A",
+                  "label": "用刚配好的试一局，看看几张牌能不能接上",
+                  "signal": "build_alchemist"
+                },
+                {
+                  "id": "B",
+                  "label": "用熟队继续任务，想赶快看到接着发生什么",
+                  "signal": "story_keeper"
+                }
+              ],
+              "design_purpose": "用王国任务链选择接着做什么。",
+              "interpretation_boundary": "不依赖某个指定王国或限时内容。"
+            }
+          ]
+        },
+        {
+          "id": "GOWPC07",
+          "number": 7,
+          "scene": "探索关卡怎么接",
+          "variants": [
+            {
+              "id": "GOWPC07.V1",
+              "scene": "探索支线刚亮",
+              "text": "探索地图刚亮出一条可选支线。主线下一战也能进。手上只想先打一场，你选哪边？",
+              "question_type": "situational_action",
+              "source_ids": [
+                "GOW_EXPLORE",
+                "GOW_PATCH"
+              ],
+              "modes": [],
+              "options": [
+                {
+                  "id": "A",
+                  "label": "点开支线，先把眼前这个额外挑战做了",
+                  "signal": "optional_objective"
+                },
+                {
+                  "id": "B",
+                  "label": "进主线下一战，继续自己本来要做的那趟探索",
+                  "signal": "self_selected_goal_progress"
+                }
+              ],
+              "design_purpose": "在地图节点、加成提示和难度上选择。",
+              "interpretation_boundary": "仅限已有支线的探索版本。进入下一战后不能回本支线。"
+            },
+            {
+              "id": "GOWPC07.ALT1",
+              "scene": "灯笼标记出的王国",
+              "text": "两个王国都能开探索，一个有加成标记，另一个你早想试。你这趟去哪？",
+              "question_type": "situational_action",
+              "source_ids": [
+                "GOW_EXPLORE",
+                "GOW_KINGDOM"
+              ],
+              "modes": [],
+              "options": [
+                {
+                  "id": "A",
+                  "label": "去早就想看的王国，先玩一趟自己选的线路",
+                  "signal": "wanderer"
+                },
+                {
+                  "id": "B",
+                  "label": "开有加成的，先试试面板标出的这一轮",
+                  "signal": "available_operation_trial"
+                }
+              ],
+              "design_purpose": "在地图节点、加成提示和难度上选择。",
+              "interpretation_boundary": "加成标记当前可见。只涉及普通游戏进程。"
+            },
+            {
+              "id": "GOWPC07.ALT2",
+              "scene": "同一王国挑两档难度",
+              "text": "探索开始前，熟悉的难度和一个新开放的难度都能选。你先开哪档？",
+              "question_type": "situational_action",
+              "source_ids": [
+                "GOW_EXPLORE",
+                "GOW_BUILD"
+              ],
+              "modes": [],
+              "options": [
+                {
+                  "id": "A",
+                  "label": "开熟悉那档，按习惯的节奏做完这一组",
+                  "signal": "cozy_resident"
+                },
+                {
+                  "id": "B",
+                  "label": "开新档，拿刚配好的队伍去试一场",
+                  "signal": "try_available_setup"
+                }
+              ],
+              "design_purpose": "在地图节点、加成提示和难度上选择。",
+              "interpretation_boundary": "两档均已显示可开。不需要体验支线。"
+            }
+          ]
+        },
+        {
+          "id": "GOWPC08",
+          "number": 8,
+          "scene": "寻宝小游戏的板面",
+          "variants": [
+            {
+              "id": "GOWPC08.V1",
+              "scene": "眼前可以四连，也能合一组高阶图标",
+              "text": "寻宝板上，低一档图标能四连，高一档的能三连。剩余步数不多。先合哪个？",
+              "question_type": "situational_action",
+              "source_ids": [
+                "GOW_HUNT"
+              ],
+              "modes": [],
+              "options": [
+                {
+                  "id": "A",
+                  "label": "先合高档三个，想推进一组自己选的图标",
+                  "signal": "self_selected_goal_progress"
+                },
+                {
+                  "id": "B",
+                  "label": "先低档四连，留住这一步再看下一屏",
+                  "signal": "puzzle_breaker"
+                }
+              ],
+              "design_purpose": "按寻宝自己的步数计数处理两个确定动作。",
+              "interpretation_boundary": "两种都是已存在可合的图标。题面不预设掉落与结算奖励。"
+            },
+            {
+              "id": "GOWPC08.ALT1",
+              "scene": "五连出现",
+              "text": "寻宝显示还有几步。你能立刻五连，也能先做另一处靠边的合并。你怎么选？",
+              "question_type": "situational_action",
+              "source_ids": [
+                "GOW_HUNT"
+              ],
+              "modes": [],
+              "options": [
+                {
+                  "id": "A",
+                  "label": "先做五连，想多留一步继续看",
+                  "signal": "puzzle_breaker"
+                },
+                {
+                  "id": "B",
+                  "label": "先合靠边那组，把自己刚看中的那块往上一档做",
+                  "signal": "self_selected_goal_progress"
+                }
+              ],
+              "design_purpose": "按寻宝自己的步数计数处理两个确定动作。",
+              "interpretation_boundary": "在寻宝里合并已存在棋组。下一步棋组以掉落结果为准。"
+            },
+            {
+              "id": "GOWPC08.ALT2",
+              "scene": "没进过寻宝也有普通盘面",
+              "text": "普通战斗盘上，两组不同颜色都能消。其中一个能给熟悉的牌充能。你总会先看哪里？",
+              "question_type": "situational_action",
+              "source_ids": [
+                "GOW_MANA",
+                "GOW_BUILD"
+              ],
+              "modes": [],
+              "options": [
+                {
+                  "id": "A",
+                  "label": "试另一组，想看看它会给队里谁带来下一手",
+                  "signal": "puzzle_breaker"
+                },
+                {
+                  "id": "B",
+                  "label": "先看熟牌现在差多少法力，决定要不要消它的颜色",
+                  "signal": "management_status_review"
+                }
+              ],
+              "design_purpose": "按寻宝自己的步数计数处理两个确定动作。",
+              "interpretation_boundary": "可用普通消除替换，不要求藏宝图或购买。"
+            }
+          ]
+        },
+        {
+          "id": "GOWPC09",
+          "number": 9,
+          "scene": "地底房间和队伍延续",
+          "variants": [
+            {
+              "id": "GOWPC09.V1",
+              "scene": "首领旁边还有一间",
+              "text": "回想地底探险的一次分叉。首领能进，另一间可选房也开着。你当时最想去哪里？",
+              "question_type": "experience_reflection",
+              "source_ids": [
+                "GOW_DELVE"
+              ],
+              "modes": [],
+              "options": [
+                {
+                  "id": "A",
+                  "label": "先打可选房，想把这一带也走完",
+                  "signal": "optional_objective"
+                },
+                {
+                  "id": "B",
+                  "label": "直接打首领，把这趟原来想完成的目标收尾",
+                  "signal": "self_selected_goal_progress"
+                }
+              ],
+              "design_purpose": "回想可选房间及打过的路线。",
+              "interpretation_boundary": "只回想两个房间均已达的存档状态。"
+            },
+            {
+              "id": "GOWPC09.ALT1",
+              "scene": "同一队要接着打",
+              "text": "想起地底一局，前一间打完后还要用同一队接下一间。哪一点更让你愿意继续？",
+              "question_type": "experience_reflection",
+              "source_ids": [
+                "GOW_DELVE",
+                "GOW_BUILD"
+              ],
+              "modes": [],
+              "options": [
+                {
+                  "id": "A",
+                  "label": "想把已经走到的这份探险按游戏目标打完",
+                  "signal": "stated_objective_progress"
+                },
+                {
+                  "id": "B",
+                  "label": "想看当前队伍和房间效果会怎样接到后面",
+                  "signal": "puzzle_breaker"
+                }
+              ],
+              "design_purpose": "回想可选房间及打过的路线。",
+              "interpretation_boundary": "只讨论游戏单位延续和既有房间信息。"
+            },
+            {
+              "id": "GOWPC09.ALT2",
+              "scene": "没去过地底也有自己的玩法",
+              "text": "回想你在王国里打过的一串连着的任务。刚结束一场时，什么更吸引你接着玩？",
+              "question_type": "experience_reflection",
+              "source_ids": [
+                "GOW_KINGDOM",
+                "GOW_STORE",
+                "GOW_FILTER"
+              ],
+              "modes": [],
+              "options": [
+                {
+                  "id": "A",
+                  "label": "想看任务里的人之后怎么样，接着做下一场",
+                  "signal": "story_keeper"
+                },
+                {
+                  "id": "B",
+                  "label": "想换一支已经有的队伍，试下一场的棋盘",
+                  "signal": "try_available_setup"
+                }
+              ],
+              "design_purpose": "回想可选房间及打过的路线。",
+              "interpretation_boundary": "此替换只用普通剧情战和可用队伍。"
+            }
+          ]
+        },
+        {
+          "id": "GOWPC10",
+          "number": 10,
+          "scene": "回看队伍收藏",
+          "variants": [
+            {
+              "id": "GOWPC10.V1",
+              "scene": "见到了用了好多局的 Rowanne",
+              "text": "你在收藏里又看到用过的 Rowanne。她还能放回旧队，也能试另一套组合。你为什么想再用？",
+              "question_type": "experience_reflection",
+              "source_ids": [
+                "GOW_EXAMPLE",
+                "GOW_FILTER",
+                "GOW_BUILD"
+              ],
+              "modes": [],
+              "options": [
+                {
+                  "id": "A",
+                  "label": "想试她和另一张已拥有的同伴能不能接起来",
+                  "signal": "build_alchemist"
+                },
+                {
+                  "id": "B",
+                  "label": "想回到用她时很熟的一盘感觉，照原来的队玩",
+                  "signal": "cozy_resident"
+                }
+              ],
+              "design_purpose": "挑自己在意的卡牌或实际上的游戏搭配。",
+              "interpretation_boundary": "只在已经拥有 Rowanne 的收藏答，不依赖具体获取途径。"
+            },
+            {
+              "id": "GOWPC10.ALT1",
+              "scene": "按已拥有筛一下",
+              "text": "回想你在收藏里筛过已拥有的牌。找到一张很久没用的之后，你更想做什么？",
+              "question_type": "experience_reflection",
+              "source_ids": [
+                "GOW_FILTER",
+                "GOW_KINGDOM",
+                "GOW_BUILD"
+              ],
+              "modes": [],
+              "options": [
+                {
+                  "id": "A",
+                  "label": "放进一支队，进一场普通战斗看看能和谁搭",
+                  "signal": "build_alchemist"
+                },
+                {
+                  "id": "B",
+                  "label": "继续翻同王国的牌，看看自己的收藏还漏看了谁",
+                  "signal": "collector"
+                }
+              ],
+              "design_purpose": "挑自己在意的卡牌或实际上的游戏搭配。",
+              "interpretation_boundary": "只翻本机游戏内的已有收藏。"
+            },
+            {
+              "id": "GOWPC10.ALT2",
+              "scene": "一支玩过许多盘的队",
+              "text": "翻到一支很久以前配的队伍。什么最能让你再选它打一盘？",
+              "question_type": "experience_reflection",
+              "source_ids": [
+                "GOW_BUILD",
+                "GOW_FILTER",
+                "GOW_MANA"
+              ],
+              "modes": [],
+              "options": [
+                {
+                  "id": "A",
+                  "label": "想重新玩这队熟悉的节奏，不动原搭配",
+                  "signal": "cozy_resident"
+                },
+                {
+                  "id": "B",
+                  "label": "想看看调整一个队位后，法力遮挡有没有变化",
+                  "signal": "puzzle_breaker"
+                }
+              ],
+              "design_purpose": "挑自己在意的卡牌或实际上的游戏搭配。",
+              "interpretation_boundary": "只在比赛前选择已有队伍或更换一张。"
+            }
+          ]
+        },
+        {
+          "id": "GOWPC11",
+          "number": 11,
+          "scene": "一张牌触发后想继续",
+          "variants": [
+            {
+              "id": "GOWPC11.V1",
+              "scene": "棋盘突然变了一个样",
+              "text": "回想一次法术把盘面变了以后。让你最想再试一盘的是什么？",
+              "question_type": "experience_reflection",
+              "source_ids": [
+                "GOW_MANA",
+                "GOW_BUILD",
+                "GOW_TURNS"
+              ],
+              "modes": [],
+              "options": [
+                {
+                  "id": "A",
+                  "label": "想弄清是哪张牌先动、哪个颜色后来填起来了",
+                  "signal": "puzzle_breaker"
+                },
+                {
+                  "id": "B",
+                  "label": "喜欢看到宝石接连掉下和牌陆续亮起，想再看一回",
+                  "signal": "feedback_engine"
+                }
+              ],
+              "design_purpose": "从明确的游戏反馈判断投入来自哪里。",
+              "interpretation_boundary": "只用见过的游戏反馈，不预设下一盘也发生。"
+            },
+            {
+              "id": "GOWPC11.ALT1",
+              "scene": "同一组法术接起来",
+              "text": "有次两张卡的法术接上了，你打完还记得那一盘。下次你更想试什么？",
+              "question_type": "experience_reflection",
+              "source_ids": [
+                "GOW_BUILD",
+                "GOW_FILTER",
+                "GOW_EXAMPLE"
+              ],
+              "modes": [],
+              "options": [
+                {
+                  "id": "A",
+                  "label": "只换掉其中一张，想知道原来到底哪张在起作用",
+                  "signal": "puzzle_breaker"
+                },
+                {
+                  "id": "B",
+                  "label": "保持常用组合，再找一张能接进去的牌试试",
+                  "signal": "build_alchemist"
+                }
+              ],
+              "design_purpose": "从明确的游戏反馈判断投入来自哪里。",
+              "interpretation_boundary": "比较的是已拥有卡牌。不用开包或掉落。"
+            },
+            {
+              "id": "GOWPC11.ALT2",
+              "scene": "少走一步还是多看盘面",
+              "text": "回想一盘你专注玩过的普通对战。哪类体验让你愿意再来一盘？",
+              "question_type": "experience_reflection",
+              "source_ids": [
+                "GOW_MANA",
+                "GOW_TURNS",
+                "GOW_STORE"
+              ],
+              "modes": [],
+              "options": [
+                {
+                  "id": "A",
+                  "label": "找清楚几组颜色的先后，试一次更顺的法术衔接",
+                  "signal": "puzzle_breaker"
+                },
+                {
+                  "id": "B",
+                  "label": "看宝石消下去和法术依次亮起，当时最有意思",
+                  "signal": "feedback_engine"
+                }
+              ],
+              "design_purpose": "从明确的游戏反馈判断投入来自哪里。",
+              "interpretation_boundary": "不依赖指定队伍。"
+            }
+          ]
+        },
+        {
+          "id": "GOWPC12",
+          "number": 12,
+          "scene": "一段远近不同的游戏目标",
+          "variants": [
+            {
+              "id": "GOWPC12.V1",
+              "scene": "完成探索后打开世界地图",
+              "text": "探索做完一趟，回到世界地图以后。你更想接下一段剧情，还是继续试手里这支队？",
+              "question_type": "experience_reflection",
+              "source_ids": [
+                "GOW_EXPLORE",
+                "GOW_KINGDOM",
+                "GOW_BUILD"
+              ],
+              "modes": [],
+              "options": [
+                {
+                  "id": "A",
+                  "label": "再开一个相近的探索，用同一队改一处做对照",
+                  "signal": "puzzle_breaker"
+                },
+                {
+                  "id": "B",
+                  "label": "接剧情，想看这次刚认识的角色后来去哪儿",
+                  "signal": "story_keeper"
+                }
+              ],
+              "design_purpose": "从剧情、关卡练习和组队进度回顾玩家受什么吸引。",
+              "interpretation_boundary": "只对已经体验过的普通游戏内容作答。"
+            },
+            {
+              "id": "GOWPC12.ALT1",
+              "scene": "找到合适队伍后的那一盘",
+              "text": "你终于配好一支顺手的队。什么最让你第二天还想接着玩？",
+              "question_type": "experience_reflection",
+              "source_ids": [
+                "GOW_FILTER",
+                "GOW_BUILD",
+                "GOW_STORE"
+              ],
+              "modes": [],
+              "options": [
+                {
+                  "id": "A",
+                  "label": "想接着把这队一点点搭全，看每张牌以后怎样发挥",
+                  "signal": "growth_keeper"
+                },
+                {
+                  "id": "B",
+                  "label": "想重玩熟悉的棋盘和队伍，照自己的节奏打一局",
+                  "signal": "cozy_resident"
+                }
+              ],
+              "design_purpose": "从剧情、关卡练习和组队进度回顾玩家受什么吸引。",
+              "interpretation_boundary": "不要求升级花费，只用已有队伍经历。"
+            },
+            {
+              "id": "GOWPC12.ALT2",
+              "scene": "什么让你点下一场",
+              "text": "想起一个只想轻松玩几盘的晚上。关掉一场结算后，什么最容易让你又按了开始？",
+              "question_type": "experience_reflection",
+              "source_ids": [
+                "GOW_STORE",
+                "GOW_MANA",
+                "GOW_KINGDOM"
+              ],
+              "modes": [],
+              "options": [
+                {
+                  "id": "A",
+                  "label": "喜欢刚才消宝石和法术出现的节奏，想再打一盘",
+                  "signal": "feedback_engine"
+                },
+                {
+                  "id": "B",
+                  "label": "看见一个游戏任务快做完，想接着把它收尾",
+                  "signal": "quest_board"
+                }
+              ],
+              "design_purpose": "从剧情、关卡练习和组队进度回顾玩家受什么吸引。",
+              "interpretation_boundary": "任何普通对战时段都可回答。"
+            }
+          ]
+        }
+      ],
+      "version": "0.5.0+dee8b2374461"
+    },
+    {
+      "id": "littlebusters262",
+      "title": "小小克星！",
+      "game_ids": [
+        "steam-635940"
+      ],
+      "scope": "Steam English Edition · 共同篇和已解锁路线",
+      "author_review": "source_checked_and_editorially_revised",
+      "player_trial": "not_performed",
+      "status": "released_exploratory",
+      "editorial_notes": [
+        "棒球、排名、读档、英日文本与地下迷宫使用 PC 英文版原生规则。只用全年龄剧情与日常内容。"
+      ],
+      "modes": [
+        {
+          "id": "default",
+          "label": "Steam English Edition · 共同篇和已解锁路线",
+          "initial_variants": {}
+        }
+      ],
+      "slots": [
+        {
+          "id": "LITTLEBUSTERS26201",
+          "number": 1,
+          "variants": [
+            {
+              "text": "共同篇弹出棒球练习的开关。铃已经准备投球。你这轮怎么选？",
+              "scene": "共同篇要不要打开练习",
+              "question_type": "situational_action",
+              "source_ids": [
+                "LB262_MANUAL",
+                "LB262_PLAY"
+              ],
+              "modes": [],
+              "options": [
+                {
+                  "id": "A",
+                  "label": "打开练习，跟大家真的打一回",
+                  "signal": "play_inventor"
+                },
+                {
+                  "id": "B",
+                  "label": "这轮先跳过，接着读队里发生的事",
+                  "signal": "story_keeper"
+                }
+              ],
+              "design_purpose": "区别先阅读队员故事和自己参与棒球练习。",
+              "interpretation_boundary": "只解释这次情境的偏好；不由效率、胜负或未体验推断能力与现实人格。",
+              "id": "LITTLEBUSTERS26201.V1"
+            },
+            {
+              "text": "读到校园日常，下一段可以继续故事，也有可参加的练习。你先留时间给哪边？",
+              "scene": "共同篇要不要打开练习的另一情境",
+              "question_type": "situational_action",
+              "source_ids": [
+                "LB262_STORE",
+                "LB262_MANUAL"
+              ],
+              "modes": [],
+              "options": [
+                {
+                  "id": "A",
+                  "label": "参加练习，看看角色状态会怎样变",
+                  "signal": "growth_keeper"
+                },
+                {
+                  "id": "B",
+                  "label": "继续读理树和伙伴的对话",
+                  "signal": "story_keeper"
+                }
+              ],
+              "design_purpose": "区别先阅读队员故事和自己参与棒球练习。",
+              "interpretation_boundary": "只解释这次情境的偏好；不由效率、胜负或未体验推断能力与现实人格。",
+              "id": "LITTLEBUSTERS26201.ALT1"
+            },
+            {
+              "text": "新一轮从共同篇开始。你上次打过棒球，这次可以省去练习。你会怎么开？",
+              "scene": "共同篇要不要打开练习的第三个场景",
+              "question_type": "situational_action",
+              "source_ids": [
+                "LB262_MANUAL",
+                "LB262_ROUTES"
+              ],
+              "modes": [],
+              "options": [
+                {
+                  "id": "A",
+                  "label": "保留练习，想再试队员间的连打",
+                  "signal": "practice_seeker"
+                },
+                {
+                  "id": "B",
+                  "label": "略过练习，把时间留给还没读到的路线",
+                  "signal": "seek_other_route"
+                }
+              ],
+              "design_purpose": "区别先阅读队员故事和自己参与棒球练习。",
+              "interpretation_boundary": "只解释这次情境的偏好；不由效率、胜负或未体验推断能力与现实人格。",
+              "id": "LITTLEBUSTERS26201.ALT2"
+            }
+          ]
+        },
+        {
+          "id": "LITTLEBUSTERS26202",
+          "number": 2,
+          "variants": [
+            {
+              "text": "铃刚又投了一球。你已打中几次，队员也把球打回来过。现在想练哪种？",
+              "scene": "这一球想追命中还是连打",
+              "question_type": "situational_action",
+              "source_ids": [
+                "LB262_MANUAL",
+                "LB262_PLAY"
+              ],
+              "modes": [],
+              "options": [
+                {
+                  "id": "A",
+                  "label": "试把回球接上，和场上的人多连几下",
+                  "signal": "score_goal_attempt"
+                },
+                {
+                  "id": "B",
+                  "label": "先把挥棒时点打稳",
+                  "signal": "practice_seeker"
+                }
+              ],
+              "design_purpose": "用游戏内击球计时与队员连打呈现不同目标。",
+              "interpretation_boundary": "只解释这次情境的偏好；不由效率、胜负或未体验推断能力与现实人格。",
+              "id": "LITTLEBUSTERS26202.V1"
+            },
+            {
+              "text": "练习中已经能击到球，切换视角的选项也能用。你接下来怎么做？",
+              "scene": "这一球想追命中还是连打的另一情境",
+              "question_type": "situational_action",
+              "source_ids": [
+                "LB262_MANUAL"
+              ],
+              "modes": [],
+              "options": [
+                {
+                  "id": "A",
+                  "label": "换个视角，看看用哪边比较顺",
+                  "signal": "try_action_variant"
+                },
+                {
+                  "id": "B",
+                  "label": "留在当前视角继续练熟",
+                  "signal": "practice_seeker"
+                }
+              ],
+              "design_purpose": "用游戏内击球计时与队员连打呈现不同目标。",
+              "interpretation_boundary": "只解释这次情境的偏好；不由效率、胜负或未体验推断能力与现实人格。",
+              "id": "LITTLEBUSTERS26202.ALT1"
+            },
+            {
+              "text": "刚结束一段顺手的连打。暂停菜单允许现在结束练习。你怎么选？",
+              "scene": "这一球想追命中还是连打的第三个场景",
+              "question_type": "situational_action",
+              "source_ids": [
+                "LB262_MANUAL",
+                "LB262_PLAY"
+              ],
+              "modes": [],
+              "options": [
+                {
+                  "id": "A",
+                  "label": "结束练习，把节奏接回故事",
+                  "signal": "story_keeper"
+                },
+                {
+                  "id": "B",
+                  "label": "继续打完剩下的球，看看能不能接更长",
+                  "signal": "score_goal_attempt"
+                }
+              ],
+              "design_purpose": "用游戏内击球计时与队员连打呈现不同目标。",
+              "interpretation_boundary": "只解释这次情境的偏好；不由效率、胜负或未体验推断能力与现实人格。",
+              "id": "LITTLEBUSTERS26202.ALT2"
+            }
+          ]
+        },
+        {
+          "id": "LITTLEBUSTERS26203",
+          "number": 3,
+          "variants": [
+            {
+              "text": "小小克星队的赛前会议上，能拖动守备位置和打顺。你先看哪边？",
+              "scene": "赛前先改打顺还是守备",
+              "question_type": "situational_action",
+              "source_ids": [
+                "LB262_MANUAL"
+              ],
+              "modes": [],
+              "options": [
+                {
+                  "id": "A",
+                  "label": "先排出场顺序，看看谁先打",
+                  "signal": "work_task_preparation_plan"
+                },
+                {
+                  "id": "B",
+                  "label": "先改能调整的守备位置，再检查打顺",
+                  "signal": "systems_builder"
+                }
+              ],
+              "design_purpose": "聚焦赛前实际可调整的选项和可见成员状态。",
+              "interpretation_boundary": "只解释这次情境的偏好；不由效率、胜负或未体验推断能力与现实人格。",
+              "id": "LITTLEBUSTERS26203.V1"
+            },
+            {
+              "text": "打顺已经有一版。现在你想继续按原先成员安排，或试个新顺序。你怎么定？",
+              "scene": "赛前先改打顺还是守备的另一情境",
+              "question_type": "situational_action",
+              "source_ids": [
+                "LB262_MANUAL"
+              ],
+              "modes": [],
+              "options": [
+                {
+                  "id": "A",
+                  "label": "沿用旧顺序，看看队员练过以后会怎样",
+                  "signal": "simulation_process_observation"
+                },
+                {
+                  "id": "B",
+                  "label": "调一调顺序，试没跑过的一版",
+                  "signal": "try_action_variant"
+                }
+              ],
+              "design_purpose": "聚焦赛前实际可调整的选项和可见成员状态。",
+              "interpretation_boundary": "只解释这次情境的偏好；不由效率、胜负或未体验推断能力与现实人格。",
+              "id": "LITTLEBUSTERS26203.ALT1"
+            },
+            {
+              "text": "正式比赛已经自动进行到下一位击球者，轮到你给出一项打击指示。你偏向哪种？",
+              "scene": "赛前先改打顺还是守备的第三个场景",
+              "question_type": "situational_action",
+              "source_ids": [
+                "LB262_MANUAL"
+              ],
+              "modes": [],
+              "options": [
+                {
+                  "id": "A",
+                  "label": "尝试打出一球更远的",
+                  "signal": "score_goal_attempt"
+                },
+                {
+                  "id": "B",
+                  "label": "改用近距离的轻打，让这次换种推进方式",
+                  "signal": "try_action_variant"
+                }
+              ],
+              "design_purpose": "聚焦赛前实际可调整的选项和可见成员状态。",
+              "interpretation_boundary": "只解释这次情境的偏好；不由效率、胜负或未体验推断能力与现实人格。",
+              "id": "LITTLEBUSTERS26203.ALT2"
+            }
+          ]
+        },
+        {
+          "id": "LITTLEBUSTERS26204",
+          "number": 4,
+          "variants": [
+            {
+              "text": "共同篇这天可以外出走走，排名也已打开。你现在先做哪件？",
+              "scene": "剧情中途要不要看对决排名",
+              "question_type": "situational_action",
+              "source_ids": [
+                "LB262_MANUAL",
+                "LB262_PLAY"
+              ],
+              "modes": [],
+              "options": [
+                {
+                  "id": "A",
+                  "label": "先开状态页，比较练习后的队员",
+                  "signal": "simulation_process_observation"
+                },
+                {
+                  "id": "B",
+                  "label": "先外出看看会碰到哪位队友",
+                  "signal": "wanderer"
+                }
+              ],
+              "design_purpose": "比较持续推进、查看队员状态与探索校园对决。",
+              "interpretation_boundary": "只解释这次情境的偏好；不由效率、胜负或未体验推断能力与现实人格。",
+              "id": "LITTLEBUSTERS26204.V1"
+            },
+            {
+              "text": "对决事件有开关，关掉后可以接着读剧情。你下一段要怎样？",
+              "scene": "剧情中途要不要看对决排名的另一情境",
+              "question_type": "situational_action",
+              "source_ids": [
+                "LB262_MANUAL"
+              ],
+              "modes": [],
+              "options": [
+                {
+                  "id": "A",
+                  "label": "关掉额外对决，把时间留给这条故事",
+                  "signal": "story_keeper"
+                },
+                {
+                  "id": "B",
+                  "label": "留下对决，想看看朋友碰上谁",
+                  "signal": "wanderer"
+                }
+              ],
+              "design_purpose": "比较持续推进、查看队员状态与探索校园对决。",
+              "interpretation_boundary": "只解释这次情境的偏好；不由效率、胜负或未体验推断能力与现实人格。",
+              "id": "LITTLEBUSTERS26204.ALT1"
+            },
+            {
+              "text": "理树这次刚看完一场自动对决。接下来你最想做什么？",
+              "scene": "剧情中途要不要看对决排名的第三个场景",
+              "question_type": "situational_action",
+              "source_ids": [
+                "LB262_MANUAL",
+                "LB262_PLAY"
+              ],
+              "modes": [],
+              "options": [
+                {
+                  "id": "A",
+                  "label": "回状态页，看看这次两人的数据",
+                  "signal": "simulation_process_observation"
+                },
+                {
+                  "id": "B",
+                  "label": "看看结果让排名变成什么样",
+                  "signal": "rank_worker"
+                }
+              ],
+              "design_purpose": "比较持续推进、查看队员状态与探索校园对决。",
+              "interpretation_boundary": "只解释这次情境的偏好；不由效率、胜负或未体验推断能力与现实人格。",
+              "id": "LITTLEBUSTERS26204.ALT2"
+            }
+          ]
+        },
+        {
+          "id": "LITTLEBUSTERS26205",
+          "number": 5,
+          "variants": [
+            {
+              "text": "课堂对话里冒出一个高亮词，能点开释义。你当时会怎么读？",
+              "scene": "关键词停一下还是继续读",
+              "question_type": "situational_action",
+              "source_ids": [
+                "LB262_MANUAL"
+              ],
+              "modes": [],
+              "options": [
+                {
+                  "id": "A",
+                  "label": "现在点开，看懂了再接下一句",
+                  "signal": "game_reference_first"
+                },
+                {
+                  "id": "B",
+                  "label": "先顺着对话读，过后去 Busterpedia 找它",
+                  "signal": "story_keeper"
+                }
+              ],
+              "design_purpose": "使用实际的 Busterpedia 与文本回退功能取舍阅读节奏。",
+              "interpretation_boundary": "只解释这次情境的偏好；不由效率、胜负或未体验推断能力与现实人格。",
+              "id": "LITTLEBUSTERS26205.V1"
+            },
+            {
+              "text": "Busterpedia 中已经能回查读过的词。你想找一个没记牢的说法。怎么查？",
+              "scene": "关键词停一下还是继续读的另一情境",
+              "question_type": "situational_action",
+              "source_ids": [
+                "LB262_MANUAL"
+              ],
+              "modes": [],
+              "options": [
+                {
+                  "id": "A",
+                  "label": "进词条列表，先直接找那一项",
+                  "signal": "game_reference_first"
+                },
+                {
+                  "id": "B",
+                  "label": "回退到角色刚说它的地方，看当时的语境",
+                  "signal": "puzzle_process_recording"
+                }
+              ],
+              "design_purpose": "使用实际的 Busterpedia 与文本回退功能取舍阅读节奏。",
+              "interpretation_boundary": "只解释这次情境的偏好；不由效率、胜负或未体验推断能力与现实人格。",
+              "id": "LITTLEBUSTERS26205.ALT1"
+            },
+            {
+              "text": "这段共同篇已经读过，但这次你想注意以前错过的提示。怎么用文本设置？",
+              "scene": "关键词停一下还是继续读的第三个场景",
+              "question_type": "situational_action",
+              "source_ids": [
+                "LB262_MANUAL"
+              ],
+              "modes": [],
+              "options": [
+                {
+                  "id": "A",
+                  "label": "保留高亮，停在没弄懂的词上",
+                  "signal": "game_reference_first"
+                },
+                {
+                  "id": "B",
+                  "label": "关高亮，先把人物这段话从头读顺",
+                  "signal": "story_keeper"
+                }
+              ],
+              "design_purpose": "使用实际的 Busterpedia 与文本回退功能取舍阅读节奏。",
+              "interpretation_boundary": "只解释这次情境的偏好；不由效率、胜负或未体验推断能力与现实人格。",
+              "id": "LITTLEBUSTERS26205.ALT2"
+            }
+          ]
+        },
+        {
+          "id": "LITTLEBUSTERS26206",
+          "number": 6,
+          "variants": [
+            {
+              "text": "理树遇到两个都想看的选项。你准备先试一边。怎么保存？",
+              "scene": "读到分支怎样留档",
+              "question_type": "situational_action",
+              "source_ids": [
+                "LB262_MANUAL",
+                "LB262_ROUTES"
+              ],
+              "modes": [],
+              "options": [
+                {
+                  "id": "A",
+                  "label": "快速存一下，先选自己最想看的",
+                  "signal": "quest_progress_review"
+                },
+                {
+                  "id": "B",
+                  "label": "单独留一个档，未来能回来走另一边",
+                  "signal": "puzzle_action_plan"
+                }
+              ],
+              "design_purpose": "用普通保存、快速保存与已读快进呈现玩家的分支取舍。",
+              "interpretation_boundary": "只解释这次情境的偏好；不由效率、胜负或未体验推断能力与现实人格。",
+              "id": "LITTLEBUSTERS26206.V1"
+            },
+            {
+              "text": "新周目碰到已经读过的共同篇。有快进可用。你这次怎么读？",
+              "scene": "读到分支怎样留档的另一情境",
+              "question_type": "situational_action",
+              "source_ids": [
+                "LB262_MANUAL",
+                "LB262_ROUTES"
+              ],
+              "modes": [],
+              "options": [
+                {
+                  "id": "A",
+                  "label": "照原节奏读，留意队员这次有什么变化",
+                  "signal": "story_keeper"
+                },
+                {
+                  "id": "B",
+                  "label": "快进读过的部分，到新的选项再停",
+                  "signal": "stated_objective_progress"
+                }
+              ],
+              "design_purpose": "用普通保存、快速保存与已读快进呈现玩家的分支取舍。",
+              "interpretation_boundary": "只解释这次情境的偏好；不由效率、胜负或未体验推断能力与现实人格。",
+              "id": "LITTLEBUSTERS26206.ALT1"
+            },
+            {
+              "text": "刚读完一条角色线，存档里也有共同篇的分支。下次你想从哪里继续？",
+              "scene": "读到分支怎样留档的第三个场景",
+              "question_type": "situational_action",
+              "source_ids": [
+                "LB262_MANUAL",
+                "LB262_ROUTES"
+              ],
+              "modes": [],
+              "options": [
+                {
+                  "id": "A",
+                  "label": "重开故事，从开头重新陪他们走一次",
+                  "signal": "story_keeper"
+                },
+                {
+                  "id": "B",
+                  "label": "加载共同篇的留档，试当时没选的回答",
+                  "signal": "reload_preferred_branch"
+                }
+              ],
+              "design_purpose": "用普通保存、快速保存与已读快进呈现玩家的分支取舍。",
+              "interpretation_boundary": "只解释这次情境的偏好；不由效率、胜负或未体验推断能力与现实人格。",
+              "id": "LITTLEBUSTERS26206.ALT2"
+            }
+          ]
+        },
+        {
+          "id": "LITTLEBUSTERS26207",
+          "number": 7,
+          "variants": [
+            {
+              "text": "英文版里可以切日文文本。刚碰到一句很有意思的对话。你会怎么读？",
+              "scene": "英日切换和语音先留哪边",
+              "question_type": "situational_action",
+              "source_ids": [
+                "LB262_STORE",
+                "LB262_MANUAL"
+              ],
+              "modes": [],
+              "options": [
+                {
+                  "id": "A",
+                  "label": "在这句切一次，看看两个版本怎样表达",
+                  "signal": "scene_inspection"
+                },
+                {
+                  "id": "B",
+                  "label": "保留当前语言，先听完这一段声音",
+                  "signal": "story_keeper"
+                }
+              ],
+              "design_purpose": "题面仅使用这版原生设置，避免把字幕语言当玩家能力。",
+              "interpretation_boundary": "只解释这次情境的偏好；不由效率、胜负或未体验推断能力与现实人格。",
+              "id": "LITTLEBUSTERS26207.V1"
+            },
+            {
+              "text": "有一段熟悉的校园对话想重读。关键信息已经知道了。你想怎么留意它？",
+              "scene": "英日切换和语音先留哪边的另一情境",
+              "question_type": "situational_action",
+              "source_ids": [
+                "LB262_STORE",
+                "LB262_MANUAL"
+              ],
+              "modes": [],
+              "options": [
+                {
+                  "id": "A",
+                  "label": "回看原文，留意这句是什么语气",
+                  "signal": "puzzle_process_recording"
+                },
+                {
+                  "id": "B",
+                  "label": "按正常方式走一遍，听角色如何说完",
+                  "signal": "story_keeper"
+                }
+              ],
+              "design_purpose": "题面仅使用这版原生设置，避免把字幕语言当玩家能力。",
+              "interpretation_boundary": "只解释这次情境的偏好；不由效率、胜负或未体验推断能力与现实人格。",
+              "id": "LITTLEBUSTERS26207.ALT1"
+            },
+            {
+              "text": "今天主要想看共同篇的新对话。你准备把阅读节奏设置在哪边？",
+              "scene": "英日切换和语音先留哪边的第三个场景",
+              "question_type": "situational_action",
+              "source_ids": [
+                "LB262_MANUAL"
+              ],
+              "modes": [],
+              "options": [
+                {
+                  "id": "A",
+                  "label": "快点找还没读过的部分，看到新分支再停",
+                  "signal": "stated_objective_progress"
+                },
+                {
+                  "id": "B",
+                  "label": "慢慢等语音播完，连已读的对话也听一遍",
+                  "signal": "cozy_resident"
+                }
+              ],
+              "design_purpose": "题面仅使用这版原生设置，避免把字幕语言当玩家能力。",
+              "interpretation_boundary": "只解释这次情境的偏好；不由效率、胜负或未体验推断能力与现实人格。",
+              "id": "LITTLEBUSTERS26207.ALT2"
+            }
+          ]
+        },
+        {
+          "id": "LITTLEBUSTERS26208",
+          "number": 8,
+          "variants": [
+            {
+              "text": "沙耶路线的地下迷宫已经开了。图上看得见走过的那条路，旁边还有岔口。你先往哪？",
+              "scene": "沙耶路线下地宫怎么选",
+              "question_type": "situational_action",
+              "source_ids": [
+                "LB262_MANUAL",
+                "LB262_ROUTES"
+              ],
+              "modes": [],
+              "options": [
+                {
+                  "id": "A",
+                  "label": "按小地图回到走过的一边，先把路线接顺",
+                  "signal": "route_choice"
+                },
+                {
+                  "id": "B",
+                  "label": "走没查过的岔口，看看这一层还有什么",
+                  "signal": "wanderer"
+                }
+              ],
+              "design_purpose": "限定在已开放的虚构迷宫，原版状态和地图行为都有对应。",
+              "interpretation_boundary": "只解释这次情境的偏好；不由效率、胜负或未体验推断能力与现实人格。",
+              "id": "LITTLEBUSTERS26208.V1"
+            },
+            {
+              "text": "地下迷宫中体力条还剩一些。眼前能向前，也能折回已经走过的位置。你选哪边？",
+              "scene": "沙耶路线下地宫怎么选的另一情境",
+              "question_type": "situational_action",
+              "source_ids": [
+                "LB262_MANUAL"
+              ],
+              "modes": [],
+              "options": [
+                {
+                  "id": "A",
+                  "label": "先折回到可认出的路，重新计划怎么走",
+                  "signal": "survival_status_review"
+                },
+                {
+                  "id": "B",
+                  "label": "继续到下一处转角，先看看有没有新状况",
+                  "signal": "wanderer"
+                }
+              ],
+              "design_purpose": "限定在已开放的虚构迷宫，原版状态和地图行为都有对应。",
+              "interpretation_boundary": "只解释这次情境的偏好；不由效率、胜负或未体验推断能力与现实人格。",
+              "id": "LITTLEBUSTERS26208.ALT1"
+            },
+            {
+              "text": "如果你这轮还没开放地宫，刚从共同篇的一句邀约中看到两种回答。你更想选哪类？",
+              "scene": "沙耶路线下地宫怎么选的第三个场景",
+              "question_type": "situational_action",
+              "source_ids": [
+                "LB262_STORE",
+                "LB262_ROUTES"
+              ],
+              "modes": [],
+              "options": [
+                {
+                  "id": "A",
+                  "label": "选自己上一周目没走过的一边",
+                  "signal": "seek_other_route"
+                },
+                {
+                  "id": "B",
+                  "label": "选我觉得理树当时最自然会说的那句",
+                  "signal": "role_player"
+                }
+              ],
+              "design_purpose": "限定在已开放的虚构迷宫，原版状态和地图行为都有对应。",
+              "interpretation_boundary": "只解释这次情境的偏好；不由效率、胜负或未体验推断能力与现实人格。",
+              "id": "LITTLEBUSTERS26208.ALT2"
+            }
+          ]
+        },
+        {
+          "id": "LITTLEBUSTERS26209",
+          "number": 9,
+          "variants": [
+            {
+              "text": "回想共同篇最早凑起棒球队那阵，你会先记得哪件事？",
+              "scene": "哪个队员片段让你停下来",
+              "question_type": "experience_reflection",
+              "source_ids": [
+                "LB262_STORE",
+                "LB262_ROUTES"
+              ],
+              "modes": [],
+              "options": [
+                {
+                  "id": "A",
+                  "label": "理树他们为什么还想一起做件事",
+                  "signal": "story_keeper"
+                },
+                {
+                  "id": "B",
+                  "label": "原本不熟的人加入后，队伍怎样变了",
+                  "signal": "systems_builder"
+                }
+              ],
+              "design_purpose": "回忆校园共同篇和具体人物，区分伙伴关系与组队过程。",
+              "interpretation_boundary": "只解释这次情境的偏好；不由效率、胜负或未体验推断能力与现实人格。",
+              "id": "LITTLEBUSTERS26209.V1"
+            },
+            {
+              "text": "想到铃投球那段，你愿意再看一遍的是哪一部分？",
+              "scene": "哪个队员片段让你停下来的另一情境",
+              "question_type": "experience_reflection",
+              "source_ids": [
+                "LB262_MANUAL",
+                "LB262_PLAY"
+              ],
+              "modes": [],
+              "options": [
+                {
+                  "id": "A",
+                  "label": "大家在球场上说过的那些话",
+                  "signal": "story_keeper"
+                },
+                {
+                  "id": "B",
+                  "label": "回球接上队员时，连打突然多起来",
+                  "signal": "feedback_engine"
+                }
+              ],
+              "design_purpose": "回忆校园共同篇和具体人物，区分伙伴关系与组队过程。",
+              "interpretation_boundary": "只解释这次情境的偏好；不由效率、胜负或未体验推断能力与现实人格。",
+              "id": "LITTLEBUSTERS26209.ALT1"
+            },
+            {
+              "text": "你读过小毬或库特的个人线。最能让你回去重读的是什么？",
+              "scene": "哪个队员片段让你停下来的第三个场景",
+              "question_type": "experience_reflection",
+              "source_ids": [
+                "LB262_STORE",
+                "LB262_ROUTES"
+              ],
+              "modes": [],
+              "options": [
+                {
+                  "id": "A",
+                  "label": "初见时没明白的性格，在个人篇里有了原因",
+                  "signal": "story_keeper"
+                },
+                {
+                  "id": "B",
+                  "label": "共同篇和个人篇里大家同框时的温度",
+                  "signal": "cozy_resident"
+                }
+              ],
+              "design_purpose": "回忆校园共同篇和具体人物，区分伙伴关系与组队过程。",
+              "interpretation_boundary": "只解释这次情境的偏好；不由效率、胜负或未体验推断能力与现实人格。",
+              "id": "LITTLEBUSTERS26209.ALT2"
+            }
+          ]
+        },
+        {
+          "id": "LITTLEBUSTERS26210",
+          "number": 10,
+          "variants": [
+            {
+              "text": "读完一条路线，菜单里相册和音乐都能进。你习惯先回去看哪边？",
+              "scene": "片尾后相册还是配乐",
+              "question_type": "experience_reflection",
+              "source_ids": [
+                "LB262_MANUAL"
+              ],
+              "modes": [],
+              "options": [
+                {
+                  "id": "A",
+                  "label": "开音乐，听一遍刚才那场放过的曲子",
+                  "signal": "cozy_resident"
+                },
+                {
+                  "id": "B",
+                  "label": "开相册，看看刚才那张图有没有另一版",
+                  "signal": "collector"
+                }
+              ],
+              "design_purpose": "用已经开放的音画回看功能观察玩家留住哪种体验。",
+              "interpretation_boundary": "只解释这次情境的偏好；不由效率、胜负或未体验推断能力与现实人格。",
+              "id": "LITTLEBUSTERS26210.V1"
+            },
+            {
+              "text": "打开已收录的 CG 时，你更愿意怎么看？",
+              "scene": "片尾后相册还是配乐的另一情境",
+              "question_type": "experience_reflection",
+              "source_ids": [
+                "LB262_MANUAL"
+              ],
+              "modes": [],
+              "options": [
+                {
+                  "id": "A",
+                  "label": "停在最喜欢的那张上，想想那段剧情",
+                  "signal": "story_keeper"
+                },
+                {
+                  "id": "B",
+                  "label": "翻它的几种画面变化，找之前没注意的细节",
+                  "signal": "scene_inspection"
+                }
+              ],
+              "design_purpose": "用已经开放的音画回看功能观察玩家留住哪种体验。",
+              "interpretation_boundary": "只解释这次情境的偏好；不由效率、胜负或未体验推断能力与现实人格。",
+              "id": "LITTLEBUSTERS26210.ALT1"
+            },
+            {
+              "text": "读完个人篇后，返回标题时能看已经读过的词和图。还想再开哪一栏？",
+              "scene": "片尾后相册还是配乐的第三个场景",
+              "question_type": "experience_reflection",
+              "source_ids": [
+                "LB262_MANUAL",
+                "LB262_ROUTES"
+              ],
+              "modes": [],
+              "options": [
+                {
+                  "id": "A",
+                  "label": "翻图册，看看自己这一轮留下的画面",
+                  "signal": "collector"
+                },
+                {
+                  "id": "B",
+                  "label": "再查一个和那条线有关的词",
+                  "signal": "game_reference_first"
+                }
+              ],
+              "design_purpose": "用已经开放的音画回看功能观察玩家留住哪种体验。",
+              "interpretation_boundary": "只解释这次情境的偏好；不由效率、胜负或未体验推断能力与现实人格。",
+              "id": "LITTLEBUSTERS26210.ALT2"
+            }
+          ]
+        },
+        {
+          "id": "LITTLEBUSTERS26211",
+          "number": 11,
+          "variants": [
+            {
+              "text": "已经读完一些角色线。看到 Refrain 的线索时，你最想先弄明白什么？",
+              "scene": "Refrain 前后最想追什么",
+              "question_type": "experience_reflection",
+              "source_ids": [
+                "LB262_ROUTES"
+              ],
+              "modes": [],
+              "options": [
+                {
+                  "id": "A",
+                  "label": "这几条故事以前没对上的地方",
+                  "signal": "puzzle_breaker"
+                },
+                {
+                  "id": "B",
+                  "label": "和铃有关的那几个片段，还有什么没读到",
+                  "signal": "story_keeper"
+                }
+              ],
+              "design_purpose": "在玩家见过的路线解锁范围内，区分拼接故事与深入角色。",
+              "interpretation_boundary": "只解释这次情境的偏好；不由效率、胜负或未体验推断能力与现实人格。",
+              "id": "LITTLEBUSTERS26211.V1"
+            },
+            {
+              "text": "从角色个人篇读回共同篇。你在重复过的对话里最留意什么？",
+              "scene": "Refrain 前后最想追什么的另一情境",
+              "question_type": "experience_reflection",
+              "source_ids": [
+                "LB262_ROUTES",
+                "LB262_MANUAL"
+              ],
+              "modes": [],
+              "options": [
+                {
+                  "id": "A",
+                  "label": "以前不起眼的一句，现在多了什么含义",
+                  "signal": "story_keeper"
+                },
+                {
+                  "id": "B",
+                  "label": "哪处我曾跳过，趁这回把场景补全",
+                  "signal": "collector"
+                }
+              ],
+              "design_purpose": "在玩家见过的路线解锁范围内，区分拼接故事与深入角色。",
+              "interpretation_boundary": "只解释这次情境的偏好；不由效率、胜负或未体验推断能力与现实人格。",
+              "id": "LITTLEBUSTERS26211.ALT1"
+            },
+            {
+              "text": "你已经有几个结尾记录。下一条线先挑什么？",
+              "scene": "Refrain 前后最想追什么的第三个场景",
+              "question_type": "experience_reflection",
+              "source_ids": [
+                "LB262_ROUTES"
+              ],
+              "modes": [],
+              "options": [
+                {
+                  "id": "A",
+                  "label": "挑一直最想了解的那个人",
+                  "signal": "story_keeper"
+                },
+                {
+                  "id": "B",
+                  "label": "挑上一次选择时唯一还没尝试的分支",
+                  "signal": "seek_other_route"
+                }
+              ],
+              "design_purpose": "在玩家见过的路线解锁范围内，区分拼接故事与深入角色。",
+              "interpretation_boundary": "只解释这次情境的偏好；不由效率、胜负或未体验推断能力与现实人格。",
+              "id": "LITTLEBUSTERS26211.ALT2"
+            }
+          ]
+        },
+        {
+          "id": "LITTLEBUSTERS26212",
+          "number": 12,
+          "variants": [
+            {
+              "text": "再开一轮《小小克星！》，你更希望从哪里开始？",
+              "scene": "下一次玩想重来哪个地方",
+              "question_type": "experience_reflection",
+              "source_ids": [
+                "LB262_MANUAL",
+                "LB262_ROUTES"
+              ],
+              "modes": [],
+              "options": [
+                {
+                  "id": "A",
+                  "label": "从没看过的人物选择留档出发",
+                  "signal": "seek_other_route"
+                },
+                {
+                  "id": "B",
+                  "label": "从共同篇球场开始，想把练习连打再玩顺",
+                  "signal": "practice_seeker"
+                }
+              ],
+              "design_purpose": "以真实的重读、比赛和迷宫选择收束问卷。",
+              "interpretation_boundary": "只解释这次情境的偏好；不由效率、胜负或未体验推断能力与现实人格。",
+              "id": "LITTLEBUSTERS26212.V1"
+            },
+            {
+              "text": "你以前玩过一次正式棒球赛。下次有什么会让你想再打一遍？",
+              "scene": "下一次玩想重来哪个地方的另一情境",
+              "question_type": "experience_reflection",
+              "source_ids": [
+                "LB262_MANUAL"
+              ],
+              "modes": [],
+              "options": [
+                {
+                  "id": "A",
+                  "label": "只想再和同一班人按原来的顺序打一次",
+                  "signal": "cozy_resident"
+                },
+                {
+                  "id": "B",
+                  "label": "想把赛前的打顺换成另一版",
+                  "signal": "try_action_variant"
+                }
+              ],
+              "design_purpose": "以真实的重读、比赛和迷宫选择收束问卷。",
+              "interpretation_boundary": "只解释这次情境的偏好；不由效率、胜负或未体验推断能力与现实人格。",
+              "id": "LITTLEBUSTERS26212.ALT1"
+            },
+            {
+              "text": "下次读到沙耶路线时，你更想把时间留在哪里？",
+              "scene": "下一次玩想重来哪个地方的第三个场景",
+              "question_type": "experience_reflection",
+              "source_ids": [
+                "LB262_MANUAL",
+                "LB262_ROUTES"
+              ],
+              "modes": [],
+              "options": [
+                {
+                  "id": "A",
+                  "label": "留给人物之间的新对话",
+                  "signal": "story_keeper"
+                },
+                {
+                  "id": "B",
+                  "label": "留给迷宫，想看看以前没去到的转角",
+                  "signal": "wanderer"
+                }
+              ],
+              "design_purpose": "以真实的重读、比赛和迷宫选择收束问卷。",
+              "interpretation_boundary": "只解释这次情境的偏好；不由效率、胜负或未体验推断能力与现实人格。",
+              "id": "LITTLEBUSTERS26212.ALT2"
+            }
+          ]
+        }
+      ],
+      "version": "0.5.0+1795e40332c0"
+    }
+  ],
+  "sources": [
+    {
+      "id": "GOW_STORE",
+      "title": "Steam · Gems of War（App 329110）",
+      "url": "https://store.steampowered.com/app/329110/Gems_of_War__Puzzle_RPG/",
+      "kind": "official_store",
+      "supports": [
+        "PC 版宝石消除、队伍和剧情战"
+      ],
+      "limits": "只采用实际可免费玩的队伍与关卡情境。",
+      "checked_at": "2026-12-01"
+    },
+    {
+      "id": "GOW_MANA",
+      "title": "505 Games · 法力与宝石消除",
+      "url": "https://support.505games.com/hc/en/gems-of-war/articles/mana-gem-mastery-and-mana-surge-186",
+      "kind": "official_support",
+      "supports": [
+        "消除彩色宝石为匹配颜色角色填法力",
+        "法力先给符合颜色和填充条件的前排"
+      ],
+      "limits": "只比较确定的颜色和当前状态，不用随机倍率。",
+      "checked_at": "2026-12-01"
+    },
+    {
+      "id": "GOW_TURNS",
+      "title": "505 Games · 四连、五连与冻结",
+      "url": "https://support.505games.com/hc/en/gems-of-war/articles/not-receiving-extra-turns-47",
+      "kind": "official_support",
+      "supports": [
+        "正常四连或五连可带来额外回合",
+        "冻结会取消相关颜色的额外回合"
+      ],
+      "limits": "题面只使用真能消成的棋组及已知异常状态，不保证随机掉落连锁。",
+      "checked_at": "2026-12-01"
+    },
+    {
+      "id": "GOW_BUILD",
+      "title": "505 Games · 队伍编排与旗帜",
+      "url": "https://support.505games.com/hc/en/gems-of-war/articles/team-building-tips-211",
+      "kind": "official_support",
+      "supports": [
+        "法力同色遮挡",
+        "首位承受骷髅攻击",
+        "法力生成者和爆破工具",
+        "旗帜增减法力颜色",
+        "王国与种族队伍奖励"
+      ],
+      "limits": "以玩家已拥有的单位与已显示的特性为条件。不按强度判断人格。",
+      "checked_at": "2026-12-01"
+    },
+    {
+      "id": "GOW_EXAMPLE",
+      "title": "505 Games · 常见队伍组合举例",
+      "url": "https://support.505games.com/hc/en/gems-of-war/articles/common-team-builds-for-gems-of-war-202",
+      "kind": "official_support",
+      "supports": [
+        "Rowanne、Sunbird、Fire Bomb 示例",
+        "哥布林法术与额外回合"
+      ],
+      "limits": "只用可确认的游戏卡牌名称及已有示例。不要求复刻阵容或使用付费、限时单位。",
+      "checked_at": "2026-12-01"
+    },
+    {
+      "id": "GOW_FILTER",
+      "title": "505 Games · 收藏、队伍与筛选",
+      "url": "https://support.505games.com/hc/en/gems-of-war/articles/troop-menu-and-filters-overview-207",
+      "kind": "official_support",
+      "supports": [
+        "已拥有、法力色、王国和种族筛选",
+        "队伍最多四位",
+        "兵种、武器、旗帜等标签"
+      ],
+      "limits": "只用当前游戏收藏。历史界面可能显示为 Collection 或 Troops。",
+      "checked_at": "2026-12-01"
+    },
+    {
+      "id": "GOW_CLASS",
+      "title": "505 Games · 为英雄队伍选职业",
+      "url": "https://support.505games.com/hc/en/gems-of-war/articles/equip-a-class-for-your-hero-172",
+      "kind": "official_support",
+      "supports": [
+        "不同队伍各自有职业",
+        "已解锁职业的特性与天赋可查看"
+      ],
+      "limits": "不假定任何职业或武器已经解锁。",
+      "checked_at": "2026-12-01"
+    },
+    {
+      "id": "GOW_KINGDOM",
+      "title": "505 Games · 解锁王国和剧情任务",
+      "url": "https://support.505games.com/hc/en/gems-of-war/articles/kingdoms-unlock-a-kingdom-and-kingdom-quests-192",
+      "kind": "official_support",
+      "supports": [
+        "各王国有独立任务链、关底和任务角色"
+      ],
+      "limits": "只问可进入王国，不依赖解锁消费。",
+      "checked_at": "2026-12-01"
+    },
+    {
+      "id": "GOW_EXPLORE",
+      "title": "505 Games · 探索模式",
+      "url": "https://support.505games.com/hc/en/gems-of-war/articles/explore-mode-109",
+      "kind": "official_support",
+      "supports": [
+        "各王国可探索",
+        "探索奖励标记、神话石共享",
+        "有选择的支线与后续节点"
+      ],
+      "limits": "按本局实际显示内容及难度，不设掉率、奖励数量或商店用途。",
+      "checked_at": "2026-12-01"
+    },
+    {
+      "id": "GOW_PATCH",
+      "title": "Infinity Plus Two · 9.3 探索更新",
+      "url": "https://community.gemsofwar.com/t/update-9-3-patch-notes/89946",
+      "kind": "official_patch",
+      "supports": [
+        "地图式探索节点",
+        "支线可选，推进下一战后离开的支线不可回头"
+      ],
+      "limits": "有关场景需要已更新到包含探索支线的版本。",
+      "checked_at": "2026-12-01"
+    },
+    {
+      "id": "GOW_HUNT",
+      "title": "505 Games · 寻宝与藏宝图",
+      "url": "https://support.505games.com/hc/en/gems-of-war/articles/treasure-hunt-and-treasure-maps-112",
+      "kind": "official_support",
+      "supports": [
+        "小游戏中合并同类图标提升一档",
+        "四连保回合，五连可多一回合",
+        "步数在板面显示"
+      ],
+      "limits": "不采用随机收益。与常规战斗盘面对照时只讨论本局游戏规则。",
+      "checked_at": "2026-12-01"
+    },
+    {
+      "id": "GOW_DELVE",
+      "title": "505 Games · 地底探险",
+      "url": "https://support.505games.com/hc/en/gems-of-war/articles/delves-176",
+      "kind": "official_support",
+      "supports": [
+        "地底地图房间和首领",
+        "同一队伍依次打房间，人员状态可持续",
+        "房间效果可能作用于后续"
+      ],
+      "limits": "只讨论已经打开的游戏地图，未体验可以换普通玩法。",
+      "checked_at": "2026-12-01"
+    },
+    {
+      "id": "LB262_STORE",
+      "title": "VisualArts／Key：Little Busters! English Edition",
+      "url": "https://store.steampowered.com/app/635940/Little_Busters_English_Edition/",
+      "kind": "official_store",
+      "checked_at": "2026-12-01",
+      "supports": [
+        "2017 年 Steam PC 版",
+        "校园棒球队、角色路线",
+        "英日文本即时切换和高清版"
+      ],
+      "limits": "不用于证明人格信号；不采用易变价格、伤害或数量。"
+    },
+    {
+      "id": "LB262_MANUAL",
+      "title": "VisualArts：Steam 英文版官方手册",
+      "url": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/635940/manuals/Little_Busters_English_Manual.pdf.pdf?t=1732683318",
+      "kind": "developer_manual",
+      "checked_at": "2026-12-01",
+      "supports": [
+        "第 4–8 页有相册、音乐、关键词、语音与状态",
+        "第 11 页存读档",
+        "第 12 页棒球练习和赛前守备打顺",
+        "地下迷宫地图和体力"
+      ],
+      "limits": "不用于证明人格信号；不采用易变价格、伤害或数量。"
+    },
+    {
+      "id": "LB262_ROUTES",
+      "title": "诚也的房间：Steam English Edition 一手路线记录",
+      "url": "https://seiya-saiga.com/game/key/littlebusters_english.html",
+      "kind": "firsthand_gameplay_documentation",
+      "checked_at": "2026-12-01",
+      "supports": [
+        "共同篇日期及六条角色路线",
+        "完成前置后出现的 Refrain 与额外路线",
+        "沙耶地下迷宫"
+      ],
+      "limits": "使用作者确认的 PC 英文版分支存在性；作品名、人物形象和台词不复制。"
+    },
+    {
+      "id": "LB262_PLAY",
+      "title": "共同篇实玩：击球练习与游戏内排名",
+      "url": "https://www.youtube.com/watch?v=d3BTzLa8Ujk",
+      "kind": "firsthand_gameplay_video",
+      "checked_at": "2026-12-01",
+      "supports": [
+        "铃投球、角色连打、对决排名和校园伙伴的活动界面"
+      ],
+      "limits": "用于交叉核对可见的练习经历，不采用固定次数或特定好感分值。"
+    }
+  ],
+  "pack_history": [
+    {
+      "game_ids": [
+        "steam-329110"
+      ],
+      "version": "0.5.0+dee8b2374461",
+      "path": "config/question-packs-history/gowpc-dee8b2374461.json"
+    },
+    {
+      "game_ids": [
+        "steam-635940"
+      ],
+      "version": "0.5.0+1795e40332c0",
+      "path": "config/question-packs-history/littlebusters262-1795e40332c0.json"
+    }
+  ],
+  "modules": [
+    "question_batch260_gemsofwar",
+    "question_batch262_littlebusters"
+  ]
+}

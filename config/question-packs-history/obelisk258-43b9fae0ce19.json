@@ -1,0 +1,993 @@
+{
+  "id": "obelisk258",
+  "title": "Across the Obelisk",
+  "game_ids": [
+    "steam-1385380"
+  ],
+  "scope": "PC 本体冒险 · 可按单人或合作经历作答",
+  "author_review": "source_checked_and_editorially_revised",
+  "player_trial": "not_performed",
+  "status": "released_exploratory",
+  "editorial_notes": [
+    "题面覆盖路线、城镇、四人队、腐化、装备与宠物，条件按本体已显示的选项。"
+  ],
+  "modes": [
+    {
+      "id": "default",
+      "label": "PC 本体冒险 · 可按单人或合作经历作答",
+      "initial_variants": {}
+    }
+  ],
+  "slots": [
+    {
+      "id": "OBELISK25801",
+      "number": 1,
+      "variants": [
+        {
+          "text": "开局地图出现两条路，一边是你认识的事件，另一边从没走过。第一站投哪条？",
+          "scene": "地图分岔先选哪条",
+          "question_type": "situational_action",
+          "source_ids": [
+            "OBEL258_CORE"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "走认识的事件，留好后面想去的节点",
+              "signal": "route_choice"
+            },
+            {
+              "id": "B",
+              "label": "走没走过那边，看看这一路有什么",
+              "signal": "wanderer"
+            }
+          ],
+          "design_purpose": "比较当前节点的事件、已知收益和探索目标。",
+          "interpretation_boundary": "只解释这次情境的偏好；不由效率、胜负或未体验推断能力与现实人格。",
+          "id": "OBELISK25801.V1"
+        },
+        {
+          "text": "下一个分岔一边能去事件，一边会先打常规节点。你想怎么走？",
+          "scene": "地图分岔先选哪条的另一情境",
+          "question_type": "situational_action",
+          "source_ids": [
+            "OBEL258_CORE",
+            "OBEL258_ANN"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "先做事件，看看镇上的人会给什么选项",
+              "signal": "story_keeper"
+            },
+            {
+              "id": "B",
+              "label": "先走常规路，让手里这套牌有机会跑起来",
+              "signal": "try_available_setup"
+            }
+          ],
+          "design_purpose": "比较当前节点的事件、已知收益和探索目标。",
+          "interpretation_boundary": "只解释这次情境的偏好；不由效率、胜负或未体验推断能力与现实人格。",
+          "id": "OBELISK25801.ALT1"
+        },
+        {
+          "text": "城刚补过牌。接下来一条路已走熟，另一条尽头是你这轮想找的节点。你先往哪边？",
+          "scene": "地图分岔先选哪条的第三个场景",
+          "question_type": "situational_action",
+          "source_ids": [
+            "OBEL258_CORE"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "挑通往目标的那条，先看沿路能不能接上",
+              "signal": "self_selected_goal_progress"
+            },
+            {
+              "id": "B",
+              "label": "留在熟路上，按本来的进度走",
+              "signal": "route_choice"
+            }
+          ],
+          "design_purpose": "比较当前节点的事件、已知收益和探索目标。",
+          "interpretation_boundary": "只解释这次情境的偏好；不由效率、胜负或未体验推断能力与现实人格。",
+          "id": "OBELISK25801.ALT2"
+        }
+      ]
+    },
+    {
+      "id": "OBELISK25802",
+      "number": 2,
+      "variants": [
+        {
+          "text": "队伍里已有想用的输出和治疗。最后一个位置还能补角色。你先考虑什么？",
+          "scene": "四人队先想定哪一件",
+          "question_type": "situational_action",
+          "source_ids": [
+            "OBEL258_PARTY",
+            "OBEL258_CORE"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "挑一个我没用熟的职业，想试它和这队能搭出什么",
+              "signal": "wanderer"
+            },
+            {
+              "id": "B",
+              "label": "补一个能给队友挡住压力的角色",
+              "signal": "systems_builder"
+            }
+          ],
+          "design_purpose": "以实际组队功能观察构筑与角色分工。",
+          "interpretation_boundary": "只解释这次情境的偏好；不由效率、胜负或未体验推断能力与现实人格。",
+          "id": "OBELISK25802.V1"
+        },
+        {
+          "text": "队伍选人画面上，有一位你一直用，也有位只刚解锁。你想为这把先定谁？",
+          "scene": "四人队先想定哪一件的另一情境",
+          "question_type": "situational_action",
+          "source_ids": [
+            "OBEL258_CORE",
+            "OBEL258_PARTY"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "先选刚解锁的那位，看看能走什么路线",
+              "signal": "wanderer"
+            },
+            {
+              "id": "B",
+              "label": "先选用熟的那位，照着他想队友",
+              "signal": "compare_available_setup"
+            }
+          ],
+          "design_purpose": "以实际组队功能观察构筑与角色分工。",
+          "interpretation_boundary": "只解释这次情境的偏好；不由效率、胜负或未体验推断能力与现实人格。",
+          "id": "OBELISK25802.ALT1"
+        },
+        {
+          "text": "合作开局，大家正在分派角色。你更想认领哪边？",
+          "scene": "四人队先想定哪一件的第三个场景",
+          "question_type": "situational_action",
+          "source_ids": [
+            "OBEL258_PARTY"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "和队友换一下常用角色，这轮试试新组合",
+              "signal": "social_spark"
+            },
+            {
+              "id": "B",
+              "label": "选自己习惯的位置，让队友有稳定的配合",
+              "signal": "systems_builder"
+            }
+          ],
+          "design_purpose": "以实际组队功能观察构筑与角色分工。",
+          "interpretation_boundary": "只解释这次情境的偏好；不由效率、胜负或未体验推断能力与现实人格。",
+          "id": "OBELISK25802.ALT2"
+        }
+      ]
+    },
+    {
+      "id": "OBELISK25803",
+      "number": 3,
+      "variants": [
+        {
+          "text": "奖励里有一张能给你叠当前状态的牌，也有一张能补另一个缺口。你带哪张？",
+          "scene": "奖励卡进不进牌堆",
+          "question_type": "situational_action",
+          "source_ids": [
+            "OBEL258_CORE",
+            "OBEL258_PATCH"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "接着叠已经有的效果",
+              "signal": "build_alchemist"
+            },
+            {
+              "id": "B",
+              "label": "拿能补缺口的那张，留做另一种用法",
+              "signal": "objective_requirement_review"
+            }
+          ],
+          "design_purpose": "区别拿新牌、让已有组合完整与控制抽到的牌。",
+          "interpretation_boundary": "只解释这次情境的偏好；不由效率、胜负或未体验推断能力与现实人格。",
+          "id": "OBELISK25803.V1"
+        },
+        {
+          "text": "奖励里两张牌都能用，一个适合这场刚打过的组合，一个适合你准备下城做的改动。先拿哪个？",
+          "scene": "奖励卡进不进牌堆的另一情境",
+          "question_type": "situational_action",
+          "source_ids": [
+            "OBEL258_CORE",
+            "OBEL258_ANN"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "拿给当前牌组用的，出城前不用改太多",
+              "signal": "compare_available_setup"
+            },
+            {
+              "id": "B",
+              "label": "给下一站留准备，按自己想换的方向拿",
+              "signal": "self_selected_goal_progress"
+            }
+          ],
+          "design_purpose": "区别拿新牌、让已有组合完整与控制抽到的牌。",
+          "interpretation_boundary": "只解释这次情境的偏好；不由效率、胜负或未体验推断能力与现实人格。",
+          "id": "OBELISK25803.ALT1"
+        },
+        {
+          "text": "你看着角色的牌组，一张最近一直没打出来，手上也有资源做点调整。进城先做什么？",
+          "scene": "奖励卡进不进牌堆的第三个场景",
+          "question_type": "situational_action",
+          "source_ids": [
+            "OBEL258_CORE",
+            "OBEL258_ANN"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "去除掉那张放着不用的牌",
+              "signal": "systems_builder"
+            },
+            {
+              "id": "B",
+              "label": "保留它，先去做一张想和它配的牌",
+              "signal": "build_alchemist"
+            }
+          ],
+          "design_purpose": "区别拿新牌、让已有组合完整与控制抽到的牌。",
+          "interpretation_boundary": "只解释这次情境的偏好；不由效率、胜负或未体验推断能力与现实人格。",
+          "id": "OBELISK25803.ALT2"
+        }
+      ]
+    },
+    {
+      "id": "OBELISK25804",
+      "number": 4,
+      "variants": [
+        {
+          "text": "城镇里有锻造和祭坛。碎片只够先做一件事。你准备怎么用？",
+          "scene": "城镇碎片花在哪里",
+          "question_type": "situational_action",
+          "source_ids": [
+            "OBEL258_CORE",
+            "OBEL258_PATCH",
+            "OBEL258_ANN"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "去祭坛升一张已经用顺手的牌",
+              "signal": "growth_keeper"
+            },
+            {
+              "id": "B",
+              "label": "去锻炉做一张缺的牌",
+              "signal": "self_selected_goal_progress"
+            }
+          ],
+          "design_purpose": "在做卡、升级和查看备选之间选第一步。",
+          "interpretation_boundary": "只解释这次情境的偏好；不由效率、胜负或未体验推断能力与现实人格。",
+          "id": "OBELISK25804.V1"
+        },
+        {
+          "text": "魔法锻炉里有两张想做的牌。它们都买得起，但今天只准备做一张。先配哪种？",
+          "scene": "城镇碎片花在哪里的另一情境",
+          "question_type": "situational_action",
+          "source_ids": [
+            "OBEL258_CORE",
+            "OBEL258_PATCH"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "给玩得最有感觉的英雄加一张同路的牌",
+              "signal": "build_alchemist"
+            },
+            {
+              "id": "B",
+              "label": "给目前抽起来最别扭的英雄补一张",
+              "signal": "systems_builder"
+            }
+          ],
+          "design_purpose": "在做卡、升级和查看备选之间选第一步。",
+          "interpretation_boundary": "只解释这次情境的偏好；不由效率、胜负或未体验推断能力与现实人格。",
+          "id": "OBELISK25804.ALT1"
+        },
+        {
+          "text": "牌已能选升级方向。一个支援全队，另一个加强这名英雄常做的事。你选哪个？",
+          "scene": "城镇碎片花在哪里的第三个场景",
+          "question_type": "situational_action",
+          "source_ids": [
+            "OBEL258_CORE",
+            "OBEL258_PATCH"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "继续强化这名英雄的拿手做法",
+              "signal": "build_alchemist"
+            },
+            {
+              "id": "B",
+              "label": "给队伍补支援，其他人的牌也会用得更顺",
+              "signal": "systems_builder"
+            }
+          ],
+          "design_purpose": "在做卡、升级和查看备选之间选第一步。",
+          "interpretation_boundary": "只解释这次情境的偏好；不由效率、胜负或未体验推断能力与现实人格。",
+          "id": "OBELISK25804.ALT2"
+        }
+      ]
+    },
+    {
+      "id": "OBELISK25805",
+      "number": 5,
+      "variants": [
+        {
+          "text": "到军械库了。你可以花金币给一个英雄补装备，也看到了能买的宠物。先看哪边？",
+          "scene": "商店预算先给哪个装备位",
+          "question_type": "situational_action",
+          "source_ids": [
+            "OBEL258_PATCH",
+            "OBEL258_ANN"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "先看装备，把队里一直空着的格补上",
+              "signal": "objective_requirement_review"
+            },
+            {
+              "id": "B",
+              "label": "先看宠物，给正在试的角色组合添点东西",
+              "signal": "build_alchemist"
+            }
+          ],
+          "design_purpose": "用明确的游戏内菜单比较不同成长计划。",
+          "interpretation_boundary": "只解释这次情境的偏好；不由效率、胜负或未体验推断能力与现实人格。",
+          "id": "OBELISK25805.V1"
+        },
+        {
+          "text": "城镇商店这轮只有一份预算。可以换战士正在用的装备，也能给另一人第一次配上。先给谁？",
+          "scene": "商店预算先给哪个装备位的另一情境",
+          "question_type": "situational_action",
+          "source_ids": [
+            "OBEL258_CORE",
+            "OBEL258_PATCH"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "先换战士的，让这套配置做完整",
+              "signal": "build_alchemist"
+            },
+            {
+              "id": "B",
+              "label": "先给装备还空着的人，把队伍补均衡",
+              "signal": "systems_builder"
+            }
+          ],
+          "design_purpose": "用明确的游戏内菜单比较不同成长计划。",
+          "interpretation_boundary": "只解释这次情境的偏好；不由效率、胜负或未体验推断能力与现实人格。",
+          "id": "OBELISK25805.ALT1"
+        },
+        {
+          "text": "喜欢的物品这回在军械库。直接买会少一笔金币留给城里的其他服务。你怎么办？",
+          "scene": "商店预算先给哪个装备位的第三个场景",
+          "question_type": "situational_action",
+          "source_ids": [
+            "OBEL258_PATCH",
+            "OBEL258_ANN"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "现在买，把这件装进一直想玩的搭配",
+              "signal": "build_alchemist"
+            },
+            {
+              "id": "B",
+              "label": "先比较其他服务需要多少钱，再决定买不买",
+              "signal": "management_status_review"
+            }
+          ],
+          "design_purpose": "用明确的游戏内菜单比较不同成长计划。",
+          "interpretation_boundary": "只解释这次情境的偏好；不由效率、胜负或未体验推断能力与现实人格。",
+          "id": "OBELISK25805.ALT2"
+        }
+      ]
+    },
+    {
+      "id": "OBELISK25806",
+      "number": 6,
+      "variants": [
+        {
+          "text": "这一路弹出可选腐化挑战。额外规则会让这段难一点，奖励里有想要的东西。你接吗？",
+          "scene": "腐化奖励值不值得改计划",
+          "question_type": "situational_action",
+          "source_ids": [
+            "OBEL258_CORE",
+            "OBEL258_ANN"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "不接，保留原来想跑的路线和节奏",
+              "signal": "pace_flexible"
+            },
+            {
+              "id": "B",
+              "label": "接，想试这队能不能在新规则下走完",
+              "signal": "score_goal_attempt"
+            }
+          ],
+          "design_purpose": "选择可见的额外约束与本轮收益，不把接受挑战当唯一正确。",
+          "interpretation_boundary": "只解释这次情境的偏好；不由效率、胜负或未体验推断能力与现实人格。",
+          "id": "OBELISK25806.V1"
+        },
+        {
+          "text": "遇到一项能升级装备的腐化奖励。状态还行，这轮的目的本来是看另一支路线。你会怎么选？",
+          "scene": "腐化奖励值不值得改计划的另一情境",
+          "question_type": "situational_action",
+          "source_ids": [
+            "OBEL258_ANN",
+            "OBEL258_PATCH"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "先把地图上要去的地方走到，不加这个约束",
+              "signal": "self_selected_goal_progress"
+            },
+            {
+              "id": "B",
+              "label": "接下来就追这个奖励，给手上的装备升一下",
+              "signal": "growth_keeper"
+            }
+          ],
+          "design_purpose": "选择可见的额外约束与本轮收益，不把接受挑战当唯一正确。",
+          "interpretation_boundary": "只解释这次情境的偏好；不由效率、胜负或未体验推断能力与现实人格。",
+          "id": "OBELISK25806.ALT1"
+        },
+        {
+          "text": "奖励页上两个可拿的方向都能用，一个是个人配置，一个能补队里缺的东西。你倾向拿哪边？",
+          "scene": "腐化奖励值不值得改计划的第三个场景",
+          "question_type": "situational_action",
+          "source_ids": [
+            "OBEL258_CORE",
+            "OBEL258_ANN"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "选能补队里的，和另外三人的牌放一起看",
+              "signal": "systems_builder"
+            },
+            {
+              "id": "B",
+              "label": "选个人方向，完成自己已经试了一路的配法",
+              "signal": "build_alchemist"
+            }
+          ],
+          "design_purpose": "选择可见的额外约束与本轮收益，不把接受挑战当唯一正确。",
+          "interpretation_boundary": "只解释这次情境的偏好；不由效率、胜负或未体验推断能力与现实人格。",
+          "id": "OBELISK25806.ALT2"
+        }
+      ]
+    },
+    {
+      "id": "OBELISK25807",
+      "number": 7,
+      "variants": [
+        {
+          "text": "城镇占卜已经开了，但手上也有一张牌等着升级。今天先花在哪？",
+          "scene": "城里商队和准备时间",
+          "question_type": "situational_action",
+          "source_ids": [
+            "OBEL258_PATCH",
+            "OBEL258_ANN"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "先进占卜，看看能不能拿到想要的新牌",
+              "signal": "wanderer"
+            },
+            {
+              "id": "B",
+              "label": "先把手里常用的那张升好",
+              "signal": "growth_keeper"
+            }
+          ],
+          "design_purpose": "比较买下一步所需、查牌或直接出城。",
+          "interpretation_boundary": "只解释这次情境的偏好；不由效率、胜负或未体验推断能力与现实人格。",
+          "id": "OBELISK25807.V1"
+        },
+        {
+          "text": "轮到出城前确认，你还有补给能换，金币和碎片都显示在界面上。你先做什么？",
+          "scene": "城里商队和准备时间的另一情境",
+          "question_type": "situational_action",
+          "source_ids": [
+            "OBEL258_ANN",
+            "OBEL258_TOWN"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "看商队的交换，把手上暂时不用的换一部分",
+              "signal": "management_status_review"
+            },
+            {
+              "id": "B",
+              "label": "先查四个人的卡和装备，按下一节点决定",
+              "signal": "mission_preparation_plan"
+            }
+          ],
+          "design_purpose": "比较买下一步所需、查牌或直接出城。",
+          "interpretation_boundary": "只解释这次情境的偏好；不由效率、胜负或未体验推断能力与现实人格。",
+          "id": "OBELISK25807.ALT1"
+        },
+        {
+          "text": "单人到城里，四套牌都可以看。你只想再动一处就出门。会先补哪里？",
+          "scene": "城里商队和准备时间的第三个场景",
+          "question_type": "situational_action",
+          "source_ids": [
+            "OBEL258_CORE",
+            "OBEL258_PATCH"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "只处理眼下最卡的一套，把缺牌先补完",
+              "signal": "systems_builder"
+            },
+            {
+              "id": "B",
+              "label": "挑一组原来想试但没接上的，换一张做个试验",
+              "signal": "try_action_variant"
+            }
+          ],
+          "design_purpose": "比较买下一步所需、查牌或直接出城。",
+          "interpretation_boundary": "只解释这次情境的偏好；不由效率、胜负或未体验推断能力与现实人格。",
+          "id": "OBELISK25807.ALT2"
+        }
+      ]
+    },
+    {
+      "id": "OBELISK25808",
+      "number": 8,
+      "variants": [
+        {
+          "text": "合作打到城镇，你的角色已装好，队友还有一套没定。你先做什么？",
+          "scene": "队友在城里等什么",
+          "question_type": "situational_action",
+          "source_ids": [
+            "OBEL258_PARTY",
+            "OBEL258_PATCH"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "先点准备，给他按自己的想法慢慢选",
+              "signal": "pace_flexible"
+            },
+            {
+              "id": "B",
+              "label": "一起看他在军械库的两件备选，帮忙比较",
+              "signal": "social_spark"
+            }
+          ],
+          "design_purpose": "合作角色控制和准备节奏为一组，保留单人可答的替代。",
+          "interpretation_boundary": "只解释这次情境的偏好；不由效率、胜负或未体验推断能力与现实人格。",
+          "id": "OBELISK25808.V1"
+        },
+        {
+          "text": "合作队在看地图。一个朋友想进新的事件，另一个想走熟路。你倾向怎么投？",
+          "scene": "队友在城里等什么的另一情境",
+          "question_type": "situational_action",
+          "source_ids": [
+            "OBEL258_PARTY",
+            "OBEL258_CORE"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "投熟路，想让这队有一次按原计划跑起的机会",
+              "signal": "systems_builder"
+            },
+            {
+              "id": "B",
+              "label": "投没走过的，和队友看看事件怎样展开",
+              "signal": "wanderer"
+            }
+          ],
+          "design_purpose": "合作角色控制和准备节奏为一组，保留单人可答的替代。",
+          "interpretation_boundary": "只解释这次情境的偏好；不由效率、胜负或未体验推断能力与现实人格。",
+          "id": "OBELISK25808.ALT1"
+        },
+        {
+          "text": "单人已经选了下一节点，队伍状态也看了一遍。临走前你最后停在哪个界面？",
+          "scene": "队友在城里等什么的第三个场景",
+          "question_type": "situational_action",
+          "source_ids": [
+            "OBEL258_CORE",
+            "OBEL258_PATCH"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "再看地图，让后面要走的节点连起来",
+              "signal": "route_choice"
+            },
+            {
+              "id": "B",
+              "label": "再看四套牌有没有位置能互相补一下",
+              "signal": "systems_builder"
+            }
+          ],
+          "design_purpose": "合作角色控制和准备节奏为一组，保留单人可答的替代。",
+          "interpretation_boundary": "只解释这次情境的偏好；不由效率、胜负或未体验推断能力与现实人格。",
+          "id": "OBELISK25808.ALT2"
+        }
+      ]
+    },
+    {
+      "id": "OBELISK25809",
+      "number": 9,
+      "variants": [
+        {
+          "text": "回想一次祭坛升级。你更记得哪种改变？",
+          "scene": "回想哪一张牌改变了队伍",
+          "question_type": "experience_reflection",
+          "source_ids": [
+            "OBEL258_CORE",
+            "OBEL258_PATCH"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "这一张一升，后来经常和另一张接在一起用",
+              "signal": "build_alchemist"
+            },
+            {
+              "id": "B",
+              "label": "升完才发现这个角色能承担队里以前缺的事",
+              "signal": "systems_builder"
+            }
+          ],
+          "design_purpose": "回顾一张卡加入或移除后可以看到的变化。",
+          "interpretation_boundary": "只解释这次情境的偏好；不由效率、胜负或未体验推断能力与现实人格。",
+          "id": "OBELISK25809.V1"
+        },
+        {
+          "text": "某次在锻炉做出想要的牌。你印象深的是哪一段？",
+          "scene": "回想哪一张牌改变了队伍的另一情境",
+          "question_type": "experience_reflection",
+          "source_ids": [
+            "OBEL258_CORE",
+            "OBEL258_PATCH"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "从路上就开始攒碎片，终于做出来",
+              "signal": "self_selected_goal_progress"
+            },
+            {
+              "id": "B",
+              "label": "做完后的几段，自己不断试它怎么加进牌组",
+              "signal": "try_action_variant"
+            }
+          ],
+          "design_purpose": "回顾一张卡加入或移除后可以看到的变化。",
+          "interpretation_boundary": "只解释这次情境的偏好；不由效率、胜负或未体验推断能力与现实人格。",
+          "id": "OBELISK25809.ALT1"
+        },
+        {
+          "text": "你清过一次牌组，把几张不用的拿掉。哪种体验最值得再做？",
+          "scene": "回想哪一张牌改变了队伍的第三个场景",
+          "question_type": "experience_reflection",
+          "source_ids": [
+            "OBEL258_CORE",
+            "OBEL258_ANN"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "能更常摸到自己想用的一组牌",
+              "signal": "build_alchemist"
+            },
+            {
+              "id": "B",
+              "label": "四个角色的牌少了重复功能，职责更清楚",
+              "signal": "systems_builder"
+            }
+          ],
+          "design_purpose": "回顾一张卡加入或移除后可以看到的变化。",
+          "interpretation_boundary": "只解释这次情境的偏好；不由效率、胜负或未体验推断能力与现实人格。",
+          "id": "OBELISK25809.ALT2"
+        }
+      ]
+    },
+    {
+      "id": "OBELISK25810",
+      "number": 10,
+      "variants": [
+        {
+          "text": "想起一次绕着地图走到原来没到过的节点。回去玩最想补什么？",
+          "scene": "哪段地图想回来走",
+          "question_type": "experience_reflection",
+          "source_ids": [
+            "OBEL258_CORE"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "先标好选中的节点，从另一头排一条到达路线",
+              "signal": "route_choice"
+            },
+            {
+              "id": "B",
+              "label": "补另一条路上的事件，看故事怎么接",
+              "signal": "story_keeper"
+            }
+          ],
+          "design_purpose": "反思剧情、绕路和追目标的亲身经历。",
+          "interpretation_boundary": "只解释这次情境的偏好；不由效率、胜负或未体验推断能力与现实人格。",
+          "id": "OBELISK25810.V1"
+        },
+        {
+          "text": "一次腐化挑战打完。什么让你更想再选一次？",
+          "scene": "哪段地图想回来走的另一情境",
+          "question_type": "experience_reflection",
+          "source_ids": [
+            "OBEL258_ANN",
+            "OBEL258_PATCH"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "我想把那次见到的装备奖励再拿来试配置",
+              "signal": "build_alchemist"
+            },
+            {
+              "id": "B",
+              "label": "我想看看换一支队能不能扛住同样的规则",
+              "signal": "score_goal_attempt"
+            }
+          ],
+          "design_purpose": "反思剧情、绕路和追目标的亲身经历。",
+          "interpretation_boundary": "只解释这次情境的偏好；不由效率、胜负或未体验推断能力与现实人格。",
+          "id": "OBELISK25810.ALT1"
+        },
+        {
+          "text": "进过好几个城镇之后，哪种东西你会记得最清楚？",
+          "scene": "哪段地图想回来走的第三个场景",
+          "question_type": "experience_reflection",
+          "source_ids": [
+            "OBEL258_CORE",
+            "OBEL258_TOWN"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "我在其中一座城怎么把缺的卡和装备找齐",
+              "signal": "quest_progress_review"
+            },
+            {
+              "id": "B",
+              "label": "每个镇在哪条路线下来，下一轮会怎么接",
+              "signal": "route_choice"
+            }
+          ],
+          "design_purpose": "反思剧情、绕路和追目标的亲身经历。",
+          "interpretation_boundary": "只解释这次情境的偏好；不由效率、胜负或未体验推断能力与现实人格。",
+          "id": "OBELISK25810.ALT2"
+        }
+      ]
+    },
+    {
+      "id": "OBELISK25811",
+      "number": 11,
+      "variants": [
+        {
+          "text": "回想给一个英雄买到喜欢的宠物。你最看重的是哪一段？",
+          "scene": "角色和宠物怎么成为你的搭配",
+          "question_type": "experience_reflection",
+          "source_ids": [
+            "OBEL258_PATCH",
+            "OBEL258_ANN"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "它第一次上场，和手里的牌产生的效果",
+              "signal": "build_alchemist"
+            },
+            {
+              "id": "B",
+              "label": "逛城镇或地图的时候，终于碰到想找的那一只",
+              "signal": "collector"
+            }
+          ],
+          "design_purpose": "记录队伍角色、装备位和宠物的持续兴趣。",
+          "interpretation_boundary": "只解释这次情境的偏好；不由效率、胜负或未体验推断能力与现实人格。",
+          "id": "OBELISK25811.V1"
+        },
+        {
+          "text": "合作时你第一次完全换了一个角色。哪件事让你愿意继续用？",
+          "scene": "角色和宠物怎么成为你的搭配的另一情境",
+          "question_type": "experience_reflection",
+          "source_ids": [
+            "OBEL258_PARTY",
+            "OBEL258_CORE"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "我能和朋友打出以前没有的配合",
+              "signal": "social_spark"
+            },
+            {
+              "id": "B",
+              "label": "我用几轮把这套牌从不熟练到用顺手",
+              "signal": "practice_seeker"
+            }
+          ],
+          "design_purpose": "记录队伍角色、装备位和宠物的持续兴趣。",
+          "interpretation_boundary": "只解释这次情境的偏好；不由效率、胜负或未体验推断能力与现实人格。",
+          "id": "OBELISK25811.ALT1"
+        },
+        {
+          "text": "单人玩了几轮同一支队。你下次最想改的是哪一处？",
+          "scene": "角色和宠物怎么成为你的搭配的第三个场景",
+          "question_type": "experience_reflection",
+          "source_ids": [
+            "OBEL258_CORE",
+            "OBEL258_PATCH"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "换一位英雄，看看牌组搭配会怎么变",
+              "signal": "try_action_variant"
+            },
+            {
+              "id": "B",
+              "label": "留人不换，给原来的角色用一套不同物品",
+              "signal": "build_alchemist"
+            }
+          ],
+          "design_purpose": "记录队伍角色、装备位和宠物的持续兴趣。",
+          "interpretation_boundary": "只解释这次情境的偏好；不由效率、胜负或未体验推断能力与现实人格。",
+          "id": "OBELISK25811.ALT2"
+        }
+      ]
+    },
+    {
+      "id": "OBELISK25812",
+      "number": 12,
+      "variants": [
+        {
+          "text": "下一局还是用同一个开局城镇。如果有一件事先换，你换什么？",
+          "scene": "下轮先改世界还是牌",
+          "question_type": "experience_reflection",
+          "source_ids": [
+            "OBEL258_CORE",
+            "OBEL258_PATCH"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "把开局的一张卡换成我这次想试的版本",
+              "signal": "build_alchemist"
+            },
+            {
+              "id": "B",
+              "label": "把第一站改到上次没去过的道路",
+              "signal": "wanderer"
+            }
+          ],
+          "design_purpose": "用真实的可变路线和卡牌选项收束复玩的目的。",
+          "interpretation_boundary": "只解释这次情境的偏好；不由效率、胜负或未体验推断能力与现实人格。",
+          "id": "OBELISK25812.V1"
+        },
+        {
+          "text": "想起上次商店因为缺资源没买到喜欢的装备。如果再玩，你更想试什么？",
+          "scene": "下轮先改世界还是牌的另一情境",
+          "question_type": "experience_reflection",
+          "source_ids": [
+            "OBEL258_CORE",
+            "OBEL258_ANN"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "沿着一条新路走，看看能找到什么替代物",
+              "signal": "wanderer"
+            },
+            {
+              "id": "B",
+              "label": "出城前先留钱，路上有机会就为它攒",
+              "signal": "work_task_preparation_plan"
+            }
+          ],
+          "design_purpose": "用真实的可变路线和卡牌选项收束复玩的目的。",
+          "interpretation_boundary": "只解释这次情境的偏好；不由效率、胜负或未体验推断能力与现实人格。",
+          "id": "OBELISK25812.ALT1"
+        },
+        {
+          "text": "你还在想上次和队友一起选的事件。想重开，最想改哪件？",
+          "scene": "下轮先改世界还是牌的第三个场景",
+          "question_type": "experience_reflection",
+          "source_ids": [
+            "OBEL258_CORE",
+            "OBEL258_PARTY"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "同一分支先用单人试，自己决定四人的搭配",
+              "signal": "build_alchemist"
+            },
+            {
+              "id": "B",
+              "label": "再约同一组人，共同决定上次没选的分支",
+              "signal": "social_spark"
+            }
+          ],
+          "design_purpose": "用真实的可变路线和卡牌选项收束复玩的目的。",
+          "interpretation_boundary": "只解释这次情境的偏好；不由效率、胜负或未体验推断能力与现实人格。",
+          "id": "OBELISK25812.ALT2"
+        }
+      ]
+    }
+  ],
+  "version": "0.5.0+43b9fae0ce19"
+}

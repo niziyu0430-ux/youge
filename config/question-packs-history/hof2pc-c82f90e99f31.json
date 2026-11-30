@@ -1,0 +1,1051 @@
+{
+  "id": "hof2pc",
+  "title": "Hand of Fate 2（卡牌及桌游）",
+  "game_ids": [
+    "steam-456670"
+  ],
+  "scope": "Steam App 456670《命运之手2》PC 本体，挑战地图、发牌人、遭遇与补给牌组、伙伴与剧情分支。",
+  "author_review": "edition_verified_official_mechanics_checked_and_copy_reviewed",
+  "player_trial": "not_performed",
+  "status": "released_exploratory",
+  "editorial_notes": [
+    "使用实际可到的地图牌位、可选的故事回应和已经开放的收藏或挑战。",
+    "12 道专属题、4 道跨游戏题，最多补问 2 道。各专属题可换两次。"
+  ],
+  "modes": [
+    {
+      "id": "default",
+      "label": "命运之手2 · PC 本体",
+      "initial_variants": {}
+    }
+  ],
+  "slots": [
+    {
+      "id": "HOF2PC01",
+      "number": 1,
+      "scene": "下一步走到哪张牌",
+      "variants": [
+        {
+          "id": "HOF2PC01.V1",
+          "scene": "女皇的国王大道",
+          "text": "《女皇》刚开局，国王大道已经翻开，旁边还有没见过的牌。你会先去哪张？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "HOF2_GAME",
+            "HOF2_DEALER",
+            "HOF2_EMPRESS"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "上国王大道，去下一张地图继续主线",
+              "signal": "stated_objective_progress"
+            },
+            {
+              "id": "B",
+              "label": "先翻旁边那张牌，看看这块地图还有谁",
+              "signal": "wanderer"
+            }
+          ],
+          "design_purpose": "在真的能到的牌位之间选路径。",
+          "interpretation_boundary": "两条走法都可选，道路可通往下一区域。"
+        },
+        {
+          "id": "HOF2PC01.ALT1",
+          "scene": "皇帝的遗物标记",
+          "text": "《皇帝》里，你能朝带标记的遗物走，也能拐去没翻开的支路找第四件。下一步去哪儿？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "HOF2_DEALER",
+            "HOF2_EMPEROR"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "拐去没翻开的支路，想找出那件没有标记的遗物",
+              "signal": "wanderer"
+            },
+            {
+              "id": "B",
+              "label": "先走有明确标记的牌，推进已经找到的线索",
+              "signal": "stated_objective_progress"
+            }
+          ],
+          "design_purpose": "在真的能到的牌位之间选路径。",
+          "interpretation_boundary": "相邻牌位均可达，不预告支路翻到什么。"
+        },
+        {
+          "id": "HOF2PC01.ALT2",
+          "scene": "战车到了城门",
+          "text": "《战车》走到城门，提示还有居民没找到，也允许去下一区。回头翻牌还是继续？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "HOF2_GAME",
+            "HOF2_CHARIOT",
+            "HOF2_DEALER"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "回头找没翻的牌，想带齐这一片的居民",
+              "signal": "quest_board"
+            },
+            {
+              "id": "B",
+              "label": "先去下一区，看看故事过了城门怎么接着走",
+              "signal": "story_keeper"
+            }
+          ],
+          "design_purpose": "在真的能到的牌位之间选路径。",
+          "interpretation_boundary": "该城门已达到普通通行条件，未找到的居民影响额外目标。"
+        }
+      ]
+    },
+    {
+      "id": "HOF2PC02",
+      "number": 2,
+      "scene": "这一轮的时间和补给",
+      "variants": [
+        {
+          "id": "HOF2PC02.V1",
+          "scene": "隐者的法师营地",
+          "text": "《隐者》到了法师营地，选补给会用掉几天，面板上的搜寻倒计时还在。你怎么走？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "HOF2_DEALER",
+            "HOF2_HERMIT"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "跳过补给，先去翻通往隐者的下一张牌",
+              "signal": "stated_objective_progress"
+            },
+            {
+              "id": "B",
+              "label": "先在这里拿补给，接受面板显示的日数变化",
+              "signal": "mission_preparation_plan"
+            }
+          ],
+          "design_purpose": "对当前地图用得到的准备和直走作取舍。",
+          "interpretation_boundary": "地图仍可继续，营地确有对应选项及日数提示。"
+        },
+        {
+          "id": "HOF2PC02.ALT1",
+          "scene": "正义的木材和石材",
+          "text": "《正义》从堡垒出发，木材和石材两处都能去，建造单上两种都缺。你会先去哪块？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "HOF2_GAME",
+            "HOF2_JUSTICE",
+            "HOF2_DEALER"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "先去木材点，想把这次离堡最近的路走完",
+              "signal": "route_choice"
+            },
+            {
+              "id": "B",
+              "label": "先去石材点，想补齐这轮盯着的那项建造",
+              "signal": "construction_action_plan"
+            }
+          ],
+          "design_purpose": "对当前地图用得到的准备和直走作取舍。",
+          "interpretation_boundary": "本局木材路更近，玩家选中的建造缺石材。只涉及虚构卡位。"
+        },
+        {
+          "id": "HOF2PC02.ALT2",
+          "scene": "正义营地的等待",
+          "text": "《正义》里伙伴暂时不能行动。营地可以等一回，也能离开去翻牌。下一步你选哪个？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "HOF2_CAMP",
+            "HOF2_GAME",
+            "HOF2_JUSTICE"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "先离开营地，去解决自己这轮能到的牌",
+              "signal": "available_operation_trial"
+            },
+            {
+              "id": "B",
+              "label": "在营地等一回，先让伙伴的恢复进度走一下",
+              "signal": "mission_preparation_plan"
+            }
+          ],
+          "design_purpose": "对当前地图用得到的准备和直走作取舍。",
+          "interpretation_boundary": "只在正义的等待选项确实可用时作答。"
+        }
+      ]
+    },
+    {
+      "id": "HOF2PC03",
+      "number": 3,
+      "scene": "最后一格牌组留给什么",
+      "variants": [
+        {
+          "id": "HOF2PC03.V1",
+          "scene": "女祭司之前挑遭遇牌",
+          "text": "要再打《女祭司》，遭遇栏还剩一格。能带上次给过祝福的牌，也能带没读完故事的牌。你放哪张？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "HOF2_GAME",
+            "HOF2_DEALER",
+            "HOF2_PRIESTESS"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "放能给祝福的遭遇，想把这次的祝福目标准备好",
+              "signal": "mission_preparation_plan"
+            },
+            {
+              "id": "B",
+              "label": "放故事没看完的牌，想再遇见它打开后面的剧情",
+              "signal": "story_keeper"
+            }
+          ],
+          "design_purpose": "根据手上的牌与接下来要玩的挑战挑一张。",
+          "interpretation_boundary": "两张遭遇已收藏且可加入。遇见与获得奖励都按棋局。"
+        },
+        {
+          "id": "HOF2PC03.ALT1",
+          "scene": "旧城前选补给",
+          "text": "再开《战车》前，初始补给只剩一格。你有食物牌，也有另一张常用补给。会带哪个？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "HOF2_GAME",
+            "HOF2_CHARIOT",
+            "HOF2_CHARIOT_DECK"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "带熟悉的补给，按上一盘顺手的方式开局",
+              "signal": "cozy_resident"
+            },
+            {
+              "id": "B",
+              "label": "多带食物，想留出几步把旧城的牌多翻一翻",
+              "signal": "mission_preparation_plan"
+            }
+          ],
+          "design_purpose": "根据手上的牌与接下来要玩的挑战挑一张。",
+          "interpretation_boundary": "两张均可加入该关卡补给栏。食物和偏好只属于棋局。"
+        },
+        {
+          "id": "HOF2PC03.ALT2",
+          "scene": "星星的遭遇位",
+          "text": "《星星》收遗物会带上诅咒。一张已解锁遭遇写着能处理诅咒，另一张连着伙伴故事。放哪张？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "HOF2_GAME",
+            "HOF2_STAR",
+            "HOF2_DEALER"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "放处理诅咒的牌，想给遗物目标留一个备选",
+              "signal": "mission_preparation_plan"
+            },
+            {
+              "id": "B",
+              "label": "放伙伴遭遇，想看看这趟能不能把故事接起来",
+              "signal": "story_keeper"
+            }
+          ],
+          "design_purpose": "根据手上的牌与接下来要玩的挑战挑一张。",
+          "interpretation_boundary": "两张在该挑战都合法，伙伴已经选好；不保证会被发到。"
+        }
+      ]
+    },
+    {
+      "id": "HOF2PC04",
+      "number": 4,
+      "scene": "先翻哪类已收的牌",
+      "variants": [
+        {
+          "id": "HOF2PC04.V1",
+          "scene": "代币筛选开不开",
+          "text": "牌组还空一格。收藏里有不少带代币的遭遇，也有这关常用的牌。你先看哪一边？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "HOF2_GAME",
+            "HOF2_FILTER",
+            "HOF2_TOKENS",
+            "HOF2_DEALER"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "先看这关用得上的旧卡，挑一张补进牌组",
+              "signal": "compare_available_setup"
+            },
+            {
+              "id": "B",
+              "label": "开代币筛选，看还能解开哪条牌故事",
+              "signal": "collector"
+            }
+          ],
+          "design_purpose": "从游戏编辑器中的真实分类挑要继续的事情。",
+          "interpretation_boundary": "两类牌均在可用收藏中。代币用于游戏内解锁。"
+        },
+        {
+          "id": "HOF2PC04.ALT1",
+          "scene": "装备牌旁有个达成条件",
+          "text": "编辑牌组时，两张装备都能放。常用的那张没有新解锁，没试过的那张带代币。你会带哪张？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "HOF2_GAME",
+            "HOF2_DEALER",
+            "HOF2_TOKENS"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "带有代币的那张，想按牌面目标试这一项",
+              "signal": "quest_board"
+            },
+            {
+              "id": "B",
+              "label": "带已经用顺的装备，先把注意力留给关卡故事",
+              "signal": "cozy_resident"
+            }
+          ],
+          "design_purpose": "从游戏编辑器中的真实分类挑要继续的事情。",
+          "interpretation_boundary": "装备均已拥有，代币并非选入牌组即获得。"
+        },
+        {
+          "id": "HOF2PC04.ALT2",
+          "scene": "重打还是读若干新卡",
+          "text": "刚开了一个代币，新的牌进了收藏。现在空出一点时间，你会先做什么？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "HOF2_GAME",
+            "HOF2_DEALER",
+            "HOF2_TOKENS",
+            "HOF2_FILTER"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "把能用的新牌换进牌组，立刻开一盘试它",
+              "signal": "available_operation_trial"
+            },
+            {
+              "id": "B",
+              "label": "先回收藏读新牌，看看它能放到什么场合",
+              "signal": "game_reference_first"
+            }
+          ],
+          "design_purpose": "从游戏编辑器中的真实分类挑要继续的事情。",
+          "interpretation_boundary": "只对已经解锁且确实可选的卡，不保证本局翻到。"
+        }
+      ]
+    },
+    {
+      "id": "HOF2PC05",
+      "number": 5,
+      "scene": "这局谁跟你来",
+      "variants": [
+        {
+          "id": "HOF2PC05.V1",
+          "scene": "吟游诗人和北地旅人",
+          "text": "伙伴栏里有常用的 Malaclypse，也有刚加入的 Colbjorn。下一场选谁同行？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "HOF2_GAME",
+            "HOF2_CAST",
+            "HOF2_DEALER",
+            "HOF2_EMPRESS"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "选 Colbjorn，想顺着北地旅人的故事开一次",
+              "signal": "story_keeper"
+            },
+            {
+              "id": "B",
+              "label": "用 Malaclypse，想继续和熟悉的吟游诗人走棋盘",
+              "signal": "cozy_resident"
+            }
+          ],
+          "design_purpose": "在已开放的伙伴名单中选一条愿意体验的故事。",
+          "interpretation_boundary": "两位已经解锁且本关允许自由选伙伴。"
+        },
+        {
+          "id": "HOF2PC05.ALT1",
+          "scene": "Estrella 解锁后的下一桌",
+          "text": "打过《战车》后，Estrella 已经可选。新关卡能自己挑伙伴。要换她，还是用上一位？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "HOF2_GAME",
+            "HOF2_CHARIOT",
+            "HOF2_DEALER"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "用上一位，想保留熟悉搭档，只换新挑战",
+              "signal": "try_available_setup"
+            },
+            {
+              "id": "B",
+              "label": "选 Estrella，想看看离开旧城之后她还有什么故事",
+              "signal": "story_keeper"
+            }
+          ],
+          "design_purpose": "在已开放的伙伴名单中选一条愿意体验的故事。",
+          "interpretation_boundary": "该挑战不锁定伙伴，两种选法均可。"
+        },
+        {
+          "id": "HOF2PC05.ALT2",
+          "scene": "只用已认识的同伴",
+          "text": "开局已经选好了 Malaclypse。你能把他的专属遭遇带入牌组，也能用自己熟悉的普通遭遇。放哪张？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "HOF2_GAME",
+            "HOF2_DEALER",
+            "HOF2_CAST"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "腾一格放他的牌，想听完这位伙伴剩下的故事",
+              "signal": "story_keeper"
+            },
+            {
+              "id": "B",
+              "label": "留给普通遭遇，仍想走上次已经铺好的思路",
+              "signal": "cozy_resident"
+            }
+          ],
+          "design_purpose": "在已开放的伙伴名单中选一条愿意体验的故事。",
+          "interpretation_boundary": "确已获得该伙伴遭遇卡且这一局允许选入。"
+        }
+      ]
+    },
+    {
+      "id": "HOF2PC06",
+      "number": 6,
+      "scene": "眼前这句要怎么选",
+      "variants": [
+        {
+          "id": "HOF2PC06.V1",
+          "scene": "西边传来的消息",
+          "text": "《魔术师》开场遇到石匠、粮车和铁匠。你会跟哪一拨人上路？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "HOF2_GAME",
+            "HOF2_MAGICIAN",
+            "HOF2_DEALER"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "跟铁匠，想看看起手会得到哪张装备牌",
+              "signal": "collector"
+            },
+            {
+              "id": "B",
+              "label": "跟粮车，想多留一些步数用来翻别处的牌",
+              "signal": "mission_preparation_plan"
+            },
+            {
+              "id": "C",
+              "label": "跟石匠，想从这个人开始看这趟故事",
+              "signal": "story_keeper"
+            }
+          ],
+          "design_purpose": "从真实出现的选项辨认想看的角色和想走的路线。",
+          "interpretation_boundary": "对应同一张开场遭遇的三个实际选项，只讨论牌桌资源。"
+        },
+        {
+          "id": "HOF2PC06.ALT1",
+          "scene": "女皇的长者还在面前",
+          "text": "《女皇》拿到长者给的物件后，还能问问题，也可以直接出发。你会怎么接？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "HOF2_GAME",
+            "HOF2_EMPRESS",
+            "HOF2_DEALER"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "多问一句，想弄明白长者为什么把它交给我",
+              "signal": "story_keeper"
+            },
+            {
+              "id": "B",
+              "label": "直接上路，先去走已经翻开的下一张牌",
+              "signal": "stated_objective_progress"
+            }
+          ],
+          "design_purpose": "从真实出现的选项辨认想看的角色和想走的路线。",
+          "interpretation_boundary": "对话未关闭，玩家还未离开长者遭遇。"
+        },
+        {
+          "id": "HOF2PC06.ALT2",
+          "scene": "山脚问同伴",
+          "text": "《女祭司》到了山脚。发牌人给了目标，同行伙伴还能多说几句。你会先做什么？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "HOF2_GAME",
+            "HOF2_PRIESTESS",
+            "HOF2_DEALER"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "先走下一张遭遇牌，把能推进的上山路线走起来",
+              "signal": "stated_objective_progress"
+            },
+            {
+              "id": "B",
+              "label": "问伙伴，想知道他怎么看这趟上山的事",
+              "signal": "story_keeper"
+            }
+          ],
+          "design_purpose": "从真实出现的选项辨认想看的角色和想走的路线。",
+          "interpretation_boundary": "当前选项确有询问和结束对话；离开后继续正常地图。"
+        }
+      ]
+    },
+    {
+      "id": "HOF2PC07",
+      "number": 7,
+      "scene": "金色目标要不要多走几步",
+      "variants": [
+        {
+          "id": "HOF2PC07.V1",
+          "scene": "死神看的是生命上限",
+          "text": "《死神》可以进最后一张牌了，生命上限已够普通目标，离金代币还差一点。你会先进吗？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "HOF2_GAME",
+            "HOF2_DEATH",
+            "HOF2_DEALER"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "先翻之前留着的一张遭遇牌，再回来看看上限有没有变化",
+              "signal": "quest_board"
+            },
+            {
+              "id": "B",
+              "label": "用现在的状态进入最后一张牌，想先把故事做完",
+              "signal": "story_keeper"
+            }
+          ],
+          "design_purpose": "区分正在推进的关卡和已经显示的可选条件。",
+          "interpretation_boundary": "两个目标的阈值不同。题目要求进入末牌与探索其余牌均还可选。"
+        },
+        {
+          "id": "HOF2PC07.ALT1",
+          "scene": "力量的额外装备条件",
+          "text": "《力量》走到镇上，工匠还能升级一件装备。防御还没到金代币要求。你会现在升级，还是直接离开？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "HOF2_GAME",
+            "HOF2_FILTER",
+            "HOF2_STRENGTH"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "先离开，想按现在的状态继续下一段挑战",
+              "signal": "stated_objective_progress"
+            },
+            {
+              "id": "B",
+              "label": "在这里用掉升级机会，想试着做完附加目标",
+              "signal": "quest_board"
+            }
+          ],
+          "design_purpose": "区分正在推进的关卡和已经显示的可选条件。",
+          "interpretation_boundary": "此镇还没使用升级，且已拥有一件可选装备；能继续普通路线。"
+        },
+        {
+          "id": "HOF2PC07.ALT2",
+          "scene": "修桥还是先补堡垒项目",
+          "text": "《正义》带回了木石，这回能先做桥或先升级堡垒项目。你想先把哪项点出来？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "HOF2_GAME",
+            "HOF2_JUSTICE"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "选桥，想在后几轮换条路去木材格",
+              "signal": "route_variant"
+            },
+            {
+              "id": "B",
+              "label": "选堡垒项目，先做完当前建造单上的一项",
+              "signal": "construction_action_plan"
+            }
+          ],
+          "design_purpose": "区分正在推进的关卡和已经显示的可选条件。",
+          "interpretation_boundary": "还未推进至最后一段，两个项目已开放，材料只够先做其中一项。"
+        }
+      ]
+    },
+    {
+      "id": "HOF2PC08",
+      "number": 8,
+      "scene": "失败以后怎么重来",
+      "variants": [
+        {
+          "id": "HOF2PC08.V1",
+          "scene": "隐者的倒计时到了",
+          "text": "有一次《隐者》倒计时走完，没找到人。这盘得重开。你会先读关卡规则，还是直接再走一回？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "HOF2_DEALER",
+            "HOF2_HERMIT"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "直接开同关，这次先翻另一侧的路",
+              "signal": "route_variant"
+            },
+            {
+              "id": "B",
+              "label": "先读倒计时规则，想认出是哪张牌用掉了几天",
+              "signal": "puzzle_breaker"
+            }
+          ],
+          "design_purpose": "比较失败后的重开、读规则和换关。",
+          "interpretation_boundary": "以本次走到关卡失败画面为前提，替代路线要等新棋盘发牌。"
+        },
+        {
+          "id": "HOF2PC08.ALT1",
+          "scene": "力量上次没完成",
+          "text": "《力量》上次中途失败。这次能重开，也能先回组牌页。你会先换一张起手补给吗？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "HOF2_DEALER",
+            "HOF2_STRENGTH",
+            "HOF2_GAME"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "先换一张想试的补给，看看开局面板怎样变",
+              "signal": "try_available_setup"
+            },
+            {
+              "id": "B",
+              "label": "原牌组直接重开，想先把这关的前几手走熟",
+              "signal": "practice_seeker"
+            }
+          ],
+          "design_purpose": "比较失败后的重开、读规则和换关。",
+          "interpretation_boundary": "两种均从新一轮挑战开始，不涉及读档改变判定。"
+        },
+        {
+          "id": "HOF2PC08.ALT2",
+          "scene": "打过一版，变体也能开",
+          "text": "一个已过的关卡提示，放入特定装备能开更难的一版。你下盘想重玩普通，还是开变体？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "HOF2_GAME",
+            "HOF2_REPLAY",
+            "HOF2_DEALER"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "换上那张牌开变体，想看看这个挑战如何改变",
+              "signal": "puzzle_breaker"
+            },
+            {
+              "id": "B",
+              "label": "用普通规则，想把上次没细看的遭遇看完",
+              "signal": "story_keeper"
+            }
+          ],
+          "design_purpose": "比较失败后的重开、读规则和换关。",
+          "interpretation_boundary": "前提是普通与变体均开放，指定卡已经可用。"
+        }
+      ]
+    },
+    {
+      "id": "HOF2PC09",
+      "number": 9,
+      "scene": "想起地图摆成什么样",
+      "variants": [
+        {
+          "id": "HOF2PC09.V1",
+          "scene": "最后一件没有标在图上",
+          "text": "回想《皇帝》的遗物地图，哪一点让你还想再来一次？",
+          "question_type": "experience_reflection",
+          "source_ids": [
+            "HOF2_GAME",
+            "HOF2_EMPEROR",
+            "HOF2_DEALER"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "找最后一件遗物时，想把没翻过的牌接着走完",
+              "signal": "wanderer"
+            },
+            {
+              "id": "B",
+              "label": "喜欢看标记提示和遗物进度一条条对上",
+              "signal": "puzzle_breaker"
+            }
+          ],
+          "design_purpose": "回顾卡片地图给玩家留下的具体印象。",
+          "interpretation_boundary": "只回顾亲自打开过的遗物地图。"
+        },
+        {
+          "id": "HOF2PC09.ALT1",
+          "scene": "发牌人重新铺了一层",
+          "text": "走过一张出口牌，发牌人重新铺出下一区。这个瞬间最让你想回去重玩的是哪一点？",
+          "question_type": "experience_reflection",
+          "source_ids": [
+            "HOF2_GAME",
+            "HOF2_DEV",
+            "HOF2_DEALER"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "喜欢牌飞到桌上、棋子又能往前走的感觉",
+              "signal": "feedback_engine"
+            },
+            {
+              "id": "B",
+              "label": "想看看新排出来的牌会把故事带去哪里",
+              "signal": "story_keeper"
+            }
+          ],
+          "design_purpose": "回顾卡片地图给玩家留下的具体印象。",
+          "interpretation_boundary": "选用普通的多地图挑战，不假定同一布局一定重现。"
+        },
+        {
+          "id": "HOF2PC09.ALT2",
+          "scene": "星星的门还有下一道",
+          "text": "打《星星》时，你看着一件遗物变成关闭传送门的进度。什么让你更想继续？",
+          "question_type": "experience_reflection",
+          "source_ids": [
+            "HOF2_GAME",
+            "HOF2_STAR",
+            "HOF2_DEALER"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "想把剩下的遗物和传送门逐个对上",
+              "signal": "quest_board"
+            },
+            {
+              "id": "B",
+              "label": "想弄清下件遗物会让已有的棋盘规则怎么变",
+              "signal": "puzzle_breaker"
+            }
+          ],
+          "design_purpose": "回顾卡片地图给玩家留下的具体印象。",
+          "interpretation_boundary": "只用已经发生过的遗物与门进度，不预报抽牌结果。"
+        }
+      ]
+    },
+    {
+      "id": "HOF2PC10",
+      "number": 10,
+      "scene": "伙伴让你记住了哪段",
+      "variants": [
+        {
+          "id": "HOF2PC10.V1",
+          "scene": "第一次碰到 Colbjorn",
+          "text": "回想《女皇》第一次见到 Colbjorn。后来他能选作同伴，什么让你想带他再走一局？",
+          "question_type": "experience_reflection",
+          "source_ids": [
+            "HOF2_GAME",
+            "HOF2_EMPRESS",
+            "HOF2_CAST",
+            "HOF2_DEALER",
+            "HOF2_MILESTONES"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "想换一套伙伴配法，看看自己的牌组会怎样变",
+              "signal": "build_alchemist"
+            },
+            {
+              "id": "B",
+              "label": "想知道这个北地旅人后来怎么想",
+              "signal": "story_keeper"
+            }
+          ],
+          "design_purpose": "把同伴的出场与卡组里的支线联系起来。",
+          "interpretation_boundary": "此题只适用于 Colbjorn 已开放且可选的挑战。"
+        },
+        {
+          "id": "HOF2PC10.ALT1",
+          "scene": "旧城过后还记得 Estrella",
+          "text": "回想和 Estrella 走《战车》那局。你后来最想再体验哪部分？",
+          "question_type": "experience_reflection",
+          "source_ids": [
+            "HOF2_GAME",
+            "HOF2_CHARIOT",
+            "HOF2_DEALER"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "想接着看她在帝国里的故事会怎么走下去",
+              "signal": "story_keeper"
+            },
+            {
+              "id": "B",
+              "label": "想再试一次城门前把居民找齐的棋盘目标",
+              "signal": "quest_board"
+            }
+          ],
+          "design_purpose": "把同伴的出场与卡组里的支线联系起来。",
+          "interpretation_boundary": "都在实玩过的旧城主线与可开关卡范围内。"
+        },
+        {
+          "id": "HOF2PC10.ALT2",
+          "scene": "同伴牌已经翻到下一张",
+          "text": "曾解开一张同伴遭遇，下一张也已出现在收藏。什么让你想把它加到下一局？",
+          "question_type": "experience_reflection",
+          "source_ids": [
+            "HOF2_GAME",
+            "HOF2_DEALER",
+            "HOF2_TOKENS"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "想把这位同伴一整组牌都收进来",
+              "signal": "collector"
+            },
+            {
+              "id": "B",
+              "label": "想接着看那位同伴没说完的事",
+              "signal": "story_keeper"
+            }
+          ],
+          "design_purpose": "把同伴的出场与卡组里的支线联系起来。",
+          "interpretation_boundary": "题中下一张已解锁并可加入，不推断后续解锁条件。"
+        }
+      ]
+    },
+    {
+      "id": "HOF2PC11",
+      "number": 11,
+      "scene": "挑战条件怎样留在记忆里",
+      "variants": [
+        {
+          "id": "HOF2PC11.V1",
+          "scene": "祝福数凑齐的那盘",
+          "text": "《女祭司》有一盘把祝福目标凑齐了。什么让你最想把那次体验重来一遍？",
+          "question_type": "experience_reflection",
+          "source_ids": [
+            "HOF2_GAME",
+            "HOF2_PRIESTESS",
+            "HOF2_DEALER"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "想重新沿着当时几张祝福遭遇把目标做齐",
+              "signal": "quest_board"
+            },
+            {
+              "id": "B",
+              "label": "想再看攒好祝福后，山顶见到女祭司的那段对话",
+              "signal": "story_keeper"
+            }
+          ],
+          "design_purpose": "既有规则限制也有故事目标时回顾哪点带来投入。",
+          "interpretation_boundary": "回顾确已进行到山顶的完整体验。"
+        },
+        {
+          "id": "HOF2PC11.ALT1",
+          "scene": "正义里的项目做到一半",
+          "text": "上一次《正义》，你来回把几次材料送回堡垒。最让你想重玩的是哪个部分？",
+          "question_type": "experience_reflection",
+          "source_ids": [
+            "HOF2_GAME",
+            "HOF2_JUSTICE"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "想试一次换顺序，看材料卡位和建造怎么接起来",
+              "signal": "puzzle_breaker"
+            },
+            {
+              "id": "B",
+              "label": "想让建造面板上那些还空着的项目逐项完成",
+              "signal": "growth_keeper"
+            }
+          ],
+          "design_purpose": "既有规则限制也有故事目标时回顾哪点带来投入。",
+          "interpretation_boundary": "材料和建造只指游戏里的数值和菜单。"
+        },
+        {
+          "id": "HOF2PC11.ALT2",
+          "scene": "星星拿到遗物后的提醒",
+          "text": "第一次发现《星星》的遗物还会带来诅咒。那时最让你想多玩几步的是什么？",
+          "question_type": "experience_reflection",
+          "source_ids": [
+            "HOF2_GAME",
+            "HOF2_STAR",
+            "HOF2_DEALER"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "想弄清新的牌面条件，弄明白这几步哪里不一样了",
+              "signal": "puzzle_breaker"
+            },
+            {
+              "id": "B",
+              "label": "想看看拿着遗物往下走，下一张故事牌会出现谁",
+              "signal": "story_keeper"
+            }
+          ],
+          "design_purpose": "既有规则限制也有故事目标时回顾哪点带来投入。",
+          "interpretation_boundary": "只回顾已经显示的诅咒说明和当前故事地图。"
+        }
+      ]
+    },
+    {
+      "id": "HOF2PC12",
+      "number": 12,
+      "scene": "还想回到发牌人的桌上",
+      "variants": [
+        {
+          "id": "HOF2PC12.V1",
+          "scene": "已有一个银色代币",
+          "text": "大地图上某关已有银代币，旁边也有一关没开过。今晚更想点回哪一处？",
+          "question_type": "experience_reflection",
+          "source_ids": [
+            "HOF2_GAME",
+            "HOF2_DEALER",
+            "HOF2_TOKENS",
+            "HOF2_EMPRESS"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "点另一关，想知道发牌人这回要讲哪段新故事",
+              "signal": "story_keeper"
+            },
+            {
+              "id": "B",
+              "label": "回有银代币的关，看看这一盘能不能把附加目标做完",
+              "signal": "quest_board"
+            }
+          ],
+          "design_purpose": "用新的挑战、牌图和重开体验辨认下一局的动机。",
+          "interpretation_boundary": "前一关有金代币目标，后一关已经开放。"
+        },
+        {
+          "id": "HOF2PC12.ALT1",
+          "scene": "同关再开时换什么",
+          "text": "有一关已经打过，重开前还能编辑遭遇和伙伴。下一桌更想改动哪一项？",
+          "question_type": "experience_reflection",
+          "source_ids": [
+            "HOF2_GAME",
+            "HOF2_DEALER",
+            "HOF2_CAST"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "保持伙伴，换一张遭遇，看看抽到时有何不同",
+              "signal": "puzzle_breaker"
+            },
+            {
+              "id": "B",
+              "label": "保留常用牌组，换一个已开放伙伴的故事来玩",
+              "signal": "story_keeper"
+            }
+          ],
+          "design_purpose": "用新的挑战、牌图和重开体验辨认下一局的动机。",
+          "interpretation_boundary": "该挑战允许选伙伴及遭遇；换伙伴时去掉不再可用的专属牌。"
+        },
+        {
+          "id": "HOF2PC12.ALT2",
+          "scene": "单纯想再翻一段地图",
+          "text": "打完一次多层地图挑战，离开牌桌前还有时间。再开一盘，你更想体验哪一头？",
+          "question_type": "experience_reflection",
+          "source_ids": [
+            "HOF2_GAME",
+            "HOF2_DEV",
+            "HOF2_DEALER"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "开下一个挑战，想读发牌人开头给的新任务",
+              "signal": "story_keeper"
+            },
+            {
+              "id": "B",
+              "label": "留在熟悉的挑战，想把上一盘没走的牌位看完",
+              "signal": "wanderer"
+            }
+          ],
+          "design_purpose": "用新的挑战、牌图和重开体验辨认下一局的动机。",
+          "interpretation_boundary": "重开会按本次组牌发牌，不保证原来的牌位复现。"
+        }
+      ]
+    }
+  ],
+  "version": "0.5.0+c82f90e99f31"
+}

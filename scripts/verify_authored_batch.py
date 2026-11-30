@@ -110,12 +110,22 @@ def verify_pack(declared):
             assert initial['can_replace'],'缺少适用替代：'+initial['id']
             actual=next(v for v in slot['variants'] if v['id']==initial['id'])
             kinds[actual['question_type']]+=1
-            replaced=v05.replace_question(form['response'],initial['id'])
-            restored=v05.replace_question(replaced['response'],replaced['questions'][slot['number']-1]['id'],undo=True)
-            assert restored['questions']==form['questions'],'撤销未恢复原题'
-            for variant in slot['variants']:
-                if variant.get('modes') and mode['id'] not in variant['modes']:
-                    continue
+            available=[variant for variant in slot['variants']
+                       if not variant.get('modes') or mode['id'] in variant['modes']]
+            position=slot['number']-1
+            replaced=form
+            seen={initial['id']}
+            for _ in available[1:]:
+                assert replaced['questions'][position]['can_replace']
+                replaced=v05.replace_question(replaced['response'],replaced['questions'][position]['id'])
+                seen.add(replaced['questions'][position]['id'])
+                assert questionnaires.questions(raw=replaced['response'])['questions']==replaced['questions'], '续答未保留替代题'
+            assert seen=={variant['id'] for variant in available}, '可用替代题未全部出现'
+            assert not replaced['questions'][position]['can_replace'], '替代题用尽后仍提示换题'
+            for _ in available[1:]:
+                replaced=v05.replace_question(replaced['response'],replaced['questions'][position]['id'],undo=True)
+            assert replaced['questions']==form['questions'], '连续撤销未恢复原题'
+            for variant in available:
                 raw=deepcopy(form['response'])
                 raw['fictional']=True
                 raw['question_variants'][slot['id']]=variant['id']

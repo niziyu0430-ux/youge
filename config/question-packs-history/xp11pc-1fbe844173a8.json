@@ -1,0 +1,1028 @@
+{
+  "id": "xp11pc",
+  "title": "X-Plane 11（太空及飞行模拟）",
+  "game_ids": [
+    "steam-269950"
+  ],
+  "scope": "Steam App 269950《X-Plane 11》桌面本体的机型和地点菜单、环境、视角、模拟学校、地图与本地保存。",
+  "author_review": "edition_verified_official_mechanics_checked_and_copy_reviewed",
+  "player_trial": "not_performed",
+  "status": "released_exploratory",
+  "editorial_notes": [
+    "按《X-Plane 11》已装本体内容作答。游戏内的机型、时间、地点和视角仅作为数字场景。",
+    "每题有两次换题。12 道专属题，4 道跨游戏题，最多 2 道补问。"
+  ],
+  "modes": [
+    {
+      "id": "default",
+      "label": "X-Plane 11 · 桌面本体",
+      "initial_variants": {}
+    }
+  ],
+  "slots": [
+    {
+      "id": "XP11PC01",
+      "number": 1,
+      "scene": "飞行设置里挑机型",
+      "variants": [
+        {
+          "id": "XP11PC01.V1",
+          "scene": "Cessna 172SP 还是 737-800",
+          "text": "新飞行页已选好同一个数字机场。Cessna 172SP 和 Boeing 737-800 都能开场。先看哪架？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "XP11_STORE",
+            "XP11_CRAFT",
+            "XP11_CONFIG"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "选 172SP，回到熟悉的小飞机窗景",
+              "signal": "cozy_resident"
+            },
+            {
+              "id": "B",
+              "label": "选 737-800，进去看看没试过的座舱画面",
+              "signal": "wanderer"
+            }
+          ],
+          "design_purpose": "从本体飞机列表选择想尝试的界面和画面。",
+          "interpretation_boundary": "只比较模拟器的默认机型和画面。"
+        },
+        {
+          "id": "XP11PC01.ALT1",
+          "scene": "星标列表还有新面孔",
+          "text": "选机型时，星标列表有你常用的一架，搜索结果还有一架没看过的。你先点哪张卡？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "XP11_CONFIG",
+            "XP11_VIEW"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "点没看过的卡片，试一次新机型的外观和视角",
+              "signal": "wanderer"
+            },
+            {
+              "id": "B",
+              "label": "先点星标的老机型，开一局自己熟的场景",
+              "signal": "cozy_resident"
+            }
+          ],
+          "design_purpose": "从本体飞机列表选择想尝试的界面和画面。",
+          "interpretation_boundary": "两架均为已安装默认机型。"
+        },
+        {
+          "id": "XP11PC01.ALT2",
+          "scene": "多种机型在同一页",
+          "text": "同一个模拟机场已选好。你想换飞机，但列表一下出来很多。先用哪个办法？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "XP11_CONFIG",
+            "XP11_CRAFT"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "按机型筛选，看看没接触过的那一类",
+              "signal": "wanderer"
+            },
+            {
+              "id": "B",
+              "label": "搜索一架早就想试的默认机型，开进去看",
+              "signal": "self_selected_goal_progress"
+            }
+          ],
+          "design_purpose": "从本体飞机列表选择想尝试的界面和画面。",
+          "interpretation_boundary": "只用界面筛选及搜索。"
+        }
+      ]
+    },
+    {
+      "id": "XP11PC02",
+      "number": 2,
+      "scene": "数字机场的起点预览",
+      "variants": [
+        {
+          "id": "XP11PC02.V1",
+          "scene": "西雅图两个起点",
+          "text": "地点面板里，西雅图 KSEA 的预览有两处可选起点。一处靠航站楼，一处能看到开阔的地景。先选哪处？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "XP11_CONFIG",
+            "XP11_MAP",
+            "XP11_SEA"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "选开阔的一处，先看看地景在远处怎么铺开",
+              "signal": "style_director"
+            },
+            {
+              "id": "B",
+              "label": "选航站楼旁，想先看看停机区的细节",
+              "signal": "scene_inspection"
+            }
+          ],
+          "design_purpose": "在位置面板选择开场画面和视角。",
+          "interpretation_boundary": "只选游戏预览中存在的静态开场位置。"
+        },
+        {
+          "id": "XP11PC02.ALT1",
+          "scene": "用列表还是俯视图",
+          "text": "位置设置里，左边是起点列表，右边俯视图上也能点。你想看没选过的一个起点，先用哪边？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "XP11_CONFIG",
+            "XP11_MAP"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "先扫列表，核对几个没选过的起点在哪里",
+              "signal": "navigation_information_review"
+            },
+            {
+              "id": "B",
+              "label": "在俯视图点一处感兴趣的位置，进场看看",
+              "signal": "wanderer"
+            }
+          ],
+          "design_purpose": "在位置面板选择开场画面和视角。",
+          "interpretation_boundary": "两个界面入口都显示可用。"
+        },
+        {
+          "id": "XP11PC02.ALT2",
+          "scene": "刚搜索出新地方",
+          "text": "新飞行里，你搜到一个没开过的已装机场。还有一个常用机场也在列表里。今晚选哪里？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "XP11_CONFIG",
+            "XP11_STORE"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "开常用机场，想从自己记得的画面开始",
+              "signal": "cozy_resident"
+            },
+            {
+              "id": "B",
+              "label": "开新机场，想看看游戏把这一带做成什么样",
+              "signal": "wanderer"
+            }
+          ],
+          "design_purpose": "在位置面板选择开场画面和视角。",
+          "interpretation_boundary": "两个机场对应本机已安装的游戏区域。"
+        }
+      ]
+    },
+    {
+      "id": "XP11PC03",
+      "number": 3,
+      "scene": "天气选择页",
+      "variants": [
+        {
+          "id": "XP11PC03.V1",
+          "scene": "同场景晴天还是多云",
+          "text": "模拟天气的滑块能选晴天和多云。机型和位置已经定好，你今天想用哪个画面？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "XP11_WEATHER",
+            "XP11_CONFIG",
+            "XP11_VIEW"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "用晴天，先看清这一带的地景",
+              "signal": "scene_inspection"
+            },
+            {
+              "id": "B",
+              "label": "换多云，想看看这一幕的光影怎么变",
+              "signal": "style_director"
+            }
+          ],
+          "design_purpose": "比较内置预设、自定义云层和重复观察条件。",
+          "interpretation_boundary": "只选游戏可见的天气预设。"
+        },
+        {
+          "id": "XP11PC03.ALT1",
+          "scene": "已经选了接近的云层",
+          "text": "你选好了差不多的天气。自定义页还能调画面里的云。你先直接开，还是再动一项？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "XP11_WEATHER",
+            "XP11_CONFIG"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "只改一层云，进同一地点对比画面",
+              "signal": "puzzle_breaker"
+            },
+            {
+              "id": "B",
+              "label": "用内置预设直接开，先看它原来的样子",
+              "signal": "available_operation_trial"
+            }
+          ],
+          "design_purpose": "比较内置预设、自定义云层和重复观察条件。",
+          "interpretation_boundary": "只讨论游戏里一项可编辑的云层效果。"
+        },
+        {
+          "id": "XP11PC03.ALT2",
+          "scene": "同样的画面想再看一遍",
+          "text": "上一局的云很好看。新飞行里能再用同一预设，也能换一档。你这次怎么选？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "XP11_WEATHER",
+            "XP11_CONFIG"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "保留上次的预设，想回到那个熟悉的画面",
+              "signal": "cozy_resident"
+            },
+            {
+              "id": "B",
+              "label": "换另一档，还是用同一架飞机看看差别",
+              "signal": "available_operation_trial"
+            }
+          ],
+          "design_purpose": "比较内置预设、自定义云层和重复观察条件。",
+          "interpretation_boundary": "只用手动内置选项，不依赖联网气象。"
+        }
+      ]
+    },
+    {
+      "id": "XP11PC04",
+      "number": 4,
+      "scene": "太阳和时段",
+      "variants": [
+        {
+          "id": "XP11PC04.V1",
+          "scene": "同一机位换点光",
+          "text": "时间滑块还能改，地点和飞机都不动。你打算用白天还是黄昏开这个场景？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "XP11_TIME",
+            "XP11_CONFIG",
+            "XP11_VIEW"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "拨到黄昏，想看看机身和窗外换了什么颜色",
+              "signal": "style_director"
+            },
+            {
+              "id": "B",
+              "label": "留在白天，继续看自己认识的那些细节",
+              "signal": "cozy_resident"
+            }
+          ],
+          "design_purpose": "在相同数字地点选时间和光线。",
+          "interpretation_boundary": "可见的时间和光线只来自游戏画面。"
+        },
+        {
+          "id": "XP11PC04.ALT1",
+          "scene": "日期和时刻只动一个",
+          "text": "你已经见过白天的这个机场。自定义时间里，日期和时刻都能动。你先试哪项？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "XP11_TIME",
+            "XP11_VIEW"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "只改时刻，看同一地点到了晚些时候是什么样",
+              "signal": "style_director"
+            },
+            {
+              "id": "B",
+              "label": "保持时刻只改日期，想看同样的钟点光线差多少",
+              "signal": "puzzle_breaker"
+            }
+          ],
+          "design_purpose": "在相同数字地点选时间和光线。",
+          "interpretation_boundary": "只做模拟画面对照，日照变化以该场景为准。"
+        },
+        {
+          "id": "XP11PC04.ALT2",
+          "scene": "两个变量先保留一个",
+          "text": "你准备给常玩的场景换个样子。飞行设置能改时间，也能换天气。你先选哪项？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "XP11_TIME",
+            "XP11_WEATHER",
+            "XP11_CONFIG"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "留原来的时段，只换天气看云景",
+              "signal": "available_operation_trial"
+            },
+            {
+              "id": "B",
+              "label": "换时段，保留上次的天气，看看远处光线",
+              "signal": "style_director"
+            }
+          ],
+          "design_purpose": "在相同数字地点选时间和光线。",
+          "interpretation_boundary": "两项设置均可在模拟器菜单里改。"
+        }
+      ]
+    },
+    {
+      "id": "XP11PC05",
+      "number": 5,
+      "scene": "飞行学校还是自由开场",
+      "variants": [
+        {
+          "id": "XP11PC05.V1",
+          "scene": "Flight School 还是新飞行",
+          "text": "主菜单里能进 Flight School，也能直接新开飞行。你今晚只玩一小会儿。先点哪边？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "XP11_SCHOOL",
+            "XP11_CONFIG"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "进飞行学校，选一项已有说明的模拟教程",
+              "signal": "stated_objective_progress"
+            },
+            {
+              "id": "B",
+              "label": "新开一个自己挑的场景，去看看窗外是什么样",
+              "signal": "wanderer"
+            }
+          ],
+          "design_purpose": "根据课程说明和已知的模拟内容选择当次投入。",
+          "interpretation_boundary": "只选择游戏入口，不设操作教学内容。"
+        },
+        {
+          "id": "XP11PC05.ALT1",
+          "scene": "同课再玩一遍",
+          "text": "学校里一课你看过，另一课从没点开。还有时间玩一个。你选哪个？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "XP11_SCHOOL"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "翻到新一课，想看看它有哪些没见过的提示",
+              "signal": "wanderer"
+            },
+            {
+              "id": "B",
+              "label": "再看以前那课，想把游戏里的提示顺序记熟",
+              "signal": "practice_seeker"
+            }
+          ],
+          "design_purpose": "根据课程说明和已知的模拟内容选择当次投入。",
+          "interpretation_boundary": "课程范围以当前安装可见为准。"
+        },
+        {
+          "id": "XP11PC05.ALT2",
+          "scene": "先找最熟的入口",
+          "text": "上次只玩到一个熟悉的数字机场。这回能先读飞行学校的说明，也能直接回原位置。你选哪个？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "XP11_SCHOOL",
+            "XP11_CONFIG",
+            "XP11_MAP"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "先读一段教程说明，弄清这个模拟器入口怎么用",
+              "signal": "game_reference_first"
+            },
+            {
+              "id": "B",
+              "label": "直接回原位置，用最熟悉的游戏画面开场",
+              "signal": "cozy_resident"
+            }
+          ],
+          "design_purpose": "根据课程说明和已知的模拟内容选择当次投入。",
+          "interpretation_boundary": "不要求做真实航空课程。"
+        }
+      ]
+    },
+    {
+      "id": "XP11PC06",
+      "number": 6,
+      "scene": "镜头与 Quick Look",
+      "variants": [
+        {
+          "id": "XP11PC06.V1",
+          "scene": "存一个镜头",
+          "text": "你在自己常用的 172SP 里调到了喜欢的窗景。Quick Look 还空着一格。你想先做什么？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "XP11_VIEW",
+            "XP11_CRAFT",
+            "XP11_CONFIG"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "先切到外部镜头，看看同一地点的另一种画面",
+              "signal": "available_operation_trial"
+            },
+            {
+              "id": "B",
+              "label": "把这个视角记进 Quick Look，下次直接叫回来",
+              "signal": "creative_save_local"
+            }
+          ],
+          "design_purpose": "给某个机型安排自己常用的看法。",
+          "interpretation_boundary": "只存游戏镜头，不存飞机操作。"
+        },
+        {
+          "id": "XP11PC06.ALT1",
+          "scene": "另一个机型有自己的视角",
+          "text": "换到另一架默认飞机后，镜头收藏属于这个机型。你想留一个新的视角，先怎么设？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "XP11_VIEW",
+            "XP11_CRAFT"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "照熟悉的窗景位置调一份新的，保留惯用画面",
+              "signal": "cozy_resident"
+            },
+            {
+              "id": "B",
+              "label": "趁机换个构图，保存看得到更多窗外的一版",
+              "signal": "style_director"
+            }
+          ],
+          "design_purpose": "给某个机型安排自己常用的看法。",
+          "interpretation_boundary": "各机型 Quick Look 独立，不要求旧预设能搬过去。"
+        },
+        {
+          "id": "XP11PC06.ALT2",
+          "scene": "追随还是座舱",
+          "text": "同一个游戏片段能用座舱镜头，也能切追随镜头。你打算先用哪一种看？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "XP11_VIEW",
+            "XP11_REPLAY"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "切追随镜头，先看机身和地景在一个画面里",
+              "signal": "style_director"
+            },
+            {
+              "id": "B",
+              "label": "坐在里面，继续看自己熟悉的窗景",
+              "signal": "cozy_resident"
+            }
+          ],
+          "design_purpose": "给某个机型安排自己常用的看法。",
+          "interpretation_boundary": "只选可用的模拟器镜头。"
+        }
+      ]
+    },
+    {
+      "id": "XP11PC07",
+      "number": 7,
+      "scene": "模拟地图怎么看",
+      "variants": [
+        {
+          "id": "XP11PC07.V1",
+          "scene": "地图拖远了",
+          "text": "地图拖远后，你已经看不到自己的机位了。还能继续看附近选中过的地点。先把图放哪？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "XP11_MAP",
+            "XP11_CONFIG"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "回到模拟飞机位置，弄清刚才玩到哪一带",
+              "signal": "navigation_information_review"
+            },
+            {
+              "id": "B",
+              "label": "留在选过的位置，继续放大看看那里的布局",
+              "signal": "scene_inspection"
+            }
+          ],
+          "design_purpose": "只在画面里查地点、机位和已记录轨迹。",
+          "interpretation_boundary": "只读模拟界面的当前标记。"
+        },
+        {
+          "id": "XP11PC07.ALT1",
+          "scene": "打开地图还是看自己的外部画面",
+          "text": "你想记住刚才那个拐弯的地景。模拟地图和外部视角都还能打开。先用什么看？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "XP11_MAP",
+            "XP11_VIEW",
+            "XP11_REPLAY"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "切外部镜头，顺着刚看见的景物认回去",
+              "signal": "scene_inspection"
+            },
+            {
+              "id": "B",
+              "label": "开地图，找已有的路径和地景位置",
+              "signal": "navigation_information_review"
+            }
+          ],
+          "design_purpose": "只在画面里查地点、机位和已记录轨迹。",
+          "interpretation_boundary": "只看模拟画面，不推导现实路径或程序。"
+        },
+        {
+          "id": "XP11PC07.ALT2",
+          "scene": "看远一点还是选中地点详情",
+          "text": "游戏地图里，你找到以前开过的地点。可以继续缩小看周边，也能点开它的详情。你先做哪项？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "XP11_MAP",
+            "XP11_CONFIG"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "缩小一点，看看周围还有哪个地点没去过",
+              "signal": "wanderer"
+            },
+            {
+              "id": "B",
+              "label": "先点开详情，核对这个数字地点和标记",
+              "signal": "navigation_information_review"
+            }
+          ],
+          "design_purpose": "只在画面里查地点、机位和已记录轨迹。",
+          "interpretation_boundary": "只核对画面里的地点名称与展示。"
+        }
+      ]
+    },
+    {
+      "id": "XP11PC08",
+      "number": 8,
+      "scene": "保存场景或回放",
+      "variants": [
+        {
+          "id": "XP11PC08.V1",
+          "scene": "要留同一个起点还是整段回放",
+          "text": "这局的光线和位置你很满意。保存菜单能存情境，也能存回放。你先存哪个？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "XP11_SAVE",
+            "XP11_REPLAY"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "存回放，想留住这次已经发生的过程",
+              "signal": "game_recording"
+            },
+            {
+              "id": "B",
+              "label": "存情境，想以后从同样的画面和位置继续玩",
+              "signal": "self_selected_goal_progress"
+            }
+          ],
+          "design_purpose": "在可再次使用的快照和已有过程记录中选择。",
+          "interpretation_boundary": "情境是快照，回放是供查看的片段。两项均按当前可用。"
+        },
+        {
+          "id": "XP11PC08.ALT1",
+          "scene": "打开昨日的两份记录",
+          "text": "打开已保存飞行时，昨天的情境和回放都在。今晚你先点哪个？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "XP11_SAVE",
+            "XP11_VIEW",
+            "XP11_REPLAY"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "加载情境，换个游戏镜头从那个位置再玩",
+              "signal": "style_director"
+            },
+            {
+              "id": "B",
+              "label": "打开回放，给昨天印象最深的那段记下时间",
+              "signal": "game_recording"
+            }
+          ],
+          "design_purpose": "在可再次使用的快照和已有过程记录中选择。",
+          "interpretation_boundary": "两份文件均由玩家提前保存，题面不要求外部分享。"
+        },
+        {
+          "id": "XP11PC08.ALT2",
+          "scene": "截图还是可播放文件",
+          "text": "你很喜欢这次的一幕，但只想留一种记录。当前能截一张图，也能存回放。你选哪样？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "XP11_SAVE",
+            "XP11_VIEW"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "留回放，想以后从头再看那一小段",
+              "signal": "game_recording"
+            },
+            {
+              "id": "B",
+              "label": "留截图，把喜欢的光线和视角定在这一帧",
+              "signal": "style_director"
+            }
+          ],
+          "design_purpose": "在可再次使用的快照和已有过程记录中选择。",
+          "interpretation_boundary": "只保存本地游戏内容。"
+        }
+      ]
+    },
+    {
+      "id": "XP11PC09",
+      "number": 9,
+      "scene": "回放里想再看什么",
+      "variants": [
+        {
+          "id": "XP11PC09.V1",
+          "scene": "回放停在选好的地方",
+          "text": "想想你打开回放停住的那一刻。接下来更愿意看一遍过程，还是换个镜头看这一帧？",
+          "question_type": "experience_reflection",
+          "source_ids": [
+            "XP11_REPLAY",
+            "XP11_VIEW"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "继续播，看完后把想再找的那一小段记下来",
+              "signal": "game_recording"
+            },
+            {
+              "id": "B",
+              "label": "留在这一帧，换镜头看看另一边的构图",
+              "signal": "style_director"
+            }
+          ],
+          "design_purpose": "回顾自己录下的场景、机位和光线。",
+          "interpretation_boundary": "只回看内部录像所含内容。"
+        },
+        {
+          "id": "XP11PC09.ALT1",
+          "scene": "想重新找到那一幕",
+          "text": "回想一回你拖动回放时间轴。有一段只出现了一下。你当时为什么还想来回找？",
+          "question_type": "experience_reflection",
+          "source_ids": [
+            "XP11_REPLAY",
+            "XP11_VIEW"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "想留住那一幕的画面，用自己喜欢的镜头再看",
+              "signal": "style_director"
+            },
+            {
+              "id": "B",
+              "label": "想找它究竟在哪一秒出现，反复对照前后",
+              "signal": "puzzle_breaker"
+            }
+          ],
+          "design_purpose": "回顾自己录下的场景、机位和光线。",
+          "interpretation_boundary": "回放内容为模拟器记录。没有导入真实飞行数据。"
+        },
+        {
+          "id": "XP11PC09.ALT2",
+          "scene": "没存文件，但还在这局里",
+          "text": "想起刚玩完一段又想回看的时候。就地回放还能打开。你通常最想回看什么？",
+          "question_type": "experience_reflection",
+          "source_ids": [
+            "XP11_REPLAY",
+            "XP11_VIEW"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "找出现过的新地景，看它是不是刚才没注意到的地方",
+              "signal": "wanderer"
+            },
+            {
+              "id": "B",
+              "label": "找自己最喜欢的几秒，回来再看一次",
+              "signal": "cozy_resident"
+            }
+          ],
+          "design_purpose": "回顾自己录下的场景、机位和光线。",
+          "interpretation_boundary": "当前飞行段在回放范围内，不要求曾经保存文件。"
+        }
+      ]
+    },
+    {
+      "id": "XP11PC10",
+      "number": 10,
+      "scene": "轨迹、日志和记录",
+      "variants": [
+        {
+          "id": "XP11PC10.V1",
+          "scene": "路径和飞机画面",
+          "text": "回想你打开过的三维路径显示。你最想留的是那条线，还是不开线的画面？",
+          "question_type": "experience_reflection",
+          "source_ids": [
+            "XP11_REPLAY",
+            "XP11_VIEW"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "关掉路径，回到只有飞机和地景的那一幕",
+              "signal": "style_director"
+            },
+            {
+              "id": "B",
+              "label": "留路径，想对照已走的模拟片段到底在哪里转过",
+              "signal": "puzzle_breaker"
+            }
+          ],
+          "design_purpose": "回顾自己在模拟器中愿意保留的经历。",
+          "interpretation_boundary": "三维线仅是游戏中已有经过记录。"
+        },
+        {
+          "id": "XP11PC10.ALT1",
+          "scene": "翻日志的一回",
+          "text": "想起翻游戏自带日志的时候。你更愿意接着看以前的地点，还是看机型记录？",
+          "question_type": "experience_reflection",
+          "source_ids": [
+            "XP11_LOG",
+            "XP11_CRAFT"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "翻到某个记得的地方，补一笔自己那天的体验",
+              "signal": "game_recording"
+            },
+            {
+              "id": "B",
+              "label": "扫一遍已有机型记录，把还没仔细体验的挑出来",
+              "signal": "collector"
+            }
+          ],
+          "design_purpose": "回顾自己在模拟器中愿意保留的经历。",
+          "interpretation_boundary": "按当前日志真实字段作答，记下可以由玩家自己做。"
+        },
+        {
+          "id": "XP11PC10.ALT2",
+          "scene": "结束时还想记一个东西",
+          "text": "想想你结束一局后主动记下东西的那次。什么最值得记，给下回再开时用？",
+          "question_type": "experience_reflection",
+          "source_ids": [
+            "XP11_SAVE",
+            "XP11_CONFIG",
+            "XP11_VIEW",
+            "XP11_TIME"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "记住当时的镜头和光线，下次想再找同一种画面",
+              "signal": "style_director"
+            },
+            {
+              "id": "B",
+              "label": "记住机型和地点，下次可以用原来的组合再开",
+              "signal": "game_recording"
+            }
+          ],
+          "design_purpose": "回顾自己在模拟器中愿意保留的经历。",
+          "interpretation_boundary": "可由玩家本地记录，无需用过日志或轨迹显示。"
+        }
+      ]
+    },
+    {
+      "id": "XP11PC11",
+      "number": 11,
+      "scene": "显示效果和流畅度",
+      "variants": [
+        {
+          "id": "XP11PC11.V1",
+          "scene": "增加景物还是先看帧率",
+          "text": "想起同一地点试过两档图形设置的时候。你当时主要想弄清什么？",
+          "question_type": "experience_reflection",
+          "source_ids": [
+            "XP11_OPTIONS",
+            "XP11_CONFIG"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "看只改景物一项时帧率差多少",
+              "signal": "puzzle_breaker"
+            },
+            {
+              "id": "B",
+              "label": "看哪一档能把自己喜欢的地面细节留下来",
+              "signal": "style_director"
+            }
+          ],
+          "design_purpose": "回顾游戏设置里的单项调整。",
+          "interpretation_boundary": "只比较游戏内选项与帧率，结果因电脑而异。"
+        },
+        {
+          "id": "XP11PC11.ALT1",
+          "scene": "飞机不动，画面能改",
+          "text": "回想某次在同一模拟机场反复试画面。最愿意多试一回的是什么？",
+          "question_type": "experience_reflection",
+          "source_ids": [
+            "XP11_OPTIONS",
+            "XP11_VIEW"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "选自己看着舒服的画面，不再改，照这个样子玩",
+              "signal": "cozy_resident"
+            },
+            {
+              "id": "B",
+              "label": "只改显示效果，来回对照同一处阴影和反光",
+              "signal": "puzzle_breaker"
+            }
+          ],
+          "design_purpose": "回顾游戏设置里的单项调整。",
+          "interpretation_boundary": "只看当前版本可调的显示项。"
+        },
+        {
+          "id": "XP11PC11.ALT2",
+          "scene": "偏爱不变的画面",
+          "text": "回想终于调到一套自己常用的画面后。过几天再进 X-Plane 11，你更愿意做哪个？",
+          "question_type": "experience_reflection",
+          "source_ids": [
+            "XP11_OPTIONS",
+            "XP11_CONFIG",
+            "XP11_CRAFT",
+            "XP11_VIEW"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "保持这份画面，回到喜欢的老地点再看看",
+              "signal": "cozy_resident"
+            },
+            {
+              "id": "B",
+              "label": "找另一架已装飞机，用它看看同一套画面怎样",
+              "signal": "try_available_setup"
+            }
+          ],
+          "design_purpose": "回顾游戏设置里的单项调整。",
+          "interpretation_boundary": "按当前机器与已安装默认飞机，不为现实飞行设置显示。"
+        }
+      ]
+    },
+    {
+      "id": "XP11PC12",
+      "number": 12,
+      "scene": "把常用界面安排顺",
+      "variants": [
+        {
+          "id": "XP11PC12.V1",
+          "scene": "先给视角还是先给暂停",
+          "text": "你曾在游戏按键页重新安排常用命令。只再加一个方便的位置，你想先留给什么？",
+          "question_type": "experience_reflection",
+          "source_ids": [
+            "XP11_OPTIONS",
+            "XP11_VIEW",
+            "XP11_CONFIG"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "留给暂停，让我能随时停在喜欢的画面",
+              "signal": "available_operation_trial"
+            },
+            {
+              "id": "B",
+              "label": "留给自己常叫回的 Quick Look 视角",
+              "signal": "available_operation_trial"
+            }
+          ],
+          "design_purpose": "回顾视角快捷键、收藏和自己玩的节奏。",
+          "interpretation_boundary": "仅调整游戏按键，不涉及飞行控制轴。"
+        },
+        {
+          "id": "XP11PC12.ALT1",
+          "scene": "把常用机型标一下",
+          "text": "回想打开含很多机型的列表。下次还要回来，你最愿意先安排什么？",
+          "question_type": "experience_reflection",
+          "source_ids": [
+            "XP11_CONFIG",
+            "XP11_CRAFT"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "把常用的几架标星，下一次直接去找",
+              "signal": "available_operation_trial"
+            },
+            {
+              "id": "B",
+              "label": "留原样，下次还想沿列表看到没用过的机型",
+              "signal": "wanderer"
+            }
+          ],
+          "design_purpose": "回顾视角快捷键、收藏和自己玩的节奏。",
+          "interpretation_boundary": "标星仅影响个人新飞行菜单的查找。"
+        },
+        {
+          "id": "XP11PC12.ALT2",
+          "scene": "重开以前的组合",
+          "text": "想起一份飞机、地点和光线都记得的游戏开场。再玩一局时，你会先换哪一项？",
+          "question_type": "experience_reflection",
+          "source_ids": [
+            "XP11_CONFIG",
+            "XP11_TIME",
+            "XP11_CRAFT"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "留机型和地点，只拨个新时段看光线",
+              "signal": "style_director"
+            },
+            {
+              "id": "B",
+              "label": "留地点和时间，换另一架默认飞机看看",
+              "signal": "try_available_setup"
+            },
+            {
+              "id": "C",
+              "label": "完全不换，想回到当时熟悉的画面",
+              "signal": "cozy_resident"
+            }
+          ],
+          "design_purpose": "回顾视角快捷键、收藏和自己玩的节奏。",
+          "interpretation_boundary": "任何已可用的默认场景可答，不依赖快捷键或收藏。"
+        }
+      ]
+    }
+  ],
+  "version": "0.5.0+1fbe844173a8"
+}

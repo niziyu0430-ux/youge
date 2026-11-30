@@ -1,0 +1,2367 @@
+{
+  "packs": [
+    {
+      "id": "rm4pc",
+      "title": "大富翁4",
+      "game_ids": [
+        "steam-2059810"
+      ],
+      "scope": "Steam App 2059810《大富翁4》PC 原版四图的棋盘、原作卡片与道具、查询、同机和小游戏。",
+      "author_review": "edition_verified_official_mechanics_checked_and_copy_reviewed",
+      "player_trial": "not_performed",
+      "status": "released_exploratory",
+      "editorial_notes": [
+        "用关卡一至四标明 Steam 当前编号。原版地图名在需要时用于识别。",
+        "12 道专属题、4 道跨游戏题，最多补问 2 道。各专属题可换两次。"
+      ],
+      "modes": [
+        {
+          "id": "default",
+          "label": "大富翁4 · PC 本体",
+          "initial_variants": {}
+        }
+      ],
+      "slots": [
+        {
+          "id": "RM4PC01",
+          "number": 1,
+          "scene": "四张原版图选哪张",
+          "variants": [
+            {
+              "id": "RM4PC01.V1",
+              "scene": "关卡一的预览和关卡二",
+              "text": "你在新局里看到关卡一和关卡二。以前常在关卡一走格，这次想去哪张？",
+              "question_type": "situational_action",
+              "source_ids": [
+                "RM4_GAME",
+                "RM4_SETUP",
+                "RM4_ONE",
+                "RM4_TWO"
+              ],
+              "modes": [],
+              "options": [
+                {
+                  "id": "A",
+                  "label": "选关卡一，从熟悉的台湾棋盘开始",
+                  "signal": "cozy_resident"
+                },
+                {
+                  "id": "B",
+                  "label": "选关卡二，想去原版大陆地图认几条新路",
+                  "signal": "wanderer"
+                }
+              ],
+              "design_purpose": "在当前游戏版本的选关范围里比较熟悉路线和新棋盘。",
+              "interpretation_boundary": "附带的原版地图名用于识图。"
+            },
+            {
+              "id": "RM4PC01.ALT1",
+              "scene": "关卡三和关卡四",
+              "text": "关卡三是你已经玩过的日本图，关卡四是还不熟的美国图。今晚走哪一张？",
+              "question_type": "situational_action",
+              "source_ids": [
+                "RM4_GAME",
+                "RM4_SETUP",
+                "RM4_THREE",
+                "RM4_FOUR"
+              ],
+              "modes": [],
+              "options": [
+                {
+                  "id": "A",
+                  "label": "去关卡四，想先看看新街道在预览里怎么铺开",
+                  "signal": "wanderer"
+                },
+                {
+                  "id": "B",
+                  "label": "回关卡三，把以前没看清的几段路线补齐",
+                  "signal": "navigation_information_review"
+                }
+              ],
+              "design_purpose": "在当前游戏版本的选关范围里比较熟悉路线和新棋盘。",
+              "interpretation_boundary": "两处都是原版游戏的选关项。"
+            },
+            {
+              "id": "RM4PC01.ALT2",
+              "scene": "先看背景还是先落子",
+              "text": "同桌挑好关卡三，选关小窗已经换成那张图的背景了。你想怎么开始？",
+              "question_type": "situational_action",
+              "source_ids": [
+                "RM4_GAME",
+                "RM4_SETUP",
+                "RM4_THREE"
+              ],
+              "modes": [],
+              "options": [
+                {
+                  "id": "A",
+                  "label": "先看一眼预览，把关卡和本轮选的人物对上",
+                  "signal": "management_status_review"
+                },
+                {
+                  "id": "B",
+                  "label": "直接点开始，想把第一段景色留到棋子走起来再看",
+                  "signal": "style_director"
+                }
+              ],
+              "design_purpose": "在当前游戏版本的选关范围里比较熟悉路线和新棋盘。",
+              "interpretation_boundary": "人物和地图已在新局页选好。"
+            }
+          ]
+        },
+        {
+          "id": "RM4PC02",
+          "number": 2,
+          "scene": "开局面板改一个选项",
+          "variants": [
+            {
+              "id": "RM4PC02.V1",
+              "scene": "一人带几个电脑",
+              "text": "单人选关时，你只点了阿土伯。对局人数还能设两人或四人。你想开哪种桌？",
+              "question_type": "situational_action",
+              "source_ids": [
+                "RM4_GAME",
+                "RM4_SETUP",
+                "RM4_PEOPLE"
+              ],
+              "modes": [],
+              "options": [
+                {
+                  "id": "A",
+                  "label": "四人局，想看更多电脑角色在同一张图走动",
+                  "signal": "try_available_setup"
+                },
+                {
+                  "id": "B",
+                  "label": "两人局，想让自己的下一轮来得快一点",
+                  "signal": "pace_flexible"
+                }
+              ],
+              "design_purpose": "利用原版设置区的活动规则决定怎么玩这一桌。",
+              "interpretation_boundary": "空位由电脑补齐，不指定随机角色。"
+            },
+            {
+              "id": "RM4PC02.ALT1",
+              "scene": "固定期限还是长桌",
+              "text": "大家只能玩一小段时间。新局能设一段较短的游戏期限，也能保留原来的长局。你提议哪种？",
+              "question_type": "situational_action",
+              "source_ids": [
+                "RM4_GAME",
+                "RM4_SETUP",
+                "RM4_MENU"
+              ],
+              "modes": [],
+              "options": [
+                {
+                  "id": "A",
+                  "label": "改成较短的游戏期限，想在这一桌看到结算",
+                  "signal": "pace_flexible"
+                },
+                {
+                  "id": "B",
+                  "label": "保留长局，把今天没走完的先存下来",
+                  "signal": "cozy_resident"
+                }
+              ],
+              "design_purpose": "利用原版设置区的活动规则决定怎么玩这一桌。",
+              "interpretation_boundary": "游戏期限以棋盘日数计算，保存是正常本地存档。"
+            },
+            {
+              "id": "RM4PC02.ALT2",
+              "scene": "地产会到期吗",
+              "text": "下一盘只有这一项要定。地块是永久保留，还是按设置的期限到期？",
+              "question_type": "situational_action",
+              "source_ids": [
+                "RM4_GAME",
+                "RM4_SETUP",
+                "RM4_DISTRICT"
+              ],
+              "modes": [],
+              "options": [
+                {
+                  "id": "A",
+                  "label": "设永久，想把自己早先留下的地块一路盖下去",
+                  "signal": "growth_keeper"
+                },
+                {
+                  "id": "B",
+                  "label": "设有限期，想看这一项改变后棋盘上的地块怎么换",
+                  "signal": "puzzle_breaker"
+                }
+              ],
+              "design_purpose": "利用原版设置区的活动规则决定怎么玩这一桌。",
+              "interpretation_boundary": "从新局菜单实际可用的两种规则里选。"
+            }
+          ]
+        },
+        {
+          "id": "RM4PC03",
+          "number": 3,
+          "scene": "找格子先用哪个画面",
+          "variants": [
+            {
+              "id": "RM4PC03.V1",
+              "scene": "楼挡着了几个格",
+              "text": "棋盘上的一排楼挡住了后面的格子。轮到你时，先转地图还是先开地图总览？",
+              "question_type": "situational_action",
+              "source_ids": [
+                "RM4_INPUT",
+                "RM4_MENU"
+              ],
+              "modes": [],
+              "options": [
+                {
+                  "id": "A",
+                  "label": "转个角度，就地看清旁边还连着哪格",
+                  "signal": "navigation_information_review"
+                },
+                {
+                  "id": "B",
+                  "label": "开地图总览，先看看这条街在整张图的哪一头",
+                  "signal": "game_reference_first"
+                }
+              ],
+              "design_purpose": "在本体的地图、旋转和查询之间挑快读方式。",
+              "interpretation_boundary": "游戏中原版地图两种指令均可用。"
+            },
+            {
+              "id": "RM4PC03.ALT1",
+              "scene": "街上看着有两家连锁店",
+              "text": "看到两家颜色相似的连锁店。想确认自己那一家，你会先看地产清单还是看街上？",
+              "question_type": "situational_action",
+              "source_ids": [
+                "RM4_STATUS",
+                "RM4_MENU",
+                "RM4_DISTRICT"
+              ],
+              "modes": [],
+              "options": [
+                {
+                  "id": "A",
+                  "label": "转个角度看这排店，在原棋盘里认它的位置",
+                  "signal": "navigation_information_review"
+                },
+                {
+                  "id": "B",
+                  "label": "开地产清单，核对自己名下是哪一格",
+                  "signal": "management_status_review"
+                }
+              ],
+              "design_purpose": "在本体的地图、旋转和查询之间挑快读方式。",
+              "interpretation_boundary": "地产归属以当前游戏资料为准。"
+            },
+            {
+              "id": "RM4PC03.ALT2",
+              "scene": "道具能不能指到那格",
+              "text": "你的视窗里有想看清的一格，已经能开道具栏。是先看地图位置，还是先读道具图示？",
+              "question_type": "situational_action",
+              "source_ids": [
+                "RM4_INPUT",
+                "RM4_MENU",
+                "RM4_INV"
+              ],
+              "modes": [],
+              "options": [
+                {
+                  "id": "A",
+                  "label": "找清楚这格接着哪一条街，再回道具栏",
+                  "signal": "navigation_information_review"
+                },
+                {
+                  "id": "B",
+                  "label": "先看道具能选什么对象，再决定要不要找过去",
+                  "signal": "game_reference_first"
+                }
+              ],
+              "design_purpose": "在本体的地图、旋转和查询之间挑快读方式。",
+              "interpretation_boundary": "仅用地图查看与道具选择界面，不要求使用未拥有的道具。"
+            }
+          ]
+        },
+        {
+          "id": "RM4PC04",
+          "number": 4,
+          "scene": "商业用地变成什么",
+          "variants": [
+            {
+              "id": "RM4PC04.V1",
+              "scene": "自己的商业地还空着",
+              "text": "又走回自己的空商业地，公园和研究所都可建。你希望棋盘上先出现哪个？",
+              "question_type": "situational_action",
+              "source_ids": [
+                "RM4_GAME",
+                "RM4_DISTRICT",
+                "RM4_RESEARCH"
+              ],
+              "modes": [],
+              "options": [
+                {
+                  "id": "A",
+                  "label": "建研究所，想试试之后能出现哪些专属道具",
+                  "signal": "play_inventor"
+                },
+                {
+                  "id": "B",
+                  "label": "建公园，想让这段街边多出一块绿地",
+                  "signal": "style_director"
+                }
+              ],
+              "design_purpose": "从本作允许的建造和改建选项挑自己想看到的棋盘变化。",
+              "interpretation_boundary": "两项都可选，研究产物由以后游戏决定。"
+            },
+            {
+              "id": "RM4PC04.ALT1",
+              "scene": "商场换公园还是保留",
+              "text": "你回到一栋自己的商场，已有合法的改建卡。能换公园，也能留原类型加盖。你怎么选？",
+              "question_type": "situational_action",
+              "source_ids": [
+                "RM4_GAME",
+                "RM4_DISTRICT",
+                "RM4_CARDS"
+              ],
+              "modes": [],
+              "options": [
+                {
+                  "id": "A",
+                  "label": "换成公园，想看看这段街景和图标变成什么样",
+                  "signal": "style_director"
+                },
+                {
+                  "id": "B",
+                  "label": "保留并加盖，想把自己已经开始的那栋继续做完",
+                  "signal": "growth_keeper"
+                }
+              ],
+              "design_purpose": "从本作允许的建造和改建选项挑自己想看到的棋盘变化。",
+              "interpretation_boundary": "现有商场未满级，改建为公园和原类型加盖均可。"
+            },
+            {
+              "id": "RM4PC04.ALT2",
+              "scene": "这栋普通房还没盖完",
+              "text": "普通地块上有一栋自己的房，手中有改建卡。现在能继续盖，也能换成连锁店。你更想做哪件？",
+              "question_type": "situational_action",
+              "source_ids": [
+                "RM4_GAME",
+                "RM4_DISTRICT",
+                "RM4_CARDS"
+              ],
+              "modes": [],
+              "options": [
+                {
+                  "id": "A",
+                  "label": "换成连锁店，想看看它和图上已有的店会怎样连起来",
+                  "signal": "puzzle_breaker"
+                },
+                {
+                  "id": "B",
+                  "label": "继续盖这一栋，想把原本那条街接着建完",
+                  "signal": "growth_keeper"
+                }
+              ],
+              "design_purpose": "从本作允许的建造和改建选项挑自己想看到的棋盘变化。",
+              "interpretation_boundary": "该房未达上限，允许改建；只比较棋盘上的建筑效果。"
+            }
+          ]
+        },
+        {
+          "id": "RM4PC05",
+          "number": 5,
+          "scene": "研究所道具现在动不动",
+          "variants": [
+            {
+              "id": "RM4PC05.V1",
+              "scene": "两栋房都在机器工人范围内",
+              "text": "你拿到了机器工人。刚盖的平房还矮，另一栋老楼只差一级盖满。先升哪栋？",
+              "question_type": "situational_action",
+              "source_ids": [
+                "RM4_GAME",
+                "RM4_RESEARCH",
+                "RM4_DISTRICT"
+              ],
+              "modes": [],
+              "options": [
+                {
+                  "id": "A",
+                  "label": "先升平房，把刚起步的这段街也盖高一些",
+                  "signal": "growth_keeper"
+                },
+                {
+                  "id": "B",
+                  "label": "先升老楼，想把做了好几轮的那栋盖完",
+                  "signal": "stated_objective_progress"
+                }
+              ],
+              "design_purpose": "按游戏里实际可用的道具选择行动时点。",
+              "interpretation_boundary": "两个都是可加盖的自己的地块，且在道具允许的范围。"
+            },
+            {
+              "id": "RM4PC05.ALT1",
+              "scene": "传送自己的棋子",
+              "text": "传送机能送自己的棋子去远处一格空路，不过过去就不能再走。你会现在用吗？",
+              "question_type": "situational_action",
+              "source_ids": [
+                "RM4_RESEARCH",
+                "RM4_INPUT"
+              ],
+              "modes": [],
+              "options": [
+                {
+                  "id": "A",
+                  "label": "先留着，沿这轮当前的道路接着走",
+                  "signal": "route_choice"
+                },
+                {
+                  "id": "B",
+                  "label": "用它过去，想看看那块还没去过的棋盘",
+                  "signal": "wanderer"
+                }
+              ],
+              "design_purpose": "按游戏里实际可用的道具选择行动时点。",
+              "interpretation_boundary": "远处目标确为空道路，只问对自己使用。"
+            },
+            {
+              "id": "RM4PC05.ALT2",
+              "scene": "已经玩过的这一轮要留吗",
+              "text": "你有时光机。上一回合有张牌能用，你当时留着了。现在会回去试那张牌吗？",
+              "question_type": "situational_action",
+              "source_ids": [
+                "RM4_RESEARCH",
+                "RM4_INV"
+              ],
+              "modes": [],
+              "options": [
+                {
+                  "id": "A",
+                  "label": "回上一回合，想试试当时没用的那张牌",
+                  "signal": "try_available_setup"
+                },
+                {
+                  "id": "B",
+                  "label": "留在现在，照这轮的棋盘接着玩",
+                  "signal": "stated_objective_progress"
+                }
+              ],
+              "design_purpose": "按游戏里实际可用的道具选择行动时点。",
+              "interpretation_boundary": "单人局正常使用道具，上一回合已持有且可用该卡。"
+            }
+          ]
+        },
+        {
+          "id": "RM4PC06",
+          "number": 6,
+          "scene": "卡片和道具分开找",
+          "variants": [
+            {
+              "id": "RM4PC06.V1",
+              "scene": "又拿到一张，卡片满了",
+              "text": "卡片栏满了，又拿到一张。系统给你挑丢哪张，里面有一张用惯的牌和一张刚拿的。你留哪张？",
+              "question_type": "situational_action",
+              "source_ids": [
+                "RM4_GAME",
+                "RM4_INV"
+              ],
+              "modes": [],
+              "options": [
+                {
+                  "id": "A",
+                  "label": "留下刚拿的，想给它留个位置，下回试一试",
+                  "signal": "try_available_setup"
+                },
+                {
+                  "id": "B",
+                  "label": "留原来顺手的卡，知道什么场合会用到",
+                  "signal": "cozy_resident"
+                }
+              ],
+              "design_purpose": "按本体的现有牌与道具列表处理当前一次需要。",
+              "interpretation_boundary": "两张都在本轮可选择去留的列表里。"
+            },
+            {
+              "id": "RM4PC06.ALT1",
+              "scene": "天使卡亮着",
+              "text": "手里天使卡可用，视窗内两段自己的街都有能加盖的房。先升哪一段？",
+              "question_type": "situational_action",
+              "source_ids": [
+                "RM4_GAME",
+                "RM4_CARDS",
+                "RM4_DISTRICT"
+              ],
+              "modes": [],
+              "options": [
+                {
+                  "id": "A",
+                  "label": "选自己一向在盖的那排，想把它继续做高",
+                  "signal": "growth_keeper"
+                },
+                {
+                  "id": "B",
+                  "label": "选刚接起来的新街，想看这张卡会点亮哪些房",
+                  "signal": "puzzle_breaker"
+                }
+              ],
+              "design_purpose": "按本体的现有牌与道具列表处理当前一次需要。",
+              "interpretation_boundary": "两段不相连，都有本卡能加盖的住宅。"
+            },
+            {
+              "id": "RM4PC06.ALT2",
+              "scene": "前面是自己放的路障",
+              "text": "前面是你放的路障，机器娃娃清得到。先清掉，还是留着看这一轮会走到哪儿？",
+              "question_type": "situational_action",
+              "source_ids": [
+                "RM4_INPUT",
+                "RM4_INV",
+                "RM4_TOOLS"
+              ],
+              "modes": [],
+              "options": [
+                {
+                  "id": "A",
+                  "label": "留着路障，看棋子这一轮会不会碰到它",
+                  "signal": "puzzle_breaker"
+                },
+                {
+                  "id": "B",
+                  "label": "用机器娃娃清掉路障，再走这一轮",
+                  "signal": "available_operation_trial"
+                }
+              ],
+              "design_purpose": "按本体的现有牌与道具列表处理当前一次需要。",
+              "interpretation_boundary": "棋盘当前路线内仅有这件可清除道具，正常走格由游戏决定。"
+            }
+          ]
+        },
+        {
+          "id": "RM4PC07",
+          "number": 7,
+          "scene": "请来的和附在身上的神明",
+          "variants": [
+            {
+              "id": "RM4PC07.V1",
+              "scene": "离自己最近的是天使",
+              "text": "视窗里离你最近的是天使，你有能用的请神符。现在请过来，还是暂时保留这张符？",
+              "question_type": "situational_action",
+              "source_ids": [
+                "RM4_GODS",
+                "RM4_SIGILS"
+              ],
+              "modes": [],
+              "options": [
+                {
+                  "id": "A",
+                  "label": "现在请，想看这轮天使附身后棋盘怎么变",
+                  "signal": "feedback_engine"
+                },
+                {
+                  "id": "B",
+                  "label": "把符留到后面，想按原来的角色先过这一轮",
+                  "signal": "cozy_resident"
+                }
+              ],
+              "design_purpose": "按第四代已有的神明状态和符卡做局内选择。",
+              "interpretation_boundary": "天使为实际最近的合法对象，只比较当前能用或保留。"
+            },
+            {
+              "id": "RM4PC07.ALT1",
+              "scene": "送神符现在能用",
+              "text": "你身上正附着游戏里的衰神。送神符可以用，你也能先等它自然离开。你怎么选？",
+              "question_type": "situational_action",
+              "source_ids": [
+                "RM4_GODS",
+                "RM4_SIGILS"
+              ],
+              "modes": [],
+              "options": [
+                {
+                  "id": "A",
+                  "label": "等它离开，想看这一类附身接下来怎样变化",
+                  "signal": "puzzle_breaker"
+                },
+                {
+                  "id": "B",
+                  "label": "用送神符，想先把棋子恢复到平常状态",
+                  "signal": "available_operation_trial"
+                }
+              ],
+              "design_purpose": "按第四代已有的神明状态和符卡做局内选择。",
+              "interpretation_boundary": "以当前附身与送神符均正常可用为条件。"
+            },
+            {
+              "id": "RM4PC07.ALT2",
+              "scene": "刚看到土地公的特写",
+              "text": "刚跳出土地公附身的画面。你还没走下一轮。想先查状态，还是直接走格看看？",
+              "question_type": "situational_action",
+              "source_ids": [
+                "RM4_GAME",
+                "RM4_GODS",
+                "RM4_INPUT"
+              ],
+              "modes": [],
+              "options": [
+                {
+                  "id": "A",
+                  "label": "先看游戏说明，把土地公作用的时机认清",
+                  "signal": "game_reference_first"
+                },
+                {
+                  "id": "B",
+                  "label": "下一轮直接走格，留意附身后的地图变化",
+                  "signal": "available_operation_trial"
+                }
+              ],
+              "design_purpose": "按第四代已有的神明状态和符卡做局内选择。",
+              "interpretation_boundary": "刚触发该状态，菜单帮助和继续走格均能正常使用。"
+            }
+          ]
+        },
+        {
+          "id": "RM4PC08",
+          "number": 8,
+          "scene": "同一台电脑上的局怎么继续",
+          "variants": [
+            {
+              "id": "RM4PC08.V1",
+              "scene": "一个人暂时离开桌边",
+              "text": "同桌朋友要离开一会儿，愿意交给电脑，也愿意回来再继续。你会怎么处理这一局？",
+              "question_type": "situational_action",
+              "source_ids": [
+                "RM4_GAME",
+                "RM4_MENU"
+              ],
+              "modes": [],
+              "options": [
+                {
+                  "id": "A",
+                  "label": "先把进度存下来，等原来的人都回来再接着玩",
+                  "signal": "social_spark"
+                },
+                {
+                  "id": "B",
+                  "label": "把他的角色暂交电脑，其他人接着走几轮",
+                  "signal": "available_operation_trial"
+                }
+              ],
+              "design_purpose": "利用真实的本地托管、储存与新局菜单做时间安排。",
+              "interpretation_boundary": "原作多人同机，且朋友同意两个安排。"
+            },
+            {
+              "id": "RM4PC08.ALT1",
+              "scene": "上次玩到关卡二一半",
+              "text": "主菜单有一盘关卡二的存档。今晚也能开一盘关卡三。你会先继续还是换图？",
+              "question_type": "situational_action",
+              "source_ids": [
+                "RM4_GAME",
+                "RM4_MENU",
+                "RM4_SETUP",
+                "RM4_TWO",
+                "RM4_THREE"
+              ],
+              "modes": [],
+              "options": [
+                {
+                  "id": "A",
+                  "label": "先读上回的档，想把玩到一半的棋盘走完",
+                  "signal": "stated_objective_progress"
+                },
+                {
+                  "id": "B",
+                  "label": "先换关卡三，想从不同的街景重新排一桌",
+                  "signal": "wanderer"
+                }
+              ],
+              "design_purpose": "利用真实的本地托管、储存与新局菜单做时间安排。",
+              "interpretation_boundary": "已有可读取存档，另开不替玩家决定要覆盖旧档。"
+            },
+            {
+              "id": "RM4PC08.ALT2",
+              "scene": "要一起选自己的棋子吗",
+              "text": "你和朋友坐在一台电脑前，两人也都愿意看对方玩。开新局会只点自己，还是给朋友也选一位？",
+              "question_type": "situational_action",
+              "source_ids": [
+                "RM4_GAME",
+                "RM4_SETUP"
+              ],
+              "modes": [],
+              "options": [
+                {
+                  "id": "A",
+                  "label": "只选我一个，其余位置交给电脑，先试一局设置",
+                  "signal": "try_available_setup"
+                },
+                {
+                  "id": "B",
+                  "label": "两人都选角色，喜欢轮到谁就由谁走格",
+                  "signal": "social_spark"
+                }
+              ],
+              "design_purpose": "利用真实的本地托管、储存与新局菜单做时间安排。",
+              "interpretation_boundary": "选角前尚未开局，电脑可补空位。"
+            }
+          ]
+        },
+        {
+          "id": "RM4PC09",
+          "number": 9,
+          "scene": "记得哪种小游戏",
+          "variants": [
+            {
+              "id": "RM4PC09.V1",
+              "scene": "企鹅下面压着冰格",
+              "text": "想起企鹅挖宝的一次，你先记住几块冰下的东西，随后让企鹅过去挖。哪一刻更想再玩一次？",
+              "question_type": "experience_reflection",
+              "source_ids": [
+                "RM4_GAME",
+                "RM4_MINI",
+                "RM4_PLAY"
+              ],
+              "modes": [],
+              "options": [
+                {
+                  "id": "A",
+                  "label": "想再试试把几个位置记连贯之后，能不能挖对",
+                  "signal": "practice_seeker"
+                },
+                {
+                  "id": "B",
+                  "label": "喜欢企鹅一路过去、冰格一个接一个打开的反馈",
+                  "signal": "feedback_engine"
+                }
+              ],
+              "design_purpose": "从确实落过的小游戏格回顾快节奏和记路线的乐趣。",
+              "interpretation_boundary": "玩家实际进过企鹅挖宝，不保证下次还开到同一排列。"
+            },
+            {
+              "id": "RM4PC09.ALT1",
+              "scene": "喜从天降的一轮",
+              "text": "你玩过喜从天降，画面上有东西落下来，角色在底下接。你想再试一轮，是为了什么？",
+              "question_type": "experience_reflection",
+              "source_ids": [
+                "RM4_GAME",
+                "RM4_MINI",
+                "RM4_PLAY"
+              ],
+              "modes": [],
+              "options": [
+                {
+                  "id": "A",
+                  "label": "喜欢看到接到东西的那一下和分数一起跳出来",
+                  "signal": "feedback_engine"
+                },
+                {
+                  "id": "B",
+                  "label": "想把角色横向移动和接住的节奏再熟悉一下",
+                  "signal": "practice_seeker"
+                }
+              ],
+              "design_purpose": "从确实落过的小游戏格回顾快节奏和记路线的乐趣。",
+              "interpretation_boundary": "只回顾实际进过的游戏关卡和分数显示。"
+            },
+            {
+              "id": "RM4PC09.ALT2",
+              "scene": "七彩气球的得分",
+              "text": "到过七彩气球格以后，哪一点更容易让你记住那个回合？",
+              "question_type": "experience_reflection",
+              "source_ids": [
+                "RM4_GAME",
+                "RM4_MINI",
+                "RM4_PLAY"
+              ],
+              "modes": [],
+              "options": [
+                {
+                  "id": "A",
+                  "label": "喜欢满屏气球出现时和棋盘不一样的画面",
+                  "signal": "style_director"
+                },
+                {
+                  "id": "B",
+                  "label": "记住那次的分数，想下次再来挑战自己的记录",
+                  "signal": "rank_worker"
+                }
+              ],
+              "design_purpose": "从确实落过的小游戏格回顾快节奏和记路线的乐趣。",
+              "interpretation_boundary": "分数是当场小游戏反馈，不假定有永久排名。"
+            }
+          ]
+        },
+        {
+          "id": "RM4PC10",
+          "number": 10,
+          "scene": "那页资料给你留下什么",
+          "variants": [
+            {
+              "id": "RM4PC10.V1",
+              "scene": "从日历切到月历",
+              "text": "有一盘你把屏幕底下从日历切到了月历。下次碰到设了时限的局，你还会怎么用它？",
+              "question_type": "experience_reflection",
+              "source_ids": [
+                "RM4_SETUP",
+                "RM4_STATUS"
+              ],
+              "modes": [],
+              "options": [
+                {
+                  "id": "A",
+                  "label": "留日历，看眼下这一天跟着大家轮流走完",
+                  "signal": "cozy_resident"
+                },
+                {
+                  "id": "B",
+                  "label": "切月历，先看看这轮在整个月的哪个位置",
+                  "signal": "management_status_review"
+                }
+              ],
+              "design_purpose": "回顾第四代棋盘边缘的游戏日历和查询资料。",
+              "interpretation_boundary": "只比较游戏界面的两种日期显示。"
+            },
+            {
+              "id": "RM4PC10.ALT1",
+              "scene": "地图上有了几种新建筑",
+              "text": "看见一条街越盖越满了。回想那时候，你更想核对清单还是想多看一眼画面？",
+              "question_type": "experience_reflection",
+              "source_ids": [
+                "RM4_GAME",
+                "RM4_MENU",
+                "RM4_STATUS",
+                "RM4_DISTRICT"
+              ],
+              "modes": [],
+              "options": [
+                {
+                  "id": "A",
+                  "label": "开地产清单，看看刚才新增的设施归在哪处",
+                  "signal": "management_status_review"
+                },
+                {
+                  "id": "B",
+                  "label": "留在棋盘，把视角转过来看看这一排楼长成什么样",
+                  "signal": "style_director"
+                }
+              ],
+              "design_purpose": "回顾第四代棋盘边缘的游戏日历和查询资料。",
+              "interpretation_boundary": "查询、地图与旋转均为本体正常功能。"
+            },
+            {
+              "id": "RM4PC10.ALT2",
+              "scene": "游戏日期只进了一天",
+              "text": "有一局你刚注意到，所有角色各走一次，日期才翻到第二天。哪一点更让你想继续？",
+              "question_type": "experience_reflection",
+              "source_ids": [
+                "RM4_GAME",
+                "RM4_STATUS",
+                "RM4_SETUP"
+              ],
+              "modes": [],
+              "options": [
+                {
+                  "id": "A",
+                  "label": "喜欢大家走完一圈再翻一天的棋局节奏",
+                  "signal": "cozy_resident"
+                },
+                {
+                  "id": "B",
+                  "label": "想弄懂日期和每个人回合的先后怎么对上",
+                  "signal": "puzzle_breaker"
+                }
+              ],
+              "design_purpose": "回顾第四代棋盘边缘的游戏日历和查询资料。",
+              "interpretation_boundary": "只涉及虚拟日历与轮流走格。"
+            }
+          ]
+        },
+        {
+          "id": "RM4PC11",
+          "number": 11,
+          "scene": "为什么总选那个人",
+          "variants": [
+            {
+              "id": "RM4PC11.V1",
+              "scene": "熟练的阿土伯还是孙小美",
+              "text": "阿土伯和孙小美你都用过。下次打开《大富翁4》选角，哪个理由更像你？",
+              "question_type": "experience_reflection",
+              "source_ids": [
+                "RM4_GAME",
+                "RM4_SETUP",
+                "RM4_PEOPLE"
+              ],
+              "modes": [],
+              "options": [
+                {
+                  "id": "A",
+                  "label": "选用惯的阿土伯，看见熟悉的头像就能进入节奏",
+                  "signal": "cozy_resident"
+                },
+                {
+                  "id": "B",
+                  "label": "换孙小美，喜欢这位会转盘子的角色在地图上的样子",
+                  "signal": "style_director"
+                }
+              ],
+              "design_purpose": "用实际本体角色的头像和棋局记忆辨认选角偏好。",
+              "interpretation_boundary": "只用原版人物，不要求角色剧情模式。"
+            },
+            {
+              "id": "RM4PC11.ALT1",
+              "scene": "乌咪的头像",
+              "text": "你用乌咪和电脑走过一局。再想起她时，哪种理由会让你再选一次？",
+              "question_type": "experience_reflection",
+              "source_ids": [
+                "RM4_GAME",
+                "RM4_SETUP",
+                "RM4_PEOPLE"
+              ],
+              "modes": [],
+              "options": [
+                {
+                  "id": "A",
+                  "label": "想沿上次那张熟悉的地图，再用她走熟没看过的一段",
+                  "signal": "wanderer"
+                },
+                {
+                  "id": "B",
+                  "label": "喜欢这个有野狼伙伴的人物设定，想再用她走格",
+                  "signal": "role_player"
+                }
+              ],
+              "design_purpose": "用实际本体角色的头像和棋局记忆辨认选角偏好。",
+              "interpretation_boundary": "人物资料中的野狼不作为棋盘上的可控随从。"
+            },
+            {
+              "id": "RM4PC11.ALT2",
+              "scene": "同一个人换一张图",
+              "text": "你用钱夫人走过关卡三和关卡四了。再开一盘，想保留哪一点？",
+              "question_type": "experience_reflection",
+              "source_ids": [
+                "RM4_GAME",
+                "RM4_SETUP",
+                "RM4_THREE",
+                "RM4_FOUR"
+              ],
+              "modes": [],
+              "options": [
+                {
+                  "id": "A",
+                  "label": "保留钱夫人，喜欢跟着这个熟悉的角色去别的地图",
+                  "signal": "role_player"
+                },
+                {
+                  "id": "B",
+                  "label": "保留比较熟的关卡三，换另一位可用角色看看",
+                  "signal": "try_available_setup"
+                }
+              ],
+              "design_purpose": "用实际本体角色的头像和棋局记忆辨认选角偏好。",
+              "interpretation_boundary": "选择的是下一局的合法选角和选关。"
+            }
+          ]
+        },
+        {
+          "id": "RM4PC12",
+          "number": 12,
+          "scene": "下一次再走一盘",
+          "variants": [
+            {
+              "id": "RM4PC12.V1",
+              "scene": "一个人完成关卡一",
+              "text": "单人赢过关卡一，画面可以接下一关。你更想顺势走下去，还是再开一次关卡一？",
+              "question_type": "experience_reflection",
+              "source_ids": [
+                "RM4_GAME",
+                "RM4_SETUP",
+                "RM4_ONE",
+                "RM4_TWO"
+              ],
+              "modes": [],
+              "options": [
+                {
+                  "id": "A",
+                  "label": "重开关卡一，想再玩一盘熟悉街道上的走格",
+                  "signal": "cozy_resident"
+                },
+                {
+                  "id": "B",
+                  "label": "接下一关，想看看下一张棋盘铺开的样子",
+                  "signal": "wanderer"
+                }
+              ],
+              "design_purpose": "比较原版连续关卡、同桌收尾和当前棋盘变化。",
+              "interpretation_boundary": "单人本局已经获胜，可从正常菜单选择下一关或重新开。"
+            },
+            {
+              "id": "RM4PC12.ALT1",
+              "scene": "屋顶和地图造型留下来",
+              "text": "回想一盘自己盖过的街。下次你更想继续试同一种建筑，还是换另一张原版地图？",
+              "question_type": "experience_reflection",
+              "source_ids": [
+                "RM4_GAME",
+                "RM4_SETUP",
+                "RM4_DISTRICT"
+              ],
+              "modes": [],
+              "options": [
+                {
+                  "id": "A",
+                  "label": "重回原图，想把同一排建筑盖到自己设的目标",
+                  "signal": "growth_keeper"
+                },
+                {
+                  "id": "B",
+                  "label": "换张原版图，想看看同样走格会遇到什么新景色",
+                  "signal": "wanderer"
+                }
+              ],
+              "design_purpose": "比较原版连续关卡、同桌收尾和当前棋盘变化。",
+              "interpretation_boundary": "新局地块从新棋盘开始；不继承旧局建筑。"
+            },
+            {
+              "id": "RM4PC12.ALT2",
+              "scene": "记得那次和朋友接手",
+              "text": "你和朋友在一台电脑上玩完过一盘。下次想再开时，最想保留什么？",
+              "question_type": "experience_reflection",
+              "source_ids": [
+                "RM4_GAME",
+                "RM4_MENU",
+                "RM4_SETUP"
+              ],
+              "modes": [],
+              "options": [
+                {
+                  "id": "A",
+                  "label": "想重新选较短的游戏期限，试试看这桌怎么收尾",
+                  "signal": "pace_flexible"
+                },
+                {
+                  "id": "B",
+                  "label": "还是那桌人轮流走格，喜欢听每个人的反应",
+                  "signal": "social_spark"
+                }
+              ],
+              "design_purpose": "比较原版连续关卡、同桌收尾和当前棋盘变化。",
+              "interpretation_boundary": "只比较同机和开局时限设置。"
+            }
+          ]
+        }
+      ],
+      "version": "0.5.0+27d87f9c32bf"
+    },
+    {
+      "id": "infinitode2pc274",
+      "title": "Infinitode 2（无尽塔防2）",
+      "game_ids": [
+        "steam-937310"
+      ],
+      "scope": "Steam PC《Infinitode 2》正式版 · 本体与内置地图编辑器",
+      "author_review": "source_checked_and_editorially_revised",
+      "player_trial": "not_performed",
+      "status": "released_exploratory",
+      "editorial_notes": [
+        "只用普通地图、无尽模式和已开放的编辑器功能。",
+        "专有资源名称和任务以玩家当前界面为准。"
+      ],
+      "modes": [
+        {
+          "id": "default",
+          "label": "Steam PC《Infinitode 2》正式版 · 本体与内置地图编辑器",
+          "initial_variants": {}
+        }
+      ],
+      "slots": [
+        {
+          "id": "INFINITODE2PC27401",
+          "number": 1,
+          "variants": [
+            {
+              "text": "关里第一次能建矿机。你是先看看地图上有哪种矿，还是先让矿机跑起来？",
+              "scene": "刚会造矿机",
+              "question_type": "situational_action",
+              "source_ids": [
+                "IT2_PC",
+                "IT2_KIT",
+                "IT2_GUIDE"
+              ],
+              "modes": [],
+              "options": [
+                {
+                  "id": "A",
+                  "label": "点开矿点看看有哪些资源",
+                  "signal": "puzzle_breaker"
+                },
+                {
+                  "id": "B",
+                  "label": "先开一台，看这一局能带走多少",
+                  "signal": "feedback_engine"
+                }
+              ],
+              "design_purpose": "比较开关内资源、按当前目标推进和先查用途。",
+              "interpretation_boundary": "只解释这次情境的偏好；不由效率、胜负或未体验推断能力与现实人格。",
+              "id": "INFINITODE2PC27401.V1"
+            },
+            {
+              "text": "早期关卡的地图上出现了矿点，当前一波还没走完。你先放矿机，还是等这波结束？",
+              "scene": "刚会造矿机的另一情境",
+              "question_type": "situational_action",
+              "source_ids": [
+                "IT2_KIT",
+                "IT2_GUIDE"
+              ],
+              "modes": [],
+              "options": [
+                {
+                  "id": "A",
+                  "label": "先让矿机动起来，再看下一波",
+                  "signal": "quest_board"
+                },
+                {
+                  "id": "B",
+                  "label": "等这一波结束，留点时间重新看地图",
+                  "signal": "growth_keeper"
+                }
+              ],
+              "design_purpose": "比较开关内资源、按当前目标推进和先查用途。",
+              "interpretation_boundary": "只解释这次情境的偏好；不由效率、胜负或未体验推断能力与现实人格。",
+              "id": "INFINITODE2PC27401.ALT1"
+            },
+            {
+              "text": "矿机挖的资源够点一次研究了。你会再开一局挖另一种，还是先回研究树？",
+              "scene": "刚会造矿机的第三个场景",
+              "question_type": "situational_action",
+              "source_ids": [
+                "IT2_KIT",
+                "IT2_PC"
+              ],
+              "modes": [],
+              "options": [
+                {
+                  "id": "A",
+                  "label": "先回研究页，把够用的地方点上",
+                  "signal": "growth_keeper"
+                },
+                {
+                  "id": "B",
+                  "label": "再去另一个有不同矿的关卡看看",
+                  "signal": "wanderer"
+                }
+              ],
+              "design_purpose": "比较开关内资源、按当前目标推进和先查用途。",
+              "interpretation_boundary": "只解释这次情境的偏好；不由效率、胜负或未体验推断能力与现实人格。",
+              "id": "INFINITODE2PC27401.ALT2"
+            }
+          ]
+        },
+        {
+          "id": "INFINITODE2PC27402",
+          "number": 2,
+          "variants": [
+            {
+              "text": "研究树里，要花的绿钞和材料只够开一项。你是补常用分支，还是试新分支？",
+              "scene": "研究页分成两条",
+              "question_type": "situational_action",
+              "source_ids": [
+                "IT2_PC",
+                "IT2_GUIDE"
+              ],
+              "modes": [],
+              "options": [
+                {
+                  "id": "A",
+                  "label": "把从来没开的那条点出来看",
+                  "signal": "play_inventor"
+                },
+                {
+                  "id": "B",
+                  "label": "先补用得顺的一条，下一局就能用",
+                  "signal": "growth_keeper"
+                }
+              ],
+              "design_purpose": "观察先开普遍成长、按常玩项目积累或先了解下一个节点。",
+              "interpretation_boundary": "只解释这次情境的偏好；不由效率、胜负或未体验推断能力与现实人格。",
+              "id": "INFINITODE2PC27402.V1"
+            },
+            {
+              "text": "手上有几颗关卡星星，普通资源也凑了一些。现在你想先看星星分支，还是普通研究？",
+              "scene": "研究页分成两条的另一情境",
+              "question_type": "situational_action",
+              "source_ids": [
+                "IT2_PC",
+                "IT2_GUIDE"
+              ],
+              "modes": [],
+              "options": [
+                {
+                  "id": "A",
+                  "label": "先看普通研究，刚好有一格能点",
+                  "signal": "systems_builder"
+                },
+                {
+                  "id": "B",
+                  "label": "先打开星星分支，想用掉已经攒的星",
+                  "signal": "collector"
+                }
+              ],
+              "design_purpose": "观察先开普遍成长、按常玩项目积累或先了解下一个节点。",
+              "interpretation_boundary": "只解释这次情境的偏好；不由效率、胜负或未体验推断能力与现实人格。",
+              "id": "INFINITODE2PC27402.ALT1"
+            },
+            {
+              "text": "两项永久研究都看得到后续。你先沿着想要的一项算差多少，还是先开现成的一项？",
+              "scene": "研究页分成两条的第三个场景",
+              "question_type": "situational_action",
+              "source_ids": [
+                "IT2_PC",
+                "IT2_UPDATE"
+              ],
+              "modes": [],
+              "options": [
+                {
+                  "id": "A",
+                  "label": "先点现在够用的这一格",
+                  "signal": "quest_board"
+                },
+                {
+                  "id": "B",
+                  "label": "先顺着树看后面还要什么",
+                  "signal": "puzzle_breaker"
+                }
+              ],
+              "design_purpose": "观察先开普遍成长、按常玩项目积累或先了解下一个节点。",
+              "interpretation_boundary": "只解释这次情境的偏好；不由效率、胜负或未体验推断能力与现实人格。",
+              "id": "INFINITODE2PC27402.ALT2"
+            }
+          ]
+        },
+        {
+          "id": "INFINITODE2PC27403",
+          "number": 3,
+          "variants": [
+            {
+              "text": "上一波结束，计时还没走完，按钮已经可以叫下一波。你会提前点吗？",
+              "scene": "波次之间的一会儿",
+              "question_type": "situational_action",
+              "source_ids": [
+                "IT2_SAVE"
+              ],
+              "modes": [],
+              "options": [
+                {
+                  "id": "A",
+                  "label": "提前点，想接着试这局的节奏",
+                  "signal": "quest_board"
+                },
+                {
+                  "id": "B",
+                  "label": "等计时走完，先把眼前画面看清",
+                  "signal": "puzzle_breaker"
+                }
+              ],
+              "design_purpose": "区分提高游戏节奏、观察场面和盘点波次。",
+              "interpretation_boundary": "只解释这次情境的偏好；不由效率、胜负或未体验推断能力与现实人格。",
+              "id": "INFINITODE2PC27403.V1"
+            },
+            {
+              "text": "这关能单独停用一座塔。你想停一座看看变化，还是让这几波照样跑？",
+              "scene": "波次之间的一会儿的另一情境",
+              "question_type": "situational_action",
+              "source_ids": [
+                "IT2_UPDATE"
+              ],
+              "modes": [],
+              "options": [
+                {
+                  "id": "A",
+                  "label": "先停用一座，看看记录有什么区别",
+                  "signal": "feedback_engine"
+                },
+                {
+                  "id": "B",
+                  "label": "先照现在的样子跑完这一段",
+                  "signal": "growth_keeper"
+                }
+              ],
+              "design_purpose": "区分提高游戏节奏、观察场面和盘点波次。",
+              "interpretation_boundary": "只解释这次情境的偏好；不由效率、胜负或未体验推断能力与现实人格。",
+              "id": "INFINITODE2PC27403.ALT1"
+            },
+            {
+              "text": "6.1 的宝石能点开看信息，下一波也快开始。你会先看宝石说明吗？",
+              "scene": "波次之间的一会儿的第三个场景",
+              "question_type": "situational_action",
+              "source_ids": [
+                "IT2_UPDATE"
+              ],
+              "modes": [],
+              "options": [
+                {
+                  "id": "A",
+                  "label": "先点开宝石，弄懂它的状态",
+                  "signal": "puzzle_breaker"
+                },
+                {
+                  "id": "B",
+                  "label": "先看后面一波，等空一点再查宝石",
+                  "signal": "quest_board"
+                }
+              ],
+              "design_purpose": "区分提高游戏节奏、观察场面和盘点波次。",
+              "interpretation_boundary": "只解释这次情境的偏好；不由效率、胜负或未体验推断能力与现实人格。",
+              "id": "INFINITODE2PC27403.ALT2"
+            }
+          ]
+        },
+        {
+          "id": "INFINITODE2PC27404",
+          "number": 4,
+          "variants": [
+            {
+              "text": "故事地图开了一关新编号，上一关的星星还有空。你今晚想先点哪个？",
+              "scene": "回关卡列表",
+              "question_type": "situational_action",
+              "source_ids": [
+                "IT2_PC",
+                "IT2_GUIDE"
+              ],
+              "modes": [],
+              "options": [
+                {
+                  "id": "A",
+                  "label": "先进新关，看它的地图哪里不同",
+                  "signal": "wanderer"
+                },
+                {
+                  "id": "B",
+                  "label": "先把旧关多拿一颗星",
+                  "signal": "collector"
+                }
+              ],
+              "design_purpose": "比较首玩、追更好的进度和已经在做的任务。",
+              "interpretation_boundary": "只解释这次情境的偏好；不由效率、胜负或未体验推断能力与现实人格。",
+              "id": "INFINITODE2PC27404.V1"
+            },
+            {
+              "text": "每日任务能开，你也刚解锁 6.2。今晚只打一局，你会点哪里？",
+              "scene": "回关卡列表的另一情境",
+              "question_type": "situational_action",
+              "source_ids": [
+                "IT2_PC",
+                "IT2_UPDATE"
+              ],
+              "modes": [],
+              "options": [
+                {
+                  "id": "A",
+                  "label": "进 6.2，想看它的宝石和路线",
+                  "signal": "wanderer"
+                },
+                {
+                  "id": "B",
+                  "label": "打开今日任务，想试一个清楚的小目标",
+                  "signal": "quest_board"
+                }
+              ],
+              "design_purpose": "比较首玩、追更好的进度和已经在做的任务。",
+              "interpretation_boundary": "只解释这次情境的偏好；不由效率、胜负或未体验推断能力与现实人格。",
+              "id": "INFINITODE2PC27404.ALT1"
+            },
+            {
+              "text": "任务列表亮起能领奖的项目，关卡统计也有能回看的数据。点回主菜单你先去哪儿？",
+              "scene": "回关卡列表的第三个场景",
+              "question_type": "situational_action",
+              "source_ids": [
+                "IT2_UPDATE",
+                "IT2_GUIDE"
+              ],
+              "modes": [],
+              "options": [
+                {
+                  "id": "A",
+                  "label": "先查这一局的数据，想知道哪段花了最多时间",
+                  "signal": "puzzle_breaker"
+                },
+                {
+                  "id": "B",
+                  "label": "先领这项任务奖品",
+                  "signal": "collector"
+                }
+              ],
+              "design_purpose": "比较首玩、追更好的进度和已经在做的任务。",
+              "interpretation_boundary": "只解释这次情境的偏好；不由效率、胜负或未体验推断能力与现实人格。",
+              "id": "INFINITODE2PC27404.ALT2"
+            }
+          ]
+        },
+        {
+          "id": "INFINITODE2PC27405",
+          "number": 5,
+          "variants": [
+            {
+              "text": "地图编辑器里刚能拿新地块。空白地图已经开了，你先铺路，还是把能用的地块过一遍？",
+              "scene": "编辑器先摆哪块",
+              "question_type": "situational_action",
+              "source_ids": [
+                "IT2_KIT",
+                "IT2_PC",
+                "IT2_UPDATE"
+              ],
+              "modes": [],
+              "options": [
+                {
+                  "id": "A",
+                  "label": "先拼几块路，看看能做什么形状",
+                  "signal": "build_alchemist"
+                },
+                {
+                  "id": "B",
+                  "label": "先认清几种地块，再决定要哪种路线",
+                  "signal": "puzzle_breaker"
+                }
+              ],
+              "design_purpose": "观察主动制作、核查库存与测试。",
+              "interpretation_boundary": "只解释这次情境的偏好；不由效率、胜负或未体验推断能力与现实人格。",
+              "id": "INFINITODE2PC27405.V1"
+            },
+            {
+              "text": "新拿到一张矿点地块，旧地图也还有空间。你会先加进旧地图，还是开一张新的？",
+              "scene": "编辑器先摆哪块的另一情境",
+              "question_type": "situational_action",
+              "source_ids": [
+                "IT2_KIT",
+                "IT2_UPDATE"
+              ],
+              "modes": [],
+              "options": [
+                {
+                  "id": "A",
+                  "label": "加到旧地图，试着把它接进去",
+                  "signal": "systems_builder"
+                },
+                {
+                  "id": "B",
+                  "label": "拿它开新图，这次从矿点开始设计",
+                  "signal": "play_inventor"
+                }
+              ],
+              "design_purpose": "观察主动制作、核查库存与测试。",
+              "interpretation_boundary": "只解释这次情境的偏好；不由效率、胜负或未体验推断能力与现实人格。",
+              "id": "INFINITODE2PC27405.ALT1"
+            },
+            {
+              "text": "自制地图的最后几块摆歪了，编辑器有撤销。你先撤回，还是从歪的地方接着改？",
+              "scene": "编辑器先摆哪块的第三个场景",
+              "question_type": "situational_action",
+              "source_ids": [
+                "IT2_UPDATE"
+              ],
+              "modes": [],
+              "options": [
+                {
+                  "id": "A",
+                  "label": "先撤销，把之前满意的样子找回来",
+                  "signal": "growth_keeper"
+                },
+                {
+                  "id": "B",
+                  "label": "先留着，看看歪出来的那段能否做成新拐角",
+                  "signal": "play_inventor"
+                }
+              ],
+              "design_purpose": "观察主动制作、核查库存与测试。",
+              "interpretation_boundary": "只解释这次情境的偏好；不由效率、胜负或未体验推断能力与现实人格。",
+              "id": "INFINITODE2PC27405.ALT2"
+            }
+          ]
+        },
+        {
+          "id": "INFINITODE2PC27406",
+          "number": 6,
+          "variants": [
+            {
+              "text": "编辑器里一张地图能跑了，只差几个角落没摆。你会现在试一局吗？",
+              "scene": "试一张自己的图",
+              "question_type": "situational_action",
+              "source_ids": [
+                "IT2_KIT",
+                "IT2_PC",
+                "IT2_UPDATE"
+              ],
+              "modes": [],
+              "options": [
+                {
+                  "id": "A",
+                  "label": "把几个角落摆完再试，想先看整张图的样子",
+                  "signal": "style_director"
+                },
+                {
+                  "id": "B",
+                  "label": "先试一局，想知道哪些地方真能跑起来",
+                  "signal": "feedback_engine"
+                }
+              ],
+              "design_purpose": "比较路线外观、测试反馈与保留两种版本。",
+              "interpretation_boundary": "只解释这次情境的偏好；不由效率、胜负或未体验推断能力与现实人格。",
+              "id": "INFINITODE2PC27406.V1"
+            },
+            {
+              "text": "自制关第一次跑完。你打算动矿点那一块，还是把跑完的图先留一份？",
+              "scene": "试一张自己的图的另一情境",
+              "question_type": "situational_action",
+              "source_ids": [
+                "IT2_KIT",
+                "IT2_UPDATE"
+              ],
+              "modes": [],
+              "options": [
+                {
+                  "id": "A",
+                  "label": "先保留这张能跑的图，下次还能照它检查",
+                  "signal": "growth_keeper"
+                },
+                {
+                  "id": "B",
+                  "label": "先动矿点，看另一种布局会怎样",
+                  "signal": "play_inventor"
+                }
+              ],
+              "design_purpose": "比较路线外观、测试反馈与保留两种版本。",
+              "interpretation_boundary": "只解释这次情境的偏好；不由效率、胜负或未体验推断能力与现实人格。",
+              "id": "INFINITODE2PC27406.ALT1"
+            },
+            {
+              "text": "两块新地能拼成不同的路形。你准备先做弯多的，还是先做一张看起来规整的？",
+              "scene": "试一张自己的图的第三个场景",
+              "question_type": "situational_action",
+              "source_ids": [
+                "IT2_KIT",
+                "IT2_UPDATE"
+              ],
+              "modes": [],
+              "options": [
+                {
+                  "id": "A",
+                  "label": "摆得规整一点，想先做一张好认的图",
+                  "signal": "style_director"
+                },
+                {
+                  "id": "B",
+                  "label": "做弯多的，想知道玩法会有什么不同",
+                  "signal": "play_inventor"
+                }
+              ],
+              "design_purpose": "比较路线外观、测试反馈与保留两种版本。",
+              "interpretation_boundary": "只解释这次情境的偏好；不由效率、胜负或未体验推断能力与现实人格。",
+              "id": "INFINITODE2PC27406.ALT2"
+            }
+          ]
+        },
+        {
+          "id": "INFINITODE2PC27407",
+          "number": 7,
+          "variants": [
+            {
+              "text": "可以开无尽后，你还有普通地图没打完。今晚你想先用哪种模式？",
+              "scene": "普通还是无尽",
+              "question_type": "situational_action",
+              "source_ids": [
+                "IT2_PC",
+                "IT2_GUIDE"
+              ],
+              "modes": [],
+              "options": [
+                {
+                  "id": "A",
+                  "label": "先开无尽，看看它的研究还能通到哪里",
+                  "signal": "wanderer"
+                },
+                {
+                  "id": "B",
+                  "label": "继续普通，把关卡上没开的部分做完",
+                  "signal": "quest_board"
+                }
+              ],
+              "design_purpose": "比较主线目标、记录与更长的研究。",
+              "interpretation_boundary": "只解释这次情境的偏好；不由效率、胜负或未体验推断能力与现实人格。",
+              "id": "INFINITODE2PC27407.V1"
+            },
+            {
+              "text": "无尽模式的研究树已经展开。你会先看看远一点的节点，还是先在原关打一局？",
+              "scene": "普通还是无尽的另一情境",
+              "question_type": "situational_action",
+              "source_ids": [
+                "IT2_PC",
+                "IT2_UPDATE"
+              ],
+              "modes": [],
+              "options": [
+                {
+                  "id": "A",
+                  "label": "顺着树翻几格，先弄懂后面要什么",
+                  "signal": "puzzle_breaker"
+                },
+                {
+                  "id": "B",
+                  "label": "先开原来的地图，感受无尽这一轮的不同",
+                  "signal": "feedback_engine"
+                }
+              ],
+              "design_purpose": "比较主线目标、记录与更长的研究。",
+              "interpretation_boundary": "只解释这次情境的偏好；不由效率、胜负或未体验推断能力与现实人格。",
+              "id": "INFINITODE2PC27407.ALT1"
+            },
+            {
+              "text": "无尽跑完一轮，结算能看分数。你会立刻重来，还是回到普通地图换换节奏？",
+              "scene": "普通还是无尽的第三个场景",
+              "question_type": "situational_action",
+              "source_ids": [
+                "IT2_PC",
+                "IT2_SAVE",
+                "IT2_GUIDE"
+              ],
+              "modes": [],
+              "options": [
+                {
+                  "id": "A",
+                  "label": "再来一局，想和上一轮累计分数比一下",
+                  "signal": "rank_worker"
+                },
+                {
+                  "id": "B",
+                  "label": "换一张普通图，去做一个更短的小目标",
+                  "signal": "quest_board"
+                }
+              ],
+              "design_purpose": "比较主线目标、记录与更长的研究。",
+              "interpretation_boundary": "只解释这次情境的偏好；不由效率、胜负或未体验推断能力与现实人格。",
+              "id": "INFINITODE2PC27407.ALT2"
+            }
+          ]
+        },
+        {
+          "id": "INFINITODE2PC27408",
+          "number": 8,
+          "variants": [
+            {
+              "text": "一局结束后能放重播，也能回地图开一局。今晚只够看一会儿，你先点哪边？",
+              "scene": "离开游戏前选哪页",
+              "question_type": "situational_action",
+              "source_ids": [
+                "IT2_SAVE",
+                "IT2_PC"
+              ],
+              "modes": [],
+              "options": [
+                {
+                  "id": "A",
+                  "label": "回地图，把还没玩的新节点开出来",
+                  "signal": "wanderer"
+                },
+                {
+                  "id": "B",
+                  "label": "放重播，想看第几波开始和原来不同",
+                  "signal": "puzzle_breaker"
+                }
+              ],
+              "design_purpose": "比较看重播、音乐或任务进度。",
+              "interpretation_boundary": "只解释这次情境的偏好；不由效率、胜负或未体验推断能力与现实人格。",
+              "id": "INFINITODE2PC27408.V1"
+            },
+            {
+              "text": "刚听到一首喜欢的曲子。结算后，你会先去音乐播放器找它，还是先去研究？",
+              "scene": "离开游戏前选哪页的另一情境",
+              "question_type": "situational_action",
+              "source_ids": [
+                "IT2_PC",
+                "IT2_KIT"
+              ],
+              "modes": [],
+              "options": [
+                {
+                  "id": "A",
+                  "label": "先把上一局挖到的材料用到研究",
+                  "signal": "growth_keeper"
+                },
+                {
+                  "id": "B",
+                  "label": "去播放器找那首，想从头听一遍",
+                  "signal": "style_director"
+                }
+              ],
+              "design_purpose": "比较看重播、音乐或任务进度。",
+              "interpretation_boundary": "只解释这次情境的偏好；不由效率、胜负或未体验推断能力与现实人格。",
+              "id": "INFINITODE2PC27408.ALT1"
+            },
+            {
+              "text": "任务提示又添了一项，音乐列表也有没听过的。退出前你愿意多花几分钟做什么？",
+              "scene": "离开游戏前选哪页的第三个场景",
+              "question_type": "situational_action",
+              "source_ids": [
+                "IT2_PC",
+                "IT2_UPDATE"
+              ],
+              "modes": [],
+              "options": [
+                {
+                  "id": "A",
+                  "label": "点一首没听过的，听完再关游戏",
+                  "signal": "style_director"
+                },
+                {
+                  "id": "B",
+                  "label": "看看新任务是什么，再决定下次去哪儿",
+                  "signal": "quest_board"
+                }
+              ],
+              "design_purpose": "比较看重播、音乐或任务进度。",
+              "interpretation_boundary": "只解释这次情境的偏好；不由效率、胜负或未体验推断能力与现实人格。",
+              "id": "INFINITODE2PC27408.ALT2"
+            }
+          ]
+        },
+        {
+          "id": "INFINITODE2PC27409",
+          "number": 9,
+          "variants": [
+            {
+              "text": "最早挖到的矿够你点第一次研究。回想起来，让你最想接着玩的是什么？",
+              "scene": "想起第一圈关卡",
+              "question_type": "experience_reflection",
+              "source_ids": [
+                "IT2_KIT",
+                "IT2_PC"
+              ],
+              "modes": [],
+              "options": [
+                {
+                  "id": "A",
+                  "label": "看到挖回来的材料真能换成长",
+                  "signal": "growth_keeper"
+                },
+                {
+                  "id": "B",
+                  "label": "想知道研究树上还有什么没开",
+                  "signal": "wanderer"
+                }
+              ],
+              "design_purpose": "回顾解锁过程、场景印象或小改动的结果。",
+              "interpretation_boundary": "只解释这次情境的偏好；不由效率、胜负或未体验推断能力与现实人格。",
+              "id": "INFINITODE2PC27409.V1"
+            },
+            {
+              "text": "曾回头打过同一张图，发现研究进度变了。更想重温哪种感觉？",
+              "scene": "想起第一圈关卡的另一情境",
+              "question_type": "experience_reflection",
+              "source_ids": [
+                "IT2_PC",
+                "IT2_GUIDE"
+              ],
+              "modes": [],
+              "options": [
+                {
+                  "id": "A",
+                  "label": "熟图里第一次看见新选项",
+                  "signal": "play_inventor"
+                },
+                {
+                  "id": "B",
+                  "label": "上回卡住的波次能慢慢过了",
+                  "signal": "growth_keeper"
+                }
+              ],
+              "design_purpose": "回顾解锁过程、场景印象或小改动的结果。",
+              "interpretation_boundary": "只解释这次情境的偏好；不由效率、胜负或未体验推断能力与现实人格。",
+              "id": "INFINITODE2PC27409.ALT1"
+            },
+            {
+              "text": "第一次打开 6.2 的宝石信息时，你更记得它的说明，还是屏幕上显示出来的样子？",
+              "scene": "想起第一圈关卡的第三个场景",
+              "question_type": "experience_reflection",
+              "source_ids": [
+                "IT2_UPDATE"
+              ],
+              "modes": [],
+              "options": [
+                {
+                  "id": "A",
+                  "label": "记得那页说清它在关里是什么",
+                  "signal": "puzzle_breaker"
+                },
+                {
+                  "id": "B",
+                  "label": "记得它在这张图里看起来很不一样",
+                  "signal": "style_director"
+                }
+              ],
+              "design_purpose": "回顾解锁过程、场景印象或小改动的结果。",
+              "interpretation_boundary": "只解释这次情境的偏好；不由效率、胜负或未体验推断能力与现实人格。",
+              "id": "INFINITODE2PC27409.ALT2"
+            }
+          ]
+        },
+        {
+          "id": "INFINITODE2PC27410",
+          "number": 10,
+          "variants": [
+            {
+              "text": "第一张自制地图拼完后，你最想再看哪一块？",
+              "scene": "自制图最想留下什么",
+              "question_type": "experience_reflection",
+              "source_ids": [
+                "IT2_PC",
+                "IT2_KIT"
+              ],
+              "modes": [],
+              "options": [
+                {
+                  "id": "A",
+                  "label": "看原来不顺的那段路后来怎么接起来",
+                  "signal": "build_alchemist"
+                },
+                {
+                  "id": "B",
+                  "label": "看最后摆齐时地图整体的样子",
+                  "signal": "style_director"
+                }
+              ],
+              "design_purpose": "回顾地图作者对造型、路线和可重复运行的偏好。",
+              "interpretation_boundary": "只解释这次情境的偏好；不由效率、胜负或未体验推断能力与现实人格。",
+              "id": "INFINITODE2PC27410.V1"
+            },
+            {
+              "text": "做过一次很依赖撤销的自制图。回看成品，最喜欢的是哪一步？",
+              "scene": "自制图最想留下什么的另一情境",
+              "question_type": "experience_reflection",
+              "source_ids": [
+                "IT2_UPDATE"
+              ],
+              "modes": [],
+              "options": [
+                {
+                  "id": "A",
+                  "label": "从一个摆歪的地块接出没想到的走向",
+                  "signal": "play_inventor"
+                },
+                {
+                  "id": "B",
+                  "label": "用历史回到自己喜欢的那一版",
+                  "signal": "growth_keeper"
+                }
+              ],
+              "design_purpose": "回顾地图作者对造型、路线和可重复运行的偏好。",
+              "interpretation_boundary": "只解释这次情境的偏好；不由效率、胜负或未体验推断能力与现实人格。",
+              "id": "INFINITODE2PC27410.ALT1"
+            },
+            {
+              "text": "已经做过两张自制图。要留下其中一张，你更愿意留哪种？",
+              "scene": "自制图最想留下什么的第三个场景",
+              "question_type": "experience_reflection",
+              "source_ids": [
+                "IT2_PC",
+                "IT2_KIT",
+                "IT2_UPDATE"
+              ],
+              "modes": [],
+              "options": [
+                {
+                  "id": "A",
+                  "label": "反复试了好几遍，调整出自己想要节奏的",
+                  "signal": "practice_seeker"
+                },
+                {
+                  "id": "B",
+                  "label": "外形好认、每次打开都想看一会儿的",
+                  "signal": "style_director"
+                }
+              ],
+              "design_purpose": "回顾地图作者对造型、路线和可重复运行的偏好。",
+              "interpretation_boundary": "只解释这次情境的偏好；不由效率、胜负或未体验推断能力与现实人格。",
+              "id": "INFINITODE2PC27410.ALT2"
+            }
+          ]
+        },
+        {
+          "id": "INFINITODE2PC27411",
+          "number": 11,
+          "variants": [
+            {
+              "text": "在普通地图听过一首曲子，也在音乐播放器重听过。你更喜欢在哪儿听到它？",
+              "scene": "哪种节奏合你胃口",
+              "question_type": "experience_reflection",
+              "source_ids": [
+                "IT2_PC"
+              ],
+              "modes": [],
+              "options": [
+                {
+                  "id": "A",
+                  "label": "在关里听着，觉得波次和声音更像一场",
+                  "signal": "cozy_resident"
+                },
+                {
+                  "id": "B",
+                  "label": "在播放器单独放，想听清原来漏的部分",
+                  "signal": "style_director"
+                }
+              ],
+              "design_purpose": "比较游戏声音、关内循环与复盘。",
+              "interpretation_boundary": "只解释这次情境的偏好；不由效率、胜负或未体验推断能力与现实人格。",
+              "id": "INFINITODE2PC27411.V1"
+            },
+            {
+              "text": "试过提前叫波次，也试过每一波等完。回想玩得舒服的一局，哪种更合你胃口？",
+              "scene": "哪种节奏合你胃口的另一情境",
+              "question_type": "experience_reflection",
+              "source_ids": [
+                "IT2_SAVE"
+              ],
+              "modes": [],
+              "options": [
+                {
+                  "id": "A",
+                  "label": "想连着玩，眼前的空等越少越好",
+                  "signal": "quest_board"
+                },
+                {
+                  "id": "B",
+                  "label": "留出空当，每一波之间可以停一停",
+                  "signal": "cozy_resident"
+                }
+              ],
+              "design_purpose": "比较游戏声音、关内循环与复盘。",
+              "interpretation_boundary": "只解释这次情境的偏好；不由效率、胜负或未体验推断能力与现实人格。",
+              "id": "INFINITODE2PC27411.ALT1"
+            },
+            {
+              "text": "你回看过一场无尽重播。最想把重播留着的是哪一点？",
+              "scene": "哪种节奏合你胃口的第三个场景",
+              "question_type": "experience_reflection",
+              "source_ids": [
+                "IT2_SAVE",
+                "IT2_PC"
+              ],
+              "modes": [],
+              "options": [
+                {
+                  "id": "A",
+                  "label": "想比较哪波开始和前几局不同",
+                  "signal": "puzzle_breaker"
+                },
+                {
+                  "id": "B",
+                  "label": "想在不用操作时看完整张图跑起来",
+                  "signal": "style_director"
+                }
+              ],
+              "design_purpose": "比较游戏声音、关内循环与复盘。",
+              "interpretation_boundary": "只解释这次情境的偏好；不由效率、胜负或未体验推断能力与现实人格。",
+              "id": "INFINITODE2PC27411.ALT2"
+            }
+          ]
+        },
+        {
+          "id": "INFINITODE2PC27412",
+          "number": 12,
+          "variants": [
+            {
+              "text": "玩过一阵无尽后，下次回来你最想先打开研究树，还是每日任务？",
+              "scene": "下次回来先按哪里",
+              "question_type": "experience_reflection",
+              "source_ids": [
+                "IT2_PC",
+                "IT2_UPDATE"
+              ],
+              "modes": [],
+              "options": [
+                {
+                  "id": "A",
+                  "label": "先看每日任务，想今天做一件短点的事",
+                  "signal": "quest_board"
+                },
+                {
+                  "id": "B",
+                  "label": "先看长线研究，继续攒差一格的材料",
+                  "signal": "growth_keeper"
+                }
+              ],
+              "design_purpose": "回顾长线研究、图块收集及今日任务的吸引力。",
+              "interpretation_boundary": "只解释这次情境的偏好；不由效率、胜负或未体验推断能力与现实人格。",
+              "id": "INFINITODE2PC27412.V1"
+            },
+            {
+              "text": "关卡掉过一块很喜欢的地块。想起这次玩，你更愿记住拿到它还是后来用它拼图？",
+              "scene": "下次回来先按哪里的另一情境",
+              "question_type": "experience_reflection",
+              "source_ids": [
+                "IT2_KIT",
+                "IT2_PC"
+              ],
+              "modes": [],
+              "options": [
+                {
+                  "id": "A",
+                  "label": "记住自己终于能把想要的地图拼出来",
+                  "signal": "build_alchemist"
+                },
+                {
+                  "id": "B",
+                  "label": "记住它掉出来，库存里总算多另一种",
+                  "signal": "collector"
+                }
+              ],
+              "design_purpose": "回顾长线研究、图块收集及今日任务的吸引力。",
+              "interpretation_boundary": "只解释这次情境的偏好；不由效率、胜负或未体验推断能力与现实人格。",
+              "id": "INFINITODE2PC27412.ALT1"
+            },
+            {
+              "text": "故事节点已经开了不少，还有某些地图和无尽没玩久。明天开游戏，最想留时间给哪边？",
+              "scene": "下次回来先按哪里的第三个场景",
+              "question_type": "experience_reflection",
+              "source_ids": [
+                "IT2_PC",
+                "IT2_GUIDE"
+              ],
+              "modes": [],
+              "options": [
+                {
+                  "id": "A",
+                  "label": "留一段长点的时间来看看无尽还能到第几波",
+                  "signal": "rank_worker"
+                },
+                {
+                  "id": "B",
+                  "label": "挑一张还缺星的普通图，把空着的补上",
+                  "signal": "collector"
+                }
+              ],
+              "design_purpose": "回顾长线研究、图块收集及今日任务的吸引力。",
+              "interpretation_boundary": "只解释这次情境的偏好；不由效率、胜负或未体验推断能力与现实人格。",
+              "id": "INFINITODE2PC27412.ALT2"
+            }
+          ]
+        }
+      ],
+      "version": "0.5.0+a754e9a32164"
+    }
+  ],
+  "sources": [
+    {
+      "id": "RM4_GAME",
+      "title": "大宇 · Steam《大富翁4》PC 本体（App 2059810）",
+      "url": "https://store.steampowered.com/app/2059810/Richman_4/?l=schinese",
+      "kind": "official_store",
+      "supports": [
+        "单人对电脑和本地多人",
+        "普通地与商业地，公园、商场、旅馆、加油站、研究所",
+        "七彩气球、喜从天降、企鹅挖宝"
+      ],
+      "limits": "题包限定第四代四张原版地图和普通游戏，不采用后来的资料片或社区改动。",
+      "checked_at": "2026-12-01"
+    },
+    {
+      "id": "RM4_SETUP",
+      "title": "大宇原版说明书 · 四张原版地图和开局选项，第 4–5 页",
+      "url": "https://cdn.akamai.steamstatic.com/steam/apps/2059810/manuals/%E5%A4%A7%E5%AF%8C%E7%BF%814%E8%AA%AA%E6%98%8E%E6%9B%B8.pdf?t=1658992525#page=5",
+      "kind": "official_support",
+      "supports": [
+        "选择关卡后有画面预览",
+        "单人、多人人数与自动补电脑",
+        "原版关卡是台湾、中国大陆、日本、美国",
+        "可设游戏时限、起始移动方式、土地使用期限",
+        "单人胜利可进入下一关"
+      ],
+      "limits": "光盘版的地名在 Steam 画面呈为关卡一至四。只用本体选项。",
+      "checked_at": "2026-12-01"
+    },
+    {
+      "id": "RM4_ONE",
+      "title": "Steam 第四代 PC 实录 · 关卡一／原版台湾地图",
+      "url": "https://www.youtube.com/watch?v=iSY2M3YKLI0",
+      "kind": "firsthand_gameplay",
+      "supports": [
+        "关卡一／原版台湾地图"
+      ],
+      "limits": "只作 Steam 显示编号与原版地图名称的对照，不采用实录里的其他关卡或玩法。",
+      "checked_at": "2026-12-01"
+    },
+    {
+      "id": "RM4_TWO",
+      "title": "Steam 第四代 PC 实录 · 关卡二／原版中国大陆地图",
+      "url": "https://www.youtube.com/watch?v=XvmOZvwuXq8",
+      "kind": "firsthand_gameplay",
+      "supports": [
+        "关卡二／原版中国大陆地图"
+      ],
+      "limits": "只作 Steam 显示编号与原版地图名称的对照，不采用实录里的其他关卡或玩法。",
+      "checked_at": "2026-12-01"
+    },
+    {
+      "id": "RM4_THREE",
+      "title": "Steam 第四代 PC 实录 · 关卡三／原版日本地图",
+      "url": "https://www.youtube.com/watch?v=hnKuq_nrl24",
+      "kind": "firsthand_gameplay",
+      "supports": [
+        "关卡三／原版日本地图"
+      ],
+      "limits": "只作 Steam 显示编号与原版地图名称的对照，不采用实录里的其他关卡或玩法。",
+      "checked_at": "2026-12-01"
+    },
+    {
+      "id": "RM4_FOUR",
+      "title": "Steam 第四代 PC 实录 · 关卡四／原版美国地图",
+      "url": "https://www.youtube.com/watch?v=CVT9HfOxR5c",
+      "kind": "firsthand_gameplay",
+      "supports": [
+        "关卡四／原版美国地图"
+      ],
+      "limits": "只作 Steam 显示编号与原版地图名称的对照，不采用实录里的其他关卡或玩法。",
+      "checked_at": "2026-12-01"
+    },
+    {
+      "id": "RM4_INPUT",
+      "title": "大宇原版说明书 · 鼠标、查询与地图操作，第 7–8 页",
+      "url": "https://cdn.akamai.steamstatic.com/steam/apps/2059810/manuals/%E5%A4%A7%E5%AF%8C%E7%BF%814%E8%AA%AA%E6%98%8E%E6%9B%B8.pdf?t=1658992525#page=8",
+      "kind": "official_support",
+      "supports": [
+        "支持鼠标操作",
+        "查询、地图、旋转、卡片、道具各有指令",
+        "游戏视窗和资料栏可区分"
+      ],
+      "limits": "只用可见菜单，重绑快捷键不影响题意。",
+      "checked_at": "2026-12-01"
+    },
+    {
+      "id": "RM4_STATUS",
+      "title": "大宇原版说明书 · 个人资料、日历和月历，第 9–10 页",
+      "url": "https://cdn.akamai.steamstatic.com/steam/apps/2059810/manuals/%E5%A4%A7%E5%AF%8C%E7%BF%814%E8%AA%AA%E6%98%8E%E6%9B%B8.pdf?t=1658992525#page=10",
+      "kind": "official_support",
+      "supports": [
+        "资料页可查土地与设施数量，也可查点券",
+        "日历与月历可切换",
+        "一轮内每个角色前进后，游戏日期进一天"
+      ],
+      "limits": "只读取界面的游戏记录，不使用金融规则。",
+      "checked_at": "2026-12-01"
+    },
+    {
+      "id": "RM4_MENU",
+      "title": "大宇原版说明书 · 查询、旋转、存档和托管，第 12 页",
+      "url": "https://cdn.akamai.steamstatic.com/steam/apps/2059810/manuals/%E5%A4%A7%E5%AF%8C%E7%BF%814%E8%AA%AA%E6%98%8E%E6%9B%B8.pdf?t=1658992525#page=13",
+      "kind": "official_support",
+      "supports": [
+        "查询可看地产明细",
+        "地图与旋转是不同操作",
+        "可以储存进度和读取储存进度",
+        "本地多人中角色可暂交电脑"
+      ],
+      "limits": "不写系统强制联机或更改游戏结果。",
+      "checked_at": "2026-12-01"
+    },
+    {
+      "id": "RM4_DISTRICT",
+      "title": "大宇原版说明书 · 房屋和商业用地，第 14–16 页",
+      "url": "https://cdn.akamai.steamstatic.com/steam/apps/2059810/manuals/%E5%A4%A7%E5%AF%8C%E7%BF%814%E8%AA%AA%E6%98%8E%E6%9B%B8.pdf?t=1658992525#page=15",
+      "kind": "official_support",
+      "supports": [
+        "回到自己的普通地块可升级",
+        "住宅可用改建卡改为连锁店",
+        "商业地可选公园、购物中心、旅馆、研究所等",
+        "公园和研究所用途不同"
+      ],
+      "limits": "只涉及棋盘建筑和按钮，不采用房价、过路费及交易收益。",
+      "checked_at": "2026-12-01"
+    },
+    {
+      "id": "RM4_CARDS",
+      "title": "大宇原版说明书 · 改建卡、天使卡与卡片操作，第 24–25 页",
+      "url": "https://cdn.akamai.steamstatic.com/steam/apps/2059810/manuals/%E5%A4%A7%E5%AF%8C%E7%BF%814%E8%AA%AA%E6%98%8E%E6%9B%B8.pdf?t=1658992525#page=25",
+      "kind": "official_support",
+      "supports": [
+        "改建卡可切换现有住宅和连锁店，也可改商业设施",
+        "天使卡按选中的路段为可加盖房屋各升一级"
+      ],
+      "limits": "当前地块或街段须为该张卡在游戏内允许的对象。",
+      "checked_at": "2026-12-01"
+    },
+    {
+      "id": "RM4_INV",
+      "title": "大宇原版说明书 · 独立的卡片、道具列表，第 11 页",
+      "url": "https://cdn.akamai.steamstatic.com/steam/apps/2059810/manuals/%E5%A4%A7%E5%AF%8C%E7%BF%814%E8%AA%AA%E6%98%8E%E6%9B%B8.pdf?t=1658992525#page=12",
+      "kind": "official_support",
+      "supports": [
+        "卡片与道具各有工具栏指令",
+        "卡片满了再拿到卡时，可选择丢弃"
+      ],
+      "limits": "只用已持有的游戏牌和道具；不采用旧版最大数作作答条件。",
+      "checked_at": "2026-12-01"
+    },
+    {
+      "id": "RM4_GODS",
+      "title": "大宇原版说明书 · 各路神明、天使与土地公，第 20–21 页",
+      "url": "https://cdn.akamai.steamstatic.com/steam/apps/2059810/manuals/%E5%A4%A7%E5%AF%8C%E7%BF%814%E8%AA%AA%E6%98%8E%E6%9B%B8.pdf?t=1658992525#page=21",
+      "kind": "official_support",
+      "supports": [
+        "天使附身能为经过的部分棋盘建筑加盖",
+        "天使与恶魔会在离开棋子后轮替变身",
+        "土地公附身有单独的图示和地图效果"
+      ],
+      "limits": "只讨论已显示的附身动画、状态和棋盘变化，不采用非法建筑类型或变身时长。",
+      "checked_at": "2026-12-01"
+    },
+    {
+      "id": "RM4_SIGILS",
+      "title": "大宇原版说明书 · 送神符和请神符，第 26–27 页",
+      "url": "https://cdn.akamai.steamstatic.com/steam/apps/2059810/manuals/%E5%A4%A7%E5%AF%8C%E7%BF%814%E8%AA%AA%E6%98%8E%E6%9B%B8.pdf?t=1658992525#page=27",
+      "kind": "official_support",
+      "supports": [
+        "送神符送走自己身上的神明",
+        "请神符召来自己附近的神明"
+      ],
+      "limits": "只在目标确定且工具栏可用时作答。请神符没有随意指定地图神明的效果。",
+      "checked_at": "2026-12-01"
+    },
+    {
+      "id": "RM4_RESEARCH",
+      "title": "大宇原版说明书 · 研究所专属道具，第 30–31 页",
+      "url": "https://cdn.akamai.steamstatic.com/steam/apps/2059810/manuals/%E5%A4%A7%E5%AF%8C%E7%BF%814%E8%AA%AA%E6%98%8E%E6%9B%B8.pdf?t=1658992525#page=31",
+      "kind": "official_support",
+      "supports": [
+        "机器工人为可选地块加盖一级",
+        "传送机可移棋盘对象到符合类型的目标位置",
+        "对自己用传送机后这轮不会再走格",
+        "时光机把游戏状态带回上一回合"
+      ],
+      "limits": "只采用虚构建筑和棋子的效果，题面遵守使用条件。",
+      "checked_at": "2026-12-01"
+    },
+    {
+      "id": "RM4_TOOLS",
+      "title": "大宇原版说明书 · 机器娃娃清除棋盘道具，第 29 页",
+      "url": "https://cdn.akamai.steamstatic.com/steam/apps/2059810/manuals/%E5%A4%A7%E5%AF%8C%E7%BF%814%E8%AA%AA%E6%98%8E%E6%9B%B8.pdf?t=1658992525#page=30",
+      "kind": "official_support",
+      "supports": [
+        "机器娃娃会清除所经路线上的路障等游戏道具"
+      ],
+      "limits": "题面只用当前路线内已知的一个棋盘路障。",
+      "checked_at": "2026-12-01"
+    },
+    {
+      "id": "RM4_MINI",
+      "title": "大宇原版说明书 · 三个小游戏的地图格，第 18–19 页",
+      "url": "https://cdn.akamai.steamstatic.com/steam/apps/2059810/manuals/%E5%A4%A7%E5%AF%8C%E7%BF%814%E8%AA%AA%E6%98%8E%E6%9B%B8.pdf?t=1658992525#page=19",
+      "kind": "official_support",
+      "supports": [
+        "停到代表格触发企鹅挖宝、喜从天降或七彩气球"
+      ],
+      "limits": "由棋子落格触发；题包不写选定落点、博彩格或中奖结果。",
+      "checked_at": "2026-12-01"
+    },
+    {
+      "id": "RM4_PLAY",
+      "title": "哔哩哔哩 · PC 本体三个小游戏的玩家实录",
+      "url": "https://www.bilibili.com/opus/875661802094985219",
+      "kind": "firsthand_gameplay",
+      "supports": [
+        "三款小游戏实录，企鹅在冰格中挖掘，喜从天降按人物表现接物件，七彩气球有可见得分"
+      ],
+      "limits": "只取对应小游戏录像和操作画面，不采用文章其余部分的数值或异常用法。",
+      "checked_at": "2026-12-01"
+    },
+    {
+      "id": "RM4_PEOPLE",
+      "title": "大宇原版说明书 · 乌咪、阿土伯、孙小美等人物简介，第 32–33 页",
+      "url": "https://cdn.akamai.steamstatic.com/steam/apps/2059810/manuals/%E5%A4%A7%E5%AF%8C%E7%BF%814%E8%AA%AA%E6%98%8E%E6%9B%B8.pdf?t=1658992525#page=33",
+      "kind": "official_support",
+      "supports": [
+        "孙小美转盘子，乌咪有狼宠物、阿土伯爱泡茶",
+        "人物头像和不同人物的基本资料"
+      ],
+      "limits": "只引用作品内虚构人物与外观；人物名称以现行简中常用写法展示。",
+      "checked_at": "2026-12-01"
+    },
+    {
+      "id": "IT2_PC",
+      "title": "Prineside Steam 本体",
+      "url": "https://store.steampowered.com/app/937310/?l=schinese",
+      "kind": "official_product",
+      "checked_at": "2026-12-01",
+      "supports": [
+        "PC 本体、无尽波次、研究树、矿工、定制地块、音乐播放器和每日任务"
+      ],
+      "limits": "不用于证明人格信号；不采用易变价格、伤害或数量。"
+    },
+    {
+      "id": "IT2_KIT",
+      "title": "Prineside 游戏玩法说明",
+      "url": "https://infinitode.prineside.com/?m=press_kit",
+      "kind": "developer_gameplay",
+      "checked_at": "2026-12-01",
+      "supports": [
+        "关内采矿、资源、地图编辑器的地块来源、长期研究"
+      ],
+      "limits": "不用于证明人格信号；不采用易变价格、伤害或数量。"
+    },
+    {
+      "id": "IT2_UPDATE",
+      "title": "Prineside Steam 更新公告",
+      "url": "https://steamcommunity.com/app/937310/announcements/?l=english",
+      "kind": "developer_patch_notes",
+      "checked_at": "2026-12-01",
+      "supports": [
+        "自定义地图编辑历史与撤销",
+        "6.1 和 6.2 宝石菜单",
+        "新的研究、每日任务和可见解释"
+      ],
+      "limits": "不用于证明人格信号；不采用易变价格、伤害或数量。"
+    },
+    {
+      "id": "IT2_GUIDE",
+      "title": "中文 Steam 实玩：无尽塔防2",
+      "url": "https://steamcommunity.com/sharedfiles/filedetails/?id=2669807832",
+      "kind": "firsthand_gameplay",
+      "checked_at": "2026-12-01",
+      "supports": [
+        "中文通称",
+        "章节选关、基础和初期矿物、研究、普通与无尽、地图拼块、声望和任务"
+      ],
+      "limits": "不用于证明人格信号；不采用易变价格、伤害或数量。"
+    },
+    {
+      "id": "IT2_LATE",
+      "title": "中文与英文 Steam 正式版 1.9.2 实玩索引",
+      "url": "https://steamcommunity.com/app/937310/guides/?l=schinese",
+      "kind": "firsthand_gameplay",
+      "checked_at": "2026-12-01",
+      "supports": [
+        "当前 PC 版各阶段、不同任务与研究模式皆有实玩资料"
+      ],
+      "limits": "不用于证明人格信号；不采用易变价格、伤害或数量。"
+    },
+    {
+      "id": "IT2_SAVE",
+      "title": "Prineside 实机功能公告：计时和重播",
+      "url": "https://store.steampowered.com/news/posts/?enddate=1643412869&feed=steam_community_announcements",
+      "kind": "developer_patch_notes",
+      "checked_at": "2026-12-01",
+      "supports": [
+        "保存游戏内重播、提前开始下一波和波次提示",
+        "正常保存和读档"
+      ],
+      "limits": "不用于证明人格信号；不采用易变价格、伤害或数量。"
+    }
+  ],
+  "pack_history": [
+    {
+      "game_ids": [
+        "steam-2059810"
+      ],
+      "version": "0.5.0+27d87f9c32bf",
+      "path": "config/question-packs-history/rm4pc-27d87f9c32bf.json"
+    },
+    {
+      "game_ids": [
+        "steam-937310"
+      ],
+      "version": "0.5.0+a754e9a32164",
+      "path": "config/question-packs-history/infinitode2pc274-a754e9a32164.json"
+    }
+  ],
+  "modules": [
+    "question_batch271_richman4",
+    "question_batch274_infinitode2"
+  ]
+}

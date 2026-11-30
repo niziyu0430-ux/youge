@@ -1,0 +1,3552 @@
+{
+  "packs": [
+    {
+      "id": "uncrpc",
+      "title": "Uncrashed : FPV Drone Simulator（模拟）",
+      "game_ids": [
+        "steam-1682970"
+      ],
+      "scope": "Steam App 1682970《Uncrashed : FPV Drone Simulator》桌面本体已安装版本的地图、竞速菜单、虚拟机型、显示、编辑及回放。",
+      "author_review": "edition_verified_official_mechanics_checked_and_copy_reviewed",
+      "player_trial": "not_performed",
+      "status": "released_exploratory",
+      "editorial_notes": [
+        "各版本按实际已有功能。未体验新版地图、编辑、联机或新版竞速菜单时可以换到本体基础模式。",
+        "只问软件内虚拟内容。12 道专属、4 道跨游戏题，专属题可连续换两次，最多补问两道。"
+      ],
+      "modes": [
+        {
+          "id": "default",
+          "label": "PC 本体 · 自由飞行与竞速",
+          "initial_variants": {}
+        }
+      ],
+      "slots": [
+        {
+          "id": "UNCRPC01",
+          "number": 1,
+          "scene": "自由飞行还是计时",
+          "variants": [
+            {
+              "id": "UNCRPC01.V1",
+              "scene": "同图不同入口",
+              "text": "进 Uncrashed 的地图菜单，同一张图能自由飞行，也能开一条计时赛。今晚先开哪个？",
+              "question_type": "situational_action",
+              "source_ids": [
+                "UNCR_STORE",
+                "UNCR_RACE"
+              ],
+              "modes": [],
+              "options": [
+                {
+                  "id": "A",
+                  "label": "先自由飞行，去看看这张图还有哪些角落",
+                  "signal": "wanderer"
+                },
+                {
+                  "id": "B",
+                  "label": "先开计时赛，实际追一次自己的目标圈速",
+                  "signal": "score_goal_attempt"
+                }
+              ],
+              "design_purpose": "用同一张游戏地图选择一局的目标。",
+              "interpretation_boundary": "按题面同时存在的游戏入口。"
+            },
+            {
+              "id": "UNCRPC01.ALT1",
+              "scene": "只有一小段时间",
+              "text": "只剩一小会儿能玩。计时列表里有一项没跑过，自由飞行也能直接进旧图。你先开哪边？",
+              "question_type": "situational_action",
+              "source_ids": [
+                "UNCR_STORE",
+                "UNCR_BROWSER"
+              ],
+              "modes": [],
+              "options": [
+                {
+                  "id": "A",
+                  "label": "开还没试过的计时场景，先看看它长什么样",
+                  "signal": "wanderer"
+                },
+                {
+                  "id": "B",
+                  "label": "进旧图，回到我习惯的地图节奏",
+                  "signal": "cozy_resident"
+                }
+              ],
+              "design_purpose": "用同一张游戏地图选择一局的目标。",
+              "interpretation_boundary": "两项均已显示可开。"
+            },
+            {
+              "id": "UNCRPC01.ALT2",
+              "scene": "一圈之后继续哪边",
+              "text": "单人竞速刚结束，你能重开，也能回地图菜单选自由飞行。你接下来做什么？",
+              "question_type": "situational_action",
+              "source_ids": [
+                "UNCR_STORE",
+                "UNCR_RACE"
+              ],
+              "modes": [],
+              "options": [
+                {
+                  "id": "A",
+                  "label": "重开，想试着超过刚才的一圈",
+                  "signal": "score_goal_attempt"
+                },
+                {
+                  "id": "B",
+                  "label": "回地图菜单选自由飞行，看看刚才没留意的景物",
+                  "signal": "wanderer"
+                }
+              ],
+              "design_purpose": "用同一张游戏地图选择一局的目标。",
+              "interpretation_boundary": "不假定单人结束后会自动切模式。"
+            }
+          ]
+        },
+        {
+          "id": "UNCRPC02",
+          "number": 2,
+          "scene": "本体地图的选择",
+          "variants": [
+            {
+              "id": "UNCRPC02.V1",
+              "scene": "Office 或室外",
+              "text": "地图列表里，你还没去过 Office，City Park 倒是常开。两张都能进。今晚先去哪张？",
+              "question_type": "situational_action",
+              "source_ids": [
+                "UNCR_STORE",
+                "UNCR_WORLD"
+              ],
+              "modes": [],
+              "options": [
+                {
+                  "id": "A",
+                  "label": "回 City Park，按熟悉节奏玩一局",
+                  "signal": "cozy_resident"
+                },
+                {
+                  "id": "B",
+                  "label": "开 Office，想看看室内游戏场景是怎么做的",
+                  "signal": "wanderer"
+                }
+              ],
+              "design_purpose": "比较本体的 Office、City Park、Desert 和 Drift Track。",
+              "interpretation_boundary": "Office 属更新后的本体地图。没有该地图可换题。"
+            },
+            {
+              "id": "UNCRPC02.ALT1",
+              "scene": "漂移城市还是沙漠赛道",
+              "text": "本体菜单有 Drift Track 和 Desert。你没认真玩过其中一张，今晚只能进一张。怎么选？",
+              "question_type": "situational_action",
+              "source_ids": [
+                "UNCR_STORE",
+                "UNCR_WORLD",
+                "UNCR_DRIFT"
+              ],
+              "modes": [],
+              "options": [
+                {
+                  "id": "A",
+                  "label": "选 Drift Track，想看这张虚拟街景的画面",
+                  "signal": "style_director"
+                },
+                {
+                  "id": "B",
+                  "label": "选 Desert 的比赛，想先完成一圈",
+                  "signal": "self_selected_goal_progress"
+                }
+              ],
+              "design_purpose": "比较本体的 Office、City Park、Desert 和 Drift Track。",
+              "interpretation_boundary": "只选游戏显示的地图与比赛，不模仿实际追踪。"
+            },
+            {
+              "id": "UNCRPC02.ALT2",
+              "scene": "旧图换成没见过的图",
+              "text": "自由飞行的地图卡片上，两张都已安装。一张你很熟，另一张只看过预览。先开哪张？",
+              "question_type": "situational_action",
+              "source_ids": [
+                "UNCR_STORE",
+                "UNCR_BROWSER"
+              ],
+              "modes": [],
+              "options": [
+                {
+                  "id": "A",
+                  "label": "旧图，想用自己习惯的节奏玩一小会儿",
+                  "signal": "cozy_resident"
+                },
+                {
+                  "id": "B",
+                  "label": "先去新图，想找出预览里没见到的部分",
+                  "signal": "wanderer"
+                }
+              ],
+              "design_purpose": "比较本体的 Office、City Park、Desert 和 Drift Track。",
+              "interpretation_boundary": "任何内置地图都能作答，不必用新版本内容。"
+            }
+          ]
+        },
+        {
+          "id": "UNCRPC03",
+          "number": 3,
+          "scene": "竞速列表怎么挑",
+          "variants": [
+            {
+              "id": "UNCRPC03.V1",
+              "scene": "列表按奖牌还是按难度",
+              "text": "竞速列表能按奖牌排序，也能按难度排。你要挑下一局。先看哪种顺序？",
+              "question_type": "situational_action",
+              "source_ids": [
+                "UNCR_BROWSER",
+                "UNCR_STORE"
+              ],
+              "modes": [],
+              "options": [
+                {
+                  "id": "A",
+                  "label": "按奖牌找一条自己想补成绩的，再进去试",
+                  "signal": "score_goal_attempt"
+                },
+                {
+                  "id": "B",
+                  "label": "按难度找一条还没接触过的，先看看新赛道",
+                  "signal": "wanderer"
+                }
+              ],
+              "design_purpose": "利用游戏栏里的难度、奖牌和已知成绩。",
+              "interpretation_boundary": "只用已更新菜单中的两个排序选项。"
+            },
+            {
+              "id": "UNCRPC03.ALT1",
+              "scene": "刚赢得游戏里的奖牌",
+              "text": "竞速结算刚给了一枚奖牌。还能重开同一条，也能换下一条。你先去哪儿？",
+              "question_type": "situational_action",
+              "source_ids": [
+                "UNCR_BROWSER",
+                "UNCR_RACE",
+                "UNCR_STORE"
+              ],
+              "modes": [],
+              "options": [
+                {
+                  "id": "A",
+                  "label": "换一个项目，看看已经开了什么新内容",
+                  "signal": "wanderer"
+                },
+                {
+                  "id": "B",
+                  "label": "原赛道再跑一次，想试那个还没拿到的个人成绩",
+                  "signal": "score_goal_attempt"
+                }
+              ],
+              "design_purpose": "利用游戏栏里的难度、奖牌和已知成绩。",
+              "interpretation_boundary": "奖牌是模拟器的游戏结算，不保证开放下一项。"
+            },
+            {
+              "id": "UNCRPC03.ALT2",
+              "scene": "选显示的两种赛道",
+              "text": "游戏赛道列表里，有一条熟的，也有一条没开过的，只够玩一个。你今天选哪个？",
+              "question_type": "situational_action",
+              "source_ids": [
+                "UNCR_STORE",
+                "UNCR_RACE"
+              ],
+              "modes": [],
+              "options": [
+                {
+                  "id": "A",
+                  "label": "回熟的那条，把同一局反复玩熟一点",
+                  "signal": "practice_seeker"
+                },
+                {
+                  "id": "B",
+                  "label": "先开新的，想看看它把游戏竞速门摆在哪儿",
+                  "signal": "wanderer"
+                }
+              ],
+              "design_purpose": "利用游戏栏里的难度、奖牌和已知成绩。",
+              "interpretation_boundary": "不依赖新版本排序和奖牌。"
+            }
+          ]
+        },
+        {
+          "id": "UNCRPC04",
+          "number": 4,
+          "scene": "无限竞速的上一圈与最好一圈",
+          "variants": [
+            {
+              "id": "UNCRPC04.V1",
+              "scene": "两份时间都在屏上",
+              "text": "无限竞速同时显示上一圈和最好一圈。你还想再跑下去。先用哪个数字作参照？",
+              "question_type": "situational_action",
+              "source_ids": [
+                "UNCR_RACE",
+                "UNCR_STORE"
+              ],
+              "modes": [],
+              "options": [
+                {
+                  "id": "A",
+                  "label": "盯上一圈，看重复几次同一个游戏流程后稳不稳",
+                  "signal": "practice_seeker"
+                },
+                {
+                  "id": "B",
+                  "label": "盯最好一圈，给自己一次真的刷纪录机会",
+                  "signal": "score_goal_attempt"
+                }
+              ],
+              "design_purpose": "按游戏已显示的上一圈、最佳圈或影子选择下一次尝试。",
+              "interpretation_boundary": "两项数据都是游戏当前有效记录。"
+            },
+            {
+              "id": "UNCRPC04.ALT1",
+              "scene": "自定义赛道可看到影子",
+              "text": "这条游戏赛道里能看见影子记录，自己的上一圈也还在。下一次更想对照哪边？",
+              "question_type": "situational_action",
+              "source_ids": [
+                "UNCR_RACE",
+                "UNCR_DRIFT",
+                "UNCR_STORE"
+              ],
+              "modes": [],
+              "options": [
+                {
+                  "id": "A",
+                  "label": "看影子，试着找出和自己圈速开始拉开的位置",
+                  "signal": "puzzle_breaker"
+                },
+                {
+                  "id": "B",
+                  "label": "不用影子，就对照自己刚才的成绩再试一次",
+                  "signal": "score_goal_attempt"
+                }
+              ],
+              "design_purpose": "按游戏已显示的上一圈、最佳圈或影子选择下一次尝试。",
+              "interpretation_boundary": "依题面确实有可见影子。只比较虚拟记录，不说明飞行动作。"
+            },
+            {
+              "id": "UNCRPC04.ALT2",
+              "scene": "普通计时刚出分",
+              "text": "单人计时给了你这一圈的结果。能继续同一场，也能出去换一条。怎么选？",
+              "question_type": "situational_action",
+              "source_ids": [
+                "UNCR_STORE",
+                "UNCR_RACE"
+              ],
+              "modes": [],
+              "options": [
+                {
+                  "id": "A",
+                  "label": "换另一条地图，先看看没见过的赛道画面",
+                  "signal": "wanderer"
+                },
+                {
+                  "id": "B",
+                  "label": "再做同一场，实际试一下自己的圈速目标",
+                  "signal": "score_goal_attempt"
+                }
+              ],
+              "design_purpose": "按游戏已显示的上一圈、最佳圈或影子选择下一次尝试。",
+              "interpretation_boundary": "替换题不依赖无限竞速或影子功能。"
+            }
+          ]
+        },
+        {
+          "id": "UNCRPC05",
+          "number": 5,
+          "scene": "游戏叠层与镜头",
+          "variants": [
+            {
+              "id": "UNCRPC05.V1",
+              "scene": "OSD 挪一点还是先换预设",
+              "text": "一个 OSD 信息挡住你喜欢的画面。你可以挪它，也能先换游戏镜头预设。先改哪项？",
+              "question_type": "situational_action",
+              "source_ids": [
+                "UNCR_BROWSER",
+                "UNCR_WORLD"
+              ],
+              "modes": [],
+              "options": [
+                {
+                  "id": "A",
+                  "label": "挪 OSD，把这一块信息放到看起来舒服的位置",
+                  "signal": "style_director"
+                },
+                {
+                  "id": "B",
+                  "label": "先试另一套已列出的镜头预设，看看画面变化",
+                  "signal": "try_available_setup"
+                }
+              ],
+              "design_purpose": "只调整软件里第一视角的显示与画面。",
+              "interpretation_boundary": "只移动游戏界面和预设，不修改实体设备。"
+            },
+            {
+              "id": "UNCRPC05.ALT1",
+              "scene": "赛用布局还是干净画面",
+              "text": "你有两种已经能用的显示法。一个留着圈速等信息，另一个画面更干净。开局先用哪种？",
+              "question_type": "situational_action",
+              "source_ids": [
+                "UNCR_BROWSER",
+                "UNCR_RACE",
+                "UNCR_STORE"
+              ],
+              "modes": [],
+              "options": [
+                {
+                  "id": "A",
+                  "label": "用干净的画面，想多看点游戏环境的构图",
+                  "signal": "style_director"
+                },
+                {
+                  "id": "B",
+                  "label": "用圈速布局，随时看自己的游戏结果",
+                  "signal": "available_operation_trial"
+                }
+              ],
+              "design_purpose": "只调整软件里第一视角的显示与画面。",
+              "interpretation_boundary": "已由玩家选择的游戏布局均可用。"
+            },
+            {
+              "id": "UNCRPC05.ALT2",
+              "scene": "换虚拟画面效果",
+              "text": "设置页面列了不同的画面效果。你已经玩熟一种，还没点过另一种。现在想先用哪个？",
+              "question_type": "situational_action",
+              "source_ids": [
+                "UNCR_WORLD",
+                "UNCR_REPLAY"
+              ],
+              "modes": [],
+              "options": [
+                {
+                  "id": "A",
+                  "label": "留原来那种，按熟悉的画面进老地图",
+                  "signal": "cozy_resident"
+                },
+                {
+                  "id": "B",
+                  "label": "换另一种，打开同一张图看看屏幕效果",
+                  "signal": "available_operation_trial"
+                }
+              ],
+              "design_purpose": "只调整软件里第一视角的显示与画面。",
+              "interpretation_boundary": "只试软件模拟画面，不给真实信号和设备配置。"
+            }
+          ]
+        },
+        {
+          "id": "UNCRPC06",
+          "number": 6,
+          "scene": "本体里选虚拟机型",
+          "variants": [
+            {
+              "id": "UNCRPC06.V1",
+              "scene": "游戏里的小型或竞速预设",
+              "text": "机型菜单里你可以选 Tiny Whoop，也可以选另一套已用过的虚拟竞速预设。今晚先点哪个？",
+              "question_type": "situational_action",
+              "source_ids": [
+                "UNCR_WORLD",
+                "UNCR_STORE"
+              ],
+              "modes": [],
+              "options": [
+                {
+                  "id": "A",
+                  "label": "用熟悉的竞速预设，想从一场有自己目标的比赛开始",
+                  "signal": "score_goal_attempt"
+                },
+                {
+                  "id": "B",
+                  "label": "先点 Whoop，想看换个游戏机型后画面有什么不同",
+                  "signal": "try_available_setup"
+                }
+              ],
+              "design_purpose": "只在游戏机库的现成选项中比较。",
+              "interpretation_boundary": "只用已安装的游戏预设，不拆谈部件或飞法。"
+            },
+            {
+              "id": "UNCRPC06.ALT1",
+              "scene": "熟图换个游戏型号",
+              "text": "同一张游戏地图上，两份机型预设都能用。一份已玩熟，另一份刚试过一次。你怎么选？",
+              "question_type": "situational_action",
+              "source_ids": [
+                "UNCR_STORE",
+                "UNCR_WORLD"
+              ],
+              "modes": [],
+              "options": [
+                {
+                  "id": "A",
+                  "label": "留熟悉的一份，用原来习惯的配置玩",
+                  "signal": "cozy_resident"
+                },
+                {
+                  "id": "B",
+                  "label": "换另一份，同图试一局看看能不能辨别体验差别",
+                  "signal": "puzzle_breaker"
+                }
+              ],
+              "design_purpose": "只在游戏机库的现成选项中比较。",
+              "interpretation_boundary": "只比较两份已可用的游戏体验。"
+            },
+            {
+              "id": "UNCRPC06.ALT2",
+              "scene": "只改外观还是改所选预设",
+              "text": "你只想在进图前改一件事。机库里能换外观，也能选另一份现成预设。先改哪块？",
+              "question_type": "situational_action",
+              "source_ids": [
+                "UNCR_STORE",
+                "UNCR_REPLAY",
+                "UNCR_WORLD"
+              ],
+              "modes": [],
+              "options": [
+                {
+                  "id": "A",
+                  "label": "换另一份可用预设，进去试一个不同的游戏体验",
+                  "signal": "try_available_setup"
+                },
+                {
+                  "id": "B",
+                  "label": "先换游戏外观，想留一段好看的画面",
+                  "signal": "style_director"
+                }
+              ],
+              "design_purpose": "只在游戏机库的现成选项中比较。",
+              "interpretation_boundary": "以题面已有的外观和预设为准，没有部件参数。"
+            }
+          ]
+        },
+        {
+          "id": "UNCRPC07",
+          "number": 7,
+          "scene": "编辑器里怎样摆游戏标志",
+          "variants": [
+            {
+              "id": "UNCRPC07.V1",
+              "scene": "先放起点门还是先摆装饰",
+              "text": "地图编辑器刚开一份空白版本。你能先放游戏竞速门，也能先摆几件装饰。怎么开始？",
+              "question_type": "situational_action",
+              "source_ids": [
+                "UNCR_EDITOR",
+                "UNCR_RACE",
+                "UNCR_REPLAY"
+              ],
+              "modes": [],
+              "options": [
+                {
+                  "id": "A",
+                  "label": "先放起点门，再排之后的游戏标志",
+                  "signal": "creative_workflow_plan"
+                },
+                {
+                  "id": "B",
+                  "label": "先摆装饰，把第一眼的场景样子找出来",
+                  "signal": "style_director"
+                }
+              ],
+              "design_purpose": "只组装数字场景中的现成道具。",
+              "interpretation_boundary": "只编辑游戏道具，不设计现实无人机路线。"
+            },
+            {
+              "id": "UNCRPC07.ALT1",
+              "scene": "门的位置改过一格",
+              "text": "自建关卡的两件虚拟道具都能移动。你已看过上一版画面。下一次先试哪个变化？",
+              "question_type": "situational_action",
+              "source_ids": [
+                "UNCR_EDITOR",
+                "UNCR_BROWSER"
+              ],
+              "modes": [],
+              "options": [
+                {
+                  "id": "A",
+                  "label": "试一个新构图，把其中一件装饰放到别处",
+                  "signal": "play_inventor"
+                },
+                {
+                  "id": "B",
+                  "label": "只挪游戏标志的一格，再打开关卡看前后的画面差别",
+                  "signal": "puzzle_breaker"
+                }
+              ],
+              "design_purpose": "只组装数字场景中的现成道具。",
+              "interpretation_boundary": "只观察编辑后的数字关卡构图。"
+            },
+            {
+              "id": "UNCRPC07.ALT2",
+              "scene": "不进编辑器也能选赛道",
+              "text": "同一内置地图能进自由飞行，也有官方排好标志的竞速。你想先玩哪一种？",
+              "question_type": "situational_action",
+              "source_ids": [
+                "UNCR_STORE",
+                "UNCR_RACE"
+              ],
+              "modes": [],
+              "options": [
+                {
+                  "id": "A",
+                  "label": "进自由飞行，看游戏环境原来的样子",
+                  "signal": "cozy_resident"
+                },
+                {
+                  "id": "B",
+                  "label": "打开现成竞速，按它列的游戏目标跑一圈",
+                  "signal": "stated_objective_progress"
+                }
+              ],
+              "design_purpose": "只组装数字场景中的现成道具。",
+              "interpretation_boundary": "没有编辑器经历也能换这题。"
+            }
+          ]
+        },
+        {
+          "id": "UNCRPC08",
+          "number": 8,
+          "scene": "即时回放和已有录像",
+          "variants": [
+            {
+              "id": "UNCRPC08.V1",
+              "scene": "喜欢的片段刚经过",
+              "text": "刚过了一小段你很喜欢的游戏画面。即时回放和继续这局都能选。先做什么？",
+              "question_type": "situational_action",
+              "source_ids": [
+                "UNCR_REPLAY",
+                "UNCR_STORE"
+              ],
+              "modes": [],
+              "options": [
+                {
+                  "id": "A",
+                  "label": "留在这一局，继续看周围还有没有喜欢的画面",
+                  "signal": "wanderer"
+                },
+                {
+                  "id": "B",
+                  "label": "把即时回放留下来，给这段画面留个记录",
+                  "signal": "game_recording"
+                }
+              ],
+              "design_purpose": "选择如何用游戏回放保存一段已经发生的画面。",
+              "interpretation_boundary": "有即时回放按钮且画面仍在其记录范围内。"
+            },
+            {
+              "id": "UNCRPC08.ALT1",
+              "scene": "回放暂停在游戏门旁",
+              "text": "回放停在你记得的一处游戏竞速门。你现在可以慢放，也能从回放系统录一段。先选哪项？",
+              "question_type": "situational_action",
+              "source_ids": [
+                "UNCR_REPLAY",
+                "UNCR_DRIFT"
+              ],
+              "modes": [],
+              "options": [
+                {
+                  "id": "A",
+                  "label": "先慢放，想找出差别是在哪个画面开始的",
+                  "signal": "puzzle_breaker"
+                },
+                {
+                  "id": "B",
+                  "label": "用游戏录制留这段，想以后能再回来看",
+                  "signal": "game_recording"
+                }
+              ],
+              "design_purpose": "选择如何用游戏回放保存一段已经发生的画面。",
+              "interpretation_boundary": "两项均按当前游戏已提供。仅保存虚拟画面。"
+            },
+            {
+              "id": "UNCRPC08.ALT2",
+              "scene": "完整一局还有印象",
+              "text": "一局结束后你还记得最喜欢的一小段。现在能打开一次回放，或者重开同一张图。先做什么？",
+              "question_type": "situational_action",
+              "source_ids": [
+                "UNCR_STORE",
+                "UNCR_REPLAY"
+              ],
+              "modes": [],
+              "options": [
+                {
+                  "id": "A",
+                  "label": "重进原地图，再看一次自己喜欢的场景",
+                  "signal": "cozy_resident"
+                },
+                {
+                  "id": "B",
+                  "label": "打开回放，把那段想再看的游戏画面找出来",
+                  "signal": "scene_inspection"
+                }
+              ],
+              "design_purpose": "选择如何用游戏回放保存一段已经发生的画面。",
+              "interpretation_boundary": "用实际可查看的游戏回放，不依赖导出功能。"
+            }
+          ]
+        },
+        {
+          "id": "UNCRPC09",
+          "number": 9,
+          "scene": "结伴还是自己玩",
+          "variants": [
+            {
+              "id": "UNCRPC09.V1",
+              "scene": "朋友同时看到两个入口",
+              "text": "你和朋友以前开过多人房。如果重来一局，你想约他一起逛同一张图，还是进同一场比赛？",
+              "question_type": "experience_reflection",
+              "source_ids": [
+                "UNCR_STORE",
+                "UNCR_MULTI"
+              ],
+              "modes": [],
+              "options": [
+                {
+                  "id": "A",
+                  "label": "先一起逛，想交换各自在这张图发现的地方",
+                  "signal": "social_spark"
+                },
+                {
+                  "id": "B",
+                  "label": "先进比赛，想和同伴实打实比一次游戏成绩",
+                  "signal": "rank_worker"
+                }
+              ],
+              "design_purpose": "回想多人和单人都能发生的游戏选择。",
+              "interpretation_boundary": "只问已体验的游戏房间，不要求实现新的外部联系。"
+            },
+            {
+              "id": "UNCRPC09.ALT1",
+              "scene": "比完之后还能留下",
+              "text": "回想多人赛结束那次，菜单还让你留在房里自由飞行。你更想留下来做什么？",
+              "question_type": "experience_reflection",
+              "source_ids": [
+                "UNCR_WORLD",
+                "UNCR_MULTI",
+                "UNCR_STORE"
+              ],
+              "modes": [],
+              "options": [
+                {
+                  "id": "A",
+                  "label": "看看刚才的游戏赛道，找一处自己一直没留意的布景",
+                  "signal": "wanderer"
+                },
+                {
+                  "id": "B",
+                  "label": "跟朋友接着逛地图，看看他喜欢哪个游戏角落",
+                  "signal": "social_spark"
+                }
+              ],
+              "design_purpose": "回想多人和单人都能发生的游戏选择。",
+              "interpretation_boundary": "功能以当时版本真实显示。只在游戏内回想。"
+            },
+            {
+              "id": "UNCRPC09.ALT2",
+              "scene": "单人进来时没有比赛表",
+              "text": "想起自己单人玩得开心的那局。和别人比不比都行。让你愿意再来的是什么？",
+              "question_type": "experience_reflection",
+              "source_ids": [
+                "UNCR_STORE",
+                "UNCR_RACE"
+              ],
+              "modes": [],
+              "options": [
+                {
+                  "id": "A",
+                  "label": "可以一个人慢慢看熟悉的游戏场景",
+                  "signal": "cozy_resident"
+                },
+                {
+                  "id": "B",
+                  "label": "可以给自己设一个新圈速，再实际试一回",
+                  "signal": "score_goal_attempt"
+                }
+              ],
+              "design_purpose": "回想多人和单人都能发生的游戏选择。",
+              "interpretation_boundary": "不依赖联机或好友。"
+            }
+          ]
+        },
+        {
+          "id": "UNCRPC10",
+          "number": 10,
+          "scene": "游戏场景里的视觉印象",
+          "variants": [
+            {
+              "id": "UNCRPC10.V1",
+              "scene": "Drift Track 那处街景",
+              "text": "回想内置 Drift Track，游戏里的车和街景刚好同框。哪一点让你最想再进这张图？",
+              "question_type": "experience_reflection",
+              "source_ids": [
+                "UNCR_DRIFT",
+                "UNCR_STORE"
+              ],
+              "modes": [],
+              "options": [
+                {
+                  "id": "A",
+                  "label": "想打开地图自带的竞速项目，按那份游戏目标跑完",
+                  "signal": "stated_objective_progress"
+                },
+                {
+                  "id": "B",
+                  "label": "想再去看这段游戏画面，试一个不同的取景",
+                  "signal": "style_director"
+                }
+              ],
+              "design_purpose": "回想内置街景、车和图层，不模拟现实追踪。",
+              "interpretation_boundary": "仅回想街景及软件内置游戏对象，不涉及实际路线或追踪行为。"
+            },
+            {
+              "id": "UNCRPC10.ALT1",
+              "scene": "地图的贴纸挡住了一点画面",
+              "text": "你曾玩过一张带贴纸的自定义地图。能开关贴纸时，更想先看哪种画面？",
+              "question_type": "experience_reflection",
+              "source_ids": [
+                "UNCR_BROWSER",
+                "UNCR_WORLD",
+                "UNCR_EDITOR"
+              ],
+              "modes": [],
+              "options": [
+                {
+                  "id": "A",
+                  "label": "关掉贴纸，想看看剩下的色彩和布景",
+                  "signal": "style_director"
+                },
+                {
+                  "id": "B",
+                  "label": "保留贴纸，先看作者原来怎样布置场景",
+                  "signal": "scene_inspection"
+                }
+              ],
+              "design_purpose": "回想内置街景、车和图层，不模拟现实追踪。",
+              "interpretation_boundary": "只操作游戏菜单显示。没有新订阅或上传。"
+            },
+            {
+              "id": "UNCRPC10.ALT2",
+              "scene": "朋友不在也想回看的图",
+              "text": "回想一张单人玩过的地图。想起那张图时，哪样东西最容易让你重新打开？",
+              "question_type": "experience_reflection",
+              "source_ids": [
+                "UNCR_STORE"
+              ],
+              "modes": [],
+              "options": [
+                {
+                  "id": "A",
+                  "label": "想找一处游戏里还没看过的摆设",
+                  "signal": "wanderer"
+                },
+                {
+                  "id": "B",
+                  "label": "想再看看熟悉的那些颜色和背景，按自己的节奏玩",
+                  "signal": "cozy_resident"
+                }
+              ],
+              "design_purpose": "回想内置街景、车和图层，不模拟现实追踪。",
+              "interpretation_boundary": "任一本体自由飞行场景都可回答。"
+            }
+          ]
+        },
+        {
+          "id": "UNCRPC11",
+          "number": 11,
+          "scene": "一张自建图的布景",
+          "variants": [
+            {
+              "id": "UNCRPC11.V1",
+              "scene": "编辑器里有光和贴纸",
+              "text": "想起你在编辑器给一张图收尾。贴纸能加，灯光也能调。你更喜欢先做哪件？",
+              "question_type": "experience_reflection",
+              "source_ids": [
+                "UNCR_REPLAY",
+                "UNCR_EDITOR"
+              ],
+              "modes": [],
+              "options": [
+                {
+                  "id": "A",
+                  "label": "先调灯光，让整张图的颜色变成自己想看的样子",
+                  "signal": "style_director"
+                },
+                {
+                  "id": "B",
+                  "label": "先加一张贴纸，挪个位置看看画面合不合适",
+                  "signal": "creative_edit_trial"
+                }
+              ],
+              "design_purpose": "回想布光、贴纸和是否先自己试。",
+              "interpretation_boundary": "虚拟布景编辑，不导入个人资料或真实地图。"
+            },
+            {
+              "id": "UNCRPC11.ALT1",
+              "scene": "先藏面板看完整画面",
+              "text": "想起编辑一份场景时，面板能暂时隐藏。剩一点时间，你更想再看哪种状态？",
+              "question_type": "experience_reflection",
+              "source_ids": [
+                "UNCR_REPLAY",
+                "UNCR_EDITOR"
+              ],
+              "modes": [],
+              "options": [
+                {
+                  "id": "A",
+                  "label": "留面板，给刚改过的一点位置再做一次对照",
+                  "signal": "puzzle_breaker"
+                },
+                {
+                  "id": "B",
+                  "label": "先隐藏面板，看看游戏里完整的构图",
+                  "signal": "style_director"
+                }
+              ],
+              "design_purpose": "回想布光、贴纸和是否先自己试。",
+              "interpretation_boundary": "只用编辑器已有的界面按钮。"
+            },
+            {
+              "id": "UNCRPC11.ALT2",
+              "scene": "没自己做过图也能选风格",
+              "text": "回想你玩过的两张图，一张布景很简洁，一张细节很多。再进游戏你更想点哪种？",
+              "question_type": "experience_reflection",
+              "source_ids": [
+                "UNCR_STORE",
+                "UNCR_BROWSER"
+              ],
+              "modes": [],
+              "options": [
+                {
+                  "id": "A",
+                  "label": "简洁的，喜欢画面里只留下自己想看的那些东西",
+                  "signal": "style_director"
+                },
+                {
+                  "id": "B",
+                  "label": "细节更多的，想看看上次没留意到的物件",
+                  "signal": "wanderer"
+                }
+              ],
+              "design_purpose": "回想布光、贴纸和是否先自己试。",
+              "interpretation_boundary": "可用本体图，不要求曾创作或下载。"
+            }
+          ]
+        },
+        {
+          "id": "UNCRPC12",
+          "number": 12,
+          "scene": "为什么会再开一局",
+          "variants": [
+            {
+              "id": "UNCRPC12.V1",
+              "scene": "曾经留下一圈",
+              "text": "想想你刚刷到一圈像样的成绩。关游戏前，哪件事更让你有劲儿？",
+              "question_type": "experience_reflection",
+              "source_ids": [
+                "UNCR_RACE",
+                "UNCR_STORE"
+              ],
+              "modes": [],
+              "options": [
+                {
+                  "id": "A",
+                  "label": "把这次的赛道和有效圈时间记下来，以后再看",
+                  "signal": "game_recording"
+                },
+                {
+                  "id": "B",
+                  "label": "想接着挑战自己定的时间，实际再尝试一回",
+                  "signal": "score_goal_attempt"
+                }
+              ],
+              "design_purpose": "通过回顾游戏成绩、地图和保存内容辨认投入。",
+              "interpretation_boundary": "只用游戏内个人成绩。"
+            },
+            {
+              "id": "UNCRPC12.ALT1",
+              "scene": "回放有了想留下的小片段",
+              "text": "回想你重看某次游戏录像的晚上。接下来最想做什么？",
+              "question_type": "experience_reflection",
+              "source_ids": [
+                "UNCR_REPLAY",
+                "UNCR_DRIFT"
+              ],
+              "modes": [],
+              "options": [
+                {
+                  "id": "A",
+                  "label": "换个回放画面，想留一段自认为好看的版本",
+                  "signal": "style_director"
+                },
+                {
+                  "id": "B",
+                  "label": "接着播完，给真正喜欢的那小段记个位置",
+                  "signal": "game_recording"
+                }
+              ],
+              "design_purpose": "通过回顾游戏成绩、地图和保存内容辨认投入。",
+              "interpretation_boundary": "只选择个人本地游戏回放和记录。"
+            },
+            {
+              "id": "UNCRPC12.ALT2",
+              "scene": "没计时也有理由回来",
+              "text": "想起一局你没看成绩也玩得挺开心的游戏。下次想按原样接着玩吗？",
+              "question_type": "experience_reflection",
+              "source_ids": [
+                "UNCR_STORE"
+              ],
+              "modes": [],
+              "options": [
+                {
+                  "id": "A",
+                  "label": "换一张已装地图，去看看自己没玩过的布景",
+                  "signal": "wanderer"
+                },
+                {
+                  "id": "B",
+                  "label": "按原样进熟图，想回到它的节奏和画面",
+                  "signal": "cozy_resident"
+                }
+              ],
+              "design_purpose": "通过回顾游戏成绩、地图和保存内容辨认投入。",
+              "interpretation_boundary": "任一本体自由飞行均可回答。"
+            }
+          ]
+        }
+      ],
+      "version": "0.5.0+7326eb2df442"
+    },
+    {
+      "id": "bigambitionspc258",
+      "title": "雄心壮志（Big Ambitions）",
+      "game_ids": [
+        "steam-1331550"
+      ],
+      "scope": "Steam PC Big Ambitions 正式 1.0 单人本体",
+      "author_review": "source_checked_and_editorially_revised",
+      "player_trial": "not_performed",
+      "status": "released_exploratory",
+      "editorial_notes": [
+        "12 道主场景各有两道独立替代题。正式版包含汉普顿及小游戏，早期店面题可独立替换。",
+        "沿用 Steam 英文名，并记录中文玩家通称“雄心壮志”。",
+        "题面依据已解锁的角色活动、仓库与运输菜单。未使用现实经营建议。"
+      ],
+      "modes": [
+        {
+          "id": "default",
+          "label": "Steam PC Big Ambitions 正式 1.0 单人本体",
+          "initial_variants": {}
+        }
+      ],
+      "slots": [
+        {
+          "id": "BIGAMBITIONSPC25801",
+          "number": 1,
+          "variants": [
+            {
+              "scene": "有礼品也有纸袋",
+              "text": "第一家礼品店，购物篮、收银台、礼品和纸袋都放好了。现在能开门，你会先做什么？",
+              "source_ids": [
+                "BA258_PC",
+                "BA258_GIFT",
+                "BA258_PLAY"
+              ],
+              "modes": [],
+              "question_type": "situational_action",
+              "options": [
+                {
+                  "id": "A",
+                  "label": "照现在的样子开门，先看第一天的客流",
+                  "signal": "feedback_engine"
+                },
+                {
+                  "id": "B",
+                  "label": "留半天重摆入口和货架，布置顺眼再开",
+                  "signal": "style_director"
+                },
+                {
+                  "id": "C",
+                  "label": "再数一遍库存，开门前把补货也排好",
+                  "signal": "systems_builder"
+                }
+              ],
+              "design_purpose": "观察是先开张、核对缺口，还是先做出店铺的样子。",
+              "interpretation_boundary": "只解释游戏内的经营、布置和生活偏好。",
+              "id": "BIGAMBITIONSPC25801.V1"
+            },
+            {
+              "scene": "礼品陈列不够",
+              "text": "BizMan 显示拖住接待量的是礼品陈列。你还有一笔预算，先买货架还是先缓缓？",
+              "source_ids": [
+                "BA258_CAPACITY",
+                "BA258_GIFT",
+                "BA258_PLAY"
+              ],
+              "modes": [],
+              "question_type": "situational_action",
+              "options": [
+                {
+                  "id": "A",
+                  "label": "照原样开一天，看现在的货架够不够卖",
+                  "signal": "feedback_engine"
+                },
+                {
+                  "id": "B",
+                  "label": "先攒下这笔钱，维持当前店面规模",
+                  "signal": "growth_keeper"
+                },
+                {
+                  "id": "C",
+                  "label": "添对应的礼品货架，把这一项补上",
+                  "signal": "systems_builder"
+                }
+              ],
+              "design_purpose": "观察是先开张、核对缺口，还是先做出店铺的样子。",
+              "interpretation_boundary": "只解释游戏内的经营、布置和生活偏好。",
+              "id": "BIGAMBITIONSPC25801.ALT1"
+            },
+            {
+              "scene": "招牌和第一批货",
+              "text": "租下第一间铺子，过两天才开门。你会拿今天去领第一批货，还是先把招牌做出来？",
+              "source_ids": [
+                "BA258_PC",
+                "BA258_GIFT",
+                "BA258_NAME"
+              ],
+              "modes": [],
+              "question_type": "situational_action",
+              "options": [
+                {
+                  "id": "A",
+                  "label": "先拿货，留出时间摆货和确认纸袋",
+                  "signal": "systems_builder"
+                },
+                {
+                  "id": "B",
+                  "label": "先做出喜欢的招牌，明天再进货",
+                  "signal": "style_director"
+                }
+              ],
+              "design_purpose": "观察是先开张、核对缺口，还是先做出店铺的样子。",
+              "interpretation_boundary": "只解释游戏内的经营、布置和生活偏好。",
+              "id": "BIGAMBITIONSPC25801.ALT2"
+            }
+          ]
+        },
+        {
+          "id": "BIGAMBITIONSPC25802",
+          "number": 2,
+          "variants": [
+            {
+              "scene": "周六第一班空着",
+              "text": "礼品店周六早班空着，你自己有空，也能改营业时间。你会怎么排？",
+              "source_ids": [
+                "BA258_SYSTEMS",
+                "BA258_WORKSHOP",
+                "BA258_PLAY"
+              ],
+              "modes": [],
+              "question_type": "situational_action",
+              "options": [
+                {
+                  "id": "A",
+                  "label": "这次晚些开门，按有人的时段排",
+                  "signal": "systems_builder"
+                },
+                {
+                  "id": "B",
+                  "label": "留着早班，先到招聘名单找能来的人",
+                  "signal": "growth_keeper"
+                },
+                {
+                  "id": "C",
+                  "label": "自己来站早班，顺便看看周六有多少客人",
+                  "signal": "feedback_engine"
+                }
+              ],
+              "design_purpose": "观察习惯自己顶班、调整营业节奏，还是交给员工。",
+              "interpretation_boundary": "只解释游戏内的经营、布置和生活偏好。",
+              "id": "BIGAMBITIONSPC25802.V1"
+            },
+            {
+              "scene": "清洁评分掉了",
+              "text": "店里有清洁站，但 BizMan 的清洁分掉了。离下次开门还有一会儿，你怎么办？",
+              "source_ids": [
+                "BA258_CUSTOMER",
+                "BA258_PLAY"
+              ],
+              "modes": [],
+              "question_type": "situational_action",
+              "options": [
+                {
+                  "id": "A",
+                  "label": "先看顾客多的时段，再定哪天添清洁班",
+                  "signal": "management_status_review"
+                },
+                {
+                  "id": "B",
+                  "label": "自己拿清洁工具，在开门前扫一遍",
+                  "signal": "stated_objective_progress"
+                },
+                {
+                  "id": "C",
+                  "label": "给清洁员补个班，把这项活排进日程",
+                  "signal": "systems_builder"
+                }
+              ],
+              "design_purpose": "观察习惯自己顶班、调整营业节奏，还是交给员工。",
+              "interpretation_boundary": "只解释游戏内的经营、布置和生活偏好。",
+              "id": "BIGAMBITIONSPC25802.ALT1"
+            },
+            {
+              "scene": "员工想要培训",
+              "text": "MyEmployees 里有个店员想培训，但他的班还排得满。你会先怎么调？",
+              "source_ids": [
+                "BA258_CUSTOMER",
+                "BA258_SYSTEMS",
+                "BA258_WORKSHOP"
+              ],
+              "modes": [],
+              "question_type": "situational_action",
+              "options": [
+                {
+                  "id": "A",
+                  "label": "挪开一班留出培训时间，自己顶上",
+                  "signal": "growth_keeper"
+                },
+                {
+                  "id": "B",
+                  "label": "先把其他人的班表理顺，再给他安排培训",
+                  "signal": "systems_builder"
+                },
+                {
+                  "id": "C",
+                  "label": "先保持这周班表，下周再给他留时间",
+                  "signal": "practice_seeker"
+                }
+              ],
+              "design_purpose": "观察习惯自己顶班、调整营业节奏，还是交给员工。",
+              "interpretation_boundary": "只解释游戏内的经营、布置和生活偏好。",
+              "id": "BIGAMBITIONSPC25802.ALT2"
+            }
+          ]
+        },
+        {
+          "id": "BIGAMBITIONSPC25803",
+          "number": 3,
+          "variants": [
+            {
+              "scene": "星期一还没到",
+              "text": "便宜礼品快空了，常规送货还要等。订单页有加急，批发商也有现货。你怎么补？",
+              "source_ids": [
+                "BA258_ORDERS",
+                "BA258_GIFT",
+                "BA258_PLAY"
+              ],
+              "modes": [],
+              "question_type": "situational_action",
+              "options": [
+                {
+                  "id": "A",
+                  "label": "先卖手里剩下的，让常规送货接上",
+                  "signal": "growth_keeper"
+                },
+                {
+                  "id": "B",
+                  "label": "亲自跑批发商，先搬点回来顶今天",
+                  "signal": "stated_objective_progress"
+                },
+                {
+                  "id": "C",
+                  "label": "加急，明天让货送来，今天先做别的事",
+                  "signal": "systems_builder"
+                }
+              ],
+              "design_purpose": "区分临时跑一趟、按计划处理或者调整一时的可售商品。",
+              "interpretation_boundary": "只解释游戏内的经营、布置和生活偏好。",
+              "id": "BIGAMBITIONSPC25803.V1"
+            },
+            {
+              "scene": "两个收银台的纸袋",
+              "text": "两台收银机的纸袋都快用完了，店里的储物架还有一箱。你会怎么安排？",
+              "source_ids": [
+                "BA258_SYSTEMS",
+                "BA258_GIFT"
+              ],
+              "modes": [],
+              "question_type": "situational_action",
+              "options": [
+                {
+                  "id": "A",
+                  "label": "照常开门，看看这箱够不够一整天",
+                  "signal": "feedback_engine"
+                },
+                {
+                  "id": "B",
+                  "label": "安排照常营业，把纸袋加进下次进货单",
+                  "signal": "systems_builder"
+                },
+                {
+                  "id": "C",
+                  "label": "先只排一个收银位，等下一次货到再开两台",
+                  "signal": "growth_keeper"
+                }
+              ],
+              "design_purpose": "区分临时跑一趟、按计划处理或者调整一时的可售商品。",
+              "interpretation_boundary": "只解释游戏内的经营、布置和生活偏好。",
+              "id": "BIGAMBITIONSPC25803.ALT1"
+            },
+            {
+              "scene": "补货面板里的智能配送",
+              "text": "你已经设好批发订单，智能配送也能打开。下次是商圈里客流不太稳定的一周，你怎么设？",
+              "source_ids": [
+                "BA258_ORDERS",
+                "BA258_GIFT"
+              ],
+              "modes": [],
+              "question_type": "situational_action",
+              "options": [
+                {
+                  "id": "A",
+                  "label": "先自己定个量，按上周卖出的数补",
+                  "signal": "systems_builder"
+                },
+                {
+                  "id": "B",
+                  "label": "维持原单，等多有几天记录再改",
+                  "signal": "growth_keeper"
+                },
+                {
+                  "id": "C",
+                  "label": "开着智能配送，观察周末后缺了什么",
+                  "signal": "feedback_engine"
+                }
+              ],
+              "design_purpose": "区分临时跑一趟、按计划处理或者调整一时的可售商品。",
+              "interpretation_boundary": "只解释游戏内的经营、布置和生活偏好。",
+              "id": "BIGAMBITIONSPC25803.ALT2"
+            }
+          ]
+        },
+        {
+          "id": "BIGAMBITIONSPC25804",
+          "number": 4,
+          "variants": [
+            {
+              "scene": "在两个区之间选",
+              "text": "MarketInsider 里两处街区都能做咖啡店，一边需求高，另一边同行少。你会先去哪儿？",
+              "source_ids": [
+                "BA258_PC",
+                "BA258_SYSTEMS",
+                "BA258_PLAY"
+              ],
+              "modes": [],
+              "question_type": "situational_action",
+              "options": [
+                {
+                  "id": "A",
+                  "label": "往需求高的区看，先找有合适租金的店",
+                  "signal": "growth_keeper"
+                },
+                {
+                  "id": "B",
+                  "label": "去同行少的区逛，想试试那里的人流",
+                  "signal": "wanderer"
+                },
+                {
+                  "id": "C",
+                  "label": "先把地图上的铺面租金和客流放一起比",
+                  "signal": "compare_management_options"
+                }
+              ],
+              "design_purpose": "观察开店或改价前偏重商圈面板、走访，还是照熟悉做法开。",
+              "interpretation_boundary": "只解释游戏内的经营、布置和生活偏好。",
+              "id": "BIGAMBITIONSPC25804.V1"
+            },
+            {
+              "scene": "客流和位置不一样",
+              "text": "在 Voogle Maps 上看了两间铺子。一间靠住处，另一间店前人流高。你先去看哪间？",
+              "source_ids": [
+                "BA258_PC",
+                "BA258_SYSTEMS",
+                "BA258_PLAY"
+              ],
+              "modes": [],
+              "question_type": "situational_action",
+              "options": [
+                {
+                  "id": "A",
+                  "label": "先看人流高的，想开张后试一试客量",
+                  "signal": "feedback_engine"
+                },
+                {
+                  "id": "B",
+                  "label": "再看 MarketInsider 里这一行的需求",
+                  "signal": "game_reference_first"
+                },
+                {
+                  "id": "C",
+                  "label": "先看离住处近的，方便自己补货和顶班",
+                  "signal": "cozy_resident"
+                }
+              ],
+              "design_purpose": "观察开店或改价前偏重商圈面板、走访，还是照熟悉做法开。",
+              "interpretation_boundary": "只解释游戏内的经营、布置和生活偏好。",
+              "id": "BIGAMBITIONSPC25804.ALT1"
+            },
+            {
+              "scene": "改价之后第一天",
+              "text": "你刚调过店里雨伞价格，BizMan 的价格满意度变了，但还只有一天数据。下一步呢？",
+              "source_ids": [
+                "BA258_GIFT",
+                "BA258_CAPACITY",
+                "BA258_CUSTOMER"
+              ],
+              "modes": [],
+              "question_type": "situational_action",
+              "options": [
+                {
+                  "id": "A",
+                  "label": "先看看同街区的价位，再定怎么调回来",
+                  "signal": "compare_management_options"
+                },
+                {
+                  "id": "B",
+                  "label": "多跑几个营业日，看反馈会不会稳住",
+                  "signal": "practice_seeker"
+                },
+                {
+                  "id": "C",
+                  "label": "用原价跑一两个相似时段作比较",
+                  "signal": "feedback_engine"
+                }
+              ],
+              "design_purpose": "观察开店或改价前偏重商圈面板、走访，还是照熟悉做法开。",
+              "interpretation_boundary": "只解释游戏内的经营、布置和生活偏好。",
+              "id": "BIGAMBITIONSPC25804.ALT2"
+            }
+          ]
+        },
+        {
+          "id": "BIGAMBITIONSPC25805",
+          "number": 5,
+          "variants": [
+            {
+              "scene": "仓库足，店铺空",
+              "text": "仓库明明还有货，店里快空了。总部的采购员和物流经理都在，你先查什么？",
+              "source_ids": [
+                "BA258_PC",
+                "BA258_SYSTEMS",
+                "BA258_LOG"
+              ],
+              "modes": [],
+              "question_type": "situational_action",
+              "options": [
+                {
+                  "id": "A",
+                  "label": "先看仓库这批货能不能分给其他也缺货的店",
+                  "signal": "systems_builder"
+                },
+                {
+                  "id": "B",
+                  "label": "自己先搬一批到店里，送货安排等会儿再查",
+                  "signal": "stated_objective_progress"
+                },
+                {
+                  "id": "C",
+                  "label": "先看物流经理是否给这家店排了货",
+                  "signal": "management_status_review"
+                }
+              ],
+              "design_purpose": "比较短时亲自处理和调整自动线路的倾向。",
+              "interpretation_boundary": "只解释游戏内的经营、布置和生活偏好。",
+              "id": "BIGAMBITIONSPC25805.V1"
+            },
+            {
+              "scene": "配送清单只能先照顾一头",
+              "text": "两家店都缺货，物流清单里能调顺序。你希望这趟先送到哪家？",
+              "source_ids": [
+                "BA258_SYSTEMS",
+                "BA258_LOG"
+              ],
+              "modes": [],
+              "question_type": "situational_action",
+              "options": [
+                {
+                  "id": "A",
+                  "label": "先照原顺序跑一次，查哪家其实还能等",
+                  "signal": "feedback_engine"
+                },
+                {
+                  "id": "B",
+                  "label": "先送已经断货的那家，让它恢复营业",
+                  "signal": "stated_objective_progress"
+                },
+                {
+                  "id": "C",
+                  "label": "先送销量更大的那家，看看周转能否稳住",
+                  "signal": "systems_builder"
+                }
+              ],
+              "design_purpose": "比较短时亲自处理和调整自动线路的倾向。",
+              "interpretation_boundary": "只解释游戏内的经营、布置和生活偏好。",
+              "id": "BIGAMBITIONSPC25805.ALT1"
+            },
+            {
+              "scene": "头一次进口",
+              "text": "总部的采购工位刚布置好，港口列表上有想进的货。下第一单时，你想怎么做？",
+              "source_ids": [
+                "BA258_PC",
+                "BA258_SYSTEMS",
+                "BA258_ORDERS",
+                "BA258_LOG"
+              ],
+              "modes": [],
+              "question_type": "situational_action",
+              "options": [
+                {
+                  "id": "A",
+                  "label": "先少进一款，确认仓库到门店整条线",
+                  "signal": "feedback_engine"
+                },
+                {
+                  "id": "B",
+                  "label": "按几家店要的品种一次把常用货排好",
+                  "signal": "systems_builder"
+                },
+                {
+                  "id": "C",
+                  "label": "今天照常从批发商取货，先熟悉采购面板",
+                  "signal": "game_reference_first"
+                }
+              ],
+              "design_purpose": "比较短时亲自处理和调整自动线路的倾向。",
+              "interpretation_boundary": "只解释游戏内的经营、布置和生活偏好。",
+              "id": "BIGAMBITIONSPC25805.ALT2"
+            }
+          ]
+        },
+        {
+          "id": "BIGAMBITIONSPC25806",
+          "number": 6,
+          "variants": [
+            {
+              "scene": "工厂停了一段",
+              "text": "工厂有一条线用了几天，今天显示没产出。你会先到哪儿看？",
+              "source_ids": [
+                "BA258_INDUSTRY",
+                "BA258_FACTORY"
+              ],
+              "modes": [],
+              "question_type": "situational_action",
+              "options": [
+                {
+                  "id": "A",
+                  "label": "开一段人手和料都够的小班次，盯一次产出",
+                  "signal": "feedback_engine"
+                },
+                {
+                  "id": "B",
+                  "label": "看工位有没有排人、原料够不够",
+                  "signal": "management_status_review"
+                },
+                {
+                  "id": "C",
+                  "label": "去厂里看线上的机器和货架还有哪些在用",
+                  "signal": "systems_builder"
+                }
+              ],
+              "design_purpose": "观察偏好加人、补输入还是先用小规模验证。",
+              "interpretation_boundary": "只解释游戏内的经营、布置和生活偏好。",
+              "id": "BIGAMBITIONSPC25806.V1"
+            },
+            {
+              "scene": "厂里首批新货",
+              "text": "新配方想试，老产线需求仍在。你有原料试一批，但空闲机器不多。怎么排？",
+              "source_ids": [
+                "BA258_SYSTEMS",
+                "BA258_INDUSTRY",
+                "BA258_FACTORY"
+              ],
+              "modes": [],
+              "question_type": "situational_action",
+              "options": [
+                {
+                  "id": "A",
+                  "label": "先维持老货发货，新配方空下来再试",
+                  "signal": "growth_keeper"
+                },
+                {
+                  "id": "B",
+                  "label": "用一班试新配方，先看出货量再扩",
+                  "signal": "feedback_engine"
+                },
+                {
+                  "id": "C",
+                  "label": "把一套机器留给试产，分开记录两边",
+                  "signal": "systems_builder"
+                }
+              ],
+              "design_purpose": "观察偏好加人、补输入还是先用小规模验证。",
+              "interpretation_boundary": "只解释游戏内的经营、布置和生活偏好。",
+              "id": "BIGAMBITIONSPC25806.ALT1"
+            },
+            {
+              "scene": "咖啡店想加一台机器",
+              "text": "店里目前只卖咖啡。再添一台工业咖啡机也能卖茶，你想怎么安排？",
+              "source_ids": [
+                "BA258_CAPACITY",
+                "BA258_INDUSTRY"
+              ],
+              "modes": [],
+              "question_type": "situational_action",
+              "options": [
+                {
+                  "id": "A",
+                  "label": "用新的一台专卖茶，跑几天看看销量",
+                  "signal": "feedback_engine"
+                },
+                {
+                  "id": "B",
+                  "label": "先看设备容量与缺货记录，再决定买不买",
+                  "signal": "management_status_review"
+                },
+                {
+                  "id": "C",
+                  "label": "加一台继续卖咖啡，先补现有的接待量",
+                  "signal": "systems_builder"
+                }
+              ],
+              "design_purpose": "观察偏好加人、补输入还是先用小规模验证。",
+              "interpretation_boundary": "只解释游戏内的经营、布置和生活偏好。",
+              "id": "BIGAMBITIONSPC25806.ALT2"
+            }
+          ]
+        },
+        {
+          "id": "BIGAMBITIONSPC25807",
+          "number": 7,
+          "variants": [
+            {
+              "scene": "第二间铺子要开",
+              "text": "新铺的尺寸有现成安装蓝图，你手上也有上一家店的设计。你先做哪步？",
+              "source_ids": [
+                "BA258_ORDERS",
+                "BA258_WORKSHOP",
+                "BA258_PC"
+              ],
+              "modes": [],
+              "question_type": "situational_action",
+              "options": [
+                {
+                  "id": "A",
+                  "label": "在安装商那里预览旧方案，能复用就沿用",
+                  "signal": "systems_builder"
+                },
+                {
+                  "id": "B",
+                  "label": "先套一份现成蓝图，把开店时间留给备货",
+                  "signal": "stated_objective_progress"
+                },
+                {
+                  "id": "C",
+                  "label": "开蓝图编辑器，按新铺尺寸再布一遍",
+                  "signal": "style_director"
+                }
+              ],
+              "design_purpose": "区分复用现成方案、实际做出个人风格和先预览比较。",
+              "interpretation_boundary": "只解释游戏内的经营、布置和生活偏好。",
+              "id": "BIGAMBITIONSPC25807.V1"
+            },
+            {
+              "scene": "顾客抱怨店面",
+              "text": "礼品店客流还好，BizMan 却提示内装不满意。你今晚留店的话，先改哪里？",
+              "source_ids": [
+                "BA258_CUSTOMER",
+                "BA258_CAPACITY"
+              ],
+              "modes": [],
+              "question_type": "situational_action",
+              "options": [
+                {
+                  "id": "A",
+                  "label": "只改评分提示最明显的那项，明天再看",
+                  "signal": "feedback_engine"
+                },
+                {
+                  "id": "B",
+                  "label": "先选能和另一家店通用的店内样式",
+                  "signal": "systems_builder"
+                },
+                {
+                  "id": "C",
+                  "label": "先换顾客一进门就能看到的墙面和地板",
+                  "signal": "style_director"
+                }
+              ],
+              "design_purpose": "区分复用现成方案、实际做出个人风格和先预览比较。",
+              "interpretation_boundary": "只解释游戏内的经营、布置和生活偏好。",
+              "id": "BIGAMBITIONSPC25807.ALT1"
+            },
+            {
+              "scene": "咖啡客人没地方坐",
+              "text": "咖啡店有些顾客在反馈里提到座位。空地只够加一组，你会怎么摆？",
+              "source_ids": [
+                "BA258_INDUSTRY",
+                "BA258_CUSTOMER"
+              ],
+              "modes": [],
+              "question_type": "situational_action",
+              "options": [
+                {
+                  "id": "A",
+                  "label": "先放一组试试，接下来只盯座位反馈",
+                  "signal": "feedback_engine"
+                },
+                {
+                  "id": "B",
+                  "label": "靠窗摆一组，想让店有点人坐下来喝的感觉",
+                  "signal": "style_director"
+                },
+                {
+                  "id": "C",
+                  "label": "放到原座位附近，整出一块容易看懂的座区",
+                  "signal": "systems_builder"
+                }
+              ],
+              "design_purpose": "区分复用现成方案、实际做出个人风格和先预览比较。",
+              "interpretation_boundary": "只解释游戏内的经营、布置和生活偏好。",
+              "id": "BIGAMBITIONSPC25807.ALT2"
+            }
+          ]
+        },
+        {
+          "id": "BIGAMBITIONSPC25808",
+          "number": 8,
+          "variants": [
+            {
+              "scene": "开业前订的货还没来",
+              "text": "订的家具还要一阵才送到，你回到公寓，有电脑也有食物。你现在做什么？",
+              "source_ids": [
+                "BA258_PC",
+                "BA258_SYSTEMS",
+                "BA258_RELEASE"
+              ],
+              "modes": [],
+              "question_type": "situational_action",
+              "options": [
+                {
+                  "id": "A",
+                  "label": "先吃点东西，顺便休息一下",
+                  "signal": "cozy_resident"
+                },
+                {
+                  "id": "B",
+                  "label": "再去街上看一眼没逛过的铺面",
+                  "signal": "wanderer"
+                },
+                {
+                  "id": "C",
+                  "label": "玩几局电脑上的打砖块，等送货时间",
+                  "signal": "practice_seeker"
+                }
+              ],
+              "design_purpose": "观察一段游戏内空闲留给角色休息、继续推进还是去别处走走。",
+              "interpretation_boundary": "只解释游戏内的经营、布置和生活偏好。",
+              "id": "BIGAMBITIONSPC25808.V1"
+            },
+            {
+              "scene": "精力低了，车里有货",
+              "text": "角色已经饿了，车里还放着要带去店里的纸袋。店里剩下的够用一会儿，你怎么走？",
+              "source_ids": [
+                "BA258_PC",
+                "BA258_SYSTEMS",
+                "BA258_GIFT"
+              ],
+              "modes": [],
+              "question_type": "situational_action",
+              "options": [
+                {
+                  "id": "A",
+                  "label": "先回公寓吃饭休息，把补货留到明天",
+                  "signal": "growth_keeper"
+                },
+                {
+                  "id": "B",
+                  "label": "先在附近买点吃的，再继续开过去",
+                  "signal": "cozy_resident"
+                },
+                {
+                  "id": "C",
+                  "label": "先把这批纸袋送进店里，送完回家吃",
+                  "signal": "stated_objective_progress"
+                }
+              ],
+              "design_purpose": "观察一段游戏内空闲留给角色休息、继续推进还是去别处走走。",
+              "interpretation_boundary": "只解释游戏内的经营、布置和生活偏好。",
+              "id": "BIGAMBITIONSPC25808.ALT1"
+            },
+            {
+              "scene": "汉普顿周末",
+              "text": "你在汉普顿已经有房，下午想放一会儿假。球场和小商业街都去得成，你选哪儿？",
+              "source_ids": [
+                "BA258_RELEASE",
+                "BA258_SYSTEMS"
+              ],
+              "modes": [],
+              "question_type": "situational_action",
+              "options": [
+                {
+                  "id": "A",
+                  "label": "去高尔夫练习场，打几球试着多得分",
+                  "signal": "practice_seeker"
+                },
+                {
+                  "id": "B",
+                  "label": "去网球场，对打一局再走",
+                  "signal": "rank_worker"
+                },
+                {
+                  "id": "C",
+                  "label": "去商业街看看还没逛过的铺面",
+                  "signal": "wanderer"
+                }
+              ],
+              "design_purpose": "观察一段游戏内空闲留给角色休息、继续推进还是去别处走走。",
+              "interpretation_boundary": "只解释游戏内的经营、布置和生活偏好。",
+              "id": "BIGAMBITIONSPC25808.ALT2"
+            }
+          ]
+        },
+        {
+          "id": "BIGAMBITIONSPC25809",
+          "number": 9,
+          "variants": [
+            {
+              "scene": "第一个人拿着礼品结账",
+              "text": "还记得第一位客人在礼品店结账吗？当时更容易让你开心的是哪一点？",
+              "source_ids": [
+                "BA258_PC",
+                "BA258_GIFT",
+                "BA258_PLAY"
+              ],
+              "modes": [],
+              "question_type": "experience_reflection",
+              "options": [
+                {
+                  "id": "A",
+                  "label": "从第一单开始，钱袋终于慢慢变厚",
+                  "signal": "growth_keeper"
+                },
+                {
+                  "id": "B",
+                  "label": "第一排货和收银总算在同一天用上了",
+                  "signal": "systems_builder"
+                },
+                {
+                  "id": "C",
+                  "label": "自己挑出来的陈列看着终于像间店",
+                  "signal": "style_director"
+                }
+              ],
+              "design_purpose": "回顾玩家最想保留的首店体验。",
+              "interpretation_boundary": "只解释游戏内的经营、布置和生活偏好。",
+              "id": "BIGAMBITIONSPC25809.V1"
+            },
+            {
+              "scene": "第一次不用自己上班",
+              "text": "第一次店里有人替你守收银台。腾出这半天后，最舒服的是什么？",
+              "source_ids": [
+                "BA258_SYSTEMS",
+                "BA258_WORKSHOP",
+                "BA258_PLAY"
+              ],
+              "modes": [],
+              "question_type": "experience_reflection",
+              "options": [
+                {
+                  "id": "A",
+                  "label": "路上不用再盯着营业时间，店照样开",
+                  "signal": "systems_builder"
+                },
+                {
+                  "id": "B",
+                  "label": "终于能慢慢逛几个没去过的区",
+                  "signal": "wanderer"
+                },
+                {
+                  "id": "C",
+                  "label": "腾出时间去住处休息，感觉开始有生活了",
+                  "signal": "cozy_resident"
+                }
+              ],
+              "design_purpose": "回顾玩家最想保留的首店体验。",
+              "interpretation_boundary": "只解释游戏内的经营、布置和生活偏好。",
+              "id": "BIGAMBITIONSPC25809.ALT1"
+            },
+            {
+              "scene": "一家店已经开了许多天",
+              "text": "回看 BizMan 中已经开了很多天的店，什么最能让你想起刚接手时的样子？",
+              "source_ids": [
+                "BA258_PC",
+                "BA258_CAPACITY",
+                "BA258_CUSTOMER"
+              ],
+              "modes": [],
+              "question_type": "experience_reflection",
+              "options": [
+                {
+                  "id": "A",
+                  "label": "现在能接待更多客人，想起当时只摆了一排货",
+                  "signal": "growth_keeper"
+                },
+                {
+                  "id": "B",
+                  "label": "记得从自己收银到第一次排上完整班表",
+                  "signal": "systems_builder"
+                },
+                {
+                  "id": "C",
+                  "label": "走进去还能看见最早那面墙的颜色",
+                  "signal": "style_director"
+                }
+              ],
+              "design_purpose": "回顾玩家最想保留的首店体验。",
+              "interpretation_boundary": "只解释游戏内的经营、布置和生活偏好。",
+              "id": "BIGAMBITIONSPC25809.ALT2"
+            }
+          ]
+        },
+        {
+          "id": "BIGAMBITIONSPC25810",
+          "number": 10,
+          "variants": [
+            {
+              "scene": "刚搬进第一间公寓",
+              "text": "第一间公寓剩的位置有限。现在回想，哪件添置最能让你觉得住下来了？",
+              "source_ids": [
+                "BA258_PC",
+                "BA258_SYSTEMS"
+              ],
+              "modes": [],
+              "question_type": "experience_reflection",
+              "options": [
+                {
+                  "id": "A",
+                  "label": "冰箱装进平时吃的东西，回家不用再跑一趟",
+                  "signal": "cozy_resident"
+                },
+                {
+                  "id": "B",
+                  "label": "把桌子和电脑摆成自己喜欢的样子",
+                  "signal": "style_director"
+                },
+                {
+                  "id": "C",
+                  "label": "先把睡觉和吃饭的东西放到最顺手的地方",
+                  "signal": "systems_builder"
+                }
+              ],
+              "design_purpose": "区分日常住得舒服、给角色定形象与在街区进行探索。",
+              "interpretation_boundary": "只解释游戏内的经营、布置和生活偏好。",
+              "id": "BIGAMBITIONSPC25810.V1"
+            },
+            {
+              "scene": "换到汉普顿之后",
+              "text": "买到汉普顿的住处以后，哪段闲下来做的事最值得记住？",
+              "source_ids": [
+                "BA258_RELEASE",
+                "BA258_SYSTEMS"
+              ],
+              "modes": [],
+              "question_type": "experience_reflection",
+              "options": [
+                {
+                  "id": "A",
+                  "label": "慢慢换家具，把新家住成自己的样子",
+                  "signal": "style_director"
+                },
+                {
+                  "id": "B",
+                  "label": "在商店街继续找还能开的店面",
+                  "signal": "wanderer"
+                },
+                {
+                  "id": "C",
+                  "label": "第一次试着把高尔夫球打进靶区",
+                  "signal": "practice_seeker"
+                }
+              ],
+              "design_purpose": "区分日常住得舒服、给角色定形象与在街区进行探索。",
+              "interpretation_boundary": "只解释游戏内的经营、布置和生活偏好。",
+              "id": "BIGAMBITIONSPC25810.ALT1"
+            },
+            {
+              "scene": "夜里走回去的那段路",
+              "text": "关店回家那段路走了很多遍。你什么时候更容易觉得这角色真在纽约过日子？",
+              "source_ids": [
+                "BA258_PC",
+                "BA258_SYSTEMS"
+              ],
+              "modes": [],
+              "question_type": "experience_reflection",
+              "options": [
+                {
+                  "id": "A",
+                  "label": "路过店门口再看一眼自己做的招牌",
+                  "signal": "role_player"
+                },
+                {
+                  "id": "B",
+                  "label": "按熟悉路线买点吃的，再回去歇着",
+                  "signal": "cozy_resident"
+                },
+                {
+                  "id": "C",
+                  "label": "换条街走走，开始认得沿途的门面",
+                  "signal": "wanderer"
+                }
+              ],
+              "design_purpose": "区分日常住得舒服、给角色定形象与在街区进行探索。",
+              "interpretation_boundary": "只解释游戏内的经营、布置和生活偏好。",
+              "id": "BIGAMBITIONSPC25810.ALT2"
+            }
+          ]
+        },
+        {
+          "id": "BIGAMBITIONSPC25811",
+          "number": 11,
+          "variants": [
+            {
+              "scene": "第一趟从仓库送到店",
+              "text": "第一次看到仓库按物流经理的清单给门店送到货，你最想接着做什么？",
+              "source_ids": [
+                "BA258_PC",
+                "BA258_SYSTEMS",
+                "BA258_LOG"
+              ],
+              "modes": [],
+              "question_type": "experience_reflection",
+              "options": [
+                {
+                  "id": "A",
+                  "label": "只改一个门店的优先级，看看变化多大",
+                  "signal": "feedback_engine"
+                },
+                {
+                  "id": "B",
+                  "label": "先回店把货架摆整齐，看看补完是什么样",
+                  "signal": "style_director"
+                },
+                {
+                  "id": "C",
+                  "label": "把其他门店也接进去，少跑几个手动来回",
+                  "signal": "systems_builder"
+                }
+              ],
+              "design_purpose": "回顾玩家重复玩下去时更偏好整理、实验还是内部设计。",
+              "interpretation_boundary": "只解释游戏内的经营、布置和生活偏好。",
+              "id": "BIGAMBITIONSPC25811.V1"
+            },
+            {
+              "scene": "店里换过一次背景音乐",
+              "text": "装修结束，给店里试了一种新的背景音乐。哪个细节最容易让你决定留它？",
+              "source_ids": [
+                "BA258_CUSTOMER",
+                "BA258_RELEASE"
+              ],
+              "modes": [],
+              "question_type": "experience_reflection",
+              "options": [
+                {
+                  "id": "A",
+                  "label": "多开几天后，顾客整体反馈也没掉",
+                  "signal": "feedback_engine"
+                },
+                {
+                  "id": "B",
+                  "label": "一进门就觉得和店里的颜色、货架很搭",
+                  "signal": "style_director"
+                },
+                {
+                  "id": "C",
+                  "label": "想让这个店一直有自己听得出来的风格",
+                  "signal": "role_player"
+                }
+              ],
+              "design_purpose": "回顾玩家重复玩下去时更偏好整理、实验还是内部设计。",
+              "interpretation_boundary": "只解释游戏内的经营、布置和生活偏好。",
+              "id": "BIGAMBITIONSPC25811.ALT1"
+            },
+            {
+              "scene": "下一家店还是原来的行业",
+              "text": "再开一家同类店时，哪件事最值得重做一遍？",
+              "source_ids": [
+                "BA258_PC",
+                "BA258_WORKSHOP",
+                "BA258_CUSTOMER"
+              ],
+              "modes": [],
+              "question_type": "experience_reflection",
+              "options": [
+                {
+                  "id": "A",
+                  "label": "把最顺手的布置留成蓝图再装一次",
+                  "signal": "systems_builder"
+                },
+                {
+                  "id": "B",
+                  "label": "用另一种门面和家具，让新店有自己的样子",
+                  "signal": "style_director"
+                },
+                {
+                  "id": "C",
+                  "label": "放在不同街区，比较相同店型的客流",
+                  "signal": "feedback_engine"
+                }
+              ],
+              "design_purpose": "回顾玩家重复玩下去时更偏好整理、实验还是内部设计。",
+              "interpretation_boundary": "只解释游戏内的经营、布置和生活偏好。",
+              "id": "BIGAMBITIONSPC25811.ALT2"
+            }
+          ]
+        },
+        {
+          "id": "BIGAMBITIONSPC25812",
+          "number": 12,
+          "variants": [
+            {
+              "scene": "常路过的一间铺面",
+              "text": "第一次有钱租下之前常路过的铺面，什么更让你觉得这段经营有了进展？",
+              "source_ids": [
+                "BA258_PC",
+                "BA258_NAME",
+                "BA258_PLAY"
+              ],
+              "modes": [],
+              "question_type": "experience_reflection",
+              "options": [
+                {
+                  "id": "A",
+                  "label": "终于可以在另一块没做过生意的街区试手",
+                  "signal": "wanderer"
+                },
+                {
+                  "id": "B",
+                  "label": "总算攒到能做下一家店的起步钱",
+                  "signal": "growth_keeper"
+                },
+                {
+                  "id": "C",
+                  "label": "开始能把这里布置得和脑子里想的一样",
+                  "signal": "style_director"
+                }
+              ],
+              "design_purpose": "观察一段经营结束时最认可哪类收获。",
+              "interpretation_boundary": "只解释游戏内的经营、布置和生活偏好。",
+              "id": "BIGAMBITIONSPC25812.V1"
+            },
+            {
+              "scene": "角色有个完整的休息日",
+              "text": "店在营业，班表不用再改。游戏里终于空出一整天，你希望拿它来做什么？",
+              "source_ids": [
+                "BA258_SYSTEMS",
+                "BA258_WORKSHOP",
+                "BA258_RELEASE"
+              ],
+              "modes": [],
+              "question_type": "experience_reflection",
+              "options": [
+                {
+                  "id": "A",
+                  "label": "在住处吃点东西，玩会儿打砖块",
+                  "signal": "cozy_resident"
+                },
+                {
+                  "id": "B",
+                  "label": "去一家没去过的夜店，进去跳一会儿",
+                  "signal": "wanderer"
+                },
+                {
+                  "id": "C",
+                  "label": "给新店再设计一套陈列蓝图",
+                  "signal": "style_director"
+                }
+              ],
+              "design_purpose": "观察一段经营结束时最认可哪类收获。",
+              "interpretation_boundary": "只解释游戏内的经营、布置和生活偏好。",
+              "id": "BIGAMBITIONSPC25812.ALT1"
+            },
+            {
+              "scene": "第一批自己厂里做的货",
+              "text": "仓库收到了第一批自家厂生产的货。这段经营你最愿记住哪个瞬间？",
+              "source_ids": [
+                "BA258_INDUSTRY",
+                "BA258_FACTORY",
+                "BA258_LOG"
+              ],
+              "modes": [],
+              "question_type": "experience_reflection",
+              "options": [
+                {
+                  "id": "A",
+                  "label": "改完排班后，产出的变化能看见了",
+                  "signal": "feedback_engine"
+                },
+                {
+                  "id": "B",
+                  "label": "店里终于有之前没上过的新货可卖",
+                  "signal": "growth_keeper"
+                },
+                {
+                  "id": "C",
+                  "label": "原料、工位到门店这一条终于都能接上",
+                  "signal": "systems_builder"
+                }
+              ],
+              "design_purpose": "观察一段经营结束时最认可哪类收获。",
+              "interpretation_boundary": "只解释游戏内的经营、布置和生活偏好。",
+              "id": "BIGAMBITIONSPC25812.ALT2"
+            }
+          ]
+        }
+      ],
+      "version": "0.5.0+4772032a0d6f"
+    },
+    {
+      "id": "windblown260",
+      "title": "风中行者",
+      "game_ids": [
+        "steam-1911610"
+      ],
+      "scope": "Steam PC · 0.99 轮次和方舟",
+      "author_review": "source_checked_and_editorially_revised",
+      "player_trial": "not_performed",
+      "status": "released_exploratory",
+      "editorial_notes": [
+        "围绕 0.99 已有的路线、记忆、礼物和合作系统。联机经历和后期物品均可换题。"
+      ],
+      "modes": [
+        {
+          "id": "default",
+          "label": "Steam PC · 0.99 轮次和方舟",
+          "initial_variants": {}
+        }
+      ],
+      "slots": [
+        {
+          "id": "WINDBLOWN26001",
+          "number": 1,
+          "variants": [
+            {
+              "text": "浮岛上有两条岔路。熟悉的方向能快点走，另一边还没看过。你往哪边？",
+              "scene": "岛上的岔口怎么走",
+              "question_type": "situational_action",
+              "source_ids": [
+                "WIND260_CORE",
+                "WIND260_PATCH"
+              ],
+              "modes": [],
+              "options": [
+                {
+                  "id": "A",
+                  "label": "顺熟路走，先接着往传送口去",
+                  "signal": "route_choice"
+                },
+                {
+                  "id": "B",
+                  "label": "跳到没看过那边，找这一轮才有的岔路",
+                  "signal": "wanderer"
+                }
+              ],
+              "design_purpose": "比较探图、优化路线和先拿显示的收益。",
+              "interpretation_boundary": "只解释这次情境的偏好；不由效率、胜负或未体验推断能力与现实人格。",
+              "id": "WINDBLOWN26001.V1"
+            },
+            {
+              "text": "出口这次有两个。一个奖励适合手里的搭配，另一个岛你没怎么去过。你选哪个？",
+              "scene": "岛上的岔口怎么走的另一情境",
+              "question_type": "situational_action",
+              "source_ids": [
+                "WIND260_PATCH",
+                "WIND260_MEMORY"
+              ],
+              "modes": [],
+              "options": [
+                {
+                  "id": "A",
+                  "label": "按出口提示挑适合这套配置的",
+                  "signal": "build_alchemist"
+                },
+                {
+                  "id": "B",
+                  "label": "走不熟的岛，看看它的路线和东西",
+                  "signal": "wanderer"
+                }
+              ],
+              "design_purpose": "比较探图、优化路线和先拿显示的收益。",
+              "interpretation_boundary": "只解释这次情境的偏好；不由效率、胜负或未体验推断能力与现实人格。",
+              "id": "WINDBLOWN26001.ALT1"
+            },
+            {
+              "text": "看到一个快返传送器。不远处还有个刚才路过的支路。现在怎么走？",
+              "scene": "岛上的岔口怎么走的第三个场景",
+              "question_type": "situational_action",
+              "source_ids": [
+                "WIND260_PATCH"
+              ],
+              "modes": [],
+              "options": [
+                {
+                  "id": "A",
+                  "label": "先去支路看看，再用快返接回正路",
+                  "signal": "wanderer"
+                },
+                {
+                  "id": "B",
+                  "label": "不绕支路，直接往本来要去的出口跑",
+                  "signal": "route_choice"
+                }
+              ],
+              "design_purpose": "比较探图、优化路线和先拿显示的收益。",
+              "interpretation_boundary": "只解释这次情境的偏好；不由效率、胜负或未体验推断能力与现实人格。",
+              "id": "WINDBLOWN26001.ALT2"
+            }
+          ]
+        },
+        {
+          "id": "WINDBLOWN26002",
+          "number": 2,
+          "variants": [
+            {
+              "text": "已经带了两件用顺的装备。新捡到的那件也能和其中一件配。你怎么选？",
+              "scene": "两套物件留下哪一套",
+              "question_type": "situational_action",
+              "source_ids": [
+                "WIND260_CORE",
+                "WIND260_PRESS"
+              ],
+              "modes": [],
+              "options": [
+                {
+                  "id": "A",
+                  "label": "换一件试新的组合，看看切换手感",
+                  "signal": "build_alchemist"
+                },
+                {
+                  "id": "B",
+                  "label": "先留老搭配，照熟悉的提示往下走",
+                  "signal": "compare_available_setup"
+                }
+              ],
+              "design_purpose": "问游戏内装备栏换法，区分惯用节奏与试新搭配。",
+              "interpretation_boundary": "只解释这次情境的偏好；不由效率、胜负或未体验推断能力与现实人格。",
+              "id": "WINDBLOWN26002.V1"
+            },
+            {
+              "text": "第一份礼物能加强刚在用的东西，也刷到一个愿意围绕它重配的。你拿哪个？",
+              "scene": "两套物件留下哪一套的另一情境",
+              "question_type": "situational_action",
+              "source_ids": [
+                "WIND260_PRESS",
+                "WIND260_PATCH"
+              ],
+              "modes": [],
+              "options": [
+                {
+                  "id": "A",
+                  "label": "拿新的，后面再找机会补齐另一种玩法",
+                  "signal": "build_alchemist"
+                },
+                {
+                  "id": "B",
+                  "label": "先强化自己现在用得顺的搭配",
+                  "signal": "stated_objective_progress"
+                }
+              ],
+              "design_purpose": "问游戏内装备栏换法，区分惯用节奏与试新搭配。",
+              "interpretation_boundary": "只解释这次情境的偏好；不由效率、胜负或未体验推断能力与现实人格。",
+              "id": "WINDBLOWN26002.ALT1"
+            },
+            {
+              "text": "你在装备栏能比较两件不同的物件。一个稀有度高，另一个是一直想用的组合。你优先试哪个？",
+              "scene": "两套物件留下哪一套的第三个场景",
+              "question_type": "situational_action",
+              "source_ids": [
+                "WIND260_PRESS",
+                "WIND260_PATCH"
+              ],
+              "modes": [],
+              "options": [
+                {
+                  "id": "A",
+                  "label": "先把熟悉的那套组合配起来",
+                  "signal": "build_alchemist"
+                },
+                {
+                  "id": "B",
+                  "label": "先试稀有的，看它多出来的变化",
+                  "signal": "try_available_setup"
+                }
+              ],
+              "design_purpose": "问游戏内装备栏换法，区分惯用节奏与试新搭配。",
+              "interpretation_boundary": "只解释这次情境的偏好；不由效率、胜负或未体验推断能力与现实人格。",
+              "id": "WINDBLOWN26002.ALT2"
+            }
+          ]
+        },
+        {
+          "id": "WINDBLOWN26003",
+          "number": 3,
+          "variants": [
+            {
+              "text": "方舟的记忆牌组可以保存。下一轮你想偏向熟悉的礼物，还是多留些不同的？",
+              "scene": "为什么停下来翻记忆牌组",
+              "question_type": "situational_action",
+              "source_ids": [
+                "WIND260_PATCH",
+                "WIND260_MEMORY"
+              ],
+              "modes": [],
+              "options": [
+                {
+                  "id": "A",
+                  "label": "挑常用的礼物，给自己准备一套明确的方向",
+                  "signal": "systems_builder"
+                },
+                {
+                  "id": "B",
+                  "label": "多留下用得少的，进岛看看能抽出什么组合",
+                  "signal": "wanderer"
+                }
+              ],
+              "design_purpose": "涵盖方舟可用的牌组配置与路线偏好。",
+              "interpretation_boundary": "只解释这次情境的偏好；不由效率、胜负或未体验推断能力与现实人格。",
+              "id": "WINDBLOWN26003.V1"
+            },
+            {
+              "text": "上次保存的牌组还在，另一个位置也能存。你想怎么试新的搭配？",
+              "scene": "为什么停下来翻记忆牌组的另一情境",
+              "question_type": "situational_action",
+              "source_ids": [
+                "WIND260_MEMORY",
+                "WIND260_PATCH"
+              ],
+              "modes": [],
+              "options": [
+                {
+                  "id": "A",
+                  "label": "保留旧套，另存一套以便回来对比",
+                  "signal": "systems_builder"
+                },
+                {
+                  "id": "B",
+                  "label": "先在原套里只换一两件，看下一局抽到什么",
+                  "signal": "try_action_variant"
+                }
+              ],
+              "design_purpose": "涵盖方舟可用的牌组配置与路线偏好。",
+              "interpretation_boundary": "只解释这次情境的偏好；不由效率、胜负或未体验推断能力与现实人格。",
+              "id": "WINDBLOWN26003.ALT1"
+            },
+            {
+              "text": "新拿到一段记忆已经解锁。你准备出征，还能停在方舟上多一会。先怎么做？",
+              "scene": "为什么停下来翻记忆牌组的第三个场景",
+              "question_type": "situational_action",
+              "source_ids": [
+                "WIND260_CORE",
+                "WIND260_MEMORY"
+              ],
+              "modes": [],
+              "options": [
+                {
+                  "id": "A",
+                  "label": "看新记忆放进哪个位置合适",
+                  "signal": "creative_workflow_plan"
+                },
+                {
+                  "id": "B",
+                  "label": "保持牌组，直接再开一轮认熟上一条路",
+                  "signal": "practice_seeker"
+                }
+              ],
+              "design_purpose": "涵盖方舟可用的牌组配置与路线偏好。",
+              "interpretation_boundary": "只解释这次情境的偏好；不由效率、胜负或未体验推断能力与现实人格。",
+              "id": "WINDBLOWN26003.ALT2"
+            }
+          ]
+        },
+        {
+          "id": "WINDBLOWN26004",
+          "number": 4,
+          "variants": [
+            {
+              "text": "时限宝箱还有计时，你也看到没走过的边岛。先做哪件？",
+              "scene": "限时箱旁要不要另走一段",
+              "question_type": "situational_action",
+              "source_ids": [
+                "WIND260_PATCH"
+              ],
+              "modes": [],
+              "options": [
+                {
+                  "id": "A",
+                  "label": "先上边岛，看看这一把还能发现什么",
+                  "signal": "wanderer"
+                },
+                {
+                  "id": "B",
+                  "label": "先走能到宝箱的路，争取赶上计时",
+                  "signal": "score_goal_attempt"
+                }
+              ],
+              "design_purpose": "以明确可见的时限和绕路呈现有成本的选择。",
+              "interpretation_boundary": "只解释这次情境的偏好；不由效率、胜负或未体验推断能力与现实人格。",
+              "id": "WINDBLOWN26004.V1"
+            },
+            {
+              "text": "地图上已经找到出口，下一段还有时间找可选宝箱。你想怎么走？",
+              "scene": "限时箱旁要不要另走一段的另一情境",
+              "question_type": "situational_action",
+              "source_ids": [
+                "WIND260_PATCH",
+                "WIND260_CORE"
+              ],
+              "modes": [],
+              "options": [
+                {
+                  "id": "A",
+                  "label": "回头查一下宝箱和没看过的支路",
+                  "signal": "optional_objective"
+                },
+                {
+                  "id": "B",
+                  "label": "沿当前方向把这段收完，先去出口",
+                  "signal": "stated_objective_progress"
+                }
+              ],
+              "design_purpose": "以明确可见的时限和绕路呈现有成本的选择。",
+              "interpretation_boundary": "只解释这次情境的偏好；不由效率、胜负或未体验推断能力与现实人格。",
+              "id": "WINDBLOWN26004.ALT1"
+            },
+            {
+              "text": "到了剧情房，宝箱计时暂停。你现在有空站一会，会留给什么？",
+              "scene": "限时箱旁要不要另走一段的第三个场景",
+              "question_type": "situational_action",
+              "source_ids": [
+                "WIND260_PATCH"
+              ],
+              "modes": [],
+              "options": [
+                {
+                  "id": "A",
+                  "label": "先想好出去后怎么接上跑宝箱的路线",
+                  "signal": "puzzle_action_plan"
+                },
+                {
+                  "id": "B",
+                  "label": "多看看房间里刚遇到的一段记录",
+                  "signal": "story_keeper"
+                }
+              ],
+              "design_purpose": "以明确可见的时限和绕路呈现有成本的选择。",
+              "interpretation_boundary": "只解释这次情境的偏好；不由效率、胜负或未体验推断能力与现实人格。",
+              "id": "WINDBLOWN26004.ALT2"
+            }
+          ]
+        },
+        {
+          "id": "WINDBLOWN26005",
+          "number": 5,
+          "variants": [
+            {
+              "text": "商店有合用的新物件，也能用资源把手上的路数再补一点。但只够一项。你选哪个？",
+              "scene": "商店先花在哪",
+              "question_type": "situational_action",
+              "source_ids": [
+                "WIND260_PRESS",
+                "WIND260_PATCH"
+              ],
+              "modes": [],
+              "options": [
+                {
+                  "id": "A",
+                  "label": "买新物件，想把这一轮换个玩法",
+                  "signal": "try_available_setup"
+                },
+                {
+                  "id": "B",
+                  "label": "优先补现有配置，继续做自己这一把的目标",
+                  "signal": "self_selected_goal_progress"
+                }
+              ],
+              "design_purpose": "使用游戏内奖励预算和强化界面作真实取舍。",
+              "interpretation_boundary": "只解释这次情境的偏好；不由效率、胜负或未体验推断能力与现实人格。",
+              "id": "WINDBLOWN26005.V1"
+            },
+            {
+              "text": "现在可以买商店里的东西，还没知道下一块岛会出什么。你先怎么处理？",
+              "scene": "商店先花在哪的另一情境",
+              "question_type": "situational_action",
+              "source_ids": [
+                "WIND260_PATCH"
+              ],
+              "modes": [],
+              "options": [
+                {
+                  "id": "A",
+                  "label": "先把当前看中的买下，下段就用",
+                  "signal": "purchase_available_upgrade"
+                },
+                {
+                  "id": "B",
+                  "label": "先把资源留下，等更接近自己想要的搭配",
+                  "signal": "mission_preparation_plan"
+                }
+              ],
+              "design_purpose": "使用游戏内奖励预算和强化界面作真实取舍。",
+              "interpretation_boundary": "只解释这次情境的偏好；不由效率、胜负或未体验推断能力与现实人格。",
+              "id": "WINDBLOWN26005.ALT1"
+            },
+            {
+              "text": "强化界面给出不止一项备选。同一类里有常用物件，也有刚捡到的。先把机会给谁？",
+              "scene": "商店先花在哪的第三个场景",
+              "question_type": "situational_action",
+              "source_ids": [
+                "WIND260_PATCH",
+                "WIND260_PRESS"
+              ],
+              "modes": [],
+              "options": [
+                {
+                  "id": "A",
+                  "label": "给这轮用得最多的，把效果补好",
+                  "signal": "growth_keeper"
+                },
+                {
+                  "id": "B",
+                  "label": "给刚捡到的，顺便看看能不能改成新组合",
+                  "signal": "build_alchemist"
+                }
+              ],
+              "design_purpose": "使用游戏内奖励预算和强化界面作真实取舍。",
+              "interpretation_boundary": "只解释这次情境的偏好；不由效率、胜负或未体验推断能力与现实人格。",
+              "id": "WINDBLOWN26005.ALT2"
+            }
+          ]
+        },
+        {
+          "id": "WINDBLOWN26006",
+          "number": 6,
+          "variants": [
+            {
+              "text": "终于遇到温泉。出口也快到了。这段你打算怎么用？",
+              "scene": "温泉和补给怎么用",
+              "question_type": "situational_action",
+              "source_ids": [
+                "WIND260_PATCH"
+              ],
+              "modes": [],
+              "options": [
+                {
+                  "id": "A",
+                  "label": "先看下一段走什么路，决定要不要多停",
+                  "signal": "navigation_information_review"
+                },
+                {
+                  "id": "B",
+                  "label": "进温泉停一下，准备再往下走",
+                  "signal": "survival_status_review"
+                }
+              ],
+              "design_purpose": "游戏内休息、看资料和下一站计划各有真实入口。",
+              "interpretation_boundary": "只解释这次情境的偏好；不由效率、胜负或未体验推断能力与现实人格。",
+              "id": "WINDBLOWN26006.V1"
+            },
+            {
+              "text": "刚走完一座岛，出口旁显示下一段奖励。你还想留一下看看本轮身上的东西。先查什么？",
+              "scene": "温泉和补给怎么用的另一情境",
+              "question_type": "situational_action",
+              "source_ids": [
+                "WIND260_PATCH",
+                "WIND260_MEMORY"
+              ],
+              "modes": [],
+              "options": [
+                {
+                  "id": "A",
+                  "label": "先看出口奖励，选一个符合当前情况的入口",
+                  "signal": "route_choice"
+                },
+                {
+                  "id": "B",
+                  "label": "先看自己已经有的礼物，想好下一个想补哪类",
+                  "signal": "material_stock_review"
+                }
+              ],
+              "design_purpose": "游戏内休息、看资料和下一站计划各有真实入口。",
+              "interpretation_boundary": "只解释这次情境的偏好；不由效率、胜负或未体验推断能力与现实人格。",
+              "id": "WINDBLOWN26006.ALT1"
+            },
+            {
+              "text": "下一段可看见两个出去的方向。一个给补给类奖励，另一个是你更想逛的区域。选哪项？",
+              "scene": "温泉和补给怎么用的第三个场景",
+              "question_type": "situational_action",
+              "source_ids": [
+                "WIND260_PATCH",
+                "WIND260_MEMORY"
+              ],
+              "modes": [],
+              "options": [
+                {
+                  "id": "A",
+                  "label": "选我想逛的那座岛，试试另一条路",
+                  "signal": "wanderer"
+                },
+                {
+                  "id": "B",
+                  "label": "先选补给那边，给下几段留空间",
+                  "signal": "survival_status_review"
+                }
+              ],
+              "design_purpose": "游戏内休息、看资料和下一站计划各有真实入口。",
+              "interpretation_boundary": "只解释这次情境的偏好；不由效率、胜负或未体验推断能力与现实人格。",
+              "id": "WINDBLOWN26006.ALT2"
+            }
+          ]
+        },
+        {
+          "id": "WINDBLOWN26007",
+          "number": 7,
+          "variants": [
+            {
+              "text": "看见时光鱼，你平时带的那份鱼也能继续用。你怎样选？",
+              "scene": "遇到新礼物和魔法鱼",
+              "question_type": "situational_action",
+              "source_ids": [
+                "WIND260_PATCH"
+              ],
+              "modes": [],
+              "options": [
+                {
+                  "id": "A",
+                  "label": "换上时光鱼，接着跑一段看看它的反馈",
+                  "signal": "try_action_variant"
+                },
+                {
+                  "id": "B",
+                  "label": "保留原来的鱼，沿用这一轮已经熟悉的路数",
+                  "signal": "compare_available_setup"
+                }
+              ],
+              "design_purpose": "区分熟悉物件、实验构筑和为既有计划补空缺。",
+              "interpretation_boundary": "只解释这次情境的偏好；不由效率、胜负或未体验推断能力与现实人格。",
+              "id": "WINDBLOWN26007.V1"
+            },
+            {
+              "text": "有个礼物和你现有的一项效果能配上，另一份礼物是没见过的。拿哪份？",
+              "scene": "遇到新礼物和魔法鱼的另一情境",
+              "question_type": "situational_action",
+              "source_ids": [
+                "WIND260_PATCH",
+                "WIND260_PRESS"
+              ],
+              "modes": [],
+              "options": [
+                {
+                  "id": "A",
+                  "label": "拿能接上的这份，先把已有组合补完整",
+                  "signal": "build_alchemist"
+                },
+                {
+                  "id": "B",
+                  "label": "先试没见过的那份，下段再想怎么配",
+                  "signal": "wanderer"
+                }
+              ],
+              "design_purpose": "区分熟悉物件、实验构筑和为既有计划补空缺。",
+              "interpretation_boundary": "只解释这次情境的偏好；不由效率、胜负或未体验推断能力与现实人格。",
+              "id": "WINDBLOWN26007.ALT1"
+            },
+            {
+              "text": "候选里有一张礼物想看看。你也还有机会再刷一次。现在怎么选？",
+              "scene": "遇到新礼物和魔法鱼的第三个场景",
+              "question_type": "situational_action",
+              "source_ids": [
+                "WIND260_PATCH"
+              ],
+              "modes": [],
+              "options": [
+                {
+                  "id": "A",
+                  "label": "拿已经看到的，继续按这把的计划走",
+                  "signal": "stated_objective_progress"
+                },
+                {
+                  "id": "B",
+                  "label": "再刷一次，给自己找另一种搭配的机会",
+                  "signal": "optional_objective"
+                }
+              ],
+              "design_purpose": "区分熟悉物件、实验构筑和为既有计划补空缺。",
+              "interpretation_boundary": "只解释这次情境的偏好；不由效率、胜负或未体验推断能力与现实人格。",
+              "id": "WINDBLOWN26007.ALT2"
+            }
+          ]
+        },
+        {
+          "id": "WINDBLOWN26008",
+          "number": 8,
+          "variants": [
+            {
+              "text": "联机时有人停在分支，你眼前也有一个可查的奖励。接下来怎么走？",
+              "scene": "朋友走到另一边了",
+              "question_type": "situational_action",
+              "source_ids": [
+                "WIND260_CORE",
+                "WIND260_PATCH"
+              ],
+              "modes": [],
+              "options": [
+                {
+                  "id": "A",
+                  "label": "先查眼前的奖励，等走到出口再汇合",
+                  "signal": "optional_objective"
+                },
+                {
+                  "id": "B",
+                  "label": "先回去跟上队友，把这段一起看",
+                  "signal": "social_spark"
+                }
+              ],
+              "design_purpose": "让联机情境有可以换作单人遗迹或地图取舍的备用题。",
+              "interpretation_boundary": "只解释这次情境的偏好；不由效率、胜负或未体验推断能力与现实人格。",
+              "id": "WINDBLOWN26008.V1"
+            },
+            {
+              "text": "队友提议换去另一座岛，你已经看懂了熟悉出口的奖励。投票时更愿意选哪边？",
+              "scene": "朋友走到另一边了的另一情境",
+              "question_type": "situational_action",
+              "source_ids": [
+                "WIND260_CORE",
+                "WIND260_PATCH"
+              ],
+              "modes": [],
+              "options": [
+                {
+                  "id": "A",
+                  "label": "投比较熟的出口，让这套配装有机会跑顺",
+                  "signal": "systems_builder"
+                },
+                {
+                  "id": "B",
+                  "label": "跟大家去新岛，一起试这次的路线",
+                  "signal": "social_spark"
+                }
+              ],
+              "design_purpose": "让联机情境有可以换作单人遗迹或地图取舍的备用题。",
+              "interpretation_boundary": "只解释这次情境的偏好；不由效率、胜负或未体验推断能力与现实人格。",
+              "id": "WINDBLOWN26008.ALT1"
+            },
+            {
+              "text": "单人遇到一个快返点，左右还有两处没看。你打算先去哪？",
+              "scene": "朋友走到另一边了的第三个场景",
+              "question_type": "situational_action",
+              "source_ids": [
+                "WIND260_PATCH"
+              ],
+              "modes": [],
+              "options": [
+                {
+                  "id": "A",
+                  "label": "远一点的那边，看看这轮的地图边缘",
+                  "signal": "wanderer"
+                },
+                {
+                  "id": "B",
+                  "label": "近的一边，逛完回到这条熟路",
+                  "signal": "route_choice"
+                }
+              ],
+              "design_purpose": "让联机情境有可以换作单人遗迹或地图取舍的备用题。",
+              "interpretation_boundary": "只解释这次情境的偏好；不由效率、胜负或未体验推断能力与现实人格。",
+              "id": "WINDBLOWN26008.ALT2"
+            }
+          ]
+        },
+        {
+          "id": "WINDBLOWN26009",
+          "number": 9,
+          "variants": [
+            {
+              "text": "想起第一次连续跨过好几座浮岛。哪个画面你最清楚？",
+              "scene": "最记得哪次飞过岛缝",
+              "question_type": "experience_reflection",
+              "source_ids": [
+                "WIND260_CORE",
+                "WIND260_PRESS"
+              ],
+              "modes": [],
+              "options": [
+                {
+                  "id": "A",
+                  "label": "从一块地接到下一块时的连贯手感",
+                  "signal": "feedback_engine"
+                },
+                {
+                  "id": "B",
+                  "label": "绕出去才看见的岛边和远处景色",
+                  "signal": "style_director"
+                }
+              ],
+              "design_purpose": "回顾浮岛动作反馈、环境和路线规划。",
+              "interpretation_boundary": "只解释这次情境的偏好；不由效率、胜负或未体验推断能力与现实人格。",
+              "id": "WINDBLOWN26009.V1"
+            },
+            {
+              "text": "在前面忽然多发现一块可以落脚的小岛。那一轮让你继续跑的是哪一点？",
+              "scene": "最记得哪次飞过岛缝的另一情境",
+              "question_type": "experience_reflection",
+              "source_ids": [
+                "WIND260_CORE",
+                "WIND260_PATCH"
+              ],
+              "modes": [],
+              "options": [
+                {
+                  "id": "A",
+                  "label": "原来岔过去还有个没进过的角落",
+                  "signal": "wanderer"
+                },
+                {
+                  "id": "B",
+                  "label": "我想试同一条路线能不能再走得熟一点",
+                  "signal": "practice_seeker"
+                }
+              ],
+              "design_purpose": "回顾浮岛动作反馈、环境和路线规划。",
+              "interpretation_boundary": "只解释这次情境的偏好；不由效率、胜负或未体验推断能力与现实人格。",
+              "id": "WINDBLOWN26009.ALT1"
+            },
+            {
+              "text": "你用过快返传送器。想起那时，最喜欢哪种感觉？",
+              "scene": "最记得哪次飞过岛缝的第三个场景",
+              "question_type": "experience_reflection",
+              "source_ids": [
+                "WIND260_PATCH"
+              ],
+              "modes": [],
+              "options": [
+                {
+                  "id": "A",
+                  "label": "能回到熟路，方便先把支路查一遍",
+                  "signal": "wanderer"
+                },
+                {
+                  "id": "B",
+                  "label": "两次脚下的地形接起来，路线一下顺了",
+                  "signal": "route_choice"
+                }
+              ],
+              "design_purpose": "回顾浮岛动作反馈、环境和路线规划。",
+              "interpretation_boundary": "只解释这次情境的偏好；不由效率、胜负或未体验推断能力与现实人格。",
+              "id": "WINDBLOWN26009.ALT2"
+            }
+          ]
+        },
+        {
+          "id": "WINDBLOWN26010",
+          "number": 10,
+          "variants": [
+            {
+              "text": "有一轮把不常用的两件东西配起来了。哪种体验让你愿意接着试？",
+              "scene": "一轮配置为什么想再试",
+              "question_type": "experience_reflection",
+              "source_ids": [
+                "WIND260_PRESS",
+                "WIND260_PATCH"
+              ],
+              "modes": [],
+              "options": [
+                {
+                  "id": "A",
+                  "label": "反复用几次，自己终于认得何时能切换",
+                  "signal": "practice_seeker"
+                },
+                {
+                  "id": "B",
+                  "label": "突然发现两件东西正好能搭上",
+                  "signal": "build_alchemist"
+                }
+              ],
+              "design_purpose": "回顾明确的牌和道具获得后的兴趣。",
+              "interpretation_boundary": "只解释这次情境的偏好；不由效率、胜负或未体验推断能力与现实人格。",
+              "id": "WINDBLOWN26010.V1"
+            },
+            {
+              "text": "回想一次拿到不同稀有度的礼物。你后来最想再看哪个变化？",
+              "scene": "一轮配置为什么想再试的另一情境",
+              "question_type": "experience_reflection",
+              "source_ids": [
+                "WIND260_PATCH"
+              ],
+              "modes": [],
+              "options": [
+                {
+                  "id": "A",
+                  "label": "重看原来那套搭配，想知道是哪一件最适合",
+                  "signal": "scene_inspection"
+                },
+                {
+                  "id": "B",
+                  "label": "拿回那份更稀有的礼物，看看还会配出什么",
+                  "signal": "collector"
+                }
+              ],
+              "design_purpose": "回顾明确的牌和道具获得后的兴趣。",
+              "interpretation_boundary": "只解释这次情境的偏好；不由效率、胜负或未体验推断能力与现实人格。",
+              "id": "WINDBLOWN26010.ALT1"
+            },
+            {
+              "text": "回想一把在方舟先配好牌组的经历。让你最愿意再这样开的是哪件事？",
+              "scene": "一轮配置为什么想再试的第三个场景",
+              "question_type": "experience_reflection",
+              "source_ids": [
+                "WIND260_MEMORY",
+                "WIND260_PRESS"
+              ],
+              "modes": [],
+              "options": [
+                {
+                  "id": "A",
+                  "label": "出发后即使配过，也还能碰到自己意外喜欢的东西",
+                  "signal": "wanderer"
+                },
+                {
+                  "id": "B",
+                  "label": "进岛之前就能把想试的方向先排好",
+                  "signal": "systems_builder"
+                }
+              ],
+              "design_purpose": "回顾明确的牌和道具获得后的兴趣。",
+              "interpretation_boundary": "只解释这次情境的偏好；不由效率、胜负或未体验推断能力与现实人格。",
+              "id": "WINDBLOWN26010.ALT2"
+            }
+          ]
+        },
+        {
+          "id": "WINDBLOWN26011",
+          "number": 11,
+          "variants": [
+            {
+              "text": "从方舟出发又回来时，你会想重看什么？",
+              "scene": "记住了哪座岛的样子",
+              "question_type": "experience_reflection",
+              "source_ids": [
+                "WIND260_CORE",
+                "WIND260_PATCH"
+              ],
+              "modes": [],
+              "options": [
+                {
+                  "id": "A",
+                  "label": "前一次没进的剧情房，想补它留下的故事",
+                  "signal": "story_keeper"
+                },
+                {
+                  "id": "B",
+                  "label": "岛边背景突然换了层次的那一处",
+                  "signal": "style_director"
+                }
+              ],
+              "design_purpose": "把视觉、叙事房和同伴体验写得可区分。",
+              "interpretation_boundary": "只解释这次情境的偏好；不由效率、胜负或未体验推断能力与现实人格。",
+              "id": "WINDBLOWN26011.V1"
+            },
+            {
+              "text": "去过孵化区或圣所的新岛。下次你最想留意什么？",
+              "scene": "记住了哪座岛的样子的另一情境",
+              "question_type": "experience_reflection",
+              "source_ids": [
+                "WIND260_PATCH"
+              ],
+              "modes": [],
+              "options": [
+                {
+                  "id": "A",
+                  "label": "绕岛找一个以前没下去的落脚处",
+                  "signal": "wanderer"
+                },
+                {
+                  "id": "B",
+                  "label": "从原来的入口再走一遍，看看线路怎么连上出口",
+                  "signal": "route_choice"
+                }
+              ],
+              "design_purpose": "把视觉、叙事房和同伴体验写得可区分。",
+              "interpretation_boundary": "只解释这次情境的偏好；不由效率、胜负或未体验推断能力与现实人格。",
+              "id": "WINDBLOWN26011.ALT1"
+            },
+            {
+              "text": "和朋友一起逛岛以后，最惦记的是哪件事？",
+              "scene": "记住了哪座岛的样子的第三个场景",
+              "question_type": "experience_reflection",
+              "source_ids": [
+                "WIND260_CORE",
+                "WIND260_PRESS"
+              ],
+              "modes": [],
+              "options": [
+                {
+                  "id": "A",
+                  "label": "两个人各找到一段路，后来汇合",
+                  "signal": "social_spark"
+                },
+                {
+                  "id": "B",
+                  "label": "朋友拿的东西和我这边临时配出了新组合",
+                  "signal": "build_alchemist"
+                }
+              ],
+              "design_purpose": "把视觉、叙事房和同伴体验写得可区分。",
+              "interpretation_boundary": "只解释这次情境的偏好；不由效率、胜负或未体验推断能力与现实人格。",
+              "id": "WINDBLOWN26011.ALT2"
+            }
+          ]
+        },
+        {
+          "id": "WINDBLOWN26012",
+          "number": 12,
+          "variants": [
+            {
+              "text": "上一轮刚回方舟。看到难度选项和可继续用的牌组。你下次先动什么？",
+              "scene": "回到方舟后先做哪项",
+              "question_type": "experience_reflection",
+              "source_ids": [
+                "WIND260_PATCH",
+                "WIND260_MEMORY"
+              ],
+              "modes": [],
+              "options": [
+                {
+                  "id": "A",
+                  "label": "保留难度，另存一套不同的记忆牌组",
+                  "signal": "creative_edit_trial"
+                },
+                {
+                  "id": "B",
+                  "label": "改难度，同样的牌再试一把",
+                  "signal": "environment_setting_options_review"
+                }
+              ],
+              "design_purpose": "回顾跨轮次调难度、换路线或保留构筑的习惯。",
+              "interpretation_boundary": "只解释这次情境的偏好；不由效率、胜负或未体验推断能力与现实人格。",
+              "id": "WINDBLOWN26012.V1"
+            },
+            {
+              "text": "你想重开刚去过的那条路线。下次最想改变哪一件？",
+              "scene": "回到方舟后先做哪项的另一情境",
+              "question_type": "experience_reflection",
+              "source_ids": [
+                "WIND260_CORE",
+                "WIND260_PATCH",
+                "WIND260_PRESS"
+              ],
+              "modes": [],
+              "options": [
+                {
+                  "id": "A",
+                  "label": "还走之前的路，换一套想验证的装备组合",
+                  "signal": "build_alchemist"
+                },
+                {
+                  "id": "B",
+                  "label": "到同一处岔口时，试上次没走的那个出口",
+                  "signal": "wanderer"
+                }
+              ],
+              "design_purpose": "回顾跨轮次调难度、换路线或保留构筑的习惯。",
+              "interpretation_boundary": "只解释这次情境的偏好；不由效率、胜负或未体验推断能力与现实人格。",
+              "id": "WINDBLOWN26012.ALT1"
+            },
+            {
+              "text": "剩一会儿时间够开一轮。你最希望这一把留下什么？",
+              "scene": "回到方舟后先做哪项的第三个场景",
+              "question_type": "experience_reflection",
+              "source_ids": [
+                "WIND260_PATCH",
+                "WIND260_PRESS"
+              ],
+              "modes": [],
+              "options": [
+                {
+                  "id": "A",
+                  "label": "遇到一件没试过的礼物，围绕它玩一把",
+                  "signal": "build_alchemist"
+                },
+                {
+                  "id": "B",
+                  "label": "把想冲的那只计时箱赶上",
+                  "signal": "score_goal_attempt"
+                }
+              ],
+              "design_purpose": "回顾跨轮次调难度、换路线或保留构筑的习惯。",
+              "interpretation_boundary": "只解释这次情境的偏好；不由效率、胜负或未体验推断能力与现实人格。",
+              "id": "WINDBLOWN26012.ALT2"
+            }
+          ]
+        }
+      ],
+      "version": "0.5.0+9475f4ff5758"
+    }
+  ],
+  "sources": [
+    {
+      "id": "UNCR_STORE",
+      "title": "Louis Rochette · Steam Uncrashed（1682970）",
+      "url": "https://store.steampowered.com/app/1682970/Uncrashed_FPV_Drone_Simulator/",
+      "kind": "official_store",
+      "supports": [
+        "自由飞行、计时与多人",
+        "模拟机型预设",
+        "环境和赛道编辑器",
+        "内置回放"
+      ],
+      "limits": "只讨论软件的虚拟机型与内容，不涉及实体无人机、实际设置和飞行方法。",
+      "checked_at": "2026-12-01"
+    },
+    {
+      "id": "UNCR_WORLD",
+      "title": "Uncrashed Team · Physics 3.0 更新",
+      "url": "https://store.steampowered.com/news/app/1682970/view/1847286114029592",
+      "kind": "official_patch",
+      "supports": [
+        "Office 和本体 Tiny Whoop",
+        "The Factory、City Park 和 Desert 的 Whoop 赛道",
+        "新镜头预设",
+        "赛后可用多人自由飞行",
+        "可选的游戏画面效果"
+      ],
+      "limits": "版本相关功能按玩家菜单已出现为准。没有调参或真实飞行技巧。",
+      "checked_at": "2026-12-01"
+    },
+    {
+      "id": "UNCR_RACE",
+      "title": "Uncrashed Team · Update 2.61",
+      "url": "https://store.steampowered.com/news/app/1682970/view/1827626365759177",
+      "kind": "official_patch",
+      "supports": [
+        "无限竞速显示最佳圈、上一圈",
+        "游戏影子和开始门"
+      ],
+      "limits": "只看玩家已有的玩家界面和跑圈记录，不描述如何驾驶或跨现实场地。",
+      "checked_at": "2026-12-01"
+    },
+    {
+      "id": "UNCR_BROWSER",
+      "title": "Uncrashed Team · Update 2.7",
+      "url": "https://store.steampowered.com/news/app/1682970/view/1836506165568312",
+      "kind": "official_patch",
+      "supports": [
+        "竞速列表按难度和奖牌排序",
+        "可移动 OSD 项",
+        "地图规模信息和贴纸显示"
+      ],
+      "limits": "只用软件界面可见的项目。不预设某线上赛道或成绩今天始终可用。",
+      "checked_at": "2026-12-01"
+    },
+    {
+      "id": "UNCR_DRIFT",
+      "title": "Uncrashed Team · Update 2.6",
+      "url": "https://store.steampowered.com/news/app/1682970/view/1825093633183043",
+      "kind": "official_patch",
+      "supports": [
+        "本体 Drift Track 地图及内置比赛",
+        "竞速门可随回放记录",
+        "回放内开始录制视频",
+        "观战提示可显示或隐藏"
+      ],
+      "limits": "仅把内置城市模型、赛道和车辆当背景，不涉及实际车辆追踪或操控。",
+      "checked_at": "2026-12-01"
+    },
+    {
+      "id": "UNCR_REPLAY",
+      "title": "Uncrashed Team · Update 2.5",
+      "url": "https://store.steampowered.com/news/app/1682970/view/1815034433042104",
+      "kind": "official_patch",
+      "supports": [
+        "完整录制与即时回放",
+        "回放变速",
+        "地图灯光、贴纸和新物件",
+        "编辑器可切换面板显示"
+      ],
+      "limits": "按玩家曾用的本体版本与回放按钮，题面不用固定时长和速度。",
+      "checked_at": "2026-12-01"
+    },
+    {
+      "id": "UNCR_EDITOR",
+      "title": "Uncrashed · 环境及赛道编辑器官方展示",
+      "url": "https://www.youtube.com/watch?v=FUo5vAgkB3g",
+      "kind": "official_gameplay",
+      "supports": [
+        "在编辑器中选地图、摆放物件、制作游戏赛道"
+      ],
+      "limits": "仅问数字场景玩法，不导入实际地点或真实飞行路线。",
+      "checked_at": "2026-12-01"
+    },
+    {
+      "id": "UNCR_MULTI",
+      "title": "Uncrashed · 多人模式官方展示",
+      "url": "https://www.youtube.com/watch?v=WUumThI7L24",
+      "kind": "official_gameplay",
+      "supports": [
+        "多人自由飞行、比赛与观战展示"
+      ],
+      "limits": "题目只回想已有游戏经历，不要求联系其他人或加入服务器。",
+      "checked_at": "2026-12-01"
+    },
+    {
+      "id": "BA258_PC",
+      "title": "Steam 中文商店：Big Ambitions 正式 PC 发行",
+      "url": "https://store.steampowered.com/app/1331550/Big_Ambitions/?l=schinese",
+      "kind": "official_product",
+      "checked_at": "2026-12-01",
+      "supports": [
+        "App 1331550、Windows 和 macOS、Hovgaard Games",
+        "中文界面、店铺和办公室、进口及仓储、食物和休息"
+      ],
+      "limits": "商店中文界面仍保留英语正式题名。问单人游戏内选择。"
+    },
+    {
+      "id": "BA258_NAME",
+      "title": "IGN 中文预告：《雄心壮志》1.0 正式版",
+      "url": "https://www.bilibili.com/video/BV1ru8Y6gE7o/",
+      "kind": "localized_title_reference",
+      "checked_at": "2026-12-01",
+      "supports": [
+        "中文社区用《雄心壮志》指 Big Ambitions",
+        "画面与说明对应 PC 正式版"
+      ],
+      "limits": "只用于通称和版本核对。"
+    },
+    {
+      "id": "BA258_RELEASE",
+      "title": "Hovgaard Games：Big Ambitions 1.0 完整发行",
+      "url": "https://steamcommunity.com/games/1331550/announcements/detail/716786116904093573",
+      "kind": "developer_announcement",
+      "checked_at": "2026-12-01",
+      "supports": [
+        "2026 年 8 月正式版、汉普顿、住宅和家具、休闲小游戏"
+      ],
+      "limits": "与正式商店和 1.0 补丁交叉核对正式版功能。"
+    },
+    {
+      "id": "BA258_SYSTEMS",
+      "title": "Hovgaard Games：1.0 新功能及详细变更",
+      "url": "https://steamcommunity.com/app/1331550/announcements/?l=tchinese",
+      "kind": "developer_patch_notes",
+      "checked_at": "2026-12-01",
+      "supports": [
+        "1.0 段落列获准的汉普顿住宅和活动、打砖块、饥饿和精力",
+        "定价经理、班表筛选、设备产能可见",
+        "采购与物流清单可排序、库存与纸袋、MyEmployees 与 BizMan"
+      ],
+      "limits": "用已开放菜单与已拥有设施的情境。税率、时刻、未来 DLC 不入题。"
+    },
+    {
+      "id": "BA258_ORDERS",
+      "title": "Hovgaard Games：进货、加急和店铺蓝图实装",
+      "url": "https://steamcommunity.com/games/1331550/announcements/detail/539982509474059565",
+      "kind": "developer_patch_notes",
+      "checked_at": "2026-12-01",
+      "supports": [
+        "批发商补货与进口商各自供应目录",
+        "常规计划与加急单、可切换智能配送",
+        "主菜单蓝图编辑和安装商预览"
+      ],
+      "limits": "相关功能与 1.0 补丁或游戏内帮助交叉。用页面确实给出加急时才出题。"
+    },
+    {
+      "id": "BA258_WORKSHOP",
+      "title": "Hovgaard Games：布局蓝图、员工与新增店铺经营",
+      "url": "https://steamcommunity.com/games/1331550/announcements/detail/679623809418921532",
+      "kind": "developer_patch_notes",
+      "checked_at": "2026-12-01",
+      "supports": [
+        "可按游戏版本筛蓝图",
+        "安装公司有零售模板",
+        "调班影响员工时数",
+        "健身房可售罐装饮品"
+      ],
+      "limits": "只问现行正常布局、营业时段与普通存档。"
+    },
+    {
+      "id": "BA258_INDUSTRY",
+      "title": "Hovgaard Games：工厂改进、港口和咖啡店",
+      "url": "https://steamcommunity.com/games/1331550/announcements/detail/530998049864941578",
+      "kind": "developer_patch_notes",
+      "checked_at": "2026-12-01",
+      "supports": [
+        "工厂输入、产线、工人技能和产出",
+        "工业咖啡机按机器设咖啡或茶",
+        "进口港口、车辆订单可送仓库"
+      ],
+      "limits": "只问已可用的生产和采购接口，不引用早期速度、原料数量和容量。"
+    },
+    {
+      "id": "BA258_CAPACITY",
+      "title": "Hovgaard 开发者说明：设备容量与 BizMan 经营分析",
+      "url": "https://steamcommunity.com/app/1331550/discussions/0/4358995300679138172/",
+      "kind": "developer_faq",
+      "checked_at": "2026-12-01",
+      "supports": [
+        "设备的额定容量可查，BizMan Insights 显示店铺当前接待能力"
+      ],
+      "limits": "不用讨论举例中的具体数值，和 1.0 游戏内说明交叉。"
+    },
+    {
+      "id": "BA258_GIFT",
+      "title": "正式版游戏内帮助转录：礼品店",
+      "url": "https://bigcopilot.com/wiki/businesstypes-giftshop/",
+      "kind": "in_game_help_transcription",
+      "checked_at": "2026-12-01",
+      "supports": [
+        "购物篮、收银、礼品陈列与供货",
+        "普通礼品、雨伞和其他可售货品"
+      ],
+      "limits": "使用转录的游戏内项目。题面以库存和货架已经可用为前提。"
+    },
+    {
+      "id": "BA258_CUSTOMER",
+      "title": "正式版游戏内帮助转录：满意度、清洁、价格及店内设计",
+      "url": "https://bigcopilot.com/wiki/building-customerdemands/",
+      "kind": "in_game_help_transcription",
+      "checked_at": "2026-12-01",
+      "supports": [
+        "BizMan 经营分析有满意度、价格与服务",
+        "清洁站、自行打扫或安排员工",
+        "音乐、座位、地板与墙面",
+        "MyEmployees 可训练与查诉求"
+      ],
+      "limits": "只依据游戏内反馈与模拟内选择。"
+    },
+    {
+      "id": "BA258_LOG",
+      "title": "正式版游戏内帮助转录：物流经理与配送线路",
+      "url": "https://bigcopilot.com/wiki/skill-logisticsmanager/",
+      "kind": "in_game_help_transcription",
+      "checked_at": "2026-12-01",
+      "supports": [
+        "总部电脑工位",
+        "经理管理一个仓库或工厂",
+        "向门店配货，技能影响配送地点上限"
+      ],
+      "limits": "门店发货由仓库线路承担。只问正常分配及调整现有地点。"
+    },
+    {
+      "id": "BA258_FACTORY",
+      "title": "正式版游戏内帮助转录：工厂原料、产线、工位",
+      "url": "https://bigcopilot.com/wiki/businesstypes-factory/",
+      "kind": "in_game_help_transcription",
+      "checked_at": "2026-12-01",
+      "supports": [
+        "仓储建筑开设工厂、消耗进货原料生产、为生产线与物流配人手"
+      ],
+      "limits": "只问游戏内已列出的原料、设备和工作设置。"
+    },
+    {
+      "id": "BA258_PLAY",
+      "title": "PC 正式版实玩：首店、班表、地图和商圈",
+      "url": "https://big-ambitions.com/wiki/guides/big-ambitions-guide",
+      "kind": "firsthand_gameplay_reference",
+      "checked_at": "2026-12-01",
+      "supports": [
+        "开店流程含租约、必需家具、便宜货与纸袋、排班及经营分析",
+        "市场调查工具和门店运营"
+      ],
+      "limits": "只复核实玩可见的动作和界面，避开其固定建议、模板与最佳经营数值。"
+    },
+    {
+      "id": "WIND260_CORE",
+      "title": "Motion Twin：Windblown 官方介绍",
+      "url": "https://windblown.game/",
+      "kind": "official_product",
+      "checked_at": "2026-12-01",
+      "supports": [
+        "方舟与风暴浮岛",
+        "每轮路线与秘密不同",
+        "本体单人和联机",
+        "通过记忆解锁不同道具"
+      ],
+      "limits": "不用于证明人格信号；不采用易变价格、伤害或数量。"
+    },
+    {
+      "id": "WIND260_PRESS",
+      "title": "Motion Twin：Windblown 实机与玩法资料",
+      "url": "https://windblown.game/Press",
+      "kind": "developer_material",
+      "checked_at": "2026-12-01",
+      "supports": [
+        "两件装备之间的切换与游戏内提示",
+        "礼物和饰品构筑",
+        "浮岛探索和联机"
+      ],
+      "limits": "不用于证明人格信号；不采用易变价格、伤害或数量。"
+    },
+    {
+      "id": "WIND260_PATCH",
+      "title": "Motion Twin：0.99 出征规则及界面补丁",
+      "url": "https://windblown.game/Patchnotes/0.99",
+      "kind": "official_patch_notes",
+      "checked_at": "2026-12-01",
+      "supports": [
+        "分快速返回的传送器",
+        "温泉和剧情房间",
+        "时限宝箱、两出口的奖励预览",
+        "商店、强化选择与稀有度",
+        "时光鱼和新岛屿"
+      ],
+      "limits": "不用于证明人格信号；不采用易变价格、伤害或数量。"
+    },
+    {
+      "id": "WIND260_MEMORY",
+      "title": "Motion Twin：记忆牌组和浮岛奖励",
+      "url": "https://windblown.game/Patchnotes/0.8",
+      "kind": "official_patch_notes",
+      "checked_at": "2026-12-01",
+      "supports": [
+        "方舟记忆牌组有多个可保存的位置",
+        "浮岛分支可展示不同奖励",
+        "若已解锁可用记忆筛选"
+      ],
+      "limits": "作为机制出处，与 0.99 交叉；不沿用旧牌组数量要求、价格、效果数值或临时活动。"
+    }
+  ],
+  "pack_history": [
+    {
+      "game_ids": [
+        "steam-1682970"
+      ],
+      "version": "0.5.0+7326eb2df442",
+      "path": "config/question-packs-history/uncrpc-7326eb2df442.json"
+    },
+    {
+      "game_ids": [
+        "steam-1331550"
+      ],
+      "version": "0.5.0+4772032a0d6f",
+      "path": "config/question-packs-history/bigambitionspc258-4772032a0d6f.json"
+    },
+    {
+      "game_ids": [
+        "steam-1911610"
+      ],
+      "version": "0.5.0+9475f4ff5758",
+      "path": "config/question-packs-history/windblown260-9475f4ff5758.json"
+    }
+  ],
+  "modules": [
+    "question_batch257_uncrashed",
+    "question_batch258_bigambitions",
+    "question_batch260_windblown"
+  ]
+}
