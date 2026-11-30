@@ -99,6 +99,31 @@ class ProductionTests(unittest.TestCase):
         self.assertEqual(self.request('/api/access/logout','POST',{},token)['status'],200)
         self.assertEqual(self.request('/api/v4/bootstrap',token=token)['status'],401)
 
+    def test_restored_questionnaire_has_two_replacements_and_keeps_its_version(self):
+        token = self.login()
+        game_id = 'steam-1435790'
+        data = json.loads(self.request('/api/v4/bootstrap', token=token)['body'])
+        self.assertIn(game_id, {game['id'] for game in data['games']})
+        self.assertNotIn(game_id, {game['id'] for game in data['archived_games']})
+        opened = self.request(f'/api/v4/questions?game_id={game_id}', token=token)
+        self.assertEqual(opened['status'], 200)
+        form = json.loads(opened['body'])
+        self.assertEqual(len(form['questions']), 16)
+        initial = form['questions'][0]
+        seen = {initial['id']}
+        for _ in range(2):
+            changed = self.request('/api/v4/replace-question', 'POST', {
+                'response': form['response'], 'question_id': form['questions'][0]['id'],
+            }, token)
+            self.assertEqual(changed['status'], 200)
+            form = json.loads(changed['body'])
+            self.assertNotIn(form['questions'][0]['id'], seen)
+            seen.add(form['questions'][0]['id'])
+        self.assertFalse(form['questions'][0]['can_replace'])
+        resumed = self.request('/api/v4/questions', 'POST', form['response'], token)
+        self.assertEqual(resumed['status'], 200)
+        self.assertEqual(json.loads(resumed['body'])['questions'], form['questions'])
+
     def test_independent_deployments_do_not_share_sessions(self):
         token = self.login()
         self.app = validator(create_app(controller=AccessController(self.record)))

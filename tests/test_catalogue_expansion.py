@@ -8,7 +8,7 @@ import shutil
 import subprocess
 import unittest
 
-from youge import questionnaires, v04
+from youge import questionnaires, v04, v05
 from youge.engine import InputError
 
 ROOT=Path(__file__).resolve().parents[1]
@@ -35,8 +35,11 @@ class ExpandedCatalogueTests(unittest.TestCase):
         scope=json.loads((ROOT/'config/questionnaire-audience-1149.json').read_bytes())
         public=v04.bootstrap()
         published_ids={game['id'] for game in public['games']}
-        self.assertEqual(published_ids,set(scope['accepted_ids']) | {row['game_id'] for row in scope['selected']})
-        self.assertLessEqual({game_id for pack in questionnaires.bootstrap()['authored_packs'] for game_id in pack['game_ids']},published_ids)
+        prior_ids=set(scope['accepted_ids']) | {row['game_id'] for row in scope['selected']}
+        self.assertLessEqual(prior_ids,published_ids)
+        self.assertEqual({game_id for pack in questionnaires.bootstrap()['authored_packs'] for game_id in pack['game_ids']},published_ids)
+        formal_ids={game['id'] for game in v04.catalog()['games']}
+        self.assertLessEqual(published_ids,formal_ids)
         self.assertLessEqual(set(public['featured']),published_ids)
         for category in public['categories']:
             self.assertLessEqual(set(category['game_ids']),published_ids)
@@ -44,7 +47,10 @@ class ExpandedCatalogueTests(unittest.TestCase):
             self.assertLessEqual(set(redirect['target_ids']),published_ids)
         archived_ids={game['id'] for game in public['archived_games']}
         self.assertFalse(published_ids & archived_ids)
-        game_id='steam-1063730'
+        game_id=min(formal_ids - published_ids, default=None)
+        if game_id is None:
+            return
+        self.assertIsNone(v05.pack_for(game_id))
         self.assertIn(game_id,archived_ids)
         raw={'versions':v04.config()['versions'],'game_id':game_id,'answers':{},'extra_answers':[]}
         self.assertEqual(len(questionnaires.questions(raw=raw)['questions']),16)
@@ -104,6 +110,9 @@ for(const [query,id] of [['LOL','league-of-legends'],['剑网三','jx-online-iii
 }
 assert(normalizeGameQuery('NieR™: Automata')===normalizeGameQuery('nier automata'),'Trademark normalization');
 assert(searchGames(index,'').length===lib.games.length,'All games must be browsable');
+for(const [query,id] of [['FM23','steam-1904540'],['寂静岭 f','steam-2947440'],['沉默之丘f','steam-2947440'],['英白拉多：罗马','steam-859580']]){
+ assert(searchGames(index,query)[0]?.id===id,query+' should open the restored game');
+}
 assert(searchGames(index,'LOL',{category:'fps'}).length===0,'Category filter must apply');
 assert(searchGames(index,'LOL').every(game=>game.id==='league-of-legends'),'Short acronyms must not match arbitrary substrings');
 assert(searchGames(index,'CS GO').every(game=>game.id==='steam-4465480'),'Split short acronyms must not match unrelated words');

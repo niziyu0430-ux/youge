@@ -23,8 +23,7 @@ def audit():
     draft_path = ROOT / 'config/question-packs.v0.5.draft.json'
     draft = json.loads(draft_path.read_text(encoding='utf-8')) if draft_path.exists() else {'packs':[]}
     drafts = {g:pack for pack in draft['packs'] for g in pack['game_ids']}
-    active_path=ROOT/'config/question-packs.v0.5.0.json'
-    active=json.loads(active_path.read_text(encoding='utf-8')) if active_path.exists() else {'packs':[]}
+    active=v05.bank()
     released={g:p for p in active['packs'] for g in p['game_ids']}
     rows = []
     for game in v04.catalog()['games']:

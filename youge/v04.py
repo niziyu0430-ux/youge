@@ -26,10 +26,12 @@ def catalog():
     return _catalog_snapshot(path.stat().st_mtime_ns)
 
 
-@lru_cache(maxsize=1)
 def public_game_ids():
-    scope=json.loads((ROOT/'config/questionnaire-audience-1149.json').read_text(encoding='utf-8'))
-    return frozenset(scope['accepted_ids']) | {entry['game_id'] for entry in scope['selected']}
+    from . import v05
+
+    formal={game['id'] for game in catalog()['games']}
+    return frozenset(game_id for pack in v05.bank()['packs'] for game_id in pack['game_ids']
+                     if game_id in formal)
 
 
 def find_game(game_id):

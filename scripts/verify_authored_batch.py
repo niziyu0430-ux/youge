@@ -14,7 +14,7 @@ import sys
 
 ROOT=Path(__file__).resolve().parents[1]
 sys.path[:0]=[str(ROOT),str(ROOT/'scripts')]
-from youge import v04,v05,questionnaires
+from youge import question_wording,v04,v05,questionnaires
 from question_authoring import validate
 from question_batches import apply_replacement_expansions
 from check_game_question_coverage import inspect_form,template_keys
@@ -28,9 +28,15 @@ def finish(raw):
     raise AssertionError('超过两道补问仍未完成')
 
 
+def runtime_fingerprint():
+    digest=hashlib.sha256((ROOT/'config/question-packs.v0.5.0.json').read_bytes())
+    for path in sorted(v05.RESTORATION_DIR.glob('batch*.json')):
+        digest.update(path.read_bytes())
+    return digest.hexdigest()
+
+
 def verify(names,include_initial_six=False,workers=1):
-    bank_path=ROOT/'config/question-packs.v0.5.0.json'
-    bank_sha=hashlib.sha256(bank_path.read_bytes()).hexdigest()
+    bank_sha=runtime_fingerprint()
     sources=[];packs=[]
     for name in names:
         assert re.fullmatch(r'question_batch\d{2,}(?:_[a-z0-9]+)?',name)
@@ -59,7 +65,7 @@ def verify(names,include_initial_six=False,workers=1):
     else:
         with ProcessPoolExecutor(max_workers=workers) as pool:
             rows=list(pool.map(verify_pack,packs,chunksize=8))
-    assert hashlib.sha256(bank_path.read_bytes()).hexdigest()==bank_sha,'The bank changed during verification.'
+    assert runtime_fingerprint()==bank_sha,'The bank changed during verification.'
     reports=sum(row['verified_variants'] for row in rows)
     return {'checked_at':datetime.now(timezone(timedelta(hours=8))).isoformat(),
             'modules':names,'packs':len(rows),'game_records':sum(len(p['game_ids']) for p in packs),
@@ -72,8 +78,11 @@ def verify(names,include_initial_six=False,workers=1):
 @lru_cache(maxsize=1)
 def expected_form_content():
     config=v04.config()
-    shared=[v04.public_question(question)['options'] for question in config['common']
-            if question['scope']=='cross']
+    wording=question_wording.for_version(question_wording.CURRENT_VERSION)
+    shared=[]
+    for question in deepcopy(v05.bank()['shared_questions']):
+        question_wording.apply(question,wording)
+        shared.append(v04.public_question(question)['options'])
     return template_keys(config),shared
 
 
@@ -119,8 +128,9 @@ def verify_pack(declared):
                 variants+=1
                 assert report['question_count']<=18
                 evidence=report['evidence']['answer:'+variant['id']]
-                assert evidence['question']==variant['text']
-                selected=next(o for o in variant['options'] if o['id']==raw['answers'][variant['id']])
+                shown=current['questions'][slot['number']-1]
+                assert evidence['question']==shown['text']
+                selected=next(o for o in shown['options'] if o['id']==raw['answers'][variant['id']])
                 assert evidence['label']==selected['label']
         assert kinds=={'situational_action':8,'experience_reflection':4},(pack['id'],mode['id'],kinds)
     return {'pack_id':pack['id'],'title':pack['title'],'game_ids':pack['game_ids'],

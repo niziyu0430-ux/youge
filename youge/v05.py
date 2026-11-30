@@ -11,16 +11,28 @@ from . import question_wording,v04
 
 ROOT=Path(__file__).resolve().parents[1]
 VERSIONS={'instrument':'0.5.0','scoring':'0.5.0','report_rules':'0.5.0','catalog':'0.5.0'}
+RESTORATION_DIR=ROOT/'config/question-restoration'
 
 
 @lru_cache(maxsize=1)
-def _bank(stamp):
-    return json.loads((ROOT/'config/question-packs.v0.5.0.json').read_text(encoding='utf-8'))
+def _restored_shards(directory_stamp):
+    return tuple(sorted(RESTORATION_DIR.glob('batch*.json')))
+
+
+@lru_cache(maxsize=1)
+def _bank(stamp, shards):
+    result=json.loads((ROOT/'config/question-packs.v0.5.0.json').read_text(encoding='utf-8'))
+    for path in shards:
+        shard=json.loads(path.read_text(encoding='utf-8'))
+        for key in ('packs','sources','pack_history'):
+            result[key].extend(shard[key])
+    return result
 
 
 def bank():
     path=ROOT/'config/question-packs.v0.5.0.json'
-    return _bank(path.stat().st_mtime_ns)
+    stamp=RESTORATION_DIR.stat().st_mtime_ns if RESTORATION_DIR.exists() else None
+    return _bank(path.stat().st_mtime_ns,_restored_shards(stamp))
 
 
 def pack_for(game_id,version=None):

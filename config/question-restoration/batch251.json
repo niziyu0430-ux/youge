@@ -1,0 +1,3535 @@
+{
+  "packs": [
+    {
+      "id": "op911pc",
+      "title": "911 Operator（爱好与工作模拟）",
+      "game_ids": [
+        "steam-503560"
+      ],
+      "scope": "Steam App 503560《911 Operator》PC 本体的生涯和自由游戏，采用游戏内调度界面、车队管理与班次报告。",
+      "author_review": "edition_verified_official_mechanics_checked_and_copy_reviewed",
+      "player_trial": "not_performed",
+      "status": "released_exploratory",
+      "editorial_notes": [
+        "以已玩的 PC 本体模式作答。两种模式共用一份题包，未玩过可换到同一题位的已核实情境。",
+        "每题按已经显示的地图、车辆状态、对话按钮或报告作答。场景和选项为原创，只对应游戏内操作。",
+        "12 道专属主问题，每道有两种替换情境。另有 4 道跨游戏题，最多补问 2 道。"
+      ],
+      "modes": [
+        {
+          "id": "default",
+          "label": "PC 本体 · 生涯与自由游戏",
+          "initial_variants": {}
+        }
+      ],
+      "slots": [
+        {
+          "id": "OP911PC01",
+          "number": 1,
+          "scene": "开班部署",
+          "variants": [
+            {
+              "id": "OP911PC01.V1",
+              "scene": "河两边都空着一块",
+              "text": "开始部署前，你看见两支同类车队都在河东。河西有路，中间只有一座桥。你怎么摆？",
+              "question_type": "situational_action",
+              "source_ids": [
+                "OP911_PATCH",
+                "OP911_MAP"
+              ],
+              "modes": [],
+              "options": [
+                {
+                  "id": "A",
+                  "label": "把一支调到河西，两岸各留一支车队",
+                  "signal": "systems_builder"
+                },
+                {
+                  "id": "B",
+                  "label": "两支先留在河东，一支放到桥头方便过河",
+                  "signal": "available_operation_trial"
+                },
+                {
+                  "id": "C",
+                  "label": "放大地图，先比两边可走的路再安排",
+                  "signal": "navigation_information_review"
+                }
+              ],
+              "design_purpose": "根据画面里的队伍数量与地图形状安排出发点。",
+              "interpretation_boundary": "桥、道路和两支队伍均来自题面游戏地图。只问游戏部署与观察。"
+            },
+            {
+              "id": "OP911PC01.ALT1",
+              "scene": "沿海地图拉得很长",
+              "text": "自由游戏开班。地图沿海岸拉得很长，现有的车够摆两处。你想从哪里开局？",
+              "question_type": "situational_action",
+              "source_ids": [
+                "OP911_STORE",
+                "OP911_FREE",
+                "OP911_MAP",
+                "OP911_PATCH"
+              ],
+              "modes": [],
+              "options": [
+                {
+                  "id": "A",
+                  "label": "摆在相邻的两个中段路口，试试中部出发会怎样",
+                  "signal": "available_operation_trial"
+                },
+                {
+                  "id": "B",
+                  "label": "往两端各放一支，看看首轮两边能否都接上",
+                  "signal": "systems_builder"
+                }
+              ],
+              "design_purpose": "根据画面里的队伍数量与地图形状安排出发点。",
+              "interpretation_boundary": "两个位置都有合法道路，且车队可部署。题面不按真实城市资源布点。"
+            },
+            {
+              "id": "OP911PC01.ALT2",
+              "scene": "上次的布点还在",
+              "text": "你接着玩同一张图，班前部署保留了上回的位置。上次东侧的标记总离得很远。你改哪里？",
+              "question_type": "situational_action",
+              "source_ids": [
+                "OP911_PATCH",
+                "OP911_MAP",
+                "OP911_REPORT"
+              ],
+              "modes": [],
+              "options": [
+                {
+                  "id": "A",
+                  "label": "只把一支挪向东边，方便下班后对照这一处变化",
+                  "signal": "puzzle_breaker"
+                },
+                {
+                  "id": "B",
+                  "label": "从头重排几支车的出发点，让中间和两端互相接上",
+                  "signal": "systems_builder"
+                }
+              ],
+              "design_purpose": "根据画面里的队伍数量与地图形状安排出发点。",
+              "interpretation_boundary": "题面是一份游戏中已有布点的存档。比较不同班次不能排除事件变化。"
+            }
+          ]
+        },
+        {
+          "id": "OP911PC02",
+          "number": 2,
+          "scene": "班前花钱",
+          "variants": [
+            {
+              "id": "OP911PC02.V1",
+              "scene": "预算只够做一次升级",
+              "text": "商店里，一辆新车和两件现有车队能用的装备都买得起，预算只够选一边。你把钱花在哪？",
+              "question_type": "situational_action",
+              "source_ids": [
+                "OP911_STORE",
+                "OP911_TEAM",
+                "OP911_PATCH"
+              ],
+              "modes": [],
+              "options": [
+                {
+                  "id": "A",
+                  "label": "买装备，把现有的两个空格装上",
+                  "signal": "purchase_available_upgrade"
+                },
+                {
+                  "id": "B",
+                  "label": "先不结账，把两边的价格和人手需求对一遍",
+                  "signal": "compare_management_options"
+                },
+                {
+                  "id": "C",
+                  "label": "配一辆新车，补出一支独立的小队",
+                  "signal": "systems_builder"
+                }
+              ],
+              "design_purpose": "同一笔游戏预算在车辆、装备和储备之间怎样分。",
+              "interpretation_boundary": "题面已有人手可编入新车，装备也有空格。购买只涉及游戏库存和预算。"
+            },
+            {
+              "id": "OP911PC02.ALT1",
+              "scene": "旧车卖了才够添新车",
+              "text": "一辆闲置的旧车可以卖掉，所得刚好够换一辆更快的车。你也可以留下旧车备用。你怎么选？",
+              "question_type": "situational_action",
+              "source_ids": [
+                "OP911_TEAM",
+                "OP911_PATCH"
+              ],
+              "modes": [],
+              "options": [
+                {
+                  "id": "A",
+                  "label": "卖掉旧车，用这笔钱购入更快的车",
+                  "signal": "purchase_available_upgrade"
+                },
+                {
+                  "id": "B",
+                  "label": "先留着旧车，下个班次需要扩编还有车可用",
+                  "signal": "systems_builder"
+                }
+              ],
+              "design_purpose": "同一笔游戏预算在车辆、装备和储备之间怎样分。",
+              "interpretation_boundary": "题面里的旧车可出售，且新车当前可买。不保证余额或效率达到任何固定数值。"
+            },
+            {
+              "id": "OP911PC02.ALT2",
+              "scene": "结算赚到一笔小钱",
+              "text": "班次刚结算。赚到的钱够买一件商店装备，但距离增一辆车也只差一点。你选哪边？",
+              "question_type": "situational_action",
+              "source_ids": [
+                "OP911_TEAM",
+                "OP911_REPORT",
+                "OP911_PATCH"
+              ],
+              "modes": [],
+              "options": [
+                {
+                  "id": "A",
+                  "label": "先把钱攒下来，等够买车时扩一队",
+                  "signal": "self_selected_goal_progress"
+                },
+                {
+                  "id": "B",
+                  "label": "现在买装备，下一班就用得上",
+                  "signal": "purchase_available_upgrade"
+                }
+              ],
+              "design_purpose": "同一笔游戏预算在车辆、装备和储备之间怎样分。",
+              "interpretation_boundary": "装备适配且当前可买。继续攒钱是游戏内预算目标，不保证下一班盈利。"
+            }
+          ]
+        },
+        {
+          "id": "OP911PC03",
+          "number": 3,
+          "scene": "人员与装备编组",
+          "variants": [
+            {
+              "id": "OP911PC03.V1",
+              "scene": "两队都需要老手",
+              "text": "两支同部门小队都能开班。你有两名老队员和两名新人，四个人可以重新编组。怎么分？",
+              "question_type": "situational_action",
+              "source_ids": [
+                "OP911_STORE",
+                "OP911_TEAM"
+              ],
+              "modes": [],
+              "options": [
+                {
+                  "id": "A",
+                  "label": "两队各放一老一新，让两边都有人补位",
+                  "signal": "systems_builder"
+                },
+                {
+                  "id": "B",
+                  "label": "把两位老手放一队，另一队试试新人搭档",
+                  "signal": "available_operation_trial"
+                }
+              ],
+              "design_purpose": "同样的团队人数下，试验编法或稳定分工。",
+              "interpretation_boundary": "四名同部门成员可调，车辆座位足够。题面不假设游戏有搭档加成。"
+            },
+            {
+              "id": "OP911PC03.ALT1",
+              "scene": "空着的装备槽",
+              "text": "库存只剩一件装备，两名同部门队员都装得上。一个你经常用，另一个在另一支队。装给谁？",
+              "question_type": "situational_action",
+              "source_ids": [
+                "OP911_STORE",
+                "OP911_TEAM"
+              ],
+              "modes": [],
+              "options": [
+                {
+                  "id": "A",
+                  "label": "给另一支队，把同类装备分到两辆车上",
+                  "signal": "systems_builder"
+                },
+                {
+                  "id": "B",
+                  "label": "给常用队员，先看看他装上后有什么变化",
+                  "signal": "available_operation_trial"
+                }
+              ],
+              "design_purpose": "同样的团队人数下，试验编法或稳定分工。",
+              "interpretation_boundary": "题面的装备符合部门和队员空槽。只判断游戏编组，不设具体装备效果。"
+            },
+            {
+              "id": "OP911PC03.ALT2",
+              "scene": "新车有名额但人员有限",
+              "text": "你刚添了一辆车，车库里有人能把它开出去。也可以让这人补进常用车的空位。怎么排？",
+              "question_type": "situational_action",
+              "source_ids": [
+                "OP911_TEAM",
+                "OP911_STORE"
+              ],
+              "modes": [],
+              "options": [
+                {
+                  "id": "A",
+                  "label": "先补常用车，让原来的小队多一个成员",
+                  "signal": "available_operation_trial"
+                },
+                {
+                  "id": "B",
+                  "label": "先用部门筛选，对照两辆车的空位和可用队员",
+                  "signal": "management_status_review"
+                },
+                {
+                  "id": "C",
+                  "label": "让他上新车，下一班多一个地图上的单位",
+                  "signal": "systems_builder"
+                }
+              ],
+              "design_purpose": "同样的团队人数下，试验编法或稳定分工。",
+              "interpretation_boundary": "新车已达到可部署条件，常用车也有座位。选项只调整开班阵容。"
+            }
+          ]
+        },
+        {
+          "id": "OP911PC04",
+          "number": 4,
+          "scene": "地图与游戏标记",
+          "variants": [
+            {
+              "id": "OP911PC04.V1",
+              "scene": "两处新标记都要同类车",
+              "text": "地图同时出现两个要同部门车辆的标记，两处旁边各有一支空闲队伍。你先点哪里？",
+              "question_type": "situational_action",
+              "source_ids": [
+                "OP911_MAP",
+                "OP911_INFO",
+                "OP911_STORE"
+              ],
+              "modes": [],
+              "options": [
+                {
+                  "id": "A",
+                  "label": "先派近处那支接眼前标记，再处理另一个",
+                  "signal": "available_operation_trial"
+                },
+                {
+                  "id": "B",
+                  "label": "先安排远点和它旁边的车，把两边的路线分开",
+                  "signal": "systems_builder"
+                },
+                {
+                  "id": "C",
+                  "label": "打开事件列表，核对两条的计时和信息",
+                  "signal": "management_status_review"
+                }
+              ],
+              "design_purpose": "从地图、单位和事件三个入口挑最想处理的事。",
+              "interpretation_boundary": "两个虚构标记均已确认部门与队伍可用，没有以现实事件作为判断依据。"
+            },
+            {
+              "id": "OP911PC04.ALT1",
+              "scene": "地图图标挤成一团",
+              "text": "地图上几辆车叠着，单位列表又能看出哪支写着巡逻。你想找到刚空下来的那支。先用哪个入口？",
+              "question_type": "situational_action",
+              "source_ids": [
+                "OP911_MAP",
+                "OP911_PATCH"
+              ],
+              "modes": [],
+              "options": [
+                {
+                  "id": "A",
+                  "label": "从单位列表找出巡逻的那支，核对它的位置",
+                  "signal": "management_status_review"
+                },
+                {
+                  "id": "B",
+                  "label": "放大挤在一起的路口，沿车的行进线找",
+                  "signal": "navigation_information_review"
+                }
+              ],
+              "design_purpose": "从地图、单位和事件三个入口挑最想处理的事。",
+              "interpretation_boundary": "有重叠的是地图朝向下的图标，不表示队伍真的占同一格。"
+            },
+            {
+              "id": "OP911PC04.ALT2",
+              "scene": "详情和地图都能看",
+              "text": "新事件侧栏已经打开，地图也有它的图钉。还没给它派车。你习惯先做什么？",
+              "question_type": "situational_action",
+              "source_ids": [
+                "OP911_MAP",
+                "OP911_INFO"
+              ],
+              "modes": [],
+              "options": [
+                {
+                  "id": "A",
+                  "label": "先读侧栏显示的部门标签，再回单位栏找队",
+                  "signal": "management_status_review"
+                },
+                {
+                  "id": "B",
+                  "label": "对照它离哪个空队更近，从地图上选车",
+                  "signal": "navigation_information_review"
+                }
+              ],
+              "design_purpose": "从地图、单位和事件三个入口挑最想处理的事。",
+              "interpretation_boundary": "只用游戏中已出现的标签与可见单位。题面不使用真实类别或地址。"
+            }
+          ]
+        },
+        {
+          "id": "OP911PC05",
+          "number": 5,
+          "scene": "接线窗口",
+          "variants": [
+            {
+              "id": "OP911PC05.V1",
+              "scene": "对话里错过一句",
+              "text": "游戏来电还没结束，右边的对话框留着前几句。你漏看了一句，下面还能选下一条。你先做什么？",
+              "question_type": "situational_action",
+              "source_ids": [
+                "OP911_CALL",
+                "OP911_PATCH"
+              ],
+              "modes": [],
+              "options": [
+                {
+                  "id": "A",
+                  "label": "往回翻一眼，把漏掉的那句补上",
+                  "signal": "management_status_review"
+                },
+                {
+                  "id": "B",
+                  "label": "试一条还亮着的选项，看这段对话接到哪里",
+                  "signal": "available_operation_trial"
+                }
+              ],
+              "design_purpose": "处理界面上的已读信息、还没确认的分支和并发提示。",
+              "interpretation_boundary": "按游戏对话文本和可用按钮回答，不涉及现实通话指令或急救。"
+            },
+            {
+              "id": "OP911PC05.ALT1",
+              "scene": "来电和新事件同屏",
+              "text": "地图底部同时亮起一个新来电和一个新事件，两个入口都还没开。你先点哪个？",
+              "question_type": "situational_action",
+              "source_ids": [
+                "OP911_INFO",
+                "OP911_CALL"
+              ],
+              "modes": [],
+              "options": [
+                {
+                  "id": "A",
+                  "label": "开新事件信息，看地图上哪一侧多了个标记",
+                  "signal": "management_status_review"
+                },
+                {
+                  "id": "B",
+                  "label": "选来电，先听完开头再切回地图",
+                  "signal": "available_operation_trial"
+                }
+              ],
+              "design_purpose": "处理界面上的已读信息、还没确认的分支和并发提示。",
+              "interpretation_boundary": "底部是两个游戏界面入口。先点哪个只反映游戏里的操作顺序。"
+            },
+            {
+              "id": "OP911PC05.ALT2",
+              "scene": "已经接过这段来电",
+              "text": "自由游戏里又遇到一段熟悉的来电，下面有两条你都能选的对白。你这回怎么点？",
+              "question_type": "situational_action",
+              "source_ids": [
+                "OP911_CALL",
+                "OP911_STORE"
+              ],
+              "modes": [],
+              "options": [
+                {
+                  "id": "A",
+                  "label": "选上次没点的那条，看看游戏会接到什么对白",
+                  "signal": "play_inventor"
+                },
+                {
+                  "id": "B",
+                  "label": "先按熟悉的分支走，把地图上那几辆车接着管好",
+                  "signal": "available_operation_trial"
+                }
+              ],
+              "design_purpose": "处理界面上的已读信息、还没确认的分支和并发提示。",
+              "interpretation_boundary": "题面假定玩家遇到过同一段游戏对白；只问点击不同分支的兴趣。"
+            }
+          ]
+        },
+        {
+          "id": "OP911PC06",
+          "number": 6,
+          "scene": "时间控制",
+          "variants": [
+            {
+              "id": "OP911PC06.V1",
+              "scene": "安静的时候想提速",
+              "text": "地图暂时没有新提示，几支车还在路上。你现在能调速度，接下来怎么等？",
+              "question_type": "situational_action",
+              "source_ids": [
+                "OP911_PATCH",
+                "OP911_MAP"
+              ],
+              "modes": [],
+              "options": [
+                {
+                  "id": "A",
+                  "label": "保持原速，顺便把两处行进线对照一下",
+                  "signal": "navigation_information_review"
+                },
+                {
+                  "id": "B",
+                  "label": "提速走一小段，直到出现新提示",
+                  "signal": "available_operation_trial"
+                }
+              ],
+              "design_purpose": "版本、难度和时间按钮都按题面可用。",
+              "interpretation_boundary": "游戏速度可调，只有题面这段可用才答。提速不承诺自动暂停。"
+            },
+            {
+              "id": "OP911PC06.ALT1",
+              "scene": "暂停还是继续看变化",
+              "text": "你在能主动暂停的难度。一条路线刚改好，另一个标记还没看。你先怎么用时间按钮？",
+              "question_type": "situational_action",
+              "source_ids": [
+                "OP911_PATCH",
+                "OP911_MAP",
+                "OP911_INFO"
+              ],
+              "modes": [],
+              "options": [
+                {
+                  "id": "A",
+                  "label": "先暂停，浏览没点开的标记和队伍位置",
+                  "signal": "management_status_review"
+                },
+                {
+                  "id": "B",
+                  "label": "保留原速，先看新路线走过一个路口再决定",
+                  "signal": "navigation_information_review"
+                }
+              ],
+              "design_purpose": "版本、难度和时间按钮都按题面可用。",
+              "interpretation_boundary": "只在支持主动暂停的难度，把暂停当阅读时间。"
+            },
+            {
+              "id": "OP911PC06.ALT2",
+              "scene": "这一班有点忙",
+              "text": "本班能调速。刚才一提速就漏看了两个小图标，时间还够。下一段你怎么设？",
+              "question_type": "situational_action",
+              "source_ids": [
+                "OP911_PATCH",
+                "OP911_MAP",
+                "OP911_INFO"
+              ],
+              "modes": [],
+              "options": [
+                {
+                  "id": "A",
+                  "label": "维持常速，只把单位栏打开，试试少开一个窗口",
+                  "signal": "play_inventor"
+                },
+                {
+                  "id": "B",
+                  "label": "改回慢速，把事件列表上的新条目逐条点开",
+                  "signal": "available_operation_trial"
+                }
+              ],
+              "design_purpose": "版本、难度和时间按钮都按题面可用。",
+              "interpretation_boundary": "题面让玩家选择可用的速度和窗口。一个设定不能替玩家处理事件。"
+            }
+          ]
+        },
+        {
+          "id": "OP911PC07",
+          "number": 7,
+          "scene": "已有派遣如何接下去",
+          "variants": [
+            {
+              "id": "OP911PC07.V1",
+              "scene": "刚空下来的那支车",
+              "text": "左侧单位栏里，一支车完成任务回到巡逻。附近已有一个待办标记，地图另一侧暂时没车。你动哪支？",
+              "question_type": "situational_action",
+              "source_ids": [
+                "OP911_MAP",
+                "OP911_INFO"
+              ],
+              "modes": [],
+              "options": [
+                {
+                  "id": "A",
+                  "label": "让这支车先接附近的游戏标记",
+                  "signal": "available_operation_trial"
+                },
+                {
+                  "id": "B",
+                  "label": "这支先补到空出来的一侧，让另一支空车去接标记",
+                  "signal": "systems_builder"
+                }
+              ],
+              "design_purpose": "在可用车明确时，选择续接下一处或留住机动。",
+              "interpretation_boundary": "另一支同类空车可达且能完成游戏标记所示派遣。只涉及界面已知状态。"
+            },
+            {
+              "id": "OP911PC07.ALT1",
+              "scene": "途中那支有行进线",
+              "text": "一支车已经接了任务，地图上还画着它的行进线。你想弄清进度。先查哪里？",
+              "question_type": "situational_action",
+              "source_ids": [
+                "OP911_MAP",
+                "OP911_INFO"
+              ],
+              "modes": [],
+              "options": [
+                {
+                  "id": "A",
+                  "label": "把画面移到行进线附近，看那支车走到哪儿",
+                  "signal": "navigation_information_review"
+                },
+                {
+                  "id": "B",
+                  "label": "打开目标的信息页，看游戏列出的要求有没有变",
+                  "signal": "management_status_review"
+                }
+              ],
+              "design_purpose": "在可用车明确时，选择续接下一处或留住机动。",
+              "interpretation_boundary": "地图行进线和事件详情都已显示。选项不要求预知到达结果。"
+            },
+            {
+              "id": "OP911PC07.ALT2",
+              "scene": "同一地点提示变了",
+              "text": "有车已经到游戏标记处，右边的现场页又多了一条队伍提示。你还留着一支机动队。先动哪一步？",
+              "question_type": "situational_action",
+              "source_ids": [
+                "OP911_ONSITE",
+                "OP911_MAP",
+                "OP911_INFO"
+              ],
+              "modes": [],
+              "options": [
+                {
+                  "id": "A",
+                  "label": "打开现场页，看看已有队伍的状态再决定",
+                  "signal": "management_status_review"
+                },
+                {
+                  "id": "B",
+                  "label": "按游戏已显示的同部门追加标记，让空队过去",
+                  "signal": "available_operation_trial"
+                }
+              ],
+              "design_purpose": "在可用车明确时，选择续接下一处或留住机动。",
+              "interpretation_boundary": "两个选项只处理游戏显示的状态和追加标记。没有现实分级或现场动作。"
+            }
+          ]
+        },
+        {
+          "id": "OP911PC08",
+          "number": 8,
+          "scene": "结算之后的一次调整",
+          "variants": [
+            {
+              "id": "OP911PC08.V1",
+              "scene": "错过的都在一个方向",
+              "text": "结算报告里，你发现没赶上的几条都在地图同一侧。下一班同一张图，你先改什么？",
+              "question_type": "situational_action",
+              "source_ids": [
+                "OP911_REPORT",
+                "OP911_PATCH"
+              ],
+              "modes": [],
+              "options": [
+                {
+                  "id": "A",
+                  "label": "先点开那几条报告，核对是哪些步骤没接上",
+                  "signal": "management_status_review"
+                },
+                {
+                  "id": "B",
+                  "label": "把一支车的起点往那一侧挪，再对照结果",
+                  "signal": "puzzle_breaker"
+                }
+              ],
+              "design_purpose": "用报告中的具体结果决定下班试一件什么事。",
+              "interpretation_boundary": "题面以玩家已从报告认出的位置为前提；末班报告不提供任意热力图功能。"
+            },
+            {
+              "id": "OP911PC08.ALT1",
+              "scene": "收支比预想的小",
+              "text": "这班办完不少事，结算的钱却比你预想少。管理页还能购买或部署。你先做什么？",
+              "question_type": "situational_action",
+              "source_ids": [
+                "OP911_REPORT",
+                "OP911_TEAM",
+                "OP911_PATCH"
+              ],
+              "modes": [],
+              "options": [
+                {
+                  "id": "A",
+                  "label": "先看右侧开支和收入，查差额是从哪项来的",
+                  "signal": "puzzle_breaker"
+                },
+                {
+                  "id": "B",
+                  "label": "先按手上的预算排好下一班，留着钱等下次再买",
+                  "signal": "systems_builder"
+                }
+              ],
+              "design_purpose": "用报告中的具体结果决定下班试一件什么事。",
+              "interpretation_boundary": "以结算已列项目作答。不承诺收入与处理量线性对应。"
+            },
+            {
+              "id": "OP911PC08.ALT2",
+              "scene": "处理量和声望走了反方向",
+              "text": "这班处理条数比上一班多，声望却涨得少。你只打算复盘一个地方。先看哪儿？",
+              "question_type": "situational_action",
+              "source_ids": [
+                "OP911_REPORT",
+                "OP911_TEAM"
+              ],
+              "modes": [],
+              "options": [
+                {
+                  "id": "A",
+                  "label": "先记下本班摆法和队伍数，下次改一个地方再比",
+                  "signal": "management_process_recording"
+                },
+                {
+                  "id": "B",
+                  "label": "展开一条有扣分标记的报告，找出结算差在哪",
+                  "signal": "puzzle_breaker"
+                }
+              ],
+              "design_purpose": "用报告中的具体结果决定下班试一件什么事。",
+              "interpretation_boundary": "只参照游戏列表和可展开的结算。题面不假设每条报告都有全套日志。"
+            }
+          ]
+        },
+        {
+          "id": "OP911PC09",
+          "number": 9,
+          "scene": "生涯继续的理由",
+          "variants": [
+            {
+              "id": "OP911PC09.V1",
+              "scene": "生涯去了下一座城",
+              "text": "回想从前一张生涯地图进到下一座城市的时候。哪件事最让你愿意多玩一班？",
+              "question_type": "experience_reflection",
+              "source_ids": [
+                "OP911_STORE",
+                "OP911_MAP"
+              ],
+              "modes": [],
+              "options": [
+                {
+                  "id": "A",
+                  "label": "想拿前一城练熟的摆法试试新图",
+                  "signal": "available_operation_trial"
+                },
+                {
+                  "id": "B",
+                  "label": "想看看新城市会带来什么没见过的事件",
+                  "signal": "wanderer"
+                },
+                {
+                  "id": "C",
+                  "label": "想继续听这座城的来电，把整段生涯串起来",
+                  "signal": "story_keeper"
+                }
+              ],
+              "design_purpose": "回想同城重复和生涯换图各自留下的乐趣。",
+              "interpretation_boundary": "题面要玩家已有生涯换图经历。不采用任何固定剧情、真实地点或新图解锁条件。"
+            },
+            {
+              "id": "OP911PC09.ALT1",
+              "scene": "只在一座城打完几章",
+              "text": "想起一次单城全程的存档。好几章下来，你最想接着做什么？",
+              "question_type": "experience_reflection",
+              "source_ids": [
+                "OP911_PATCH",
+                "OP911_REPORT"
+              ],
+              "modes": [],
+              "options": [
+                {
+                  "id": "A",
+                  "label": "为了过下一章，照游戏列出的效率目标再打一班",
+                  "signal": "stated_objective_progress"
+                },
+                {
+                  "id": "B",
+                  "label": "留在这张熟悉的图上，再按自己熟悉的节奏玩一班",
+                  "signal": "cozy_resident"
+                },
+                {
+                  "id": "C",
+                  "label": "把前几班花钱和布队的变化记下来，看看怎么走到这的",
+                  "signal": "management_process_recording"
+                }
+              ],
+              "design_purpose": "回想同城重复和生涯换图各自留下的乐趣。",
+              "interpretation_boundary": "单城玩法由开发者更新记录确认。答题以游戏所列效率和玩家已有经历为准。"
+            },
+            {
+              "id": "OP911PC09.ALT2",
+              "scene": "相同的图出现了不同事件",
+              "text": "想一想你连玩同一张城市图的那几班。哪个细节最让你愿意接着玩？",
+              "question_type": "experience_reflection",
+              "source_ids": [
+                "OP911_STORE",
+                "OP911_PATCH",
+                "OP911_MAP"
+              ],
+              "modes": [],
+              "options": [
+                {
+                  "id": "A",
+                  "label": "熟悉的路还是那些路，班前摆队越来越顺手",
+                  "signal": "cozy_resident"
+                },
+                {
+                  "id": "B",
+                  "label": "不同事件逼我改以前那套车队摆法，我想试明白哪处要改",
+                  "signal": "puzzle_breaker"
+                },
+                {
+                  "id": "C",
+                  "label": "新来电和上次的味道不一样，我想把这座城的经历听下去",
+                  "signal": "story_keeper"
+                }
+              ],
+              "design_purpose": "回想同城重复和生涯换图各自留下的乐趣。",
+              "interpretation_boundary": "以自己经历过的班次作答；题面不要求某个事件一定出现。"
+            }
+          ]
+        },
+        {
+          "id": "OP911PC10",
+          "number": 10,
+          "scene": "自由游戏的选图偏好",
+          "variants": [
+            {
+              "id": "OP911PC10.V1",
+              "scene": "自由游戏自带的城市",
+              "text": "想想你在自由游戏里选过的城市。下一次看到列表时，什么最容易让你点进去？",
+              "question_type": "experience_reflection",
+              "source_ids": [
+                "OP911_FREE",
+                "OP911_STORE",
+                "OP911_FINAL"
+              ],
+              "modes": [],
+              "options": [
+                {
+                  "id": "A",
+                  "label": "选一张认不出的路网，进去看看是什么样",
+                  "signal": "wanderer"
+                },
+                {
+                  "id": "B",
+                  "label": "选早就熟悉的那张图，接着按平常的节奏玩",
+                  "signal": "cozy_resident"
+                },
+                {
+                  "id": "C",
+                  "label": "选与上次差别很大的路网，试试旧摆法哪里会先卡住",
+                  "signal": "puzzle_breaker"
+                }
+              ],
+              "design_purpose": "回忆实际启动过的地图，从识路、发现和尝试各选其一。",
+              "interpretation_boundary": "只考虑列表可开始的城市图。不要求真实居住地、地址或在线下载。"
+            },
+            {
+              "id": "OP911PC10.ALT1",
+              "scene": "第一次看到城图预览",
+              "text": "想起第一次在自由游戏列表里看地图预览。你当时最愿意先做什么？",
+              "question_type": "experience_reflection",
+              "source_ids": [
+                "OP911_FREE",
+                "OP911_MAP",
+                "OP911_PATCH"
+              ],
+              "modes": [],
+              "options": [
+                {
+                  "id": "A",
+                  "label": "先去一张没见过的图，在游戏里慢慢认路",
+                  "signal": "wanderer"
+                },
+                {
+                  "id": "B",
+                  "label": "找一张看着顺眼的图，先排一套自己想试的布局",
+                  "signal": "play_inventor"
+                },
+                {
+                  "id": "C",
+                  "label": "看看河道和主路把图分成几块，再决定从哪起步",
+                  "signal": "navigation_information_review"
+                }
+              ],
+              "design_purpose": "回忆实际启动过的地图，从识路、发现和尝试各选其一。",
+              "interpretation_boundary": "预览只用于选游戏地图和看线路，不作为现实导航或部署资料。"
+            },
+            {
+              "id": "OP911PC10.ALT2",
+              "scene": "已经玩过两张路网不同的图",
+              "text": "想想你玩过的城市图。有的路线很多，有的车总绕回同一个桥口。下回你更想玩哪种？",
+              "question_type": "experience_reflection",
+              "source_ids": [
+                "OP911_STORE",
+                "OP911_MAP",
+                "OP911_PATCH"
+              ],
+              "modes": [],
+              "options": [
+                {
+                  "id": "A",
+                  "label": "选自己最熟的一张，按原来的开局接一班",
+                  "signal": "cozy_resident"
+                },
+                {
+                  "id": "B",
+                  "label": "回桥口那张，我想弄明白几支车怎么错开",
+                  "signal": "puzzle_breaker"
+                },
+                {
+                  "id": "C",
+                  "label": "回路线多的那张，我还能找几种没试过的走法",
+                  "signal": "wanderer"
+                }
+              ],
+              "design_purpose": "回忆实际启动过的地图，从识路、发现和尝试各选其一。",
+              "interpretation_boundary": "按玩家记得的游戏路网回答，生涯和自由游戏地图都可以。题面不保证具体路线。"
+            }
+          ]
+        },
+        {
+          "id": "OP911PC11",
+          "number": 11,
+          "scene": "翻最近一班",
+          "variants": [
+            {
+              "id": "OP911PC11.V1",
+              "scene": "已经办结的一条来电",
+              "text": "结算里有一条你记得的来电，点开还能看到对话。回想你点开它那次，最想看什么？",
+              "question_type": "experience_reflection",
+              "source_ids": [
+                "OP911_REPORT",
+                "OP911_CALL"
+              ],
+              "modes": [],
+              "options": [
+                {
+                  "id": "A",
+                  "label": "对照最后的声望变动和对话分支，弄明白分数怎么来的",
+                  "signal": "puzzle_breaker"
+                },
+                {
+                  "id": "B",
+                  "label": "点开后把自己选过的对白和结算结果记下来",
+                  "signal": "management_process_recording"
+                },
+                {
+                  "id": "C",
+                  "label": "看看说过的几句怎么接到最后，想把那段游戏故事听完整",
+                  "signal": "story_keeper"
+                }
+              ],
+              "design_purpose": "回顾游戏自带的结算，而不是请玩家作现实复盘。",
+              "interpretation_boundary": "题面假定该条游戏报告有对话可展开；不引用或评估现实处置。"
+            },
+            {
+              "id": "OP911PC11.ALT1",
+              "scene": "只看一屏结算",
+              "text": "想想你刚打完的一班。左边是每条报告，右边是班次总账。你通常会在哪一边多停一会儿？",
+              "question_type": "experience_reflection",
+              "source_ids": [
+                "OP911_REPORT",
+                "OP911_TEAM"
+              ],
+              "modes": [],
+              "options": [
+                {
+                  "id": "A",
+                  "label": "看总账的收入和支出，给下班留出买车或添人的预算",
+                  "signal": "systems_builder"
+                },
+                {
+                  "id": "B",
+                  "label": "翻报告里自己记得的那几条，看看它们后来办到哪一步",
+                  "signal": "management_status_review"
+                }
+              ],
+              "design_purpose": "回顾游戏自带的结算，而不是请玩家作现实复盘。",
+              "interpretation_boundary": "左、右两区来自本体结算界面。预算方案只有玩家自己决定。"
+            },
+            {
+              "id": "OP911PC11.ALT2",
+              "scene": "最近一班与总体",
+              "text": "报告页能切最近一班和总体。想想你打过好几班的存档。你回看时更在意哪一页？",
+              "question_type": "experience_reflection",
+              "source_ids": [
+                "OP911_REPORT",
+                "OP911_PATCH"
+              ],
+              "modes": [],
+              "options": [
+                {
+                  "id": "A",
+                  "label": "先看最近一班，记一下这一轮的队伍开支和收入",
+                  "signal": "management_process_recording"
+                },
+                {
+                  "id": "B",
+                  "label": "先看总体，想知道自己定的累计目标还差多少",
+                  "signal": "quest_progress_review"
+                }
+              ],
+              "design_purpose": "回顾游戏自带的结算，而不是请玩家作现实复盘。",
+              "interpretation_boundary": "最近与总体对应游戏已有页面，不假设可以逐班调出任意历史。"
+            }
+          ]
+        },
+        {
+          "id": "OP911PC12",
+          "number": 12,
+          "scene": "什么会让你再开一班",
+          "variants": [
+            {
+              "id": "OP911PC12.V1",
+              "scene": "打开过成就页",
+              "text": "你有一次打完后点开成就页，看到一枚还没拿到的班次奖章。之后更可能做哪件？",
+              "question_type": "experience_reflection",
+              "source_ids": [
+                "OP911_AWARDS",
+                "OP911_STORE",
+                "OP911_REPORT"
+              ],
+              "modes": [],
+              "options": [
+                {
+                  "id": "A",
+                  "label": "接着玩眼下的存档，照自己的节奏多玩几班",
+                  "signal": "cozy_resident"
+                },
+                {
+                  "id": "B",
+                  "label": "照上面列的条件再开一班，把这一枚作为下一次的目标",
+                  "signal": "stated_objective_progress"
+                },
+                {
+                  "id": "C",
+                  "label": "先看已拿到的奖章，补记自己是在哪一段拿到的",
+                  "signal": "game_recording"
+                }
+              ],
+              "design_purpose": "用已解锁的目标、奖章和可用设置问真实投入。",
+              "interpretation_boundary": "不要求按某个已过时的成就阈值行动；只看玩家在当前游戏里能见到的条件。"
+            },
+            {
+              "id": "OP911PC12.ALT1",
+              "scene": "想试试另一档难度",
+              "text": "想起那次换难度、准备在同一座城开班时。你当时最想试什么？",
+              "question_type": "experience_reflection",
+              "source_ids": [
+                "OP911_PATCH",
+                "OP911_MAP",
+                "OP911_REPORT"
+              ],
+              "modes": [],
+              "options": [
+                {
+                  "id": "A",
+                  "label": "想把相同的班前排法再跑一遍，看哪些位置先出现问题",
+                  "signal": "puzzle_breaker"
+                },
+                {
+                  "id": "B",
+                  "label": "想看看少用一次暂停会是什么手感，试一班以后再决定",
+                  "signal": "available_operation_trial"
+                },
+                {
+                  "id": "C",
+                  "label": "想达成自己定的这档声望目标，实际试一班看能到哪",
+                  "signal": "score_goal_attempt"
+                }
+              ],
+              "design_purpose": "用已解锁的目标、奖章和可用设置问真实投入。",
+              "interpretation_boundary": "难度选择在题面游戏菜单可用。不同难度下主动暂停能力不同，题目不要求具体专家操作。"
+            },
+            {
+              "id": "OP911PC12.ALT2",
+              "scene": "同一套布置玩熟之后",
+              "text": "回想那张你已经连续玩了几班的地图。开下一班之前，什么更容易让你又点一次部署？",
+              "question_type": "experience_reflection",
+              "source_ids": [
+                "OP911_PATCH",
+                "OP911_MAP",
+                "OP911_REPORT"
+              ],
+              "modes": [],
+              "options": [
+                {
+                  "id": "A",
+                  "label": "想守着原来的布置再玩一班，刚好喜欢这种熟练的节奏",
+                  "signal": "cozy_resident"
+                },
+                {
+                  "id": "B",
+                  "label": "想推进自己定的目标，实际试着把处理条数再抬一点",
+                  "signal": "score_goal_attempt"
+                },
+                {
+                  "id": "C",
+                  "label": "想把两支车的起点换一下，看看会不会跑出新的搭配",
+                  "signal": "play_inventor"
+                }
+              ],
+              "design_purpose": "用已解锁的目标、奖章和可用设置问真实投入。",
+              "interpretation_boundary": "游戏地图仍可部署。处理条数是玩家的游戏目标，不保证更换布置会提升。"
+            }
+          ]
+        }
+      ],
+      "version": "0.5.0+4a7b54fd353c"
+    },
+    {
+      "id": "native.age-of-wonders-4-pc",
+      "title": "奇迹时代4",
+      "game_ids": [
+        "steam-1669000"
+      ],
+      "scope": "PC 本体 Manta 1.2 · 单人",
+      "author_review": "source_checked_and_editorially_revised",
+      "player_trial": "not_performed",
+      "status": "released_exploratory",
+      "editorial_notes": [
+        "Steam 1669000，正式 Manta 1.2，游戏版本 1.017.004.127390、public build 26731706。",
+        "覆盖原版单人故事界域及自定界域。题面所列选择以本局已解锁、界面可用为准。",
+        "采用免费更新的英雄和贸易规则；不要求任何扩展文化、族群、专属地图、统治者或 Mod。"
+      ],
+      "modes": [
+        {
+          "id": "default",
+          "label": "PC 本体 Manta 1.2 · 单人",
+          "initial_variants": {}
+        }
+      ],
+      "slots": [
+        {
+          "id": "NATIVE.AGE-OF-WONDERS-4-PC01",
+          "number": 1,
+          "variants": [
+            {
+              "text": "你选了矮人形态，想从地底开局。创建派系时先定哪一项？",
+              "scene": "派系开局",
+              "question_type": "situational_action",
+              "source_ids": [
+                "AOW41669000_FACTION"
+              ],
+              "modes": [],
+              "options": [
+                {
+                  "id": "A",
+                  "label": "定地下适应，先照顾住在地底这件事",
+                  "signal": "role_player"
+                },
+                {
+                  "id": "B",
+                  "label": "先挑勤勉文化，再看怎么配首本魔典",
+                  "signal": "build_alchemist"
+                }
+              ],
+              "design_purpose": "区分塑造统治者、搭配派系和经营起点。",
+              "interpretation_boundary": "按自己碰到过的单人战役或自定义界域作答；只读作这次玩法取舍。",
+              "id": "NATIVE.AGE-OF-WONDERS-4-PC01.V1"
+            },
+            {
+              "text": "冠军和巫王都能做这个派系的统治者。你想先在哪一栏花时间？",
+              "scene": "派系开局",
+              "question_type": "situational_action",
+              "source_ids": [
+                "AOW41669000_FACTION",
+                "AOW41669000_REALM"
+              ],
+              "modes": [],
+              "options": [
+                {
+                  "id": "A",
+                  "label": "先配社会特质，再选适合它们的统治者",
+                  "signal": "build_alchemist"
+                },
+                {
+                  "id": "B",
+                  "label": "先定统治者是谁，再慢慢调外观",
+                  "signal": "style_director"
+                }
+              ],
+              "design_purpose": "区分塑造统治者、搭配派系和经营起点。",
+              "interpretation_boundary": "按自己碰到过的单人战役或自定义界域作答；只读作这次玩法取舍。",
+              "id": "NATIVE.AGE-OF-WONDERS-4-PC01.ALT1"
+            },
+            {
+              "text": "勤勉派系已经配好，就差一本开局魔典。附魔和生长方向都可选。你先拿哪本？",
+              "scene": "派系开局",
+              "question_type": "situational_action",
+              "source_ids": [
+                "AOW41669000_FACTION",
+                "AOW41669000_RESEARCH"
+              ],
+              "modes": [],
+              "options": [
+                {
+                  "id": "A",
+                  "label": "拿附魔，继续补强手里的单位",
+                  "signal": "build_alchemist"
+                },
+                {
+                  "id": "B",
+                  "label": "试生长方向，让这次的派系走得跟以前不同",
+                  "signal": "play_inventor"
+                }
+              ],
+              "design_purpose": "区分塑造统治者、搭配派系和经营起点。",
+              "interpretation_boundary": "按自己碰到过的单人战役或自定义界域作答；只读作这次玩法取舍。",
+              "id": "NATIVE.AGE-OF-WONDERS-4-PC01.ALT2"
+            }
+          ]
+        },
+        {
+          "id": "NATIVE.AGE-OF-WONDERS-4-PC02",
+          "number": 2,
+          "variants": [
+            {
+              "text": "侦察兵一回合只够去一处。河对岸还有迷雾，另一边已经看见可拾取的资源。去哪？",
+              "scene": "早期探图",
+              "question_type": "situational_action",
+              "source_ids": [
+                "AOW41669000_SCOUT"
+              ],
+              "modes": [],
+              "options": [
+                {
+                  "id": "A",
+                  "label": "把看得见的资源拾了，再往外走",
+                  "signal": "quest_board"
+                },
+                {
+                  "id": "B",
+                  "label": "走到河对岸，先揭开那片迷雾",
+                  "signal": "wanderer"
+                }
+              ],
+              "design_purpose": "区分查看陌生位置、拿地图收益和处理近处问题。",
+              "interpretation_boundary": "按自己碰到过的单人战役或自定义界域作答；只读作这次玩法取舍。",
+              "id": "NATIVE.AGE-OF-WONDERS-4-PC02.V1"
+            },
+            {
+              "text": "首都旁出现怪物巢穴，另一边的资源点也能清。主力这轮先往哪走？",
+              "scene": "早期探图",
+              "question_type": "situational_action",
+              "source_ids": [
+                "AOW41669000_SCOUT"
+              ],
+              "modes": [],
+              "options": [
+                {
+                  "id": "A",
+                  "label": "先去巢穴，让这块地方别再出怪",
+                  "signal": "quest_board"
+                },
+                {
+                  "id": "B",
+                  "label": "先去资源点，腾出那一格产地",
+                  "signal": "systems_builder"
+                }
+              ],
+              "design_purpose": "区分查看陌生位置、拿地图收益和处理近处问题。",
+              "interpretation_boundary": "按自己碰到过的单人战役或自定义界域作答；只读作这次玩法取舍。",
+              "id": "NATIVE.AGE-OF-WONDERS-4-PC02.ALT1"
+            },
+            {
+              "text": "主力附近有一处还没看的地下入口，侦察兵也发现了新的自由城市。先看哪边？",
+              "scene": "早期探图",
+              "question_type": "situational_action",
+              "source_ids": [
+                "AOW41669000_SCOUT"
+              ],
+              "modes": [],
+              "options": [
+                {
+                  "id": "A",
+                  "label": "先点开自由城市，认一认这位邻居",
+                  "signal": "role_player"
+                },
+                {
+                  "id": "B",
+                  "label": "去地下入口看看底下是什么地形",
+                  "signal": "wanderer"
+                }
+              ],
+              "design_purpose": "区分查看陌生位置、拿地图收益和处理近处问题。",
+              "interpretation_boundary": "按自己碰到过的单人战役或自定义界域作答；只读作这次玩法取舍。",
+              "id": "NATIVE.AGE-OF-WONDERS-4-PC02.ALT2"
+            }
+          ]
+        },
+        {
+          "id": "NATIVE.AGE-OF-WONDERS-4-PC03",
+          "number": 3,
+          "variants": [
+            {
+              "text": "首都人口刚长，能并入草地或树林。图书馆还在等林场。你先拿哪块？",
+              "scene": "城市并省",
+              "question_type": "situational_action",
+              "source_ids": [
+                "AOW41669000_CITY"
+              ],
+              "modes": [],
+              "options": [
+                {
+                  "id": "A",
+                  "label": "拿树林做林场，先把图书馆的加速凑出来",
+                  "signal": "systems_builder"
+                },
+                {
+                  "id": "B",
+                  "label": "拿草地建农场，先顾下一次人口增长",
+                  "signal": "growth_keeper"
+                }
+              ],
+              "design_purpose": "区分产出、扩建加速和长期邻接布局。",
+              "interpretation_boundary": "按自己碰到过的单人战役或自定义界域作答；只读作这次玩法取舍。",
+              "id": "NATIVE.AGE-OF-WONDERS-4-PC03.V1"
+            },
+            {
+              "text": "你刚并入一块魔力节点，导魔渠和研究站都能建。你想要哪种产出？",
+              "scene": "城市并省",
+              "question_type": "situational_action",
+              "source_ids": [
+                "AOW41669000_CITY"
+              ],
+              "modes": [],
+              "options": [
+                {
+                  "id": "A",
+                  "label": "建研究站，让下一轮法术研究更快",
+                  "signal": "growth_keeper"
+                },
+                {
+                  "id": "B",
+                  "label": "建导魔渠，准备多维持几项法术",
+                  "signal": "build_alchemist"
+                }
+              ],
+              "design_purpose": "区分产出、扩建加速和长期邻接布局。",
+              "interpretation_boundary": "按自己碰到过的单人战役或自定义界域作答；只读作这次玩法取舍。",
+              "id": "NATIVE.AGE-OF-WONDERS-4-PC03.ALT1"
+            },
+            {
+              "text": "专属行省改良可以盖了。一边挨着能触发加成的采石场，一边保留原有产出更方便。建在哪？",
+              "scene": "城市并省",
+              "question_type": "situational_action",
+              "source_ids": [
+                "AOW41669000_CITY"
+              ],
+              "modes": [],
+              "options": [
+                {
+                  "id": "A",
+                  "label": "选靠采石场的地块，拿相邻加成",
+                  "signal": "build_alchemist"
+                },
+                {
+                  "id": "B",
+                  "label": "在另一块地改建，留住常用的产地",
+                  "signal": "systems_builder"
+                }
+              ],
+              "design_purpose": "区分产出、扩建加速和长期邻接布局。",
+              "interpretation_boundary": "按自己碰到过的单人战役或自定义界域作答；只读作这次玩法取舍。",
+              "id": "NATIVE.AGE-OF-WONDERS-4-PC03.ALT2"
+            }
+          ]
+        },
+        {
+          "id": "NATIVE.AGE-OF-WONDERS-4-PC04",
+          "number": 4,
+          "variants": [
+            {
+              "text": "你有一座建成的前哨，能扩工作营地，也够帝权把它升成城市。先做哪个？",
+              "scene": "前哨与通商",
+              "question_type": "situational_action",
+              "source_ids": [
+                "AOW41669000_SCOUT",
+                "AOW41669000_CITY"
+              ],
+              "modes": [],
+              "options": [
+                {
+                  "id": "A",
+                  "label": "先升一座城市，把这里发展成新的中心",
+                  "signal": "growth_keeper"
+                },
+                {
+                  "id": "B",
+                  "label": "先扩营地，把旁边那块资源并进来",
+                  "signal": "systems_builder"
+                }
+              ],
+              "design_purpose": "区分开新城、抓资源和理清贸易。",
+              "interpretation_boundary": "按自己碰到过的单人战役或自定义界域作答；只读作这次玩法取舍。",
+              "id": "NATIVE.AGE-OF-WONDERS-4-PC04.V1"
+            },
+            {
+              "text": "英雄路过两个能建前哨的位置。一处挨着资源，另一处更靠近你想走的地图边缘。选哪里？",
+              "scene": "前哨与通商",
+              "question_type": "situational_action",
+              "source_ids": [
+                "AOW41669000_SCOUT"
+              ],
+              "modes": [],
+              "options": [
+                {
+                  "id": "A",
+                  "label": "挑近资源的一处，给这座前哨定个用途",
+                  "signal": "systems_builder"
+                },
+                {
+                  "id": "B",
+                  "label": "挑靠地图边的一处，接下来从那里继续探",
+                  "signal": "wanderer"
+                }
+              ],
+              "design_purpose": "区分开新城、抓资源和理清贸易。",
+              "interpretation_boundary": "按自己碰到过的单人战役或自定义界域作答；只读作这次玩法取舍。",
+              "id": "NATIVE.AGE-OF-WONDERS-4-PC04.ALT1"
+            },
+            {
+              "text": "首都还剩一个贸易位，能连你的前哨，也能连已有往来的自由城市。你先连哪边？",
+              "scene": "前哨与通商",
+              "question_type": "situational_action",
+              "source_ids": [
+                "AOW41669000_TRADE",
+                "AOW41669000_STABLE",
+                "AOW41669000_SCOUT"
+              ],
+              "modes": [],
+              "options": [
+                {
+                  "id": "A",
+                  "label": "连自由城市，先打通这条对外通道",
+                  "signal": "growth_keeper"
+                },
+                {
+                  "id": "B",
+                  "label": "连自家前哨，把它周围的资源接回城",
+                  "signal": "systems_builder"
+                }
+              ],
+              "design_purpose": "区分开新城、抓资源和理清贸易。",
+              "interpretation_boundary": "按自己碰到过的单人战役或自定义界域作答；只读作这次玩法取舍。",
+              "id": "NATIVE.AGE-OF-WONDERS-4-PC04.ALT2"
+            }
+          ]
+        },
+        {
+          "id": "NATIVE.AGE-OF-WONDERS-4-PC05",
+          "number": 5,
+          "variants": [
+            {
+              "text": "新魔典弹出来，两本都能选。一本接得上你已有的附魔，另一本能开新系。你选哪本？",
+              "scene": "魔典与施法",
+              "question_type": "situational_action",
+              "source_ids": [
+                "AOW41669000_FACTION",
+                "AOW41669000_RESEARCH"
+              ],
+              "modes": [],
+              "options": [
+                {
+                  "id": "A",
+                  "label": "选同路魔典，把现有单位的搭配做深",
+                  "signal": "build_alchemist"
+                },
+                {
+                  "id": "B",
+                  "label": "开一条新系，试试另一套法术怎么用",
+                  "signal": "play_inventor"
+                }
+              ],
+              "design_purpose": "区分单位构筑、扩展研究和当前资源取舍。",
+              "interpretation_boundary": "按自己碰到过的单人战役或自定义界域作答；只读作这次玩法取舍。",
+              "id": "NATIVE.AGE-OF-WONDERS-4-PC05.V1"
+            },
+            {
+              "text": "战役地图上有一项附魔和一项召唤都能开始准备。这回合只能先开一项。挑哪种？",
+              "scene": "魔典与施法",
+              "question_type": "situational_action",
+              "source_ids": [
+                "AOW41669000_FACTION",
+                "AOW41669000_RESEARCH"
+              ],
+              "modes": [],
+              "options": [
+                {
+                  "id": "A",
+                  "label": "准备召唤，把需要的新单位叫出来",
+                  "signal": "quest_board"
+                },
+                {
+                  "id": "B",
+                  "label": "准备附魔，用在这批现有部队身上",
+                  "signal": "build_alchemist"
+                }
+              ],
+              "design_purpose": "区分单位构筑、扩展研究和当前资源取舍。",
+              "interpretation_boundary": "按自己碰到过的单人战役或自定义界域作答；只读作这次玩法取舍。",
+              "id": "NATIVE.AGE-OF-WONDERS-4-PC05.ALT1"
+            },
+            {
+              "text": "选下一本魔典时，有一本解锁你缺的专属改良，另一本有想用的新法术。先拿哪本？",
+              "scene": "魔典与施法",
+              "question_type": "situational_action",
+              "source_ids": [
+                "AOW41669000_CITY",
+                "AOW41669000_RESEARCH"
+              ],
+              "modes": [],
+              "options": [
+                {
+                  "id": "A",
+                  "label": "先拿有专属改良的，给城市留好位置",
+                  "signal": "systems_builder"
+                },
+                {
+                  "id": "B",
+                  "label": "先拿新法术，赶在下次开打前研究它",
+                  "signal": "play_inventor"
+                }
+              ],
+              "design_purpose": "区分单位构筑、扩展研究和当前资源取舍。",
+              "interpretation_boundary": "按自己碰到过的单人战役或自定义界域作答；只读作这次玩法取舍。",
+              "id": "NATIVE.AGE-OF-WONDERS-4-PC05.ALT2"
+            }
+          ]
+        },
+        {
+          "id": "NATIVE.AGE-OF-WONDERS-4-PC06",
+          "number": 6,
+          "variants": [
+            {
+              "text": "两座自由城市都愿意收低语石。你手里只有一颗，先给谁？",
+              "scene": "自由城市与统治者",
+              "question_type": "situational_action",
+              "source_ids": [
+                "AOW41669000_SCOUT"
+              ],
+              "modes": [],
+              "options": [
+                {
+                  "id": "A",
+                  "label": "给另一文化的城，想看看它日后会带来什么",
+                  "signal": "wanderer"
+                },
+                {
+                  "id": "B",
+                  "label": "给近处那座，先把自家旁边的合作做起来",
+                  "signal": "systems_builder"
+                }
+              ],
+              "design_purpose": "区分外交关注、资源收益和部队搭配。",
+              "interpretation_boundary": "按自己碰到过的单人战役或自定义界域作答；只读作这次玩法取舍。",
+              "id": "NATIVE.AGE-OF-WONDERS-4-PC06.V1"
+            },
+            {
+              "text": "领主集结可以招到附庸城的单位，也有清过奇观才出现的单位。钱够挑一个。选谁？",
+              "scene": "自由城市与统治者",
+              "question_type": "situational_action",
+              "source_ids": [
+                "AOW41669000_SCOUT",
+                "AOW41669000_WONDER"
+              ],
+              "modes": [],
+              "options": [
+                {
+                  "id": "A",
+                  "label": "补附庸城的兵，把原来的阵容凑齐",
+                  "signal": "build_alchemist"
+                },
+                {
+                  "id": "B",
+                  "label": "试奇观带来的单位，看看它怎么打",
+                  "signal": "play_inventor"
+                }
+              ],
+              "design_purpose": "区分外交关注、资源收益和部队搭配。",
+              "interpretation_boundary": "按自己碰到过的单人战役或自定义界域作答；只读作这次玩法取舍。",
+              "id": "NATIVE.AGE-OF-WONDERS-4-PC06.ALT1"
+            },
+            {
+              "text": "对面的统治者有两件你能处理的事：一项开放边界提议，一条领土争端。先点哪个？",
+              "scene": "自由城市与统治者",
+              "question_type": "situational_action",
+              "source_ids": [
+                "AOW41669000_DIPLO"
+              ],
+              "modes": [],
+              "options": [
+                {
+                  "id": "A",
+                  "label": "先点争端，看清是哪块地惹出的麻烦",
+                  "signal": "puzzle_breaker"
+                },
+                {
+                  "id": "B",
+                  "label": "先谈开放边界，让两边部队能通行",
+                  "signal": "growth_keeper"
+                }
+              ],
+              "design_purpose": "区分外交关注、资源收益和部队搭配。",
+              "interpretation_boundary": "按自己碰到过的单人战役或自定义界域作答；只读作这次玩法取舍。",
+              "id": "NATIVE.AGE-OF-WONDERS-4-PC06.ALT2"
+            }
+          ]
+        },
+        {
+          "id": "NATIVE.AGE-OF-WONDERS-4-PC07",
+          "number": 7,
+          "variants": [
+            {
+              "text": "一处资源点的守卫可以自动结算，也能手动打。你有点想试刚研究好的战斗法术。怎么打？",
+              "scene": "手动战棋",
+              "question_type": "situational_action",
+              "source_ids": [
+                "AOW41669000_SCOUT",
+                "AOW41669000_COMBAT",
+                "AOW41669000_FACTION"
+              ],
+              "modes": [],
+              "options": [
+                {
+                  "id": "A",
+                  "label": "手动进场，找机会试新法术",
+                  "signal": "play_inventor"
+                },
+                {
+                  "id": "B",
+                  "label": "自动结算，接着回大地图推进",
+                  "signal": "quest_board"
+                }
+              ],
+              "design_purpose": "区分手动尝试、保护熟悉队伍和省下操作时间。",
+              "interpretation_boundary": "按自己碰到过的单人战役或自定义界域作答；只读作这次玩法取舍。",
+              "id": "NATIVE.AGE-OF-WONDERS-4-PC07.V1"
+            },
+            {
+              "text": "你手动打开奇观战场，中间有开阔地，两侧也能走。第一回合想怎么排队？",
+              "scene": "手动战棋",
+              "question_type": "situational_action",
+              "source_ids": [
+                "AOW41669000_WONDER",
+                "AOW41669000_COMBAT"
+              ],
+              "modes": [],
+              "options": [
+                {
+                  "id": "A",
+                  "label": "分一队去侧面，看看会从哪边接战",
+                  "signal": "play_inventor"
+                },
+                {
+                  "id": "B",
+                  "label": "先让前排在中路站好",
+                  "signal": "systems_builder"
+                }
+              ],
+              "design_purpose": "区分手动尝试、保护熟悉队伍和省下操作时间。",
+              "interpretation_boundary": "按自己碰到过的单人战役或自定义界域作答；只读作这次玩法取舍。",
+              "id": "NATIVE.AGE-OF-WONDERS-4-PC07.ALT1"
+            },
+            {
+              "text": "一个低阶老兵和刚到队的新兵都能上阵，地图上他们每回合都能拿经验。这场你更愿让谁上？",
+              "scene": "手动战棋",
+              "question_type": "situational_action",
+              "source_ids": [
+                "AOW41669000_COMBAT"
+              ],
+              "modes": [],
+              "options": [
+                {
+                  "id": "A",
+                  "label": "留老兵上场，熟悉他的技能和位置",
+                  "signal": "cozy_resident"
+                },
+                {
+                  "id": "B",
+                  "label": "换新兵上场，看看不同单位怎么配",
+                  "signal": "build_alchemist"
+                }
+              ],
+              "design_purpose": "区分手动尝试、保护熟悉队伍和省下操作时间。",
+              "interpretation_boundary": "按自己碰到过的单人战役或自定义界域作答；只读作这次玩法取舍。",
+              "id": "NATIVE.AGE-OF-WONDERS-4-PC07.ALT2"
+            }
+          ]
+        },
+        {
+          "id": "NATIVE.AGE-OF-WONDERS-4-PC08",
+          "number": 8,
+          "variants": [
+            {
+              "text": "敌城还在扣城防。你能花资源加攻城工程，也能按原进度慢慢围。想怎么做？",
+              "scene": "攻城准备",
+              "question_type": "situational_action",
+              "source_ids": [
+                "AOW41669000_SIEGE"
+              ],
+              "modes": [],
+              "options": [
+                {
+                  "id": "A",
+                  "label": "继续等，把这笔资源留给别处",
+                  "signal": "systems_builder"
+                },
+                {
+                  "id": "B",
+                  "label": "加工程，早点打开攻城战",
+                  "signal": "quest_board"
+                }
+              ],
+              "design_purpose": "区分缩短进度、处置威胁和选择攻城手段。",
+              "interpretation_boundary": "按自己碰到过的单人战役或自定义界域作答；只读作这次玩法取舍。",
+              "id": "NATIVE.AGE-OF-WONDERS-4-PC08.V1"
+            },
+            {
+              "text": "攻城时屏幕上两项工程都能选。一项加快拆城防，一项能在进场时派上用场。先上哪项？",
+              "scene": "攻城准备",
+              "question_type": "situational_action",
+              "source_ids": [
+                "AOW41669000_SIEGE"
+              ],
+              "modes": [],
+              "options": [
+                {
+                  "id": "A",
+                  "label": "选拆城防更快的，早点推进战斗",
+                  "signal": "quest_board"
+                },
+                {
+                  "id": "B",
+                  "label": "选能改变战场的，照自己的打法准备",
+                  "signal": "build_alchemist"
+                }
+              ],
+              "design_purpose": "区分缩短进度、处置威胁和选择攻城手段。",
+              "interpretation_boundary": "按自己碰到过的单人战役或自定义界域作答；只读作这次玩法取舍。",
+              "id": "NATIVE.AGE-OF-WONDERS-4-PC08.ALT1"
+            },
+            {
+              "text": "手动攻城战已经开始。城墙有破口，远程和前排都还能走。先动哪队？",
+              "scene": "攻城准备",
+              "question_type": "situational_action",
+              "source_ids": [
+                "AOW41669000_SIEGE",
+                "AOW41669000_COMBAT"
+              ],
+              "modes": [],
+              "options": [
+                {
+                  "id": "A",
+                  "label": "先移远程，找一格更顺手的射击位",
+                  "signal": "play_inventor"
+                },
+                {
+                  "id": "B",
+                  "label": "先走前排，让它在破口占个位置",
+                  "signal": "systems_builder"
+                }
+              ],
+              "design_purpose": "区分缩短进度、处置威胁和选择攻城手段。",
+              "interpretation_boundary": "按自己碰到过的单人战役或自定义界域作答；只读作这次玩法取舍。",
+              "id": "NATIVE.AGE-OF-WONDERS-4-PC08.ALT2"
+            }
+          ]
+        },
+        {
+          "id": "NATIVE.AGE-OF-WONDERS-4-PC09",
+          "number": 9,
+          "variants": [
+            {
+              "text": "你打过一个入场先弹故事的奇观。结束后，哪一段最想记住？",
+              "scene": "古代奇观回顾",
+              "question_type": "experience_reflection",
+              "source_ids": [
+                "AOW41669000_WONDER",
+                "AOW41669000_EVENT"
+              ],
+              "modes": [],
+              "options": [
+                {
+                  "id": "A",
+                  "label": "进门时从文字里慢慢明白发生了什么",
+                  "signal": "story_keeper"
+                },
+                {
+                  "id": "B",
+                  "label": "走进手动战场才看到它里面是怎么布置的",
+                  "signal": "style_director"
+                }
+              ],
+              "design_purpose": "区分记住奇观故事、画面和进入领地后的变化。",
+              "interpretation_boundary": "按自己碰到过的单人战役或自定义界域作答；只读作这次玩法取舍。",
+              "id": "NATIVE.AGE-OF-WONDERS-4-PC09.V1"
+            },
+            {
+              "text": "你曾把清理过的古代奇观并入城里。哪一刻最有感觉？",
+              "scene": "古代奇观回顾",
+              "question_type": "experience_reflection",
+              "source_ids": [
+                "AOW41669000_WONDER",
+                "AOW41669000_CITY"
+              ],
+              "modes": [],
+              "options": [
+                {
+                  "id": "A",
+                  "label": "看到奇观带来的特殊产出或单位",
+                  "signal": "build_alchemist"
+                },
+                {
+                  "id": "B",
+                  "label": "地图上终于把那片地接进自己的城",
+                  "signal": "growth_keeper"
+                }
+              ],
+              "design_purpose": "区分记住奇观故事、画面和进入领地后的变化。",
+              "interpretation_boundary": "按自己碰到过的单人战役或自定义界域作答；只读作这次玩法取舍。",
+              "id": "NATIVE.AGE-OF-WONDERS-4-PC09.ALT1"
+            },
+            {
+              "text": "这局你参观过一处奇观，也在领主集结雇过它的单位。回想起来，更想再做哪件？",
+              "scene": "古代奇观回顾",
+              "question_type": "experience_reflection",
+              "source_ids": [
+                "AOW41669000_WONDER",
+                "AOW41669000_SCOUT"
+              ],
+              "modes": [],
+              "options": [
+                {
+                  "id": "A",
+                  "label": "回去看奇观那段自己的遭遇",
+                  "signal": "story_keeper"
+                },
+                {
+                  "id": "B",
+                  "label": "再招一次，把那种单位带进另一套阵容",
+                  "signal": "build_alchemist"
+                }
+              ],
+              "design_purpose": "区分记住奇观故事、画面和进入领地后的变化。",
+              "interpretation_boundary": "按自己碰到过的单人战役或自定义界域作答；只读作这次玩法取舍。",
+              "id": "NATIVE.AGE-OF-WONDERS-4-PC09.ALT2"
+            }
+          ]
+        },
+        {
+          "id": "NATIVE.AGE-OF-WONDERS-4-PC10",
+          "number": 10,
+          "variants": [
+            {
+              "text": "你用元素使打过伤害，也用仪式师给队友支援过。再招英雄时，最想重温哪种体验？",
+              "scene": "英雄与器物回顾",
+              "question_type": "experience_reflection",
+              "source_ids": [
+                "AOW41669000_HERO"
+              ],
+              "modes": [],
+              "options": [
+                {
+                  "id": "A",
+                  "label": "养仪式师，看自己的支援怎么帮整队站稳",
+                  "signal": "systems_builder"
+                },
+                {
+                  "id": "B",
+                  "label": "练元素使，换种法术试试打出来的效果",
+                  "signal": "feedback_engine"
+                }
+              ],
+              "design_purpose": "区分职业手感、装备成长和记住自己的英雄。",
+              "interpretation_boundary": "按自己碰到过的单人战役或自定义界域作答；只读作这次玩法取舍。",
+              "id": "NATIVE.AGE-OF-WONDERS-4-PC10.V1"
+            },
+            {
+              "text": "你用过物品熔炉，也拿到过战利品。回到英雄装备页，最想先看哪一件？",
+              "scene": "英雄与器物回顾",
+              "question_type": "experience_reflection",
+              "source_ids": [
+                "AOW41669000_FORGE",
+                "AOW41669000_SCOUT"
+              ],
+              "modes": [],
+              "options": [
+                {
+                  "id": "A",
+                  "label": "自己挑过配方、专门为英雄做的那件",
+                  "signal": "build_alchemist"
+                },
+                {
+                  "id": "B",
+                  "label": "让你记得在哪场遭遇拿到的那件",
+                  "signal": "story_keeper"
+                }
+              ],
+              "design_purpose": "区分职业手感、装备成长和记住自己的英雄。",
+              "interpretation_boundary": "按自己碰到过的单人战役或自定义界域作答；只读作这次玩法取舍。",
+              "id": "NATIVE.AGE-OF-WONDERS-4-PC10.ALT1"
+            },
+            {
+              "text": "这局最早的英雄已经换过几件装备，也点出了新能力。哪一件事最让你想在下局再养一遍？",
+              "scene": "英雄与器物回顾",
+              "question_type": "experience_reflection",
+              "source_ids": [
+                "AOW41669000_HERO",
+                "AOW41669000_FORGE"
+              ],
+              "modes": [],
+              "options": [
+                {
+                  "id": "A",
+                  "label": "把新能力和装备合起来，凑出新用法",
+                  "signal": "build_alchemist"
+                },
+                {
+                  "id": "B",
+                  "label": "看那位老面孔一路留下自己的成长路线",
+                  "signal": "growth_keeper"
+                }
+              ],
+              "design_purpose": "区分职业手感、装备成长和记住自己的英雄。",
+              "interpretation_boundary": "按自己碰到过的单人战役或自定义界域作答；只读作这次玩法取舍。",
+              "id": "NATIVE.AGE-OF-WONDERS-4-PC10.ALT2"
+            }
+          ]
+        },
+        {
+          "id": "NATIVE.AGE-OF-WONDERS-4-PC11",
+          "number": 11,
+          "variants": [
+            {
+              "text": "你通关过故事界域，也开过自定义界域。如果再开档，你想先重温哪一类？",
+              "scene": "界域与万神殿回顾",
+              "question_type": "experience_reflection",
+              "source_ids": [
+                "AOW41669000_REALM",
+                "AOW41669000_EVENT"
+              ],
+              "modes": [],
+              "options": [
+                {
+                  "id": "A",
+                  "label": "回故事界域，再经历一次那段叙事",
+                  "signal": "story_keeper"
+                },
+                {
+                  "id": "B",
+                  "label": "再配一套界域特质，试不同规则的地图",
+                  "signal": "play_inventor"
+                }
+              ],
+              "design_purpose": "区分剧情回访、界域改造和定制奖励。",
+              "interpretation_boundary": "按自己碰到过的单人战役或自定义界域作答；只读作这次玩法取舍。",
+              "id": "NATIVE.AGE-OF-WONDERS-4-PC11.V1"
+            },
+            {
+              "text": "一局打完，统治者可以飞升，万神殿也有新点数。你最想回看哪边？",
+              "scene": "界域与万神殿回顾",
+              "question_type": "experience_reflection",
+              "source_ids": [
+                "AOW41669000_REALM"
+              ],
+              "modes": [],
+              "options": [
+                {
+                  "id": "A",
+                  "label": "翻翻点数奖励，挑一件下局想用的装扮",
+                  "signal": "style_director"
+                },
+                {
+                  "id": "B",
+                  "label": "看看这一任飞升者，记住他把这局带到了哪",
+                  "signal": "role_player"
+                }
+              ],
+              "design_purpose": "区分剧情回访、界域改造和定制奖励。",
+              "interpretation_boundary": "按自己碰到过的单人战役或自定义界域作答；只读作这次玩法取舍。",
+              "id": "NATIVE.AGE-OF-WONDERS-4-PC11.ALT1"
+            },
+            {
+              "text": "你开过自由城市变少的界域，也玩过常规地图。哪段差别更值得再试一遍？",
+              "scene": "界域与万神殿回顾",
+              "question_type": "experience_reflection",
+              "source_ids": [
+                "AOW41669000_REALM",
+                "AOW41669000_SCOUT"
+              ],
+              "modes": [],
+              "options": [
+                {
+                  "id": "A",
+                  "label": "看看少了城市后，自己会从哪边重新开地",
+                  "signal": "play_inventor"
+                },
+                {
+                  "id": "B",
+                  "label": "回常规地图，想再走一遍早期找邻居的过程",
+                  "signal": "wanderer"
+                }
+              ],
+              "design_purpose": "区分剧情回访、界域改造和定制奖励。",
+              "interpretation_boundary": "按自己碰到过的单人战役或自定义界域作答；只读作这次玩法取舍。",
+              "id": "NATIVE.AGE-OF-WONDERS-4-PC11.ALT2"
+            }
+          ]
+        },
+        {
+          "id": "NATIVE.AGE-OF-WONDERS-4-PC12",
+          "number": 12,
+          "variants": [
+            {
+              "text": "你走过魔法胜利路线。回想那局，最过瘾的是哪一步？",
+              "scene": "结局与地图回顾",
+              "question_type": "experience_reflection",
+              "source_ids": [
+                "AOW41669000_RESEARCH",
+                "AOW41669000_WONDER"
+              ],
+              "modes": [],
+              "options": [
+                {
+                  "id": "A",
+                  "label": "升到顶级魔典后，用上之前积累的研究和法力",
+                  "signal": "growth_keeper"
+                },
+                {
+                  "id": "B",
+                  "label": "把最后缺的金色奇观并进城、绑定起来",
+                  "signal": "quest_board"
+                }
+              ],
+              "design_purpose": "区分完成进度、地图布局和个人叙事。",
+              "interpretation_boundary": "按自己碰到过的单人战役或自定义界域作答；只读作这次玩法取舍。",
+              "id": "NATIVE.AGE-OF-WONDERS-4-PC12.V1"
+            },
+            {
+              "text": "你已经成功撑过亲和时代法术的倒计时。当时最牵挂的是哪一处？",
+              "scene": "结局与地图回顾",
+              "question_type": "experience_reflection",
+              "source_ids": [
+                "AOW41669000_RESEARCH",
+                "AOW41669000_WONDER"
+              ],
+              "modes": [],
+              "options": [
+                {
+                  "id": "A",
+                  "label": "正在被觊觎的奇观，想看自己的守备能不能稳住",
+                  "signal": "feedback_engine"
+                },
+                {
+                  "id": "B",
+                  "label": "界域全图，想看看最初几座城怎么通到了这些奇观",
+                  "signal": "systems_builder"
+                }
+              ],
+              "design_purpose": "区分完成进度、地图布局和个人叙事。",
+              "interpretation_boundary": "按自己碰到过的单人战役或自定义界域作答；只读作这次玩法取舍。",
+              "id": "NATIVE.AGE-OF-WONDERS-4-PC12.ALT1"
+            },
+            {
+              "text": "这局有个叙事事件因为你的派系多了一项选择，你后来也实现了自己订的扩张目标。会先讲哪一段？",
+              "scene": "结局与地图回顾",
+              "question_type": "experience_reflection",
+              "source_ids": [
+                "AOW41669000_EVENT",
+                "AOW41669000_REALM",
+                "AOW41669000_CITY"
+              ],
+              "modes": [],
+              "options": [
+                {
+                  "id": "A",
+                  "label": "讲怎么把几个原本分开的城连成一片",
+                  "signal": "systems_builder"
+                },
+                {
+                  "id": "B",
+                  "label": "讲事件怎么认出了自己创的派系",
+                  "signal": "role_player"
+                }
+              ],
+              "design_purpose": "区分完成进度、地图布局和个人叙事。",
+              "interpretation_boundary": "按自己碰到过的单人战役或自定义界域作答；只读作这次玩法取舍。",
+              "id": "NATIVE.AGE-OF-WONDERS-4-PC12.ALT2"
+            }
+          ]
+        }
+      ],
+      "version": "0.5.0+4a590954ad55"
+    },
+    {
+      "id": "reanimalpc251",
+      "title": "生灵重塑",
+      "game_ids": [
+        "steam-2129530"
+      ],
+      "scope": "Windows 本体：同一故事可单人或双人，包含徒步、船行与环境谜题",
+      "author_review": "source_checked_and_editorially_revised",
+      "player_trial": "not_performed",
+      "status": "released_exploratory",
+      "editorial_notes": [
+        "单人游戏同伴与双人都可回答协作过关题。遇到专问真人朋友或未到章节的情境，可替换。",
+        "核对的是 Steam 本体的关卡，面具仅问本人收集过的道具。"
+      ],
+      "modes": [
+        {
+          "id": "default",
+          "label": "Windows 本体：同一故事可单人或双人，包含徒步、船行与环境谜题",
+          "initial_variants": {}
+        }
+      ],
+      "slots": [
+        {
+          "id": "REANIMALPC25101",
+          "number": 1,
+          "variants": [
+            {
+              "scene": "黑海上的红灯",
+              "text": "开场只有哥哥和小船。黑海上冒出第一盏红灯。你会立刻驶过去，还是先转一下船头？",
+              "source_ids": [
+                "REAN251_HANDS",
+                "REAN251_WORLD"
+              ],
+              "modes": [],
+              "question_type": "situational_action",
+              "options": [
+                {
+                  "id": "A",
+                  "label": "对准红灯直接过去，看它指向什么",
+                  "signal": "stated_objective_progress"
+                },
+                {
+                  "id": "B",
+                  "label": "先转一圈，看近处还有没有亮光",
+                  "signal": "wanderer"
+                }
+              ],
+              "design_purpose": "比较顺着画面指引走、临时停留和查看周围空间。",
+              "interpretation_boundary": "按本人在游戏中已有的进度和亲自体验选择。兄妹二人互助不代表需要真人队友。",
+              "id": "REANIMALPC25101.V1"
+            },
+            {
+              "scene": "雾里开到旅馆前",
+              "text": "洪水淹了城镇。船前面是旅馆，右边还有一道能进去的水路。你先往哪边？",
+              "source_ids": [
+                "REAN251_ROUTE",
+                "REAN251_WORLD"
+              ],
+              "modes": [],
+              "question_type": "situational_action",
+              "options": [
+                {
+                  "id": "A",
+                  "label": "拐进右边，看水路后头通到哪里",
+                  "signal": "wanderer"
+                },
+                {
+                  "id": "B",
+                  "label": "往旅馆去，先接上眼前路线",
+                  "signal": "stated_objective_progress"
+                }
+              ],
+              "design_purpose": "比较顺着画面指引走、临时停留和查看周围空间。",
+              "interpretation_boundary": "按本人在游戏中已有的进度和亲自体验选择。兄妹二人互助不代表需要真人队友。",
+              "id": "REANIMALPC25101.ALT1"
+            },
+            {
+              "scene": "要在积水镇靠岸吗",
+              "text": "船开到积水镇的沙滩前。你可以停船进镇，也还能沿水面走。你会先做什么？",
+              "source_ids": [
+                "REAN251_ROUTE",
+                "REAN251_RECORD"
+              ],
+              "modes": [],
+              "question_type": "situational_action",
+              "options": [
+                {
+                  "id": "A",
+                  "label": "停船上岸，看看镇里发生了什么",
+                  "signal": "story_keeper"
+                },
+                {
+                  "id": "B",
+                  "label": "先沿着岸边开一小段，留意被水淹住的东西",
+                  "signal": "wanderer"
+                }
+              ],
+              "design_purpose": "比较顺着画面指引走、临时停留和查看周围空间。",
+              "interpretation_boundary": "按本人在游戏中已有的进度和亲自体验选择。兄妹二人互助不代表需要真人队友。",
+              "id": "REANIMALPC25101.ALT2"
+            }
+          ]
+        },
+        {
+          "id": "REANIMALPC25102",
+          "number": 2,
+          "variants": [
+            {
+              "scene": "大管子后的柜子",
+              "text": "过了那根大管子，你进了一排储物柜的房间。有个柜门能开，前面的路也能走。你先选哪处？",
+              "source_ids": [
+                "REAN251_ROUTE",
+                "REAN251_MASK"
+              ],
+              "modes": [],
+              "question_type": "situational_action",
+              "options": [
+                {
+                  "id": "A",
+                  "label": "先走前面，接着找失踪的朋友",
+                  "signal": "stated_objective_progress"
+                },
+                {
+                  "id": "B",
+                  "label": "开柜门，看看里面是不是通向别处",
+                  "signal": "wanderer"
+                }
+              ],
+              "design_purpose": "区分主线推进、收藏补全和探索可疑空间的优先次序。",
+              "interpretation_boundary": "按本人在游戏中已有的进度和亲自体验选择。兄妹二人互助不代表需要真人队友。",
+              "id": "REANIMALPC25102.V1"
+            },
+            {
+              "scene": "人偶房柜台后的小洞",
+              "text": "卷帘门后是人偶房。你发现柜台后有个能挤进去的洞。你会怎么走？",
+              "source_ids": [
+                "REAN251_ROUTE",
+                "REAN251_RECORD"
+              ],
+              "modes": [],
+              "question_type": "situational_action",
+              "options": [
+                {
+                  "id": "A",
+                  "label": "钻进去，看看是不是还有漏掉的面具",
+                  "signal": "collector"
+                },
+                {
+                  "id": "B",
+                  "label": "先沿外面的路走，把注意力放在前方",
+                  "signal": "stated_objective_progress"
+                }
+              ],
+              "design_purpose": "区分主线推进、收藏补全和探索可疑空间的优先次序。",
+              "interpretation_boundary": "按本人在游戏中已有的进度和亲自体验选择。兄妹二人互助不代表需要真人队友。",
+              "id": "REANIMALPC25102.ALT1"
+            },
+            {
+              "scene": "第一架梯子走过之后",
+              "text": "爬上厂区的梯子后，路边还有没走过的外侧平台。你先查平台还是继续找人？",
+              "source_ids": [
+                "REAN251_MASK",
+                "REAN251_INTRO"
+              ],
+              "modes": [],
+              "question_type": "situational_action",
+              "options": [
+                {
+                  "id": "A",
+                  "label": "沿眼前的路继续找人",
+                  "signal": "stated_objective_progress"
+                },
+                {
+                  "id": "B",
+                  "label": "沿平台走到底，想看看墙边还藏了什么",
+                  "signal": "wanderer"
+                }
+              ],
+              "design_purpose": "区分主线推进、收藏补全和探索可疑空间的优先次序。",
+              "interpretation_boundary": "按本人在游戏中已有的进度和亲自体验选择。兄妹二人互助不代表需要真人队友。",
+              "id": "REANIMALPC25102.ALT2"
+            }
+          ]
+        },
+        {
+          "id": "REANIMALPC25103",
+          "number": 3,
+          "variants": [
+            {
+              "scene": "开关房里的椅子",
+              "text": "大管子的电源开关在小屋里，电脑旁还有把能坐的椅子。你进门先做什么？",
+              "source_ids": [
+                "REAN251_ROUTE",
+                "REAN251_ACH"
+              ],
+              "modes": [],
+              "question_type": "situational_action",
+              "options": [
+                {
+                  "id": "A",
+                  "label": "先按开关，把过大管子的路接上",
+                  "signal": "stated_objective_progress"
+                },
+                {
+                  "id": "B",
+                  "label": "先坐一下，留意小屋和管道的动静",
+                  "signal": "cozy_resident"
+                }
+              ],
+              "design_purpose": "区分停留感受、追求可选收集和推进主线。",
+              "interpretation_boundary": "按本人在游戏中已有的进度和亲自体验选择。兄妹二人互助不代表需要真人队友。",
+              "id": "REANIMALPC25103.V1"
+            },
+            {
+              "scene": "游乐场的沙发与海报",
+              "text": "从影院出来后，你看到游乐场中央的沙发，滑梯后围栏上也有张海报。先去哪？",
+              "source_ids": [
+                "REAN251_ROUTE",
+                "REAN251_RECORD"
+              ],
+              "modes": [],
+              "question_type": "situational_action",
+              "options": [
+                {
+                  "id": "A",
+                  "label": "绕到滑梯后，先把海报收下来",
+                  "signal": "collector"
+                },
+                {
+                  "id": "B",
+                  "label": "到沙发坐一下，看看空荡荡的游乐场",
+                  "signal": "cozy_resident"
+                }
+              ],
+              "design_purpose": "区分停留感受、追求可选收集和推进主线。",
+              "interpretation_boundary": "按本人在游戏中已有的进度和亲自体验选择。兄妹二人互助不代表需要真人队友。",
+              "id": "REANIMALPC25103.ALT1"
+            },
+            {
+              "scene": "车站没坐下之前",
+              "text": "站台到了。先坐长椅就能接着等车，旁边柱子还有张没收的海报。你会先做什么？",
+              "source_ids": [
+                "REAN251_ROUTE",
+                "REAN251_RECORD"
+              ],
+              "modes": [],
+              "question_type": "situational_action",
+              "options": [
+                {
+                  "id": "A",
+                  "label": "去柱子那儿把海报收完再回来",
+                  "signal": "collector"
+                },
+                {
+                  "id": "B",
+                  "label": "先到长椅坐下，看看兄妹接下来去哪",
+                  "signal": "story_keeper"
+                }
+              ],
+              "design_purpose": "区分停留感受、追求可选收集和推进主线。",
+              "interpretation_boundary": "按本人在游戏中已有的进度和亲自体验选择。兄妹二人互助不代表需要真人队友。",
+              "id": "REANIMALPC25103.ALT2"
+            }
+          ]
+        },
+        {
+          "id": "REANIMALPC25104",
+          "number": 4,
+          "variants": [
+            {
+              "scene": "轨道车缺零件",
+              "text": "手摇轨道车还缺轮子，周围也没搜过。你先看车身，还是先去找轮子？",
+              "source_ids": [
+                "REAN251_HANDS"
+              ],
+              "modes": [],
+              "question_type": "situational_action",
+              "options": [
+                {
+                  "id": "A",
+                  "label": "先看车身缺在哪，再认要找的轮子",
+                  "signal": "device_status_review"
+                },
+                {
+                  "id": "B",
+                  "label": "沿轨道边找能装回去的轮子",
+                  "signal": "stated_objective_progress"
+                }
+              ],
+              "design_purpose": "比较先找现成线索、观察环境和以具体操作检验想法。",
+              "interpretation_boundary": "按本人在游戏中已有的进度和亲自体验选择。兄妹二人互助不代表需要真人队友。",
+              "id": "REANIMALPC25104.V1"
+            },
+            {
+              "scene": "空地上孤零零的锯",
+              "text": "树林里有个被截过的树干，上面还留着一把锯。你先看锯，还是先看前面的树？",
+              "source_ids": [
+                "REAN251_HANDS"
+              ],
+              "modes": [],
+              "question_type": "situational_action",
+              "options": [
+                {
+                  "id": "A",
+                  "label": "先查看锯，试试能不能和它互动",
+                  "signal": "puzzle_breaker"
+                },
+                {
+                  "id": "B",
+                  "label": "先看前面挡路的东西，再回来找工具",
+                  "signal": "navigation_information_review"
+                }
+              ],
+              "design_purpose": "比较先找现成线索、观察环境和以具体操作检验想法。",
+              "interpretation_boundary": "按本人在游戏中已有的进度和亲自体验选择。兄妹二人互助不代表需要真人队友。",
+              "id": "REANIMALPC25104.ALT1"
+            },
+            {
+              "scene": "轨道车院子里的门",
+              "text": "院子里停着轨道车。有扇门上方亮着灯，另一扇在暗处。两边都走得到，你先看哪扇？",
+              "source_ids": [
+                "REAN251_ROUTE"
+              ],
+              "modes": [],
+              "question_type": "situational_action",
+              "options": [
+                {
+                  "id": "A",
+                  "label": "先看看暗处那扇门，看有没被漏掉的地方",
+                  "signal": "wanderer"
+                },
+                {
+                  "id": "B",
+                  "label": "去亮灯那扇门，顺着场景给的线索找路",
+                  "signal": "game_reference_first"
+                }
+              ],
+              "design_purpose": "比较先找现成线索、观察环境和以具体操作检验想法。",
+              "interpretation_boundary": "按本人在游戏中已有的进度和亲自体验选择。兄妹二人互助不代表需要真人队友。",
+              "id": "REANIMALPC25104.ALT2"
+            }
+          ]
+        },
+        {
+          "id": "REANIMALPC25105",
+          "number": 5,
+          "variants": [
+            {
+              "scene": "高台前等同伴",
+              "text": "厂区前面有一道靠一个人爬不上去的墙，同伴就在身边。你会先做什么？",
+              "source_ids": [
+                "REAN251_HANDS",
+                "REAN251_PCPLAY",
+                "REAN251_MASK"
+              ],
+              "modes": [],
+              "question_type": "situational_action",
+              "options": [
+                {
+                  "id": "A",
+                  "label": "过去请同伴托一下，先上高处看看",
+                  "signal": "stated_objective_progress"
+                },
+                {
+                  "id": "B",
+                  "label": "先看墙上哪处能落脚，再一起上去",
+                  "signal": "navigation_information_review"
+                }
+              ],
+              "design_purpose": "区分立即投入联动、为配合确认节奏和先弄清机关反馈。",
+              "interpretation_boundary": "按本人在游戏中已有的进度和亲自体验选择。兄妹二人互助不代表需要真人队友。",
+              "id": "REANIMALPC25105.V1"
+            },
+            {
+              "scene": "滚筒和短暂停转",
+              "text": "大滚筒转得太快，同伴能暂时让它停下。在开关旁，你怎么准备过去？",
+              "source_ids": [
+                "REAN251_HANDS",
+                "REAN251_PCPLAY"
+              ],
+              "modes": [],
+              "question_type": "situational_action",
+              "options": [
+                {
+                  "id": "A",
+                  "label": "先请同伴按开关，亲自试一次停转时机",
+                  "signal": "practice_seeker"
+                },
+                {
+                  "id": "B",
+                  "label": "先看它停多久，再找迈过去的时机",
+                  "signal": "feedback_engine"
+                }
+              ],
+              "design_purpose": "区分立即投入联动、为配合确认节奏和先弄清机关反馈。",
+              "interpretation_boundary": "按本人在游戏中已有的进度和亲自体验选择。兄妹二人互助不代表需要真人队友。",
+              "id": "REANIMALPC25105.ALT1"
+            },
+            {
+              "scene": "拴在一起走断路",
+              "text": "断路边，两人被绳子拴在一起。你会先看落脚点，还是先看同伴离你多远？",
+              "source_ids": [
+                "REAN251_ROUTE"
+              ],
+              "modes": [],
+              "question_type": "situational_action",
+              "options": [
+                {
+                  "id": "A",
+                  "label": "先找离两个人都近的落脚点",
+                  "signal": "navigation_information_review"
+                },
+                {
+                  "id": "B",
+                  "label": "先挨近同伴，再照彼此靠得到的节奏走",
+                  "signal": "stated_objective_progress"
+                }
+              ],
+              "design_purpose": "区分立即投入联动、为配合确认节奏和先弄清机关反馈。",
+              "interpretation_boundary": "按本人在游戏中已有的进度和亲自体验选择。兄妹二人互助不代表需要真人队友。",
+              "id": "REANIMALPC25105.ALT2"
+            }
+          ]
+        },
+        {
+          "id": "REANIMALPC25106",
+          "number": 6,
+          "variants": [
+            {
+              "scene": "过桥后轨道分岔",
+              "text": "坐轨道车过桥后，右手还有一条能步行过去的旧轨。你是留在车上，还是下去看看？",
+              "source_ids": [
+                "REAN251_ROUTE",
+                "REAN251_RECORD"
+              ],
+              "modes": [],
+              "question_type": "situational_action",
+              "options": [
+                {
+                  "id": "A",
+                  "label": "留在车上，先沿现在的轨道往前",
+                  "signal": "stated_objective_progress"
+                },
+                {
+                  "id": "B",
+                  "label": "下车沿旧轨走一段，看看废车后面",
+                  "signal": "wanderer"
+                }
+              ],
+              "design_purpose": "比较支路探索、可选发现和到达已知目的地的优先次序。",
+              "interpretation_boundary": "按本人在游戏中已有的进度和亲自体验选择。兄妹二人互助不代表需要真人队友。",
+              "id": "REANIMALPC25106.V1"
+            },
+            {
+              "scene": "隧道边的墙缝",
+              "text": "你下轨道车走进隧道，发现墙上有道能挤进去的缝。车还在原来的地方。你先做什么？",
+              "source_ids": [
+                "REAN251_ROUTE",
+                "REAN251_RECORD"
+              ],
+              "modes": [],
+              "question_type": "situational_action",
+              "options": [
+                {
+                  "id": "A",
+                  "label": "从墙缝挤过去，看看是不是藏了东西",
+                  "signal": "wanderer"
+                },
+                {
+                  "id": "B",
+                  "label": "先回到轨道车上，接着找失踪的朋友",
+                  "signal": "stated_objective_progress"
+                }
+              ],
+              "design_purpose": "比较支路探索、可选发现和到达已知目的地的优先次序。",
+              "interpretation_boundary": "按本人在游戏中已有的进度和亲自体验选择。兄妹二人互助不代表需要真人队友。",
+              "id": "REANIMALPC25106.ALT1"
+            },
+            {
+              "scene": "沉船旁的沙滩",
+              "text": "你开船经过一艘大沉船。旁边有能靠岸的小沙滩，水路也还能走。现在先去哪里？",
+              "source_ids": [
+                "REAN251_ROUTE",
+                "REAN251_WORLD"
+              ],
+              "modes": [],
+              "question_type": "situational_action",
+              "options": [
+                {
+                  "id": "A",
+                  "label": "先开船往前，等想查的地方再上岸",
+                  "signal": "stated_objective_progress"
+                },
+                {
+                  "id": "B",
+                  "label": "靠岸，想从近处看看沉船里面",
+                  "signal": "wanderer"
+                }
+              ],
+              "design_purpose": "比较支路探索、可选发现和到达已知目的地的优先次序。",
+              "interpretation_boundary": "按本人在游戏中已有的进度和亲自体验选择。兄妹二人互助不代表需要真人队友。",
+              "id": "REANIMALPC25106.ALT2"
+            }
+          ]
+        },
+        {
+          "id": "REANIMALPC25107",
+          "number": 7,
+          "variants": [
+            {
+              "scene": "冰淇淋车的铃声",
+              "text": "场景外传来冰淇淋车的铃声，你还没看见车。脚下暂时安全。你会先做什么？",
+              "source_ids": [
+                "REAN251_HANDS"
+              ],
+              "modes": [],
+              "question_type": "situational_action",
+              "options": [
+                {
+                  "id": "A",
+                  "label": "在原地听清声音从哪边来",
+                  "signal": "navigation_information_review"
+                },
+                {
+                  "id": "B",
+                  "label": "继续往前，想看看这声音会引出什么",
+                  "signal": "story_keeper"
+                }
+              ],
+              "design_purpose": "区分留意声源、按画面提示推进与适时等待。",
+              "interpretation_boundary": "按本人在游戏中已有的进度和亲自体验选择。兄妹二人互助不代表需要真人队友。",
+              "id": "REANIMALPC25107.V1"
+            },
+            {
+              "scene": "进了放映厅",
+              "text": "放映厅闪了一下，过道能走。银幕附近还有声响。进门后你会怎么走？",
+              "source_ids": [
+                "REAN251_HANDS"
+              ],
+              "modes": [],
+              "question_type": "situational_action",
+              "options": [
+                {
+                  "id": "A",
+                  "label": "沿看得清的过道往下走",
+                  "signal": "navigation_information_review"
+                },
+                {
+                  "id": "B",
+                  "label": "先慢下来听，看看声音和画面是否对得上",
+                  "signal": "feedback_engine"
+                }
+              ],
+              "design_purpose": "区分留意声源、按画面提示推进与适时等待。",
+              "interpretation_boundary": "按本人在游戏中已有的进度和亲自体验选择。兄妹二人互助不代表需要真人队友。",
+              "id": "REANIMALPC25107.ALT1"
+            },
+            {
+              "scene": "厂房拐角的追逐",
+              "text": "厂房里刚有东西从镜头外经过。拐角还看不清，退到原来的房间也来得及。你怎么选？",
+              "source_ids": [
+                "REAN251_INTRO",
+                "REAN251_HANDS"
+              ],
+              "modes": [],
+              "question_type": "situational_action",
+              "options": [
+                {
+                  "id": "A",
+                  "label": "在拐角等一拍，等前面有动静再决定",
+                  "signal": "navigation_information_review"
+                },
+                {
+                  "id": "B",
+                  "label": "先退回已走过的房间，把画面看清",
+                  "signal": "survival_status_review"
+                }
+              ],
+              "design_purpose": "区分留意声源、按画面提示推进与适时等待。",
+              "interpretation_boundary": "按本人在游戏中已有的进度和亲自体验选择。兄妹二人互助不代表需要真人队友。",
+              "id": "REANIMALPC25107.ALT2"
+            }
+          ]
+        },
+        {
+          "id": "REANIMALPC25108",
+          "number": 8,
+          "variants": [
+            {
+              "scene": "暂停菜单新添面具",
+              "text": "你找到新面具，暂停菜单里已经能换。接着走之前，你会怎么戴？",
+              "source_ids": [
+                "REAN251_MASK",
+                "REAN251_ACH"
+              ],
+              "modes": [],
+              "question_type": "situational_action",
+              "options": [
+                {
+                  "id": "A",
+                  "label": "保留熟悉的面具，接着走兄妹这段剧情",
+                  "signal": "role_player"
+                },
+                {
+                  "id": "B",
+                  "label": "换上看一看，想像它在下一段里的样子",
+                  "signal": "style_director"
+                }
+              ],
+              "design_purpose": "比较外观表达、试一项现场互动和直接推进。",
+              "interpretation_boundary": "按本人在游戏中已有的进度和亲自体验选择。兄妹二人互助不代表需要真人队友。",
+              "id": "REANIMALPC25108.V1"
+            },
+            {
+              "scene": "影院铁链门旁的海报",
+              "text": "进了影院，你拿着能开铁链门的剪钳。旁边架上还有张海报。你先做什么？",
+              "source_ids": [
+                "REAN251_ROUTE",
+                "REAN251_RECORD"
+              ],
+              "modes": [],
+              "question_type": "situational_action",
+              "options": [
+                {
+                  "id": "A",
+                  "label": "先放下剪钳，去把海报取下来",
+                  "signal": "collector"
+                },
+                {
+                  "id": "B",
+                  "label": "带着剪钳先把铁链门打开",
+                  "signal": "stated_objective_progress"
+                }
+              ],
+              "design_purpose": "比较外观表达、试一项现场互动和直接推进。",
+              "interpretation_boundary": "按本人在游戏中已有的进度和亲自体验选择。兄妹二人互助不代表需要真人队友。",
+              "id": "REANIMALPC25108.ALT1"
+            },
+            {
+              "scene": "楼梯边的小钢琴",
+              "text": "离开追逐后，你走到楼梯边，旁边有架能弹的小钢琴。你先做什么？",
+              "source_ids": [
+                "REAN251_ROUTE"
+              ],
+              "modes": [],
+              "question_type": "situational_action",
+              "options": [
+                {
+                  "id": "A",
+                  "label": "直接上楼，先看看前面的出口",
+                  "signal": "stated_objective_progress"
+                },
+                {
+                  "id": "B",
+                  "label": "去弹一下，听听地下这段会是什么响动",
+                  "signal": "feedback_engine"
+                }
+              ],
+              "design_purpose": "比较外观表达、试一项现场互动和直接推进。",
+              "interpretation_boundary": "按本人在游戏中已有的进度和亲自体验选择。兄妹二人互助不代表需要真人队友。",
+              "id": "REANIMALPC25108.ALT2"
+            }
+          ]
+        },
+        {
+          "id": "REANIMALPC25109",
+          "number": 9,
+          "variants": [
+            {
+              "scene": "兄妹第一次同框",
+              "text": "回想哥哥把妹妹拉上船的开场。你那时更留意画面里的哪一处？",
+              "source_ids": [
+                "REAN251_HANDS",
+                "REAN251_WORLD"
+              ],
+              "modes": [],
+              "question_type": "experience_reflection",
+              "options": [
+                {
+                  "id": "A",
+                  "label": "海面上那点红光是怎么把目光引过去的",
+                  "signal": "style_director"
+                },
+                {
+                  "id": "B",
+                  "label": "妹妹上船后的反应和哥哥接下来的动作",
+                  "signal": "story_keeper"
+                }
+              ],
+              "design_purpose": "辨别记住空间布局、音画表现与角色关系的投入。",
+              "interpretation_boundary": "按本人在游戏中已有的进度和亲自体验选择。兄妹二人互助不代表需要真人队友。",
+              "id": "REANIMALPC25109.V1"
+            },
+            {
+              "scene": "厂房架子和高差",
+              "text": "回想第一次进大厂房，你曾为什么特意慢下来？",
+              "source_ids": [
+                "REAN251_INTRO",
+                "REAN251_HANDS"
+              ],
+              "modes": [],
+              "question_type": "experience_reflection",
+              "options": [
+                {
+                  "id": "A",
+                  "label": "想认清脚下和上层平台哪边能过去",
+                  "signal": "navigation_information_review"
+                },
+                {
+                  "id": "B",
+                  "label": "想看清巨大设备和两个孩子放在一起的画面",
+                  "signal": "style_director"
+                }
+              ],
+              "design_purpose": "辨别记住空间布局、音画表现与角色关系的投入。",
+              "interpretation_boundary": "按本人在游戏中已有的进度和亲自体验选择。兄妹二人互助不代表需要真人队友。",
+              "id": "REANIMALPC25109.ALT1"
+            },
+            {
+              "scene": "电影院里黑下来的那一刻",
+              "text": "回想你走进放映厅那次，什么细节让你暂时没往出口走？",
+              "source_ids": [
+                "REAN251_HANDS"
+              ],
+              "modes": [],
+              "question_type": "experience_reflection",
+              "options": [
+                {
+                  "id": "A",
+                  "label": "想看银幕和座椅间的影子会怎么变",
+                  "signal": "style_director"
+                },
+                {
+                  "id": "B",
+                  "label": "想听清刚才的声响是不是来自放映厅",
+                  "signal": "feedback_engine"
+                }
+              ],
+              "design_purpose": "辨别记住空间布局、音画表现与角色关系的投入。",
+              "interpretation_boundary": "按本人在游戏中已有的进度和亲自体验选择。兄妹二人互助不代表需要真人队友。",
+              "id": "REANIMALPC25109.ALT2"
+            }
+          ]
+        },
+        {
+          "id": "REANIMALPC25110",
+          "number": 10,
+          "variants": [
+            {
+              "scene": "通关后重新选章",
+              "text": "回想你在本体里选已开放章节重玩的一次。你回去主要是想做什么？",
+              "source_ids": [
+                "REAN251_RECORD",
+                "REAN251_ACH"
+              ],
+              "modes": [],
+              "question_type": "experience_reflection",
+              "options": [
+                {
+                  "id": "A",
+                  "label": "补那一章里漏掉的海报或面具",
+                  "signal": "collector"
+                },
+                {
+                  "id": "B",
+                  "label": "重走记得的那段，看看是否会读出新的剧情",
+                  "signal": "story_keeper"
+                },
+                {
+                  "id": "C",
+                  "label": "再过一次曾经卡住的机关，想练熟那一步",
+                  "signal": "practice_seeker"
+                }
+              ],
+              "design_purpose": "记录实际重玩或多停了一会时的目的。",
+              "interpretation_boundary": "按本人在游戏中已有的进度和亲自体验选择。兄妹二人互助不代表需要真人队友。",
+              "id": "REANIMALPC25110.V1"
+            },
+            {
+              "scene": "落脚失败后重来",
+              "text": "回想游戏把你送回近处检查点的一次。你从那里起步时做了什么？",
+              "source_ids": [
+                "REAN251_HANDS",
+                "REAN251_PCPLAY"
+              ],
+              "modes": [],
+              "question_type": "experience_reflection",
+              "options": [
+                {
+                  "id": "A",
+                  "label": "照刚才的路线重试，专门调整起跳的时机",
+                  "signal": "practice_seeker"
+                },
+                {
+                  "id": "B",
+                  "label": "先在原地看上一眼，再决定这次从哪儿过",
+                  "signal": "navigation_information_review"
+                }
+              ],
+              "design_purpose": "记录实际重玩或多停了一会时的目的。",
+              "interpretation_boundary": "按本人在游戏中已有的进度和亲自体验选择。兄妹二人互助不代表需要真人队友。",
+              "id": "REANIMALPC25110.ALT1"
+            },
+            {
+              "scene": "坐过的椅子",
+              "text": "回想厂区开关屋或游乐场里，确实坐下一次之后。你接下来怎么走的？",
+              "source_ids": [
+                "REAN251_ROUTE",
+                "REAN251_ACH"
+              ],
+              "modes": [],
+              "question_type": "experience_reflection",
+              "options": [
+                {
+                  "id": "A",
+                  "label": "很快起身，想去看看后头还藏着什么",
+                  "signal": "wanderer"
+                },
+                {
+                  "id": "B",
+                  "label": "多等了一会，想待在这段追逐之间的安静里",
+                  "signal": "cozy_resident"
+                }
+              ],
+              "design_purpose": "记录实际重玩或多停了一会时的目的。",
+              "interpretation_boundary": "按本人在游戏中已有的进度和亲自体验选择。兄妹二人互助不代表需要真人队友。",
+              "id": "REANIMALPC25110.ALT2"
+            }
+          ]
+        },
+        {
+          "id": "REANIMALPC25111",
+          "number": 11,
+          "variants": [
+            {
+              "scene": "栅栏后的孩子",
+              "text": "回想在厂区管道栅栏后碰到戴面具的孩子。哪一件事更像你的反应？",
+              "source_ids": [
+                "REAN251_INTRO",
+                "REAN251_HANDS"
+              ],
+              "modes": [],
+              "question_type": "experience_reflection",
+              "options": [
+                {
+                  "id": "A",
+                  "label": "记下他跑向哪边，想找路跟过去",
+                  "signal": "navigation_information_review"
+                },
+                {
+                  "id": "B",
+                  "label": "记住他见到兄妹时的反应，猜他们过去认识多久",
+                  "signal": "story_keeper"
+                }
+              ],
+              "design_purpose": "区分环境线索、角色视角与自己操作的投入。",
+              "interpretation_boundary": "按本人在游戏中已有的进度和亲自体验选择。兄妹二人互助不代表需要真人队友。",
+              "id": "REANIMALPC25111.V1"
+            },
+            {
+              "scene": "已经找过几个朋友",
+              "text": "回想你和兄妹一路找朋友时，哪件事曾让你愿意多花点时间？",
+              "source_ids": [
+                "REAN251_STEAM",
+                "REAN251_WORLD",
+                "REAN251_HANDS"
+              ],
+              "modes": [],
+              "question_type": "experience_reflection",
+              "options": [
+                {
+                  "id": "A",
+                  "label": "多试一次托举，想弄懂两人怎么配合",
+                  "signal": "practice_seeker"
+                },
+                {
+                  "id": "B",
+                  "label": "想弄清已遇见的朋友为什么不肯留下来",
+                  "signal": "story_keeper"
+                }
+              ],
+              "design_purpose": "区分环境线索、角色视角与自己操作的投入。",
+              "interpretation_boundary": "按本人在游戏中已有的进度和亲自体验选择。兄妹二人互助不代表需要真人队友。",
+              "id": "REANIMALPC25111.ALT1"
+            },
+            {
+              "scene": "跟着熟人过机关",
+              "text": "如果你和朋友一起玩过，回想一人等开关、另一人过障碍的那次。你实际先做了什么？",
+              "source_ids": [
+                "REAN251_STEAM",
+                "REAN251_HANDS",
+                "REAN251_PCPLAY"
+              ],
+              "modes": [],
+              "question_type": "experience_reflection",
+              "options": [
+                {
+                  "id": "A",
+                  "label": "先和朋友商量谁站哪边，再一起开始",
+                  "signal": "social_spark"
+                },
+                {
+                  "id": "B",
+                  "label": "先做自己拿手的那一段，让对方看反应再跟",
+                  "signal": "practice_seeker"
+                }
+              ],
+              "design_purpose": "区分环境线索、角色视角与自己操作的投入。",
+              "interpretation_boundary": "按本人在游戏中已有的进度和亲自体验选择。兄妹二人互助不代表需要真人队友。",
+              "id": "REANIMALPC25111.ALT2"
+            }
+          ]
+        },
+        {
+          "id": "REANIMALPC25112",
+          "number": 12,
+          "variants": [
+            {
+              "scene": "找到的第一张海报",
+              "text": "回想第一次发现墙上能收的海报时，你留在那儿主要想看什么？",
+              "source_ids": [
+                "REAN251_ACH",
+                "REAN251_RECORD"
+              ],
+              "modes": [],
+              "question_type": "experience_reflection",
+              "options": [
+                {
+                  "id": "A",
+                  "label": "看看它画的东西跟这个地方有什么关系",
+                  "signal": "story_keeper"
+                },
+                {
+                  "id": "B",
+                  "label": "看附近还有没收的海报，想把这一段多搜一遍",
+                  "signal": "collector"
+                }
+              ],
+              "design_purpose": "区分补收集、看场景细节与沿发现追剧情。",
+              "interpretation_boundary": "按本人在游戏中已有的进度和亲自体验选择。兄妹二人互助不代表需要真人队友。",
+              "id": "REANIMALPC25112.V1"
+            },
+            {
+              "scene": "墙后点过的蜡烛",
+              "text": "回想你穿过墙缝找到藏起来的雕像时。是什么让你停下来？",
+              "source_ids": [
+                "REAN251_ACH",
+                "REAN251_ROUTE"
+              ],
+              "modes": [],
+              "question_type": "experience_reflection",
+              "options": [
+                {
+                  "id": "A",
+                  "label": "想把没点过的雕像也找出来",
+                  "signal": "collector"
+                },
+                {
+                  "id": "B",
+                  "label": "想看看点灯后，这个小房间是什么样",
+                  "signal": "style_director"
+                }
+              ],
+              "design_purpose": "区分补收集、看场景细节与沿发现追剧情。",
+              "interpretation_boundary": "按本人在游戏中已有的进度和亲自体验选择。兄妹二人互助不代表需要真人队友。",
+              "id": "REANIMALPC25112.ALT1"
+            },
+            {
+              "scene": "见到面具之后",
+              "text": "回想你在厂区柜子或人偶房身后找到面具的一次。你拿起它后做了什么？",
+              "source_ids": [
+                "REAN251_MASK",
+                "REAN251_ROUTE"
+              ],
+              "modes": [],
+              "question_type": "experience_reflection",
+              "options": [
+                {
+                  "id": "A",
+                  "label": "收下它后接着查附近，想再找一件漏掉的东西",
+                  "signal": "collector"
+                },
+                {
+                  "id": "B",
+                  "label": "打开面具菜单，给兄妹试试不同外观",
+                  "signal": "style_director"
+                }
+              ],
+              "design_purpose": "区分补收集、看场景细节与沿发现追剧情。",
+              "interpretation_boundary": "按本人在游戏中已有的进度和亲自体验选择。兄妹二人互助不代表需要真人队友。",
+              "id": "REANIMALPC25112.ALT2"
+            }
+          ]
+        }
+      ],
+      "version": "0.5.0+7f71cd4ec5ae"
+    }
+  ],
+  "sources": [
+    {
+      "id": "OP911_STORE",
+      "title": "Steam · 911 Operator（App 503560）",
+      "url": "https://store.steampowered.com/app/503560/911_Operator/",
+      "kind": "official_store",
+      "checked_at": "2026-12-01",
+      "supports": [
+        "Jutsu Games 的 911 Operator PC 本体身份",
+        "生涯与自由游戏、角色能力、车辆和装备"
+      ],
+      "limits": "区分 112 Operator 和额外内容。模式和游戏数值不是现实调度依据。"
+    },
+    {
+      "id": "OP911_PATCH",
+      "title": "Jutsu Games · 911 Operator 开发者更新记录",
+      "url": "https://steamcommunity.com/app/503560/discussions/0/350543389013897259/",
+      "kind": "developer_changelog",
+      "checked_at": "2026-12-01",
+      "supports": [
+        "班前部署可以保存位置",
+        "班后报告、收入与载具开支",
+        "界面有速度和暂停控制",
+        "专家难度没有主动暂停",
+        "可购买或出售车辆和装备",
+        "生涯单城全程模式按已列效率推进"
+      ],
+      "limits": "页面含不同历史版本的条目。只使用与正式 PC 本体界面相符的功能，不引用早期参数或具体快捷键。"
+    },
+    {
+      "id": "OP911_FINAL",
+      "title": "Jutsu Games · 911 Operator Final Update",
+      "url": "https://steamcommunity.com/app/503560/allnews/",
+      "kind": "official_news",
+      "checked_at": "2026-12-01",
+      "supports": [
+        "最后更新为本体增补预置城市图，城市包括成都、南京、悉尼、维也纳"
+      ],
+      "limits": "题面以菜单已经显示为前提，不保证可在线下载其他城市。"
+    },
+    {
+      "id": "OP911_MAP",
+      "title": "Steam · 本体地图和单位、事件列表截图",
+      "url": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/503560/ss_339eeeada1e77960f51bc37d990952aa7759bbfd.1920x1080.jpg",
+      "kind": "official_ui_capture",
+      "checked_at": "2026-12-01",
+      "supports": [
+        "全城图、选中队伍行进线、单位状态栏、事件列表和时间字段"
+      ],
+      "limits": "使用截图中的界面结构；不复用里面的街道、地址和事件内容。"
+    },
+    {
+      "id": "OP911_INFO",
+      "title": "Steam · 本体事件信息页截图",
+      "url": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/503560/ss_61cf91a927908f98a5d668522e20cfa48d9add0a.1920x1080.jpg",
+      "kind": "official_ui_capture",
+      "checked_at": "2026-12-01",
+      "supports": [
+        "信息页、图标、不同车辆状态及行进线、独立来电与新事件按钮"
+      ],
+      "limits": "只使用操作入口及信息层次，不采用截图事件的经过或现实处置。"
+    },
+    {
+      "id": "OP911_CALL",
+      "title": "Steam · 本体进线和对话标签截图",
+      "url": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/503560/ss_3d972cb7edaeee5d8e42af015200f3e7281b422f.1920x1080.jpg",
+      "kind": "official_ui_capture",
+      "checked_at": "2026-12-01",
+      "supports": [
+        "已有对话文字、可点击的选择按钮、信息和对话标签",
+        "对话中显示班次计时和游戏速度"
+      ],
+      "limits": "仅确认界面与分支操作。题面不引用截图中的现实安全说明和对话文本。"
+    },
+    {
+      "id": "OP911_TEAM",
+      "title": "Steam · 本体编组、库存和商店截图",
+      "url": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/503560/ss_9291d49632e20821f498d6ff2ad99b7475c5b9c3.1920x1080.jpg",
+      "kind": "official_ui_capture",
+      "checked_at": "2026-12-01",
+      "supports": [
+        "人员、车辆、装备三类面板",
+        "编组按部门筛选并有新队按钮",
+        "队员各有装备格",
+        "车辆资料列出速度、乘员和位置栏",
+        "部署按钮在管理界面下方"
+      ],
+      "limits": "不采用截图中的价格、数值或具体装备功能。所有方案以题面资金、人员与可用格满足为前提。"
+    },
+    {
+      "id": "OP911_ONSITE",
+      "title": "Steam · 本体现场标签和游戏单位截图",
+      "url": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/503560/ss_ef7d1d17bedbe84a21609b7f7dc0fe6f761773c8.1920x1080.jpg",
+      "kind": "official_ui_capture",
+      "checked_at": "2026-12-01",
+      "supports": [
+        "现场报告可列出已到游戏队伍及成员条目、地图还能显示附近队伍"
+      ],
+      "limits": "只用现场状态作为资源信息。题面不提供现实现场判断或行动步骤。"
+    },
+    {
+      "id": "OP911_FREE",
+      "title": "Steam · 本体自由游戏选图截图",
+      "url": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/503560/ss_1d7c073a4f751dfe4a2b10eac83f9012857ef505.1920x1080.jpg",
+      "kind": "official_ui_capture",
+      "checked_at": "2026-12-01",
+      "supports": [
+        "城市列表、城市图预览、下载和开始按钮"
+      ],
+      "limits": "以存档里已经加载的地图为准，不要求玩家新下载或提供真实地址。"
+    },
+    {
+      "id": "OP911_REPORT",
+      "title": "Steam · 本体最近班次结算截图",
+      "url": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/503560/ss_d2f13a098fe1c25cd2fe096b6fd3b6bf2601f65c.1920x1080.jpg",
+      "kind": "official_ui_capture",
+      "checked_at": "2026-12-01",
+      "supports": [
+        "报告列表显示结果和声望变动",
+        "可展开个案记录",
+        "班次汇总显示处理量、声望、收支、队员条目",
+        "可切换最近一班与总体页"
+      ],
+      "limits": "不采用截图中的医疗、案件和真实地址文字。汇总帮助回顾，不预测下班分数。"
+    },
+    {
+      "id": "OP911_AWARDS",
+      "title": "Steam · 本体成就页面截图",
+      "url": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/503560/ss_ab719cb3e70e75fb067c7bf30f85999441b12461.1920x1080.jpg",
+      "kind": "official_ui_capture",
+      "checked_at": "2026-12-01",
+      "supports": [
+        "成就页列出训练、累计班次、声望和生涯相关目标"
+      ],
+      "limits": "只在题面使用玩家已打开的项目，不采用早期截图上的固定数值或授予规则。"
+    },
+    {
+      "id": "AOW41669000_STABLE",
+      "title": "Triumph 正式补丁 Manta 1.2",
+      "url": "https://steamdb.info/patchnotes/26731706/",
+      "kind": "publisher",
+      "checked_at": "2026-12-01",
+      "supports": [
+        "2026-11-19 Steam 正式推送",
+        "1.017.004.127390",
+        "城市来往贸易路线界面"
+      ],
+      "limits": "SteamDB 镜像原始补丁说明和公开 build；不采用同页的付费文化单位。"
+    },
+    {
+      "id": "AOW41669000_REALM",
+      "title": "Triumph 开发日志 #4：界域与万神殿",
+      "url": "https://www.paradoxinteractive.com/games/age-of-wonders-4/news/age-of-wonders-4-dev-diary-4",
+      "kind": "publisher",
+      "checked_at": "2026-12-01",
+      "supports": [
+        "本体故事界域、自定界域与界域特质",
+        "统治者飞升和万神殿奖励"
+      ],
+      "limits": "仅使用正式本体机制，避开旧数值和扩展内容。"
+    },
+    {
+      "id": "AOW41669000_FACTION",
+      "title": "Triumph 开发日志 #5：派系创作实机",
+      "url": "https://www.paradoxinteractive.com/games/age-of-wonders-4/news/age-of-wonders-4-dev-diary-5",
+      "kind": "publisher",
+      "checked_at": "2026-12-01",
+      "supports": [
+        "形态、文化、社会特质及初始魔典可选",
+        "附魔、召唤和专属行省设施"
+      ],
+      "limits": "仅使用正式本体机制，避开旧数值和扩展内容。"
+    },
+    {
+      "id": "AOW41669000_EVENT",
+      "title": "Triumph 开发日志 #6：叙事事件",
+      "url": "https://www.paradoxinteractive.com/games/age-of-wonders-4/news/age-of-wonders-4-dev-diary-6",
+      "kind": "publisher",
+      "checked_at": "2026-12-01",
+      "supports": [
+        "故事和沙盒均有事件或应对选项",
+        "事件会看统治者、阵营或当前局面"
+      ],
+      "limits": "仅使用正式本体机制，避开旧数值和扩展内容。"
+    },
+    {
+      "id": "AOW41669000_SCOUT",
+      "title": "Triumph 开发日志 #7：探索、前哨和自由城市",
+      "url": "https://www.paradoxinteractive.com/games/age-of-wonders-4/news/age-of-wonders-4-dev-diary-7",
+      "kind": "publisher",
+      "checked_at": "2026-12-01",
+      "supports": [
+        "战争迷雾和地图资源",
+        "怪物巢穴与清剿",
+        "前哨升城",
+        "低语石、附庸及领主集结"
+      ],
+      "limits": "仅使用正式本体机制，避开旧数值和扩展内容。"
+    },
+    {
+      "id": "AOW41669000_CITY",
+      "title": "Triumph 开发日志 #8：城市与扩张",
+      "url": "https://www.paradoxinteractive.com/games/age-of-wonders-4/news/age-of-wonders-4-dev-diary-8",
+      "kind": "publisher",
+      "checked_at": "2026-12-01",
+      "supports": [
+        "人口成长后并入行省",
+        "地块改良、建筑加速、特殊改良及相邻加成"
+      ],
+      "limits": "仅使用正式本体机制，避开旧数值和扩展内容。"
+    },
+    {
+      "id": "AOW41669000_WONDER",
+      "title": "Triumph 开发日志 #9：古代奇观",
+      "url": "https://www.paradoxinteractive.com/games/age-of-wonders-4/news/age-of-wonders-4-dev-diary-9",
+      "kind": "publisher",
+      "checked_at": "2026-12-01",
+      "supports": [
+        "奇观事件与专属战场",
+        "清理、并入领地及奇观单位"
+      ],
+      "limits": "仅使用正式本体机制，避开旧数值和扩展内容。"
+    },
+    {
+      "id": "AOW41669000_DIPLO",
+      "title": "Triumph 开发日志 #13：统治者外交",
+      "url": "https://www.paradoxinteractive.com/games/age-of-wonders-4/news/age-of-wonders-4-dev-diary-13",
+      "kind": "publisher",
+      "checked_at": "2026-12-01",
+      "supports": [
+        "对其他统治者的关系、条约及争端",
+        "开放边界与外交提议"
+      ],
+      "limits": "仅使用正式本体机制，避开旧数值和扩展内容。"
+    },
+    {
+      "id": "AOW41669000_SIEGE",
+      "title": "Triumph 开发日志 #14：攻城",
+      "url": "https://www.paradoxinteractive.com/games/age-of-wonders-4/news/age-of-wonders-4-dev-diary-14",
+      "kind": "publisher",
+      "checked_at": "2026-12-01",
+      "supports": [
+        "攻城需要削减城防才能进入战斗",
+        "攻城工程、破口及战场选择"
+      ],
+      "limits": "仅使用正式本体机制，避开旧数值和扩展内容。"
+    },
+    {
+      "id": "AOW41669000_RESEARCH",
+      "title": "Triumph 开发日志 #21：研究与魔法胜利",
+      "url": "https://www.paradoxinteractive.com/games/age-of-wonders-4/news/age-of-wonders-4-dev-diary-21",
+      "kind": "publisher",
+      "checked_at": "2026-12-01",
+      "supports": [
+        "魔典亲和门槛和研究路线",
+        "绑定金色古代奇观、启动亲和时代并防守"
+      ],
+      "limits": "仅使用正式本体机制，避开旧数值和扩展内容。"
+    },
+    {
+      "id": "AOW41669000_FORGE",
+      "title": "Triumph Golem 免费更新：物品熔炉",
+      "url": "https://www.paradoxinteractive.com/games/age-of-wonders-4/news/empires-and-ashes-golem-update",
+      "kind": "publisher",
+      "checked_at": "2026-12-01",
+      "supports": [
+        "物品熔炉为免费本体机制",
+        "按材料和配方锻造英雄物品"
+      ],
+      "limits": "仅使用正式本体机制，避开旧数值和扩展内容。"
+    },
+    {
+      "id": "AOW41669000_HERO",
+      "title": "Triumph Griffon 免费更新：英雄职业",
+      "url": "https://www.paradoxinteractive.com/games/age-of-wonders-4/news/archon-prophecy-and-griffon-update-out-now",
+      "kind": "publisher",
+      "checked_at": "2026-12-01",
+      "supports": [
+        "更新的元素使和仪式师",
+        "英雄技能与派系自定义"
+      ],
+      "limits": "使用免费部分，不使用 Battlesaint 或扩展专属背景。"
+    },
+    {
+      "id": "AOW41669000_COMBAT",
+      "title": "Triumph Scorpion 免费更新：战斗和经验",
+      "url": "https://www.paradoxinteractive.com/games/age-of-wonders-4/news/rise-from-ruin-out-now",
+      "kind": "publisher",
+      "checked_at": "2026-12-01",
+      "supports": [
+        "战棋攻防机制调整",
+        "常规单位可每回合成长",
+        "大地图移动变化"
+      ],
+      "limits": "跳过扩展专属文化和单位，不写版本易变数值。"
+    },
+    {
+      "id": "AOW41669000_TRADE",
+      "title": "Triumph 实机：Manta 免费更新的贸易和水域",
+      "url": "https://www.youtube.com/watch?v=OvMb5491BsA",
+      "kind": "publisher",
+      "checked_at": "2026-12-01",
+      "supports": [
+        "免费城市贸易路线与水域变化",
+        "本体城市和前哨资源节点"
+      ],
+      "limits": "仅使用正式本体机制，避开旧数值和扩展内容。"
+    },
+    {
+      "id": "REAN251_STEAM",
+      "title": "Steam 简中商店：生灵重塑 Windows 本体",
+      "url": "https://store.steampowered.com/app/2129530/REANIMAL/?l=schinese",
+      "kind": "official_product",
+      "checked_at": "2026-12-01",
+      "supports": [
+        "简中正式商品名与原生 PC 系统要求",
+        "徒步与海上探索",
+        "单人、本地与在线双人合作、同一镜头"
+      ],
+      "limits": "核对 Windows 本体。试玩、好友通行证是进入方式，无须把它们当独立主线或付费内容。"
+    },
+    {
+      "id": "REAN251_WORLD",
+      "title": "THQ Nordic Windows 官网：角色、探索与镜头",
+      "url": "https://reanimal.thqnordic.com/US/win",
+      "kind": "official_product",
+      "checked_at": "2026-12-01",
+      "supports": [
+        "兄妹找寻失踪的朋友",
+        "船上和陆地探索、线性段落与开放水域",
+        "共享导向式镜头与留白叙事"
+      ],
+      "limits": "本题包只覆盖本体章节；官网列有后续扩展，扩展情节不入题。"
+    },
+    {
+      "id": "REAN251_HANDS",
+      "title": "PlayStation Blog 全游戏第一手实玩",
+      "url": "https://blog.playstation.com/2026/02/11/reanimal-hands-on-a-haunting-co-op-platformer-built-on-trust-timing-and-fear/",
+      "kind": "firsthand_gameplay_reference",
+      "checked_at": "2026-12-01",
+      "supports": [
+        "开场海上红灯、捞起妹妹",
+        "单人 AI 跟随、托举与滚筒开关",
+        "手摇轨道车找轮子、冰淇淋车铃声、电影院与检查点"
+      ],
+      "limits": "只取 PC 本体共用关卡和游戏行为；不沿用 PlayStation 键位、震动或平台特性。"
+    },
+    {
+      "id": "REAN251_PCPLAY",
+      "title": "PC Gamer 正式版实玩：同一镜头与兄妹配合",
+      "url": "https://www.pcgamer.com/games/horror/reanimal-review/",
+      "kind": "firsthand_gameplay_reference",
+      "checked_at": "2026-12-01",
+      "supports": [
+        "单人由玩家控制哥哥，妹妹由游戏接手",
+        "双人时可由另一名玩家操作妹妹",
+        "固定视角参与探索与叙事"
+      ],
+      "limits": "游戏取舍在本体对应场景内发生。没有朋友同玩也可回答含游戏同伴的题。"
+    },
+    {
+      "id": "REAN251_INTRO",
+      "title": "GamesRadar+ 前段实玩：厂区遇见戴面具的朋友",
+      "url": "https://www.gamesradar.com/games/survival-horror/reanimal-is-as-deliciously-morbid-as-little-nightmares-and-comes-from-the-original-creators/",
+      "kind": "firsthand_gameplay_reference",
+      "checked_at": "2026-12-01",
+      "supports": [
+        "工厂与栅栏后的孩子",
+        "废弃场景的尺度和共用开场画面"
+      ],
+      "limits": "前段试玩只核对同在正式本体的地点和镜头，由 PlayStation 正式版实玩交叉。"
+    },
+    {
+      "id": "REAN251_ROUTE",
+      "title": "PowerPyx 原版流程实玩索引：第 1 至 6 章",
+      "url": "https://www.powerpyx.com/reanimal-all-collectible-locations-guide/",
+      "kind": "firsthand_gameplay_reference",
+      "checked_at": "2026-12-01",
+      "supports": [
+        "第1章大管子、开关旁椅子、柜间密室、轨道岔口、隧道墙缝",
+        "第2章柜台后猪面具、影院锁门与海报、游乐场沙发",
+        "第3章洪水村镇、巴士站、旅馆附近岔水路",
+        "第5章牵绳过缺口、小钢琴",
+        "第6章沉船、潜水头盔与海边暗路"
+      ],
+      "limits": "只核对道具同场、交互和可达位置，不采成就数量、特殊收集跨存档条件或任何伤害流程。"
+    },
+    {
+      "id": "REAN251_RECORD",
+      "title": "Steam PC 玩家实机录像整理：本体段落时间戳",
+      "url": "https://steamcommunity.com/sharedfiles/filedetails/?id=3672345614",
+      "kind": "firsthand_gameplay_reference",
+      "checked_at": "2026-12-01",
+      "supports": [
+        "本体章节 1 至 3 的杆车、影院和积水镇路线",
+        "操场沙发、车站、卷帘门后面具与场内海报",
+        "章节重玩入口"
+      ],
+      "limits": "只和本体前段时间戳及已查流程比对；不引入 The Prisoner 扩展场景或存档技巧。"
+    },
+    {
+      "id": "REAN251_MASK",
+      "title": "Neoseeker 本体实玩：面具菜单和两个角色",
+      "url": "https://www.neoseeker.com/reanimal/All_Collectibles",
+      "kind": "firsthand_gameplay_reference",
+      "checked_at": "2026-12-01",
+      "supports": [
+        "暂停菜单装配已收集面具",
+        "角色可分别换面具",
+        "过管道后的柜子、首章面具"
+      ],
+      "limits": "只采用已拾取和实际可选的面具，不要求预购、豪华版或额外付费。"
+    },
+    {
+      "id": "REAN251_ACH",
+      "title": "Steam 官方本体成就列表",
+      "url": "https://steamcommunity.com/achievements/2129530",
+      "kind": "official_achievement_list",
+      "checked_at": "2026-12-01",
+      "supports": [
+        "本体可收集面具、海报与隐藏雕像",
+        "可坐下休息",
+        "本体隐藏棺椁与秘密结局",
+        "船行距离目标"
+      ],
+      "limits": "只作本体行动类别的核对；不按完成率、固定数量或者奖杯来定义玩家偏好。"
+    }
+  ],
+  "pack_history": [
+    {
+      "game_ids": [
+        "steam-503560"
+      ],
+      "version": "0.5.0+4a7b54fd353c",
+      "path": "config/question-packs-history/op911pc-4a7b54fd353c.json"
+    },
+    {
+      "game_ids": [
+        "steam-1669000"
+      ],
+      "version": "0.5.0+4a590954ad55",
+      "path": "config/question-packs-history/native.age-of-wonders-4-pc-4a590954ad55.json"
+    },
+    {
+      "game_ids": [
+        "steam-2129530"
+      ],
+      "version": "0.5.0+7f71cd4ec5ae",
+      "path": "config/question-packs-history/reanimalpc251-7f71cd4ec5ae.json"
+    }
+  ]
+}
