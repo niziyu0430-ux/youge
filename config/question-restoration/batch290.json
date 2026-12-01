@@ -1,0 +1,3551 @@
+{
+  "packs": [
+    {
+      "id": "nightingalepc290",
+      "title": "夜莺传说",
+      "game_ids": [
+        "steam-1928980"
+      ],
+      "scope": "Windows Steam《夜莺传说》界域重建后的单人生存、卡牌与庄园",
+      "author_review": "source_checked_and_editorially_revised",
+      "player_trial": "not_performed",
+      "status": "released_exploratory",
+      "editorial_notes": [
+        "采用界域重建以后单人模式仍可进入的机制；不依赖原先官方托管和当前联机服务。",
+        "界域卡、装备和材料指游戏内的虚构功能，不写现实操作。"
+      ],
+      "modes": [
+        {
+          "id": "default",
+          "label": "Windows Steam《夜莺传说》界域重建后的单人生存、卡牌与庄园",
+          "initial_variants": {}
+        }
+      ],
+      "slots": [
+        {
+          "id": "NIGHTINGALEPC29001",
+          "number": 1,
+          "variants": [
+            {
+              "text": "枢纽开了新的故事界域，之前的入口也能回来。你先往新门走，还是回去看看上次没逛的地方？",
+              "scene": "到枢纽先开哪扇门",
+              "question_type": "situational_action",
+              "source_ids": [
+                "NGL_REBUILD",
+                "NGL_INT",
+                "NGL_ABEY"
+              ],
+              "modes": [],
+              "options": [
+                {
+                  "id": "A",
+                  "label": "走新门，想看 Puck 接下来说什么",
+                  "signal": "story_keeper"
+                },
+                {
+                  "id": "B",
+                  "label": "回旧地区，刚才还记着一个没走的角落",
+                  "signal": "wanderer"
+                }
+              ],
+              "design_purpose": "区分推进剧情、重访和额外探索。",
+              "interpretation_boundary": "只解释这次情境的偏好；不由效率、胜负或未体验推断能力与现实人格。",
+              "id": "NIGHTINGALEPC29001.V1"
+            },
+            {
+              "text": "手里已经有能用的界域卡。你想先开一处新地方，还是先回庄园把刚捡的材料放好？",
+              "scene": "到枢纽先开哪扇门的另一情境",
+              "question_type": "situational_action",
+              "source_ids": [
+                "NGL_PC",
+                "NGL_REBUILD",
+                "NGL_MECH"
+              ],
+              "modes": [],
+              "options": [
+                {
+                  "id": "A",
+                  "label": "先开门，想知道这张卡会带我去哪",
+                  "signal": "wanderer"
+                },
+                {
+                  "id": "B",
+                  "label": "回去存东西，整理好再进下一片",
+                  "signal": "systems_builder"
+                }
+              ],
+              "design_purpose": "区分推进剧情、重访和额外探索。",
+              "interpretation_boundary": "只解释这次情境的偏好；不由效率、胜负或未体验推断能力与现实人格。",
+              "id": "NIGHTINGALEPC29001.ALT1"
+            },
+            {
+              "text": "走过故事界域后，可以沿剧情再进一张图，也可用卡去非剧情界域。你现在更想去哪？",
+              "scene": "到枢纽先开哪扇门的第三个场景",
+              "question_type": "situational_action",
+              "source_ids": [
+                "NGL_REBUILD",
+                "NGL_INT"
+              ],
+              "modes": [],
+              "options": [
+                {
+                  "id": "A",
+                  "label": "沿故事走，还想见下一个人物",
+                  "signal": "story_keeper"
+                },
+                {
+                  "id": "B",
+                  "label": "另开一片，想看看这次会碰见什么地形",
+                  "signal": "play_inventor"
+                }
+              ],
+              "design_purpose": "区分推进剧情、重访和额外探索。",
+              "interpretation_boundary": "只解释这次情境的偏好；不由效率、胜负或未体验推断能力与现实人格。",
+              "id": "NIGHTINGALEPC29001.ALT2"
+            }
+          ]
+        },
+        {
+          "id": "NIGHTINGALEPC29002",
+          "number": 2,
+          "variants": [
+            {
+              "text": "地图能直接回居所，前面也还没走到尽头。手里带着刚捡的材料，你现在回吗？",
+              "scene": "能回居所时要不要继续走",
+              "question_type": "situational_action",
+              "source_ids": [
+                "NGL_PLAY",
+                "NGL_REBUILD"
+              ],
+              "modes": [],
+              "options": [
+                {
+                  "id": "A",
+                  "label": "往前看一小段，想弄清这一片走到哪里",
+                  "signal": "wanderer"
+                },
+                {
+                  "id": "B",
+                  "label": "先返家，把东西存了再来",
+                  "signal": "systems_builder"
+                }
+              ],
+              "design_purpose": "区别规划返程、把握偶遇和调整定居点。",
+              "interpretation_boundary": "只解释这次情境的偏好；不由效率、胜负或未体验推断能力与现实人格。",
+              "id": "NIGHTINGALEPC29002.V1"
+            },
+            {
+              "text": "刚到有新材料的界域，地图也能返回枢纽。你先采一份试试，还是回去看看现有配方要什么？",
+              "scene": "能回居所时要不要继续走的另一情境",
+              "question_type": "situational_action",
+              "source_ids": [
+                "NGL_REBUILD",
+                "NGL_TOOLS"
+              ],
+              "modes": [],
+              "options": [
+                {
+                  "id": "A",
+                  "label": "先看配方，弄清哪些会用到再来找",
+                  "signal": "puzzle_breaker"
+                },
+                {
+                  "id": "B",
+                  "label": "先带一份回去，看看能派上什么用",
+                  "signal": "feedback_engine"
+                }
+              ],
+              "design_purpose": "区别规划返程、把握偶遇和调整定居点。",
+              "interpretation_boundary": "只解释这次情境的偏好；不由效率、胜负或未体验推断能力与现实人格。",
+              "id": "NIGHTINGALEPC29002.ALT1"
+            },
+            {
+              "text": "后开的界域有个喜欢的位置，旧居所已经用了很久。你会把居所点改到这里，还是继续保留原处？",
+              "scene": "能回居所时要不要继续走的第三个场景",
+              "question_type": "situational_action",
+              "source_ids": [
+                "NGL_REBUILD",
+                "NGL_PLAY"
+              ],
+              "modes": [],
+              "options": [
+                {
+                  "id": "A",
+                  "label": "留原来的标记，老屋的路都已经走熟",
+                  "signal": "cozy_resident"
+                },
+                {
+                  "id": "B",
+                  "label": "想在这里设居所，之后从新地方出发",
+                  "signal": "play_inventor"
+                }
+              ],
+              "design_purpose": "区别规划返程、把握偶遇和调整定居点。",
+              "interpretation_boundary": "只解释这次情境的偏好；不由效率、胜负或未体验推断能力与现实人格。",
+              "id": "NIGHTINGALEPC29002.ALT2"
+            }
+          ]
+        },
+        {
+          "id": "NIGHTINGALEPC29003",
+          "number": 3,
+          "variants": [
+            {
+              "text": "Puck 给了改变初始界域天气的卡。你先在枢纽用了它，还是先看看现在红色天空下的地形？",
+              "scene": "先改界域状态还是先逛",
+              "question_type": "situational_action",
+              "source_ids": [
+                "NGL_PLAY",
+                "NGL_ABEY"
+              ],
+              "modes": [],
+              "options": [
+                {
+                  "id": "A",
+                  "label": "先用，想看看天空怎样变",
+                  "signal": "feedback_engine"
+                },
+                {
+                  "id": "B",
+                  "label": "先逛一段，想记住原来这一片长什么样",
+                  "signal": "style_director"
+                }
+              ],
+              "design_purpose": "考察对世界卡牌试验与沿原计划探索的偏好。",
+              "interpretation_boundary": "只解释这次情境的偏好；不由效率、胜负或未体验推断能力与现实人格。",
+              "id": "NIGHTINGALEPC29003.V1"
+            },
+            {
+              "text": "手里有张能让界域重力变轻的卡。这趟你准备打出去，还是按之前熟悉的条件走一回？",
+              "scene": "先改界域状态还是先逛的另一情境",
+              "question_type": "situational_action",
+              "source_ids": [
+                "NGL_MECH",
+                "NGL_REBUILD"
+              ],
+              "modes": [],
+              "options": [
+                {
+                  "id": "A",
+                  "label": "打出去，拿雨伞试试陌生的地形",
+                  "signal": "play_inventor"
+                },
+                {
+                  "id": "B",
+                  "label": "保留原样，想先把这片地图认清",
+                  "signal": "puzzle_breaker"
+                }
+              ],
+              "design_purpose": "考察对世界卡牌试验与沿原计划探索的偏好。",
+              "interpretation_boundary": "只解释这次情境的偏好；不由效率、胜负或未体验推断能力与现实人格。",
+              "id": "NIGHTINGALEPC29003.ALT1"
+            },
+            {
+              "text": "你有一张能提高采集收益的次要卡，附近也有第一次想逛的区域。你花这趟时间先做什么？",
+              "scene": "先改界域状态还是先逛的第三个场景",
+              "question_type": "situational_action",
+              "source_ids": [
+                "NGL_MECH",
+                "NGL_PC"
+              ],
+              "modes": [],
+              "options": [
+                {
+                  "id": "A",
+                  "label": "先用卡采一趟，想给庄园攒材料",
+                  "signal": "growth_keeper"
+                },
+                {
+                  "id": "B",
+                  "label": "先去陌生区域，想知道那一带有什么",
+                  "signal": "wanderer"
+                }
+              ],
+              "design_purpose": "考察对世界卡牌试验与沿原计划探索的偏好。",
+              "interpretation_boundary": "只解释这次情境的偏好；不由效率、胜负或未体验推断能力与现实人格。",
+              "id": "NIGHTINGALEPC29003.ALT2"
+            }
+          ]
+        },
+        {
+          "id": "NIGHTINGALEPC29004",
+          "number": 4,
+          "variants": [
+            {
+              "text": "庄园刚搭出第一块能用的地方。材料只够再做几样，你先放工作台，还是先把住的地方收拾一下？",
+              "scene": "工坊慢慢做成什么样",
+              "question_type": "situational_action",
+              "source_ids": [
+                "NGL_PC",
+                "NGL_TOOLS"
+              ],
+              "modes": [],
+              "options": [
+                {
+                  "id": "A",
+                  "label": "先收拾住处，回来时想看见一个像家的地方",
+                  "signal": "cozy_resident"
+                },
+                {
+                  "id": "B",
+                  "label": "先放工作台，想尽快做新工具",
+                  "signal": "growth_keeper"
+                }
+              ],
+              "design_purpose": "区分一项升级、整体布置和家园氛围。",
+              "interpretation_boundary": "只解释这次情境的偏好；不由效率、胜负或未体验推断能力与现实人格。",
+              "id": "NIGHTINGALEPC29004.V1"
+            },
+            {
+              "text": "升级工作点用同一批木材，主体也想扩一块。你先做台子，还是给屋子留更大的地方？",
+              "scene": "工坊慢慢做成什么样的另一情境",
+              "question_type": "situational_action",
+              "source_ids": [
+                "NGL_PC",
+                "NGL_REBUILD"
+              ],
+              "modes": [],
+              "options": [
+                {
+                  "id": "A",
+                  "label": "先扩房间，想把以后要摆的东西安排进去",
+                  "signal": "systems_builder"
+                },
+                {
+                  "id": "B",
+                  "label": "材料先给台子，下次回来就有新东西能做",
+                  "signal": "growth_keeper"
+                }
+              ],
+              "design_purpose": "区分一项升级、整体布置和家园氛围。",
+              "interpretation_boundary": "只解释这次情境的偏好；不由效率、胜负或未体验推断能力与现实人格。",
+              "id": "NIGHTINGALEPC29004.ALT1"
+            },
+            {
+              "text": "做完庄园的地板后，眼前能继续拼外墙，也能先给房里搬一件装饰。你会先做哪边？",
+              "scene": "工坊慢慢做成什么样的第三个场景",
+              "question_type": "situational_action",
+              "source_ids": [
+                "NGL_PC",
+                "NGL_MECH",
+                "NGL_WINTER"
+              ],
+              "modes": [],
+              "options": [
+                {
+                  "id": "A",
+                  "label": "搬件装饰进去，想看看屋里有生活气没有",
+                  "signal": "style_director"
+                },
+                {
+                  "id": "B",
+                  "label": "接着拼墙，想先把房子的轮廓补完",
+                  "signal": "quest_board"
+                }
+              ],
+              "design_purpose": "区分一项升级、整体布置和家园氛围。",
+              "interpretation_boundary": "只解释这次情境的偏好；不由效率、胜负或未体验推断能力与现实人格。",
+              "id": "NIGHTINGALEPC29004.ALT2"
+            }
+          ]
+        },
+        {
+          "id": "NIGHTINGALEPC29005",
+          "number": 5,
+          "variants": [
+            {
+              "text": "进林地界域时，看到了普通工具暂时采不了的材料。你先回去做高阶工具，还是沿眼前能采的路继续？",
+              "scene": "下一样材料给配方还是给工具",
+              "question_type": "situational_action",
+              "source_ids": [
+                "NGL_PLAY",
+                "NGL_TOOLS"
+              ],
+              "modes": [],
+              "options": [
+                {
+                  "id": "A",
+                  "label": "回去做高阶工具，想试这块新材料",
+                  "signal": "build_alchemist"
+                },
+                {
+                  "id": "B",
+                  "label": "继续走，手边能带回去的还没捡完",
+                  "signal": "wanderer"
+                }
+              ],
+              "design_purpose": "比较立刻用料、加成布置和长线准备。",
+              "interpretation_boundary": "只解释这次情境的偏好；不由效率、胜负或未体验推断能力与现实人格。",
+              "id": "NIGHTINGALEPC29005.V1"
+            },
+            {
+              "text": "工作台旁能加一件辅助设施，当前配方不用它也能做。你会先摆设施，还是先做出眼前那件？",
+              "scene": "下一样材料给配方还是给工具的另一情境",
+              "question_type": "situational_action",
+              "source_ids": [
+                "NGL_REBUILD",
+                "NGL_MOD"
+              ],
+              "modes": [],
+              "options": [
+                {
+                  "id": "A",
+                  "label": "先摆，想看看能给这张配方加什么",
+                  "signal": "build_alchemist"
+                },
+                {
+                  "id": "B",
+                  "label": "先做眼前这件，马上想拿它去试试",
+                  "signal": "feedback_engine"
+                }
+              ],
+              "design_purpose": "比较立刻用料、加成布置和长线准备。",
+              "interpretation_boundary": "只解释这次情境的偏好；不由效率、胜负或未体验推断能力与现实人格。",
+              "id": "NIGHTINGALEPC29005.ALT1"
+            },
+            {
+              "text": "新配方里两种材料都能放，出来的属性不同。你先试手头已有的，还是专门去找更合心意的那种？",
+              "scene": "下一样材料给配方还是给工具的第三个场景",
+              "question_type": "situational_action",
+              "source_ids": [
+                "NGL_MECH",
+                "NGL_MOD"
+              ],
+              "modes": [],
+              "options": [
+                {
+                  "id": "A",
+                  "label": "先用手上的做一个，看实际差在哪里",
+                  "signal": "feedback_engine"
+                },
+                {
+                  "id": "B",
+                  "label": "去找更想要的材料，等够了再做",
+                  "signal": "build_alchemist"
+                }
+              ],
+              "design_purpose": "比较立刻用料、加成布置和长线准备。",
+              "interpretation_boundary": "只解释这次情境的偏好；不由效率、胜负或未体验推断能力与现实人格。",
+              "id": "NIGHTINGALEPC29005.ALT2"
+            }
+          ]
+        },
+        {
+          "id": "NIGHTINGALEPC29006",
+          "number": 6,
+          "variants": [
+            {
+              "text": "带雨伞走到一片有落差的地形。你从高处滑过去，还是先沿低处走一段？",
+              "scene": "雨伞和下一段路线",
+              "question_type": "situational_action",
+              "source_ids": [
+                "NGL_MECH",
+                "NGL_INT"
+              ],
+              "modes": [],
+              "options": [
+                {
+                  "id": "A",
+                  "label": "先沿下面走，想认出两边的岔路",
+                  "signal": "puzzle_breaker"
+                },
+                {
+                  "id": "B",
+                  "label": "用伞滑过去，想看从上面能到哪里",
+                  "signal": "feedback_engine"
+                }
+              ],
+              "design_purpose": "识别体验移动、读地形和找出新路的偏好。",
+              "interpretation_boundary": "只解释这次情境的偏好；不由效率、胜负或未体验推断能力与现实人格。",
+              "id": "NIGHTINGALEPC29006.V1"
+            },
+            {
+              "text": "新界域门口通向一片较高的地形。你先找个落点试伞，还是沿地面逛到地图上的第一处标记？",
+              "scene": "雨伞和下一段路线的另一情境",
+              "question_type": "situational_action",
+              "source_ids": [
+                "NGL_MECH",
+                "NGL_PC"
+              ],
+              "modes": [],
+              "options": [
+                {
+                  "id": "A",
+                  "label": "先去标记，想把这趟一开始的事办了",
+                  "signal": "quest_board"
+                },
+                {
+                  "id": "B",
+                  "label": "先找落点，想看这边用伞能怎么走",
+                  "signal": "play_inventor"
+                }
+              ],
+              "design_purpose": "识别体验移动、读地形和找出新路的偏好。",
+              "interpretation_boundary": "只解释这次情境的偏好；不由效率、胜负或未体验推断能力与现实人格。",
+              "id": "NIGHTINGALEPC29006.ALT1"
+            },
+            {
+              "text": "用低重力卡改了这一片。你用雨伞重走熟路，还是找到没去过的一块地形再试？",
+              "scene": "雨伞和下一段路线的第三个场景",
+              "question_type": "situational_action",
+              "source_ids": [
+                "NGL_MECH",
+                "NGL_REBUILD"
+              ],
+              "modes": [],
+              "options": [
+                {
+                  "id": "A",
+                  "label": "去没去过的地方，觉得这次可能够得到",
+                  "signal": "wanderer"
+                },
+                {
+                  "id": "B",
+                  "label": "走一遍熟路，想对比和原来差多少",
+                  "signal": "puzzle_breaker"
+                }
+              ],
+              "design_purpose": "识别体验移动、读地形和找出新路的偏好。",
+              "interpretation_boundary": "只解释这次情境的偏好；不由效率、胜负或未体验推断能力与现实人格。",
+              "id": "NIGHTINGALEPC29006.ALT2"
+            }
+          ]
+        },
+        {
+          "id": "NIGHTINGALEPC29007",
+          "number": 7,
+          "variants": [
+            {
+              "text": "刚招到能帮忙采集的幸存者。你想现在带他去下一片，还是先给自己定好这趟要带什么？",
+              "scene": "第一趟带谁、带什么",
+              "question_type": "situational_action",
+              "source_ids": [
+                "NGL_MECH",
+                "NGL_PC"
+              ],
+              "modes": [],
+              "options": [
+                {
+                  "id": "A",
+                  "label": "先带他出门，想看看一起走时他会做什么",
+                  "signal": "role_player"
+                },
+                {
+                  "id": "B",
+                  "label": "先整理行囊，想好自己这趟主要带什么回来",
+                  "signal": "systems_builder"
+                }
+              ],
+              "design_purpose": "观察玩家在虚构随从与资源中的安排。",
+              "interpretation_boundary": "只解释这次情境的偏好；不由效率、胜负或未体验推断能力与现实人格。",
+              "id": "NIGHTINGALEPC29007.V1"
+            },
+            {
+              "text": "外出收回一批材料，庄园还是老样子。你先去开工作台，还是把助手采的东西也清点一下？",
+              "scene": "第一趟带谁、带什么的另一情境",
+              "question_type": "situational_action",
+              "source_ids": [
+                "NGL_MECH",
+                "NGL_PC"
+              ],
+              "modes": [],
+              "options": [
+                {
+                  "id": "A",
+                  "label": "去开工作台，想先做回家前就在等的那件",
+                  "signal": "quest_board"
+                },
+                {
+                  "id": "B",
+                  "label": "先看两边带回来的东西，方便决定怎么分",
+                  "signal": "systems_builder"
+                }
+              ],
+              "design_purpose": "观察玩家在虚构随从与资源中的安排。",
+              "interpretation_boundary": "只解释这次情境的偏好；不由效率、胜负或未体验推断能力与现实人格。",
+              "id": "NIGHTINGALEPC29007.ALT1"
+            },
+            {
+              "text": "路线中还可以多采一类资源，但回庄园已经能做想要的台子。你先继续收，还是现在回去开工？",
+              "scene": "第一趟带谁、带什么的第三个场景",
+              "question_type": "situational_action",
+              "source_ids": [
+                "NGL_MECH",
+                "NGL_TOOLS"
+              ],
+              "modes": [],
+              "options": [
+                {
+                  "id": "A",
+                  "label": "多带一些，以后别为了同一批东西来回跑",
+                  "signal": "systems_builder"
+                },
+                {
+                  "id": "B",
+                  "label": "先回去做台子，想让它这会儿就用起来",
+                  "signal": "growth_keeper"
+                }
+              ],
+              "design_purpose": "观察玩家在虚构随从与资源中的安排。",
+              "interpretation_boundary": "只解释这次情境的偏好；不由效率、胜负或未体验推断能力与现实人格。",
+              "id": "NIGHTINGALEPC29007.ALT2"
+            }
+          ]
+        },
+        {
+          "id": "NIGHTINGALEPC29008",
+          "number": 8,
+          "variants": [
+            {
+              "text": "想让庄园看起来顺眼，传送回来又不想难找工作台。你先定外墙风格，还是先把常用物件摆好？",
+              "scene": "第一间屋子留点什么",
+              "question_type": "situational_action",
+              "source_ids": [
+                "NGL_PC",
+                "NGL_REBUILD"
+              ],
+              "modes": [],
+              "options": [
+                {
+                  "id": "A",
+                  "label": "先摆常用物件，一回来就能用",
+                  "signal": "systems_builder"
+                },
+                {
+                  "id": "B",
+                  "label": "先挑外墙和屋子样式，决定从门口看到什么",
+                  "signal": "style_director"
+                }
+              ],
+              "design_purpose": "比较外观安排、工坊秩序和装饰。",
+              "interpretation_boundary": "只解释这次情境的偏好；不由效率、胜负或未体验推断能力与现实人格。",
+              "id": "NIGHTINGALEPC29008.V1"
+            },
+            {
+              "text": "已经有好用的衣物，也解锁了外观功能。你先配一套看着喜欢的，还是接下来先做新界域要用的东西？",
+              "scene": "第一间屋子留点什么的另一情境",
+              "question_type": "situational_action",
+              "source_ids": [
+                "NGL_MECH",
+                "NGL_WINTER"
+              ],
+              "modes": [],
+              "options": [
+                {
+                  "id": "A",
+                  "label": "先把出门的东西做完，回来再配",
+                  "signal": "quest_board"
+                },
+                {
+                  "id": "B",
+                  "label": "先换外观，想让界域行者长成自己喜欢的样子",
+                  "signal": "style_director"
+                }
+              ],
+              "design_purpose": "比较外观安排、工坊秩序和装饰。",
+              "interpretation_boundary": "只解释这次情境的偏好；不由效率、胜负或未体验推断能力与现实人格。",
+              "id": "NIGHTINGALEPC29008.ALT1"
+            },
+            {
+              "text": "解锁了 Pepys 储物箱。你先放一件东西试试能不能从别处取，还是先用手头的料做东西？",
+              "scene": "第一间屋子留点什么的第三个场景",
+              "question_type": "situational_action",
+              "source_ids": [
+                "NGL_PLAY",
+                "NGL_REBUILD"
+              ],
+              "modes": [],
+              "options": [
+                {
+                  "id": "A",
+                  "label": "先做正在等的配方，储物下次再整理",
+                  "signal": "quest_board"
+                },
+                {
+                  "id": "B",
+                  "label": "先试储物箱，想看跨界拿东西怎么用",
+                  "signal": "puzzle_breaker"
+                }
+              ],
+              "design_purpose": "比较外观安排、工坊秩序和装饰。",
+              "interpretation_boundary": "只解释这次情境的偏好；不由效率、胜负或未体验推断能力与现实人格。",
+              "id": "NIGHTINGALEPC29008.ALT2"
+            }
+          ]
+        },
+        {
+          "id": "NIGHTINGALEPC29009",
+          "number": 9,
+          "variants": [
+            {
+              "text": "回想 Puck 给的卡改变了天空，你更想重看天色变掉，还是重走天空还红的时候？",
+              "scene": "回想界域变化那一下",
+              "question_type": "experience_reflection",
+              "source_ids": [
+                "NGL_PLAY",
+                "NGL_ABEY"
+              ],
+              "modes": [],
+              "options": [
+                {
+                  "id": "A",
+                  "label": "重看变亮的一刻，最记得景色突然换样",
+                  "signal": "style_director"
+                },
+                {
+                  "id": "B",
+                  "label": "重走红天那段，想看当时哪条路没看清",
+                  "signal": "wanderer"
+                }
+              ],
+              "design_purpose": "回顾场景、规则实验与走过的故事。",
+              "interpretation_boundary": "只解释这次情境的偏好；不由效率、胜负或未体验推断能力与现实人格。",
+              "id": "NIGHTINGALEPC29009.V1"
+            },
+            {
+              "text": "用过低重力卡以后，你最想再试雨伞滑到陌生处，还是把卡用在以前熟悉的地图？",
+              "scene": "回想界域变化那一下的另一情境",
+              "question_type": "experience_reflection",
+              "source_ids": [
+                "NGL_MECH",
+                "NGL_REBUILD"
+              ],
+              "modes": [],
+              "options": [
+                {
+                  "id": "A",
+                  "label": "还是想去没到过的地方，玩一次意外落点",
+                  "signal": "wanderer"
+                },
+                {
+                  "id": "B",
+                  "label": "去熟地方，想比较路在哪一段有变化",
+                  "signal": "puzzle_breaker"
+                }
+              ],
+              "design_purpose": "回顾场景、规则实验与走过的故事。",
+              "interpretation_boundary": "只解释这次情境的偏好；不由效率、胜负或未体验推断能力与现实人格。",
+              "id": "NIGHTINGALEPC29009.ALT1"
+            },
+            {
+              "text": "走过几个故事界域后，哪个记得更清楚，后来遇见的人，还是从枢纽推门进去的那一眼？",
+              "scene": "回想界域变化那一下的第三个场景",
+              "question_type": "experience_reflection",
+              "source_ids": [
+                "NGL_INT",
+                "NGL_ABEY",
+                "NGL_PC"
+              ],
+              "modes": [],
+              "options": [
+                {
+                  "id": "A",
+                  "label": "遇见的人，最想知道他们后来怎样",
+                  "signal": "role_player"
+                },
+                {
+                  "id": "B",
+                  "label": "推开门那下，好奇新地方是什么样",
+                  "signal": "style_director"
+                }
+              ],
+              "design_purpose": "回顾场景、规则实验与走过的故事。",
+              "interpretation_boundary": "只解释这次情境的偏好；不由效率、胜负或未体验推断能力与现实人格。",
+              "id": "NIGHTINGALEPC29009.ALT2"
+            }
+          ]
+        },
+        {
+          "id": "NIGHTINGALEPC29010",
+          "number": 10,
+          "variants": [
+            {
+              "text": "第一次用地图直接回庄园，最记得马上进工作台，还是回来看见自己搭的屋子？",
+              "scene": "哪一次返家最想再来",
+              "question_type": "experience_reflection",
+              "source_ids": [
+                "NGL_PLAY",
+                "NGL_PC"
+              ],
+              "modes": [],
+              "options": [
+                {
+                  "id": "A",
+                  "label": "看到老屋，觉得跑这一趟终于回到自己的地方",
+                  "signal": "cozy_resident"
+                },
+                {
+                  "id": "B",
+                  "label": "马上进工作台，材料终于有地方要用",
+                  "signal": "growth_keeper"
+                }
+              ],
+              "design_purpose": "回忆经营、做成和屋内氛围。",
+              "interpretation_boundary": "只解释这次情境的偏好；不由效率、胜负或未体验推断能力与现实人格。",
+              "id": "NIGHTINGALEPC29010.V1"
+            },
+            {
+              "text": "想起有次把居所换到另一片界域，你最在意新家地点，还是箱子和工作台终于都摆好？",
+              "scene": "哪一次返家最想再来的另一情境",
+              "question_type": "experience_reflection",
+              "source_ids": [
+                "NGL_REBUILD",
+                "NGL_PC"
+              ],
+              "modes": [],
+              "options": [
+                {
+                  "id": "A",
+                  "label": "都摆好那会儿，回来一眼知道哪里拿什么",
+                  "signal": "systems_builder"
+                },
+                {
+                  "id": "B",
+                  "label": "最在意地点，想再看看窗外和出去的路",
+                  "signal": "style_director"
+                }
+              ],
+              "design_purpose": "回忆经营、做成和屋内氛围。",
+              "interpretation_boundary": "只解释这次情境的偏好；不由效率、胜负或未体验推断能力与现实人格。",
+              "id": "NIGHTINGALEPC29010.ALT1"
+            },
+            {
+              "text": "工作台旁加过辅助设施后，回想起来，更想看看那个角落布置成什么样，还是配方的变化？",
+              "scene": "哪一次返家最想再来的第三个场景",
+              "question_type": "experience_reflection",
+              "source_ids": [
+                "NGL_REBUILD",
+                "NGL_MOD"
+              ],
+              "modes": [],
+              "options": [
+                {
+                  "id": "A",
+                  "label": "想看配方，比较改过后哪件真的不一样",
+                  "signal": "build_alchemist"
+                },
+                {
+                  "id": "B",
+                  "label": "想看房里那块，一眼就知道自己当时喜欢什么",
+                  "signal": "style_director"
+                }
+              ],
+              "design_purpose": "回忆经营、做成和屋内氛围。",
+              "interpretation_boundary": "只解释这次情境的偏好；不由效率、胜负或未体验推断能力与现实人格。",
+              "id": "NIGHTINGALEPC29010.ALT2"
+            }
+          ]
+        },
+        {
+          "id": "NIGHTINGALEPC29011",
+          "number": 11,
+          "variants": [
+            {
+              "text": "用雨伞在新地方落过一次，最愿意重玩的是终于落到想去的台面，还是空中第一次看见那片地形？",
+              "scene": "跑界域时留下的画面",
+              "question_type": "experience_reflection",
+              "source_ids": [
+                "NGL_MECH",
+                "NGL_INT"
+              ],
+              "modes": [],
+              "options": [
+                {
+                  "id": "A",
+                  "label": "落到台面的一刻，当时觉得自己掌握了",
+                  "signal": "practice_seeker"
+                },
+                {
+                  "id": "B",
+                  "label": "空中那一眼，感觉还想知道另一边长什么样",
+                  "signal": "wanderer"
+                }
+              ],
+              "design_purpose": "比较熟练感、人物联系和路线发现。",
+              "interpretation_boundary": "只解释这次情境的偏好；不由效率、胜负或未体验推断能力与现实人格。",
+              "id": "NIGHTINGALEPC29011.V1"
+            },
+            {
+              "text": "带过幸存者以后，回想起某趟出门，你想到的是有人一路跟着，还是终于一起带回够用的材料？",
+              "scene": "跑界域时留下的画面的另一情境",
+              "question_type": "experience_reflection",
+              "source_ids": [
+                "NGL_PC",
+                "NGL_MECH"
+              ],
+              "modes": [],
+              "options": [
+                {
+                  "id": "A",
+                  "label": "想到有人一起逛，想再跑一趟有伴的路",
+                  "signal": "role_player"
+                },
+                {
+                  "id": "B",
+                  "label": "想到终于凑齐，回去能把那项工程做完",
+                  "signal": "growth_keeper"
+                }
+              ],
+              "design_purpose": "比较熟练感、人物联系和路线发现。",
+              "interpretation_boundary": "只解释这次情境的偏好；不由效率、胜负或未体验推断能力与现实人格。",
+              "id": "NIGHTINGALEPC29011.ALT1"
+            },
+            {
+              "text": "解锁高阶采集后，哪件事更想重来一次？是回去终于能采旧材料，还是做出不同材料的同一件东西？",
+              "scene": "跑界域时留下的画面的第三个场景",
+              "question_type": "experience_reflection",
+              "source_ids": [
+                "NGL_PLAY",
+                "NGL_MOD"
+              ],
+              "modes": [],
+              "options": [
+                {
+                  "id": "A",
+                  "label": "去旧地，想重温当时第一次够上条件",
+                  "signal": "growth_keeper"
+                },
+                {
+                  "id": "B",
+                  "label": "试两份材料，想再比较它们做出来的区别",
+                  "signal": "build_alchemist"
+                }
+              ],
+              "design_purpose": "比较熟练感、人物联系和路线发现。",
+              "interpretation_boundary": "只解释这次情境的偏好；不由效率、胜负或未体验推断能力与现实人格。",
+              "id": "NIGHTINGALEPC29011.ALT2"
+            }
+          ]
+        },
+        {
+          "id": "NIGHTINGALEPC29012",
+          "number": 12,
+          "variants": [
+            {
+              "text": "再打开这档，你想先把庄园还缺的一块接上，还是开一张上次没用的界域卡？",
+              "scene": "再开存档先做什么",
+              "question_type": "experience_reflection",
+              "source_ids": [
+                "NGL_PC",
+                "NGL_REBUILD",
+                "NGL_MECH"
+              ],
+              "modes": [],
+              "options": [
+                {
+                  "id": "A",
+                  "label": "开界域卡，想看看还没开过的地方",
+                  "signal": "wanderer"
+                },
+                {
+                  "id": "B",
+                  "label": "先接庄园，想把一直空着那块补出来",
+                  "signal": "systems_builder"
+                }
+              ],
+              "design_purpose": "核对长期探索、经营和故事动机。",
+              "interpretation_boundary": "只解释这次情境的偏好；不由效率、胜负或未体验推断能力与现实人格。",
+              "id": "NIGHTINGALEPC29012.V1"
+            },
+            {
+              "text": "你已经见过几个剧情界域。下次想重听熟悉的一段剧情，还是再给庄园里的人和房子添点新东西？",
+              "scene": "再开存档先做什么的另一情境",
+              "question_type": "experience_reflection",
+              "source_ids": [
+                "NGL_INT",
+                "NGL_PC"
+              ],
+              "modes": [],
+              "options": [
+                {
+                  "id": "A",
+                  "label": "在庄园留一会儿，想慢慢把这里安顿好",
+                  "signal": "cozy_resident"
+                },
+                {
+                  "id": "B",
+                  "label": "沿原来的剧情走一段，想再看熟悉的人",
+                  "signal": "story_keeper"
+                }
+              ],
+              "design_purpose": "核对长期探索、经营和故事动机。",
+              "interpretation_boundary": "只解释这次情境的偏好；不由效率、胜负或未体验推断能力与现实人格。",
+              "id": "NIGHTINGALEPC29012.ALT1"
+            },
+            {
+              "text": "枢纽和庄园都已经走熟。再开游戏时，最想回去试一次没用过的次要卡，还是给工作台试个新材料？",
+              "scene": "再开存档先做什么的第三个场景",
+              "question_type": "experience_reflection",
+              "source_ids": [
+                "NGL_MECH",
+                "NGL_REBUILD",
+                "NGL_MOD"
+              ],
+              "modes": [],
+              "options": [
+                {
+                  "id": "A",
+                  "label": "去试新材料，想知道这次做出的东西能怎样",
+                  "signal": "build_alchemist"
+                },
+                {
+                  "id": "B",
+                  "label": "拿卡去界域，想看它会把场地变成什么样",
+                  "signal": "play_inventor"
+                }
+              ],
+              "design_purpose": "核对长期探索、经营和故事动机。",
+              "interpretation_boundary": "只解释这次情境的偏好；不由效率、胜负或未体验推断能力与现实人格。",
+              "id": "NIGHTINGALEPC29012.ALT2"
+            }
+          ]
+        }
+      ],
+      "version": "0.5.0+e14dc7b4af5c"
+    },
+    {
+      "id": "mixtapepc281",
+      "title": "Mixtape（冒险）",
+      "game_ids": [
+        "steam-2582320"
+      ],
+      "scope": "《Mixtape》Steam Windows 正式版与已发行的免费更新",
+      "author_review": "source_checked_and_editorially_revised",
+      "player_trial": "not_performed",
+      "status": "released_exploratory",
+      "editorial_notes": [
+        "范围是 2026 年 5 月 7 日发布的 Steam Windows 版及免费更新。",
+        "故事按原生章节顺序，实际取舍发生在可选互动顺序、停留、小游戏操作和章节回看。",
+        "所有选项为原创简体表达，保留公开英文人名、章名和音乐名。"
+      ],
+      "modes": [
+        {
+          "id": "default",
+          "label": "《Mixtape》Steam Windows 正式版与已发行的免费更新",
+          "initial_variants": {}
+        }
+      ],
+      "slots": [
+        {
+          "id": "MIXTAPEPC28101",
+          "number": 1,
+          "variants": [
+            {
+              "text": "进 Rockford 房间，唱片机、滑板、躺在床上的 Slater 都能点。你先做什么？",
+              "scene": "Rockford 房间：唱片机、滑板和 Slater",
+              "question_type": "situational_action",
+              "source_ids": [
+                "MX281_PC",
+                "MX281_INTERACT",
+                "MX281_FULL"
+              ],
+              "modes": [],
+              "options": [
+                {
+                  "id": "A",
+                  "label": "先摆弄唱片机，看看屋里听什么",
+                  "signal": "style_director"
+                },
+                {
+                  "id": "B",
+                  "label": "先看滑板，想知道她以前怎么用这块板",
+                  "signal": "wanderer"
+                },
+                {
+                  "id": "C",
+                  "label": "先找 Slater 聊两句",
+                  "signal": "role_player"
+                }
+              ],
+              "design_purpose": "比较先翻物件、先找朋友和先顺着剧情。",
+              "interpretation_boundary": "按当时可摆弄的东西和自己玩过的段落作答。",
+              "id": "MIXTAPEPC28101.V1"
+            },
+            {
+              "text": "Debbie 的房门打开了，架上有奖杯，绿柜上有照片。你先看哪件？",
+              "scene": "Debbie 房间：架子奖杯和梳妆台照片",
+              "question_type": "situational_action",
+              "source_ids": [
+                "MX281_INTERACT",
+                "MX281_ALTPLAY"
+              ],
+              "modes": [],
+              "options": [
+                {
+                  "id": "A",
+                  "label": "先看照片，想知道谁在那里留下过记忆",
+                  "signal": "role_player"
+                },
+                {
+                  "id": "B",
+                  "label": "先翻奖杯，想找房间主人的线索",
+                  "signal": "puzzle_breaker"
+                }
+              ],
+              "design_purpose": "比较先翻物件、先找朋友和先顺着剧情。",
+              "interpretation_boundary": "按当时可摆弄的东西和自己玩过的段落作答。",
+              "id": "MIXTAPEPC28101.ALT1"
+            },
+            {
+              "text": "到 Cassandra 家，床旁有磁带，柜里有奖杯。你先看哪边？",
+              "scene": "Cassandra 房间：床边磁带和奖杯柜",
+              "question_type": "situational_action",
+              "source_ids": [
+                "MX281_INTERACT",
+                "MX281_FULL"
+              ],
+              "modes": [],
+              "options": [
+                {
+                  "id": "A",
+                  "label": "先点 Cassandra，听她自己讲",
+                  "signal": "role_player"
+                },
+                {
+                  "id": "B",
+                  "label": "先看磁带，想知道她在家听什么",
+                  "signal": "style_director"
+                },
+                {
+                  "id": "C",
+                  "label": "先看柜里的奖杯，接上她的往事",
+                  "signal": "story_keeper"
+                }
+              ],
+              "design_purpose": "比较先翻物件、先找朋友和先顺着剧情。",
+              "interpretation_boundary": "按当时可摆弄的东西和自己玩过的段落作答。",
+              "id": "MIXTAPEPC28101.ALT2"
+            }
+          ]
+        },
+        {
+          "id": "MIXTAPEPC28102",
+          "number": 2,
+          "variants": [
+            {
+              "text": "开头三个人踩滑板下坡，游戏里可以带着滑板跳起来。你这趟想怎么玩？",
+              "scene": "开场和朋友下滑板长坡",
+              "question_type": "situational_action",
+              "source_ids": [
+                "MX281_PC",
+                "MX281_TRAILER",
+                "MX281_MUSIC",
+                "MX281_FULL"
+              ],
+              "modes": [],
+              "options": [
+                {
+                  "id": "A",
+                  "label": "先稳稳跟着两人，把歌听完",
+                  "signal": "cozy_resident"
+                },
+                {
+                  "id": "B",
+                  "label": "遇到顺手的地方就跳两次，试试手感",
+                  "signal": "play_inventor"
+                }
+              ],
+              "design_purpose": "区分摸清动作、忙着看目标和顺着已有节奏。",
+              "interpretation_boundary": "按当时可摆弄的东西和自己玩过的段落作答。",
+              "id": "MIXTAPEPC28102.V1"
+            },
+            {
+              "text": "轮到 Cassandra 打垒球，画面有瞄准圈，也能看到球飞来。你更靠什么来按下？",
+              "scene": "Cassandra 击垒球时看到缩圈",
+              "question_type": "situational_action",
+              "source_ids": [
+                "MX281_INTERACT",
+                "MX281_ACH"
+              ],
+              "modes": [],
+              "options": [
+                {
+                  "id": "A",
+                  "label": "盯着圈什么时候重合，跟提示来",
+                  "signal": "game_reference_first"
+                },
+                {
+                  "id": "B",
+                  "label": "多看投球的节奏，按自己判断挥棒",
+                  "signal": "practice_seeker"
+                }
+              ],
+              "design_purpose": "区分摸清动作、忙着看目标和顺着已有节奏。",
+              "interpretation_boundary": "按当时可摆弄的东西和自己玩过的段落作答。",
+              "id": "MIXTAPEPC28102.ALT1"
+            },
+            {
+              "text": "倒着飘起来的那段，几只小猪气球在路上。你怎么过？",
+              "scene": "回忆段落浮起来遇见小猪气球",
+              "question_type": "situational_action",
+              "source_ids": [
+                "MX281_TRAILER",
+                "MX281_ACH",
+                "MX281_FULL"
+              ],
+              "modes": [],
+              "options": [
+                {
+                  "id": "A",
+                  "label": "让人物沿着原路飘，腾出眼睛看背景",
+                  "signal": "style_director"
+                },
+                {
+                  "id": "B",
+                  "label": "转过去碰几只，想看看它们怎么弹开",
+                  "signal": "play_inventor"
+                }
+              ],
+              "design_purpose": "区分摸清动作、忙着看目标和顺着已有节奏。",
+              "interpretation_boundary": "按当时可摆弄的东西和自己玩过的段落作答。",
+              "id": "MIXTAPEPC28102.ALT2"
+            }
+          ]
+        },
+        {
+          "id": "MIXTAPEPC28103",
+          "number": 3,
+          "variants": [
+            {
+              "text": "打水漂时已经能离开，右手边的轮胎秋千还没试。你会做什么？",
+              "scene": "打水漂时右边有轮胎秋千",
+              "question_type": "situational_action",
+              "source_ids": [
+                "MX281_ACH",
+                "MX281_INTERACT",
+                "MX281_ALTPLAY"
+              ],
+              "modes": [],
+              "options": [
+                {
+                  "id": "A",
+                  "label": "再丢几颗，试试能不能穿过轮胎",
+                  "signal": "play_inventor"
+                },
+                {
+                  "id": "B",
+                  "label": "点离开，水边这段已经玩够了",
+                  "signal": "growth_keeper"
+                }
+              ],
+              "design_purpose": "比较逛够了才走、专门补一处目标或立即推进。",
+              "interpretation_boundary": "按当时可摆弄的东西和自己玩过的段落作答。",
+              "id": "MIXTAPEPC28103.V1"
+            },
+            {
+              "text": "过了恐龙公园的火山区，相机还能拍。要往前走前你还想做什么？",
+              "scene": "恐龙公园火山后还可拍照",
+              "question_type": "situational_action",
+              "source_ids": [
+                "MX281_PC",
+                "MX281_TRAILER",
+                "MX281_ACH",
+                "MX281_INTERACT"
+              ],
+              "modes": [],
+              "options": [
+                {
+                  "id": "A",
+                  "label": "换个角度，把刚才没拍清的东西拍进来",
+                  "signal": "style_director"
+                },
+                {
+                  "id": "B",
+                  "label": "再凑几张，想把这段的拍照成就做完",
+                  "signal": "collector"
+                },
+                {
+                  "id": "C",
+                  "label": "先往下走，看看队友到了哪儿",
+                  "signal": "growth_keeper"
+                }
+              ],
+              "design_purpose": "比较逛够了才走、专门补一处目标或立即推进。",
+              "interpretation_boundary": "按当时可摆弄的东西和自己玩过的段落作答。",
+              "id": "MIXTAPEPC28103.ALT1"
+            },
+            {
+              "text": "秘密据点的油漆罐能开刷门小游戏，黄色小冰箱也能看。你先做哪件？",
+              "scene": "屋外黄色冰箱与下一项刷门",
+              "question_type": "situational_action",
+              "source_ids": [
+                "MX281_INTERACT",
+                "MX281_FULL"
+              ],
+              "modes": [],
+              "options": [
+                {
+                  "id": "A",
+                  "label": "先看冰箱，这个地方还有不少没翻的",
+                  "signal": "wanderer"
+                },
+                {
+                  "id": "B",
+                  "label": "点油漆罐，看看三人怎么把这里收拾起来",
+                  "signal": "growth_keeper"
+                }
+              ],
+              "design_purpose": "比较逛够了才走、专门补一处目标或立即推进。",
+              "interpretation_boundary": "按当时可摆弄的东西和自己玩过的段落作答。",
+              "id": "MIXTAPEPC28103.ALT2"
+            }
+          ]
+        },
+        {
+          "id": "MIXTAPEPC28104",
+          "number": 4,
+          "variants": [
+            {
+              "text": "Rockford 的桌上卡带亮了，架上还有没点过的 CD。你先碰哪样？",
+              "scene": "房间桌上发光的卡带",
+              "question_type": "situational_action",
+              "source_ids": [
+                "MX281_INTERACT",
+                "MX281_ALTPLAY"
+              ],
+              "modes": [],
+              "options": [
+                {
+                  "id": "A",
+                  "label": "先看架上 CD，想补一补她的听歌口味",
+                  "signal": "wanderer"
+                },
+                {
+                  "id": "B",
+                  "label": "拿桌上卡带，想接着听下一段故事",
+                  "signal": "growth_keeper"
+                }
+              ],
+              "design_purpose": "区分推剧情、了解朋友以及为房间留一点停顿。",
+              "interpretation_boundary": "按当时可摆弄的东西和自己玩过的段落作答。",
+              "id": "MIXTAPEPC28104.V1"
+            },
+            {
+              "text": "做完冰沙回到房间，梳妆台抽屉能拉，朋友也还有话。你先做什么？",
+              "scene": "冰沙回来看到房间抽屉",
+              "question_type": "situational_action",
+              "source_ids": [
+                "MX281_INTERACT",
+                "MX281_FULL"
+              ],
+              "modes": [],
+              "options": [
+                {
+                  "id": "A",
+                  "label": "先拉开抽屉，在一堆旧东西里找票根",
+                  "signal": "puzzle_breaker"
+                },
+                {
+                  "id": "B",
+                  "label": "先听 Cassandra 和 Slater 还要说什么",
+                  "signal": "role_player"
+                }
+              ],
+              "design_purpose": "区分推剧情、了解朋友以及为房间留一点停顿。",
+              "interpretation_boundary": "按当时可摆弄的东西和自己玩过的段落作答。",
+              "id": "MIXTAPEPC28104.ALT1"
+            },
+            {
+              "text": "拍照亭回忆回来，柜上有贝壳，纸箱上有张照片。你先看什么？",
+              "scene": "拍照亭回来看到贝壳",
+              "question_type": "situational_action",
+              "source_ids": [
+                "MX281_INTERACT",
+                "MX281_ALTPLAY"
+              ],
+              "modes": [],
+              "options": [
+                {
+                  "id": "A",
+                  "label": "先看照片，想看看能不能认出里面的人",
+                  "signal": "puzzle_breaker"
+                },
+                {
+                  "id": "B",
+                  "label": "先拿贝壳看看，想知道它会带出哪段事",
+                  "signal": "wanderer"
+                }
+              ],
+              "design_purpose": "区分推剧情、了解朋友以及为房间留一点停顿。",
+              "interpretation_boundary": "按当时可摆弄的东西和自己玩过的段落作答。",
+              "id": "MIXTAPEPC28104.ALT2"
+            }
+          ]
+        },
+        {
+          "id": "MIXTAPEPC28105",
+          "number": 5,
+          "variants": [
+            {
+              "text": "Ultimate Slushie 里几种冰沙都能混。你会怎么装这一杯？",
+              "scene": "在冰沙机选几种口味",
+              "question_type": "situational_action",
+              "source_ids": [
+                "MX281_ACH",
+                "MX281_INTERACT",
+                "MX281_FULL"
+              ],
+              "modes": [],
+              "options": [
+                {
+                  "id": "A",
+                  "label": "知道 Slater 的配方了，就照他墙上那张重做",
+                  "signal": "game_reference_first"
+                },
+                {
+                  "id": "B",
+                  "label": "只装我最想选的味道",
+                  "signal": "cozy_resident"
+                },
+                {
+                  "id": "C",
+                  "label": "试个没喝过的混合口味，看看颜色变成什么",
+                  "signal": "play_inventor"
+                }
+              ],
+              "design_purpose": "区分照自己的口味、完成已有目标和玩出一个效果。",
+              "interpretation_boundary": "按当时可摆弄的东西和自己玩过的段落作答。",
+              "id": "MIXTAPEPC28105.V1"
+            },
+            {
+              "text": "到恐龙公园，手里相机可以用了。第一张你想怎么取景？",
+              "scene": "恐龙公园第一处有相机可拍",
+              "question_type": "situational_action",
+              "source_ids": [
+                "MX281_PC",
+                "MX281_PUB",
+                "MX281_TRAILER",
+                "MX281_ACH"
+              ],
+              "modes": [],
+              "options": [
+                {
+                  "id": "A",
+                  "label": "先转一圈，找刚进来时没注意到的角落",
+                  "signal": "wanderer"
+                },
+                {
+                  "id": "B",
+                  "label": "先拍大恐龙，让它进满画面",
+                  "signal": "style_director"
+                }
+              ],
+              "design_purpose": "区分照自己的口味、完成已有目标和玩出一个效果。",
+              "interpretation_boundary": "按当时可摆弄的东西和自己玩过的段落作答。",
+              "id": "MIXTAPEPC28105.ALT1"
+            },
+            {
+              "text": "刷门那段，整扇门还没铺色，滚筒在手。你会先刷哪里？",
+              "scene": "据点刷门一开始选滚筒从哪下手",
+              "question_type": "situational_action",
+              "source_ids": [
+                "MX281_ACH",
+                "MX281_INTERACT"
+              ],
+              "modes": [],
+              "options": [
+                {
+                  "id": "A",
+                  "label": "从门边一条条刷，想把没铺色的地方都填上",
+                  "signal": "management_status_review"
+                },
+                {
+                  "id": "B",
+                  "label": "从中间下滚筒，先看一大块变色",
+                  "signal": "style_director"
+                }
+              ],
+              "design_purpose": "区分照自己的口味、完成已有目标和玩出一个效果。",
+              "interpretation_boundary": "按当时可摆弄的东西和自己玩过的段落作答。",
+              "id": "MIXTAPEPC28105.ALT2"
+            }
+          ]
+        },
+        {
+          "id": "MIXTAPEPC28106",
+          "number": 6,
+          "variants": [
+            {
+              "text": "屋顶上 Slater 把 Minimaster 递给你换电池。刚拿到时，你会怎么上手？",
+              "scene": "屋顶 Slater 递来 Minimaster",
+              "question_type": "situational_action",
+              "source_ids": [
+                "MX281_ACH",
+                "MX281_INTERACT",
+                "MX281_FULL"
+              ],
+              "modes": [],
+              "options": [
+                {
+                  "id": "A",
+                  "label": "认得电池盖就直接开始，想顺手装好",
+                  "signal": "growth_keeper"
+                },
+                {
+                  "id": "B",
+                  "label": "先转一转找电池盖，看清再弄",
+                  "signal": "puzzle_breaker"
+                }
+              ],
+              "design_purpose": "比较先认清操作、保持手感和观察动起来的反应。",
+              "interpretation_boundary": "按当时可摆弄的东西和自己玩过的段落作答。",
+              "id": "MIXTAPEPC28106.V1"
+            },
+            {
+              "text": "搬沙发时分别控制两端，已经快到地上的标记了。你会怎么摆？",
+              "scene": "搬沙发时两人各控一端",
+              "question_type": "situational_action",
+              "source_ids": [
+                "MX281_ACH",
+                "MX281_INTERACT",
+                "MX281_FULL"
+              ],
+              "modes": [],
+              "options": [
+                {
+                  "id": "A",
+                  "label": "先摆正一端，另一端再慢慢拉到框里",
+                  "signal": "management_status_review"
+                },
+                {
+                  "id": "B",
+                  "label": "让两端一起移动，试着一次对齐",
+                  "signal": "practice_seeker"
+                }
+              ],
+              "design_purpose": "比较先认清操作、保持手感和观察动起来的反应。",
+              "interpretation_boundary": "按当时可摆弄的东西和自己玩过的段落作答。",
+              "id": "MIXTAPEPC28106.ALT1"
+            },
+            {
+              "text": "扫落叶时圈里还剩一堆，边缘也有几片。你先扫哪边？",
+              "scene": "扫叶圈里大堆和零星落叶",
+              "question_type": "situational_action",
+              "source_ids": [
+                "MX281_ACH",
+                "MX281_INTERACT"
+              ],
+              "modes": [],
+              "options": [
+                {
+                  "id": "A",
+                  "label": "从边上开始一片片清，看哪里还漏着",
+                  "signal": "management_status_review"
+                },
+                {
+                  "id": "B",
+                  "label": "先扫大堆，剩下的碎叶回头补",
+                  "signal": "growth_keeper"
+                }
+              ],
+              "design_purpose": "比较先认清操作、保持手感和观察动起来的反应。",
+              "interpretation_boundary": "按当时可摆弄的东西和自己玩过的段落作答。",
+              "id": "MIXTAPEPC28106.ALT2"
+            }
+          ]
+        },
+        {
+          "id": "MIXTAPEPC28107",
+          "number": 7,
+          "variants": [
+            {
+              "text": "Rockford 耳机那段结束，两个朋友和墙上钉着的东西都能点。你先看哪边？",
+              "scene": "耳机回忆结束后便笺板挂了东西",
+              "question_type": "situational_action",
+              "source_ids": [
+                "MX281_INTERACT",
+                "MX281_FULL",
+                "MX281_MUSIC"
+              ],
+              "modes": [],
+              "options": [
+                {
+                  "id": "A",
+                  "label": "先翻墙上的东西，想拼起那段记忆",
+                  "signal": "puzzle_breaker"
+                },
+                {
+                  "id": "B",
+                  "label": "先点朋友，想听他们怎么说起这副耳机",
+                  "signal": "role_player"
+                }
+              ],
+              "design_purpose": "比较从朋友身上读信息和从场景的小东西往回找。",
+              "interpretation_boundary": "按当时可摆弄的东西和自己玩过的段落作答。",
+              "id": "MIXTAPEPC28107.V1"
+            },
+            {
+              "text": "Slater 房里唱片机和鱼缸都有提示点。你想先看他的哪一面？",
+              "scene": "Slater 房间唱片机反侧是鱼缸",
+              "question_type": "situational_action",
+              "source_ids": [
+                "MX281_INTERACT",
+                "MX281_FULL"
+              ],
+              "modes": [],
+              "options": [
+                {
+                  "id": "A",
+                  "label": "先点鱼缸，想听他从这一排小东西说起",
+                  "signal": "wanderer"
+                },
+                {
+                  "id": "B",
+                  "label": "先点唱片机，想听他平时在放什么",
+                  "signal": "style_director"
+                }
+              ],
+              "design_purpose": "比较从朋友身上读信息和从场景的小东西往回找。",
+              "interpretation_boundary": "按当时可摆弄的东西和自己玩过的段落作答。",
+              "id": "MIXTAPEPC28107.ALT1"
+            },
+            {
+              "text": "派对里拿着 Slater 的摄录机，有白框，也有人举手。你先做什么？",
+              "scene": "旧派对手持摄录机时边上有人举手",
+              "question_type": "situational_action",
+              "source_ids": [
+                "MX281_ACH",
+                "MX281_INTERACT",
+                "MX281_FULL"
+              ],
+              "modes": [],
+              "options": [
+                {
+                  "id": "A",
+                  "label": "先跟白框走，把这段正要拍的人拍下来",
+                  "signal": "growth_keeper"
+                },
+                {
+                  "id": "B",
+                  "label": "先去和人击掌，逛一会儿再继续拍",
+                  "signal": "role_player"
+                }
+              ],
+              "design_purpose": "比较从朋友身上读信息和从场景的小东西往回找。",
+              "interpretation_boundary": "按当时可摆弄的东西和自己玩过的段落作答。",
+              "id": "MIXTAPEPC28107.ALT2"
+            }
+          ]
+        },
+        {
+          "id": "MIXTAPEPC28108",
+          "number": 8,
+          "variants": [
+            {
+              "text": "都通关了，Rockford 房间还有东西没翻。再打开游戏时你会先补吗？",
+              "scene": "用章节选择回补遗漏的房间交互",
+              "question_type": "situational_action",
+              "source_ids": [
+                "MX281_ACH",
+                "MX281_UP",
+                "MX281_INTERACT"
+              ],
+              "modes": [],
+              "options": [
+                {
+                  "id": "A",
+                  "label": "先选喜欢的章节重玩，房间之后再补",
+                  "signal": "cozy_resident"
+                },
+                {
+                  "id": "B",
+                  "label": "回到她房间，找找上次没点的东西",
+                  "signal": "collector"
+                }
+              ],
+              "design_purpose": "比较补过关、回看喜欢的段落和尝试通关后新内容。",
+              "interpretation_boundary": "按当时可摆弄的东西和自己玩过的段落作答。",
+              "id": "MIXTAPEPC28108.V1"
+            },
+            {
+              "text": "章节选择里能用 Play from Outro。想重看一段收尾时，你会怎么开？",
+              "scene": "想跳到已玩章节的末尾",
+              "question_type": "situational_action",
+              "source_ids": [
+                "MX281_UP"
+              ],
+              "modes": [],
+              "options": [
+                {
+                  "id": "A",
+                  "label": "直接从尾段进，看我现在想找的那一幕",
+                  "signal": "growth_keeper"
+                },
+                {
+                  "id": "B",
+                  "label": "从章节开头玩一遍，想带着前情看到最后",
+                  "signal": "story_keeper"
+                }
+              ],
+              "design_purpose": "比较补过关、回看喜欢的段落和尝试通关后新内容。",
+              "interpretation_boundary": "按当时可摆弄的东西和自己玩过的段落作答。",
+              "id": "MIXTAPEPC28108.ALT1"
+            },
+            {
+              "text": "通关后主菜单能进 Slater 的《The Dark Castle》。你还有一会儿，先点哪里？",
+              "scene": "通关后主菜单出现新收录",
+              "question_type": "situational_action",
+              "source_ids": [
+                "MX281_UP"
+              ],
+              "modes": [],
+              "options": [
+                {
+                  "id": "A",
+                  "label": "回章节选择，再玩一遍自己最喜欢的回忆",
+                  "signal": "cozy_resident"
+                },
+                {
+                  "id": "B",
+                  "label": "看看他的电子桌面，听听这段新音乐",
+                  "signal": "wanderer"
+                }
+              ],
+              "design_purpose": "比较补过关、回看喜欢的段落和尝试通关后新内容。",
+              "interpretation_boundary": "按当时可摆弄的东西和自己玩过的段落作答。",
+              "id": "MIXTAPEPC28108.ALT2"
+            }
+          ]
+        },
+        {
+          "id": "MIXTAPEPC28109",
+          "number": 9,
+          "variants": [
+            {
+              "text": "开场三人滑板，DEVO 的《That’s Good》一起来。什么让你最想记住这段？",
+              "scene": "DEVO 在三人滑板开场响起",
+              "question_type": "experience_reflection",
+              "source_ids": [
+                "MX281_TRAILER",
+                "MX281_MUSIC",
+                "MX281_FULL"
+              ],
+              "modes": [],
+              "options": [
+                {
+                  "id": "A",
+                  "label": "我可以跟着这一趟滑到底，感觉真在场",
+                  "signal": "play_inventor"
+                },
+                {
+                  "id": "B",
+                  "label": "拍手声正好和三个人的动作对上",
+                  "signal": "style_director"
+                },
+                {
+                  "id": "C",
+                  "label": "不用停下来介绍，三个人一起出门就知道熟得很",
+                  "signal": "role_player"
+                }
+              ],
+              "design_purpose": "区分听配乐、留意朋友动作和记住手感。",
+              "interpretation_boundary": "按当时可摆弄的东西和自己玩过的段落作答。",
+              "id": "MIXTAPEPC28109.V1"
+            },
+            {
+              "text": "从房间翻出旧录像，画面切到甩头那段。你最喜欢这个转场的什么？",
+              "scene": "从房间电视机切到 Headbanging",
+              "question_type": "experience_reflection",
+              "source_ids": [
+                "MX281_FULL",
+                "MX281_INTERACT"
+              ],
+              "modes": [],
+              "options": [
+                {
+                  "id": "A",
+                  "label": "想起他们以前就能为小事玩出一整段",
+                  "signal": "role_player"
+                },
+                {
+                  "id": "B",
+                  "label": "好像真把一段旧录像放活了",
+                  "signal": "style_director"
+                }
+              ],
+              "design_purpose": "区分听配乐、留意朋友动作和记住手感。",
+              "interpretation_boundary": "按当时可摆弄的东西和自己玩过的段落作答。",
+              "id": "MIXTAPEPC28109.ALT1"
+            },
+            {
+              "text": "海岸公路那段从地面变成飘在半空。你回想起来最记得哪一点？",
+              "scene": "海岸段回想车子漂起来",
+              "question_type": "experience_reflection",
+              "source_ids": [
+                "MX281_PC",
+                "MX281_TRAILER",
+                "MX281_FULL"
+              ],
+              "modes": [],
+              "options": [
+                {
+                  "id": "A",
+                  "label": "三个人好像终于可以多待一会儿",
+                  "signal": "role_player"
+                },
+                {
+                  "id": "B",
+                  "label": "想知道最后怎么接回眼前的故事",
+                  "signal": "story_keeper"
+                },
+                {
+                  "id": "C",
+                  "label": "一眨眼车子跟夜景都飘起来了",
+                  "signal": "style_director"
+                }
+              ],
+              "design_purpose": "区分听配乐、留意朋友动作和记住手感。",
+              "interpretation_boundary": "按当时可摆弄的东西和自己玩过的段落作答。",
+              "id": "MIXTAPEPC28109.ALT2"
+            }
+          ]
+        },
+        {
+          "id": "MIXTAPEPC28110",
+          "number": 10,
+          "variants": [
+            {
+              "text": "回到 Rockford 房间，把散着的相片挂回那条绳。你更爱这一步的哪点？",
+              "scene": "Headbanging 结束重新挂照片",
+              "question_type": "experience_reflection",
+              "source_ids": [
+                "MX281_INTERACT",
+                "MX281_ALTPLAY"
+              ],
+              "modes": [],
+              "options": [
+                {
+                  "id": "A",
+                  "label": "看它们排开以后，能想起三个人以前什么样",
+                  "signal": "role_player"
+                },
+                {
+                  "id": "B",
+                  "label": "喜欢找齐几张相片再放到一起",
+                  "signal": "collector"
+                }
+              ],
+              "design_purpose": "比较物件收集、留住人际日常和画面细节。",
+              "interpretation_boundary": "按当时可摆弄的东西和自己玩过的段落作答。",
+              "id": "MIXTAPEPC28110.V1"
+            },
+            {
+              "text": "Cassandra 房里，窗帘也有个很小的互动点。玩到这里你最留意什么？",
+              "scene": "回望 Cassandra 的窗帘和窗",
+              "question_type": "experience_reflection",
+              "source_ids": [
+                "MX281_INTERACT",
+                "MX281_ALTPLAY"
+              ],
+              "modes": [],
+              "options": [
+                {
+                  "id": "A",
+                  "label": "从布置里看她平时在房间里都做什么",
+                  "signal": "role_player"
+                },
+                {
+                  "id": "B",
+                  "label": "很喜欢窗和墙一小片的颜色",
+                  "signal": "style_director"
+                },
+                {
+                  "id": "C",
+                  "label": "好奇那些很不起眼的东西会不会也能点",
+                  "signal": "wanderer"
+                }
+              ],
+              "design_purpose": "比较物件收集、留住人际日常和画面细节。",
+              "interpretation_boundary": "按当时可摆弄的东西和自己玩过的段落作答。",
+              "id": "MIXTAPEPC28110.ALT1"
+            },
+            {
+              "text": "Slater 房间里，床上那盒磁带终于可以拿了。你更记得哪种感觉？",
+              "scene": "在 Slater 房间重新翻到床上那盘带",
+              "question_type": "experience_reflection",
+              "source_ids": [
+                "MX281_INTERACT",
+                "MX281_FULL"
+              ],
+              "modes": [],
+              "options": [
+                {
+                  "id": "A",
+                  "label": "他把自己的音乐拿出来分享，这件事更打动我",
+                  "signal": "role_player"
+                },
+                {
+                  "id": "B",
+                  "label": "从他的唱片、吉他一路翻到这里，东西接起来了",
+                  "signal": "puzzle_breaker"
+                }
+              ],
+              "design_purpose": "比较物件收集、留住人际日常和画面细节。",
+              "interpretation_boundary": "按当时可摆弄的东西和自己玩过的段落作答。",
+              "id": "MIXTAPEPC28110.ALT2"
+            }
+          ]
+        },
+        {
+          "id": "MIXTAPEPC28111",
+          "number": 11,
+          "variants": [
+            {
+              "text": "拍照亭那一段过后，你最会想起什么？",
+              "scene": "房间旧照引出两人拍照亭",
+              "question_type": "experience_reflection",
+              "source_ids": [
+                "MX281_FULL",
+                "MX281_INTERACT"
+              ],
+              "modes": [],
+              "options": [
+                {
+                  "id": "A",
+                  "label": "相片按帧出来，好像真在翻一排旧照片",
+                  "signal": "style_director"
+                },
+                {
+                  "id": "B",
+                  "label": "两个人可以一块做傻样子那种放松",
+                  "signal": "play_inventor"
+                }
+              ],
+              "design_purpose": "分辨安静相处、自己动手和对景物的关注。",
+              "interpretation_boundary": "按当时可摆弄的东西和自己玩过的段落作答。",
+              "id": "MIXTAPEPC28111.V1"
+            },
+            {
+              "text": "三个人从林间小路找到 Ritz。你玩这段最舍不得匆匆过去的是什么？",
+              "scene": "第一次沿林间小路走向 Ritz",
+              "question_type": "experience_reflection",
+              "source_ids": [
+                "MX281_PUB",
+                "MX281_FULL",
+                "MX281_INTERACT"
+              ],
+              "modes": [],
+              "options": [
+                {
+                  "id": "A",
+                  "label": "想留心第一眼看到那地方时，朋友们各是什么样",
+                  "signal": "role_player"
+                },
+                {
+                  "id": "B",
+                  "label": "想跟着他们认一认这条陌生的路",
+                  "signal": "wanderer"
+                }
+              ],
+              "design_purpose": "分辨安静相处、自己动手和对景物的关注。",
+              "interpretation_boundary": "按当时可摆弄的东西和自己玩过的段落作答。",
+              "id": "MIXTAPEPC28111.ALT1"
+            },
+            {
+              "text": "Starlight Video 里一整排 VHS 摆在面前。你最怀念哪种体验？",
+              "scene": "Starlight Video 看到一柜旧录像带",
+              "question_type": "experience_reflection",
+              "source_ids": [
+                "MX281_FULL",
+                "MX281_INTERACT"
+              ],
+              "modes": [],
+              "options": [
+                {
+                  "id": "A",
+                  "label": "在一架旧录像里慢慢挑一盒",
+                  "signal": "collector"
+                },
+                {
+                  "id": "B",
+                  "label": "看这些旧包装和店里的布置",
+                  "signal": "style_director"
+                },
+                {
+                  "id": "C",
+                  "label": "帮 Slater 把几盒录像拿到柜台，做点小事",
+                  "signal": "growth_keeper"
+                }
+              ],
+              "design_purpose": "分辨安静相处、自己动手和对景物的关注。",
+              "interpretation_boundary": "按当时可摆弄的东西和自己玩过的段落作答。",
+              "id": "MIXTAPEPC28111.ALT2"
+            }
+          ]
+        },
+        {
+          "id": "MIXTAPEPC28112",
+          "number": 12,
+          "variants": [
+            {
+              "text": "Stacey 说想去纽约做音乐相关的工作。你想到她的歌单时，最在意什么？",
+              "scene": "Stacey 解释自己的音乐与去纽约打算",
+              "question_type": "experience_reflection",
+              "source_ids": [
+                "MX281_PUB",
+                "MX281_MUSIC",
+                "MX281_FULL"
+              ],
+              "modes": [],
+              "options": [
+                {
+                  "id": "A",
+                  "label": "听她说完以后想知道她最后会怎么告别",
+                  "signal": "story_keeper"
+                },
+                {
+                  "id": "B",
+                  "label": "她用歌怎么记住和朋友待过的日子",
+                  "signal": "role_player"
+                },
+                {
+                  "id": "C",
+                  "label": "她怎么把不同歌接进不同的场面",
+                  "signal": "style_director"
+                }
+              ],
+              "design_purpose": "比较记着人物选择、收藏片段及重玩玩法。",
+              "interpretation_boundary": "按当时可摆弄的东西和自己玩过的段落作答。",
+              "id": "MIXTAPEPC28112.V1"
+            },
+            {
+              "text": "看过最后的聚会后，再想到之前刷门、搬沙发、扫叶子。什么留下的印象更深？",
+              "scene": "派对之后再想起准备据点",
+              "question_type": "experience_reflection",
+              "source_ids": [
+                "MX281_PUB",
+                "MX281_ACH",
+                "MX281_INTERACT",
+                "MX281_FULL"
+              ],
+              "modes": [],
+              "options": [
+                {
+                  "id": "A",
+                  "label": "三个人竟能把这些平常事记那么久",
+                  "signal": "role_player"
+                },
+                {
+                  "id": "B",
+                  "label": "自己把小事情一件件动手完成",
+                  "signal": "growth_keeper"
+                },
+                {
+                  "id": "C",
+                  "label": "一段里换了好几种玩法，玩起来意外合拍",
+                  "signal": "play_inventor"
+                }
+              ],
+              "design_purpose": "比较记着人物选择、收藏片段及重玩玩法。",
+              "interpretation_boundary": "按当时可摆弄的东西和自己玩过的段落作答。",
+              "id": "MIXTAPEPC28112.ALT1"
+            },
+            {
+              "text": "最后一首歌听完了。下次你还想回来看哪一类片段？",
+              "scene": "最终章音乐落下后从标题再决定",
+              "question_type": "experience_reflection",
+              "source_ids": [
+                "MX281_PC",
+                "MX281_PUB",
+                "MX281_UP",
+                "MX281_FULL"
+              ],
+              "modes": [],
+              "options": [
+                {
+                  "id": "A",
+                  "label": "找还没翻过的卧室物件，把那些事连起来",
+                  "signal": "collector"
+                },
+                {
+                  "id": "B",
+                  "label": "挑一个小游戏，再试一次自己的手感",
+                  "signal": "practice_seeker"
+                },
+                {
+                  "id": "C",
+                  "label": "回到喜欢的歌对应的那章，单独再听一遍",
+                  "signal": "style_director"
+                }
+              ],
+              "design_purpose": "比较记着人物选择、收藏片段及重玩玩法。",
+              "interpretation_boundary": "按当时可摆弄的东西和自己玩过的段落作答。",
+              "id": "MIXTAPEPC28112.ALT2"
+            }
+          ]
+        }
+      ],
+      "version": "0.5.0+b8a85a8aa310"
+    },
+    {
+      "id": "native.nobunagas-ambition-awakening-base-pc",
+      "title": "信長之野望･新生",
+      "game_ids": [
+        "steam-1336980"
+      ],
+      "scope": "Windows Steam 原版 1.1.7",
+      "author_review": "source_checked_and_editorially_revised",
+      "player_trial": "not_performed",
+      "status": "released_exploratory",
+      "editorial_notes": [
+        "Steam App 1336980，Windows 公开构建 18823764（2025-06-13），原作可玩剧本和简体中文术语已逐题核对。",
+        "范围为原版的代官、领主、城主、内政和事件设置。奉行与评定众、扩充政策、额外剧本均未纳入。",
+        "家臣、城下与故事题目限定在游戏界面中已开放的功能，个别阶段须达到题中描述的条件。"
+      ],
+      "modes": [
+        {
+          "id": "default",
+          "label": "Windows Steam 原版 1.1.7",
+          "initial_variants": {}
+        }
+      ],
+      "slots": [
+        {
+          "id": "NATIVE.NOBUNAGAS-AMBITION-AWAKENING-BASE-PC01",
+          "number": 1,
+          "variants": [
+            {
+              "text": "直辖郡还没完全掌控，农村和商市都能推进。这个月劳力只够做一项，你先点哪个？",
+              "scene": "直辖郡今天只做一件事",
+              "question_type": "situational_action",
+              "source_ids": [
+                "NOBU1336980_COUNTY",
+                "NOBU1336980_LAND",
+                "NOBU1336980_MENU"
+              ],
+              "modes": [],
+              "options": [
+                {
+                  "id": "A",
+                  "label": "先点商市，想让下个月有更多钱能用",
+                  "signal": "collector"
+                },
+                {
+                  "id": "B",
+                  "label": "先点农村，想把这片郡的石高补起来",
+                  "signal": "growth_keeper"
+                }
+              ],
+              "design_purpose": "用农村、商市和开发用地的真实选项比较短期需求及家臣培养。",
+              "interpretation_boundary": "按照《信长之野望·新生》PC 原版的城下、家臣、评定和剧本体验作答。",
+              "id": "NATIVE.NOBUNAGAS-AMBITION-AWAKENING-BASE-PC01.V1"
+            },
+            {
+              "text": "郡的开发用地还剩一格，能建三斋市或庭园。你想先多一点商市收益，还是让代官多积功勋？",
+              "scene": "直辖郡今天只做一件事",
+              "question_type": "situational_action",
+              "source_ids": [
+                "NOBU1336980_COUNTY",
+                "NOBU1336980_LAND",
+                "NOBU1336980_DOMESTIC"
+              ],
+              "modes": [],
+              "options": [
+                {
+                  "id": "A",
+                  "label": "建庭园，想让负责这个郡的人早些升上来",
+                  "signal": "social_spark"
+                },
+                {
+                  "id": "B",
+                  "label": "建三斋市，这个郡还指望商市增加收入",
+                  "signal": "growth_keeper"
+                }
+              ],
+              "design_purpose": "用农村、商市和开发用地的真实选项比较短期需求及家臣培养。",
+              "interpretation_boundary": "按照《信长之野望·新生》PC 原版的城下、家臣、评定和剧本体验作答。",
+              "id": "NATIVE.NOBUNAGAS-AMBITION-AWAKENING-BASE-PC01.ALT1"
+            },
+            {
+              "text": "内政菜单能直接开发根据地的郡，代官也会自己做。眼下你会亲自安排这一格，还是把命令留给别处？",
+              "scene": "直辖郡今天只做一件事",
+              "question_type": "situational_action",
+              "source_ids": [
+                "NOBU1336980_COUNTY",
+                "NOBU1336980_LAND",
+                "NOBU1336980_ORDERS"
+              ],
+              "modes": [],
+              "options": [
+                {
+                  "id": "A",
+                  "label": "亲自点下去，这一格我有想先做的事",
+                  "signal": "quest_board"
+                },
+                {
+                  "id": "B",
+                  "label": "让代官做，我想先去处理另一座城的进度",
+                  "signal": "collector"
+                }
+              ],
+              "design_purpose": "用农村、商市和开发用地的真实选项比较短期需求及家臣培养。",
+              "interpretation_boundary": "按照《信长之野望·新生》PC 原版的城下、家臣、评定和剧本体验作答。",
+              "id": "NATIVE.NOBUNAGAS-AMBITION-AWAKENING-BASE-PC01.ALT2"
+            }
+          ]
+        },
+        {
+          "id": "NATIVE.NOBUNAGAS-AMBITION-AWAKENING-BASE-PC02",
+          "number": 2,
+          "variants": [
+            {
+              "text": "山城的城下只剩一处区划。你先盖商人町补商业，还是盖灌溉水道，减少这座城受灾的机会？",
+              "scene": "城下只剩一处能建",
+              "question_type": "situational_action",
+              "source_ids": [
+                "NOBU1336980_CITY",
+                "NOBU1336980_EVENTS",
+                "NOBU1336980_DOMESTIC"
+              ],
+              "modes": [],
+              "options": [
+                {
+                  "id": "A",
+                  "label": "盖灌溉水道，想先让这座城少受点灾",
+                  "signal": "puzzle_breaker"
+                },
+                {
+                  "id": "B",
+                  "label": "盖商人町，这个月的账面更缺钱",
+                  "signal": "collector"
+                }
+              ],
+              "design_purpose": "用城下设施的区划、自动方针和时间差做选择。",
+              "interpretation_boundary": "按照《信长之野望·新生》PC 原版的城下、家臣、评定和剧本体验作答。",
+              "id": "NATIVE.NOBUNAGAS-AMBITION-AWAKENING-BASE-PC02.V1"
+            },
+            {
+              "text": "外城的城下已能选内政方针。你会让城主慢慢建，还是现在花钱直接盖一座想用的设施？",
+              "scene": "城下只剩一处能建",
+              "question_type": "situational_action",
+              "source_ids": [
+                "NOBU1336980_CITY",
+                "NOBU1336980_POLICY",
+                "NOBU1336980_LAND"
+              ],
+              "modes": [],
+              "options": [
+                {
+                  "id": "A",
+                  "label": "让城主照方针建，省下的钱还能给别处",
+                  "signal": "growth_keeper"
+                },
+                {
+                  "id": "B",
+                  "label": "直接盖，想让这项设施早点用起来",
+                  "signal": "collector"
+                }
+              ],
+              "design_purpose": "用城下设施的区划、自动方针和时间差做选择。",
+              "interpretation_boundary": "按照《信长之野望·新生》PC 原版的城下、家臣、评定和剧本体验作答。",
+              "id": "NATIVE.NOBUNAGAS-AMBITION-AWAKENING-BASE-PC02.ALT1"
+            },
+            {
+              "text": "城下的商人町达到增筑条件，城内还有区划能盖米行。这笔钱你先给商人町，还是给米行？",
+              "scene": "城下只剩一处能建",
+              "question_type": "situational_action",
+              "source_ids": [
+                "NOBU1336980_CITY",
+                "NOBU1336980_COUNTY",
+                "NOBU1336980_DOMESTIC"
+              ],
+              "modes": [],
+              "options": [
+                {
+                  "id": "A",
+                  "label": "先盖米行，希望这座城能多存一些粮",
+                  "signal": "puzzle_breaker"
+                },
+                {
+                  "id": "B",
+                  "label": "先增筑商人町，想把已有的商业收益做起来",
+                  "signal": "growth_keeper"
+                }
+              ],
+              "design_purpose": "用城下设施的区划、自动方针和时间差做选择。",
+              "interpretation_boundary": "按照《信长之野望·新生》PC 原版的城下、家臣、评定和剧本体验作答。",
+              "id": "NATIVE.NOBUNAGAS-AMBITION-AWAKENING-BASE-PC02.ALT2"
+            }
+          ]
+        },
+        {
+          "id": "NATIVE.NOBUNAGAS-AMBITION-AWAKENING-BASE-PC03",
+          "number": 3,
+          "variants": [
+            {
+              "text": "两名家臣可任直辖郡代官。一位政务高，一位刚当上组头。你把这个郡交给谁？",
+              "scene": "手上这位家臣给哪个岗位",
+              "question_type": "situational_action",
+              "source_ids": [
+                "NOBU1336980_LAND",
+                "NOBU1336980_COUNTY",
+                "NOBU1336980_DOMESTIC"
+              ],
+              "modes": [],
+              "options": [
+                {
+                  "id": "A",
+                  "label": "给政务高的，想先让郡的开发提速",
+                  "signal": "collector"
+                },
+                {
+                  "id": "B",
+                  "label": "给组头，想让他在这个岗位上攒功勋",
+                  "signal": "social_spark"
+                }
+              ],
+              "design_purpose": "用任命可撤换性、功勋或搭档关系观察选择标准。",
+              "interpretation_boundary": "按照《信长之野望·新生》PC 原版的城下、家臣、评定和剧本体验作答。",
+              "id": "NATIVE.NOBUNAGAS-AMBITION-AWAKENING-BASE-PC03.V1"
+            },
+            {
+              "text": "没有多余的人能当新郡的领主，城主已是部将。你把郡交给他，还是等新的人手？",
+              "scene": "手上这位家臣给哪个岗位",
+              "question_type": "situational_action",
+              "source_ids": [
+                "NOBU1336980_LAND",
+                "NOBU1336980_DOMESTIC",
+                "NOBU1336980_ORDERS"
+              ],
+              "modes": [],
+              "options": [
+                {
+                  "id": "A",
+                  "label": "再等人手，想单独选个合适的领主",
+                  "signal": "puzzle_breaker"
+                },
+                {
+                  "id": "B",
+                  "label": "先交城主，想让空着的郡马上有人管",
+                  "signal": "collector"
+                }
+              ],
+              "design_purpose": "用任命可撤换性、功勋或搭档关系观察选择标准。",
+              "interpretation_boundary": "按照《信长之野望·新生》PC 原版的城下、家臣、评定和剧本体验作答。",
+              "id": "NATIVE.NOBUNAGAS-AMBITION-AWAKENING-BASE-PC03.ALT1"
+            },
+            {
+              "text": "领主任命页上，两个人都够资格。一位政务高，另一位和城主更合得来。你选谁？",
+              "scene": "手上这位家臣给哪个岗位",
+              "question_type": "situational_action",
+              "source_ids": [
+                "NOBU1336980_LAND",
+                "NOBU1336980_DOMESTIC",
+                "NOBU1336980_MENU"
+              ],
+              "modes": [],
+              "options": [
+                {
+                  "id": "A",
+                  "label": "选政务高的，想让这片郡快些建起来",
+                  "signal": "growth_keeper"
+                },
+                {
+                  "id": "B",
+                  "label": "选合得来的，想让这一对城主和领主搭得顺",
+                  "signal": "social_spark"
+                }
+              ],
+              "design_purpose": "用任命可撤换性、功勋或搭档关系观察选择标准。",
+              "interpretation_boundary": "按照《信长之野望·新生》PC 原版的城下、家臣、评定和剧本体验作答。",
+              "id": "NATIVE.NOBUNAGAS-AMBITION-AWAKENING-BASE-PC03.ALT2"
+            }
+          ]
+        },
+        {
+          "id": "NATIVE.NOBUNAGAS-AMBITION-AWAKENING-BASE-PC04",
+          "number": 4,
+          "variants": [
+            {
+              "text": "“革新制度”能升到二级，升完就能重排领主。这个月钱不多，你马上办，还是先攒几个月？",
+              "scene": "政策开始前的准备",
+              "question_type": "situational_action",
+              "source_ids": [
+                "NOBU1336980_POLICY",
+                "NOBU1336980_LAND",
+                "NOBU1336980_MENU"
+              ],
+              "modes": [],
+              "options": [
+                {
+                  "id": "A",
+                  "label": "先攒钱，怕新政策拖住接下来几个城市项目",
+                  "signal": "puzzle_breaker"
+                },
+                {
+                  "id": "B",
+                  "label": "马上办，有几个郡想尽快换人接手",
+                  "signal": "build_alchemist"
+                }
+              ],
+              "design_purpose": "用每月花费与指定执行者比较原版的政策取舍。",
+              "interpretation_boundary": "按照《信长之野望·新生》PC 原版的城下、家臣、评定和剧本体验作答。",
+              "id": "NATIVE.NOBUNAGAS-AMBITION-AWAKENING-BASE-PC04.V1"
+            },
+            {
+              "text": "同一项政策，大名能主持，政务更高的部将城主也能执行。你想让谁先接下？",
+              "scene": "政策开始前的准备",
+              "question_type": "situational_action",
+              "source_ids": [
+                "NOBU1336980_POLICY",
+                "NOBU1336980_CITY",
+                "NOBU1336980_LAND"
+              ],
+              "modes": [],
+              "options": [
+                {
+                  "id": "A",
+                  "label": "大名来办，我想让城主先做完正在排的城建",
+                  "signal": "growth_keeper"
+                },
+                {
+                  "id": "B",
+                  "label": "让城主主持，想让政策的准备期短一点",
+                  "signal": "collector"
+                }
+              ],
+              "design_purpose": "用每月花费与指定执行者比较原版的政策取舍。",
+              "interpretation_boundary": "按照《信长之野望·新生》PC 原版的城下、家臣、评定和剧本体验作答。",
+              "id": "NATIVE.NOBUNAGAS-AMBITION-AWAKENING-BASE-PC04.ALT1"
+            },
+            {
+              "text": "交易港建好后，“海上运输”已经能颁布。你现在安排，还是先看看新港每月给城里带来多少收入？",
+              "scene": "政策开始前的准备",
+              "question_type": "situational_action",
+              "source_ids": [
+                "NOBU1336980_COUNTY",
+                "NOBU1336980_EVENTS",
+                "NOBU1336980_POLICY"
+              ],
+              "modes": [],
+              "options": [
+                {
+                  "id": "A",
+                  "label": "先看月收入，想弄清这笔维持费值不值",
+                  "signal": "quest_board"
+                },
+                {
+                  "id": "B",
+                  "label": "现在安排，想用上这座新港解锁的政策",
+                  "signal": "wanderer"
+                }
+              ],
+              "design_purpose": "用每月花费与指定执行者比较原版的政策取舍。",
+              "interpretation_boundary": "按照《信长之野望·新生》PC 原版的城下、家臣、评定和剧本体验作答。",
+              "id": "NATIVE.NOBUNAGAS-AMBITION-AWAKENING-BASE-PC04.ALT2"
+            }
+          ]
+        },
+        {
+          "id": "NATIVE.NOBUNAGAS-AMBITION-AWAKENING-BASE-PC05",
+          "number": 5,
+          "variants": [
+            {
+              "text": "商人有一件你想送给家臣的家宝，下个月又要付政策费用。这笔钱你现在花，还是留着？",
+              "scene": "评定一次先买什么",
+              "question_type": "situational_action",
+              "source_ids": [
+                "NOBU1336980_TRADING",
+                "NOBU1336980_COURT",
+                "NOBU1336980_POLICY"
+              ],
+              "modes": [],
+              "options": [
+                {
+                  "id": "A",
+                  "label": "买家宝，想让那位一直帮忙的家臣先收到",
+                  "signal": "social_spark"
+                },
+                {
+                  "id": "B",
+                  "label": "留给政策，想让安排好的事先正常走下去",
+                  "signal": "puzzle_breaker"
+                }
+              ],
+              "design_purpose": "通过家宝、季节限额和人事菜单权衡即时支出与家臣培养。",
+              "interpretation_boundary": "按照《信长之野望·新生》PC 原版的城下、家臣、评定和剧本体验作答。",
+              "id": "NATIVE.NOBUNAGAS-AMBITION-AWAKENING-BASE-PC05.V1"
+            },
+            {
+              "text": "刚换季，交易页刷新了额度。你会卖一部分库存缓解钱紧，还是留着等下一次行情？",
+              "scene": "评定一次先买什么",
+              "question_type": "situational_action",
+              "source_ids": [
+                "NOBU1336980_TRADING",
+                "NOBU1336980_MENU"
+              ],
+              "modes": [],
+              "options": [
+                {
+                  "id": "A",
+                  "label": "先留着，想等交易价合适的时候再处理",
+                  "signal": "cozy_resident"
+                },
+                {
+                  "id": "B",
+                  "label": "先卖一部分，城下最近需要一笔钱",
+                  "signal": "collector"
+                }
+              ],
+              "design_purpose": "通过家宝、季节限额和人事菜单权衡即时支出与家臣培养。",
+              "interpretation_boundary": "按照《信长之野望·新生》PC 原版的城下、家臣、评定和剧本体验作答。",
+              "id": "NATIVE.NOBUNAGAS-AMBITION-AWAKENING-BASE-PC05.ALT1"
+            },
+            {
+              "text": "评定里有能推举给家臣的官职，也有一件闲着的家宝。你想先给正缺鼓励的家臣哪样？",
+              "scene": "评定一次先买什么",
+              "question_type": "situational_action",
+              "source_ids": [
+                "NOBU1336980_COURT",
+                "NOBU1336980_MENU",
+                "NOBU1336980_TRADING"
+              ],
+              "modes": [],
+              "options": [
+                {
+                  "id": "A",
+                  "label": "推举官职，想给他一个长期留下的身份",
+                  "signal": "story_keeper"
+                },
+                {
+                  "id": "B",
+                  "label": "先授家宝，想补这位家臣当前的能力和忠诚",
+                  "signal": "social_spark"
+                }
+              ],
+              "design_purpose": "通过家宝、季节限额和人事菜单权衡即时支出与家臣培养。",
+              "interpretation_boundary": "按照《信长之野望·新生》PC 原版的城下、家臣、评定和剧本体验作答。",
+              "id": "NATIVE.NOBUNAGAS-AMBITION-AWAKENING-BASE-PC05.ALT2"
+            }
+          ]
+        },
+        {
+          "id": "NATIVE.NOBUNAGAS-AMBITION-AWAKENING-BASE-PC06",
+          "number": 6,
+          "variants": [
+            {
+              "text": "两位家臣同时呈报，一位找到可登用的浪人，另一位想扩大聚落。只能先签一份，你选哪个？",
+              "scene": "哪一份呈报先签",
+              "question_type": "situational_action",
+              "source_ids": [
+                "NOBU1336980_DOMESTIC",
+                "NOBU1336980_ORDERS",
+                "NOBU1336980_MENU"
+              ],
+              "modes": [],
+              "options": [
+                {
+                  "id": "A",
+                  "label": "先扩聚落，想让这一片郡多一笔收入",
+                  "signal": "growth_keeper"
+                },
+                {
+                  "id": "B",
+                  "label": "先看浪人，想把眼下的人手缺口补了",
+                  "signal": "social_spark"
+                }
+              ],
+              "design_purpose": "根据提出者、期限和实际作用处理原作中的主动呈报。",
+              "interpretation_boundary": "按照《信长之野望·新生》PC 原版的城下、家臣、评定和剧本体验作答。",
+              "id": "NATIVE.NOBUNAGAS-AMBITION-AWAKENING-BASE-PC06.V1"
+            },
+            {
+              "text": "灾后有个郡暂时没了收入，派家臣能快些恢复。这位人手也能去找浪人，你让他先做哪件？",
+              "scene": "哪一份呈报先签",
+              "question_type": "situational_action",
+              "source_ids": [
+                "NOBU1336980_EVENTS",
+                "NOBU1336980_ORDERS",
+                "NOBU1336980_MENU"
+              ],
+              "modes": [],
+              "options": [
+                {
+                  "id": "A",
+                  "label": "先派去灾后的郡，想让那里的账面早点恢复",
+                  "signal": "growth_keeper"
+                },
+                {
+                  "id": "B",
+                  "label": "先找浪人，这个郡还会随着时间慢慢恢复",
+                  "signal": "social_spark"
+                }
+              ],
+              "design_purpose": "根据提出者、期限和实际作用处理原作中的主动呈报。",
+              "interpretation_boundary": "按照《信长之野望·新生》PC 原版的城下、家臣、评定和剧本体验作答。",
+              "id": "NATIVE.NOBUNAGAS-AMBITION-AWAKENING-BASE-PC06.ALT1"
+            },
+            {
+              "text": "一个郡提出建设大市，另一城仍有商市没掌控。本月忙不过来，你先派人办哪件？",
+              "scene": "哪一份呈报先签",
+              "question_type": "situational_action",
+              "source_ids": [
+                "NOBU1336980_EVENTS",
+                "NOBU1336980_COUNTY",
+                "NOBU1336980_ORDERS"
+              ],
+              "modes": [],
+              "options": [
+                {
+                  "id": "A",
+                  "label": "先发展商业，把另一城还空着的几处商市管起来",
+                  "signal": "quest_board"
+                },
+                {
+                  "id": "B",
+                  "label": "先做大市，想看看这座郡能发展到什么样",
+                  "signal": "wanderer"
+                }
+              ],
+              "design_purpose": "根据提出者、期限和实际作用处理原作中的主动呈报。",
+              "interpretation_boundary": "按照《信长之野望·新生》PC 原版的城下、家臣、评定和剧本体验作答。",
+              "id": "NATIVE.NOBUNAGAS-AMBITION-AWAKENING-BASE-PC06.ALT2"
+            }
+          ]
+        },
+        {
+          "id": "NATIVE.NOBUNAGAS-AMBITION-AWAKENING-BASE-PC07",
+          "number": 7,
+          "variants": [
+            {
+              "text": "两座城掉出了根据地的统治范围。现在能花钱迁城，你会搬去覆盖它们，还是先留在现在的城？",
+              "scene": "外城还要怎么安排",
+              "question_type": "situational_action",
+              "source_ids": [
+                "NOBU1336980_BASE",
+                "NOBU1336980_CITY",
+                "NOBU1336980_MENU"
+              ],
+              "modes": [],
+              "options": [
+                {
+                  "id": "A",
+                  "label": "搬过去，想让这几座城的收入尽快恢复",
+                  "signal": "growth_keeper"
+                },
+                {
+                  "id": "B",
+                  "label": "先不搬，等城里的设施和每月开销安排好",
+                  "signal": "cozy_resident"
+                }
+              ],
+              "design_purpose": "用模拟的据点范围、领内诸策及亲善菜单判断玩家应对多项待办的办法。",
+              "interpretation_boundary": "按照《信长之野望·新生》PC 原版的城下、家臣、评定和剧本体验作答。",
+              "id": "NATIVE.NOBUNAGAS-AMBITION-AWAKENING-BASE-PC07.V1"
+            },
+            {
+              "text": "城主还在自己开发。领内诸策中“增强石高”和“发展商业”都能点，你给他加哪项指示？",
+              "scene": "外城还要怎么安排",
+              "question_type": "situational_action",
+              "source_ids": [
+                "NOBU1336980_ORDERS",
+                "NOBU1336980_LAND",
+                "NOBU1336980_COUNTY"
+              ],
+              "modes": [],
+              "options": [
+                {
+                  "id": "A",
+                  "label": "发展商业，我想尽快把这座城的收入做起来",
+                  "signal": "collector"
+                },
+                {
+                  "id": "B",
+                  "label": "增强石高，先把这个城没掌控的农村补上",
+                  "signal": "puzzle_breaker"
+                }
+              ],
+              "design_purpose": "用模拟的据点范围、领内诸策及亲善菜单判断玩家应对多项待办的办法。",
+              "interpretation_boundary": "按照《信长之野望·新生》PC 原版的城下、家臣、评定和剧本体验作答。",
+              "id": "NATIVE.NOBUNAGAS-AMBITION-AWAKENING-BASE-PC07.ALT1"
+            },
+            {
+              "text": "亲善和城下建造都要钱。家臣已能担任外交代理，你是现在派人攒信用，还是先建商人町？",
+              "scene": "外城还要怎么安排",
+              "question_type": "situational_action",
+              "source_ids": [
+                "NOBU1336980_DIPLO",
+                "NOBU1336980_CITY",
+                "NOBU1336980_MENU"
+              ],
+              "modes": [],
+              "options": [
+                {
+                  "id": "A",
+                  "label": "先派人，想趁这边还能交涉先攒信用",
+                  "signal": "social_spark"
+                },
+                {
+                  "id": "B",
+                  "label": "先建商人町，让之后每月的支出有来源",
+                  "signal": "growth_keeper"
+                }
+              ],
+              "design_purpose": "用模拟的据点范围、领内诸策及亲善菜单判断玩家应对多项待办的办法。",
+              "interpretation_boundary": "按照《信长之野望·新生》PC 原版的城下、家臣、评定和剧本体验作答。",
+              "id": "NATIVE.NOBUNAGAS-AMBITION-AWAKENING-BASE-PC07.ALT2"
+            }
+          ]
+        },
+        {
+          "id": "NATIVE.NOBUNAGAS-AMBITION-AWAKENING-BASE-PC08",
+          "number": 8,
+          "variants": [
+            {
+              "text": "1582 年“如梦似幻”开局，“本能寺之变”可在事件一览里设置。你会开着看演出，还是关掉试这条新路线？",
+              "scene": "事件一览还亮着",
+              "question_type": "situational_action",
+              "source_ids": [
+                "NOBU1336980_STORY",
+                "NOBU1336980_EVENTS",
+                "NOBU1336980_MENU"
+              ],
+              "modes": [],
+              "options": [
+                {
+                  "id": "A",
+                  "label": "关掉，想看看这档少了那件事会走到哪里",
+                  "signal": "build_alchemist"
+                },
+                {
+                  "id": "B",
+                  "label": "开着，想看明智光秀的疑虑会怎样被讲出来",
+                  "signal": "story_keeper"
+                }
+              ],
+              "design_purpose": "把事件条件、开关和鉴赏菜单化成明确可操作的选择。",
+              "interpretation_boundary": "按照《信长之野望·新生》PC 原版的城下、家臣、评定和剧本体验作答。",
+              "id": "NATIVE.NOBUNAGAS-AMBITION-AWAKENING-BASE-PC08.V1"
+            },
+            {
+              "text": "“事件一览”显示一段剧情还有条件没达成。今晚只玩一会，你先核对条件，还是继续眼前的城下建设？",
+              "scene": "事件一览还亮着",
+              "question_type": "situational_action",
+              "source_ids": [
+                "NOBU1336980_EVENTS",
+                "NOBU1336980_MENU",
+                "NOBU1336980_CITY"
+              ],
+              "modes": [],
+              "options": [
+                {
+                  "id": "A",
+                  "label": "先核对，想知道这段剧情为什么还没出现",
+                  "signal": "rank_worker"
+                },
+                {
+                  "id": "B",
+                  "label": "先做城下建设，今天想把这座城安排完整",
+                  "signal": "growth_keeper"
+                }
+              ],
+              "design_purpose": "把事件条件、开关和鉴赏菜单化成明确可操作的选择。",
+              "interpretation_boundary": "按照《信长之野望·新生》PC 原版的城下、家臣、评定和剧本体验作答。",
+              "id": "NATIVE.NOBUNAGAS-AMBITION-AWAKENING-BASE-PC08.ALT1"
+            },
+            {
+              "text": "标题菜单的“鉴赏”里已经开放了一段历史事件。你先看完整演出，还是读旧档体验它前面的局面？",
+              "scene": "事件一览还亮着",
+              "question_type": "situational_action",
+              "source_ids": [
+                "NOBU1336980_OPEN",
+                "NOBU1336980_EVENTS",
+                "NOBU1336980_STORY"
+              ],
+              "modes": [],
+              "options": [
+                {
+                  "id": "A",
+                  "label": "读旧档，想接着看看当时地图和家臣的处境",
+                  "signal": "wanderer"
+                },
+                {
+                  "id": "B",
+                  "label": "先进鉴赏，想再看当时角色说的话",
+                  "signal": "story_keeper"
+                }
+              ],
+              "design_purpose": "把事件条件、开关和鉴赏菜单化成明确可操作的选择。",
+              "interpretation_boundary": "按照《信长之野望·新生》PC 原版的城下、家臣、评定和剧本体验作答。",
+              "id": "NATIVE.NOBUNAGAS-AMBITION-AWAKENING-BASE-PC08.ALT2"
+            }
+          ]
+        },
+        {
+          "id": "NATIVE.NOBUNAGAS-AMBITION-AWAKENING-BASE-PC09",
+          "number": 9,
+          "variants": [
+            {
+              "text": "回看“信长包围网”的开局，你更记得足利义昭终于再次上京的心愿，还是他后来与信长渐渐疏远？",
+              "scene": "同一段故事谁最吸引你",
+              "question_type": "experience_reflection",
+              "source_ids": [
+                "NOBU1336980_STORY",
+                "NOBU1336980_EVENTS"
+              ],
+              "modes": [],
+              "options": [
+                {
+                  "id": "A",
+                  "label": "记得上京，想再看他当时怎么理解复兴将军家",
+                  "signal": "story_keeper"
+                },
+                {
+                  "id": "B",
+                  "label": "记得两人疏远，想看最初的承诺哪里变了",
+                  "signal": "social_spark"
+                }
+              ],
+              "design_purpose": "回顾原版剧本和人物处境中的不同记忆。",
+              "interpretation_boundary": "按照《信长之野望·新生》PC 原版的城下、家臣、评定和剧本体验作答。",
+              "id": "NATIVE.NOBUNAGAS-AMBITION-AWAKENING-BASE-PC09.V1"
+            },
+            {
+              "text": "玩过“如梦似幻”后，你更愿意回看织田家的开局，还是切到真田昌幸那边，再看他面对局面变化的反应？",
+              "scene": "同一段故事谁最吸引你",
+              "question_type": "experience_reflection",
+              "source_ids": [
+                "NOBU1336980_STORY",
+                "NOBU1336980_SANADA",
+                "NOBU1336980_OPEN"
+              ],
+              "modes": [],
+              "options": [
+                {
+                  "id": "A",
+                  "label": "回真田家，想看看昌幸怎样理解眼前的几家",
+                  "signal": "wanderer"
+                },
+                {
+                  "id": "B",
+                  "label": "回织田家，想再看看明智光秀是怎么写的",
+                  "signal": "story_keeper"
+                }
+              ],
+              "design_purpose": "回顾原版剧本和人物处境中的不同记忆。",
+              "interpretation_boundary": "按照《信长之野望·新生》PC 原版的城下、家臣、评定和剧本体验作答。",
+              "id": "NATIVE.NOBUNAGAS-AMBITION-AWAKENING-BASE-PC09.ALT1"
+            },
+            {
+              "text": "1560 年剧本中，信长刚统一尾张，今川义元已准备西进。回想开场，你更想从哪边重看这段局面？",
+              "scene": "同一段故事谁最吸引你",
+              "question_type": "experience_reflection",
+              "source_ids": [
+                "NOBU1336980_STORY",
+                "NOBU1336980_OPEN",
+                "NOBU1336980_EVENTS"
+              ],
+              "modes": [],
+              "options": [
+                {
+                  "id": "A",
+                  "label": "从信长这边看，想再看看刚统一的尾张是什么样",
+                  "signal": "growth_keeper"
+                },
+                {
+                  "id": "B",
+                  "label": "从今川这边看，想听听剧情怎样交代他的处境",
+                  "signal": "story_keeper"
+                }
+              ],
+              "design_purpose": "回顾原版剧本和人物处境中的不同记忆。",
+              "interpretation_boundary": "按照《信长之野望·新生》PC 原版的城下、家臣、评定和剧本体验作答。",
+              "id": "NATIVE.NOBUNAGAS-AMBITION-AWAKENING-BASE-PC09.ALT2"
+            }
+          ]
+        },
+        {
+          "id": "NATIVE.NOBUNAGAS-AMBITION-AWAKENING-BASE-PC10",
+          "number": 10,
+          "variants": [
+            {
+              "text": "玩过 1570 年只有小田城的小田家后，你最想重看菅谷政贞的开局，还是第一次终于不用让每位家臣都当代官？",
+              "scene": "从旧档重来的一步",
+              "question_type": "experience_reflection",
+              "source_ids": [
+                "NOBU1336980_ODA",
+                "NOBU1336980_STORY",
+                "NOBU1336980_LAND"
+              ],
+              "modes": [],
+              "options": [
+                {
+                  "id": "A",
+                  "label": "看人手补齐后，我记得空着的郡终于有人了",
+                  "signal": "growth_keeper"
+                },
+                {
+                  "id": "B",
+                  "label": "看菅谷，想再记一下最早靠哪些人帮忙",
+                  "signal": "social_spark"
+                }
+              ],
+              "design_purpose": "在小田、因灾恢复和高阶聚落的记忆上比较玩家想回看的过程。",
+              "interpretation_boundary": "按照《信长之野望·新生》PC 原版的城下、家臣、评定和剧本体验作答。",
+              "id": "NATIVE.NOBUNAGAS-AMBITION-AWAKENING-BASE-PC10.V1"
+            },
+            {
+              "text": "洪水过后有城的商市掌控掉了。回想那一轮，你更记得收到灾情提示，还是后来看到商市重新进账？",
+              "scene": "从旧档重来的一步",
+              "question_type": "experience_reflection",
+              "source_ids": [
+                "NOBU1336980_EVENTS",
+                "NOBU1336980_COUNTY",
+                "NOBU1336980_MENU"
+              ],
+              "modes": [],
+              "options": [
+                {
+                  "id": "A",
+                  "label": "记得灾情提示，想看清那次哪些地方受了影响",
+                  "signal": "rank_worker"
+                },
+                {
+                  "id": "B",
+                  "label": "记得重新进账，想重看那几个月怎么安排过来的",
+                  "signal": "puzzle_breaker"
+                }
+              ],
+              "design_purpose": "在小田、因灾恢复和高阶聚落的记忆上比较玩家想回看的过程。",
+              "interpretation_boundary": "按照《信长之野望·新生》PC 原版的城下、家臣、评定和剧本体验作答。",
+              "id": "NATIVE.NOBUNAGAS-AMBITION-AWAKENING-BASE-PC10.ALT1"
+            },
+            {
+              "text": "第一次收到建交易港的呈报，你更想回看家臣提议的那刻，还是商港终于在郡里落成的时候？",
+              "scene": "从旧档重来的一步",
+              "question_type": "experience_reflection",
+              "source_ids": [
+                "NOBU1336980_EVENTS",
+                "NOBU1336980_COUNTY",
+                "NOBU1336980_DOMESTIC"
+              ],
+              "modes": [],
+              "options": [
+                {
+                  "id": "A",
+                  "label": "看建好的交易港，想再看看成形后的那片城镇",
+                  "signal": "style_director"
+                },
+                {
+                  "id": "B",
+                  "label": "看家臣呈报，想知道当时是谁提出了这件事",
+                  "signal": "social_spark"
+                }
+              ],
+              "design_purpose": "在小田、因灾恢复和高阶聚落的记忆上比较玩家想回看的过程。",
+              "interpretation_boundary": "按照《信长之野望·新生》PC 原版的城下、家臣、评定和剧本体验作答。",
+              "id": "NATIVE.NOBUNAGAS-AMBITION-AWAKENING-BASE-PC10.ALT2"
+            }
+          ]
+        },
+        {
+          "id": "NATIVE.NOBUNAGAS-AMBITION-AWAKENING-BASE-PC11",
+          "number": 11,
+          "variants": [
+            {
+              "text": "你把一件家宝给过常年帮忙的家臣。回想那次，你更想看他能力的变化，还是后来把他任成城主的时候？",
+              "scene": "后来还想用谁",
+              "question_type": "experience_reflection",
+              "source_ids": [
+                "NOBU1336980_COURT",
+                "NOBU1336980_LAND",
+                "NOBU1336980_DOMESTIC"
+              ],
+              "modes": [],
+              "options": [
+                {
+                  "id": "A",
+                  "label": "看家宝后的能力，想知道这件东西帮到了什么",
+                  "signal": "rank_worker"
+                },
+                {
+                  "id": "B",
+                  "label": "看任成城主，想起他之前一直管哪些事",
+                  "signal": "social_spark"
+                }
+              ],
+              "design_purpose": "以实际人事记录和开局编辑回顾家臣用法及偏好的变化。",
+              "interpretation_boundary": "按照《信长之野望·新生》PC 原版的城下、家臣、评定和剧本体验作答。",
+              "id": "NATIVE.NOBUNAGAS-AMBITION-AWAKENING-BASE-PC11.V1"
+            },
+            {
+              "text": "原版自制过一名武将。重开时，你会保留他的头像能力，只换所属势力，还是从头再做一名？",
+              "scene": "后来还想用谁",
+              "question_type": "experience_reflection",
+              "source_ids": [
+                "NOBU1336980_OPEN",
+                "NOBU1336980_MENU"
+              ],
+              "modes": [],
+              "options": [
+                {
+                  "id": "A",
+                  "label": "再做一名，想用不同的能力和头像开始",
+                  "signal": "style_director"
+                },
+                {
+                  "id": "B",
+                  "label": "留原角色，想对照他进另一个势力时怎样发展",
+                  "signal": "rank_worker"
+                }
+              ],
+              "design_purpose": "以实际人事记录和开局编辑回顾家臣用法及偏好的变化。",
+              "interpretation_boundary": "按照《信长之野望·新生》PC 原版的城下、家臣、评定和剧本体验作答。",
+              "id": "NATIVE.NOBUNAGAS-AMBITION-AWAKENING-BASE-PC11.ALT1"
+            },
+            {
+              "text": "试过评定里让大名隐居后，你最想重看新大名继承家宝，还是旧大名改以普通武将身份继续活动？",
+              "scene": "后来还想用谁",
+              "question_type": "experience_reflection",
+              "source_ids": [
+                "NOBU1336980_COURT",
+                "NOBU1336980_OPEN"
+              ],
+              "modes": [],
+              "options": [
+                {
+                  "id": "A",
+                  "label": "看新大名接手，想知道前一代给他留了什么",
+                  "signal": "puzzle_breaker"
+                },
+                {
+                  "id": "B",
+                  "label": "看旧大名留下，想看看他在新位置能做什么",
+                  "signal": "social_spark"
+                }
+              ],
+              "design_purpose": "以实际人事记录和开局编辑回顾家臣用法及偏好的变化。",
+              "interpretation_boundary": "按照《信长之野望·新生》PC 原版的城下、家臣、评定和剧本体验作答。",
+              "id": "NATIVE.NOBUNAGAS-AMBITION-AWAKENING-BASE-PC11.ALT2"
+            }
+          ]
+        },
+        {
+          "id": "NATIVE.NOBUNAGAS-AMBITION-AWAKENING-BASE-PC12",
+          "number": 12,
+          "variants": [
+            {
+              "text": "第一次用“革新制度”三级换掉一位城主。你更记得任命时的名单，还是几个月后城的收入怎么变？",
+              "scene": "一座城到了别人手里",
+              "question_type": "experience_reflection",
+              "source_ids": [
+                "NOBU1336980_POLICY",
+                "NOBU1336980_LAND",
+                "NOBU1336980_CITY"
+              ],
+              "modes": [],
+              "options": [
+                {
+                  "id": "A",
+                  "label": "记得收入，想知道这次安排实际有了什么效果",
+                  "signal": "rank_worker"
+                },
+                {
+                  "id": "B",
+                  "label": "记得名单，想再看当时为什么让他接任",
+                  "signal": "social_spark"
+                }
+              ],
+              "design_purpose": "回顾主动分工和不同处理方式在城主成长、政策和经营结果上的影响。",
+              "interpretation_boundary": "按照《信长之野望·新生》PC 原版的城下、家臣、评定和剧本体验作答。",
+              "id": "NATIVE.NOBUNAGAS-AMBITION-AWAKENING-BASE-PC12.V1"
+            },
+            {
+              "text": "同一座城，试过一段时间让城主按内政方针建，也亲自增筑过。再玩你更想从哪一段接手？",
+              "scene": "一座城到了别人手里",
+              "question_type": "experience_reflection",
+              "source_ids": [
+                "NOBU1336980_CITY",
+                "NOBU1336980_POLICY",
+                "NOBU1336980_DOMESTIC"
+              ],
+              "modes": [],
+              "options": [
+                {
+                  "id": "A",
+                  "label": "接城主自建那段，喜欢家臣按方针把城长起来",
+                  "signal": "social_spark"
+                },
+                {
+                  "id": "B",
+                  "label": "接亲自增筑那段，想按自己的顺序把设施排完",
+                  "signal": "quest_board"
+                }
+              ],
+              "design_purpose": "回顾主动分工和不同处理方式在城主成长、政策和经营结果上的影响。",
+              "interpretation_boundary": "按照《信长之野望·新生》PC 原版的城下、家臣、评定和剧本体验作答。",
+              "id": "NATIVE.NOBUNAGAS-AMBITION-AWAKENING-BASE-PC12.ALT1"
+            },
+            {
+              "text": "开过同一家两次后，你想再用相同剧本验证另一套知行安排，还是把这家放到另一个原版有它的剧本？",
+              "scene": "一座城到了别人手里",
+              "question_type": "experience_reflection",
+              "source_ids": [
+                "NOBU1336980_OPEN",
+                "NOBU1336980_LAND",
+                "NOBU1336980_STORY"
+              ],
+              "modes": [],
+              "options": [
+                {
+                  "id": "A",
+                  "label": "换个开局年份，想看看同一家换了哪些人和局面",
+                  "signal": "wanderer"
+                },
+                {
+                  "id": "B",
+                  "label": "在同一剧本换知行，想看看两套人事安排有什么差别",
+                  "signal": "rank_worker"
+                }
+              ],
+              "design_purpose": "回顾主动分工和不同处理方式在城主成长、政策和经营结果上的影响。",
+              "interpretation_boundary": "按照《信长之野望·新生》PC 原版的城下、家臣、评定和剧本体验作答。",
+              "id": "NATIVE.NOBUNAGAS-AMBITION-AWAKENING-BASE-PC12.ALT2"
+            }
+          ]
+        }
+      ],
+      "version": "0.5.0+fa6082ad89c4"
+    }
+  ],
+  "sources": [
+    {
+      "id": "NGL_PC",
+      "title": "Inflexion Games Steam 简中商店",
+      "url": "https://store.steampowered.com/app/1928980/Nightingale/?l=schinese",
+      "kind": "official_product",
+      "checked_at": "2026-12-01",
+      "supports": [
+        "夜莺传说 Windows 本体、界域行者、探索、制作、庄园与离线单人生存"
+      ],
+      "limits": "不用于证明人格信号；不采用易变价格、伤害或数量。"
+    },
+    {
+      "id": "NGL_MOD",
+      "title": "Inflexion 正式 Steam 公告与联网模式说明",
+      "url": "https://steamcommunity.com/app/1928980/allnews/",
+      "kind": "developer_patch_notes",
+      "checked_at": "2026-12-01",
+      "supports": [
+        "官方专用托管变化、离线与自建房、材料属性、制作辅助设施、种地与家园"
+      ],
+      "limits": "不用于证明人格信号；不采用易变价格、伤害或数量。"
+    },
+    {
+      "id": "NGL_REBUILD",
+      "title": "Inflexion 界域重建更新原文镜像",
+      "url": "https://steamdb.info/patchnotes/15669966/",
+      "kind": "developer_patch_notes_mirror",
+      "checked_at": "2026-12-01",
+      "supports": [
+        "故事界域与非剧情界域，返回枢纽和居所，辅助设施可给工作台加成，建筑功能与卡牌"
+      ],
+      "limits": "不用于证明人格信号；不采用易变价格、伤害或数量。"
+    },
+    {
+      "id": "NGL_INT",
+      "title": "发行方采访 Inflexion 关于界域重建",
+      "url": "https://www.levelinfinite.com/news/inflexion-games-ceo-walks-us-through-big-realms-rebuilt-update-for-nightingale/",
+      "kind": "developer_interview",
+      "checked_at": "2026-12-01",
+      "supports": [
+        "剧情界域和新进度、可重复探索的界域、庄园建造和探索手感"
+      ],
+      "limits": "不用于证明人格信号；不采用易变价格、伤害或数量。"
+    },
+    {
+      "id": "NGL_PLAY",
+      "title": "Steam PC 版界域重建实录与可见功能",
+      "url": "https://steamcommunity.com/app/1928980/discussions/0/6495968678938447018/",
+      "kind": "firsthand_gameplay",
+      "checked_at": "2026-12-01",
+      "supports": [
+        "枢纽地球仪、Puck、储物 Pepys Box、跨界地图回居所、居所石碑和二阶工具"
+      ],
+      "limits": "不用于证明人格信号；不采用易变价格、伤害或数量。"
+    },
+    {
+      "id": "NGL_TOOLS",
+      "title": "PC 界域重建工作台流程实录",
+      "url": "https://www.youtube.com/watch?v=V-jwlj7KGNI",
+      "kind": "firsthand_gameplay",
+      "checked_at": "2026-12-01",
+      "supports": [
+        "初期工作台、制作工具、剧情界域采集和庄园回程"
+      ],
+      "limits": "不用于证明人格信号；不采用易变价格、伤害或数量。"
+    },
+    {
+      "id": "NGL_MECH",
+      "title": "Nightingale Steam 英文玩法说明",
+      "url": "https://store.steampowered.com/app/1928980/Nightingale/?l=english",
+      "kind": "official_product",
+      "checked_at": "2026-12-01",
+      "supports": [
+        "雨伞滑翔、轻重力和收获等次要界域卡、建材和外观、NPC 招募助手、合成资源"
+      ],
+      "limits": "不用于证明人格信号；不采用易变价格、伤害或数量。"
+    },
+    {
+      "id": "NGL_ABEY",
+      "title": "Nightingale 界域实玩条目",
+      "url": "https://nightingale.wiki.gg/wiki/Realm%3A_Abeyance",
+      "kind": "community_gameplay",
+      "checked_at": "2026-12-01",
+      "supports": [
+        "初始 Abeyance、枢纽的剧情门、转化装置、开局地图和庄园"
+      ],
+      "limits": "不用于证明人格信号；不采用易变价格、伤害或数量。"
+    },
+    {
+      "id": "NGL_WINTER",
+      "title": "Inflexion 更新：外观、染色与庄园",
+      "url": "https://playnightingale.com/news/nightingale-s-winter-update-is-here-",
+      "kind": "developer_patch_notes",
+      "checked_at": "2026-12-01",
+      "supports": [
+        "庄园、Glamour 外观与染色功能、可选物件"
+      ],
+      "limits": "不用于证明人格信号；不采用易变价格、伤害或数量。"
+    },
+    {
+      "id": "MX281_PC",
+      "title": "Steam：Mixtape Windows 正式版",
+      "url": "https://store.steampowered.com/app/2582320/",
+      "kind": "official_product",
+      "checked_at": "2026-12-01",
+      "supports": [
+        "2026 年 5 月 7 日正式发行",
+        "滑板、梦中飞行、恐龙公园、球类等记忆章节"
+      ],
+      "limits": "Steam App 2582320，题目按作品内的线性叙事和可操作范围。"
+    },
+    {
+      "id": "MX281_PUB",
+      "title": "Annapurna 发行方：Mixtape",
+      "url": "https://new.annapurnainteractive.com/en/games/mixtape",
+      "kind": "official_product",
+      "checked_at": "2026-12-01",
+      "supports": [
+        "三人最后一晚",
+        "音乐选集和回忆段落",
+        "青春叙事"
+      ],
+      "limits": "不把不同小游戏的表现写成改变结局。"
+    },
+    {
+      "id": "MX281_TRAILER",
+      "title": "Annapurna 发售实机预告",
+      "url": "https://www.youtube.com/watch?v=aQoEd5rnxiQ",
+      "kind": "developer_gameplay",
+      "checked_at": "2026-12-01",
+      "supports": [
+        "滑板、拍照和滞空等画面",
+        "盒带与三人合流",
+        "PC 正式推出"
+      ],
+      "limits": "只用无害的角色互动、构图和游戏内控制。"
+    },
+    {
+      "id": "MX281_ACH",
+      "title": "Steam 正式版成就里的互动",
+      "url": "https://steamcommunity.com/achievements/2582320",
+      "kind": "official_achievement_list",
+      "checked_at": "2026-12-01",
+      "supports": [
+        "卧室回忆、卡带、小猪气球、轮胎秋千、拍照、冰沙、刷门、搬沙发与扫落叶"
+      ],
+      "limits": "用成就确认机制存在；不凭空设时限、分支、奖励。"
+    },
+    {
+      "id": "MX281_UP",
+      "title": "Beethoven & Dinosaur Steam 发行和免费更新",
+      "url": "https://steamcommunity.com/app/2582320/allnews/",
+      "kind": "developer_patch_notes",
+      "checked_at": "2026-12-01",
+      "supports": [
+        "1.1 版章节选择增 Play from Outro",
+        "修正收集解锁",
+        "通关后主菜单增加 Slater 的 The Dark Castle"
+      ],
+      "limits": "题干标注通关或已更新的界面。"
+    },
+    {
+      "id": "MX281_FULL",
+      "title": "完整章节实玩记录",
+      "url": "https://www.youtube.com/watch?v=4smR2OqMguk",
+      "kind": "firsthand_gameplay_video",
+      "checked_at": "2026-12-01",
+      "supports": [
+        "正式版实机时间轴",
+        "各房间、海边段、旧派对、屋顶、恐龙公园与结尾"
+      ],
+      "limits": "按顺序章节与原生交互，不把发售前宣传当操作证明。"
+    },
+    {
+      "id": "MX281_INTERACT",
+      "title": "实玩逐章记录：房间、物件与小游戏",
+      "url": "https://www.powerpyx.com/mixtape-100-walkthrough/",
+      "kind": "firsthand_gameplay_reference",
+      "checked_at": "2026-12-01",
+      "supports": [
+        "唱片机、黑色笔记本、相片串、照片、窗帘",
+        "冰沙口味与旧配方",
+        "打水漂选择离开",
+        "手持录像和营房准备"
+      ],
+      "limits": "只用已出现的互动和行为顺序，不把第三方计时或路线写成强制。"
+    },
+    {
+      "id": "MX281_ALTPLAY",
+      "title": "发售实玩：可操作的房间与可选物件",
+      "url": "https://www.youtube.com/watch?v=WGDaHOWan2o",
+      "kind": "firsthand_gameplay_video",
+      "checked_at": "2026-12-01",
+      "supports": [
+        "路上移动、三人卧室、近摄与道具提示",
+        "分章节回看固定流程"
+      ],
+      "limits": "只核对原生交互与动作的可选性。"
+    },
+    {
+      "id": "MX281_MUSIC",
+      "title": "创意总监专访：选曲和人物记忆",
+      "url": "https://www.abc.net.au/news/2026-05-29/mixtape-video-game-johnny-galvatron/106719704",
+      "kind": "developer_interview",
+      "checked_at": "2026-12-01",
+      "supports": [
+        "Stacey 想去纽约做音乐相关工作",
+        "开场 DEVO《That’s Good》",
+        "配乐与关卡记忆关系"
+      ],
+      "limits": "使用事实、人物和曲名，题面为原创。"
+    },
+    {
+      "id": "NOBU1336980_STEAM",
+      "title": "光荣特库摩：Steam 简体中文原作产品页",
+      "url": "https://store.steampowered.com/app/1336980/NOBUNAGAS_AMBITION_Awakening/?l=schinese",
+      "kind": "developer",
+      "checked_at": "2026-12-01",
+      "supports": [
+        "App 1336980 Windows 原作，官方中文名和知行、自主家臣与地区剧本"
+      ],
+      "limits": "只采用未安装威力加强版时可用的原版机制。"
+    },
+    {
+      "id": "NOBU1336980_BUILD",
+      "title": "SteamDB：原作公开构建和 1.1.7 正式公告",
+      "url": "https://steamdb.info/patchnotes/18823764/",
+      "kind": "store_build_history",
+      "checked_at": "2026-12-01",
+      "supports": [
+        "2025-06-13 Windows 公开构建 18823764、1.1.7"
+      ],
+      "limits": "共用可执行文件的补丁涉及不同扩充包，须按原版手册区分。"
+    },
+    {
+      "id": "NOBU1336980_LAND",
+      "title": "光荣特库摩原作中文手册：代官、知行和城主",
+      "url": "https://www.gamecity.com.tw/manual/shinsei/sc/5100.html",
+      "kind": "developer",
+      "checked_at": "2026-12-01",
+      "supports": [
+        "直辖地代官，辖外领主与城主，任命门槛、契合度、政务，以及达到部将后的城主知行"
+      ],
+      "limits": "不采用威力加强版的奉行、知行连动和评定众。"
+    },
+    {
+      "id": "NOBU1336980_CITY",
+      "title": "光荣特库摩原作中文手册：城下设施",
+      "url": "https://www.gamecity.com.tw/manual/shinsei/sc/5300.html",
+      "kind": "developer",
+      "checked_at": "2026-12-01",
+      "supports": [
+        "商人町、灌溉水道、米行、建造和增筑、自动城下方针、耗费和城能力条件"
+      ],
+      "limits": "在题目中限定相关设施和方针均可选。"
+    },
+    {
+      "id": "NOBU1336980_COUNTY",
+      "title": "光荣特库摩原作中文手册：开发郡",
+      "url": "https://www.gamecity.com.tw/manual/shinsei/sc/5200.html",
+      "kind": "developer",
+      "checked_at": "2026-12-01",
+      "supports": [
+        "直辖地农村、商市、三斋市、庭园、交易港、金山町和大市"
+      ],
+      "limits": "高阶聚落由实际郡、派遣与呈报条件决定。"
+    },
+    {
+      "id": "NOBU1336980_POLICY",
+      "title": "光荣特库摩原作中文手册：政策",
+      "url": "https://www.gamecity.com.tw/manual/shinsei/sc/8100.html",
+      "kind": "developer",
+      "checked_at": "2026-12-01",
+      "supports": [
+        "政策启动与维持费用、政务缩短准备期、革新制度的城下方针与后续任命功能"
+      ],
+      "limits": "同一政策在扩充版和原版可能有所不同，以原作这一页为准。"
+    },
+    {
+      "id": "NOBU1336980_COURT",
+      "title": "光荣特库摩原作中文手册：人事",
+      "url": "https://www.gamecity.com.tw/manual/shinsei/sc/8300.html",
+      "kind": "developer",
+      "checked_at": "2026-12-01",
+      "supports": [
+        "授予、转让家宝，推举已有官职，隐居及继承"
+      ],
+      "limits": "官职候选只能使用符合条件且不属最高位阶的既有官职。"
+    },
+    {
+      "id": "NOBU1336980_TRADING",
+      "title": "光荣特库摩原作中文手册：交易",
+      "url": "https://www.gamecity.com.tw/manual/shinsei/sc/8200.html",
+      "kind": "developer",
+      "checked_at": "2026-12-01",
+      "supports": [
+        "季节行情、家宝库存、乐市乐座解锁高级家宝"
+      ],
+      "limits": "不假设特定家宝或卖价一定会出现。"
+    },
+    {
+      "id": "NOBU1336980_ORDERS",
+      "title": "光荣特库摩原作中文手册：领内诸策",
+      "url": "https://www.gamecity.com.tw/manual/shinsei/sc/5400.html",
+      "kind": "developer",
+      "checked_at": "2026-12-01",
+      "supports": [
+        "搜寻武将、辖外的增强石高和发展商业、家臣自主发展"
+      ],
+      "limits": "只采用模拟的城镇、人事和经济剩余选项。"
+    },
+    {
+      "id": "NOBU1336980_MENU",
+      "title": "光荣特库摩原作中文手册：主界面和呈报",
+      "url": "https://www.gamecity.com.tw/manual/shinsei/sc/4100.html",
+      "kind": "developer",
+      "checked_at": "2026-12-01",
+      "supports": [
+        "行动清单、事件一览、呈报费用和时间、地图与各类信息入口"
+      ],
+      "limits": "事件只在已开启且满足条件时播放。"
+    },
+    {
+      "id": "NOBU1336980_DOMESTIC",
+      "title": "光荣特库摩：2022 年原作内政介绍",
+      "url": "https://www.gamecity.com.tw/shinsei/domestic.html",
+      "kind": "developer",
+      "checked_at": "2026-12-01",
+      "supports": [
+        "可意见相左的家臣呈报，城主统领与领主辅佐，直接建设有成本"
+      ],
+      "limits": "只采用群众、家臣和领地菜单中的模拟效果。"
+    },
+    {
+      "id": "NOBU1336980_EVENTS",
+      "title": "光荣特库摩原作中文手册：游戏期间的事件",
+      "url": "https://www.gamecity.com.tw/manual/shinsei/sc/3400.html",
+      "kind": "developer",
+      "checked_at": "2026-12-01",
+      "supports": [
+        "洪水、台风、荒废、高阶聚落提议、外交使者、事件发生条件和开关"
+      ],
+      "limits": "只使用叙事选择和界面，不含战术。"
+    },
+    {
+      "id": "NOBU1336980_STORY",
+      "title": "光荣特库摩：原版剧本与历史事件",
+      "url": "https://www.gamecity.com.tw/shinsei/drama.html",
+      "kind": "developer",
+      "checked_at": "2026-12-01",
+      "supports": [
+        "1560 桶狭间之战、1570 信长包围网、1582 如梦似幻、足利义昭与明智光秀等原作剧本"
+      ],
+      "limits": "只使用原版已收录场景和人物视角。"
+    },
+    {
+      "id": "NOBU1336980_SANADA",
+      "title": "光荣特库摩原作简中发布资料：真田昌幸的事件截图",
+      "url": "https://www.gamersky.com/news/202207/1499905.shtml",
+      "kind": "developer",
+      "checked_at": "2026-12-01",
+      "supports": [
+        "如梦似幻的真田家开局、真田昌幸在织田家和后续变化中的叙事"
+      ],
+      "limits": "光荣特库摩发布稿转载，仅用人物关系与演出，不使用其中的冲突过程。"
+    },
+    {
+      "id": "NOBU1336980_ODA",
+      "title": "光荣特库摩原作实录：小田家的政策和人手",
+      "url": "https://www.gamecity.com.tw/manual/shinsei/9100.html",
+      "kind": "developer",
+      "checked_at": "2026-12-01",
+      "supports": [
+        "制作方原作实玩，1570 年小田氏治、菅谷政贞和三名家臣的内政开局"
+      ],
+      "limits": "因设定不同后续进度会不同，只使用开局和实际菜单。"
+    },
+    {
+      "id": "NOBU1336980_OPEN",
+      "title": "光荣特库摩原作中文手册：开局、鉴赏和自制武将",
+      "url": "https://www.gamecity.com.tw/manual/shinsei/sc/3100.html",
+      "kind": "developer",
+      "checked_at": "2026-12-01",
+      "supports": [
+        "从新开始按剧本选家族、鉴赏、另存及自制武将头像和能力"
+      ],
+      "limits": "鉴赏仅从已实际开放的项目挑选。"
+    },
+    {
+      "id": "NOBU1336980_DIPLO",
+      "title": "光荣特库摩原作中文手册：亲善",
+      "url": "https://www.gamecity.com.tw/manual/shinsei/sc/6100.html",
+      "kind": "developer",
+      "checked_at": "2026-12-01",
+      "supports": [
+        "外交代理每月花费，政务与特性影响游戏内信用进度"
+      ],
+      "limits": "只问在游戏的评定和亲善界面怎么安排。"
+    },
+    {
+      "id": "NOBU1336980_BASE",
+      "title": "光荣特库摩原作中文手册：转移根据地",
+      "url": "https://www.gamecity.com.tw/manual/shinsei/sc/8400.html",
+      "kind": "developer",
+      "checked_at": "2026-12-01",
+      "supports": [
+        "迁移根据地的费用随距离变化、统治范围外城的收入降低"
+      ],
+      "limits": "只采用地图标出的统治范围。"
+    }
+  ],
+  "pack_history": [
+    {
+      "game_ids": [
+        "steam-1928980"
+      ],
+      "version": "0.5.0+e14dc7b4af5c",
+      "path": "config/question-packs-history/nightingalepc290-e14dc7b4af5c.json"
+    },
+    {
+      "game_ids": [
+        "steam-2582320"
+      ],
+      "version": "0.5.0+b8a85a8aa310",
+      "path": "config/question-packs-history/mixtapepc281-b8a85a8aa310.json"
+    },
+    {
+      "game_ids": [
+        "steam-1336980"
+      ],
+      "version": "0.5.0+fa6082ad89c4",
+      "path": "config/question-packs-history/native.nobunagas-ambition-awakening-base-pc-fa6082ad89c4.json"
+    }
+  ],
+  "modules": [
+    "question_batch290_nightingale",
+    "question_batch281_mixtape",
+    "question_batch280_nobunagaawakening"
+  ]
+}

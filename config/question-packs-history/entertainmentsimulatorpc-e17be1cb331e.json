@@ -1,0 +1,1027 @@
+{
+  "id": "entertainmentsimulatorpc",
+  "title": "电视台模拟国 Entertainment Simulator",
+  "game_ids": [
+    "steam-1338030"
+  ],
+  "scope": "Grizzbera Studio 的 Steam Windows 单人正式本体，含编排、综艺剧集、收视、园区、记者站和已公开的分台。",
+  "author_review": "edition_verified_official_mechanics_checked_and_copy_reviewed",
+  "player_trial": "not_performed",
+  "status": "released_exploratory",
+  "editorial_notes": [
+    "Steam 正式简中名为电视台模拟国 Entertainment Simulator。正式发售公告为北京时间 2026-03-06，Steam 地区日期可能不同。",
+    "正式版补丁明确了分台、自动接档、记者站、制作及节目库 IP 排序；已上线功能按范围写题。",
+    "各题为游戏自设媒体经营，不套入现实电视台、其它同类旧作品、试玩版或外部模组。",
+    "12 道专属加 4 道跨游戏题，最多补问 2 道，每道专属题可换两次。"
+  ],
+  "modes": [
+    {
+      "id": "default",
+      "label": "电视台模拟国 · Windows 正式本体",
+      "initial_variants": {}
+    }
+  ],
+  "slots": [
+    {
+      "id": "ENTSIMPC01",
+      "number": 1,
+      "scene": "节目表空了一格先拿什么补",
+      "variants": [
+        {
+          "id": "ENTSIMPC01.V1",
+          "scene": "先读时段说明或用手上的片子",
+          "text": "晚上的编排表空了一格。你会先点问号看时段特性，还是用节目库里合适的一档先填上？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "ENTSIM_STORE",
+            "ENTSIM_HOURS",
+            "ENTSIM_SCHED"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "看特性，想知道这一段该照顾谁",
+              "signal": "navigation_information_review"
+            },
+            {
+              "id": "B",
+              "label": "先填上，想把今晚的节目表排完整",
+              "signal": "feedback_engine"
+            }
+          ],
+          "design_purpose": "在实际编排表里问明确的时段、节目和接档决定。",
+          "interpretation_boundary": "只按本人在 Windows 正式本体中见过的节目、团队、经营面板或收视区作答。"
+        },
+        {
+          "id": "ENTSIMPC01.ALT1",
+          "scene": "自动接档没找到节目",
+          "text": "自动接档提示没找到合适节目。你会手动选一档补上，还是先打开节目库看看怎么只剩这些？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "ENTSIM_STOCK",
+            "ENTSIM_SCHED"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "看节目库，想弄清下次缺片是怎么发生的",
+              "signal": "management_status_review"
+            },
+            {
+              "id": "B",
+              "label": "先补位，今天的播出不能一直空着",
+              "signal": "feedback_engine"
+            }
+          ],
+          "design_purpose": "在实际编排表里问明确的时段、节目和接档决定。",
+          "interpretation_boundary": "只按本人在 Windows 正式本体中见过的节目、团队、经营面板或收视区作答。"
+        },
+        {
+          "id": "ENTSIMPC01.ALT2",
+          "scene": "重播尚可接替或下次换",
+          "text": "正在重播的节目还有空档，库里一档新综艺可以换上。你会现在替换，还是让这轮播完再排新节目？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "ENTSIM_SCHED",
+            "ENTSIM_STOCK"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "现在替换，想早点看到这档新综艺播起来",
+              "signal": "play_inventor"
+            },
+            {
+              "id": "B",
+              "label": "下轮安排，先让已经排进表的播完",
+              "signal": "puzzle_breaker"
+            }
+          ],
+          "design_purpose": "在实际编排表里问明确的时段、节目和接档决定。",
+          "interpretation_boundary": "只按本人在 Windows 正式本体中见过的节目、团队、经营面板或收视区作答。"
+        }
+      ]
+    },
+    {
+      "id": "ENTSIMPC02",
+      "number": 2,
+      "scene": "一档自制综艺最先定哪头",
+      "variants": [
+        {
+          "id": "ENTSIMPC02.V1",
+          "scene": "访谈先定主持或打磨顺序",
+          "text": "新访谈刚立项，预算和录制时段都有限。你先定主持和嘉宾，还是先把节目环节排一遍？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "ENTSIM_LAUNCH",
+            "ENTSIM_PRODUCE"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "排环节，先让这档节目有个自己想要的样子",
+              "signal": "creative_edit_trial"
+            },
+            {
+              "id": "B",
+              "label": "先定嘉宾，想看人选碰到一起会聊出什么",
+              "signal": "style_director"
+            }
+          ],
+          "design_purpose": "具体安排访谈、艺人、环节和演播团队。",
+          "interpretation_boundary": "只按本人在 Windows 正式本体中见过的节目、团队、经营面板或收视区作答。"
+        },
+        {
+          "id": "ENTSIMPC02.ALT1",
+          "scene": "节目详情先核进度或调整下一段",
+          "text": "演播室正在做自己的综艺，从侧边能看节目详情。你会先核进度，还是先去调整还可改的环节？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "ENTSIM_LAUNCH",
+            "ENTSIM_PRODUCE",
+            "ENTSIM_VERSION"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "看进度，想知道哪些事已经做完",
+              "signal": "management_status_review"
+            },
+            {
+              "id": "B",
+              "label": "动后面环节，想让成片更接近自己想的样子",
+              "signal": "creative_edit_trial"
+            }
+          ],
+          "design_purpose": "具体安排访谈、艺人、环节和演播团队。",
+          "interpretation_boundary": "只按本人在 Windows 正式本体中见过的节目、团队、经营面板或收视区作答。"
+        },
+        {
+          "id": "ENTSIMPC02.ALT2",
+          "scene": "团队先撤出或留在当前节目",
+          "text": "准备做一档新综艺，原团队还在演播室。你会让它先做完手头的，还是从这间演播室撤出团队给新项目？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "ENTSIM_PRODUCE",
+            "ENTSIM_LAUNCH"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "先撤出，今天更想把新节目开起来",
+              "signal": "play_inventor"
+            },
+            {
+              "id": "B",
+              "label": "先做完，想把现在那档稳稳收尾",
+              "signal": "feedback_engine"
+            }
+          ],
+          "design_purpose": "具体安排访谈、艺人、环节和演播团队。",
+          "interpretation_boundary": "只按本人在 Windows 正式本体中见过的节目、团队、经营面板或收视区作答。"
+        }
+      ]
+    },
+    {
+      "id": "ENTSIMPC03",
+      "number": 3,
+      "scene": "剧集筹备有限先盯哪一项",
+      "variants": [
+        {
+          "id": "ENTSIMPC03.V1",
+          "scene": "都市题材先看角色或人选",
+          "text": "都市剧刚立项，选角页能看性格适配度。你会先看角色需要怎样的人，还是先看看熟悉演员能演谁？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "ENTSIM_PRODUCE",
+            "ENTSIM_DRAMA"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "看角色，想先把这个人物的样子弄清楚",
+              "signal": "navigation_information_review"
+            },
+            {
+              "id": "B",
+              "label": "看熟演员，想试一试他以前没演过的角色",
+              "signal": "creative_edit_trial"
+            }
+          ],
+          "design_purpose": "使用已实装剧情题材、选角页和自动续集。",
+          "interpretation_boundary": "只按本人在 Windows 正式本体中见过的节目、团队、经营面板或收视区作答。"
+        },
+        {
+          "id": "ENTSIMPC03.ALT1",
+          "scene": "科幻或商战进剧情库",
+          "text": "新剧想做科幻，也有商战题材的游戏剧情。只有时间开一档，你会先想做哪个？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "ENTSIM_DRAMA",
+            "ENTSIM_LAUNCH"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "商战，想先把几个角色的来往做起来",
+              "signal": "style_director"
+            },
+            {
+              "id": "B",
+              "label": "科幻，想用这次弄一个没看过的世界",
+              "signal": "play_inventor"
+            }
+          ],
+          "design_purpose": "使用已实装剧情题材、选角页和自动续集。",
+          "interpretation_boundary": "只按本人在 Windows 正式本体中见过的节目、团队、经营面板或收视区作答。"
+        },
+        {
+          "id": "ENTSIMPC03.ALT2",
+          "scene": "取消自动续集做新题材或留旧项目",
+          "text": "上一档剧的演播室侧栏开了自动续集。这周有一部新题材想做，你会保留自动续集，还是关掉另开一部？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "ENTSIM_STAFF",
+            "ENTSIM_DRAMA"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "保留续集，想把观众跟着看的故事做完",
+              "signal": "feedback_engine"
+            },
+            {
+              "id": "B",
+              "label": "暂停续集，想看看完全不同的剧能做到哪儿",
+              "signal": "play_inventor"
+            }
+          ],
+          "design_purpose": "使用已实装剧情题材、选角页和自动续集。",
+          "interpretation_boundary": "只按本人在 Windows 正式本体中见过的节目、团队、经营面板或收视区作答。"
+        }
+      ]
+    },
+    {
+      "id": "ENTSIMPC04",
+      "number": 4,
+      "scene": "艺人与节目需要一个人怎么找",
+      "variants": [
+        {
+          "id": "ENTSIMPC04.V1",
+          "scene": "培训现有员工或派星探",
+          "text": "演播团队还有空位，这月只想先做一件事。你先安排现有员工培训，还是先派星探找新艺人？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "ENTSIM_STAFF",
+            "ENTSIM_LAUNCH"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "派星探，想看看会遇到怎样的新面孔",
+              "signal": "play_inventor"
+            },
+            {
+              "id": "B",
+              "label": "先培训，知道队里的人还差哪块",
+              "signal": "systems_builder"
+            }
+          ],
+          "design_purpose": "在游戏人才市场、角色列表、训练与星探之间安排。",
+          "interpretation_boundary": "只按本人在 Windows 正式本体中见过的节目、团队、经营面板或收视区作答。"
+        },
+        {
+          "id": "ENTSIMPC04.ALT1",
+          "scene": "筛题材领悟或先看作品",
+          "text": "新综艺缺一位合适的编导。人才筛选能看题材领悟，你会先筛这项，还是先去看认识的人以前做过什么？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "ENTSIM_NEWS",
+            "ENTSIM_LAUNCH",
+            "ENTSIM_RESULT"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "先筛领悟，想看看谁最贴当前题材",
+              "signal": "navigation_information_review"
+            },
+            {
+              "id": "B",
+              "label": "先看过去的节目，想从作品感觉人适不适合",
+              "signal": "style_director"
+            }
+          ],
+          "design_purpose": "在游戏人才市场、角色列表、训练与星探之间安排。",
+          "interpretation_boundary": "只按本人在 Windows 正式本体中见过的节目、团队、经营面板或收视区作答。"
+        },
+        {
+          "id": "ENTSIMPC04.ALT2",
+          "scene": "让新人上节目或留给新段落",
+          "text": "星探签回的新人已经能上节目。你会先给他一段现有综艺，还是留到一档新节目再让他登场？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "ENTSIM_STAFF",
+            "ENTSIM_LAUNCH",
+            "ENTSIM_PRODUCE"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "留到新节目，想给他做个更贴自己的位置",
+              "signal": "creative_edit_trial"
+            },
+            {
+              "id": "B",
+              "label": "先进现有综艺，想尽快看看人和熟栏目合不合",
+              "signal": "feedback_engine"
+            }
+          ],
+          "design_purpose": "在游戏人才市场、角色列表、训练与星探之间安排。",
+          "interpretation_boundary": "只按本人在 Windows 正式本体中见过的节目、团队、经营面板或收视区作答。"
+        }
+      ]
+    },
+    {
+      "id": "ENTSIMPC05",
+      "number": 5,
+      "scene": "记者站这一轮更想跟哪条",
+      "variants": [
+        {
+          "id": "ENTSIMPC05.V1",
+          "scene": "记者站综合或保持明确方向",
+          "text": "几个记者站都在用原来的新闻分类。你会统一设成综合，还是先给熟悉的站保留它现在的方向？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "ENTSIM_NEWS",
+            "ENTSIM_LAUNCH"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "改综合，想看看各站会回来哪些新内容",
+              "signal": "play_inventor"
+            },
+            {
+              "id": "B",
+              "label": "保留熟站的方向，想接着做已经擅长的新闻",
+              "signal": "puzzle_breaker"
+            }
+          ],
+          "design_purpose": "从新闻类型、驻站与栏目选择作真实取舍。",
+          "interpretation_boundary": "只按本人在 Windows 正式本体中见过的节目、团队、经营面板或收视区作答。"
+        },
+        {
+          "id": "ENTSIMPC05.ALT1",
+          "scene": "已有稿件或派人追游戏热点",
+          "text": "新闻节目还缺一段。你手上有旧稿能用，也在地图上看到新的热点。你会补旧稿，还是先派人去看看？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "ENTSIM_LAUNCH",
+            "ENTSIM_NEWS",
+            "ENTSIM_SCHED"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "追热点，想看看这回会遇到哪段故事",
+              "signal": "play_inventor"
+            },
+            {
+              "id": "B",
+              "label": "补旧稿，今天想把节目按时排上",
+              "signal": "feedback_engine"
+            }
+          ],
+          "design_purpose": "从新闻类型、驻站与栏目选择作真实取舍。",
+          "interpretation_boundary": "只按本人在 Windows 正式本体中见过的节目、团队、经营面板或收视区作答。"
+        },
+        {
+          "id": "ENTSIMPC05.ALT2",
+          "scene": "新闻台节目或主台档期",
+          "text": "新闻分台和主台今晚各有编排。你会先看记者站的新内容够不够，还是先把主台的时段表定好？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "ENTSIM_BRANCH",
+            "ENTSIM_NEWS",
+            "ENTSIM_SCHED"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "去记者站，想知道新闻台今晚能做出什么",
+              "signal": "play_inventor"
+            },
+            {
+              "id": "B",
+              "label": "先定主台，想让两边的工作有个先后",
+              "signal": "systems_builder"
+            }
+          ],
+          "design_purpose": "从新闻类型、驻站与栏目选择作真实取舍。",
+          "interpretation_boundary": "只按本人在 Windows 正式本体中见过的节目、团队、经营面板或收视区作答。"
+        }
+      ]
+    },
+    {
+      "id": "ENTSIMPC06",
+      "number": 6,
+      "scene": "大洲王国再扩一块还是照顾现有观众",
+      "variants": [
+        {
+          "id": "ENTSIMPC06.V1",
+          "scene": "新收视区或熟区重排",
+          "text": "大洲王国有个新收视区可开，现有地区的观众偏好又不一样。你会先看新收视区，还是先整理现在的节目？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "ENTSIM_REGION",
+            "ENTSIM_LAUNCH",
+            "ENTSIM_HOURS"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "先整理节目，想把已有的观众时段排舒服",
+              "signal": "systems_builder"
+            },
+            {
+              "id": "B",
+              "label": "先看新区，想看看能碰到什么样的观众",
+              "signal": "play_inventor"
+            }
+          ],
+          "design_purpose": "用有据的地区时段与分台继承规则做选择。",
+          "interpretation_boundary": "只按本人在 Windows 正式本体中见过的节目、团队、经营面板或收视区作答。"
+        },
+        {
+          "id": "ENTSIMPC06.ALT1",
+          "scene": "新分台主题或主台现有一档",
+          "text": "已经解锁分台，电视网还想扩展。你会开始做一座新闻分台，还是先把主台手头这档综艺做好？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "ENTSIM_BRANCH",
+            "ENTSIM_FIVE",
+            "ENTSIM_LAUNCH"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "开新闻分台，想看看这类栏目单独做起来怎样",
+              "signal": "play_inventor"
+            },
+            {
+              "id": "B",
+              "label": "做好本来那档，想先完成手头最重要的节目",
+              "signal": "feedback_engine"
+            }
+          ],
+          "design_purpose": "用有据的地区时段与分台继承规则做选择。",
+          "interpretation_boundary": "只按本人在 Windows 正式本体中见过的节目、团队、经营面板或收视区作答。"
+        },
+        {
+          "id": "ENTSIMPC06.ALT2",
+          "scene": "分台与主台两项成绩",
+          "text": "分台和主台覆盖同一批地区，各自算收视。这周你会先查分台收视，还是先翻主台的老观众数据？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "ENTSIM_BRANCH",
+            "ENTSIM_REGION"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "看主台，想弄清固定观众的习惯有没有变",
+              "signal": "role_player"
+            },
+            {
+              "id": "B",
+              "label": "看分台，想知道新栏目到底有没有人看",
+              "signal": "management_status_review"
+            }
+          ],
+          "design_purpose": "用有据的地区时段与分台继承规则做选择。",
+          "interpretation_boundary": "只按本人在 Windows 正式本体中见过的节目、团队、经营面板或收视区作答。"
+        }
+      ]
+    },
+    {
+      "id": "ENTSIMPC07",
+      "number": 7,
+      "scene": "园区只够再调整一个地方",
+      "variants": [
+        {
+          "id": "ENTSIMPC07.V1",
+          "scene": "演播室或综艺舞台",
+          "text": "园区目前只能扩一处。你会多建一间演播室，还是先做想了很久的综艺舞台？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "ENTSIM_LAUNCH",
+            "ENTSIM_REGION"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "建演播室，想让接下来的几档节目都有地方做",
+              "signal": "systems_builder"
+            },
+            {
+              "id": "B",
+              "label": "建舞台，想让自己的综艺一眼就看出特色",
+              "signal": "creative_edit_trial"
+            }
+          ],
+          "design_purpose": "演播室、录制厅和舞台的容量与布置取舍。",
+          "interpretation_boundary": "只按本人在 Windows 正式本体中见过的节目、团队、经营面板或收视区作答。"
+        },
+        {
+          "id": "ENTSIMPC07.ALT1",
+          "scene": "现有录制厅改一处或加节目",
+          "text": "录制厅已经够用，团队也想接个新节目。你会先把厅的布置改好，还是直接让团队立项？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "ENTSIM_REGION",
+            "ENTSIM_LAUNCH",
+            "ENTSIM_PRODUCE"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "去立项，想看看这组人能做出什么新节目",
+              "signal": "play_inventor"
+            },
+            {
+              "id": "B",
+              "label": "改布置，想先把这个空间做顺眼",
+              "signal": "creative_edit_trial"
+            }
+          ],
+          "design_purpose": "演播室、录制厅和舞台的容量与布置取舍。",
+          "interpretation_boundary": "只按本人在 Windows 正式本体中见过的节目、团队、经营面板或收视区作答。"
+        },
+        {
+          "id": "ENTSIMPC07.ALT2",
+          "scene": "把旧团队留着还是给新项目挪位置",
+          "text": "一间演播室要留给别的项目。你会把原团队只撤出演播室，还是等这次节目制作完再调整？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "ENTSIM_PRODUCE",
+            "ENTSIM_REGION"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "先撤出团队，想把新项目的空间腾出来",
+              "signal": "systems_builder"
+            },
+            {
+              "id": "B",
+              "label": "等做完，想让这组人完成手头那档",
+              "signal": "feedback_engine"
+            }
+          ],
+          "design_purpose": "演播室、录制厅和舞台的容量与布置取舍。",
+          "interpretation_boundary": "只按本人在 Windows 正式本体中见过的节目、团队、经营面板或收视区作答。"
+        }
+      ]
+    },
+    {
+      "id": "ENTSIMPC08",
+      "number": 8,
+      "scene": "播完节目该翻账还是翻库",
+      "variants": [
+        {
+          "id": "ENTSIMPC08.V1",
+          "scene": "本轮收益或下一轮时段",
+          "text": "综艺刚播完整轮，收益弹窗出来了，下一轮还没排。你会先看这轮收了多少，还是先回编排表？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "ENTSIM_RESULT",
+            "ENTSIM_SCHED"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "先排下一轮，想把播出时段留住",
+              "signal": "systems_builder"
+            },
+            {
+              "id": "B",
+              "label": "先看收益，想弄清本轮的结果",
+              "signal": "management_status_review"
+            }
+          ],
+          "design_purpose": "采用软件收益弹窗、自动接档、按 IP 排序与真实保存。",
+          "interpretation_boundary": "只按本人在 Windows 正式本体中见过的节目、团队、经营面板或收视区作答。"
+        },
+        {
+          "id": "ENTSIMPC08.ALT1",
+          "scene": "清库存或保留可拿来接档的旧片",
+          "text": "节目库堆了不少重播过的节目。你会用清理库存扫一遍，还是把眼下能接档的先挑出来？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "ENTSIM_STOCK"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "先清一遍，想把库里常用的项目理清楚",
+              "signal": "systems_builder"
+            },
+            {
+              "id": "B",
+              "label": "先挑节目，怕后面有空档还要临时找片",
+              "signal": "navigation_information_review"
+            }
+          ],
+          "design_purpose": "采用软件收益弹窗、自动接档、按 IP 排序与真实保存。",
+          "interpretation_boundary": "只按本人在 Windows 正式本体中见过的节目、团队、经营面板或收视区作答。"
+        },
+        {
+          "id": "ENTSIMPC08.ALT2",
+          "scene": "同 IP 节目或艺人旧作品",
+          "text": "节目库可按 IP 排序，艺人页也能看旧作。做一档续集前，你会先找前作，还是翻主演以前的节目？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "ENTSIM_VERSION",
+            "ENTSIM_RESULT",
+            "ENTSIM_STAFF"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "翻主演，想知道他之前给不同角色带来了什么",
+              "signal": "style_director"
+            },
+            {
+              "id": "B",
+              "label": "找前作，想看看旧版还有什么元素值得保留",
+              "signal": "role_player"
+            }
+          ],
+          "design_purpose": "采用软件收益弹窗、自动接档、按 IP 排序与真实保存。",
+          "interpretation_boundary": "只按本人在 Windows 正式本体中见过的节目、团队、经营面板或收视区作答。"
+        }
+      ]
+    },
+    {
+      "id": "ENTSIMPC09",
+      "number": 9,
+      "scene": "更有印象的是节目如何做出来",
+      "variants": [
+        {
+          "id": "ENTSIMPC09.V1",
+          "scene": "第一档访谈或第一部剧",
+          "text": "你做过自己的访谈，也立过电视剧。最想回去看的是哪次把想法变成了成片？",
+          "question_type": "experience_reflection",
+          "source_ids": [
+            "ENTSIM_LAUNCH",
+            "ENTSIM_PRODUCE",
+            "ENTSIM_DRAMA"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "访谈，嘉宾进场之后节目一下就活了",
+              "signal": "style_director"
+            },
+            {
+              "id": "B",
+              "label": "电视剧，人物和剧情能由自己慢慢搭起来",
+              "signal": "creative_edit_trial"
+            }
+          ],
+          "design_purpose": "回顾真实节目类型和实际使用过的界面。",
+          "interpretation_boundary": "只按本人在 Windows 正式本体中见过的节目、团队、经营面板或收视区作答。"
+        },
+        {
+          "id": "ENTSIMPC09.ALT1",
+          "scene": "同一 IP 再做一季或第一次推新节目",
+          "text": "你既做过续集，也推过完全新的节目。哪一次最让你记住自己为什么喜欢制作？",
+          "question_type": "experience_reflection",
+          "source_ids": [
+            "ENTSIM_STAFF",
+            "ENTSIM_PRODUCE",
+            "ENTSIM_RESULT"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "新节目，做的时候谁都不知道最后会成什么样",
+              "signal": "play_inventor"
+            },
+            {
+              "id": "B",
+              "label": "续集，终于有机会把前作原来没做的事做进去",
+              "signal": "feedback_engine"
+            }
+          ],
+          "design_purpose": "回顾真实节目类型和实际使用过的界面。",
+          "interpretation_boundary": "只按本人在 Windows 正式本体中见过的节目、团队、经营面板或收视区作答。"
+        },
+        {
+          "id": "ENTSIMPC09.ALT2",
+          "scene": "首轮综艺的招商与节目制作",
+          "text": "首轮综艺推出来那次，最留在记忆里的是给节目谈到游戏招商，还是看自己排的环节终于成片？",
+          "question_type": "experience_reflection",
+          "source_ids": [
+            "ENTSIM_HOURS",
+            "ENTSIM_LAUNCH"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "招商，记得节目播出去后第一次能独立运作",
+              "signal": "management_status_review"
+            },
+            {
+              "id": "B",
+              "label": "成片，自己想的环节终于一个个跑起来",
+              "signal": "creative_edit_trial"
+            }
+          ],
+          "design_purpose": "回顾真实节目类型和实际使用过的界面。",
+          "interpretation_boundary": "只按本人在 Windows 正式本体中见过的节目、团队、经营面板或收视区作答。"
+        }
+      ]
+    },
+    {
+      "id": "ENTSIMPC10",
+      "number": 10,
+      "scene": "最愿意留在自己的节目团队身边",
+      "variants": [
+        {
+          "id": "ENTSIMPC10.V1",
+          "scene": "星探签新人与老员工培训",
+          "text": "你试过派星探签新人，也有老员工一直在上培训。哪段现在想起来更有成就感？",
+          "question_type": "experience_reflection",
+          "source_ids": [
+            "ENTSIM_STAFF",
+            "ENTSIM_LAUNCH"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "培训熟人，看这组人一点点能扛事",
+              "signal": "systems_builder"
+            },
+            {
+              "id": "B",
+              "label": "签新人，原来还会遇到我开始没留意的人",
+              "signal": "play_inventor"
+            }
+          ],
+          "design_purpose": "回顾训练、签约和实际节目用人。",
+          "interpretation_boundary": "只按本人在 Windows 正式本体中见过的节目、团队、经营面板或收视区作答。"
+        },
+        {
+          "id": "ENTSIMPC10.ALT1",
+          "scene": "剧集选角和访谈效果",
+          "text": "电视剧试过看角色适配，访谈也换过嘉宾。哪种玩成时更有意思？",
+          "question_type": "experience_reflection",
+          "source_ids": [
+            "ENTSIM_PRODUCE",
+            "ENTSIM_DRAMA"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "剧集，发现有位演员和想象中的角色很搭",
+              "signal": "role_player"
+            },
+            {
+              "id": "B",
+              "label": "访谈，主持和嘉宾凑一起会聊出意外的内容",
+              "signal": "style_director"
+            }
+          ],
+          "design_purpose": "回顾训练、签约和实际节目用人。",
+          "interpretation_boundary": "只按本人在 Windows 正式本体中见过的节目、团队、经营面板或收视区作答。"
+        },
+        {
+          "id": "ENTSIMPC10.ALT2",
+          "scene": "找回一份人才资料或节目团队",
+          "text": "回想第一次自己组队制作，你更记得在人事筛选里找到合适的人，还是把这组人安排进演播室？",
+          "question_type": "experience_reflection",
+          "source_ids": [
+            "ENTSIM_NEWS",
+            "ENTSIM_PRODUCE",
+            "ENTSIM_LAUNCH"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "安排进场，看到队伍真的能做起一档节目",
+              "signal": "feedback_engine"
+            },
+            {
+              "id": "B",
+              "label": "筛选，终于知道这个题材该找怎样的游戏员工",
+              "signal": "navigation_information_review"
+            }
+          ],
+          "design_purpose": "回顾训练、签约和实际节目用人。",
+          "interpretation_boundary": "只按本人在 Windows 正式本体中见过的节目、团队、经营面板或收视区作答。"
+        }
+      ]
+    },
+    {
+      "id": "ENTSIMPC11",
+      "number": 11,
+      "scene": "当台长后最记得哪种增长",
+      "variants": [
+        {
+          "id": "ENTSIMPC11.V1",
+          "scene": "主台老观众或分台新节目",
+          "text": "你开过分台，也维持过主台的老节目。更记得第一次看到分台收视，还是主台熟悉的观众一直回来？",
+          "question_type": "experience_reflection",
+          "source_ids": [
+            "ENTSIM_BRANCH",
+            "ENTSIM_REGION"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "分台，终于看出新栏目有自己的观众",
+              "signal": "play_inventor"
+            },
+            {
+              "id": "B",
+              "label": "主台，播了很久的那档还能留住人",
+              "signal": "feedback_engine"
+            }
+          ],
+          "design_purpose": "从真实收视和编排体验回顾经营。",
+          "interpretation_boundary": "只按本人在 Windows 正式本体中见过的节目、团队、经营面板或收视区作答。"
+        },
+        {
+          "id": "ENTSIMPC11.ALT1",
+          "scene": "看时段问号和终于排满",
+          "text": "用过编排页的时段提示，也自己填完过一轮的节目表。哪个更容易让你想起刚当台长？",
+          "question_type": "experience_reflection",
+          "source_ids": [
+            "ENTSIM_HOURS",
+            "ENTSIM_SCHED",
+            "ENTSIM_REGION"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "填完节目表，第一次能顺下去播完整轮",
+              "signal": "feedback_engine"
+            },
+            {
+              "id": "B",
+              "label": "时段提示，那时才知道观众习惯分昼夜",
+              "signal": "navigation_information_review"
+            }
+          ],
+          "design_purpose": "从真实收视和编排体验回顾经营。",
+          "interpretation_boundary": "只按本人在 Windows 正式本体中见过的节目、团队、经营面板或收视区作答。"
+        },
+        {
+          "id": "ENTSIMPC11.ALT2",
+          "scene": "播完收益和换节目后的收视",
+          "text": "你看过一档节目播完的收益，也试过改排之后的收视。现在哪个更让你想再开一个存档？",
+          "question_type": "experience_reflection",
+          "source_ids": [
+            "ENTSIM_RESULT",
+            "ENTSIM_SCHED",
+            "ENTSIM_BRANCH"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "收益，想看看自己能把台经营到什么程度",
+              "signal": "management_status_review"
+            },
+            {
+              "id": "B",
+              "label": "收视，想试换一个节目组合会怎样",
+              "signal": "creative_edit_trial"
+            }
+          ],
+          "design_purpose": "从真实收视和编排体验回顾经营。",
+          "interpretation_boundary": "只按本人在 Windows 正式本体中见过的节目、团队、经营面板或收视区作答。"
+        }
+      ]
+    },
+    {
+      "id": "ENTSIMPC12",
+      "number": 12,
+      "scene": "第一次把台做出自己的样子",
+      "variants": [
+        {
+          "id": "ENTSIMPC12.V1",
+          "scene": "从库里整理 IP 或铺出自己的园区",
+          "text": "第一次按 IP 理好节目库、第一次搭出演播区，哪一个更像你的电视台终于开始成形？",
+          "question_type": "experience_reflection",
+          "source_ids": [
+            "ENTSIM_VERSION",
+            "ENTSIM_REGION"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "演播区，节目有了自己设计的录制地方",
+              "signal": "creative_edit_trial"
+            },
+            {
+              "id": "B",
+              "label": "节目库，能看出每档和哪套节目有关",
+              "signal": "systems_builder"
+            }
+          ],
+          "design_purpose": "回顾节目库、记者站和建筑的可记忆变化。",
+          "interpretation_boundary": "只按本人在 Windows 正式本体中见过的节目、团队、经营面板或收视区作答。"
+        },
+        {
+          "id": "ENTSIMPC12.ALT1",
+          "scene": "新闻综合与访谈自制",
+          "text": "你在记者站设过综合新闻，也编过自己的访谈。哪一项更容易让你忘记是在看表格？",
+          "question_type": "experience_reflection",
+          "source_ids": [
+            "ENTSIM_NEWS",
+            "ENTSIM_LAUNCH",
+            "ENTSIM_PRODUCE"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "综合新闻，地图上的事会变成我能播的内容",
+              "signal": "play_inventor"
+            },
+            {
+              "id": "B",
+              "label": "访谈，临时换过环节后看到了自己的版本",
+              "signal": "creative_edit_trial"
+            }
+          ],
+          "design_purpose": "回顾节目库、记者站和建筑的可记忆变化。",
+          "interpretation_boundary": "只按本人在 Windows 正式本体中见过的节目、团队、经营面板或收视区作答。"
+        },
+        {
+          "id": "ENTSIMPC12.ALT2",
+          "scene": "第一座分台或第一间新厅",
+          "text": "开过第一座分台，也自己造过一间录制厅。回到旧档的话，最先想看哪儿？",
+          "question_type": "experience_reflection",
+          "source_ids": [
+            "ENTSIM_BRANCH",
+            "ENTSIM_REGION",
+            "ENTSIM_LAUNCH"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "录制厅，想再看那块地方当初怎么摆的",
+              "signal": "style_director"
+            },
+            {
+              "id": "B",
+              "label": "分台，想想它后来有没有自己的老观众",
+              "signal": "management_status_review"
+            }
+          ],
+          "design_purpose": "回顾节目库、记者站和建筑的可记忆变化。",
+          "interpretation_boundary": "只按本人在 Windows 正式本体中见过的节目、团队、经营面板或收视区作答。"
+        }
+      ]
+    }
+  ],
+  "version": "0.5.0+e17be1cb331e"
+}

@@ -1,0 +1,206 @@
+"""坎特米斯-零 Steam 4338030 Windows 专属题。"""
+
+from question_authoring import SIGNALS, pack, source
+
+
+def _source(key, name, url, note):
+    return {
+        **source("KANTMISZERO487_" + key, name, url, 'official_product', note,
+                 "Kagawa《坎特米斯-零》（Kantmis-Zero，カンテミス-ZERO）于 2026 年 2 月 9 日发行的 Steam Windows 单人本体，App 4338030，官方简中界面。题目记录玩家在虚构试炼、画面、菜单与成就里的个人偏好。结局以 Steam 简中成就名称为准，不推定达成条件。"),
+        'checked_at': '2026-12-01',
+    }
+
+
+SOURCES = [
+    _source("store", "Kagawa Steam 简体中文产品页",
+            "https://store.steampowered.com/app/4338030/KantmisZero/?l=schinese",
+            "坎特米斯大陆被选中的人、神的试炼、22 种技能、3 种结局、变身与 PC 发行。"),
+    _source("access", "Steam 无障碍与输入支持",
+            "https://store.steampowered.com/app/4338030/",
+            "单人、可仅使用键盘、自定义音量控制、部分支持 Xbox、DUALSHOCK 和 DualSense。"),
+    _source("ach", "Steam 该作的简体中文成就",
+            "https://steamcommunity.com/achievements/4338030?l=schinese",
+            "六场试炼、同场对手、训练用假人、全技能与三个编号结局的简中成就。"),
+    _source("trailer", "Kagawa 实机宣传视频",
+            "https://video.akamai.steamstatic.com/store_trailers/4338030/1927042121/477295b9e1d9225135439842a2acab27776cfd64/1769490837/hls_264_master.m3u8?t=1769491662",
+            "0–7 秒为紫门金台阶、大厅文字和试炼开场，9 秒琴房，12 秒斯汀格画廊，15–23 秒莱德破窗厅，24–55 秒满月田与变身。"),
+    _source("piano", "Kagawa 实机截图：钢琴与木假人",
+            "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4338030/65e08746ad730ef52187f1fd1d2a1ad2bf3f6f9c/ss_65e08746ad730ef52187f1fd1d2a1ad2bf3f6f9c.1920x1080.jpg?t=1771383268",
+            "独立琴房画面有钢琴乐谱、木假人和左上角的状态显示。"),
+    _source("ryder", "Kagawa 实机截图：莱德",
+            "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4338030/7aeb72572c1ac30422709448805976415f28e170/ss_7aeb72572c1ac30422709448805976415f28e170.1920x1080.jpg?t=1771383268",
+            "莱德名称及底边长条，背景为夜色和带缺口的格窗。"),
+    _source("field", "Kagawa 实机截图：稻草人和满月",
+            "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4338030/1e8e7e9655638d491d23b08559c64d445968df4f/ss_1e8e7e9655638d491d23b08559c64d445968df4f.1920x1080.jpg?t=1771383268",
+            "稻草人高出作物，明月、两盏黄灯、地面角色及左上 HUD。"),
+    _source("red", "Kagawa 实机截图：田里的红光柱",
+            "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4338030/50bf3679e80ae45f63c9e4489fa25c7ad72bfa7e/ss_50bf3679e80ae45f63c9e4489fa25c7ad72bfa7e.1920x1080.jpg?t=1771383268",
+            "第五场试炼的田园布景、纵向红光、玩家人物和上方多个状态图标。"),
+    _source("changed", "Kagawa 实机截图：变身后的田里",
+            "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4338030/9d9ef08b2cb1cd614b150e295e25a0a45f1748f6/ss_9d9ef08b2cb1cd614b150e295e25a0a45f1748f6.1920x1080.jpg?t=1771383268",
+            "变身场景中暗红角色、左上圆形符号、稻草人和月下布景。"),
+    _source("book", "Kagawa 实机截图：形之剑技能书",
+            "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4338030/d57ebcc1872b87b6fa8cafe733521b4457a0c347/ss_d57ebcc1872b87b6fa8cafe733521b4457a0c347.1920x1080.jpg?t=1771383268",
+            "左边有形之剑标签、上挑、问号条目和两组键位，右边是预览和说明，底部显示翻页和关闭。"),
+    _source("form", "Kagawa 商店实机片段：变身",
+            "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4338030/extras/7dd087fefb8669d437cb20e1bb75097f.mp4?t=1771383268",
+            "使用已经学会的变身后，外形和玩法反馈变化。"),
+]
+
+
+def _slot(number, purpose, rows):
+    variants = []
+    for index, (scene, text, refs, choices) in enumerate(rows):
+        turn = (number + index - 1) % len(choices)
+        options = choices[turn:] + choices[:turn]
+        variants.append({
+            'key': ('V1', 'ALT1', 'ALT2')[index], 'scene': scene, 'text': text,
+            'question_type': 'situational_action' if number <= 8 else 'experience_reflection',
+            'source_ids': ["KANTMISZERO487_" + key for key in refs.split()], 'modes': [],
+            'options': [{'id': chr(65 + pos), 'label': name, 'signal': SIGNALS[signal]}
+                        for pos, (name, signal) in enumerate(options)],
+            'design_purpose': purpose,
+            'interpretation_boundary': "题目记录玩家在虚构试炼、画面、菜单与成就里的个人偏好。结局以 Steam 简中成就名称为准，不推定达成条件。",
+        })
+    return {'number': number, 'scene': rows[0][0], 'variants': variants}
+
+
+PACKS = [pack(
+    "kantmiszero487", "坎特米斯-零", ["steam-4338030"],
+    "Kagawa《坎特米斯-零》（Kantmis-Zero，カンテミス-ZERO）于 2026 年 2 月 9 日发行的 Steam Windows 单人本体，App 4338030，官方简中界面。",
+    [
+        _slot(1, "开启试炼前先接住哪一种信息", [
+            ("golden-hall",
+             "进大厅看见金台阶和紫门，你先看哪边？", "trailer",
+             [("往紫门那边看看", "w"), ("停一停，把对话框看完", "s")]),
+            ("audio-before-trial",
+             "第一次进坎特米斯，觉得声音偏响，你会？", "access store",
+             [("先降一点音量", "h"), ("再玩一小段，听听不同场景", "w")]),
+            ("controller-option",
+             "第一场试炼前，键盘和手柄都在手边，你拿哪个？", "access ach",
+             [("键盘，跟着画面上的键位走", "q"), ("手柄，按自己熟悉的手感来", "p")]),
+        ]),
+        _slot(2, "用练习空间为下一场做准备", [
+            ("dummy-test",
+             "钢琴旁有木假人，你会再试一遍，还是接着走？", "piano ach",
+             [("轮流试试熟悉和刚学的技能", "i"), ("直接去接下一场试炼", "q")]),
+            ("number-feedback",
+             "木假人旁跳出数字时，你还想确认什么？", "piano",
+             [("同一招再试一次，看数字是不是一样", "y"), ("换个已学技能，摸摸它的手感", "p")]),
+            ("manual-or-continue",
+             "练习时弄混了按键，你先翻书，还是自己再试？", "book piano",
+             [("打开技能书对一下键位", "y"), ("留在木假人这儿试出来", "p")]),
+        ]),
+        _slot(3, "在技能书里决定现在要看什么", [
+            ("known-and-hidden",
+             "「形之剑」一页还有问号，你会怎么翻？", "book",
+             [("先把已学技能的说明读完", "q"), ("翻翻别页，看还有什么没见过", "w")]),
+            ("uppercut-entry",
+             "想弄懂技能书里的「上挑」，你先看哪块？", "book",
+             [("先看右页的画面演示", "f"), ("从文字和键位开始看", "y")]),
+            ("done-reading",
+             "读完「形之剑」这一页，你会关书还是再翻一页？", "book",
+             [("翻到另一个标签看看", "w"), ("关书，回到场景里继续玩", "q")]),
+        ]),
+        _slot(4, "选择怎样读现场的试炼反馈", [
+            ("ryder-bars",
+             "莱德出现在破窗厅里，你先留意哪一处？", "ryder",
+             [("看底下写着莱德的长条", "y"), ("看左上自己的状态显示", "b")]),
+            ("moonfield-start",
+             "一进月下的田地，你会怎么认识这一关？", "field",
+             [("借两盏灯认一下场景", "w"), ("看看底边名字，认出稻草人", "y")]),
+            ("stinger-gallery",
+             "进了斯汀格的展厅，你先看画，还是找他的位置？", "trailer ach",
+             [("扫一眼墙上的几幅画", "a"), ("先找斯汀格在哪儿", "q")]),
+        ]),
+        _slot(5, "试用技能时先观察你最在意的反馈", [
+            ("first-change",
+             "变身刚学会，下一回能用时，你会？", "store form",
+             [("当场用一次，看看和原来差多远", "i"), ("先用熟悉的形态把手感稳住", "p")]),
+            ("shape-and-icon",
+             "在月下的田里变身后，你先看角色还是左上角？", "changed",
+             [("看角色站在田里的新样子", "a"), ("看左上状态图案换了什么", "y")]),
+            ("hud-readout",
+             "稻草人那场画面一忙起来，你先看哪里？", "red",
+             [("看角色附近发生了什么", "f"), ("扫一眼左上的几个小图标", "y")]),
+        ]),
+        _slot(6, "按自己想要的进度继续试炼", [
+            ("after-first",
+             "过了斯汀格和艾克斯，你接下来想做什么？", "ach",
+             [("继续接第二场试炼", "q"), ("先看看第一场的成就亮没亮", "c")]),
+            ("after-hound",
+             "过了哈恩德，你想很快接着玩，还是留到下次？", "ach",
+             [("接着见第三场的对手", "q"), ("今天停在刚过这一关的时候", "h")]),
+            ("after-ryder",
+             "第四场过后才发现对手叫莱德，你还会去对一下成就吗？", "ach ryder",
+             [("去对一下名字，记住这是第四场", "y"), ("名字知道就好，接着玩下一场", "q")]),
+        ]),
+        _slot(7, "把角色名字或场景氛围放在前面", [
+            ("hall-dialogue",
+             "读到紫门边那段话，你会把哪边看仔细？", "trailer",
+             [("把对话读完，再看门", "s"), ("对话扫一眼，先看看紫门附近", "w")]),
+            ("before-third",
+             "刚到第三场，你会先认对手，还是先看场地？", "ach",
+             [("认认谁是 AI NO.17，谁是布莱恩", "r"), ("先看这一场把我带到了哪儿", "w")]),
+            ("after-fifth",
+             "第五场过了，你查成就还是去见李和斯芬克斯？", "ach field",
+             [("打开 Steam 看看第五场记下了没", "c"), ("继续去见李和斯芬克斯", "q")]),
+        ]),
+        _slot(8, "挑下一次愿意投入的游戏目标", [
+            ("complete-the-book",
+             "已学会不少技能，你现在更愿意补哪份进度？", "book ach",
+             [("找剩下的技能，把书补齐", "c"), ("继续推进还没打完的试炼", "q")]),
+            ("one-of-three",
+             "第一次看到游戏结局后，你还会回来找别的结局吗？", "store ach",
+             [("会，想知道故事还能怎样收尾", "s"), ("暂时把这次结局当作自己的收尾", "h")]),
+            ("dummy-achievement",
+             "看见成就「我不是故意的」，你接下来会？", "ach piano",
+             [("下次到练习处，把它拿到手", "c"), ("把时间留给还没看过的试炼", "w")]),
+        ]),
+        _slot(9, "回想首先留在脑子里的声音或画面", [
+            ("gallery-memory",
+             "回想遇到斯汀格的展厅，什么更鲜明？", "trailer ach",
+             [("墙上挂着的几幅画", "a"), ("第一次见到斯汀格的那一刻", "r")]),
+            ("piano-memory",
+             "钢琴房那一段，你更记得乐谱还是假人？", "piano",
+             [("钢琴和上面的乐谱", "a"), ("木假人试起来是什么手感", "p")]),
+            ("broken-window-memory",
+             "现在想起莱德那间屋子，你先想到什么？", "ryder",
+             [("格窗破开后露出的夜色", "a"), ("莱德的名字和对峙的时刻", "r")]),
+        ]),
+        _slot(10, "区分手感、变化和下一关的驱动力", [
+            ("form-memory",
+             "第一次用完变身，哪件事让你最想再试一次？", "store form",
+             [("新形态和原本差得太远", "a"), ("得重新摸索它的手感", "p")]),
+            ("scroll-memory",
+             "回想刚拿到技能书，你更喜欢它哪一点？", "book",
+             [("实机预览，看一眼就能懂", "f"), ("问号留在那里，让我想慢慢补齐", "c")]),
+            ("world-premise",
+             "想到「被神选中去试炼」，你当时最想知道什么？", "store trailer",
+             [("为什么偏偏选中了这个人", "s"), ("后面的试炼会出什么难题", "k")]),
+        ]),
+        _slot(11, "回想过关满足感来自哪里", [
+            ("sixth-memory",
+             "李和斯芬克斯那关过后，你更在意什么？", "ach",
+             [("总算走完了成就里列出的六场", "q"), ("刚才哪一段比上一场顺手", "p")]),
+            ("field-memory",
+             "稻草人关里，你最记得满月还是那些红光？", "field red",
+             [("两盏灯照着田里和满月", "a"), ("红光突然改变了画面节奏", "f")]),
+            ("completed-ach-memory",
+             "看见「剑术大师」时，你觉得哪件事更值？", "ach store",
+             [("终于把 22 种技能学全了", "c"), ("练熟了几种自己真正喜欢的玩法", "p")]),
+        ]),
+        _slot(12, "让深度不同的玩家都能回顾停在何处", [
+            ("firework-memory",
+             "看到结局成就「烟花」时，你更想回顾什么？", "ach store",
+             [("这趟试炼是怎么走到结尾的", "s"), ("从第一场到最后，自己熟练了多少", "g")]),
+            ("messenger-memory",
+             "回顾「神之使者」，你更在意标题还是进度？", "ach store",
+             [("标题让我重新想起开头的神谕", "s"), ("三个结局又多见到了一个", "c")]),
+            ("first-threshold-memory",
+             "如果只说第一场试炼，它最让你记住什么？", "ach trailer",
+             [("斯汀格和艾克斯是同一场的两道考验", "r"), ("从神的大厅真正迈入试炼的那一步", "q")]),
+        ]),
+    ],
+    SOURCES,
+)]

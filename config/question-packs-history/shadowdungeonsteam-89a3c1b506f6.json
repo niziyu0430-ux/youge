@@ -1,0 +1,996 @@
+{
+  "id": "shadowdungeonsteam",
+  "title": "暗影地牢",
+  "game_ids": [
+    "steam-4423580"
+  ],
+  "scope": "OO Cat 的 Shadow Dungeon（steam-4423580）单人 Windows 正式本体。秘境、巅峰及十月更新新增功能均由题面给出对应情境。",
+  "author_review": "edition_verified_official_mechanics_checked_and_copy_reviewed",
+  "player_trial": "not_performed",
+  "status": "released_exploratory",
+  "editorial_notes": [
+    "官方 Steam 的简体名为《暗影地牢》。英文名 Shadow Dungeon。2026年8月26日发行，原生 Windows 单人。",
+    "内容对照正式版公告和 2026年10月已落实更新。非必经的后期、预先持有道具或特定版本情境均有同题位替换。"
+  ],
+  "modes": [
+    {
+      "id": "default",
+      "label": "暗影地牢 · Steam Windows",
+      "initial_variants": {}
+    }
+  ],
+  "slots": [
+    {
+      "id": "SHADOWDUNS01",
+      "number": 1,
+      "scene": "角色起步",
+      "variants": [
+        {
+          "id": "SHADOWDUNS01.V1",
+          "scene": "初次选角",
+          "text": "第一次开档，你想从哪个职业起步？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "SHADOWDUN_CLASS"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "法师，试试不同元素",
+              "signal": "build_alchemist"
+            },
+            {
+              "id": "B",
+              "label": "死灵法师，带着骷髅走",
+              "signal": "role_player"
+            }
+          ],
+          "design_purpose": "问玩家选角或把技能点投向何处",
+          "interpretation_boundary": "选项反映玩家在这段游戏里的偏好。"
+        },
+        {
+          "id": "SHADOWDUNS01.ALT1",
+          "scene": "法师加点",
+          "text": "法师有了新的天赋点，你打算怎么花？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "SHADOWDUN_CLASS",
+            "SHADOWDUN_TOWN"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "看看火系能玩出什么",
+              "signal": "play_inventor"
+            },
+            {
+              "id": "B",
+              "label": "接着点手熟的雷系",
+              "signal": "growth_keeper"
+            }
+          ],
+          "design_purpose": "问玩家选角或把技能点投向何处",
+          "interpretation_boundary": "选项反映玩家在这段游戏里的偏好。"
+        },
+        {
+          "id": "SHADOWDUNS01.ALT2",
+          "scene": "已有构筑的洗点",
+          "text": "在镇上买到了健忘药水，你怎么安排？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "SHADOWDUN_CLASS",
+            "SHADOWDUN_TOWN"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "现在洗点，换条天赋路",
+              "signal": "play_inventor"
+            },
+            {
+              "id": "B",
+              "label": "先留着，把手里这套练顺",
+              "signal": "practice_seeker"
+            }
+          ],
+          "design_purpose": "问玩家选角或把技能点投向何处",
+          "interpretation_boundary": "选项反映玩家在这段游戏里的偏好。"
+        }
+      ]
+    },
+    {
+      "id": "SHADOWDUNS02",
+      "number": 2,
+      "scene": "主线路上的空档",
+      "variants": [
+        {
+          "id": "SHADOWDUNS02.V1",
+          "scene": "迷雾平原岔口",
+          "text": "走到迷雾平原，你先做哪件事？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "SHADOWDUN_MAP",
+            "SHADOWDUN_TOWN"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "打开地图认一下路",
+              "signal": "navigation_information_review"
+            },
+            {
+              "id": "B",
+              "label": "沿着还没走过的方向看看",
+              "signal": "wanderer"
+            }
+          ],
+          "design_purpose": "看玩家如何在眼下的地图与下个章节间取舍",
+          "interpretation_boundary": "选项反映玩家在这段游戏里的偏好。"
+        },
+        {
+          "id": "SHADOWDUNS02.ALT1",
+          "scene": "废墟里的岔路",
+          "text": "废墟有岔路，主线还能往前，你先去哪？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "SHADOWDUN_MAP",
+            "SHADOWDUN_MUSIC"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "先看废墟里藏了什么",
+              "signal": "wanderer"
+            },
+            {
+              "id": "B",
+              "label": "跟着主线去下一张图",
+              "signal": "quest_board"
+            }
+          ],
+          "design_purpose": "看玩家如何在眼下的地图与下个章节间取舍",
+          "interpretation_boundary": "选项反映玩家在这段游戏里的偏好。"
+        },
+        {
+          "id": "SHADOWDUNS02.ALT2",
+          "scene": "任务带来扩容",
+          "text": "任务能多开一页背包，你刚好想继续推图。先做什么？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "SHADOWDUN_PROGRESS",
+            "SHADOWDUN_MAP"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "东西先放进仓库，接着推图",
+              "signal": "quest_board"
+            },
+            {
+              "id": "B",
+              "label": "先去拿背包页",
+              "signal": "systems_builder"
+            }
+          ],
+          "design_purpose": "看玩家如何在眼下的地图与下个章节间取舍",
+          "interpretation_boundary": "选项反映玩家在这段游戏里的偏好。"
+        }
+      ]
+    },
+    {
+      "id": "SHADOWDUNS03",
+      "number": 3,
+      "scene": "看装备再出门",
+      "variants": [
+        {
+          "id": "SHADOWDUNS03.V1",
+          "scene": "装备送来的新技能",
+          "text": "掉了一件自带技能的新装备，你先怎么处理？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "SHADOWDUN_GEAR",
+            "SHADOWDUN_INPUT"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "对照一下现在点的天赋",
+              "signal": "build_alchemist"
+            },
+            {
+              "id": "B",
+              "label": "直接换上，在木桩前试一下",
+              "signal": "practice_seeker"
+            }
+          ],
+          "design_purpose": "看玩家重视当前手感、配套词条还是试用反馈",
+          "interpretation_boundary": "选项反映玩家在这段游戏里的偏好。"
+        },
+        {
+          "id": "SHADOWDUNS03.ALT1",
+          "scene": "弥补套件",
+          "text": "拿到当前职业的套装部件，你会怎么处理？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "SHADOWDUN_GEAR",
+            "SHADOWDUN_PROGRESS"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "先用熟悉的散件，把新部件收好",
+              "signal": "build_alchemist"
+            },
+            {
+              "id": "B",
+              "label": "继续找同套部件试套装效果",
+              "signal": "collector"
+            }
+          ],
+          "design_purpose": "看玩家重视当前手感、配套词条还是试用反馈",
+          "interpretation_boundary": "选项反映玩家在这段游戏里的偏好。"
+        },
+        {
+          "id": "SHADOWDUNS03.ALT2",
+          "scene": "新装备的数值",
+          "text": "换装备后手感变了，你先查看哪里？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "SHADOWDUN_GEAR",
+            "SHADOWDUN_INPUT"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "打开角色面板看看属性",
+              "signal": "management_status_review"
+            },
+            {
+              "id": "B",
+              "label": "去木桩前练几轮熟悉手感",
+              "signal": "practice_seeker"
+            }
+          ],
+          "design_purpose": "看玩家重视当前手感、配套词条还是试用反馈",
+          "interpretation_boundary": "选项反映玩家在这段游戏里的偏好。"
+        }
+      ]
+    },
+    {
+      "id": "SHADOWDUNS04",
+      "number": 4,
+      "scene": "战利品占满背包",
+      "variants": [
+        {
+          "id": "SHADOWDUNS04.V1",
+          "scene": "一键整理前",
+          "text": "新版背包快满了，里面有两件想留的装备。先怎么做？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "SHADOWDUN_INVENTORY",
+            "SHADOWDUN_PROGRESS"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "先把那两件挪进仓库",
+              "signal": "collector"
+            },
+            {
+              "id": "B",
+              "label": "先点收藏，再整理这一页",
+              "signal": "systems_builder"
+            }
+          ],
+          "design_purpose": "问玩家怎样避免丢好物或让整理更快",
+          "interpretation_boundary": "选项反映玩家在这段游戏里的偏好。"
+        },
+        {
+          "id": "SHADOWDUNS04.ALT1",
+          "scene": "进秘境前分好页",
+          "text": "新版背包还有几页空着，你想怎么用？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "SHADOWDUN_INVENTORY",
+            "SHADOWDUN_RIFT"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "设一页专收符文",
+              "signal": "systems_builder"
+            },
+            {
+              "id": "B",
+              "label": "都留空，回城再分",
+              "signal": "pace_flexible"
+            }
+          ],
+          "design_purpose": "问玩家怎样避免丢好物或让整理更快",
+          "interpretation_boundary": "选项反映玩家在这段游戏里的偏好。"
+        },
+        {
+          "id": "SHADOWDUNS04.ALT2",
+          "scene": "两件相似的套装",
+          "text": "两件套装部件颜色相似，你先看什么？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "SHADOWDUN_GEAR",
+            "SHADOWDUN_INVENTORY"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "看哪件技能更合现在的打法",
+              "signal": "build_alchemist"
+            },
+            {
+              "id": "B",
+              "label": "看右上角套装编号",
+              "signal": "management_status_review"
+            }
+          ],
+          "design_purpose": "问玩家怎样避免丢好物或让整理更快",
+          "interpretation_boundary": "选项反映玩家在这段游戏里的偏好。"
+        }
+      ]
+    },
+    {
+      "id": "SHADOWDUNS05",
+      "number": 5,
+      "scene": "城镇里的准备",
+      "variants": [
+        {
+          "id": "SHADOWDUNS05.V1",
+          "scene": "两种石头都在",
+          "text": "手里有洗炼石和混沌石，你想先动哪一项？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "SHADOWDUN_OBJECTS"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "先换装备的基础属性",
+              "signal": "growth_keeper"
+            },
+            {
+              "id": "B",
+              "label": "先试新技能词条",
+              "signal": "play_inventor"
+            }
+          ],
+          "design_purpose": "问玩家愿意把有限的材料和时间投到哪里",
+          "interpretation_boundary": "选项反映玩家在这段游戏里的偏好。"
+        },
+        {
+          "id": "SHADOWDUNS05.ALT1",
+          "scene": "符文合成台",
+          "text": "手里凑够了五个低阶装备技能符文，你会怎么处理？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "SHADOWDUN_OBJECTS",
+            "SHADOWDUN_RIFT"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "先留着，给几套装备试配",
+              "signal": "collector"
+            },
+            {
+              "id": "B",
+              "label": "合成高阶的看看",
+              "signal": "build_alchemist"
+            }
+          ],
+          "design_purpose": "问玩家愿意把有限的材料和时间投到哪里",
+          "interpretation_boundary": "选项反映玩家在这段游戏里的偏好。"
+        },
+        {
+          "id": "SHADOWDUNS05.ALT2",
+          "scene": "经过祝福神殿",
+          "text": "路上遇到祝福神殿，你原本正往下张图走。怎么办？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "SHADOWDUN_PROGRESS",
+            "SHADOWDUN_MAP"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "停一下，看看能拿到什么祝福",
+              "signal": "wanderer"
+            },
+            {
+              "id": "B",
+              "label": "先推主线，下次再看看神殿",
+              "signal": "quest_board"
+            }
+          ],
+          "design_purpose": "问玩家愿意把有限的材料和时间投到哪里",
+          "interpretation_boundary": "选项反映玩家在这段游戏里的偏好。"
+        }
+      ]
+    },
+    {
+      "id": "SHADOWDUNS06",
+      "number": 6,
+      "scene": "调成自己顺手的画面",
+      "variants": [
+        {
+          "id": "SHADOWDUNS06.V1",
+          "scene": "指针不够好找",
+          "text": "地牢里一忙就找不着鼠标，你先调什么？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "SHADOWDUN_INPUT"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "把场景光照调亮，试试好不好找",
+              "signal": "practice_seeker"
+            },
+            {
+              "id": "B",
+              "label": "把指针放大一点",
+              "signal": "management_status_review"
+            }
+          ],
+          "design_purpose": "观察玩家会调整呈现、控制还是节奏",
+          "interpretation_boundary": "选项反映玩家在这段游戏里的偏好。"
+        },
+        {
+          "id": "SHADOWDUNS06.ALT1",
+          "scene": "法术画面太热闹",
+          "text": "新版特效太多，有点看不清场地。你先怎么调？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "SHADOWDUN_OPTIONS",
+            "SHADOWDUN_INPUT"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "降低粒子特效量",
+              "signal": "management_status_review"
+            },
+            {
+              "id": "B",
+              "label": "留着特效，先试调场景光照",
+              "signal": "style_director"
+            }
+          ],
+          "design_purpose": "观察玩家会调整呈现、控制还是节奏",
+          "interpretation_boundary": "选项反映玩家在这段游戏里的偏好。"
+        },
+        {
+          "id": "SHADOWDUNS06.ALT2",
+          "scene": "快捷栏的自动开关",
+          "text": "新版技能栏里常用招和偶尔用的招放在一起。怎么设？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "SHADOWDUN_OPTIONS"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "都留手动，自己选施放时机",
+              "signal": "practice_seeker"
+            },
+            {
+              "id": "B",
+              "label": "常用招自动，其余手动",
+              "signal": "systems_builder"
+            }
+          ],
+          "design_purpose": "观察玩家会调整呈现、控制还是节奏",
+          "interpretation_boundary": "选项反映玩家在这段游戏里的偏好。"
+        }
+      ]
+    },
+    {
+      "id": "SHADOWDUNS07",
+      "number": 7,
+      "scene": "难度和地图玩法",
+      "variants": [
+        {
+          "id": "SHADOWDUNS07.V1",
+          "scene": "初开大秘境",
+          "text": "通关刚解锁大秘境，你想怎么试？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "SHADOWDUN_RIFT"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "从普通开始，先看一层的节奏",
+              "signal": "practice_seeker"
+            },
+            {
+              "id": "B",
+              "label": "试大师，看看能走到哪",
+              "signal": "rank_worker"
+            }
+          ],
+          "design_purpose": "看重复练习、立新目标或优先看新内容的倾向",
+          "interpretation_boundary": "选项反映玩家在这段游戏里的偏好。"
+        },
+        {
+          "id": "SHADOWDUNS07.ALT1",
+          "scene": "两张秘境入场券",
+          "text": "包里有恶魔挑战卷轴和藏宝图，你先开哪个？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "SHADOWDUN_OPTIONS"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "用恶魔挑战卷轴，试大师首领",
+              "signal": "rank_worker"
+            },
+            {
+              "id": "B",
+              "label": "开藏宝图，去收宝箱",
+              "signal": "collector"
+            }
+          ],
+          "design_purpose": "看重复练习、立新目标或优先看新内容的倾向",
+          "interpretation_boundary": "选项反映玩家在这段游戏里的偏好。"
+        },
+        {
+          "id": "SHADOWDUNS07.ALT2",
+          "scene": "旧地图与主线新图",
+          "text": "主线开了新图，刚离开的图还没搜完。你先去哪？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "SHADOWDUN_MAP",
+            "SHADOWDUN_MUSIC"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "回旧图，搜没看过的角落",
+              "signal": "wanderer"
+            },
+            {
+              "id": "B",
+              "label": "进新图，先看看下一段旅程",
+              "signal": "story_keeper"
+            }
+          ],
+          "design_purpose": "看重复练习、立新目标或优先看新内容的倾向",
+          "interpretation_boundary": "选项反映玩家在这段游戏里的偏好。"
+        }
+      ]
+    },
+    {
+      "id": "SHADOWDUNS08",
+      "number": 8,
+      "scene": "寻宝精灵与拾取",
+      "variants": [
+        {
+          "id": "SHADOWDUNS08.V1",
+          "scene": "两种小精灵",
+          "text": "充能和智慧小精灵都已解锁，你带谁？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "SHADOWDUN_SPRITES"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "带智慧，经过宝箱省一次停步",
+              "signal": "pace_flexible"
+            },
+            {
+              "id": "B",
+              "label": "带充能，隔一会儿就有护盾",
+              "signal": "systems_builder"
+            }
+          ],
+          "design_purpose": "问玩家如何对待地图里的常规战利品",
+          "interpretation_boundary": "选项反映玩家在这段游戏里的偏好。"
+        },
+        {
+          "id": "SHADOWDUNS08.ALT1",
+          "scene": "精灵帮忙清杂装",
+          "text": "有寻宝精灵帮忙，地上还留着几件不用的装备。你怎么选？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "SHADOWDUN_SPRITES"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "交给精灵分解成金币",
+              "signal": "systems_builder"
+            },
+            {
+              "id": "B",
+              "label": "自己一件件看完再处理",
+              "signal": "collector"
+            }
+          ],
+          "design_purpose": "问玩家如何对待地图里的常规战利品",
+          "interpretation_boundary": "选项反映玩家在这段游戏里的偏好。"
+        },
+        {
+          "id": "SHADOWDUNS08.ALT2",
+          "scene": "装不下的掉落",
+          "text": "背包装不下了，手头几件装备还没看词条。你先做什么？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "SHADOWDUN_GEAR",
+            "SHADOWDUN_PROGRESS"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "当场比词条，腾位给能用上的",
+              "signal": "build_alchemist"
+            },
+            {
+              "id": "B",
+              "label": "先把包里的备用装送进仓库",
+              "signal": "collector"
+            }
+          ],
+          "design_purpose": "问玩家如何对待地图里的常规战利品",
+          "interpretation_boundary": "选项反映玩家在这段游戏里的偏好。"
+        }
+      ]
+    },
+    {
+      "id": "SHADOWDUNS09",
+      "number": 9,
+      "scene": "记住的地方",
+      "variants": [
+        {
+          "id": "SHADOWDUNS09.V1",
+          "scene": "神庙沙漠的印象",
+          "text": "回想神庙和沙漠，你更记得哪个画面？",
+          "question_type": "experience_reflection",
+          "source_ids": [
+            "SHADOWDUN_MUSIC"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "一下安静下来的神庙",
+              "signal": "cozy_resident"
+            },
+            {
+              "id": "B",
+              "label": "从幽暗处走进开阔沙漠",
+              "signal": "wanderer"
+            }
+          ],
+          "design_purpose": "从场景和音效回看玩家记住世界的方式",
+          "interpretation_boundary": "选项反映玩家在这段游戏里的偏好。"
+        },
+        {
+          "id": "SHADOWDUNS09.ALT1",
+          "scene": "地牢里的原声",
+          "text": "回想阴暗地牢里那段路，你还记得什么？",
+          "question_type": "experience_reflection",
+          "source_ids": [
+            "SHADOWDUN_MUSIC"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "技能声和背景音突然叠起来的紧张感",
+              "signal": "role_player"
+            },
+            {
+              "id": "B",
+              "label": "哥特味很重的那段配乐",
+              "signal": "style_director"
+            }
+          ],
+          "design_purpose": "从场景和音效回看玩家记住世界的方式",
+          "interpretation_boundary": "选项反映玩家在这段游戏里的偏好。"
+        },
+        {
+          "id": "SHADOWDUNS09.ALT2",
+          "scene": "废墟或异界",
+          "text": "废墟和异界里，哪种体验更想再来一次？",
+          "question_type": "experience_reflection",
+          "source_ids": [
+            "SHADOWDUN_MUSIC"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "在废墟里东看西看，找遗物",
+              "signal": "collector"
+            },
+            {
+              "id": "B",
+              "label": "第一次进异界，什么都没见过",
+              "signal": "wanderer"
+            }
+          ],
+          "design_purpose": "从场景和音效回看玩家记住世界的方式",
+          "interpretation_boundary": "选项反映玩家在这段游戏里的偏好。"
+        }
+      ]
+    },
+    {
+      "id": "SHADOWDUNS10",
+      "number": 10,
+      "scene": "玩出了自己的角色",
+      "variants": [
+        {
+          "id": "SHADOWDUNS10.V1",
+          "scene": "死灵带队",
+          "text": "如果玩过死灵，你喜欢他哪一点？",
+          "question_type": "experience_reflection",
+          "source_ids": [
+            "SHADOWDUN_CLASS",
+            "SHADOWDUN_GEAR"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "召唤技能和装备拼成一套的感觉",
+              "signal": "build_alchemist"
+            },
+            {
+              "id": "B",
+              "label": "旁边总跟着一群召唤物",
+              "signal": "role_player"
+            }
+          ],
+          "design_purpose": "回看玩家偏爱成型、个性还是反常组合",
+          "interpretation_boundary": "选项反映玩家在这段游戏里的偏好。"
+        },
+        {
+          "id": "SHADOWDUNS10.ALT1",
+          "scene": "套装改了技能形态",
+          "text": "套装让技能换了样子，你更喜欢它带来的什么？",
+          "question_type": "experience_reflection",
+          "source_ids": [
+            "SHADOWDUN_GEAR"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "熟悉的技能看起来全变了",
+              "signal": "style_director"
+            },
+            {
+              "id": "B",
+              "label": "原来想不到的搭配现在能用了",
+              "signal": "play_inventor"
+            }
+          ],
+          "design_purpose": "回看玩家偏爱成型、个性还是反常组合",
+          "interpretation_boundary": "选项反映玩家在这段游戏里的偏好。"
+        },
+        {
+          "id": "SHADOWDUNS10.ALT2",
+          "scene": "属性面板上的变化",
+          "text": "换装时，什么时候最有成就感？",
+          "question_type": "experience_reflection",
+          "source_ids": [
+            "SHADOWDUN_INPUT",
+            "SHADOWDUN_GEAR"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "原来的流派跟新词条接上了",
+              "signal": "build_alchemist"
+            },
+            {
+              "id": "B",
+              "label": "终于补上一直欠缺的那项属性",
+              "signal": "growth_keeper"
+            }
+          ],
+          "design_purpose": "回看玩家偏爱成型、个性还是反常组合",
+          "interpretation_boundary": "选项反映玩家在这段游戏里的偏好。"
+        }
+      ]
+    },
+    {
+      "id": "SHADOWDUNS11",
+      "number": 11,
+      "scene": "练度与阶段感",
+      "variants": [
+        {
+          "id": "SHADOWDUNS11.V1",
+          "scene": "主线终点",
+          "text": "回想自己推进主线时，你最盼着哪一刻？",
+          "question_type": "experience_reflection",
+          "source_ids": [
+            "SHADOWDUN_MAP",
+            "SHADOWDUN_CLASS"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "又开一张新图，能看看下一章",
+              "signal": "story_keeper"
+            },
+            {
+              "id": "B",
+              "label": "新技能点到手，角色更顺手了",
+              "signal": "growth_keeper"
+            }
+          ],
+          "design_purpose": "回看玩家把何种变化记作进展",
+          "interpretation_boundary": "选项反映玩家在这段游戏里的偏好。"
+        },
+        {
+          "id": "SHADOWDUNS11.ALT1",
+          "scene": "开始点巅峰",
+          "text": "到了100级开巅峰后，哪件事让你想接着玩？",
+          "question_type": "experience_reflection",
+          "source_ids": [
+            "SHADOWDUN_RIFT"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "拿大秘境试试人物现在能到哪",
+              "signal": "rank_worker"
+            },
+            {
+              "id": "B",
+              "label": "给熟悉的角色再点一轮天赋",
+              "signal": "growth_keeper"
+            }
+          ],
+          "design_purpose": "回看玩家把何种变化记作进展",
+          "interpretation_boundary": "选项反映玩家在这段游戏里的偏好。"
+        },
+        {
+          "id": "SHADOWDUNS11.ALT2",
+          "scene": "秘境的路标",
+          "text": "新版大秘境里，什么最容易让你再往下一层走？",
+          "question_type": "experience_reflection",
+          "source_ids": [
+            "SHADOWDUN_RIFT",
+            "SHADOWDUN_OPTIONS"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "快到有首领的层，想打完再歇",
+              "signal": "rank_worker"
+            },
+            {
+              "id": "B",
+              "label": "刚捡到合用的符文，想带着试试",
+              "signal": "feedback_engine"
+            }
+          ],
+          "design_purpose": "回看玩家把何种变化记作进展",
+          "interpretation_boundary": "选项反映玩家在这段游戏里的偏好。"
+        }
+      ]
+    },
+    {
+      "id": "SHADOWDUNS12",
+      "number": 12,
+      "scene": "收获留下什么",
+      "variants": [
+        {
+          "id": "SHADOWDUNS12.V1",
+          "scene": "旧档的装备",
+          "text": "打开一个搁了很久的角色，你最想看什么？",
+          "question_type": "experience_reflection",
+          "source_ids": [
+            "SHADOWDUN_GEAR",
+            "SHADOWDUN_CLASS"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "自己当初把天赋点成什么样",
+              "signal": "game_recording"
+            },
+            {
+              "id": "B",
+              "label": "以前专门留下的几件老装备",
+              "signal": "collector"
+            }
+          ],
+          "design_purpose": "看玩家对物件、成长与回忆的不同重视",
+          "interpretation_boundary": "选项反映玩家在这段游戏里的偏好。"
+        },
+        {
+          "id": "SHADOWDUNS12.ALT1",
+          "scene": "背包终于分好",
+          "text": "玩到东西多得要分仓后，哪种整理最痛快？",
+          "question_type": "experience_reflection",
+          "source_ids": [
+            "SHADOWDUN_PROGRESS",
+            "SHADOWDUN_INVENTORY"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "把乱散的东西分成一页一页",
+              "signal": "systems_builder"
+            },
+            {
+              "id": "B",
+              "label": "翻到一件以为早就卖掉的传奇",
+              "signal": "collector"
+            }
+          ],
+          "design_purpose": "看玩家对物件、成长与回忆的不同重视",
+          "interpretation_boundary": "选项反映玩家在这段游戏里的偏好。"
+        },
+        {
+          "id": "SHADOWDUNS12.ALT2",
+          "scene": "一路遇上的祝福",
+          "text": "回想那些祝福神殿和稀有永久药水，你更记得什么？",
+          "question_type": "experience_reflection",
+          "source_ids": [
+            "SHADOWDUN_PROGRESS",
+            "SHADOWDUN_MUSIC"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "角色吃到永久增益那一下",
+              "signal": "growth_keeper"
+            },
+            {
+              "id": "B",
+              "label": "哪个地方碰上的神殿",
+              "signal": "wanderer"
+            }
+          ],
+          "design_purpose": "看玩家对物件、成长与回忆的不同重视",
+          "interpretation_boundary": "选项反映玩家在这段游戏里的偏好。"
+        }
+      ]
+    }
+  ],
+  "version": "0.5.0+89a3c1b506f6"
+}

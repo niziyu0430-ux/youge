@@ -12,7 +12,7 @@ SOURCES = [
            'https://store.steampowered.com/news/posts/?appids=3293260&enddate=1783194106&feed=steam_community_announcements',
            'developer_gameplay', '新城市区的入口、视觉、建筑范围与 Caymart'),
     source('WP_SLIDE', 'CayPlay 1.0 滑道与天气的开发说明',
-           'https://store.steampowered.com/news/app/3293260/view/70327151316644989',
+           'https://store.steampowered.com/news/app/3293260/view/703271513166449891',
            'developer_gameplay', '正式版自定义滑水道与天气|不同弯环组合'),
     source('WP_MUSEUM', 'CayPlay 的馆藏和正式版内容公告',
            'https://store.steampowered.com/news/app/3293260/view/677376450273214465',

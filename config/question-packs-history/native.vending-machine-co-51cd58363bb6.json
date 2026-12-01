@@ -1,0 +1,997 @@
+{
+  "id": "native.vending-machine-co",
+  "title": "自动售货机模拟器",
+  "game_ids": [
+    "steam-3622640"
+  ],
+  "scope": "Rogue Duck Interactive 与 Gamersky Games 的《自动售货机模拟器》Vending Machine Co.，2026-04-25 Steam 独立正式 Windows 版，1.2.2、公版构建 25138529。",
+  "author_review": "source_checked_and_editorially_revised",
+  "player_trial": "not_performed",
+  "status": "released_exploratory",
+  "editorial_notes": [
+    "Steam 正式简中名自动售货机模拟器，英文带 Co.，区别 2998750《自动售货机商业模拟器》和角色第一人称同名类商品。",
+    "正式 1.1 休闲/普通/混乱、1.2.2 仓库与银行已上线。货车外观用正式本体已有颜色与皮肤，4585810 Supporter Pack 另购内容不入题。",
+    "较晚的庙宇、活动、西瓜机和外观都有单机早期替换。商业活动均为具体游戏菜单。"
+  ],
+  "modes": [
+    {
+      "id": "default",
+      "label": "Rogue Duck Interactive 与 Gamersky Games 的《自动售货机模拟器》Vending Machine Co.，2026-04-25 Steam 独立正式 Windows 版，1.2.2、公版构建 25138529。",
+      "initial_variants": {}
+    }
+  ],
+  "slots": [
+    {
+      "id": "NATIVE.VENDING-MACHINE-CO01",
+      "number": 1,
+      "variants": [
+        {
+          "text": "开第一台，你选安静住宅区还是宅宅小巷？",
+          "scene": "第一台机器的街区",
+          "question_type": "situational_action",
+          "source_ids": [
+            "VENDCO_CITY",
+            "VENDCO_ZH"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "住宅区，想从熟悉的生活货开始",
+              "signal": "cozy_resident"
+            },
+            {
+              "id": "B",
+              "label": "宅宅小巷，想看看玩具卖得如何",
+              "signal": "play_inventor"
+            }
+          ],
+          "design_purpose": "两种开局和以后独立选址不同。",
+          "interpretation_boundary": "只取游戏内售货机供货、区域、景观、小游戏、合作任务和 1.2.2 的虚拟存款、仓库等功能。",
+          "id": "NATIVE.VENDING-MACHINE-CO01.primary"
+        },
+        {
+          "text": "已有第一台，想再加一台。你先去哪儿看？",
+          "scene": "第一台机器的街区",
+          "question_type": "situational_action",
+          "source_ids": [
+            "VENDCO_STORE",
+            "VENDCO_ZH",
+            "VENDCO_ACH"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "找新街区，看有没有另一类顾客",
+              "signal": "wanderer"
+            },
+            {
+              "id": "B",
+              "label": "先看熟街的空位，好一起补货",
+              "signal": "systems_builder"
+            }
+          ],
+          "design_purpose": "两种开局和以后独立选址不同。",
+          "interpretation_boundary": "只取游戏内售货机供货、区域、景观、小游戏、合作任务和 1.2.2 的虚拟存款、仓库等功能。",
+          "id": "NATIVE.VENDING-MACHINE-CO01.alt-1"
+        },
+        {
+          "text": "白领中心开了，你先在那里布机吗？",
+          "scene": "第一台机器的街区",
+          "question_type": "situational_action",
+          "source_ids": [
+            "VENDCO_STORE",
+            "VENDCO_ZH"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "去，想试上班族喜欢的货",
+              "signal": "play_inventor"
+            },
+            {
+              "id": "B",
+              "label": "先把老街机器经营稳",
+              "signal": "growth_keeper"
+            }
+          ],
+          "design_purpose": "两种开局和以后独立选址不同。",
+          "interpretation_boundary": "只取游戏内售货机供货、区域、景观、小游戏、合作任务和 1.2.2 的虚拟存款、仓库等功能。",
+          "id": "NATIVE.VENDING-MACHINE-CO01.alt-2"
+        }
+      ]
+    },
+    {
+      "id": "NATIVE.VENDING-MACHINE-CO02",
+      "number": 2,
+      "variants": [
+        {
+          "text": "一台机器还有空位，绿茶和拉面先放什么？",
+          "scene": "放进去的商品",
+          "question_type": "situational_action",
+          "source_ids": [
+            "VENDCO_STORE"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "先放拉面，想试一类新商品",
+              "signal": "play_inventor"
+            },
+            {
+              "id": "B",
+              "label": "先放绿茶，看看平时谁来买",
+              "signal": "feedback_engine"
+            }
+          ],
+          "design_purpose": "实际品类和架位限制，另有情景购进。",
+          "interpretation_boundary": "只取游戏内售货机供货、区域、景观、小游戏、合作任务和 1.2.2 的虚拟存款、仓库等功能。",
+          "id": "NATIVE.VENDING-MACHINE-CO02.primary"
+        },
+        {
+          "text": "宅宅小巷来了不少逛街客，你在玩具栏先选什么？",
+          "scene": "放进去的商品",
+          "question_type": "situational_action",
+          "source_ids": [
+            "VENDCO_ZH",
+            "VENDCO_CITY"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "先上卡牌包，看一款卖得怎样",
+              "signal": "puzzle_breaker"
+            },
+            {
+              "id": "B",
+              "label": "玩具和卡牌都放些，看看差别",
+              "signal": "play_inventor"
+            }
+          ],
+          "design_purpose": "实际品类和架位限制，另有情景购进。",
+          "interpretation_boundary": "只取游戏内售货机供货、区域、景观、小游戏、合作任务和 1.2.2 的虚拟存款、仓库等功能。",
+          "id": "NATIVE.VENDING-MACHINE-CO02.alt-1"
+        },
+        {
+          "text": "一款货销量不错，隔天还会进货吗？",
+          "scene": "放进去的商品",
+          "question_type": "situational_action",
+          "source_ids": [
+            "VENDCO_STORE",
+            "VENDCO_ZH"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "先用剩下的库存，别占太多位置",
+              "signal": "quest_board"
+            },
+            {
+              "id": "B",
+              "label": "会，多备些，免得机器空着",
+              "signal": "systems_builder"
+            }
+          ],
+          "design_purpose": "实际品类和架位限制，另有情景购进。",
+          "interpretation_boundary": "只取游戏内售货机供货、区域、景观、小游戏、合作任务和 1.2.2 的虚拟存款、仓库等功能。",
+          "id": "NATIVE.VENDING-MACHINE-CO02.alt-2"
+        }
+      ]
+    },
+    {
+      "id": "NATIVE.VENDING-MACHINE-CO03",
+      "number": 3,
+      "variants": [
+        {
+          "text": "一台机的售价设好了，出货却慢。你先动什么？",
+          "scene": "卖得慢要调整吗",
+          "question_type": "situational_action",
+          "source_ids": [
+            "VENDCO_STORE",
+            "VENDCO_FLOW",
+            "VENDCO_ZH"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "把现价调低一点，看看卖得快不快",
+              "signal": "feedback_engine"
+            },
+            {
+              "id": "B",
+              "label": "先留着价，换一款试卖",
+              "signal": "play_inventor"
+            }
+          ],
+          "design_purpose": "游戏内明确可换货、调价格和看数据。",
+          "interpretation_boundary": "只取游戏内售货机供货、区域、景观、小游戏、合作任务和 1.2.2 的虚拟存款、仓库等功能。",
+          "id": "NATIVE.VENDING-MACHINE-CO03.primary"
+        },
+        {
+          "text": "两台机器都在卖同种饮料，你想怎么定价？",
+          "scene": "卖得慢要调整吗",
+          "question_type": "situational_action",
+          "source_ids": [
+            "VENDCO_STORE",
+            "VENDCO_ZH"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "按街区分着设，看哪里的顾客好卖",
+              "signal": "puzzle_breaker"
+            },
+            {
+              "id": "B",
+              "label": "先统一，补货时账也好对",
+              "signal": "systems_builder"
+            }
+          ],
+          "design_purpose": "游戏内明确可换货、调价格和看数据。",
+          "interpretation_boundary": "只取游戏内售货机供货、区域、景观、小游戏、合作任务和 1.2.2 的虚拟存款、仓库等功能。",
+          "id": "NATIVE.VENDING-MACHINE-CO03.alt-1"
+        },
+        {
+          "text": "日终看见一款断货，另一款还剩不少。你先改哪？",
+          "scene": "卖得慢要调整吗",
+          "question_type": "situational_action",
+          "source_ids": [
+            "VENDCO_STORE",
+            "VENDCO_ZH"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "给断货的多补一点",
+              "signal": "systems_builder"
+            },
+            {
+              "id": "B",
+              "label": "试着换掉老剩着的那款",
+              "signal": "play_inventor"
+            }
+          ],
+          "design_purpose": "游戏内明确可换货、调价格和看数据。",
+          "interpretation_boundary": "只取游戏内售货机供货、区域、景观、小游戏、合作任务和 1.2.2 的虚拟存款、仓库等功能。",
+          "id": "NATIVE.VENDING-MACHINE-CO03.alt-2"
+        }
+      ]
+    },
+    {
+      "id": "NATIVE.VENDING-MACHINE-CO04",
+      "number": 4,
+      "variants": [
+        {
+          "text": "攒了一笔钱，你先多摆一台还是升旧机？",
+          "scene": "该投钱的位置",
+          "question_type": "situational_action",
+          "source_ids": [
+            "VENDCO_STORE",
+            "VENDCO_ACH",
+            "VENDCO_ZH"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "多摆一台，看看另一个点",
+              "signal": "wanderer"
+            },
+            {
+              "id": "B",
+              "label": "先升旧机，想让同一处能多放点",
+              "signal": "growth_keeper"
+            }
+          ],
+          "design_purpose": "本体机器升级、预算和地图维修。",
+          "interpretation_boundary": "只取游戏内售货机供货、区域、景观、小游戏、合作任务和 1.2.2 的虚拟存款、仓库等功能。",
+          "id": "NATIVE.VENDING-MACHINE-CO04.primary"
+        },
+        {
+          "text": "制冷和扫码支付两项都能装，你先试哪项？",
+          "scene": "该投钱的位置",
+          "question_type": "situational_action",
+          "source_ids": [
+            "VENDCO_STORE"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "先制冷，想看看饮料会怎样",
+              "signal": "build_alchemist"
+            },
+            {
+              "id": "B",
+              "label": "先扫码，想试机器结算的新变化",
+              "signal": "feedback_engine"
+            }
+          ],
+          "design_purpose": "本体机器升级、预算和地图维修。",
+          "interpretation_boundary": "只取游戏内售货机供货、区域、景观、小游戏、合作任务和 1.2.2 的虚拟存款、仓库等功能。",
+          "id": "NATIVE.VENDING-MACHINE-CO04.alt-1"
+        },
+        {
+          "text": "地图提示旧机有涂鸦，你先去哪里？",
+          "scene": "该投钱的位置",
+          "question_type": "situational_action",
+          "source_ids": [
+            "VENDCO_FLOW",
+            "VENDCO_ACH"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "先把近处的机器补完，再看旧机",
+              "signal": "systems_builder"
+            },
+            {
+              "id": "B",
+              "label": "去那台，先把状况恢复",
+              "signal": "quest_board"
+            }
+          ],
+          "design_purpose": "本体机器升级、预算和地图维修。",
+          "interpretation_boundary": "只取游戏内售货机供货、区域、景观、小游戏、合作任务和 1.2.2 的虚拟存款、仓库等功能。",
+          "id": "NATIVE.VENDING-MACHINE-CO04.alt-2"
+        }
+      ]
+    },
+    {
+      "id": "NATIVE.VENDING-MACHINE-CO05",
+      "number": 5,
+      "variants": [
+        {
+          "text": "库存箱子到了，你会先给哪台机补？",
+          "scene": "补货和虚拟库存",
+          "question_type": "situational_action",
+          "source_ids": [
+            "VENDCO_RELEASE",
+            "VENDCO_STORE",
+            "VENDCO_ZH"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "给已经卖空的那台",
+              "signal": "quest_board"
+            },
+            {
+              "id": "B",
+              "label": "先给自己每天先巡的那台",
+              "signal": "practice_seeker"
+            }
+          ],
+          "design_purpose": "常规上货、回仓丢弃和虚构存取。",
+          "interpretation_boundary": "只取游戏内售货机供货、区域、景观、小游戏、合作任务和 1.2.2 的虚拟存款、仓库等功能。",
+          "id": "NATIVE.VENDING-MACHINE-CO05.primary"
+        },
+        {
+          "text": "仓里有几箱以后很少用的货，你会怎么清？",
+          "scene": "补货和虚拟库存",
+          "question_type": "situational_action",
+          "source_ids": [
+            "VENDCO_BANK",
+            "VENDCO_ZH"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "先留着，等开新街区再看看",
+              "signal": "play_inventor"
+            },
+            {
+              "id": "B",
+              "label": "把确定不用的一部分丢进垃圾箱",
+              "signal": "systems_builder"
+            }
+          ],
+          "design_purpose": "常规上货、回仓丢弃和虚构存取。",
+          "interpretation_boundary": "只取游戏内售货机供货、区域、景观、小游戏、合作任务和 1.2.2 的虚拟存款、仓库等功能。",
+          "id": "NATIVE.VENDING-MACHINE-CO05.alt-1"
+        },
+        {
+          "text": "要留一笔下轮进货的钱，你先看现金还是存款？",
+          "scene": "补货和虚拟库存",
+          "question_type": "situational_action",
+          "source_ids": [
+            "VENDCO_BANK"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "看手上现在有多少现金",
+              "signal": "quest_board"
+            },
+            {
+              "id": "B",
+              "label": "先看存款，心里有整个预算的数",
+              "signal": "systems_builder"
+            }
+          ],
+          "design_purpose": "常规上货、回仓丢弃和虚构存取。",
+          "interpretation_boundary": "只取游戏内售货机供货、区域、景观、小游戏、合作任务和 1.2.2 的虚拟存款、仓库等功能。",
+          "id": "NATIVE.VENDING-MACHINE-CO05.alt-2"
+        }
+      ]
+    },
+    {
+      "id": "NATIVE.VENDING-MACHINE-CO06",
+      "number": 6,
+      "variants": [
+        {
+          "text": "开新档，你选休闲还是普通？",
+          "scene": "把一天开得快一点",
+          "question_type": "situational_action",
+          "source_ids": [
+            "VENDCO_MODES"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "普通，想按每天的节奏来经营",
+              "signal": "quest_board"
+            },
+            {
+              "id": "B",
+              "label": "休闲，想自己决定什么时候结束",
+              "signal": "cozy_resident"
+            }
+          ],
+          "design_purpose": "真实模式换路、普通局日末、天气滤镜。",
+          "interpretation_boundary": "只取游戏内售货机供货、区域、景观、小游戏、合作任务和 1.2.2 的虚拟存款、仓库等功能。",
+          "id": "NATIVE.VENDING-MACHINE-CO06.primary"
+        },
+        {
+          "text": "普通局提示今天可以结束了，你现在按吗？",
+          "scene": "把一天开得快一点",
+          "question_type": "situational_action",
+          "source_ids": [
+            "VENDCO_FLOW",
+            "VENDCO_MODES"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "结束，想看看下个营业日",
+              "signal": "quest_board"
+            },
+            {
+              "id": "B",
+              "label": "再巡一轮，把剩下的货摆好",
+              "signal": "systems_builder"
+            }
+          ],
+          "design_purpose": "真实模式换路、普通局日末、天气滤镜。",
+          "interpretation_boundary": "只取游戏内售货机供货、区域、景观、小游戏、合作任务和 1.2.2 的虚拟存款、仓库等功能。",
+          "id": "NATIVE.VENDING-MACHINE-CO06.alt-1"
+        },
+        {
+          "text": "遇到夏天热浪滤镜，你会把视觉效果调淡吗？",
+          "scene": "把一天开得快一点",
+          "question_type": "situational_action",
+          "source_ids": [
+            "VENDCO_BANK"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "保留，喜欢这种夏天的感觉",
+              "signal": "style_director"
+            },
+            {
+              "id": "B",
+              "label": "调淡，想把界面和货架看清",
+              "signal": "feedback_engine"
+            }
+          ],
+          "design_purpose": "真实模式换路、普通局日末、天气滤镜。",
+          "interpretation_boundary": "只取游戏内售货机供货、区域、景观、小游戏、合作任务和 1.2.2 的虚拟存款、仓库等功能。",
+          "id": "NATIVE.VENDING-MACHINE-CO06.alt-2"
+        }
+      ]
+    },
+    {
+      "id": "NATIVE.VENDING-MACHINE-CO07",
+      "number": 7,
+      "variants": [
+        {
+          "text": "出门补货时路边有人，你会先做什么？",
+          "scene": "补货路上多做一件事",
+          "question_type": "situational_action",
+          "source_ids": [
+            "VENDCO_STORE",
+            "VENDCO_ACH"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "停一下，和街坊聊几句",
+              "signal": "social_spark"
+            },
+            {
+              "id": "B",
+              "label": "先按补货路线走完",
+              "signal": "quest_board"
+            }
+          ],
+          "design_purpose": "普通路上的可选事情、游戏钱包和小活动。",
+          "interpretation_boundary": "只取游戏内售货机供货、区域、景观、小游戏、合作任务和 1.2.2 的虚拟存款、仓库等功能。",
+          "id": "NATIVE.VENDING-MACHINE-CO07.primary"
+        },
+        {
+          "text": "走到庙宇庭院能买护符时，你要试吗？",
+          "scene": "补货路上多做一件事",
+          "question_type": "situational_action",
+          "source_ids": [
+            "VENDCO_RELEASE",
+            "VENDCO_ZH"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "先留钱去补货，之后再看",
+              "signal": "systems_builder"
+            },
+            {
+              "id": "B",
+              "label": "试一个，看看这天多了什么效果",
+              "signal": "build_alchemist"
+            }
+          ],
+          "design_purpose": "普通路上的可选事情、游戏钱包和小活动。",
+          "interpretation_boundary": "只取游戏内售货机供货、区域、景观、小游戏、合作任务和 1.2.2 的虚拟存款、仓库等功能。",
+          "id": "NATIVE.VENDING-MACHINE-CO07.alt-1"
+        },
+        {
+          "text": "遇到西瓜街机，你先玩一轮还是回仓？",
+          "scene": "补货路上多做一件事",
+          "question_type": "situational_action",
+          "source_ids": [
+            "VENDCO_ACH",
+            "VENDCO_RELEASE"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "玩一轮，看看水果能合到多大",
+              "signal": "play_inventor"
+            },
+            {
+              "id": "B",
+              "label": "先回仓，把今日库存清好",
+              "signal": "systems_builder"
+            }
+          ],
+          "design_purpose": "普通路上的可选事情、游戏钱包和小活动。",
+          "interpretation_boundary": "只取游戏内售货机供货、区域、景观、小游戏、合作任务和 1.2.2 的虚拟存款、仓库等功能。",
+          "id": "NATIVE.VENDING-MACHINE-CO07.alt-2"
+        }
+      ]
+    },
+    {
+      "id": "NATIVE.VENDING-MACHINE-CO08",
+      "number": 8,
+      "variants": [
+        {
+          "text": "同一台机能放几种商品，你今天怎么搭？",
+          "scene": "让机器看着像自己的",
+          "question_type": "situational_action",
+          "source_ids": [
+            "VENDCO_ZH",
+            "VENDCO_STORE"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "试几种放一起，看顾客挑哪样",
+              "signal": "puzzle_breaker"
+            },
+            {
+              "id": "B",
+              "label": "先用自己熟悉的一两款",
+              "signal": "practice_seeker"
+            }
+          ],
+          "design_purpose": "新商品组合、霓虹和货车上色不同。",
+          "interpretation_boundary": "只取游戏内售货机供货、区域、景观、小游戏、合作任务和 1.2.2 的虚拟存款、仓库等功能。",
+          "id": "NATIVE.VENDING-MACHINE-CO08.primary"
+        },
+        {
+          "text": "机器能加霓虹外观了，你会选哪种？",
+          "scene": "让机器看着像自己的",
+          "question_type": "situational_action",
+          "source_ids": [
+            "VENDCO_EVENT",
+            "VENDCO_STORE"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "给常去的点装个好认的",
+              "signal": "style_director"
+            },
+            {
+              "id": "B",
+              "label": "这笔先留给补货，外观等下次",
+              "signal": "systems_builder"
+            }
+          ],
+          "design_purpose": "新商品组合、霓虹和货车上色不同。",
+          "interpretation_boundary": "只取游戏内售货机供货、区域、景观、小游戏、合作任务和 1.2.2 的虚拟存款、仓库等功能。",
+          "id": "NATIVE.VENDING-MACHINE-CO08.alt-1"
+        },
+        {
+          "text": "本体货车能选颜色，你怎么选？",
+          "scene": "让机器看着像自己的",
+          "question_type": "situational_action",
+          "source_ids": [
+            "VENDCO_RELEASE",
+            "VENDCO_EVENT"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "留原色，先继续送这趟货",
+              "signal": "quest_board"
+            },
+            {
+              "id": "B",
+              "label": "挑一眼就记得住的颜色",
+              "signal": "style_director"
+            }
+          ],
+          "design_purpose": "新商品组合、霓虹和货车上色不同。",
+          "interpretation_boundary": "只取游戏内售货机供货、区域、景观、小游戏、合作任务和 1.2.2 的虚拟存款、仓库等功能。",
+          "id": "NATIVE.VENDING-MACHINE-CO08.alt-2"
+        }
+      ]
+    },
+    {
+      "id": "NATIVE.VENDING-MACHINE-CO09",
+      "number": 9,
+      "variants": [
+        {
+          "text": "第一台机卖出第一件货，你记得哪个时刻？",
+          "scene": "第一次卖货之后",
+          "question_type": "experience_reflection",
+          "source_ids": [
+            "VENDCO_ACH",
+            "VENDCO_STORE"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "听到钱进来那一下",
+              "signal": "feedback_engine"
+            },
+            {
+              "id": "B",
+              "label": "布好机器，真的有客人过来",
+              "signal": "growth_keeper"
+            }
+          ],
+          "design_purpose": "三种不同早期感受。",
+          "interpretation_boundary": "只取游戏内售货机供货、区域、景观、小游戏、合作任务和 1.2.2 的虚拟存款、仓库等功能。",
+          "id": "NATIVE.VENDING-MACHINE-CO09.primary"
+        },
+        {
+          "text": "头次在宅宅小巷补货，你更喜欢什么？",
+          "scene": "第一次卖货之后",
+          "question_type": "experience_reflection",
+          "source_ids": [
+            "VENDCO_CITY",
+            "VENDCO_ZH"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "这个街区想卖的商品和别处不同",
+              "signal": "wanderer"
+            },
+            {
+              "id": "B",
+              "label": "街机和小店凑成一条热闹路",
+              "signal": "style_director"
+            }
+          ],
+          "design_purpose": "三种不同早期感受。",
+          "interpretation_boundary": "只取游戏内售货机供货、区域、景观、小游戏、合作任务和 1.2.2 的虚拟存款、仓库等功能。",
+          "id": "NATIVE.VENDING-MACHINE-CO09.alt-1"
+        },
+        {
+          "text": "给机器装完第一种升级，你最有感觉的是？",
+          "scene": "第一次卖货之后",
+          "question_type": "experience_reflection",
+          "source_ids": [
+            "VENDCO_ACH",
+            "VENDCO_STORE"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "机器终于多了一项自己选的功能",
+              "signal": "growth_keeper"
+            },
+            {
+              "id": "B",
+              "label": "改过后能观察顾客反应",
+              "signal": "feedback_engine"
+            }
+          ],
+          "design_purpose": "三种不同早期感受。",
+          "interpretation_boundary": "只取游戏内售货机供货、区域、景观、小游戏、合作任务和 1.2.2 的虚拟存款、仓库等功能。",
+          "id": "NATIVE.VENDING-MACHINE-CO09.alt-2"
+        }
+      ]
+    },
+    {
+      "id": "NATIVE.VENDING-MACHINE-CO10",
+      "number": 10,
+      "variants": [
+        {
+          "text": "地图第一次多了个可开的区，你更在意什么？",
+          "scene": "看到店铺一点点变大",
+          "question_type": "experience_reflection",
+          "source_ids": [
+            "VENDCO_CITY",
+            "VENDCO_ACH"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "能有更多机器一起入账",
+              "signal": "systems_builder"
+            },
+            {
+              "id": "B",
+              "label": "新地方会遇到哪类人",
+              "signal": "wanderer"
+            }
+          ],
+          "design_purpose": "地图、钱数和售货机造型分开问。",
+          "interpretation_boundary": "只取游戏内售货机供货、区域、景观、小游戏、合作任务和 1.2.2 的虚拟存款、仓库等功能。",
+          "id": "NATIVE.VENDING-MACHINE-CO10.primary"
+        },
+        {
+          "text": "第一次收回来一大把硬币，你更开心哪点？",
+          "scene": "看到店铺一点点变大",
+          "question_type": "experience_reflection",
+          "source_ids": [
+            "VENDCO_ACH",
+            "VENDCO_ZH"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "库存不知不觉卖出好几盒",
+              "signal": "feedback_engine"
+            },
+            {
+              "id": "B",
+              "label": "终于够给下一台机器留预算",
+              "signal": "growth_keeper"
+            }
+          ],
+          "design_purpose": "地图、钱数和售货机造型分开问。",
+          "interpretation_boundary": "只取游戏内售货机供货、区域、景观、小游戏、合作任务和 1.2.2 的虚拟存款、仓库等功能。",
+          "id": "NATIVE.VENDING-MACHINE-CO10.alt-1"
+        },
+        {
+          "text": "给货车换过贴纸后，你最爱观察哪儿？",
+          "scene": "看到店铺一点点变大",
+          "question_type": "experience_reflection",
+          "source_ids": [
+            "VENDCO_RELEASE",
+            "VENDCO_EVENT"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "开过熟路时，像是在经营自己的车",
+              "signal": "role_player"
+            },
+            {
+              "id": "B",
+              "label": "停在街边时一眼认得出来",
+              "signal": "style_director"
+            }
+          ],
+          "design_purpose": "地图、钱数和售货机造型分开问。",
+          "interpretation_boundary": "只取游戏内售货机供货、区域、景观、小游戏、合作任务和 1.2.2 的虚拟存款、仓库等功能。",
+          "id": "NATIVE.VENDING-MACHINE-CO10.alt-2"
+        }
+      ]
+    },
+    {
+      "id": "NATIVE.VENDING-MACHINE-CO11",
+      "number": 11,
+      "variants": [
+        {
+          "text": "在城市第一次停下跟人打招呼，你记得什么？",
+          "scene": "记住小镇的小活动",
+          "question_type": "experience_reflection",
+          "source_ids": [
+            "VENDCO_STORE",
+            "VENDCO_ACH"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "有些顾客会跟我说不同的话",
+              "signal": "social_spark"
+            },
+            {
+              "id": "B",
+              "label": "每个街区路上的人和气氛不一样",
+              "signal": "wanderer"
+            }
+          ],
+          "design_purpose": "普通邻里、喂鸭和正式节庆各自一景。",
+          "interpretation_boundary": "只取游戏内售货机供货、区域、景观、小游戏、合作任务和 1.2.2 的虚拟存款、仓库等功能。",
+          "id": "NATIVE.VENDING-MACHINE-CO11.primary"
+        },
+        {
+          "text": "第一次在游戏里喂鸭，你喜欢哪一面？",
+          "scene": "记住小镇的小活动",
+          "question_type": "experience_reflection",
+          "source_ids": [
+            "VENDCO_ACH",
+            "VENDCO_CITY"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "看自己拿的食物有没有被吃掉",
+              "signal": "feedback_engine"
+            },
+            {
+              "id": "B",
+              "label": "一会儿什么都不卖，静静看鸭子",
+              "signal": "cozy_resident"
+            }
+          ],
+          "design_purpose": "普通邻里、喂鸭和正式节庆各自一景。",
+          "interpretation_boundary": "只取游戏内售货机供货、区域、景观、小游戏、合作任务和 1.2.2 的虚拟存款、仓库等功能。",
+          "id": "NATIVE.VENDING-MACHINE-CO11.alt-1"
+        },
+        {
+          "text": "赶上街头节以后，你更容易回想哪点？",
+          "scene": "记住小镇的小活动",
+          "question_type": "experience_reflection",
+          "source_ids": [
+            "VENDCO_EVENT",
+            "VENDCO_ACH"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "菜单跳出节日提醒，街区今天不一样",
+              "signal": "style_director"
+            },
+            {
+              "id": "B",
+              "label": "出现不在平常补货节奏里的活动",
+              "signal": "wanderer"
+            }
+          ],
+          "design_purpose": "普通邻里、喂鸭和正式节庆各自一景。",
+          "interpretation_boundary": "只取游戏内售货机供货、区域、景观、小游戏、合作任务和 1.2.2 的虚拟存款、仓库等功能。",
+          "id": "NATIVE.VENDING-MACHINE-CO11.alt-2"
+        }
+      ]
+    },
+    {
+      "id": "NATIVE.VENDING-MACHINE-CO12",
+      "number": 12,
+      "variants": [
+        {
+          "text": "只开第一条街几天，你最想继续做什么？",
+          "scene": "又开一天做什么",
+          "question_type": "experience_reflection",
+          "source_ids": [
+            "VENDCO_STORE",
+            "VENDCO_ACH"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "留钱换个街区，想试另一种货",
+              "signal": "play_inventor"
+            },
+            {
+              "id": "B",
+              "label": "看同一台能不能一直有货可卖",
+              "signal": "systems_builder"
+            }
+          ],
+          "design_purpose": "普通运营、小游戏成长和合作都可分别作答。",
+          "interpretation_boundary": "只取游戏内售货机供货、区域、景观、小游戏、合作任务和 1.2.2 的虚拟存款、仓库等功能。",
+          "id": "NATIVE.VENDING-MACHINE-CO12.primary"
+        },
+        {
+          "text": "西瓜街机已经投过几次水果，你最想看什么？",
+          "scene": "又开一天做什么",
+          "question_type": "experience_reflection",
+          "source_ids": [
+            "VENDCO_ACH",
+            "VENDCO_RELEASE"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "合到自己还没见过的一级",
+              "signal": "rank_worker"
+            },
+            {
+              "id": "B",
+              "label": "看不同小水果挤在一起是什么样",
+              "signal": "style_director"
+            }
+          ],
+          "design_purpose": "普通运营、小游戏成长和合作都可分别作答。",
+          "interpretation_boundary": "只取游戏内售货机供货、区域、景观、小游戏、合作任务和 1.2.2 的虚拟存款、仓库等功能。",
+          "id": "NATIVE.VENDING-MACHINE-CO12.alt-1"
+        },
+        {
+          "text": "游戏里的胶囊合作开过后，你记住哪里？",
+          "scene": "又开一天做什么",
+          "question_type": "experience_reflection",
+          "source_ids": [
+            "VENDCO_ACH",
+            "VENDCO_EVENT"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "本地的摊位感觉又多了一点变化",
+              "signal": "wanderer"
+            },
+            {
+              "id": "B",
+              "label": "机器上多了一种我亲自挑进来的货",
+              "signal": "build_alchemist"
+            }
+          ],
+          "design_purpose": "普通运营、小游戏成长和合作都可分别作答。",
+          "interpretation_boundary": "只取游戏内售货机供货、区域、景观、小游戏、合作任务和 1.2.2 的虚拟存款、仓库等功能。",
+          "id": "NATIVE.VENDING-MACHINE-CO12.alt-2"
+        }
+      ]
+    }
+  ],
+  "version": "0.5.0+51cd58363bb6"
+}

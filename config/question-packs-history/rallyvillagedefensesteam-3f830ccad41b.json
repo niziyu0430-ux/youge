@@ -1,0 +1,1006 @@
+{
+  "id": "rallyvillagedefensesteam",
+  "title": "村民集结：村庄保卫战",
+  "game_ids": [
+    "steam-5318000"
+  ],
+  "scope": "HotPlay Studio 的 2026 年 Steam Windows 原生单人本体《村民集结：村庄保卫战 / Rally: Village Defense》。",
+  "author_review": "edition_verified_official_mechanics_checked_and_copy_reviewed",
+  "player_trial": "not_performed",
+  "status": "released_exploratory",
+  "editorial_notes": [
+    "格板旋转和房屋属性叠加取自正式更新。用普通村民和首轮场景给尚未体验橙色合成的玩家替换。",
+    "游戏里的角色卡、职业和房屋是虚构系统；不提供现实拆迁、伤害、武器或冲突做法。"
+  ],
+  "modes": [
+    {
+      "id": "default",
+      "label": "村民集结：村庄保卫战 · Steam Windows",
+      "initial_variants": {}
+    }
+  ],
+  "slots": [
+    {
+      "id": "RVDS01",
+      "number": 1,
+      "scene": "回村先看哪",
+      "variants": [
+        {
+          "id": "RVDS01.V1",
+          "scene": "开头村口",
+          "text": "村长刚喊大家集合，你先做什么？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "RVD_store",
+            "RVD_details"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "看看村民里都有谁",
+              "signal": "role_player"
+            },
+            {
+              "id": "B",
+              "label": "从关卡页开始，先玩一轮",
+              "signal": "quest_board"
+            }
+          ],
+          "design_purpose": "场景、菜单加一个开头行动。",
+          "interpretation_boundary": "只解读虚构乡间人物、美术、合成图鉴、背包方格、房屋和关卡反馈偏好。"
+        },
+        {
+          "id": "RVDS01.ALT1",
+          "scene": "三标签选一个",
+          "text": "房屋、关卡、角色排在下面，你先去？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "RVD_details",
+            "RVD_store"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "进角色认清这些村民",
+              "signal": "role_player"
+            },
+            {
+              "id": "B",
+              "label": "进房屋看看哪项能升级",
+              "signal": "systems_builder"
+            }
+          ],
+          "design_purpose": "场景、菜单加一个开头行动。",
+          "interpretation_boundary": "只解读虚构乡间人物、美术、合成图鉴、背包方格、房屋和关卡反馈偏好。"
+        },
+        {
+          "id": "RVDS01.ALT2",
+          "scene": "村楼和 HUD",
+          "text": "刚进关，左边叠着好几层屋，你先看？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "RVD_gold",
+            "RVD_prepare"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "看看高低屋檐怎么拼一起",
+              "signal": "style_director"
+            },
+            {
+              "id": "B",
+              "label": "先确认左上波数",
+              "signal": "feedback_engine"
+            }
+          ],
+          "design_purpose": "场景、菜单加一个开头行动。",
+          "interpretation_boundary": "只解读虚构乡间人物、美术、合成图鉴、背包方格、房屋和关卡反馈偏好。"
+        }
+      ]
+    },
+    {
+      "id": "RVDS02",
+      "number": 2,
+      "scene": "格板上的位置",
+      "variants": [
+        {
+          "id": "RVDS02.V1",
+          "scene": "拐角不合适",
+          "text": "新方格的角朝错了，你会？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "RVD_patch",
+            "RVD_prepare"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "暂时留原格，看看之后还能加什么",
+              "signal": "systems_builder"
+            },
+            {
+              "id": "B",
+              "label": "转到能拼进空位的方向",
+              "signal": "puzzle_breaker"
+            }
+          ],
+          "design_purpose": "以格板实际功能决定放法，区别合成项目。",
+          "interpretation_boundary": "只解读虚构乡间人物、美术、合成图鉴、背包方格、房屋和关卡反馈偏好。"
+        },
+        {
+          "id": "RVDS02.ALT1",
+          "scene": "能放一个大角",
+          "text": "只能在空处留下一张大卡或两张小卡，你选？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "RVD_store",
+            "RVD_prepare"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "试一张占格多的人物卡",
+              "signal": "puzzle_breaker"
+            },
+            {
+              "id": "B",
+              "label": "把小空位填上，先留住两个人",
+              "signal": "build_alchemist"
+            }
+          ],
+          "design_purpose": "以格板实际功能决定放法，区别合成项目。",
+          "interpretation_boundary": "只解读虚构乡间人物、美术、合成图鉴、背包方格、房屋和关卡反馈偏好。"
+        },
+        {
+          "id": "RVDS02.ALT2",
+          "scene": "准备完还有空",
+          "text": "村民摆好了，还有空格，你会？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "RVD_prepare",
+            "RVD_store"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "先整理出下轮想用的位置",
+              "signal": "systems_builder"
+            },
+            {
+              "id": "B",
+              "label": "现在就开，看这盘能不能用",
+              "signal": "practice_seeker"
+            }
+          ],
+          "design_purpose": "以格板实际功能决定放法，区别合成项目。",
+          "interpretation_boundary": "只解读虚构乡间人物、美术、合成图鉴、背包方格、房屋和关卡反馈偏好。"
+        }
+      ]
+    },
+    {
+      "id": "RVDS03",
+      "number": 3,
+      "scene": "普通村民的选择",
+      "variants": [
+        {
+          "id": "RVDS03.V1",
+          "scene": "猪猪女孩",
+          "text": "第一次看到猪猪女孩，你会？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "RVD_store",
+            "RVD_details"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "试试看她的存钱罐反馈",
+              "signal": "feedback_engine"
+            },
+            {
+              "id": "B",
+              "label": "先看看别的村民是什么样",
+              "signal": "role_player"
+            }
+          ],
+          "design_purpose": "围绕实际名字和卡面。",
+          "interpretation_boundary": "只解读虚构乡间人物、美术、合成图鉴、背包方格、房屋和关卡反馈偏好。"
+        },
+        {
+          "id": "RVDS03.ALT1",
+          "scene": "唢呐小姐",
+          "text": "队伍有空，你对唢呐小姐感兴趣，你接下来？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "RVD_store",
+            "RVD_details"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "先打开角色页看她的详情",
+              "signal": "navigation_information_review"
+            },
+            {
+              "id": "B",
+              "label": "把她放进一局试试",
+              "signal": "play_inventor"
+            }
+          ],
+          "design_purpose": "围绕实际名字和卡面。",
+          "interpretation_boundary": "只解读虚构乡间人物、美术、合成图鉴、背包方格、房屋和关卡反馈偏好。"
+        },
+        {
+          "id": "RVDS03.ALT2",
+          "scene": "拖拉机大伯",
+          "text": "拖拉机大伯来了，你想？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "RVD_store",
+            "RVD_prepare",
+            "RVD_details"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "先看这位大伯占几格",
+              "signal": "puzzle_breaker"
+            },
+            {
+              "id": "B",
+              "label": "试试看上场的样子",
+              "signal": "play_inventor"
+            }
+          ],
+          "design_purpose": "围绕实际名字和卡面。",
+          "interpretation_boundary": "只解读虚构乡间人物、美术、合成图鉴、背包方格、房屋和关卡反馈偏好。"
+        }
+      ]
+    },
+    {
+      "id": "RVDS04",
+      "number": 4,
+      "scene": "两张紫卡成橙卡",
+      "variants": [
+        {
+          "id": "RVDS04.V1",
+          "scene": "猪猪女孩两条路",
+          "text": "猪猪女孩的紫卡能合财神，也能合豪车村富，你选？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "RVD_store",
+            "RVD_recipes"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "试豪车村富，想解锁没见过的组合",
+              "signal": "collector"
+            },
+            {
+              "id": "B",
+              "label": "试财神，想看看橙卡长什么样",
+              "signal": "style_director"
+            }
+          ],
+          "design_purpose": "明确普通游戏合成规则与独有组合。",
+          "interpretation_boundary": "只解读虚构乡间人物、美术、合成图鉴、背包方格、房屋和关卡反馈偏好。"
+        },
+        {
+          "id": "RVDS04.ALT1",
+          "scene": "沙包小孩配谁",
+          "text": "沙包小孩和老中医都到紫色了，你会？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "RVD_store",
+            "RVD_recipes"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "合成卡皮武者试一次",
+              "signal": "play_inventor"
+            },
+            {
+              "id": "B",
+              "label": "先留两个原来的村民",
+              "signal": "role_player"
+            }
+          ],
+          "design_purpose": "明确普通游戏合成规则与独有组合。",
+          "interpretation_boundary": "只解读虚构乡间人物、美术、合成图鉴、背包方格、房屋和关卡反馈偏好。"
+        },
+        {
+          "id": "RVDS04.ALT2",
+          "scene": "还没凑够紫卡",
+          "text": "合成图鉴已经能看，手里还没两张紫卡，你？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "RVD_recipes",
+            "RVD_store"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "先带现在的普通村民过关",
+              "signal": "quest_board"
+            },
+            {
+              "id": "B",
+              "label": "先认一组以后想凑的组合",
+              "signal": "collector"
+            }
+          ],
+          "design_purpose": "明确普通游戏合成规则与独有组合。",
+          "interpretation_boundary": "只解读虚构乡间人物、美术、合成图鉴、背包方格、房屋和关卡反馈偏好。"
+        }
+      ]
+    },
+    {
+      "id": "RVDS05",
+      "number": 5,
+      "scene": "能力卡落下时",
+      "variants": [
+        {
+          "id": "RVDS05.V1",
+          "scene": "紫卡和打铁匠",
+          "text": "一紫两绿弹出来，有打铁匠词条，你偏向？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "RVD_ability"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "跟手上的铁匠配套",
+              "signal": "build_alchemist"
+            },
+            {
+              "id": "B",
+              "label": "试紫卡给全体加成",
+              "signal": "play_inventor"
+            }
+          ],
+          "design_purpose": "用截图明确出现的选择和颜色提示。",
+          "interpretation_boundary": "只解读虚构乡间人物、美术、合成图鉴、背包方格、房屋和关卡反馈偏好。"
+        },
+        {
+          "id": "RVDS05.ALT1",
+          "scene": "第一波就出现能力",
+          "text": "第一波出了加成选项，你先看？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "RVD_ability"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "优先找手上已经有的村民",
+              "signal": "build_alchemist"
+            },
+            {
+              "id": "B",
+              "label": "看它是给全队还是单人",
+              "signal": "navigation_information_review"
+            }
+          ],
+          "design_purpose": "用截图明确出现的选择和颜色提示。",
+          "interpretation_boundary": "只解读虚构乡间人物、美术、合成图鉴、背包方格、房屋和关卡反馈偏好。"
+        },
+        {
+          "id": "RVDS05.ALT2",
+          "scene": "词条颜色写着",
+          "text": "能力框底下列了颜色顺序，你会？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "RVD_ability"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "先按颜色认出几档",
+              "signal": "feedback_engine"
+            },
+            {
+              "id": "B",
+              "label": "把描述逐条读完再选",
+              "signal": "navigation_information_review"
+            }
+          ],
+          "design_purpose": "用截图明确出现的选择和颜色提示。",
+          "interpretation_boundary": "只解读虚构乡间人物、美术、合成图鉴、背包方格、房屋和关卡反馈偏好。"
+        }
+      ]
+    },
+    {
+      "id": "RVDS06",
+      "number": 6,
+      "scene": "房子和人先养谁",
+      "variants": [
+        {
+          "id": "RVDS06.V1",
+          "scene": "一笔资源",
+          "text": "刚够升一项，你先升级什么？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "RVD_store",
+            "RVD_details"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "村民，想接着养常用的人",
+              "signal": "growth_keeper"
+            },
+            {
+              "id": "B",
+              "label": "房屋，想把村子的进度推上去",
+              "signal": "systems_builder"
+            }
+          ],
+          "design_purpose": "真实长期进度相争。",
+          "interpretation_boundary": "只解读虚构乡间人物、美术、合成图鉴、背包方格、房屋和关卡反馈偏好。"
+        },
+        {
+          "id": "RVDS06.ALT1",
+          "scene": "旧屋加成叠起来",
+          "text": "看到房屋加成能叠，你会？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "RVD_patch",
+            "RVD_details"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "先把房屋的升级安排好",
+              "signal": "systems_builder"
+            },
+            {
+              "id": "B",
+              "label": "先让角色页里的村民进阶",
+              "signal": "growth_keeper"
+            }
+          ],
+          "design_purpose": "真实长期进度相争。",
+          "interpretation_boundary": "只解读虚构乡间人物、美术、合成图鉴、背包方格、房屋和关卡反馈偏好。"
+        },
+        {
+          "id": "RVDS06.ALT2",
+          "scene": "目前的碎片栏",
+          "text": "角色详情里碎片还差一些，你接着？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "RVD_details",
+            "RVD_store"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "看别的村民现在有没有能升",
+              "signal": "growth_keeper"
+            },
+            {
+              "id": "B",
+              "label": "攒齐这一位再升级",
+              "signal": "collector"
+            }
+          ],
+          "design_purpose": "真实长期进度相争。",
+          "interpretation_boundary": "只解读虚构乡间人物、美术、合成图鉴、背包方格、房屋和关卡反馈偏好。"
+        }
+      ]
+    },
+    {
+      "id": "RVDS07",
+      "number": 7,
+      "scene": "看关卡的速度",
+      "variants": [
+        {
+          "id": "RVDS07.V1",
+          "scene": "到熟悉的雪村",
+          "text": "雪地那关你已经玩过，怎么跑下一遍？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "RVD_snow",
+            "RVD_town",
+            "RVD_ability"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "开二倍，快些看下个阶段",
+              "signal": "pace_flexible"
+            },
+            {
+              "id": "B",
+              "label": "留常速，再看看村景",
+              "signal": "style_director"
+            }
+          ],
+          "design_purpose": "屏幕右边倍速和画面可见反馈。",
+          "interpretation_boundary": "只解读虚构乡间人物、美术、合成图鉴、背包方格、房屋和关卡反馈偏好。"
+        },
+        {
+          "id": "RVDS07.ALT1",
+          "scene": "第一次过十波",
+          "text": "本局顶上快到十波，你先注意？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "RVD_town"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "看下面哪几块村民图标在变",
+              "signal": "feedback_engine"
+            },
+            {
+              "id": "B",
+              "label": "看最后一轮到没到",
+              "signal": "quest_board"
+            }
+          ],
+          "design_purpose": "屏幕右边倍速和画面可见反馈。",
+          "interpretation_boundary": "只解读虚构乡间人物、美术、合成图鉴、背包方格、房屋和关卡反馈偏好。"
+        },
+        {
+          "id": "RVDS07.ALT2",
+          "scene": "鼓在画面底下",
+          "text": "第一次注意到画面下的大鼓，你会？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "RVD_gold",
+            "RVD_snow"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "多看一眼这个图标的样子",
+              "signal": "style_director"
+            },
+            {
+              "id": "B",
+              "label": "先弄清上面这轮还剩几波",
+              "signal": "quest_board"
+            }
+          ],
+          "design_purpose": "屏幕右边倍速和画面可见反馈。",
+          "interpretation_boundary": "只解读虚构乡间人物、美术、合成图鉴、背包方格、房屋和关卡反馈偏好。"
+        }
+      ]
+    },
+    {
+      "id": "RVDS08",
+      "number": 8,
+      "scene": "下一章或回屋",
+      "variants": [
+        {
+          "id": "RVDS08.V1",
+          "scene": "刷新或开战",
+          "text": "要开这轮，下面还有刷新按钮，你会？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "RVD_prepare"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "先用当前牌开始",
+              "signal": "practice_seeker"
+            },
+            {
+              "id": "B",
+              "label": "试一次刷新，看看出谁",
+              "signal": "play_inventor"
+            }
+          ],
+          "design_purpose": "早期可答的重选与熟悉进度。",
+          "interpretation_boundary": "只解读虚构乡间人物、美术、合成图鉴、背包方格、房屋和关卡反馈偏好。"
+        },
+        {
+          "id": "RVDS08.ALT1",
+          "scene": "这章没过去",
+          "text": "这章没过去，还有一些资源，你想？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "RVD_store",
+            "RVD_details"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "回房屋界面补一次升级",
+              "signal": "systems_builder"
+            },
+            {
+              "id": "B",
+              "label": "用原来的阵容再跑一次",
+              "signal": "practice_seeker"
+            }
+          ],
+          "design_purpose": "早期可答的重选与熟悉进度。",
+          "interpretation_boundary": "只解读虚构乡间人物、美术、合成图鉴、背包方格、房屋和关卡反馈偏好。"
+        },
+        {
+          "id": "RVDS08.ALT2",
+          "scene": "闲下来两分钟",
+          "text": "打完一轮还能做一件事，你会？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "RVD_recipes",
+            "RVD_details"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "把现在角色的详情看齐",
+              "signal": "management_status_review"
+            },
+            {
+              "id": "B",
+              "label": "先翻一眼合成图鉴",
+              "signal": "collector"
+            }
+          ],
+          "design_purpose": "早期可答的重选与熟悉进度。",
+          "interpretation_boundary": "只解读虚构乡间人物、美术、合成图鉴、背包方格、房屋和关卡反馈偏好。"
+        }
+      ]
+    },
+    {
+      "id": "RVDS09",
+      "number": 9,
+      "scene": "房屋的画面回想",
+      "variants": [
+        {
+          "id": "RVDS09.V1",
+          "scene": "金色屋檐一层层",
+          "text": "回想左边那座金瓦楼，你喜欢？",
+          "question_type": "experience_reflection",
+          "source_ids": [
+            "RVD_gold"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "颜色一层一层叠起来的样子",
+              "signal": "style_director"
+            },
+            {
+              "id": "B",
+              "label": "它让我一眼看清自己在保护什么",
+              "signal": "role_player"
+            }
+          ],
+          "design_purpose": "保留不同实际场景。",
+          "interpretation_boundary": "只解读虚构乡间人物、美术、合成图鉴、背包方格、房屋和关卡反馈偏好。"
+        },
+        {
+          "id": "RVDS09.ALT1",
+          "scene": "红窗带雪",
+          "text": "雪地的房子给你什么印象？",
+          "question_type": "experience_reflection",
+          "source_ids": [
+            "RVD_snow",
+            "RVD_gold"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "和原先的黄地关卡差很多",
+              "signal": "wanderer"
+            },
+            {
+              "id": "B",
+              "label": "红窗和白色屋檐搭得到一起",
+              "signal": "style_director"
+            }
+          ],
+          "design_purpose": "保留不同实际场景。",
+          "interpretation_boundary": "只解读虚构乡间人物、美术、合成图鉴、背包方格、房屋和关卡反馈偏好。"
+        },
+        {
+          "id": "RVDS09.ALT2",
+          "scene": "画面下鼓和红瓦",
+          "text": "红瓦下面放了面小鼓，你记得？",
+          "question_type": "experience_reflection",
+          "source_ids": [
+            "RVD_gold",
+            "RVD_field"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "这一排图案很有过节的感觉",
+              "signal": "style_director"
+            },
+            {
+              "id": "B",
+              "label": "能很快从别的图标里认出它",
+              "signal": "feedback_engine"
+            }
+          ],
+          "design_purpose": "保留不同实际场景。",
+          "interpretation_boundary": "只解读虚构乡间人物、美术、合成图鉴、背包方格、房屋和关卡反馈偏好。"
+        }
+      ]
+    },
+    {
+      "id": "RVDS10",
+      "number": 10,
+      "scene": "合成的乐趣",
+      "variants": [
+        {
+          "id": "RVDS10.V1",
+          "scene": "等式两边",
+          "text": "看合成图鉴上两个紫变一个橙，最喜欢？",
+          "question_type": "experience_reflection",
+          "source_ids": [
+            "RVD_recipes",
+            "RVD_store"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "记下要哪些人，一步一步收齐",
+              "signal": "collector"
+            },
+            {
+              "id": "B",
+              "label": "把本来猜不到的两个人凑一起",
+              "signal": "play_inventor"
+            }
+          ],
+          "design_purpose": "辨识对收集、造型或筹划的动机。",
+          "interpretation_boundary": "只解读虚构乡间人物、美术、合成图鉴、背包方格、房屋和关卡反馈偏好。"
+        },
+        {
+          "id": "RVDS10.ALT1",
+          "scene": "财神刚出现",
+          "text": "合出财神那时你先记得？",
+          "question_type": "experience_reflection",
+          "source_ids": [
+            "RVD_recipes",
+            "RVD_store"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "橙卡的新衣服和脸",
+              "signal": "style_director"
+            },
+            {
+              "id": "B",
+              "label": "本来一直等的那条配方亮了",
+              "signal": "feedback_engine"
+            }
+          ],
+          "design_purpose": "辨识对收集、造型或筹划的动机。",
+          "interpretation_boundary": "只解读虚构乡间人物、美术、合成图鉴、背包方格、房屋和关卡反馈偏好。"
+        },
+        {
+          "id": "RVDS10.ALT2",
+          "scene": "普通卡比合成卡",
+          "text": "才开始时哪一种卡更吸引你？",
+          "question_type": "experience_reflection",
+          "source_ids": [
+            "RVD_store",
+            "RVD_details",
+            "RVD_recipes"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "橙卡画得夸张，想一张张看看",
+              "signal": "collector"
+            },
+            {
+              "id": "B",
+              "label": "猪猪女孩这种村里的普通人",
+              "signal": "role_player"
+            }
+          ],
+          "design_purpose": "辨识对收集、造型或筹划的动机。",
+          "interpretation_boundary": "只解读虚构乡间人物、美术、合成图鉴、背包方格、房屋和关卡反馈偏好。"
+        }
+      ]
+    },
+    {
+      "id": "RVDS11",
+      "number": 11,
+      "scene": "村口的故事",
+      "variants": [
+        {
+          "id": "RVDS11.V1",
+          "scene": "为什么帮村长",
+          "text": "知道村长叫全村集合时，你最记得？",
+          "question_type": "experience_reflection",
+          "source_ids": [
+            "RVD_store"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "平常这些人从没凑过一队",
+              "signal": "social_spark"
+            },
+            {
+              "id": "B",
+              "label": "想看看平常的村子会怎么办",
+              "signal": "story_keeper"
+            }
+          ],
+          "design_purpose": "根据村民、房屋和美术所触发的兴趣。",
+          "interpretation_boundary": "只解读虚构乡间人物、美术、合成图鉴、背包方格、房屋和关卡反馈偏好。"
+        },
+        {
+          "id": "RVDS11.ALT1",
+          "scene": "卡通村民上场",
+          "text": "唢呐小姐和打铁匠都在一个名单，哪里好玩？",
+          "question_type": "experience_reflection",
+          "source_ids": [
+            "RVD_store",
+            "RVD_details"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "生活里的两种身份放到一局很有意思",
+              "signal": "play_inventor"
+            },
+            {
+              "id": "B",
+              "label": "两种村民的造型差别挺大",
+              "signal": "style_director"
+            }
+          ],
+          "design_purpose": "根据村民、房屋和美术所触发的兴趣。",
+          "interpretation_boundary": "只解读虚构乡间人物、美术、合成图鉴、背包方格、房屋和关卡反馈偏好。"
+        },
+        {
+          "id": "RVDS11.ALT2",
+          "scene": "给村里的房子升级",
+          "text": "房屋升上去以后，什么让你满意？",
+          "question_type": "experience_reflection",
+          "source_ids": [
+            "RVD_patch",
+            "RVD_store"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "村子和角色一起长进",
+              "signal": "systems_builder"
+            },
+            {
+              "id": "B",
+              "label": "每次做一件小事都有进展",
+              "signal": "growth_keeper"
+            }
+          ],
+          "design_purpose": "根据村民、房屋和美术所触发的兴趣。",
+          "interpretation_boundary": "只解读虚构乡间人物、美术、合成图鉴、背包方格、房屋和关卡反馈偏好。"
+        }
+      ]
+    },
+    {
+      "id": "RVDS12",
+      "number": 12,
+      "scene": "再开一次的原因",
+      "variants": [
+        {
+          "id": "RVDS12.V1",
+          "scene": "手边留有配方",
+          "text": "下一次回来，你更想干什么？",
+          "question_type": "experience_reflection",
+          "source_ids": [
+            "RVD_recipes",
+            "RVD_store"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "去看下一章还长什么样",
+              "signal": "wanderer"
+            },
+            {
+              "id": "B",
+              "label": "合出上次没凑到的橙卡",
+              "signal": "collector"
+            }
+          ],
+          "design_purpose": "用尚未体验或完成的目标区别动机。",
+          "interpretation_boundary": "只解读虚构乡间人物、美术、合成图鉴、背包方格、房屋和关卡反馈偏好。"
+        },
+        {
+          "id": "RVDS12.ALT1",
+          "scene": "关卡数字往前去",
+          "text": "看到还剩几个章节，你继续是为了？",
+          "question_type": "experience_reflection",
+          "source_ids": [
+            "RVD_store",
+            "RVD_prepare"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "想把手边那一章做完",
+              "signal": "quest_board"
+            },
+            {
+              "id": "B",
+              "label": "想试另一批村民在同一关",
+              "signal": "play_inventor"
+            }
+          ],
+          "design_purpose": "用尚未体验或完成的目标区别动机。",
+          "interpretation_boundary": "只解读虚构乡间人物、美术、合成图鉴、背包方格、房屋和关卡反馈偏好。"
+        },
+        {
+          "id": "RVDS12.ALT2",
+          "scene": "又有新地块",
+          "text": "再玩一轮时你在意的是？",
+          "question_type": "experience_reflection",
+          "source_ids": [
+            "RVD_patch",
+            "RVD_store",
+            "RVD_gold"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "想再看看这个村子的房屋和人物",
+              "signal": "style_director"
+            },
+            {
+              "id": "B",
+              "label": "想把格子排成没试过的形状",
+              "signal": "puzzle_breaker"
+            }
+          ],
+          "design_purpose": "用尚未体验或完成的目标区别动机。",
+          "interpretation_boundary": "只解读虚构乡间人物、美术、合成图鉴、背包方格、房屋和关卡反馈偏好。"
+        }
+      ]
+    }
+  ],
+  "version": "0.5.0+3f830ccad41b"
+}

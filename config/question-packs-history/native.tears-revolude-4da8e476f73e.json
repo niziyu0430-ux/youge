@@ -1,0 +1,988 @@
+{
+  "id": "native.tears-revolude",
+  "title": "泪之轨迹",
+  "game_ids": [
+    "steam-504660"
+  ],
+  "scope": "Steam Windows App 504660，WorldWideSoftware 开发、KEMCO 发行《泪之轨迹》Tears Revolude，正式 public Build 2753845。",
+  "author_review": "source_checked_and_editorially_revised",
+  "player_trial": "not_performed",
+  "status": "released_exploratory",
+  "editorial_notes": [
+    "Steam 商品显示 2017-01-29，KEMCO 日本发行公告为 2017-01-30，Steam 原生 Windows 也提供 macOS；简繁中、英、日界面字幕。",
+    "本作是 KEMCO 的 Tears Revolude，与 Falcom 作品没有版本关系；题首西恩、米歇尔和欧威尔采用官方中文名。",
+    "宝石、锻造和地图根据 Steam PC 实玩与 KEMCO 同版本公告交叉核实。"
+  ],
+  "modes": [
+    {
+      "id": "default",
+      "label": "Steam Windows App 504660，WorldWideSoftware 开发、KEMCO 发行《泪之轨迹》Tears Revolude，正式 public Build 2753845。",
+      "initial_variants": {}
+    }
+  ],
+  "slots": [
+    {
+      "id": "NATIVE.TEARS-REVOLUDE01",
+      "number": 1,
+      "variants": [
+        {
+          "text": "西恩和米歇尔到欧威尔的旧研究所。岔路出现后，你先去哪儿？",
+          "scene": "找欧威尔遗作",
+          "question_type": "situational_action",
+          "source_ids": [
+            "TEARSREV_STORE",
+            "TEARSREV_CHAR",
+            "TEARSREV_PLAY"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "顺着剧情去找欧威尔的遗作",
+              "signal": "story_keeper"
+            },
+            {
+              "id": "B",
+              "label": "先绕一下，看看旧研究所藏了什么",
+              "signal": "wanderer"
+            }
+          ],
+          "design_purpose": "开头艺术家、失忆女孩和米歇尔的故事读法。",
+          "interpretation_boundary": "只用 Steam 单人剧情、地下城标记、锻造与初期成长菜单；避开后来的主机／商店加成商品。",
+          "id": "NATIVE.TEARS-REVOLUDE01.primary"
+        },
+        {
+          "text": "头一次遇到失忆的女孩，剧情对话还没完。你会怎么读？",
+          "scene": "找欧威尔遗作",
+          "question_type": "situational_action",
+          "source_ids": [
+            "TEARSREV_CHAR",
+            "TEARSREV_PLAY"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "继续往下读，想知道三人会去哪里",
+              "signal": "story_keeper"
+            },
+            {
+              "id": "B",
+              "label": "把她能想起什么读仔细",
+              "signal": "role_player"
+            }
+          ],
+          "design_purpose": "开头艺术家、失忆女孩和米歇尔的故事读法。",
+          "interpretation_boundary": "只用 Steam 单人剧情、地下城标记、锻造与初期成长菜单；避开后来的主机／商店加成商品。",
+          "id": "NATIVE.TEARS-REVOLUDE01.alt-1"
+        },
+        {
+          "text": "西恩要出发找艺术家的遗作。你读开头时会先留意哪条线索？",
+          "scene": "找欧威尔遗作",
+          "question_type": "situational_action",
+          "source_ids": [
+            "TEARSREV_STORE",
+            "TEARSREV_CHAR"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "欧威尔晚年的作品在哪里",
+              "signal": "puzzle_breaker"
+            },
+            {
+              "id": "B",
+              "label": "米歇尔为什么一直陪着西恩",
+              "signal": "role_player"
+            }
+          ],
+          "design_purpose": "开头艺术家、失忆女孩和米歇尔的故事读法。",
+          "interpretation_boundary": "只用 Steam 单人剧情、地下城标记、锻造与初期成长菜单；避开后来的主机／商店加成商品。",
+          "id": "NATIVE.TEARS-REVOLUDE01.alt-2"
+        }
+      ]
+    },
+    {
+      "id": "NATIVE.TEARS-REVOLUDE02",
+      "number": 2,
+      "variants": [
+        {
+          "text": "小地图上还有一个没开的箱子，出口也找到了。你怎么走？",
+          "scene": "地下城的小地图",
+          "question_type": "situational_action",
+          "source_ids": [
+            "TEARSREV_REL",
+            "TEARSREV_PLAY"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "接着上下一层，之后再说",
+              "signal": "quest_board"
+            },
+            {
+              "id": "B",
+              "label": "回去把余下的箱子拿了",
+              "signal": "collector"
+            }
+          ],
+          "design_purpose": "宝箱定位、返回时记路、楼层出口；不用未证缩放或标记按钮。",
+          "interpretation_boundary": "只用 Steam 单人剧情、地下城标记、锻造与初期成长菜单；避开后来的主机／商店加成商品。",
+          "id": "NATIVE.TEARS-REVOLUDE02.primary"
+        },
+        {
+          "text": "旧研究所的走道在小地图上转了好几个弯。你靠什么认路？",
+          "scene": "地下城的小地图",
+          "question_type": "situational_action",
+          "source_ids": [
+            "TEARSREV_REL",
+            "TEARSREV_PLAY"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "先照小地图对一下当前那条走道",
+              "signal": "puzzle_breaker"
+            },
+            {
+              "id": "B",
+              "label": "直接走一段，看看场景到哪儿会变",
+              "signal": "wanderer"
+            }
+          ],
+          "design_purpose": "宝箱定位、返回时记路、楼层出口；不用未证缩放或标记按钮。",
+          "interpretation_boundary": "只用 Steam 单人剧情、地下城标记、锻造与初期成长菜单；避开后来的主机／商店加成商品。",
+          "id": "NATIVE.TEARS-REVOLUDE02.alt-1"
+        },
+        {
+          "text": "从大地图能直接进镇或地下城。下一步怎么挑？",
+          "scene": "地下城的小地图",
+          "question_type": "situational_action",
+          "source_ids": [
+            "TEARSREV_PLAY"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "直接沿剧情去下一个地下城",
+              "signal": "quest_board"
+            },
+            {
+              "id": "B",
+              "label": "先回镇调整装备",
+              "signal": "systems_builder"
+            }
+          ],
+          "design_purpose": "宝箱定位、返回时记路、楼层出口；不用未证缩放或标记按钮。",
+          "interpretation_boundary": "只用 Steam 单人剧情、地下城标记、锻造与初期成长菜单；避开后来的主机／商店加成商品。",
+          "id": "NATIVE.TEARS-REVOLUDE02.alt-2"
+        }
+      ]
+    },
+    {
+      "id": "NATIVE.TEARS-REVOLUDE03",
+      "number": 3,
+      "variants": [
+        {
+          "text": "到铁匠铺，够先给一位伙伴学新能力。你会怎么选？",
+          "scene": "学新技能还是攒一会",
+          "question_type": "situational_action",
+          "source_ids": [
+            "TEARSREV_STORE",
+            "TEARSREV_REL"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "给常用的西恩，先把他的搭配补好",
+              "signal": "build_alchemist"
+            },
+            {
+              "id": "B",
+              "label": "给手上技能还少的伙伴试试",
+              "signal": "growth_keeper"
+            }
+          ],
+          "design_purpose": "从 Steam 发行公告核铁匠与技能熟练度，选项无现实技能。",
+          "interpretation_boundary": "只用 Steam 单人剧情、地下城标记、锻造与初期成长菜单；避开后来的主机／商店加成商品。",
+          "id": "NATIVE.TEARS-REVOLUDE03.primary"
+        },
+        {
+          "text": "同一项技能用熟以后会变化。你愿意怎样安排下一段？",
+          "scene": "学新技能还是攒一会",
+          "question_type": "situational_action",
+          "source_ids": [
+            "TEARSREV_STORE",
+            "TEARSREV_REL"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "先试新学的，再决定往哪里练",
+              "signal": "play_inventor"
+            },
+            {
+              "id": "B",
+              "label": "多用熟悉的，看看下一阶有什么不同",
+              "signal": "practice_seeker"
+            }
+          ],
+          "design_purpose": "从 Steam 发行公告核铁匠与技能熟练度，选项无现实技能。",
+          "interpretation_boundary": "只用 Steam 单人剧情、地下城标记、锻造与初期成长菜单；避开后来的主机／商店加成商品。",
+          "id": "NATIVE.TEARS-REVOLUDE03.alt-1"
+        },
+        {
+          "text": "铁匠铺能花钱强化。你回城的这笔怎么用？",
+          "scene": "学新技能还是攒一会",
+          "question_type": "situational_action",
+          "source_ids": [
+            "TEARSREV_STORE",
+            "TEARSREV_REL",
+            "TEARSREV_PLAY"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "先打开新的能力或宝石空间",
+              "signal": "build_alchemist"
+            },
+            {
+              "id": "B",
+              "label": "留钱给接下来的道具和补给",
+              "signal": "systems_builder"
+            }
+          ],
+          "design_purpose": "从 Steam 发行公告核铁匠与技能熟练度，选项无现实技能。",
+          "interpretation_boundary": "只用 Steam 单人剧情、地下城标记、锻造与初期成长菜单；避开后来的主机／商店加成商品。",
+          "id": "NATIVE.TEARS-REVOLUDE03.alt-2"
+        }
+      ]
+    },
+    {
+      "id": "NATIVE.TEARS-REVOLUDE04",
+      "number": 4,
+      "variants": [
+        {
+          "text": "西恩的宝石位不够，你又拿到适合他的宝石。你怎么处理？",
+          "scene": "把宝石放在谁那边",
+          "question_type": "situational_action",
+          "source_ids": [
+            "TEARSREV_PLAY"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "先攒钱开一个新槽，旧的也留着",
+              "signal": "systems_builder"
+            },
+            {
+              "id": "B",
+              "label": "先换下现在用处最少的",
+              "signal": "build_alchemist"
+            }
+          ],
+          "design_purpose": "实玩确认支付额外宝石位、数值变化和两饰品。",
+          "interpretation_boundary": "只用 Steam 单人剧情、地下城标记、锻造与初期成长菜单；避开后来的主机／商店加成商品。",
+          "id": "NATIVE.TEARS-REVOLUDE04.primary"
+        },
+        {
+          "text": "米歇尔有空位，手里一颗宝石能提高生命，另一颗能改魔法数值。你选什么？",
+          "scene": "把宝石放在谁那边",
+          "question_type": "situational_action",
+          "source_ids": [
+            "TEARSREV_PLAY"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "优先给她多一点生命余量",
+              "signal": "systems_builder"
+            },
+            {
+              "id": "B",
+              "label": "试试改魔法那一颗，看配置怎么变",
+              "signal": "build_alchemist"
+            }
+          ],
+          "design_purpose": "实玩确认支付额外宝石位、数值变化和两饰品。",
+          "interpretation_boundary": "只用 Steam 单人剧情、地下城标记、锻造与初期成长菜单；避开后来的主机／商店加成商品。",
+          "id": "NATIVE.TEARS-REVOLUDE04.alt-1"
+        },
+        {
+          "text": "两个饰品位已经用着，进店前又拿到新饰品。你会？",
+          "scene": "把宝石放在谁那边",
+          "question_type": "situational_action",
+          "source_ids": [
+            "TEARSREV_PLAY"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "先放包里，回镇才一起整理",
+              "signal": "systems_builder"
+            },
+            {
+              "id": "B",
+              "label": "马上比较一下，试戴看数值",
+              "signal": "feedback_engine"
+            }
+          ],
+          "design_purpose": "实玩确认支付额外宝石位、数值变化和两饰品。",
+          "interpretation_boundary": "只用 Steam 单人剧情、地下城标记、锻造与初期成长菜单；避开后来的主机／商店加成商品。",
+          "id": "NATIVE.TEARS-REVOLUDE04.alt-2"
+        }
+      ]
+    },
+    {
+      "id": "NATIVE.TEARS-REVOLUDE05",
+      "number": 5,
+      "variants": [
+        {
+          "text": "走到地下城恢复点，楼层还有岔路。你怎么安排？",
+          "scene": "恢复点与道具",
+          "question_type": "situational_action",
+          "source_ids": [
+            "TEARSREV_PLAY"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "恢复好，把刚才没走的地方再看一次",
+              "signal": "wanderer"
+            },
+            {
+              "id": "B",
+              "label": "恢复完，直接沿目标走",
+              "signal": "quest_board"
+            }
+          ],
+          "design_purpose": "公开 PC 本体恢复点、装备铺、道具分工，避免主机付费物。",
+          "interpretation_boundary": "只用 Steam 单人剧情、地下城标记、锻造与初期成长菜单；避开后来的主机／商店加成商品。",
+          "id": "NATIVE.TEARS-REVOLUDE05.primary"
+        },
+        {
+          "text": "镇上的补给还能买，你暂时只想花一点。先看哪类？",
+          "scene": "恢复点与道具",
+          "question_type": "situational_action",
+          "source_ids": [
+            "TEARSREV_PLAY"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "把常用恢复品都看看，再决定怎么买",
+              "signal": "systems_builder"
+            },
+            {
+              "id": "B",
+              "label": "回 MP 的道具，给常用技能留余地",
+              "signal": "build_alchemist"
+            }
+          ],
+          "design_purpose": "公开 PC 本体恢复点、装备铺、道具分工，避免主机付费物。",
+          "interpretation_boundary": "只用 Steam 单人剧情、地下城标记、锻造与初期成长菜单；避开后来的主机／商店加成商品。",
+          "id": "NATIVE.TEARS-REVOLUDE05.alt-1"
+        },
+        {
+          "text": "刚开过一个箱子，找到的道具够继续走。你先怎么做？",
+          "scene": "恢复点与道具",
+          "question_type": "situational_action",
+          "source_ids": [
+            "TEARSREV_PLAY"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "先在道具页看清它能做什么",
+              "signal": "puzzle_breaker"
+            },
+            {
+              "id": "B",
+              "label": "先收下，想用时再查",
+              "signal": "quest_board"
+            }
+          ],
+          "design_purpose": "公开 PC 本体恢复点、装备铺、道具分工，避免主机付费物。",
+          "interpretation_boundary": "只用 Steam 单人剧情、地下城标记、锻造与初期成长菜单；避开后来的主机／商店加成商品。",
+          "id": "NATIVE.TEARS-REVOLUDE05.alt-2"
+        }
+      ]
+    },
+    {
+      "id": "NATIVE.TEARS-REVOLUDE06",
+      "number": 6,
+      "variants": [
+        {
+          "text": "游戏内点数能兑金钱或宝石。手头刚够换一次，你会换哪种？",
+          "scene": "点数和游戏里的资源",
+          "question_type": "situational_action",
+          "source_ids": [
+            "TEARSREV_PLAY"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "先换适合现在配置的宝石",
+              "signal": "build_alchemist"
+            },
+            {
+              "id": "B",
+              "label": "先换金钱，留给几项不同开销",
+              "signal": "systems_builder"
+            }
+          ],
+          "design_purpose": "游戏点数兑换、SP 显示及普通道具箱，各是不同稀缺资源。",
+          "interpretation_boundary": "只用 Steam 单人剧情、地下城标记、锻造与初期成长菜单；避开后来的主机／商店加成商品。",
+          "id": "NATIVE.TEARS-REVOLUDE06.primary"
+        },
+        {
+          "text": "看到 SP 有四格。你习惯把它留给以后，还是到了能用就试？",
+          "scene": "点数和游戏里的资源",
+          "question_type": "situational_action",
+          "source_ids": [
+            "TEARSREV_STORE",
+            "TEARSREV_REL"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "攒着，看看四格能换来哪种队友演出",
+              "signal": "systems_builder"
+            },
+            {
+              "id": "B",
+              "label": "先用已有的格，弄清反馈再说",
+              "signal": "practice_seeker"
+            }
+          ],
+          "design_purpose": "游戏点数兑换、SP 显示及普通道具箱，各是不同稀缺资源。",
+          "interpretation_boundary": "只用 Steam 单人剧情、地下城标记、锻造与初期成长菜单；避开后来的主机／商店加成商品。",
+          "id": "NATIVE.TEARS-REVOLUDE06.alt-1"
+        },
+        {
+          "text": "地图上两个宝箱分在两条短岔路，你会先去哪边？",
+          "scene": "点数和游戏里的资源",
+          "question_type": "situational_action",
+          "source_ids": [
+            "TEARSREV_REL",
+            "TEARSREV_PLAY"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "先看看不熟的走道到底通去哪儿",
+              "signal": "wanderer"
+            },
+            {
+              "id": "B",
+              "label": "顺着看得清楚的那条，把一个先拿到",
+              "signal": "quest_board"
+            }
+          ],
+          "design_purpose": "游戏点数兑换、SP 显示及普通道具箱，各是不同稀缺资源。",
+          "interpretation_boundary": "只用 Steam 单人剧情、地下城标记、锻造与初期成长菜单；避开后来的主机／商店加成商品。",
+          "id": "NATIVE.TEARS-REVOLUDE06.alt-2"
+        }
+      ]
+    },
+    {
+      "id": "NATIVE.TEARS-REVOLUDE07",
+      "number": 7,
+      "variants": [
+        {
+          "text": "沿着欧威尔留下的线索开了下一处地点。现在就去吗？",
+          "scene": "继续找遗作还是回头看",
+          "question_type": "situational_action",
+          "source_ids": [
+            "TEARSREV_STORE",
+            "TEARSREV_CHAR",
+            "TEARSREV_PLAY"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "先认一眼新地方，把故事接上",
+              "signal": "story_keeper"
+            },
+            {
+              "id": "B",
+              "label": "先回头逛一遍，还可能漏了道具",
+              "signal": "collector"
+            }
+          ],
+          "design_purpose": "前段调查、城镇与熟悉楼层的三类游戏内行动。",
+          "interpretation_boundary": "只用 Steam 单人剧情、地下城标记、锻造与初期成长菜单；避开后来的主机／商店加成商品。",
+          "id": "NATIVE.TEARS-REVOLUDE07.primary"
+        },
+        {
+          "text": "新城镇出现在大地图里，你先开哪个菜单？",
+          "scene": "继续找遗作还是回头看",
+          "question_type": "situational_action",
+          "source_ids": [
+            "TEARSREV_PLAY",
+            "TEARSREV_REL"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "先继续听镇里的人说欧威尔的事",
+              "signal": "social_spark"
+            },
+            {
+              "id": "B",
+              "label": "先去铁匠铺看伙伴能学什么",
+              "signal": "build_alchemist"
+            }
+          ],
+          "design_purpose": "前段调查、城镇与熟悉楼层的三类游戏内行动。",
+          "interpretation_boundary": "只用 Steam 单人剧情、地下城标记、锻造与初期成长菜单；避开后来的主机／商店加成商品。",
+          "id": "NATIVE.TEARS-REVOLUDE07.alt-1"
+        },
+        {
+          "text": "回到已走过的地下城一层，准备怎么用这趟时间？",
+          "scene": "继续找遗作还是回头看",
+          "question_type": "situational_action",
+          "source_ids": [
+            "TEARSREV_PLAY"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "仔细一点找错过的宝箱",
+              "signal": "collector"
+            },
+            {
+              "id": "B",
+              "label": "沿已经认得的路快走，去下一个目标",
+              "signal": "quest_board"
+            }
+          ],
+          "design_purpose": "前段调查、城镇与熟悉楼层的三类游戏内行动。",
+          "interpretation_boundary": "只用 Steam 单人剧情、地下城标记、锻造与初期成长菜单；避开后来的主机／商店加成商品。",
+          "id": "NATIVE.TEARS-REVOLUDE07.alt-2"
+        }
+      ]
+    },
+    {
+      "id": "NATIVE.TEARS-REVOLUDE08",
+      "number": 8,
+      "variants": [
+        {
+          "text": "走出镇就要去下一座地下城，西恩的配置还没看。你会先做什么？",
+          "scene": "出镇前整理",
+          "question_type": "situational_action",
+          "source_ids": [
+            "TEARSREV_PLAY"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "先沿故事去，下次到恢复点再检查",
+              "signal": "quest_board"
+            },
+            {
+              "id": "B",
+              "label": "把新旧宝石比较一下再走",
+              "signal": "build_alchemist"
+            }
+          ],
+          "design_purpose": "菜单确认保存、铁匠铺买件、组队成长三个确切操作。",
+          "interpretation_boundary": "只用 Steam 单人剧情、地下城标记、锻造与初期成长菜单；避开后来的主机／商店加成商品。",
+          "id": "NATIVE.TEARS-REVOLUDE08.primary"
+        },
+        {
+          "text": "旧研究所这一段想留个记录。你更倾向什么时候存？",
+          "scene": "出镇前整理",
+          "question_type": "situational_action",
+          "source_ids": [
+            "TEARSREV_PLAY"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "在分路前就留一份",
+              "signal": "systems_builder"
+            },
+            {
+              "id": "B",
+              "label": "找到重要线索以后再存",
+              "signal": "quest_board"
+            }
+          ],
+          "design_purpose": "菜单确认保存、铁匠铺买件、组队成长三个确切操作。",
+          "interpretation_boundary": "只用 Steam 单人剧情、地下城标记、锻造与初期成长菜单；避开后来的主机／商店加成商品。",
+          "id": "NATIVE.TEARS-REVOLUDE08.alt-1"
+        },
+        {
+          "text": "米歇尔已经用了很久的配置，拿到更合适的宝石后你会？",
+          "scene": "出镇前整理",
+          "question_type": "situational_action",
+          "source_ids": [
+            "TEARSREV_PLAY",
+            "TEARSREV_REL"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "先继续用熟的，留着之后再考虑",
+              "signal": "build_alchemist"
+            },
+            {
+              "id": "B",
+              "label": "换上，看看能不能做出一套新玩法",
+              "signal": "play_inventor"
+            }
+          ],
+          "design_purpose": "菜单确认保存、铁匠铺买件、组队成长三个确切操作。",
+          "interpretation_boundary": "只用 Steam 单人剧情、地下城标记、锻造与初期成长菜单；避开后来的主机／商店加成商品。",
+          "id": "NATIVE.TEARS-REVOLUDE08.alt-2"
+        }
+      ]
+    },
+    {
+      "id": "NATIVE.TEARS-REVOLUDE09",
+      "number": 9,
+      "variants": [
+        {
+          "text": "西恩起初只想找欧威尔遗作。哪条线更让你愿意看下去？",
+          "scene": "欧威尔和旅伴",
+          "question_type": "experience_reflection",
+          "source_ids": [
+            "TEARSREV_STORE",
+            "TEARSREV_CHAR"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "艺术家最后留下了什么",
+              "signal": "puzzle_breaker"
+            },
+            {
+              "id": "B",
+              "label": "那位失忆女孩和他们有什么关系",
+              "signal": "role_player"
+            }
+          ],
+          "design_purpose": "西恩、米歇尔与失忆同伴开头已相遇，剧情可早答。",
+          "interpretation_boundary": "只用 Steam 单人剧情、地下城标记、锻造与初期成长菜单；避开后来的主机／商店加成商品。",
+          "id": "NATIVE.TEARS-REVOLUDE09.primary"
+        },
+        {
+          "text": "西恩与米歇尔一块儿进旧研究所，你最记得哪边？",
+          "scene": "欧威尔和旅伴",
+          "question_type": "experience_reflection",
+          "source_ids": [
+            "TEARSREV_CHAR",
+            "TEARSREV_PLAY"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "一边找线索一边走过的昏暗房间",
+              "signal": "wanderer"
+            },
+            {
+              "id": "B",
+              "label": "两个人熟悉得会互相照顾的样子",
+              "signal": "role_player"
+            }
+          ],
+          "design_purpose": "西恩、米歇尔与失忆同伴开头已相遇，剧情可早答。",
+          "interpretation_boundary": "只用 Steam 单人剧情、地下城标记、锻造与初期成长菜单；避开后来的主机／商店加成商品。",
+          "id": "NATIVE.TEARS-REVOLUDE09.alt-1"
+        },
+        {
+          "text": "失忆少女成为同伴之后，你最想问清哪件事？",
+          "scene": "欧威尔和旅伴",
+          "question_type": "experience_reflection",
+          "source_ids": [
+            "TEARSREV_CHAR",
+            "TEARSREV_PLAY"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "她自己能想起多少",
+              "signal": "role_player"
+            },
+            {
+              "id": "B",
+              "label": "她带来的东西和欧威尔有什么关系",
+              "signal": "puzzle_breaker"
+            }
+          ],
+          "design_purpose": "西恩、米歇尔与失忆同伴开头已相遇，剧情可早答。",
+          "interpretation_boundary": "只用 Steam 单人剧情、地下城标记、锻造与初期成长菜单；避开后来的主机／商店加成商品。",
+          "id": "NATIVE.TEARS-REVOLUDE09.alt-2"
+        }
+      ]
+    },
+    {
+      "id": "NATIVE.TEARS-REVOLUDE10",
+      "number": 10,
+      "variants": [
+        {
+          "text": "《泪之轨迹》开头的地下城里，你脑子里先回来的是哪一幕？",
+          "scene": "地图给人的感觉",
+          "question_type": "experience_reflection",
+          "source_ids": [
+            "TEARSREV_REL",
+            "TEARSREV_PLAY"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "拐过一处，出现个没见过的房间",
+              "signal": "wanderer"
+            },
+            {
+              "id": "B",
+              "label": "窄走道在小地图上一段段接起来",
+              "signal": "puzzle_breaker"
+            }
+          ],
+          "design_purpose": "3D 界面、小地图与剧情插图三者皆可首章回看。",
+          "interpretation_boundary": "只用 Steam 单人剧情、地下城标记、锻造与初期成长菜单；避开后来的主机／商店加成商品。",
+          "id": "NATIVE.TEARS-REVOLUDE10.primary"
+        },
+        {
+          "text": "从地下城画面转到人物对话，你更喜欢哪部分？",
+          "scene": "地图给人的感觉",
+          "question_type": "experience_reflection",
+          "source_ids": [
+            "TEARSREV_STORE",
+            "TEARSREV_REL",
+            "TEARSREV_PLAY"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "人物头像和她们说话的感觉",
+              "signal": "role_player"
+            },
+            {
+              "id": "B",
+              "label": "地图里亲手找到欧威尔的线索",
+              "signal": "wanderer"
+            }
+          ],
+          "design_purpose": "3D 界面、小地图与剧情插图三者皆可首章回看。",
+          "interpretation_boundary": "只用 Steam 单人剧情、地下城标记、锻造与初期成长菜单；避开后来的主机／商店加成商品。",
+          "id": "NATIVE.TEARS-REVOLUDE10.alt-1"
+        },
+        {
+          "text": "回想地图上标出箱子的设计，你觉得哪一处更有意思？",
+          "scene": "地图给人的感觉",
+          "question_type": "experience_reflection",
+          "source_ids": [
+            "TEARSREV_PLAY"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "绕去本来不打算走的通道，能多拿一件",
+              "signal": "collector"
+            },
+            {
+              "id": "B",
+              "label": "开过之后空掉，回头也知道找没找过",
+              "signal": "feedback_engine"
+            }
+          ],
+          "design_purpose": "3D 界面、小地图与剧情插图三者皆可首章回看。",
+          "interpretation_boundary": "只用 Steam 单人剧情、地下城标记、锻造与初期成长菜单；避开后来的主机／商店加成商品。",
+          "id": "NATIVE.TEARS-REVOLUDE10.alt-2"
+        }
+      ]
+    },
+    {
+      "id": "NATIVE.TEARS-REVOLUDE11",
+      "number": 11,
+      "variants": [
+        {
+          "text": "回想给西恩换过几次宝石，你更愿意记住什么？",
+          "scene": "长出来的配置",
+          "question_type": "experience_reflection",
+          "source_ids": [
+            "TEARSREV_PLAY"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "试了好几回终于有一套用得顺",
+              "signal": "build_alchemist"
+            },
+            {
+              "id": "B",
+              "label": "填满空槽的过程",
+              "signal": "growth_keeper"
+            }
+          ],
+          "design_purpose": "个人技能和带两饰品等早期功能作为回顾。",
+          "interpretation_boundary": "只用 Steam 单人剧情、地下城标记、锻造与初期成长菜单；避开后来的主机／商店加成商品。",
+          "id": "NATIVE.TEARS-REVOLUDE11.primary"
+        },
+        {
+          "text": "铁匠先后给同伴打开几项能力。学到新的一项时，你最在意什么？",
+          "scene": "长出来的配置",
+          "question_type": "experience_reflection",
+          "source_ids": [
+            "TEARSREV_REL",
+            "TEARSREV_PLAY"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "之前投入的时间和钱终于看得到变化",
+              "signal": "growth_keeper"
+            },
+            {
+              "id": "B",
+              "label": "原来这位伙伴也能负责不同的事",
+              "signal": "play_inventor"
+            }
+          ],
+          "design_purpose": "个人技能和带两饰品等早期功能作为回顾。",
+          "interpretation_boundary": "只用 Steam 单人剧情、地下城标记、锻造与初期成长菜单；避开后来的主机／商店加成商品。",
+          "id": "NATIVE.TEARS-REVOLUDE11.alt-1"
+        },
+        {
+          "text": "两件饰品和一件新道具同时可调时，你觉得哪里最耐玩？",
+          "scene": "长出来的配置",
+          "question_type": "experience_reflection",
+          "source_ids": [
+            "TEARSREV_PLAY"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "每人可以留下自己常用的一套",
+              "signal": "build_alchemist"
+            },
+            {
+              "id": "B",
+              "label": "之后又拿到别的时还能替换",
+              "signal": "collector"
+            }
+          ],
+          "design_purpose": "个人技能和带两饰品等早期功能作为回顾。",
+          "interpretation_boundary": "只用 Steam 单人剧情、地下城标记、锻造与初期成长菜单；避开后来的主机／商店加成商品。",
+          "id": "NATIVE.TEARS-REVOLUDE11.alt-2"
+        }
+      ]
+    },
+    {
+      "id": "NATIVE.TEARS-REVOLUDE12",
+      "number": 12,
+      "variants": [
+        {
+          "text": "如果从找欧威尔那段重读，你更想补哪头？",
+          "scene": "想回到哪里",
+          "question_type": "experience_reflection",
+          "source_ids": [
+            "TEARSREV_CHAR",
+            "TEARSREV_PLAY"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "看看研究所里最早漏下的东西",
+              "signal": "collector"
+            },
+            {
+              "id": "B",
+              "label": "重新听西恩和米歇尔开头几句",
+              "signal": "role_player"
+            }
+          ],
+          "design_purpose": "首章、旧节点和收集目标均有冒险正常体验可作答。",
+          "interpretation_boundary": "只用 Steam 单人剧情、地下城标记、锻造与初期成长菜单；避开后来的主机／商店加成商品。",
+          "id": "NATIVE.TEARS-REVOLUDE12.primary"
+        },
+        {
+          "text": "再走一遍旧研究所，你会为哪类发现留时间？",
+          "scene": "想回到哪里",
+          "question_type": "experience_reflection",
+          "source_ids": [
+            "TEARSREV_REL",
+            "TEARSREV_PLAY"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "地图上没认出的那条岔路",
+              "signal": "wanderer"
+            },
+            {
+              "id": "B",
+              "label": "能用来调整角色的道具和宝石",
+              "signal": "build_alchemist"
+            }
+          ],
+          "design_purpose": "首章、旧节点和收集目标均有冒险正常体验可作答。",
+          "interpretation_boundary": "只用 Steam 单人剧情、地下城标记、锻造与初期成长菜单；避开后来的主机／商店加成商品。",
+          "id": "NATIVE.TEARS-REVOLUDE12.alt-1"
+        },
+        {
+          "text": "三个人启程以后，哪种进展最有感觉？",
+          "scene": "想回到哪里",
+          "question_type": "experience_reflection",
+          "source_ids": [
+            "TEARSREV_CHAR",
+            "TEARSREV_PLAY"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "旧艺术家的线索一块块拼了起来",
+              "signal": "puzzle_breaker"
+            },
+            {
+              "id": "B",
+              "label": "同伴慢慢敢说自己的事情",
+              "signal": "social_spark"
+            }
+          ],
+          "design_purpose": "首章、旧节点和收集目标均有冒险正常体验可作答。",
+          "interpretation_boundary": "只用 Steam 单人剧情、地下城标记、锻造与初期成长菜单；避开后来的主机／商店加成商品。",
+          "id": "NATIVE.TEARS-REVOLUDE12.alt-2"
+        }
+      ]
+    }
+  ],
+  "version": "0.5.0+4da8e476f73e"
+}

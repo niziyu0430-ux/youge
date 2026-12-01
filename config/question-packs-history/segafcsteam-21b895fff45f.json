@@ -1,0 +1,1000 @@
+{
+  "id": "segafcsteam",
+  "title": "SEGA 新创造球会",
+  "game_ids": [
+    "steam-3271000"
+  ],
+  "scope": "Windows Steam 原生正式版的创造球会模式、球队登记及梦幻球队巡回赛，核源范围截至 2.5。",
+  "author_review": "edition_verified_official_mechanics_checked_and_copy_reviewed",
+  "player_trial": "not_performed",
+  "status": "released_exploratory",
+  "editorial_notes": [
+    "Steam 正式简中《SEGA 新创造球会》、英文 SEGA FOOTBALL CLUB CHAMPIONS，厂商简中《SEGA 新创造球会 2026》、繁中《SEGA 新創造球會 2026》，常用 SFCC／创造球会2026。",
+    "2.5 已于 2026-11-25 上线；3.0 公告定于 12-16 改名《SEGA 新創造球會 2027》，届时部分生涯赛季重开。不将公布的新系统提前写为真实题目。",
+    "不混单卖的 Football Manager、旧掌机家用系列或手机独有渠道。游戏服务以 Steam 原生版及本人实际进度为准，题面无实时匹配或购买条件。",
+    "每次 12 道专属、每道两道替换，另有 4 道通用及最多 2 道补问。"
+  ],
+  "modes": [
+    {
+      "id": "default",
+      "label": "SEGA 新创造球会 · Steam Windows",
+      "initial_variants": {}
+    }
+  ],
+  "slots": [
+    {
+      "id": "SFCCS01",
+      "number": 1,
+      "scene": "赛季建立谁的球会",
+      "variants": [
+        {
+          "id": "SFCCS01.V1",
+          "scene": "J3 建队或已有俱乐部",
+          "text": "J3 已经能选了。你自己建个队，还是接手已有的俱乐部？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "SFCC_CAREER",
+            "SFCC_PC"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "自己建，名字和这段升级路都想从头做",
+              "signal": "role_player"
+            },
+            {
+              "id": "B",
+              "label": "接手旧队，想继续写它原来那段故事",
+              "signal": "role_player"
+            }
+          ],
+          "design_purpose": "已解锁联赛，建队和可选助理先选什么。",
+          "interpretation_boundary": "按 Steam PC 已体验的模式、版本、球队和职业进度回答。"
+        },
+        {
+          "id": "SFCCS01.ALT1",
+          "scene": "联赛等级默认旧值",
+          "text": "新赛季默认沿用上次的联赛等级。你留这档，还是改打已解锁的更高一档？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "SFCC_LOCK",
+            "SFCC_CAREER"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "升一档，看看这套人能踢到哪",
+              "signal": "rank_worker"
+            },
+            {
+              "id": "B",
+              "label": "留这档，想给上一季没机会的球员多踢几场",
+              "signal": "growth_keeper"
+            }
+          ],
+          "design_purpose": "已解锁联赛，建队和可选助理先选什么。",
+          "interpretation_boundary": "按 Steam PC 已体验的模式、版本、球队和职业进度回答。"
+        },
+        {
+          "id": "SFCCS01.ALT2",
+          "scene": "助理风格同效果",
+          "text": "开档要选助理，实际效果一样。你留常用的那位，还是换成会聊足球的 KK？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "SFCC_CAREER"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "留熟人，喜欢继续看到她在赛季里的对话",
+              "signal": "story_keeper"
+            },
+            {
+              "id": "B",
+              "label": "选 KK，想看看新助理怎么聊这支队",
+              "signal": "play_inventor"
+            }
+          ],
+          "design_purpose": "已解锁联赛，建队和可选助理先选什么。",
+          "interpretation_boundary": "按 Steam PC 已体验的模式、版本、球队和职业进度回答。"
+        }
+      ]
+    },
+    {
+      "id": "SFCCS02",
+      "number": 2,
+      "scene": "球队全体训练与专门培养",
+      "variants": [
+        {
+          "id": "SFCCS02.V1",
+          "scene": "抢断和对抗",
+          "text": "赛后提示抢断和对抗都要加强。下次全体训练，你先选防守还是体能？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "SFCC_TRAIN"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "练体能，想让整队在对抗上一起有变化",
+              "signal": "growth_keeper"
+            },
+            {
+              "id": "B",
+              "label": "练防守，想先把具体漏掉的抢断补上",
+              "signal": "practice_seeker"
+            }
+          ],
+          "design_purpose": "结合实际防守与体能，安排一项虚拟训练。",
+          "interpretation_boundary": "按 Steam PC 已体验的模式、版本、球队和职业进度回答。"
+        },
+        {
+          "id": "SFCCS02.ALT1",
+          "scene": "手选特训或接受推荐",
+          "text": "已经有几张特训卡。你让系统推荐搭配，还是自己挑卡给那名替补？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "SFCC_TRAIN"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "用推荐，先看现在适合哪一组",
+              "signal": "management_status_review"
+            },
+            {
+              "id": "B",
+              "label": "手挑卡，想给那名替补按自己的想法练",
+              "signal": "growth_keeper"
+            }
+          ],
+          "design_purpose": "结合实际防守与体能，安排一项虚拟训练。",
+          "interpretation_boundary": "按 Steam PC 已体验的模式、版本、球队和职业进度回答。"
+        },
+        {
+          "id": "SFCCS02.ALT2",
+          "scene": "特训页先筛技能还是能力",
+          "text": "特训页能按技能或能力筛卡。你先看能学的技能，还是先看能力？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "SFCC_LOCK",
+            "SFCC_TRAIN"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "看能力，想补球员一直偏弱的那项",
+              "signal": "growth_keeper"
+            },
+            {
+              "id": "B",
+              "label": "看技能，有个新动作想在场上看看",
+              "signal": "play_inventor"
+            }
+          ],
+          "design_purpose": "结合实际防守与体能，安排一项虚拟训练。",
+          "interpretation_boundary": "按 Steam PC 已体验的模式、版本、球队和职业进度回答。"
+        }
+      ]
+    },
+    {
+      "id": "SFCCS03",
+      "number": 3,
+      "scene": "普通招募从哪个条件找",
+      "variants": [
+        {
+          "id": "SFCCS03.V1",
+          "scene": "主位置优先还是球队策略",
+          "text": "常规招募名单太长。你先筛缺人的右边锋，还是先筛与球队一致的策略？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "SFCC_SCOUT",
+            "SFCC_COMBO"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "先筛右边锋，最缺的空位先有候选",
+              "signal": "management_status_review"
+            },
+            {
+              "id": "B",
+              "label": "先筛策略，想找进来就能接上全队风格的人",
+              "signal": "systems_builder"
+            }
+          ],
+          "design_purpose": "现有的名单、筛选和编组跳转。",
+          "interpretation_boundary": "按 Steam PC 已体验的模式、版本、球队和职业进度回答。"
+        },
+        {
+          "id": "SFCCS03.ALT1",
+          "scene": "个性还是球风",
+          "text": "同一个位置剩下好几人。你接着看球风，还是看球员个性？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "SFCC_SCOUT",
+            "SFCC_COMBO"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "看个性，想先知道签来的是怎样的球员",
+              "signal": "story_keeper"
+            },
+            {
+              "id": "B",
+              "label": "看球风，想知道谁最接得上阵型连锁",
+              "signal": "systems_builder"
+            }
+          ],
+          "design_purpose": "现有的名单、筛选和编组跳转。",
+          "interpretation_boundary": "按 Steam PC 已体验的模式、版本、球队和职业进度回答。"
+        },
+        {
+          "id": "SFCCS03.ALT2",
+          "scene": "编组跳转与继续搜",
+          "text": "名单里看到一个合适的右边锋。你先点进编组看看缺口，还是继续找第二个候选？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "SFCC_PATCH",
+            "SFCC_SCOUT"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "去编组，放回现有阵容里想一遍",
+              "signal": "management_status_review"
+            },
+            {
+              "id": "B",
+              "label": "找第二个，想多看一种可能再定",
+              "signal": "play_inventor"
+            }
+          ],
+          "design_purpose": "现有的名单、筛选和编组跳转。",
+          "interpretation_boundary": "按 Steam PC 已体验的模式、版本、球队和职业进度回答。"
+        }
+      ]
+    },
+    {
+      "id": "SFCCS04",
+      "number": 4,
+      "scene": "编组少一个关键位置",
+      "variants": [
+        {
+          "id": "SFCCS04.V1",
+          "scene": "左路红色与跨放右边锋",
+          "text": "两人都挂着右边锋，但只有一人的左边锋标红。临时缺左边锋，你怎么排？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "SFCC_SCOUT"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "让更熟悉的右边锋临时换边，想试他平时没踢的位子",
+              "signal": "play_inventor"
+            },
+            {
+              "id": "B",
+              "label": "选左边锋标红的，先照着位置图填空",
+              "signal": "navigation_information_review"
+            }
+          ],
+          "design_purpose": "游戏的颜色适应性、球风条件和策略加成。",
+          "interpretation_boundary": "按 Steam PC 已体验的模式、版本、球队和职业进度回答。"
+        },
+        {
+          "id": "SFCCS04.ALT1",
+          "scene": "4-3-3 与指定球风",
+          "text": "你的 4-3-3 连锁差一个指定球风。你为连锁换人，还是留熟悉的首发？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "SFCC_COMBO"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "换人，想看这套组合触发后怎样",
+              "signal": "systems_builder"
+            },
+            {
+              "id": "B",
+              "label": "留首发，想看看原班人能不能再配合一场",
+              "signal": "systems_builder"
+            }
+          ],
+          "design_purpose": "游戏的颜色适应性、球风条件和策略加成。",
+          "interpretation_boundary": "按 Steam PC 已体验的模式、版本、球队和职业进度回答。"
+        },
+        {
+          "id": "SFCCS04.ALT2",
+          "scene": "策略匹配与常用球员",
+          "text": "一名替补跟球队策略相同。你给他这场首发，还是让常用的那位继续上？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "SFCC_COMBO",
+            "SFCC_CAREER"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "保留常用球员，想继续看他在这个位置发展",
+              "signal": "growth_keeper"
+            },
+            {
+              "id": "B",
+              "label": "上替补，想比较球队策略的效果",
+              "signal": "systems_builder"
+            }
+          ],
+          "design_purpose": "游戏的颜色适应性、球风条件和策略加成。",
+          "interpretation_boundary": "按 Steam PC 已体验的模式、版本、球队和职业进度回答。"
+        }
+      ]
+    },
+    {
+      "id": "SFCCS05",
+      "number": 5,
+      "scene": "下一场之前快走还是多看",
+      "variants": [
+        {
+          "id": "SFCCS05.V1",
+          "scene": "快进只留常用设置或取消",
+          "text": "赛程要进到下个月，游戏还记得你上次开的快进。这次留下，还是改回逐步推进？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "SFCC_V24"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "留快进，想把时间花在真正想看的场次",
+              "signal": "pace_flexible"
+            },
+            {
+              "id": "B",
+              "label": "逐步推进，想看看这一段会遇见什么事",
+              "signal": "story_keeper"
+            }
+          ],
+          "design_purpose": "推进、赛后数据和赛季突破分支。",
+          "interpretation_boundary": "按 Steam PC 已体验的模式、版本、球队和职业进度回答。"
+        },
+        {
+          "id": "SFCCS05.ALT1",
+          "scene": "球队统计和首发统计",
+          "text": "比赛打完，你在赛后页先看全队统计，还是切到首发球员统计？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "SFCC_RESULT"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "看首发，想知道自己换上的球员做了什么",
+              "signal": "game_recording"
+            },
+            {
+              "id": "B",
+              "label": "看全队，先弄清整场是怎么丢掉主动的",
+              "signal": "management_status_review"
+            }
+          ],
+          "design_purpose": "推进、赛后数据和赛季突破分支。",
+          "interpretation_boundary": "按 Steam PC 已体验的模式、版本、球队和职业进度回答。"
+        },
+        {
+          "id": "SFCCS05.ALT2",
+          "scene": "可选盘带和射门的觉醒",
+          "text": "那名前锋触发觉醒，射门和盘带都能选。你给他选哪一项？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "SFCC_TRAIN"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "射门，想把目前最常用他的那一项练得更明显",
+              "signal": "practice_seeker"
+            },
+            {
+              "id": "B",
+              "label": "盘带，想看看他在场上能不能多走一条路线",
+              "signal": "play_inventor"
+            }
+          ],
+          "design_purpose": "推进、赛后数据和赛季突破分支。",
+          "interpretation_boundary": "按 Steam PC 已体验的模式、版本、球队和职业进度回答。"
+        }
+      ]
+    },
+    {
+      "id": "SFCCS06",
+      "number": 6,
+      "scene": "赛季结束带什么去梦幻球队",
+      "variants": [
+        {
+          "id": "SFCCS06.V1",
+          "scene": "保留整队或登记单名球员",
+          "text": "创造球会赛季打完。你先留整队，还是单独登记这一季最想继续用的球员？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "SFCC_SEASON",
+            "SFCC_V24"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "先留一人，想让他在新名单里再长一段",
+              "signal": "growth_keeper"
+            },
+            {
+              "id": "B",
+              "label": "先留整队，喜欢把这班一起踢过一季的人带过去",
+              "signal": "story_keeper"
+            }
+          ],
+          "design_purpose": "整队登记、单人登记、标签与巡回。",
+          "interpretation_boundary": "按 Steam PC 已体验的模式、版本、球队和职业进度回答。"
+        },
+        {
+          "id": "SFCCS06.ALT1",
+          "scene": "入队标签或锁定",
+          "text": "选拔球队里有一队想长期留。你先给它打标签，还是先锁定？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "SFCC_LOCK"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "打标签，下次想找相似阵容时搜得到",
+              "signal": "navigation_information_review"
+            },
+            {
+              "id": "B",
+              "label": "锁定，把这套完整的原班人留着",
+              "signal": "collector"
+            }
+          ],
+          "design_purpose": "整队登记、单人登记、标签与巡回。",
+          "interpretation_boundary": "按 Steam PC 已体验的模式、版本、球队和职业进度回答。"
+        },
+        {
+          "id": "SFCCS06.ALT2",
+          "scene": "巡回赛旧关任务或下个关卡",
+          "text": "梦幻球队的巡回赛开了下一关，上一关还有任务没做完。你先去哪边？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "SFCC_SEASON",
+            "SFCC_OFFICIALVIDEO"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "去下一关，想看看接下来的队是什么样",
+              "signal": "wanderer"
+            },
+            {
+              "id": "B",
+              "label": "回去补任务，想把这一关剩的目标做完",
+              "signal": "collector"
+            }
+          ],
+          "design_purpose": "整队登记、单人登记、标签与巡回。",
+          "interpretation_boundary": "按 Steam PC 已体验的模式、版本、球队和职业进度回答。"
+        }
+      ]
+    },
+    {
+      "id": "SFCCS07",
+      "number": 7,
+      "scene": "已经有的配件怎么试",
+      "variants": [
+        {
+          "id": "SFCCS07.V1",
+          "scene": "手选套装和推荐配件",
+          "text": "队里有个 SP 球员空着配件栏。用已有配件的推荐搭配，还是自己组套装？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "SFCC_GEAR"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "用推荐，想快点进场看这名球员",
+              "signal": "pace_flexible"
+            },
+            {
+              "id": "B",
+              "label": "自己组，想把已经有的套装效果搭出来",
+              "signal": "systems_builder"
+            }
+          ],
+          "design_purpose": "自己的库存、自动推荐和不同效果。",
+          "interpretation_boundary": "按 Steam PC 已体验的模式、版本、球队和职业进度回答。"
+        },
+        {
+          "id": "SFCCS07.ALT1",
+          "scene": "只筛加成或套装效果",
+          "text": "已有配件很多。你先筛单件加成，还是看哪些能拼出完整套装？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "SFCC_GEAR"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "先看套装，喜欢把几件配起来看结果",
+              "signal": "systems_builder"
+            },
+            {
+              "id": "B",
+              "label": "先看单件，给眼下要出场的人找一项明确效果",
+              "signal": "management_status_review"
+            }
+          ],
+          "design_purpose": "自己的库存、自动推荐和不同效果。",
+          "interpretation_boundary": "按 Steam PC 已体验的模式、版本、球队和职业进度回答。"
+        },
+        {
+          "id": "SFCCS07.ALT2",
+          "scene": "配件详情逐件浏览或先回编组",
+          "text": "手里两件配件都能装。你在详情页接着比，还是先回编组看看谁更需要？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "SFCC_GEAR",
+            "SFCC_WATCH"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "翻详情，想知道差别具体在哪里",
+              "signal": "navigation_information_review"
+            },
+            {
+              "id": "B",
+              "label": "回编组，先看放到阵容哪个位置有用",
+              "signal": "management_status_review"
+            }
+          ],
+          "design_purpose": "自己的库存、自动推荐和不同效果。",
+          "interpretation_boundary": "按 Steam PC 已体验的模式、版本、球队和职业进度回答。"
+        }
+      ]
+    },
+    {
+      "id": "SFCCS08",
+      "number": 8,
+      "scene": "俱乐部什么先动",
+      "variants": [
+        {
+          "id": "SFCCS08.V1",
+          "scene": "球场扩建提示或退回赛程",
+          "text": "主场终于亮了可扩建提示。你现在打开规划，还是先去打这轮联赛？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "SFCC_V24",
+            "SFCC_PC"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "先打联赛，想让这个月的比赛先接着走",
+              "signal": "feedback_engine"
+            },
+            {
+              "id": "B",
+              "label": "看扩建，想把这次能改变的地方先弄明白",
+              "signal": "management_status_review"
+            }
+          ],
+          "design_purpose": "创造球会中的主场、城镇和球会外观。",
+          "interpretation_boundary": "按 Steam PC 已体验的模式、版本、球队和职业进度回答。"
+        },
+        {
+          "id": "SFCCS08.ALT1",
+          "scene": "球衣与徽章编辑",
+          "text": "自己建的球队要换个样子。你先改比赛穿的球衣，还是先换队徽？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "SFCC_RENAME",
+            "SFCC_PC"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "先改球衣，想看看球员上场之后的颜色",
+              "signal": "style_director"
+            },
+            {
+              "id": "B",
+              "label": "先改队徽，想让俱乐部资料一眼能认出来",
+              "signal": "style_director"
+            }
+          ],
+          "design_purpose": "创造球会中的主场、城镇和球会外观。",
+          "interpretation_boundary": "按 Steam PC 已体验的模式、版本、球队和职业进度回答。"
+        },
+        {
+          "id": "SFCCS08.ALT2",
+          "scene": "会所等级或主场建设",
+          "text": "这段时间只想改一处。你的城镇里，先看会所升级，还是先看主场建设？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "SFCC_RENAME",
+            "SFCC_PC"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "主场，想看看球队比赛的地方能变多大",
+              "signal": "growth_keeper"
+            },
+            {
+              "id": "B",
+              "label": "会所，想把平时经常回来的地方改好",
+              "signal": "growth_keeper"
+            }
+          ],
+          "design_purpose": "创造球会中的主场、城镇和球会外观。",
+          "interpretation_boundary": "按 Steam PC 已体验的模式、版本、球队和职业进度回答。"
+        }
+      ]
+    },
+    {
+      "id": "SFCCS09",
+      "number": 9,
+      "scene": "第一次看见球队成为自己的",
+      "variants": [
+        {
+          "id": "SFCCS09.V1",
+          "scene": "新队徽与第一场主场",
+          "text": "回想新建球队时，队徽第一次摆在资料页上，和头一场主场，你记得哪个更清楚？",
+          "question_type": "experience_reflection",
+          "source_ids": [
+            "SFCC_PC",
+            "SFCC_RENAME"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "队徽，那时才觉得这支队从名字到样子都定下了",
+              "signal": "role_player"
+            },
+            {
+              "id": "B",
+              "label": "主场，一直等这批人真正作为一队踢起来",
+              "signal": "story_keeper"
+            }
+          ],
+          "design_purpose": "回忆球会命名、赛季途中和长成的球员。",
+          "interpretation_boundary": "按 Steam PC 已体验的模式、版本、球队和职业进度回答。"
+        },
+        {
+          "id": "SFCCS09.ALT1",
+          "scene": "跨模式重逢或升到新联赛",
+          "text": "你更记得哪次进度？在梦幻球队重见老班底，还是主教练等级开出新联赛？",
+          "question_type": "experience_reflection",
+          "source_ids": [
+            "SFCC_SEASON",
+            "SFCC_CAREER"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "新联赛，原来还有一批球队可以接手",
+              "signal": "wanderer"
+            },
+            {
+              "id": "B",
+              "label": "老班底，像刚告别的人又回来踢了",
+              "signal": "story_keeper"
+            }
+          ],
+          "design_purpose": "回忆球会命名、赛季途中和长成的球员。",
+          "interpretation_boundary": "按 Steam PC 已体验的模式、版本、球队和职业进度回答。"
+        },
+        {
+          "id": "SFCCS09.ALT2",
+          "scene": "角色剧情和赛季结算",
+          "text": "赛季最让你留心的是球员自己的剧情，还是最后那页全队结算？",
+          "question_type": "experience_reflection",
+          "source_ids": [
+            "SFCC_PC",
+            "SFCC_V24"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "球员剧情，后来在阵容里看到他就会想起来",
+              "signal": "story_keeper"
+            },
+            {
+              "id": "B",
+              "label": "赛季结算，想从那页找出这个赛季做对了什么",
+              "signal": "game_recording"
+            }
+          ],
+          "design_purpose": "回忆球会命名、赛季途中和长成的球员。",
+          "interpretation_boundary": "按 Steam PC 已体验的模式、版本、球队和职业进度回答。"
+        }
+      ]
+    },
+    {
+      "id": "SFCCS10",
+      "number": 10,
+      "scene": "哪次培养最有记忆",
+      "variants": [
+        {
+          "id": "SFCCS10.V1",
+          "scene": "防守训练与觉醒",
+          "text": "提到一个培养过的后卫，你先想起队里慢慢练起抢断，还是他出现觉醒那一下？",
+          "question_type": "experience_reflection",
+          "source_ids": [
+            "SFCC_TRAIN"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "觉醒，记得轮到他时想选出适合自己的方向",
+              "signal": "growth_keeper"
+            },
+            {
+              "id": "B",
+              "label": "练抢断，记得一轮轮把同一件事做好",
+              "signal": "practice_seeker"
+            }
+          ],
+          "design_purpose": "已看见的成长，把练习和结果联系起来。",
+          "interpretation_boundary": "按 Steam PC 已体验的模式、版本、球队和职业进度回答。"
+        },
+        {
+          "id": "SFCCS10.ALT1",
+          "scene": "特别训练组合与位置图",
+          "text": "哪个发现更让你想多试一局？两张已有特训卡的不同搭配，还是同主位置的人有不同红区？",
+          "question_type": "experience_reflection",
+          "source_ids": [
+            "SFCC_TRAIN",
+            "SFCC_SCOUT"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "特训卡，换个培养对象看起来就是另一套效果",
+              "signal": "systems_builder"
+            },
+            {
+              "id": "B",
+              "label": "位置图，想试一下原来没排过的那套人",
+              "signal": "play_inventor"
+            }
+          ],
+          "design_purpose": "已看见的成长，把练习和结果联系起来。",
+          "interpretation_boundary": "按 Steam PC 已体验的模式、版本、球队和职业进度回答。"
+        },
+        {
+          "id": "SFCCS10.ALT2",
+          "scene": "赛季结算的突破或前面等待",
+          "text": "最后一个月练成的球员在结算时突破了。你更记得结算那刻，还是前面一直培养的过程？",
+          "question_type": "experience_reflection",
+          "source_ids": [
+            "SFCC_V24",
+            "SFCC_TRAIN"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "前面几个月，喜欢看同一名球员一点点有变化",
+              "signal": "growth_keeper"
+            },
+            {
+              "id": "B",
+              "label": "结算那刻，赛季最后突然来了一次回应",
+              "signal": "story_keeper"
+            }
+          ],
+          "design_purpose": "已看见的成长，把练习和结果联系起来。",
+          "interpretation_boundary": "按 Steam PC 已体验的模式、版本、球队和职业进度回答。"
+        }
+      ]
+    },
+    {
+      "id": "SFCCS11",
+      "number": 11,
+      "scene": "赛后更想讲哪一个人或画面",
+      "variants": [
+        {
+          "id": "SFCCS11.V1",
+          "scene": "球星演出和赛后首发数据",
+          "text": "比赛里看过球星演出。你赛后想起的是那段动作，还是首发统计里谁的数据很突出？",
+          "question_type": "experience_reflection",
+          "source_ids": [
+            "SFCC_RESULT",
+            "SFCC_WATCH"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "球星演出，比赛突然近了一点，好像站在场边",
+              "signal": "style_director"
+            },
+            {
+              "id": "B",
+              "label": "首发统计，后来才知道是谁撑住了这一场",
+              "signal": "game_recording"
+            }
+          ],
+          "design_purpose": "比赛表演、队友风格和赛后界面。",
+          "interpretation_boundary": "按 Steam PC 已体验的模式、版本、球队和职业进度回答。"
+        },
+        {
+          "id": "SFCCS11.ALT1",
+          "scene": "连锁亮起和替补踢满",
+          "text": "最有印象的是一套阵型连锁第一次亮起来，还是你让替补踢完那场关键球？",
+          "question_type": "experience_reflection",
+          "source_ids": [
+            "SFCC_COMBO",
+            "SFCC_WATCH"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "替补踢完，喜欢看到平时在后面的人也有一场自己的比赛",
+              "signal": "growth_keeper"
+            },
+            {
+              "id": "B",
+              "label": "阵型连锁，终于把要求里的几个人都凑上了",
+              "signal": "systems_builder"
+            }
+          ],
+          "design_purpose": "比赛表演、队友风格和赛后界面。",
+          "interpretation_boundary": "按 Steam PC 已体验的模式、版本、球队和职业进度回答。"
+        },
+        {
+          "id": "SFCCS11.ALT2",
+          "scene": "相同位置名字或笑脸",
+          "text": "编组页有位置缩写和心态表情。用久以后，哪一处最让你觉得自己认得队里的人？",
+          "question_type": "experience_reflection",
+          "source_ids": [
+            "SFCC_CAREER",
+            "SFCC_SCOUT",
+            "SFCC_WATCH"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "位置缩写，扫一眼就能认出这一排谁在哪踢",
+              "signal": "navigation_information_review"
+            },
+            {
+              "id": "B",
+              "label": "心态表情，想知道他上次高兴或着急是为什么",
+              "signal": "story_keeper"
+            }
+          ],
+          "design_purpose": "比赛表演、队友风格和赛后界面。",
+          "interpretation_boundary": "按 Steam PC 已体验的模式、版本、球队和职业进度回答。"
+        }
+      ]
+    },
+    {
+      "id": "SFCCS12",
+      "number": 12,
+      "scene": "离开模式时留了什么",
+      "variants": [
+        {
+          "id": "SFCCS12.V1",
+          "scene": "留下整队或一个人",
+          "text": "看你登记的选拔名单，最舍不得的是一整队老班底，还是某个一路练起来的人？",
+          "question_type": "experience_reflection",
+          "source_ids": [
+            "SFCC_SEASON",
+            "SFCC_V24"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "留下那个人，他从新手赛季到现在很有故事",
+              "signal": "story_keeper"
+            },
+            {
+              "id": "B",
+              "label": "整队，记得直接用起来时每个人站在哪",
+              "signal": "systems_builder"
+            }
+          ],
+          "design_purpose": "自己留下的队伍、球员或俱乐部面貌。",
+          "interpretation_boundary": "按 Steam PC 已体验的模式、版本、球队和职业进度回答。"
+        },
+        {
+          "id": "SFCCS12.ALT1",
+          "scene": "一套球衣或扩建后的主场",
+          "text": "退出球会前只留一张图，你想留自己挑的球衣，还是扩建后的主场？",
+          "question_type": "experience_reflection",
+          "source_ids": [
+            "SFCC_RENAME",
+            "SFCC_PC"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "留球衣，喜欢球员上场时都穿着自己定的颜色",
+              "signal": "style_director"
+            },
+            {
+              "id": "B",
+              "label": "留主场，最容易看出俱乐部已经走了多远",
+              "signal": "growth_keeper"
+            }
+          ],
+          "design_purpose": "自己留下的队伍、球员或俱乐部面貌。",
+          "interpretation_boundary": "按 Steam PC 已体验的模式、版本、球队和职业进度回答。"
+        },
+        {
+          "id": "SFCCS12.ALT2",
+          "scene": "巡回赛旧任务和新阵容",
+          "text": "打一段梦幻球队以后，你记得的是把巡回赛一关补齐，还是第一次把单独登记的人带上场？",
+          "question_type": "experience_reflection",
+          "source_ids": [
+            "SFCC_SEASON",
+            "SFCC_V24"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "带上那名球员，想看他离开旧阵容后的样子",
+              "signal": "play_inventor"
+            },
+            {
+              "id": "B",
+              "label": "补齐巡回赛，想得起哪一个目标最后才做出来",
+              "signal": "collector"
+            }
+          ],
+          "design_purpose": "自己留下的队伍、球员或俱乐部面貌。",
+          "interpretation_boundary": "按 Steam PC 已体验的模式、版本、球队和职业进度回答。"
+        }
+      ]
+    }
+  ],
+  "version": "0.5.0+21b895fff45f"
+}

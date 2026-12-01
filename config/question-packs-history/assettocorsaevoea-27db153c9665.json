@@ -1,0 +1,1030 @@
+{
+  "id": "assettocorsaevoea",
+  "title": "神力科莎 EVO",
+  "game_ids": [
+    "steam-3058630"
+  ],
+  "scope": "Steam Windows 抢先体验公开版 0.9.1 的本体单人练习、快速赛、周末、回放和车库。",
+  "author_review": "edition_verified_official_mechanics_checked_and_copy_reviewed",
+  "player_trial": "not_performed",
+  "status": "released_exploratory",
+  "editorial_notes": [
+    "2026-12-01 核对 PC 抢先体验公开版。题面只使用已发布且可从单人界面进入的功能。",
+    "排除 0.10 的开放世界、测试分支、学院重做、线上特殊活动与游戏外操作。",
+    "12 道专属题加 4 道跨游戏题，最多补问 2 道，专属题各有 2 道换题。"
+  ],
+  "modes": [
+    {
+      "id": "default",
+      "label": "神力科莎 EVO · PC 抢先体验单人",
+      "initial_variants": {}
+    }
+  ],
+  "slots": [
+    {
+      "id": "ACEVOPC01",
+      "number": 1,
+      "scene": "今晚开哪种单机局",
+      "variants": [
+        {
+          "id": "ACEVOPC01.V1",
+          "scene": "多宁顿的单人菜单",
+          "text": "今晚只想玩十来分钟。多宁顿能单独练习，也能开快速赛。你选哪一个？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "ACEVO_SINGLE",
+            "ACEVO_LEGACY"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "独自练习，想隔多久停都行",
+              "signal": "pace_flexible"
+            },
+            {
+              "id": "B",
+              "label": "开快速赛，想结束时有一张名次表",
+              "signal": "rank_worker"
+            }
+          ],
+          "design_purpose": "按 EVO 已上线的赛程入口和时间安排决定先玩什么。",
+          "interpretation_boundary": "使用普通单人练习和快速赛，十来分钟仅指玩家空闲时间。"
+        },
+        {
+          "id": "ACEVOPC01.ALT1",
+          "scene": "美国赛道的自建周末",
+          "text": "你在美国赛道建周末。正赛前还能留一个环节，想加练习还是排位？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "ACEVO_SINGLE",
+            "ACEVO_LEGACY",
+            "ACEVO_WEEKEND"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "留排位，让排位结果排出发车顺序",
+              "signal": "rank_worker"
+            },
+            {
+              "id": "B",
+              "label": "留练习，先有一段不争名次的时间",
+              "signal": "practice_seeker"
+            }
+          ],
+          "design_purpose": "按 EVO 已上线的赛程入口和时间安排决定先玩什么。",
+          "interpretation_boundary": "本地自建周末，无需参与官方赛程。"
+        },
+        {
+          "id": "ACEVOPC01.ALT2",
+          "scene": "富士的赛程长度设置",
+          "text": "富士周末的正赛长度可以按时间或圈数设。你今天会按哪种排？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "ACEVO_WEEKEND",
+            "ACEVO_SINGLE"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "按时间，想留出确定的一段游戏时间",
+              "signal": "pace_flexible"
+            },
+            {
+              "id": "B",
+              "label": "按圈数，想看最后几圈的倒数",
+              "signal": "feedback_engine"
+            }
+          ],
+          "design_purpose": "按 EVO 已上线的赛程入口和时间安排决定先玩什么。",
+          "interpretation_boundary": "只使用本地赛段长度单位。"
+        }
+      ]
+    },
+    {
+      "id": "ACEVOPC02",
+      "number": 2,
+      "scene": "电脑对手怎么排",
+      "variants": [
+        {
+          "id": "ACEVOPC02.V1",
+          "scene": "铃鹿的 AI 水平",
+          "text": "上一场铃鹿的电脑全在你身后。重开前，你会提高 AI 水平，还是留住原设置再跑一次？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "ACEVO_AI",
+            "ACEVO_SINGLE"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "留原设置，想对照自己两次的成绩",
+              "signal": "practice_seeker"
+            },
+            {
+              "id": "B",
+              "label": "提高一点，想和前后都有车的阵容比一局",
+              "signal": "rank_worker"
+            }
+          ],
+          "design_purpose": "用自定义 AI 界面决定本场和谁一起跑，以及希望比什么。",
+          "interpretation_boundary": "只调整本地 AI 水平；之后的名次和阵容间距不保证。"
+        },
+        {
+          "id": "ACEVOPC02.ALT1",
+          "scene": "激进度要不要动",
+          "text": "拉古纳塞卡的 AI 水平刚好适合你。你会留住这个水平，另外试一下激进度吗？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "ACEVO_AI",
+            "ACEVO_SINGLE"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "只改激进度，想看这一项会让电脑跑法有多大变化",
+              "signal": "compare_available_setup"
+            },
+            {
+              "id": "B",
+              "label": "两个都留，想和熟悉的那组电脑接着跑",
+              "signal": "cozy_resident"
+            }
+          ],
+          "design_purpose": "用自定义 AI 界面决定本场和谁一起跑，以及希望比什么。",
+          "interpretation_boundary": "讨论自建赛的 AI 设定；两项均以当前本地菜单为准。"
+        },
+        {
+          "id": "ACEVOPC02.ALT2",
+          "scene": "待选车位",
+          "text": "自定义发车表还有空位。你想排一组车名都熟的对手，还是加几台平常没见过的？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "ACEVO_AI",
+            "ACEVO_OPEN",
+            "ACEVO_PAINT"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "加生面孔，想从比赛里认识它们",
+              "signal": "wanderer"
+            },
+            {
+              "id": "B",
+              "label": "用熟悉的车，想把这组阵容保留下来再比",
+              "signal": "systems_builder"
+            }
+          ],
+          "design_purpose": "用自定义 AI 界面决定本场和谁一起跑，以及希望比什么。",
+          "interpretation_boundary": "限当前可加入本地 AI 名单的本体车型。"
+        }
+      ]
+    },
+    {
+      "id": "ACEVOPC03",
+      "number": 3,
+      "scene": "从车库带哪一台",
+      "variants": [
+        {
+          "id": "ACEVOPC03.V1",
+          "scene": "EVO 两款 R8",
+          "text": "选车页有 R8 公路版和 R8 LMS GT2。只够玩一局，你更想开哪台？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "ACEVO_CARS09",
+            "ACEVO_OPEN"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "开公路版，想看看日常用车的座舱",
+              "signal": "style_director"
+            },
+            {
+              "id": "B",
+              "label": "开 GT2，想试它在游戏里的比赛感",
+              "signal": "available_operation_trial"
+            }
+          ],
+          "design_purpose": "在外形、驾驶感受和已熟悉的车型之间作取舍。",
+          "interpretation_boundary": "车型均在本体 0.9 公开车库，两车只在单人练习中比较。"
+        },
+        {
+          "id": "ACEVOPC03.ALT1",
+          "scene": "选车页看规格",
+          "text": "普通 Supra 和漂移版都在。你想在版本页对照规格，还是挑一辆进练习看手感？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "ACEVO_BASE04",
+            "ACEVO_PAINT",
+            "ACEVO_OPEN"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "先开进练习，想用实际游玩来选",
+              "signal": "available_operation_trial"
+            },
+            {
+              "id": "B",
+              "label": "先看规格页，想确认游戏把两个版本哪里分开了",
+              "signal": "game_reference_first"
+            }
+          ],
+          "design_purpose": "在外形、驾驶感受和已熟悉的车型之间作取舍。",
+          "interpretation_boundary": "游戏内原厂和漂移预设均可选，只问菜单及感受。"
+        },
+        {
+          "id": "ACEVOPC03.ALT2",
+          "scene": "车库里两个年代",
+          "text": "车库看到 Datsun 240Z 和 Porsche 935。进单人练习前，你会点哪台？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "ACEVO_PAINT",
+            "ACEVO_OPEN"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "240Z，想在游戏里看看那台老车",
+              "signal": "role_player"
+            },
+            {
+              "id": "B",
+              "label": "935，想试一台自己少开的赛道车",
+              "signal": "play_inventor"
+            }
+          ],
+          "design_purpose": "在外形、驾驶感受和已熟悉的车型之间作取舍。",
+          "interpretation_boundary": "Porsche 935 使用 0.7 已发布的 2019 (991) 版本。"
+        }
+      ]
+    },
+    {
+      "id": "ACEVOPC04",
+      "number": 4,
+      "scene": "同一条赛道选哪张图",
+      "variants": [
+        {
+          "id": "ACEVOPC04.V1",
+          "scene": "奥尔顿的两个布局",
+          "text": "奥尔顿公园同时有 GP 和 Fosters 布局。你常跑 GP，这次会换吗？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "ACEVO_NURB",
+            "ACEVO_ROSTER"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "留 GP，想和保存过的那次对照",
+              "signal": "practice_seeker"
+            },
+            {
+              "id": "B",
+              "label": "换 Fosters，想看看同一赛道连法变了哪里",
+              "signal": "wanderer"
+            }
+          ],
+          "design_purpose": "在本体已经可选的长短布局之间取舍。",
+          "interpretation_boundary": "两布局均为正式本体，历史成绩无需自动叠加。"
+        },
+        {
+          "id": "ACEVOPC04.ALT1",
+          "scene": "皮卡尔布局小图",
+          "text": "保罗·里卡尔的四个布局都摊在选图页。你先挑个新布局，还是回上次那条？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "ACEVO_MULTI05",
+            "ACEVO_OPEN"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "先看轮廓，挑一条走向差最多的",
+              "signal": "navigation_information_review"
+            },
+            {
+              "id": "B",
+              "label": "回上次那条，今天只换车",
+              "signal": "compare_available_setup"
+            }
+          ],
+          "design_purpose": "在本体已经可选的长短布局之间取舍。",
+          "interpretation_boundary": "只用本体四种布局。"
+        },
+        {
+          "id": "ACEVOPC04.ALT2",
+          "scene": "纽博格林的两段时间",
+          "text": "纽博格林 GP 和 Sprint 都能开练习。现在空闲不长，你会从哪张图开一局？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "ACEVO_NURB",
+            "ACEVO_ROSTER",
+            "ACEVO_SINGLE"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "GP，想重温自己记得的全长布局",
+              "signal": "role_player"
+            },
+            {
+              "id": "B",
+              "label": "Sprint，想在短布局里完整跑几个来回",
+              "signal": "pace_flexible"
+            }
+          ],
+          "design_purpose": "在本体已经可选的长短布局之间取舍。",
+          "interpretation_boundary": "使用已上线的闭合场地赛道，Sprint 不指 0.10 公路活动。"
+        }
+      ]
+    },
+    {
+      "id": "ACEVOPC05",
+      "number": 5,
+      "scene": "赛道上的界面看什么",
+      "variants": [
+        {
+          "id": "ACEVOPC05.V1",
+          "scene": "纽北发车前的小地图",
+          "text": "第一次点开纽北标准赛道。维修区屏幕有赛道图，你会先看它，还是直接开始练习？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "ACEVO_MAP",
+            "ACEVO_NURB",
+            "ACEVO_SINGLE"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "先看图，想把一圈大致的走向认出来",
+              "signal": "navigation_information_review"
+            },
+            {
+              "id": "B",
+              "label": "先进练习，想边玩边认识这圈",
+              "signal": "available_operation_trial"
+            }
+          ],
+          "design_purpose": "用赛道图和本地游戏的画面辅助决定从哪里了解当局。",
+          "interpretation_boundary": "本地游戏场地的赛道图，仅比较查看时机。"
+        },
+        {
+          "id": "ACEVOPC05.ALT1",
+          "scene": "赛中画面实时预览",
+          "text": "0.9 的画面设置能边改边看。车内画面看着太暗，你想先改曝光还是先换后处理预设？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "ACEVO_SETTINGS"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "先试预设，想看整幅画面的色调",
+              "signal": "creative_option_review"
+            },
+            {
+              "id": "B",
+              "label": "先改曝光，想只看亮度变了多少",
+              "signal": "compare_available_setup"
+            }
+          ],
+          "design_purpose": "用赛道图和本地游戏的画面辅助决定从哪里了解当局。",
+          "interpretation_boundary": "只看本地画面，按设备显示和游戏设置可用性判断。"
+        },
+        {
+          "id": "ACEVOPC05.ALT2",
+          "scene": "下局准备试辆新车",
+          "text": "单人辅助菜单有损伤比例。第一次开 SF-25 进练习，你会把比例调低，还是保留平常设置？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "ACEVO_SETTINGS",
+            "ACEVO_BASE04",
+            "ACEVO_SINGLE"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "调低，想给自己多留点试车时间",
+              "signal": "pace_flexible"
+            },
+            {
+              "id": "B",
+              "label": "照旧，想保留平常那套游戏规则",
+              "signal": "route_choice"
+            }
+          ],
+          "design_purpose": "用赛道图和本地游戏的画面辅助决定从哪里了解当局。",
+          "interpretation_boundary": "只改变游戏单人辅助的虚拟损伤，不给参数。"
+        }
+      ]
+    },
+    {
+      "id": "ACEVOPC06",
+      "number": 6,
+      "scene": "设置这局的天气",
+      "variants": [
+        {
+          "id": "ACEVOPC06.V1",
+          "scene": "多宁顿的雨天",
+          "text": "单人天气页能改条件。你已经在多宁顿跑过晴天，下局想保持晴天还是看看雨景？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "ACEVO_WEATHER",
+            "ACEVO_ROSTER",
+            "ACEVO_LEGACY"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "选雨天，想看看同一张图湿了是什么样",
+              "signal": "play_inventor"
+            },
+            {
+              "id": "B",
+              "label": "留晴天，想确认熟悉的画面还有哪些地方没看清",
+              "signal": "practice_seeker"
+            }
+          ],
+          "design_purpose": "用原版的单人赛道和天气体验决定留住还是改变场景。",
+          "interpretation_boundary": "实践仅指 PC 本地单人练习预设，不涉及现实驾驶。"
+        },
+        {
+          "id": "ACEVOPC06.ALT1",
+          "scene": "夜里的法拉利",
+          "text": "刚在蒙扎玩完一局夜场。想继续开 Daytona SP3，你会再开一个夜场还是换到白天？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "ACEVO_BASE04",
+            "ACEVO_NURB",
+            "ACEVO_WEATHER"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "再开夜场，想留住车灯照到赛道时的画面",
+              "signal": "style_director"
+            },
+            {
+              "id": "B",
+              "label": "换白天，想把车里和看台看得更清楚",
+              "signal": "wanderer"
+            }
+          ],
+          "design_purpose": "用原版的单人赛道和天气体验决定留住还是改变场景。",
+          "interpretation_boundary": "只比较本地练习的时段和画面，以当前页面选项为准。"
+        },
+        {
+          "id": "ACEVOPC06.ALT2",
+          "scene": "先换时段还是先换赛道",
+          "text": "刚跑完巴瑟斯特的白天练习。还剩一局，你会留赛道换时段，还是保留白天换富士？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "ACEVO_SINGLE",
+            "ACEVO_WEATHER",
+            "ACEVO_ROSTER"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "换富士，想用新的路线收尾",
+              "signal": "wanderer"
+            },
+            {
+              "id": "B",
+              "label": "留巴瑟斯特，想看同一段风景变成另一种光线",
+              "signal": "style_director"
+            }
+          ],
+          "design_purpose": "用原版的单人赛道和天气体验决定留住还是改变场景。",
+          "interpretation_boundary": "仅用同版本已选的本体练习和时段设置。"
+        }
+      ]
+    },
+    {
+      "id": "ACEVOPC07",
+      "number": 7,
+      "scene": "回放库下一步",
+      "variants": [
+        {
+          "id": "ACEVOPC07.V1",
+          "scene": "蒙扎回放留哪一场",
+          "text": "回放库里有一段蒙扎单圈和一场蒙扎比赛。今晚只回看一段，你点哪个？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "ACEVO_REPLAY",
+            "ACEVO_NURB"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "单圈，想再看那段自己跑顺了的过程",
+              "signal": "practice_seeker"
+            },
+            {
+              "id": "B",
+              "label": "整场，想从头看看几辆车的位置怎么变",
+              "signal": "navigation_information_review"
+            }
+          ],
+          "design_purpose": "从保存、复看和取景选择想留下的部分。",
+          "interpretation_boundary": "两段录像都已实际保存，可以在本地查看。"
+        },
+        {
+          "id": "ACEVOPC07.ALT1",
+          "scene": "一瞬间怎么复看",
+          "text": "富士赛后的录像里，两辆车在同一个画面做了位置交换。你先切慢放还是先换镜头？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "ACEVO_REPLAY",
+            "ACEVO_SINGLE"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "先换机位，想看镜头外的车当时在哪",
+              "signal": "wanderer"
+            },
+            {
+              "id": "B",
+              "label": "先慢放，想看清两辆车谁先过去",
+              "signal": "navigation_information_review"
+            }
+          ],
+          "design_purpose": "从保存、复看和取景选择想留下的部分。",
+          "interpretation_boundary": "录像确实录到该段，回放中可切慢速或现有机位。"
+        },
+        {
+          "id": "ACEVOPC07.ALT2",
+          "scene": "取景时从哪里看",
+          "text": "回放里有一段 Golf 8 R 在 Kyalami 的画面。你会留转播视角，还是用自由镜头选一个角度？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "ACEVO_FREECAM",
+            "ACEVO_REPLAY",
+            "ACEVO_PAINT",
+            "ACEVO_SETTINGS"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "保留转播视角，喜欢像看一场完整赛事的画面",
+              "signal": "style_director"
+            },
+            {
+              "id": "B",
+              "label": "用自由镜头，想让车和赛道标志出现在同一个画面里",
+              "signal": "creative_option_review"
+            }
+          ],
+          "design_purpose": "从保存、复看和取景选择想留下的部分。",
+          "interpretation_boundary": "采用本地实装回放和自由镜头，不需要截图工具。"
+        }
+      ]
+    },
+    {
+      "id": "ACEVOPC08",
+      "number": 8,
+      "scene": "车库外观先看哪里",
+      "variants": [
+        {
+          "id": "ACEVOPC08.V1",
+          "scene": "高尔夫特殊涂装",
+          "text": "Golf 8 R 现在有特殊涂装。准备跑 Kyalami，你想换这款还是用原来的车色？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "ACEVO_CURRENT",
+            "ACEVO_PAINT",
+            "ACEVO_OPEN"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "留原来的色，想继续用自己认得的那台车",
+              "signal": "cozy_resident"
+            },
+            {
+              "id": "B",
+              "label": "换特殊涂装，想在回放里一眼就认出这台",
+              "signal": "creative_option_review"
+            }
+          ],
+          "design_purpose": "从 EVO 的本体外观菜单选择车牌、涂装或展示。",
+          "interpretation_boundary": "0.9.1 的内置特殊涂装已发布，不要求下载玩家外观。"
+        },
+        {
+          "id": "ACEVOPC08.ALT1",
+          "scene": "先看车牌还是先开车",
+          "text": "RX-7 在喷漆间能选车牌。上赛道前，你会先改一块自己的牌，还是现在就开一局？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "ACEVO_CARS09",
+            "ACEVO_PAINT",
+            "ACEVO_OPEN"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "先改车牌，想让录像里的车有个自己的记号",
+              "signal": "creative_option_review"
+            },
+            {
+              "id": "B",
+              "label": "先开一局，刚选的车想马上在游戏里试试",
+              "signal": "available_operation_trial"
+            }
+          ],
+          "design_purpose": "从 EVO 的本体外观菜单选择车牌、涂装或展示。",
+          "interpretation_boundary": "游戏中车牌为虚拟外观，不涉及照片或真实牌照。"
+        },
+        {
+          "id": "ACEVOPC08.ALT2",
+          "scene": "展示厅有场景可换",
+          "text": "AE86 在车库里刚选好。你会换个展示厅场景看看它，还是直接带它去练习？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "ACEVO_PAINT",
+            "ACEVO_MULTI05",
+            "ACEVO_SINGLE"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "进练习，想在赛道画面里看看它",
+              "signal": "available_operation_trial"
+            },
+            {
+              "id": "B",
+              "label": "换场景，想看看同一车色在另一种灯光里什么样",
+              "signal": "creative_option_review"
+            }
+          ],
+          "design_purpose": "从 EVO 的本体外观菜单选择车牌、涂装或展示。",
+          "interpretation_boundary": "使用本地展示场景及本体单机练习，不承诺展厅资源以外功能。"
+        }
+      ]
+    },
+    {
+      "id": "ACEVOPC09",
+      "number": 9,
+      "scene": "记住的是哪一个环节",
+      "variants": [
+        {
+          "id": "ACEVOPC09.V1",
+          "scene": "美国赛道比赛周末",
+          "text": "玩过美国赛道的自建周末后，你最容易想起排位结束的成绩，还是正赛开始时的车阵？",
+          "question_type": "experience_reflection",
+          "source_ids": [
+            "ACEVO_WEEKEND",
+            "ACEVO_LEGACY",
+            "ACEVO_AI"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "排位成绩，当时终于知道自己能在哪儿发车",
+              "signal": "rank_worker"
+            },
+            {
+              "id": "B",
+              "label": "正赛里的车阵，突然感觉这周末真开始了",
+              "signal": "feedback_engine"
+            }
+          ],
+          "design_purpose": "回顾本体单人比赛周末、发车阵容或练习。",
+          "interpretation_boundary": "玩家确实开过包含排位的完整本地周末。"
+        },
+        {
+          "id": "ACEVOPC09.ALT1",
+          "scene": "组过一次 AI 阵容",
+          "text": "想起你自己挑的电脑阵容。记得最清楚的是排出想要的名单，还是赛中出了没料到的局面？",
+          "question_type": "experience_reflection",
+          "source_ids": [
+            "ACEVO_AI",
+            "ACEVO_SINGLE"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "那个赛中场面，跑之前根本没想到会这样",
+              "signal": "play_inventor"
+            },
+            {
+              "id": "B",
+              "label": "那张名单，几台想看在一起的车总算排好了",
+              "signal": "systems_builder"
+            }
+          ],
+          "design_purpose": "回顾本体单人比赛周末、发车阵容或练习。",
+          "interpretation_boundary": "回顾自己配置过的本地 AI 和实际结果。"
+        },
+        {
+          "id": "ACEVOPC09.ALT2",
+          "scene": "不赶时间的多宁顿",
+          "text": "有次只在多宁顿练习，没开正赛。你后来更惦记跑顺的一圈，还是第一次认出那几个弯？",
+          "question_type": "experience_reflection",
+          "source_ids": [
+            "ACEVO_LEGACY",
+            "ACEVO_SINGLE",
+            "ACEVO_MAP"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "跑顺的一圈，想把它当下次的比较目标",
+              "signal": "practice_seeker"
+            },
+            {
+              "id": "B",
+              "label": "第一次认出弯道，感觉这张图突然熟了",
+              "signal": "wanderer"
+            }
+          ],
+          "design_purpose": "回顾本体单人比赛周末、发车阵容或练习。",
+          "interpretation_boundary": "只回顾个人练习和实际见过的赛道，不要求计时排行。"
+        }
+      ]
+    },
+    {
+      "id": "ACEVOPC10",
+      "number": 10,
+      "scene": "本体车型给你留下什么",
+      "variants": [
+        {
+          "id": "ACEVOPC10.V1",
+          "scene": "原版 MX-5 NA 的座舱",
+          "text": "回想在 EVO 开初代 MX-5。你先想起它的老式座舱，还是在练习里一圈比一圈熟？",
+          "question_type": "experience_reflection",
+          "source_ids": [
+            "ACEVO_LEGACY",
+            "ACEVO_SINGLE"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "一圈圈跑熟，最后觉得自己懂了这台车",
+              "signal": "practice_seeker"
+            },
+            {
+              "id": "B",
+              "label": "老式座舱，进游戏第一眼就被它吸引了",
+              "signal": "style_director"
+            }
+          ],
+          "design_purpose": "回顾车库里真正玩过的车型、比赛中的画面与声音。",
+          "interpretation_boundary": "只回顾游戏里实际开过的初代 MX-5 NA。"
+        },
+        {
+          "id": "ACEVOPC10.ALT1",
+          "scene": "两种位置听 Supra",
+          "text": "你用游戏里的 Supra 跑过也看过回放。哪段声音更容易让你想起这台车？",
+          "question_type": "experience_reflection",
+          "source_ids": [
+            "ACEVO_BASE04",
+            "ACEVO_PAINT",
+            "ACEVO_REPLAY"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "车里听见的声音，能想起自己在驾驶位的感觉",
+              "signal": "feedback_engine"
+            },
+            {
+              "id": "B",
+              "label": "回放里车从镜头前过去那一下，好像又看到它出现",
+              "signal": "style_director"
+            }
+          ],
+          "design_purpose": "回顾车库里真正玩过的车型、比赛中的画面与声音。",
+          "interpretation_boundary": "游戏内音效及录像；两段都是玩家确实听过的版本。"
+        },
+        {
+          "id": "ACEVOPC10.ALT2",
+          "scene": "同一张图换了 R8",
+          "text": "在同一条赛道开过两款 R8。你更在意试出了区别，还是找到了想继续开的一台？",
+          "question_type": "experience_reflection",
+          "source_ids": [
+            "ACEVO_CARS09",
+            "ACEVO_SINGLE",
+            "ACEVO_OPEN"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "找到了那台，下一次想选它好好玩一场",
+              "signal": "practice_seeker"
+            },
+            {
+              "id": "B",
+              "label": "体验不同，想接着找下一对同名不同版本的车",
+              "signal": "play_inventor"
+            }
+          ],
+          "design_purpose": "回顾车库里真正玩过的车型、比赛中的画面与声音。",
+          "interpretation_boundary": "两款已发布的本体车均实际玩过。"
+        }
+      ]
+    },
+    {
+      "id": "ACEVOPC11",
+      "number": 11,
+      "scene": "赛道哪个画面浮出来",
+      "variants": [
+        {
+          "id": "ACEVOPC11.V1",
+          "scene": "纽北入口和赛道轮廓",
+          "text": "回想 0.4 已加入的纽北游客赛道布局。你先记起游戏里的入口，还是跑完后看懂了地图？",
+          "question_type": "experience_reflection",
+          "source_ids": [
+            "ACEVO_NURB",
+            "ACEVO_ROSTER",
+            "ACEVO_MAP"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "入口和道闸，刚进这张图的画面留得最久",
+              "signal": "style_director"
+            },
+            {
+              "id": "B",
+              "label": "那圈的地图，跑完后路线终于能连起来",
+              "signal": "navigation_information_review"
+            }
+          ],
+          "design_purpose": "用玩家记得的地图、赛道和条件区分重视的体验。",
+          "interpretation_boundary": "题中指 Touristenfahrten 的赛道入口，和开放地图无关。"
+        },
+        {
+          "id": "ACEVOPC11.ALT1",
+          "scene": "沃特金斯格伦不同布局",
+          "text": "你换过沃特金斯格伦布局，哪一种感觉更想再来一次？",
+          "question_type": "experience_reflection",
+          "source_ids": [
+            "ACEVO_MULTI05",
+            "ACEVO_SINGLE"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "碰到两种布局共用的地段，感觉一下子认出了老地方",
+              "signal": "role_player"
+            },
+            {
+              "id": "B",
+              "label": "同名赛道里发现一段自己没走过的路",
+              "signal": "wanderer"
+            }
+          ],
+          "design_purpose": "用玩家记得的地图、赛道和条件区分重视的体验。",
+          "interpretation_boundary": "已玩过有共用部分的本体布局，回顾实际经过的赛段。"
+        },
+        {
+          "id": "ACEVOPC11.ALT2",
+          "scene": "雨里的多宁顿记忆",
+          "text": "想起有雨的多宁顿练习。你更容易记住车窗的雨滴，还是赛道上的反光？",
+          "question_type": "experience_reflection",
+          "source_ids": [
+            "ACEVO_ROSTER",
+            "ACEVO_WEATHER",
+            "ACEVO_SETTINGS"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "车窗上的雨，记得坐在车里的那个感觉",
+              "signal": "feedback_engine"
+            },
+            {
+              "id": "B",
+              "label": "赛道上那块反光，换回晴天还想起它",
+              "signal": "style_director"
+            }
+          ],
+          "design_purpose": "用玩家记得的地图、赛道和条件区分重视的体验。",
+          "interpretation_boundary": "仅回顾游戏已有的雨天视觉效果。"
+        }
+      ]
+    },
+    {
+      "id": "ACEVOPC12",
+      "number": 12,
+      "scene": "哪些小功能会让你再打开",
+      "variants": [
+        {
+          "id": "ACEVOPC12.V1",
+          "scene": "回放库的旧录像",
+          "text": "你下次翻回放库，最想找回的一段是第一次跑完的全场，还是自己常重播的一小段？",
+          "question_type": "experience_reflection",
+          "source_ids": [
+            "ACEVO_REPLAY",
+            "ACEVO_FREECAM"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "常重播的一小段，想换个镜头再看看有什么细节",
+              "signal": "navigation_information_review"
+            },
+            {
+              "id": "B",
+              "label": "第一次跑完全场，想记住那次完整跑完的过程",
+              "signal": "story_keeper"
+            }
+          ],
+          "design_purpose": "回顾 0.9.1 实际可用的回放、车库和 PC 体验。",
+          "interpretation_boundary": "录像来自本地回放库，短片段可以在已保存的比赛中定位。"
+        },
+        {
+          "id": "ACEVOPC12.ALT1",
+          "scene": "车库里调过的颜色",
+          "text": "你在 EVO 留过一辆改过外观的车。回忆起来，先想到展示厅里的车色，还是它出现在赛道上的样子？",
+          "question_type": "experience_reflection",
+          "source_ids": [
+            "ACEVO_OPEN",
+            "ACEVO_PAINT",
+            "ACEVO_FREECAM"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "展示厅的车色，记得自己最后选了哪一种",
+              "signal": "creative_option_review"
+            },
+            {
+              "id": "B",
+              "label": "它上赛道的样子，感觉这辆车开始有自己的经历",
+              "signal": "story_keeper"
+            }
+          ],
+          "design_purpose": "回顾 0.9.1 实际可用的回放、车库和 PC 体验。",
+          "interpretation_boundary": "回顾游戏内编辑过的真实外观；不依赖外部涂装。"
+        },
+        {
+          "id": "ACEVOPC12.ALT2",
+          "scene": "第一次用驾驶位转头",
+          "text": "用过 0.9.1 的 TrackIR 之后，哪一点让你更想用它再跑一局？",
+          "question_type": "experience_reflection",
+          "source_ids": [
+            "ACEVO_CURRENT",
+            "ACEVO_STORE"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "习惯了转头就能看向别处，玩起来少一个界面操作",
+              "signal": "practice_seeker"
+            },
+            {
+              "id": "B",
+              "label": "车内四周能多看点，感觉自己就在那辆车里",
+              "signal": "style_director"
+            }
+          ],
+          "design_purpose": "回顾 0.9.1 实际可用的回放、车库和 PC 体验。",
+          "interpretation_boundary": "只回顾兼容外设的亲身体验；无外设的玩家可直接换题。"
+        }
+      ]
+    }
+  ],
+  "version": "0.5.0+27db153c9665"
+}

@@ -3,7 +3,7 @@
 from question_authoring import SIGNALS
 
 
-NEWS = 'https://store.steampowered.com/news/app/1682970/view/'
+NEWS = 'https://steamcommunity.com/games/1682970/announcements/detail/'
 
 
 def evidence(key, title, url, kind, supports, limit):
@@ -17,24 +17,24 @@ SOURCES = [
              ['自由飞行、计时与多人', '模拟机型预设', '环境和赛道编辑器', '内置回放'],
              '只讨论软件的虚拟机型与内容，不涉及实体无人机、实际设置和飞行方法。'),
     evidence('WORLD', 'Uncrashed Team · Physics 3.0 更新',
-             NEWS + '1847286114029592', 'official_patch',
+             NEWS + '701029860219292393', 'official_patch',
              ['Office 和本体 Tiny Whoop', 'The Factory、City Park 和 Desert 的 Whoop 赛道', '新镜头预设',
               '赛后可用多人自由飞行', '可选的游戏画面效果'],
              '版本相关功能按玩家菜单已出现为准。没有调参或真实飞行技巧。'),
     evidence('RACE', 'Uncrashed Team · Update 2.61',
-             NEWS + '1827626365759177', 'official_patch',
+             NEWS + '540007148061458500', 'official_patch',
              ['无限竞速显示最佳圈、上一圈', '游戏影子和开始门'],
              '只看玩家已有的玩家界面和跑圈记录，不描述如何驾驶或跨现实场地。'),
     evidence('BROWSER', 'Uncrashed Team · Update 2.7',
-             NEWS + '1836506165568312', 'official_patch',
+             NEWS + '695390848783746103', 'official_patch',
              ['竞速列表按难度和奖牌排序', '可移动 OSD 项', '地图规模信息和贴纸显示'],
              '只用软件界面可见的项目。不预设某线上赛道或成绩今天始终可用。'),
     evidence('DRIFT', 'Uncrashed Team · Update 2.6',
-             NEWS + '1825093633183043', 'official_patch',
+             NEWS + '508477514824289330', 'official_patch',
              ['本体 Drift Track 地图及内置比赛', '竞速门可随回放记录', '回放内开始录制视频', '观战提示可显示或隐藏'],
              '仅把内置城市模型、赛道和车辆当背景，不涉及实际车辆追踪或操控。'),
     evidence('REPLAY', 'Uncrashed Team · Update 2.5',
-             NEWS + '1815034433042104', 'official_patch',
+             NEWS + '686362177252099523', 'official_patch',
              ['完整录制与即时回放', '回放变速', '地图灯光、贴纸和新物件', '编辑器可切换面板显示'],
              '按玩家曾用的本体版本与回放按钮，题面不用固定时长和速度。'),
     evidence('EDITOR', 'Uncrashed · 环境及赛道编辑器官方展示',

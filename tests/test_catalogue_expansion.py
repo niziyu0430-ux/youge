@@ -150,6 +150,16 @@ for(const query of ['使命召唤：现代战争（2019）','現代戰爭2019','
 for(const query of ['战舰世界','戰艦世界','WOWS','战舰世界 Steam 国际服']){
  assert(searchGames(index,query)[0]?.id==='steam-552990',query+' must find the Steam international edition');
 }
+for(const [query,id,other] of [
+ ['Shenmue I & II','steam-758330','steam-878670'],
+ ['Shenmue I+II','steam-758330','steam-878670'],
+ ['莎木1+2','steam-758330','steam-878670'],
+ ['Shenmue III','steam-878670','steam-758330'],
+ ['莎木三','steam-878670','steam-758330'],
+]){
+ const results=searchGames(index,query);
+ assert(results[0]?.id===id && !results.some(game=>game.id===other),query+' must resolve the exact Shenmue release');
+}
 console.log(JSON.stringify({games:lib.games.length,queries:9,status:'passed'}));
 '''
         library=v04.catalog()

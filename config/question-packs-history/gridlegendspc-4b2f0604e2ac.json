@@ -1,0 +1,1030 @@
+{
+  "id": "gridlegendspc",
+  "title": "超级房车赛 传奇",
+  "game_ids": [
+    "steam-1307710"
+  ],
+  "scope": "2022 Windows 原版单人《驶向荣耀》、职业生涯、离线 Race Creator 及免费更新拍照方式。",
+  "author_review": "edition_verified_official_mechanics_checked_and_copy_reviewed",
+  "player_trial": "not_performed",
+  "status": "released_exploratory",
+  "editorial_notes": [
+    "标准版与免费更新可用，题目限已能启动的本体，排除所有额外剧情、付费车辆和线上功能。",
+    "题库沿用现有中文展示名，Steam 正式商品名称为 GRID Legends。",
+    "12 道专属加 4 道跨游戏题，最多补问 2 道，每道专属题可换两次。"
+  ],
+  "modes": [
+    {
+      "id": "default",
+      "label": "超级房车赛 传奇 · PC 本体单人",
+      "initial_variants": {}
+    }
+  ],
+  "slots": [
+    {
+      "id": "GRIDLPC01",
+      "number": 1,
+      "scene": "驶向荣耀先继续哪一章",
+      "variants": [
+        {
+          "id": "GRIDLPC01.V1",
+          "scene": "Prove Yourself 刚刚第九",
+          "text": "故事里 Prove Yourself 要前八。你刚拿第九，会立刻重试，还是先回章节页看看目标？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "GRIDL_CHAPTER",
+            "GRIDL_SCENES",
+            "GRIDL_STORY"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "重试，和过关只差一个名次",
+              "signal": "practice_seeker"
+            },
+            {
+              "id": "B",
+              "label": "先看目标，想确认这一章具体要什么",
+              "signal": "objective_requirement_review"
+            }
+          ],
+          "design_purpose": "利用真实章节目标和故事入口作选择。",
+          "interpretation_boundary": "题设为本体第 2 章，达标前可重新进入。"
+        },
+        {
+          "id": "GRIDLPC01.ALT1",
+          "scene": "New Beginnings 结束后",
+          "text": "22 号加入 Seneca，New Beginnings 的三圈刚完成。你想接着看下一章，还是停下记一记这一场？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "GRIDL_STORY",
+            "GRIDL_CHAPTER",
+            "GRIDL_SCENES"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "先停下，想把入队的第一场留一个印象",
+              "signal": "pace_flexible"
+            },
+            {
+              "id": "B",
+              "label": "直接下一章，想看这支队接下来会遇到什么",
+              "signal": "story_keeper"
+            }
+          ],
+          "design_purpose": "利用真实章节目标和故事入口作选择。",
+          "interpretation_boundary": "本体第 3 章已达成三圈；不假定能选择剧情分支。"
+        },
+        {
+          "id": "GRIDLPC01.ALT2",
+          "scene": "Hi-Voltage 和职业首页",
+          "text": "今晚还够打一场。你会去 Hi-Voltage 争前五，还是先回自己开的职业档？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "GRIDL_CHAPTER",
+            "GRIDL_CAREER",
+            "GRIDL_STORY"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "进 Hi-Voltage，想先把 Seneca 的剧情接上",
+              "signal": "story_keeper"
+            },
+            {
+              "id": "B",
+              "label": "回职业档，想把自己那支队接着做下去",
+              "signal": "growth_keeper"
+            }
+          ],
+          "design_purpose": "利用真实章节目标和故事入口作选择。",
+          "interpretation_boundary": "故事和生涯为独立入口，两个都已可进入。"
+        }
+      ]
+    },
+    {
+      "id": "GRIDLPC02",
+      "number": 2,
+      "scene": "创建器里想排什么比赛",
+      "variants": [
+        {
+          "id": "GRIDLPC02.V1",
+          "scene": "紧凑车能和卡车一起跑",
+          "text": "赛事创建器能把卡车和紧凑车放在一场。你会搭个混合组，还是让熟悉车型同组比？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "GRIDL_BASE",
+            "GRIDL_CREATOR",
+            "GRIDL_PCOPT"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "同组开赛，想比较同一类车的名次",
+              "signal": "rank_worker"
+            },
+            {
+              "id": "B",
+              "label": "开混合组，想看看两类车同时出现是什么样",
+              "signal": "play_inventor"
+            }
+          ],
+          "design_purpose": "只选择游戏内混赛和自定义规则。",
+          "interpretation_boundary": "只用本体创建器已可配的车组。"
+        },
+        {
+          "id": "GRIDLPC02.ALT1",
+          "scene": "随机生成还是自己排伦敦",
+          "text": "只想开一场单人赛。你会点随机生成，还是自己用伦敦和熟悉的车组搭一局？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "GRIDL_BASE",
+            "GRIDL_TRACKS",
+            "GRIDL_PCOPT"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "随机，想试试游戏会给我什么组合",
+              "signal": "play_inventor"
+            },
+            {
+              "id": "B",
+              "label": "自己搭，想把熟悉的画面和车组留住",
+              "signal": "systems_builder"
+            }
+          ],
+          "design_purpose": "只选择游戏内混赛和自定义规则。",
+          "interpretation_boundary": "选择离线的赛事创建器页面。"
+        },
+        {
+          "id": "GRIDLPC02.ALT2",
+          "scene": "这一场选淘汰还是普通赛",
+          "text": "自建比赛菜单里，你想点会逐个减员的淘汰赛，还是保留全阵容跑的普通赛？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "GRIDL_CREATOR",
+            "GRIDL_BASE",
+            "GRIDL_PCOPT"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "普通赛，想让这些车一起跑到结束",
+              "signal": "route_choice"
+            },
+            {
+              "id": "B",
+              "label": "淘汰赛，想看每次倒计时后还有谁在",
+              "signal": "feedback_engine"
+            }
+          ],
+          "design_purpose": "只选择游戏内混赛和自定义规则。",
+          "interpretation_boundary": "本体可选赛制，淘汰仅指游戏排名。"
+        }
+      ]
+    },
+    {
+      "id": "GRIDLPC03",
+      "number": 3,
+      "scene": "城市场地想带哪种条件",
+      "variants": [
+        {
+          "id": "GRIDLPC03.V1",
+          "scene": "伦敦同路线换个时段",
+          "text": "在伦敦的虚拟路线跑过白天。下一局会留白天比成绩，还是改夜间看看？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "GRIDL_BASE",
+            "GRIDL_CREATOR",
+            "GRIDL_TRACKS"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "留白天，想把两局放到同一条件下比较",
+              "signal": "compare_available_setup"
+            },
+            {
+              "id": "B",
+              "label": "改夜间，想看这一圈的街景亮起来",
+              "signal": "style_director"
+            }
+          ],
+          "design_purpose": "本体地点、时段和能选的赛段布局。",
+          "interpretation_boundary": "只用本地赛道时段控制。"
+        },
+        {
+          "id": "GRIDLPC03.ALT1",
+          "scene": "横滨港有两个项目",
+          "text": "横滨港能开普通比赛，也能选漂移项目。今晚你要看名次，还是看游戏的漂移得分？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "GRIDL_STORY",
+            "GRIDL_TRACKS",
+            "GRIDL_CREATOR"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "看得分，想知道这次一组动作能记多少分",
+              "signal": "score_goal_attempt"
+            },
+            {
+              "id": "B",
+              "label": "看名次，今天想和其他车一起跑",
+              "signal": "rank_worker"
+            }
+          ],
+          "design_purpose": "本体地点、时段和能选的赛段布局。",
+          "interpretation_boundary": "只选择本体模式和得分指标，不写动作。"
+        },
+        {
+          "id": "GRIDLPC03.ALT2",
+          "scene": "同一组合换地图",
+          "text": "常用车组先别变。接下来会选布兰兹哈奇，还是去游戏里的迪拜城市赛道？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "GRIDL_BASE",
+            "GRIDL_TRACKS",
+            "GRIDL_CREATOR"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "布兰兹哈奇，想接着试熟悉线路",
+              "signal": "practice_seeker"
+            },
+            {
+              "id": "B",
+              "label": "迪拜，想把同一辆车带去不同的城市景观",
+              "signal": "wanderer"
+            }
+          ],
+          "design_purpose": "本体地点、时段和能选的赛段布局。",
+          "interpretation_boundary": "两处均为本体已可选线路。"
+        }
+      ]
+    },
+    {
+      "id": "GRIDLPC04",
+      "number": 4,
+      "scene": "职业要先推进哪一条",
+      "variants": [
+        {
+          "id": "GRIDLPC04.V1",
+          "scene": "新秀页里还有两个项目",
+          "text": "职业的新秀页已经开了房车和赛事挑战。你会接着打一项房车，还是去看挑战页？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "GRIDL_CAREER",
+            "GRIDL_TEAM",
+            "GRIDL_BASE"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "去挑战页，想挑一个和刚才不一样的目标",
+              "signal": "objective_requirement_review"
+            },
+            {
+              "id": "B",
+              "label": "接着打房车，想先把这一类走完",
+              "signal": "growth_keeper"
+            }
+          ],
+          "design_purpose": "围绕真正的车队发展与项目分配选一步。",
+          "interpretation_boundary": "按当前已解锁的 Rookie 项目。"
+        },
+        {
+          "id": "GRIDLPC04.ALT1",
+          "scene": "赞助进度和机械师页",
+          "text": "一场职业赛结束。你想先看赞助目标有没有推进，还是打开机械师开发页？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "GRIDL_CAREER",
+            "GRIDL_TEAM"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "看赞助进度，想确认今天这场计在哪一项",
+              "signal": "quest_progress_review"
+            },
+            {
+              "id": "B",
+              "label": "开机械师页，想知道现在有哪些车队项目能做",
+              "signal": "management_status_review"
+            }
+          ],
+          "design_purpose": "围绕真正的车队发展与项目分配选一步。",
+          "interpretation_boundary": "只查看虚拟车队界面和当前目标。"
+        },
+        {
+          "id": "GRIDLPC04.ALT2",
+          "scene": "第一次看见 Gauntlet",
+          "text": "生涯的 Gauntlet 刚能进。你会现在开一场，还是先补完职业页还想跑的项目？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "GRIDL_CAREER",
+            "GRIDL_BASE"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "先补旧项目，想按自己选的顺序收尾",
+              "signal": "growth_keeper"
+            },
+            {
+              "id": "B",
+              "label": "现在开，想尽快看看最后一档是什么样",
+              "signal": "play_inventor"
+            }
+          ],
+          "design_purpose": "围绕真正的车队发展与项目分配选一步。",
+          "interpretation_boundary": "终局挑战和旧赛事均为当前存档可选。"
+        }
+      ]
+    },
+    {
+      "id": "GRIDLPC05",
+      "number": 5,
+      "scene": "自己的车队会怎么安排",
+      "variants": [
+        {
+          "id": "GRIDLPC05.V1",
+          "scene": "要不要把常用车换掉",
+          "text": "车库已经能选 911 GT3 RS。下一场是你熟悉的自建赛，你会带新车还是用上场那台？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "GRIDL_CARS",
+            "GRIDL_BASE",
+            "GRIDL_PCOPT"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "带 911 GT3 RS，想用熟图试不同的车",
+              "signal": "compare_available_setup"
+            },
+            {
+              "id": "B",
+              "label": "留原车，想看上局的成绩有没有进步",
+              "signal": "practice_seeker"
+            }
+          ],
+          "design_purpose": "从本体研发、车辆使用和队伍外观取舍。",
+          "interpretation_boundary": "本体 Garage 已允许选择，两车同场设置均可用。"
+        },
+        {
+          "id": "GRIDLPC05.ALT1",
+          "scene": "开发页先看车组还是队友",
+          "text": "车队有可用的游戏资源。你会先翻机械师的选项，还是看比赛搭档的开发页？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "GRIDL_CAREER",
+            "GRIDL_TEAM"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "看搭档，想让这个跟我跑了几场的人继续成长",
+              "signal": "growth_keeper"
+            },
+            {
+              "id": "B",
+              "label": "看机械师的选项，想把队里能做的事排清楚",
+              "signal": "management_status_review"
+            }
+          ],
+          "design_purpose": "从本体研发、车辆使用和队伍外观取舍。",
+          "interpretation_boundary": "两类开发均已可访问，资源仅指游戏内。"
+        },
+        {
+          "id": "GRIDLPC05.ALT2",
+          "scene": "队标和进场横幅",
+          "text": "新车队还用默认外观。你会先换队标，还是挑一张比赛进场时用的横幅？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "GRIDL_BRAND",
+            "GRIDL_BASE"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "先换队标，想从一个能认出来的标志做起",
+              "signal": "style_director"
+            },
+            {
+              "id": "B",
+              "label": "先挑横幅，想看看整支队怎么在画面里出现",
+              "signal": "creative_option_review"
+            }
+          ],
+          "design_purpose": "从本体研发、车辆使用和队伍外观取舍。",
+          "interpretation_boundary": "只用本体已可选装饰。"
+        }
+      ]
+    },
+    {
+      "id": "GRIDLPC06",
+      "number": 6,
+      "scene": "在 PC 上想看哪条信息",
+      "variants": [
+        {
+          "id": "GRIDLPC06.V1",
+          "scene": "职业赛想拉长一档",
+          "text": "常跑的职业赛太快结束。你会调高赛事长度倍率，还是保留短局今天多开一项？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "GRIDL_PCOPT",
+            "GRIDL_CAREER"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "保留短局，想把两种比赛都玩到",
+              "signal": "pace_flexible"
+            },
+            {
+              "id": "B",
+              "label": "调长，想看看几圈连着跑是什么体验",
+              "signal": "available_operation_trial"
+            }
+          ],
+          "design_purpose": "本地显示、赛事长度与回溯设置。",
+          "interpretation_boundary": "本体仅提供游戏内职业长度倍率。"
+        },
+        {
+          "id": "GRIDLPC06.ALT1",
+          "scene": "保留回溯计数吗",
+          "text": "单机的 Flashback 已开启。你希望屏幕上留回溯计数，还是把那一栏收起来？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "GRIDL_PCOPT",
+            "GRIDL_HUD"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "留计数，想知道现在还有几个可用",
+              "signal": "device_status_review"
+            },
+            {
+              "id": "B",
+              "label": "收掉一栏，想让赛道画面清爽点",
+              "signal": "style_director"
+            }
+          ],
+          "design_purpose": "本地显示、赛事长度与回溯设置。",
+          "interpretation_boundary": "依当前模式出现的游戏回溯界面，仅切显示。"
+        },
+        {
+          "id": "GRIDLPC06.ALT2",
+          "scene": "计时和名次哪个留屏",
+          "text": "这场自建赛想少看一项。你会优先留计时栏，还是保留名次？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "GRIDL_PCOPT",
+            "GRIDL_HUD"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "留名次，想知道车群里谁在前面",
+              "signal": "navigation_information_review"
+            },
+            {
+              "id": "B",
+              "label": "留计时，想跟自己上一个赛段比较",
+              "signal": "score_goal_attempt"
+            }
+          ],
+          "design_purpose": "本地显示、赛事长度与回溯设置。",
+          "interpretation_boundary": "本体 OSD 支持分项显示开关。"
+        }
+      ]
+    },
+    {
+      "id": "GRIDLPC07",
+      "number": 7,
+      "scene": "拍照时怎么构图",
+      "variants": [
+        {
+          "id": "GRIDLPC07.V1",
+          "scene": "伦敦夜景的镜头",
+          "text": "自建赛的伦敦夜景已经停在拍照模式。你想靠近赛车拍，还是留出更多街景？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "GRIDL_PHOTO",
+            "GRIDL_PHOTOPC",
+            "GRIDL_BASE"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "靠近，想把刚做的车色拍清楚",
+              "signal": "creative_option_review"
+            },
+            {
+              "id": "B",
+              "label": "退一点，让人还能认出这是伦敦场",
+              "signal": "style_director"
+            }
+          ],
+          "design_purpose": "采用真正免费更新，不混同其他 GRID 作品的相机。",
+          "interpretation_boundary": "已进入本地免费拍照模式。"
+        },
+        {
+          "id": "GRIDLPC07.ALT1",
+          "scene": "在横滨先动亮度还是景深",
+          "text": "横滨港那张画面有点暗，背景也很抢眼。你会先看曝光选项，还是先浏览景深效果？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "GRIDL_PHOTO",
+            "GRIDL_PHOTOPC",
+            "GRIDL_TRACKS"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "先看景深，想让车或港口更显眼一点",
+              "signal": "creative_workflow_plan"
+            },
+            {
+              "id": "B",
+              "label": "先看曝光，想让暗处的车身也能看清",
+              "signal": "creative_option_review"
+            }
+          ],
+          "design_purpose": "采用真正免费更新，不混同其他 GRID 作品的相机。",
+          "interpretation_boundary": "只使用游戏内镜头，不与现实拍摄参数混用。"
+        },
+        {
+          "id": "GRIDLPC07.ALT2",
+          "scene": "预览够满意可回比赛",
+          "text": "赛车照片已经能看清想要的画面。你会先回比赛，还是再换一个机位试一张？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "GRIDL_PHOTO",
+            "GRIDL_PHOTOPC"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "回比赛，想顺着刚才那一局接着玩",
+              "signal": "stated_objective_progress"
+            },
+            {
+              "id": "B",
+              "label": "再换一个，想对比两种取景各留下些什么",
+              "signal": "creative_edit_trial"
+            }
+          ],
+          "design_purpose": "采用真正免费更新，不混同其他 GRID 作品的相机。",
+          "interpretation_boundary": "本体暂停后的本地拍照，退出可继续当前比赛。"
+        }
+      ]
+    },
+    {
+      "id": "GRIDLPC08",
+      "number": 8,
+      "scene": "本地这一场怎么玩得不同",
+      "variants": [
+        {
+          "id": "GRIDLPC08.V1",
+          "scene": "自定义电动车赛的加速门",
+          "text": "本体创建的电动车赛能放加速门。你想加进去试一场，还是先玩没有门的版本？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "GRIDL_CREATOR",
+            "GRIDL_BASE"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "先不加，想看同类车按原规则跑一场",
+              "signal": "compare_available_setup"
+            },
+            {
+              "id": "B",
+              "label": "打开，想看看多了这条规则比赛会怎样",
+              "signal": "play_inventor"
+            }
+          ],
+          "design_purpose": "用具体本体虚拟赛制、天气和回溯取舍。",
+          "interpretation_boundary": "只用提供加速门的游戏项目。"
+        },
+        {
+          "id": "GRIDLPC08.ALT1",
+          "scene": "赛事允许摆跳台",
+          "text": "创建器里这场比赛可以加跳台。你想保留现在的路线，还是把跳台打开？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "GRIDL_CREATOR",
+            "GRIDL_PCOPT"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "保留，想先在原设定下跑一遍",
+              "signal": "compare_available_setup"
+            },
+            {
+              "id": "B",
+              "label": "打开，想给这场加一点游戏里才有的画面",
+              "signal": "available_operation_trial"
+            }
+          ],
+          "design_purpose": "用具体本体虚拟赛制、天气和回溯取舍。",
+          "interpretation_boundary": "仅限实际支持跳台的本地项目，不教操作。"
+        },
+        {
+          "id": "GRIDLPC08.ALT2",
+          "scene": "刚发生一次游戏回溯机会",
+          "text": "刚错过自己想要的名次，Flashback 还可用。你会回溯一次，还是留下现在的局面继续？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "GRIDL_PCOPT",
+            "GRIDL_HUD"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "留下结果，想看看这场按现在的样子怎么结束",
+              "signal": "feedback_engine"
+            },
+            {
+              "id": "B",
+              "label": "用回溯，想再试一次刚才的游戏片段",
+              "signal": "try_action_variant"
+            }
+          ],
+          "design_purpose": "用具体本体虚拟赛制、天气和回溯取舍。",
+          "interpretation_boundary": "仅指已启用的游戏回溯，无真实事故。"
+        }
+      ]
+    },
+    {
+      "id": "GRIDLPC09",
+      "number": 9,
+      "scene": "回想 Seneca 人和比赛",
+      "variants": [
+        {
+          "id": "GRIDLPC09.V1",
+          "scene": "Rivalry 那场赶在队友前面",
+          "text": "Rivalry 的目标是超过 Yume。回想这场，你先想到她是队友，还是终于在名次上超过她？",
+          "question_type": "experience_reflection",
+          "source_ids": [
+            "GRIDL_CHAPTER",
+            "GRIDL_STORY",
+            "GRIDL_CAST"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "记得她是队友，这条目标一出来就觉得有意思",
+              "signal": "story_keeper"
+            },
+            {
+              "id": "B",
+              "label": "记得超过她的结果，那一局终于达到了目标",
+              "signal": "rank_worker"
+            }
+          ],
+          "design_purpose": "只回顾本体真实剧情、人物和赛事目标。",
+          "interpretation_boundary": "玩家确实玩过本体 Rivalry。"
+        },
+        {
+          "id": "GRIDLPC09.ALT1",
+          "scene": "Back in the Fight 再见 Yume",
+          "text": "Back in the Fight 又和 Yume 同场。最先想起的是两人在赛道上一起出现，还是赛前那段故事？",
+          "question_type": "experience_reflection",
+          "source_ids": [
+            "GRIDL_CHAPTER",
+            "GRIDL_SCENES",
+            "GRIDL_CAST"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "赛前故事，想起这一章之前发生了什么",
+              "signal": "story_keeper"
+            },
+            {
+              "id": "B",
+              "label": "同场画面，看到队友才觉得又回到了那支队",
+              "signal": "social_spark"
+            }
+          ],
+          "design_purpose": "只回顾本体真实剧情、人物和赛事目标。",
+          "interpretation_boundary": "只讨论实际演出的剧情章节。"
+        },
+        {
+          "id": "GRIDLPC09.ALT2",
+          "scene": "纪录片里的 Seneca 与 Ravenwest",
+          "text": "想到《驶向荣耀》，你更容易记住 Seneca 的采访片段，还是赛道上遇到 Ravenwest？",
+          "question_type": "experience_reflection",
+          "source_ids": [
+            "GRIDL_STORY",
+            "GRIDL_SCENES",
+            "GRIDL_CAST"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "采访，喜欢先知道人心里在想什么",
+              "signal": "story_keeper"
+            },
+            {
+              "id": "B",
+              "label": "赛道，想到当时两支队又排在同一场",
+              "signal": "rank_worker"
+            }
+          ],
+          "design_purpose": "只回顾本体真实剧情、人物和赛事目标。",
+          "interpretation_boundary": "两队同为原版故事人物背景。"
+        }
+      ]
+    },
+    {
+      "id": "GRIDLPC10",
+      "number": 10,
+      "scene": "还想回到哪个场景",
+      "variants": [
+        {
+          "id": "GRIDLPC10.V1",
+          "scene": "Strada Alpina 的一镜",
+          "text": "玩过 Strada Alpina。回想起来更想留住赛车和山景的合照，还是记得这局的结果？",
+          "question_type": "experience_reflection",
+          "source_ids": [
+            "GRIDL_TRACKS",
+            "GRIDL_PHOTO",
+            "GRIDL_BASE"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "结果，想用后来那场和这一局比",
+              "signal": "practice_seeker"
+            },
+            {
+              "id": "B",
+              "label": "合照，第一次想停下来看看这个画面",
+              "signal": "style_director"
+            }
+          ],
+          "design_purpose": "本体虚拟景观、赛事照片和地图。",
+          "interpretation_boundary": "回顾当前已经玩过的本地场景。"
+        },
+        {
+          "id": "GRIDLPC10.ALT1",
+          "scene": "横滨港先想到什么",
+          "text": "玩过横滨港的漂移赛，你先想到港口的夜景，还是第一次看到游戏结算的得分？",
+          "question_type": "experience_reflection",
+          "source_ids": [
+            "GRIDL_TRACKS",
+            "GRIDL_CREATOR",
+            "GRIDL_STORY"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "夜景，一下子就能认出是横滨那一张",
+              "signal": "style_director"
+            },
+            {
+              "id": "B",
+              "label": "得分，第一次跑完才知道游戏怎么算的",
+              "signal": "score_goal_attempt"
+            }
+          ],
+          "design_purpose": "本体虚拟景观、赛事照片和地图。",
+          "interpretation_boundary": "只比较曾玩过的本体具体项目。"
+        },
+        {
+          "id": "GRIDLPC10.ALT2",
+          "scene": "混合组的大车和小车",
+          "text": "你开过一局卡车混紧凑车。最记得车混在同一屏幕，还是谁跑到了最前面？",
+          "question_type": "experience_reflection",
+          "source_ids": [
+            "GRIDL_BASE",
+            "GRIDL_CREATOR"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "最后名次，想看看换车组再打会不会不同",
+              "signal": "rank_worker"
+            },
+            {
+              "id": "B",
+              "label": "混在一起，现实里少见这种画面，游戏里很好认",
+              "signal": "play_inventor"
+            }
+          ],
+          "design_purpose": "本体虚拟景观、赛事照片和地图。",
+          "interpretation_boundary": "回顾已经配置并尝试过的本体混合局。"
+        }
+      ]
+    },
+    {
+      "id": "GRIDLPC11",
+      "number": 11,
+      "scene": "职业里记住哪个进度",
+      "variants": [
+        {
+          "id": "GRIDLPC11.V1",
+          "scene": "从新秀打到半职业",
+          "text": "打进半职业后，还会想起你一路用的那台车，还是新阶段菜单里亮起来的赛事？",
+          "question_type": "experience_reflection",
+          "source_ids": [
+            "GRIDL_CAREER",
+            "GRIDL_BASE"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "一路用的车，看见它就记得这个档怎么开的",
+              "signal": "role_player"
+            },
+            {
+              "id": "B",
+              "label": "新亮的赛事，总算看到后面还有什么可玩",
+              "signal": "growth_keeper"
+            }
+          ],
+          "design_purpose": "回顾本体职业阶段、车辆和队伍目标。",
+          "interpretation_boundary": "回顾已经实际推进过的本体生涯。"
+        },
+        {
+          "id": "GRIDLPC11.ALT1",
+          "scene": "职业赞助目标刚完成",
+          "text": "回想把一组赞助目标做完。你更记得界面打勾，还是参与的最后一场比赛？",
+          "question_type": "experience_reflection",
+          "source_ids": [
+            "GRIDL_CAREER",
+            "GRIDL_TEAM"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "最后一场，记得怎么和这支队一起跑到了结束",
+              "signal": "feedback_engine"
+            },
+            {
+              "id": "B",
+              "label": "界面打勾，想起那几项终于全齐",
+              "signal": "quest_progress_review"
+            }
+          ],
+          "design_purpose": "回顾本体职业阶段、车辆和队伍目标。",
+          "interpretation_boundary": "限本地已完成的虚拟赞助目标。"
+        },
+        {
+          "id": "GRIDLPC11.ALT2",
+          "scene": "队标第一次正式出现在画面里",
+          "text": "见过自己改的队标与车队横幅。更有印象的是编辑时的样子，还是比赛开始前它出现的那一刻？",
+          "question_type": "experience_reflection",
+          "source_ids": [
+            "GRIDL_BRAND",
+            "GRIDL_BASE"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "编辑时，记得试过好几款才选到这个",
+              "signal": "creative_option_review"
+            },
+            {
+              "id": "B",
+              "label": "开始前，看到它出现才像真的有支队了",
+              "signal": "feedback_engine"
+            }
+          ],
+          "design_purpose": "回顾本体职业阶段、车辆和队伍目标。",
+          "interpretation_boundary": "仅回顾本地已实际设置和显示的外观。"
+        }
+      ]
+    },
+    {
+      "id": "GRIDLPC12",
+      "number": 12,
+      "scene": "还会怎样打开下一局",
+      "variants": [
+        {
+          "id": "GRIDLPC12.V1",
+          "scene": "赛季里调长过一次",
+          "text": "你试过把职业比赛调长。更愿意留下这套设置，还是回到开一场就很快结束的长度？",
+          "question_type": "experience_reflection",
+          "source_ids": [
+            "GRIDL_PCOPT",
+            "GRIDL_CAREER"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "回短局，想把一晚留给不同项目",
+              "signal": "pace_flexible"
+            },
+            {
+              "id": "B",
+              "label": "留长局，想看每一局位置一路怎么变",
+              "signal": "navigation_information_review"
+            }
+          ],
+          "design_purpose": "从真实玩法中回顾偏好的出场节奏和显示。",
+          "interpretation_boundary": "比较实际用过的本体倍率。"
+        },
+        {
+          "id": "GRIDLPC12.ALT1",
+          "scene": "为了另一局去打开哪个菜单",
+          "text": "你试过故事，也试过赛事创建器。最愿意重开的是 Seneca 的一章，还是自己搭过的比赛？",
+          "question_type": "experience_reflection",
+          "source_ids": [
+            "GRIDL_STORY",
+            "GRIDL_CHAPTER",
+            "GRIDL_BASE"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "Seneca 那章，想回到人和故事都熟的地方",
+              "signal": "story_keeper"
+            },
+            {
+              "id": "B",
+              "label": "自己搭的那场，想知道换一个项目会怎样",
+              "signal": "systems_builder"
+            }
+          ],
+          "design_purpose": "从真实玩法中回顾偏好的出场节奏和显示。",
+          "interpretation_boundary": "玩家实际玩过两种本地内容。"
+        },
+        {
+          "id": "GRIDLPC12.ALT2",
+          "scene": "停过一次单机拍照",
+          "text": "想起自己真的停下来拍过一张图。是因为当时的车刚好合你意，还是因为地图和时间搭得正好？",
+          "question_type": "experience_reflection",
+          "source_ids": [
+            "GRIDL_PHOTO",
+            "GRIDL_PHOTOPC",
+            "GRIDL_TRACKS"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "时间和场地，遇到的光线和平时不一样",
+              "signal": "style_director"
+            },
+            {
+              "id": "B",
+              "label": "那台车，随时都想换个角度看它",
+              "signal": "role_player"
+            }
+          ],
+          "design_purpose": "从真实玩法中回顾偏好的出场节奏和显示。",
+          "interpretation_boundary": "回顾实际在本体用过的免费照片模式。"
+        }
+      ]
+    }
+  ],
+  "version": "0.5.0+4b2f0604e2ac"
+}

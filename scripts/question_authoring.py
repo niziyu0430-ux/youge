@@ -48,6 +48,8 @@ def three_situations(number, scene, purpose, primary, second, third):
 
 def pack(identifier,title,game_ids,scope,questions,notes=()):
     assert len(questions)==12 and [q['number'] for q in questions]==list(range(1,13))
+    if isinstance(notes, str):
+        notes = (notes,) if notes else ()
     slots=[]
     for q in questions:
         slot_id=identifier.upper()+f'{q["number"]:02d}'

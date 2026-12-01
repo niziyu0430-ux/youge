@@ -1,0 +1,1048 @@
+{
+  "id": "iracingpc",
+  "title": "iRacing（模拟赛车）",
+  "game_ids": [
+    "steam-266410"
+  ],
+  "scope": "现行 Windows 正式基础会员内容，启动需联网；题面用 AI 单人、试车、适用 Time Attack、自带涂装和本机回放。",
+  "author_review": "edition_verified_official_mechanics_checked_and_copy_reviewed",
+  "player_trial": "not_performed",
+  "status": "released_exploratory",
+  "editorial_notes": [
+    "Steam 简中可见 311 篇评测，显示英文原名和中文玩法说明。2026 第三季已正式实装启动器简中；局内不假定完整汉化。",
+    "只用标准会员基础内容、2026 第四季公开菜单和本人过去经历。排除付费 Vee 车壳、新版 Laguna Seca、线上约赛时段和 iRacing Arcade。",
+    "12 道专属加 4 道跨游戏题，最多补问 2 道，每道专属题可换两次。"
+  ],
+  "modes": [
+    {
+      "id": "default",
+      "label": "iRacing · PC 基础会员体验",
+      "initial_variants": {}
+    }
+  ],
+  "slots": [
+    {
+      "id": "IRACINGPC01",
+      "number": 1,
+      "scene": "先独自开还是加 AI",
+      "variants": [
+        {
+          "id": "IRACINGPC01.V1",
+          "scene": "筑波 Ray FF1600 的两种打开方式",
+          "text": "筑波 2000 已选 Ray FF1600。你会开 Test Drive 自己看看，还是直接开一局 AI 单场？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "IRACING_CARS",
+            "IRACING_TRACKS",
+            "IRACING_AICONTENT",
+            "IRACING_TEST",
+            "IRACING_AI"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "自己开，今天想随意换换游戏设置",
+              "signal": "pace_flexible"
+            },
+            {
+              "id": "B",
+              "label": "开 AI 单场，想早点看到和同组一起的结算",
+              "signal": "rank_worker"
+            }
+          ],
+          "design_purpose": "选择不同但确认可用的单人入口。",
+          "interpretation_boundary": "仅适用于本人 Windows 客户端已开放的会员基础内容或留存记录。"
+        },
+        {
+          "id": "IRACINGPC01.ALT1",
+          "scene": "Lime Rock 试车和限时挑战",
+          "text": "Lime Rock 的 Vee Classic 已练过，Time Attack 也正好有这个组合。这次继续自己试车，还是留个挑战圈速？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "IRACING_TRACKS",
+            "IRACING_CARS",
+            "IRACING_TEST",
+            "IRACING_ATTACK"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "开挑战，想要一份这次的记录",
+              "signal": "feedback_engine"
+            },
+            {
+              "id": "B",
+              "label": "继续试车，想把自己没看明白的部分再看一次",
+              "signal": "practice_seeker"
+            }
+          ],
+          "design_purpose": "选择不同但确认可用的单人入口。",
+          "interpretation_boundary": "仅适用于本人 Windows 客户端已开放的会员基础内容或留存记录。"
+        },
+        {
+          "id": "IRACINGPC01.ALT2",
+          "scene": "同一台 Mazda 跨两张基础图",
+          "text": "刚用 Mazda MX-5 玩完 Summit Point 的 AI。剩下十几分钟，要用原条件再开一场，还是试车去冈山看看？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "IRACING_TRACKS",
+            "IRACING_CARS",
+            "IRACING_AICONTENT",
+            "IRACING_AI",
+            "IRACING_TEST"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "同条件再来，想看看自己多久能做出相近结果",
+              "signal": "practice_seeker"
+            },
+            {
+              "id": "B",
+              "label": "去冈山，想在不同地方试同一台车",
+              "signal": "play_inventor"
+            }
+          ],
+          "design_purpose": "选择不同但确认可用的单人入口。",
+          "interpretation_boundary": "仅适用于本人 Windows 客户端已开放的会员基础内容或留存记录。"
+        }
+      ]
+    },
+    {
+      "id": "IRACINGPC02",
+      "number": 2,
+      "scene": "把 AI 一场排成什么节奏",
+      "variants": [
+        {
+          "id": "IRACINGPC02.V1",
+          "scene": "筑波练习或直进排位",
+          "text": "筑波 AI 单场时间有限，你会加短练习，还是直接开排位？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "IRACING_TRACKS",
+            "IRACING_AICONTENT",
+            "IRACING_AI"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "直接排位，想更快看到自己的位置",
+              "signal": "rank_worker"
+            },
+            {
+              "id": "B",
+              "label": "加练习，想先看看今天这个版本的筑波",
+              "signal": "play_inventor"
+            }
+          ],
+          "design_purpose": "只通过游戏菜单选择环节、开始时间和终点。",
+          "interpretation_boundary": "仅适用于本人 Windows 客户端已开放的会员基础内容或留存记录。"
+        },
+        {
+          "id": "IRACINGPC02.ALT1",
+          "scene": "Oran Park 计时长短",
+          "text": "Oran Park 的 AI 菜单可按圈数或按时间结束。今晚还要做别的事，你会选哪种？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "IRACING_TRACKS",
+            "IRACING_AICONTENT",
+            "IRACING_AI"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "按时间，有个明确的结束点",
+              "signal": "pace_flexible"
+            },
+            {
+              "id": "B",
+              "label": "按圈数，想知道这一局完成了多少",
+              "signal": "feedback_engine"
+            }
+          ],
+          "design_purpose": "只通过游戏菜单选择环节、开始时间和终点。",
+          "interpretation_boundary": "仅适用于本人 Windows 客户端已开放的会员基础内容或留存记录。"
+        },
+        {
+          "id": "IRACINGPC02.ALT2",
+          "scene": "Summit Point 先跑哪一个环节",
+          "text": "Summit Point 的单人练习结束，界面可进排位，也能直接去正赛。你会留哪个环节？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "IRACING_TRACKS",
+            "IRACING_AICONTENT",
+            "IRACING_AI"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "直接正赛，今天主要想体验一场完整比拼",
+              "signal": "feedback_engine"
+            },
+            {
+              "id": "B",
+              "label": "排位，想先看看今天的对照成绩",
+              "signal": "practice_seeker"
+            }
+          ],
+          "design_purpose": "只通过游戏菜单选择环节、开始时间和终点。",
+          "interpretation_boundary": "仅适用于本人 Windows 客户端已开放的会员基础内容或留存记录。"
+        }
+      ]
+    },
+    {
+      "id": "IRACINGPC03",
+      "number": 3,
+      "scene": "AI 车手名单怎么用",
+      "variants": [
+        {
+          "id": "IRACINGPC03.V1",
+          "scene": "同款 Mazda 的两种名单",
+          "text": "给 Mazda MX-5 开 AI 单场。你会用默认车手名单就开，还是自己编一份几场都能沿用的名单？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "IRACING_CARS",
+            "IRACING_AI",
+            "IRACING_ROSTER"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "用默认，今晚想快一点进入比赛",
+              "signal": "pace_flexible"
+            },
+            {
+              "id": "B",
+              "label": "自己编，想让几场里的名字有点连续性",
+              "signal": "systems_builder"
+            }
+          ],
+          "design_purpose": "用 iRacing 独有的本机 AI 名单作选择。",
+          "interpretation_boundary": "仅适用于本人 Windows 客户端已开放的会员基础内容或留存记录。"
+        },
+        {
+          "id": "IRACINGPC03.ALT1",
+          "scene": "Vee 名单先改名字还是车身",
+          "text": "Vee Classic 的自订名单已建好。你只想先弄一项，会先改 AI 车手的虚拟姓名和号码，还是配他们的涂装？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "IRACING_CARS",
+            "IRACING_AI",
+            "IRACING_ROSTER"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "先改涂装，想一眼认出同场的几台车",
+              "signal": "style_director"
+            },
+            {
+              "id": "B",
+              "label": "先改姓名号码，结果出来以后能认出谁是谁",
+              "signal": "systems_builder"
+            }
+          ],
+          "design_purpose": "用 iRacing 独有的本机 AI 名单作选择。",
+          "interpretation_boundary": "仅适用于本人 Windows 客户端已开放的会员基础内容或留存记录。"
+        },
+        {
+          "id": "IRACINGPC03.ALT2",
+          "scene": "下一站还留着旧名单",
+          "text": "AI 赛季刚比完首站，下一站能沿用这批对手。你想继续用原名单，还是在下一站的设置里换一组？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "IRACING_AI",
+            "IRACING_ROSTER"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "沿用，想看看熟悉的名字后面怎么变化",
+              "signal": "systems_builder"
+            },
+            {
+              "id": "B",
+              "label": "换一组，想让另一场看起来有点不同",
+              "signal": "play_inventor"
+            }
+          ],
+          "design_purpose": "用 iRacing 独有的本机 AI 名单作选择。",
+          "interpretation_boundary": "仅适用于本人 Windows 客户端已开放的会员基础内容或留存记录。"
+        }
+      ]
+    },
+    {
+      "id": "IRACINGPC04",
+      "number": 4,
+      "scene": "一季排好了先接哪件事",
+      "variants": [
+        {
+          "id": "IRACINGPC04.V1",
+          "scene": "Mazda 的冈山和筑波赛序",
+          "text": "你给 MX-5 建了两站 AI 赛季。第一站想放熟悉的冈山，还是开场就放还不太熟的筑波？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "IRACING_TRACKS",
+            "IRACING_CARS",
+            "IRACING_AICONTENT",
+            "IRACING_AI"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "筑波，想一开始就遇到新场景",
+              "signal": "play_inventor"
+            },
+            {
+              "id": "B",
+              "label": "冈山，用熟悉的图定下这一季的节奏",
+              "signal": "systems_builder"
+            }
+          ],
+          "design_purpose": "围绕本体 AI Season 真正提供的单站独立选项。",
+          "interpretation_boundary": "仅适用于本人 Windows 客户端已开放的会员基础内容或留存记录。"
+        },
+        {
+          "id": "IRACINGPC04.ALT1",
+          "scene": "上一站再跑或继续前进",
+          "text": "Summit Point 刚打完，赛季页可重跑上一站。你会再试一下，还是打开赛历去下一站？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "IRACING_TRACKS",
+            "IRACING_AI"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "重跑，想看相同条件下能不能不一样",
+              "signal": "practice_seeker"
+            },
+            {
+              "id": "B",
+              "label": "去下一站，想看一季接下来是什么样",
+              "signal": "feedback_engine"
+            }
+          ],
+          "design_purpose": "围绕本体 AI Season 真正提供的单站独立选项。",
+          "interpretation_boundary": "仅适用于本人 Windows 客户端已开放的会员基础内容或留存记录。"
+        },
+        {
+          "id": "IRACINGPC04.ALT2",
+          "scene": "统一赛程或一站一套",
+          "text": "AI 赛季的每站都能单独设时段。你会把两场都放在白天，还是给 Oran Park 那站换个时段？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "IRACING_TRACKS",
+            "IRACING_AICONTENT",
+            "IRACING_AI"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "换时段，想看这一站有自己的样子",
+              "signal": "style_director"
+            },
+            {
+              "id": "B",
+              "label": "都白天，想看地图不同带来的差别",
+              "signal": "practice_seeker"
+            }
+          ],
+          "design_purpose": "围绕本体 AI Season 真正提供的单站独立选项。",
+          "interpretation_boundary": "仅适用于本人 Windows 客户端已开放的会员基础内容或留存记录。"
+        }
+      ]
+    },
+    {
+      "id": "IRACINGPC05",
+      "number": 5,
+      "scene": "计时页给自己看什么",
+      "variants": [
+        {
+          "id": "IRACINGPC05.V1",
+          "scene": "筑波当轮与历史时间",
+          "text": "筑波试车刚完成几圈。计时页能看这次最好，也能看历史最好。你会先对照哪一个？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "IRACING_TRACKS",
+            "IRACING_TEST",
+            "IRACING_DELTA"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "这次最好，想看今天的几圈变化",
+              "signal": "practice_seeker"
+            },
+            {
+              "id": "B",
+              "label": "历史最好，想知道这次离旧记录多远",
+              "signal": "rank_worker"
+            }
+          ],
+          "design_purpose": "参考车、分段与私人记录均只读游戏界面。",
+          "interpretation_boundary": "仅适用于本人 Windows 客户端已开放的会员基础内容或留存记录。"
+        },
+        {
+          "id": "IRACINGPC05.ALT1",
+          "scene": "参考车显示开关",
+          "text": "你已经在普通屏幕试车里选到自己的参考车。你会给它开提示面板，还是关掉提示先只看车？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "IRACING_TEST",
+            "IRACING_S4"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "关提示，今天喜欢画面干净一点",
+              "signal": "style_director"
+            },
+            {
+              "id": "B",
+              "label": "开提示，想看这个新界面多了哪些信息",
+              "signal": "navigation_information_review"
+            }
+          ],
+          "design_purpose": "参考车、分段与私人记录均只读游戏界面。",
+          "interpretation_boundary": "仅适用于本人 Windows 客户端已开放的会员基础内容或留存记录。"
+        },
+        {
+          "id": "IRACINGPC05.ALT2",
+          "scene": "回放里翻哪份数字",
+          "text": "Summit Point 的回放正开着。你会先看最好单圈，还是翻同一圈每段的时间？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "IRACING_TRACKS",
+            "IRACING_TEST",
+            "IRACING_DELTA",
+            "IRACING_REPLAY"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "看单圈，想先知道这份记录的总数",
+              "signal": "feedback_engine"
+            },
+            {
+              "id": "B",
+              "label": "看分段，想看看变化集中在哪一段",
+              "signal": "practice_seeker"
+            }
+          ],
+          "design_purpose": "参考车、分段与私人记录均只读游戏界面。",
+          "interpretation_boundary": "仅适用于本人 Windows 客户端已开放的会员基础内容或留存记录。"
+        }
+      ]
+    },
+    {
+      "id": "IRACINGPC06",
+      "number": 6,
+      "scene": "不同屏幕配置给谁用",
+      "variants": [
+        {
+          "id": "IRACINGPC06.V1",
+          "scene": "小地图和计时显示",
+          "text": "筑波的参考时间和赛道小地图都开着。屏幕想腾点地方，你会先留地图还是先留计时？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "IRACING_TRACKS",
+            "IRACING_TEST",
+            "IRACING_S3"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "留计时，更想看到自己的记录怎么变",
+              "signal": "practice_seeker"
+            },
+            {
+              "id": "B",
+              "label": "留地图，更想知道画面现在在哪一段",
+              "signal": "navigation_information_review"
+            }
+          ],
+          "design_purpose": "只问已经上线的 HUD 布局与启动器语言。",
+          "interpretation_boundary": "仅适用于本人 Windows 客户端已开放的会员基础内容或留存记录。"
+        },
+        {
+          "id": "IRACINGPC06.ALT1",
+          "scene": "启动器语言选择",
+          "text": "新版启动器可以切简中。你会切过去看看单人菜单，还是留英文沿用熟的叫法？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "IRACING_S3",
+            "IRACING_STORE"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "切简中，想更快找到要用的菜单",
+              "signal": "navigation_information_review"
+            },
+            {
+              "id": "B",
+              "label": "留英文，已经记得几个常用页面叫什么",
+              "signal": "pace_flexible"
+            }
+          ],
+          "design_purpose": "只问已经上线的 HUD 布局与启动器语言。",
+          "interpretation_boundary": "仅适用于本人 Windows 客户端已开放的会员基础内容或留存记录。"
+        },
+        {
+          "id": "IRACINGPC06.ALT2",
+          "scene": "回放只留固定的图层",
+          "text": "回放时有些小组件能固定保留。你这次想只留自己用到的那一项，还是先把屏幕收起来看全景？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "IRACING_REPLAY",
+            "IRACING_S4",
+            "IRACING_CAM"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "收起来，先看画面本身",
+              "signal": "style_director"
+            },
+            {
+              "id": "B",
+              "label": "保留那一项，想一边看一边对照数字",
+              "signal": "navigation_information_review"
+            }
+          ],
+          "design_purpose": "只问已经上线的 HUD 布局与启动器语言。",
+          "interpretation_boundary": "仅适用于本人 Windows 客户端已开放的会员基础内容或留存记录。"
+        }
+      ]
+    },
+    {
+      "id": "IRACINGPC07",
+      "number": 7,
+      "scene": "给这场回放留多少",
+      "variants": [
+        {
+          "id": "IRACINGPC07.V1",
+          "scene": "只留一段或存整场",
+          "text": "筑波这场 MX-5 的 AI 还没退出。你会剪下一段最想再看的，还是存整场？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "IRACING_TRACKS",
+            "IRACING_CARS",
+            "IRACING_REPLAY",
+            "IRACING_AI"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "剪一段，下次直接就能翻到喜欢的地方",
+              "signal": "game_recording"
+            },
+            {
+              "id": "B",
+              "label": "存整场，想留住这一场怎么慢慢变化",
+              "signal": "systems_builder"
+            }
+          ],
+          "design_purpose": "使用本机剪辑和重播界面作选择。",
+          "interpretation_boundary": "仅适用于本人 Windows 客户端已开放的会员基础内容或留存记录。"
+        },
+        {
+          "id": "IRACINGPC07.ALT1",
+          "scene": "Charlotte 回放的两种视角",
+          "text": "Charlotte 椭圆回放已经打开。你会一直跟自己的 Street Stock，还是切到另一台车看看同一圈？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "IRACING_TRACKS",
+            "IRACING_CARS",
+            "IRACING_REPLAY",
+            "IRACING_CAM"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "换台车，想看看这一圈还能怎么被看见",
+              "signal": "play_inventor"
+            },
+            {
+              "id": "B",
+              "label": "跟自己，想找出刚才记得的那一段",
+              "signal": "game_recording"
+            }
+          ],
+          "design_purpose": "使用本机剪辑和重播界面作选择。",
+          "interpretation_boundary": "仅适用于本人 Windows 客户端已开放的会员基础内容或留存记录。"
+        },
+        {
+          "id": "IRACINGPC07.ALT2",
+          "scene": "Lime Rock 拍哪一帧",
+          "text": "Vee Classic 的 Lime Rock 回放停在喜欢的一圈。你会从赛道镜头留张图，还是先换到车上试试画面？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "IRACING_CARS",
+            "IRACING_TRACKS",
+            "IRACING_CAM",
+            "IRACING_REPLAY"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "留赛道镜头，想把周围环境一起留下",
+              "signal": "style_director"
+            },
+            {
+              "id": "B",
+              "label": "换成车上，想用当时看到的角度做记录",
+              "signal": "game_recording"
+            }
+          ],
+          "design_purpose": "使用本机剪辑和重播界面作选择。",
+          "interpretation_boundary": "仅适用于本人 Windows 客户端已开放的会员基础内容或留存记录。"
+        }
+      ]
+    },
+    {
+      "id": "IRACINGPC08",
+      "number": 8,
+      "scene": "自订外观先做哪一步",
+      "variants": [
+        {
+          "id": "IRACINGPC08.V1",
+          "scene": "Ray 的漆面配色取舍",
+          "text": "Ray FF1600 的 Paint Shop 已经开着。你会沿用现成图案只换颜色，还是先找个很不一样的预置？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "IRACING_CARS",
+            "IRACING_PAINT"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "先换预置，今天想看看完全不同的一套",
+              "signal": "creative_edit_trial"
+            },
+            {
+              "id": "B",
+              "label": "只换颜色，想保留熟悉的图案",
+              "signal": "style_director"
+            }
+          ],
+          "design_purpose": "编辑游戏中现成的车手和车辆外观。",
+          "interpretation_boundary": "仅适用于本人 Windows 客户端已开放的会员基础内容或留存记录。"
+        },
+        {
+          "id": "IRACINGPC08.ALT1",
+          "scene": "两台 AI 车的区别",
+          "text": "名单里两台 MX-5 的外观太像。你想先改 AI 车的号码，还是给其中一台换涂装？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "IRACING_ROSTER",
+            "IRACING_CARS"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "改号码，翻成绩单时也能认得出来",
+              "signal": "systems_builder"
+            },
+            {
+              "id": "B",
+              "label": "换涂装，比赛画面里一眼就找得到",
+              "signal": "style_director"
+            }
+          ],
+          "design_purpose": "编辑游戏中现成的车手和车辆外观。",
+          "interpretation_boundary": "仅适用于本人 Windows 客户端已开放的会员基础内容或留存记录。"
+        },
+        {
+          "id": "IRACINGPC08.ALT2",
+          "scene": "整理旧名单还是直接去玩",
+          "text": "给 Vee 的 AI 车手刚配过头盔，已经有点晚了。你会再配好套装，还是先用这份名单去玩一场？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "IRACING_AI",
+            "IRACING_CARS",
+            "IRACING_ROSTER"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "先去玩，想看看现有的车手在场上是什么样",
+              "signal": "pace_flexible"
+            },
+            {
+              "id": "B",
+              "label": "配好套装，想把这套外观完整存下来",
+              "signal": "feedback_engine"
+            }
+          ],
+          "design_purpose": "编辑游戏中现成的车手和车辆外观。",
+          "interpretation_boundary": "仅适用于本人 Windows 客户端已开放的会员基础内容或留存记录。"
+        }
+      ]
+    },
+    {
+      "id": "IRACINGPC09",
+      "number": 9,
+      "scene": "最想记住哪张基础图",
+      "variants": [
+        {
+          "id": "IRACINGPC09.V1",
+          "scene": "筑波和冈山日常",
+          "text": "筑波与冈山都玩过。现在想重回其中一场，你会选记得最清楚的画面，还是记得最清楚的圈速？",
+          "question_type": "experience_reflection",
+          "source_ids": [
+            "IRACING_TRACKS",
+            "IRACING_TEST",
+            "IRACING_DELTA"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "画面那场，光看地点就能想到那天怎么玩",
+              "signal": "style_director"
+            },
+            {
+              "id": "B",
+              "label": "圈速那场，想知道自己现在还能不能做到",
+              "signal": "practice_seeker"
+            }
+          ],
+          "design_purpose": "回顾本人玩过的基础会员组合。",
+          "interpretation_boundary": "仅适用于本人 Windows 客户端已开放的会员基础内容或留存记录。"
+        },
+        {
+          "id": "IRACINGPC09.ALT1",
+          "scene": "Charlotte 和 Lime Rock",
+          "text": "Charlotte 椭圆的 Street Stock、Lime Rock 的 Vee 都试过。哪次更想拿出来先聊？",
+          "question_type": "experience_reflection",
+          "source_ids": [
+            "IRACING_TRACKS",
+            "IRACING_CARS",
+            "IRACING_TEST"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "Lime Rock，记得自己在那张图的变化",
+              "signal": "practice_seeker"
+            },
+            {
+              "id": "B",
+              "label": "Charlotte，那一晚第一次认真玩了椭圆",
+              "signal": "play_inventor"
+            }
+          ],
+          "design_purpose": "回顾本人玩过的基础会员组合。",
+          "interpretation_boundary": "仅适用于本人 Windows 客户端已开放的会员基础内容或留存记录。"
+        },
+        {
+          "id": "IRACINGPC09.ALT2",
+          "scene": "Oran Park 换过两种玩法",
+          "text": "Oran Park 玩过独自试车，也跑过 AI。最想再打开的是自己逛场地的那次，还是和一组对手一起玩的那次？",
+          "question_type": "experience_reflection",
+          "source_ids": [
+            "IRACING_TRACKS",
+            "IRACING_TEST",
+            "IRACING_AI",
+            "IRACING_AICONTENT"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "自己逛那次，想把当时的几个发现再看一遍",
+              "signal": "play_inventor"
+            },
+            {
+              "id": "B",
+              "label": "和 AI 那次，记得最后看结果的感觉",
+              "signal": "rank_worker"
+            }
+          ],
+          "design_purpose": "回顾本人玩过的基础会员组合。",
+          "interpretation_boundary": "仅适用于本人 Windows 客户端已开放的会员基础内容或留存记录。"
+        }
+      ]
+    },
+    {
+      "id": "IRACINGPC10",
+      "number": 10,
+      "scene": "AI 赛季里记住了什么",
+      "variants": [
+        {
+          "id": "IRACINGPC10.V1",
+          "scene": "赛季常见脸与场地图",
+          "text": "MX-5 的 AI 赛季已经走过几站。现在最先记得的是重复见到的几位车手，还是每张地图不同的样子？",
+          "question_type": "experience_reflection",
+          "source_ids": [
+            "IRACING_AI",
+            "IRACING_ROSTER",
+            "IRACING_CARS"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "几张地图，换一站就像换了次游戏",
+              "signal": "play_inventor"
+            },
+            {
+              "id": "B",
+              "label": "几位车手，名字反复出现就有印象",
+              "signal": "systems_builder"
+            }
+          ],
+          "design_purpose": "在已完成的虚拟赛历和名单间回顾取舍。",
+          "interpretation_boundary": "仅适用于本人 Windows 客户端已开放的会员基础内容或留存记录。"
+        },
+        {
+          "id": "IRACINGPC10.ALT1",
+          "scene": "重跑上一场的动机",
+          "text": "用 Re-run Last Race 把同一场 AI 跑过两次。最记得你当时想重跑的原因是什么？",
+          "question_type": "experience_reflection",
+          "source_ids": [
+            "IRACING_AI"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "想和第一次对照，看看哪些地方起了变化",
+              "signal": "practice_seeker"
+            },
+            {
+              "id": "B",
+              "label": "舍不得这场这么快结束，还想再玩一次",
+              "signal": "style_director"
+            }
+          ],
+          "design_purpose": "在已完成的虚拟赛历和名单间回顾取舍。",
+          "interpretation_boundary": "仅适用于本人 Windows 客户端已开放的会员基础内容或留存记录。"
+        },
+        {
+          "id": "IRACINGPC10.ALT2",
+          "scene": "一季留下哪份物件",
+          "text": "有一季留下完整赛历，也存过其中一场回放。现在只翻一样，你会打开赛历页，还是那一场回放？",
+          "question_type": "experience_reflection",
+          "source_ids": [
+            "IRACING_AI",
+            "IRACING_REPLAY"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "回放，对那一场的记忆最具体",
+              "signal": "game_recording"
+            },
+            {
+              "id": "B",
+              "label": "赛历，看看那一阵子先后去了哪些地方",
+              "signal": "systems_builder"
+            }
+          ],
+          "design_purpose": "在已完成的虚拟赛历和名单间回顾取舍。",
+          "interpretation_boundary": "仅适用于本人 Windows 客户端已开放的会员基础内容或留存记录。"
+        }
+      ]
+    },
+    {
+      "id": "IRACINGPC11",
+      "number": 11,
+      "scene": "认识自己的是哪份记录",
+      "variants": [
+        {
+          "id": "IRACINGPC11.V1",
+          "scene": "成绩进步与分段有趣",
+          "text": "筑波的最佳圈和分段都查过。哪一种让你后来还会想打开这套计时？",
+          "question_type": "experience_reflection",
+          "source_ids": [
+            "IRACING_TRACKS",
+            "IRACING_TEST",
+            "IRACING_DELTA"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "最快圈能直接对照，容易知道有没有进步",
+              "signal": "practice_seeker"
+            },
+            {
+              "id": "B",
+              "label": "各段各有差别，适合慢慢看哪里变了",
+              "signal": "navigation_information_review"
+            }
+          ],
+          "design_purpose": "回顾现有时间和画面收集经历。",
+          "interpretation_boundary": "仅适用于本人 Windows 客户端已开放的会员基础内容或留存记录。"
+        },
+        {
+          "id": "IRACINGPC11.ALT1",
+          "scene": "回放是自己或另一辆车",
+          "text": "Charlotte 的一份回放里，你换镜头看过自己，也看过另一台车。哪段现在还想看？",
+          "question_type": "experience_reflection",
+          "source_ids": [
+            "IRACING_TRACKS",
+            "IRACING_REPLAY",
+            "IRACING_CAM"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "看另一台，换个角度以后很像一场新比赛",
+              "signal": "play_inventor"
+            },
+            {
+              "id": "B",
+              "label": "看自己的，找到了一段当时没记清的经历",
+              "signal": "game_recording"
+            }
+          ],
+          "design_purpose": "回顾现有时间和画面收集经历。",
+          "interpretation_boundary": "仅适用于本人 Windows 客户端已开放的会员基础内容或留存记录。"
+        },
+        {
+          "id": "IRACINGPC11.ALT2",
+          "scene": "截图与同套涂装的成绩",
+          "text": "给 Ray 的配色存过图，也用它留过一份计时。现在更想翻的是那张图，还是那份成绩？",
+          "question_type": "experience_reflection",
+          "source_ids": [
+            "IRACING_CARS",
+            "IRACING_PAINT",
+            "IRACING_TEST",
+            "IRACING_DELTA"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "翻图，很喜欢那次做成的样子",
+              "signal": "style_director"
+            },
+            {
+              "id": "B",
+              "label": "翻成绩，想到套涂装就会想起那回的结果",
+              "signal": "feedback_engine"
+            }
+          ],
+          "design_purpose": "回顾现有时间和画面收集经历。",
+          "interpretation_boundary": "仅适用于本人 Windows 客户端已开放的会员基础内容或留存记录。"
+        }
+      ]
+    },
+    {
+      "id": "IRACINGPC12",
+      "number": 12,
+      "scene": "下次重新打开的第一件事",
+      "variants": [
+        {
+          "id": "IRACINGPC12.V1",
+          "scene": "回看新小地图最初能做什么",
+          "text": "新版的赛道小地图和参考车显示都试过。再开前，你更想看看自己留的小地图布局，还是找那辆参考车？",
+          "question_type": "experience_reflection",
+          "source_ids": [
+            "IRACING_S3",
+            "IRACING_S4",
+            "IRACING_TEST"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "找参考车，想继续查同一条图上的变化",
+              "signal": "practice_seeker"
+            },
+            {
+              "id": "B",
+              "label": "看小地图摆法，试过几种之后有一个顺眼的",
+              "signal": "style_director"
+            }
+          ],
+          "design_purpose": "只回顾已经亲历的 PC 本体功能及版本变化。",
+          "interpretation_boundary": "仅适用于本人 Windows 客户端已开放的会员基础内容或留存记录。"
+        },
+        {
+          "id": "IRACINGPC12.ALT1",
+          "scene": "想先去涂装室还是名单",
+          "text": "你在 Paint Shop 给自己配过车，也编过一份 AI 车手表。现在最想先回哪个页面？",
+          "question_type": "experience_reflection",
+          "source_ids": [
+            "IRACING_PAINT",
+            "IRACING_ROSTER"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "涂装室，想看看还能配出什么样子",
+              "signal": "creative_edit_trial"
+            },
+            {
+              "id": "B",
+              "label": "车手表，想再用熟悉的那些名字跑一场",
+              "signal": "systems_builder"
+            }
+          ],
+          "design_purpose": "只回顾已经亲历的 PC 本体功能及版本变化。",
+          "interpretation_boundary": "仅适用于本人 Windows 客户端已开放的会员基础内容或留存记录。"
+        },
+        {
+          "id": "IRACINGPC12.ALT2",
+          "scene": "语言换过后最想回的是哪页",
+          "text": "简中和英文启动器都用过。换了语言之后，你更愿意多翻 AI 赛季页，还是本机回放列表？",
+          "question_type": "experience_reflection",
+          "source_ids": [
+            "IRACING_S3",
+            "IRACING_AI",
+            "IRACING_REPLAY"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "回放列表，愿意花时间把以前玩过的翻出来",
+              "signal": "game_recording"
+            },
+            {
+              "id": "B",
+              "label": "赛季页，自己安排下一次比什么更顺手",
+              "signal": "systems_builder"
+            }
+          ],
+          "design_purpose": "只回顾已经亲历的 PC 本体功能及版本变化。",
+          "interpretation_boundary": "仅适用于本人 Windows 客户端已开放的会员基础内容或留存记录。"
+        }
+      ]
+    }
+  ],
+  "version": "0.5.0+2ada6bf036e2"
+}

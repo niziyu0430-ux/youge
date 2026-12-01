@@ -1,0 +1,991 @@
+{
+  "id": "bossgangstercriminalempiresteam",
+  "title": "黑帮霸主：地下帝国",
+  "game_ids": [
+    "steam-2774040"
+  ],
+  "scope": "Windows 原生单人 1.0 版及已公开更新里的虚构城市、报刊、会所陈设、街头工作与视觉界面",
+  "author_review": "edition_verified_official_mechanics_checked_and_copy_reviewed",
+  "player_trial": "not_performed",
+  "status": "released_exploratory",
+  "editorial_notes": [
+    "BEF GAMES／Tripwire Presents，Steam 2025-10-31 抢先体验，2026-10-27 公开 1.0 正式；局部题以对应更新之后实际经历为条件。",
+    "中文沿用 Steam 简中正式名；英文正式名 The Boss Gangster: Criminal Empire；早期页面路径保留 The Boss Gangsters : Nightlife。",
+    "题目仅写截图和官方公告可核的室内陈设、汽车外观、夜城、报刊和合法的小摊/出租车小游戏；避开犯罪、实物武器和现实危险驾驶。"
+  ],
+  "modes": [
+    {
+      "id": "default",
+      "label": "黑帮霸主：地下帝国 · Steam Windows",
+      "initial_variants": {}
+    }
+  ],
+  "slots": [
+    {
+      "id": "BOSSGANGS01",
+      "number": 1,
+      "scene": "报纸先读哪栏",
+      "variants": [
+        {
+          "id": "BOSSGANGS01.V1",
+          "scene": "日报第一眼",
+          "text": "Daily News 一摊开，你先读哪儿？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "BOSSGANG_NEWS"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "看头版讲了什么",
+              "signal": "story_keeper"
+            },
+            {
+              "id": "B",
+              "label": "看看边上今天有什么工作",
+              "signal": "quest_board"
+            }
+          ],
+          "design_purpose": "用同一张虚构日报的不同信息做真实阅读选择",
+          "interpretation_boundary": "只记录玩家在虚构夜城的体验偏好。分数和功能点均为游戏内数据，不推断现实品格。"
+        },
+        {
+          "id": "BOSSGANGS01.ALT1",
+          "scene": "两个工作广告",
+          "text": "报上有出租车和热狗摊两个广告。",
+          "question_type": "situational_action",
+          "source_ids": [
+            "BOSSGANG_NEWS",
+            "BOSSGANG_TAXI",
+            "BOSSGANG_DOG"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "去看看小摊的订单",
+              "signal": "systems_builder"
+            },
+            {
+              "id": "B",
+              "label": "想去看看出租车工作",
+              "signal": "wanderer"
+            }
+          ],
+          "design_purpose": "用同一张虚构日报的不同信息做真实阅读选择",
+          "interpretation_boundary": "只记录玩家在虚构夜城的体验偏好。分数和功能点均为游戏内数据，不推断现实品格。"
+        },
+        {
+          "id": "BOSSGANGS01.ALT2",
+          "scene": "夹页角落",
+          "text": "报页底边还留着一则小广告。",
+          "question_type": "situational_action",
+          "source_ids": [
+            "BOSSGANG_NEWS"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "把小栏也读完再关",
+              "signal": "collector"
+            },
+            {
+              "id": "B",
+              "label": "先记住头版最醒目的消息",
+              "signal": "story_keeper"
+            }
+          ],
+          "design_purpose": "用同一张虚构日报的不同信息做真实阅读选择",
+          "interpretation_boundary": "只记录玩家在虚构夜城的体验偏好。分数和功能点均为游戏内数据，不推断现实品格。"
+        }
+      ]
+    },
+    {
+      "id": "BOSSGANGS02",
+      "number": 2,
+      "scene": "夜城里怎么逛",
+      "variants": [
+        {
+          "id": "BOSSGANGS02.V1",
+          "scene": "Malibu门口",
+          "text": "走过亮蓝字的 Malibu 门口，你会？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "BOSSGANG_STREET",
+            "BOSSGANG_CLUB"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "沿街再认两个地方",
+              "signal": "wanderer"
+            },
+            {
+              "id": "B",
+              "label": "进去看看灯和座位怎么摆",
+              "signal": "style_director"
+            }
+          ],
+          "design_purpose": "在场景氛围、路线、室内与户外之间选眼前行动",
+          "interpretation_boundary": "只记录玩家在虚构夜城的体验偏好。分数和功能点均为游戏内数据，不推断现实品格。"
+        },
+        {
+          "id": "BOSSGANGS02.ALT1",
+          "scene": "棕榈路",
+          "text": "到了有一排棕榈和白灯柱的路边。",
+          "question_type": "situational_action",
+          "source_ids": [
+            "BOSSGANG_COAST",
+            "BOSSGANG_PC"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "留在海边看一会夜景",
+              "signal": "cozy_resident"
+            },
+            {
+              "id": "B",
+              "label": "顺路看看下条街的样子",
+              "signal": "wanderer"
+            }
+          ],
+          "design_purpose": "在场景氛围、路线、室内与户外之间选眼前行动",
+          "interpretation_boundary": "只记录玩家在虚构夜城的体验偏好。分数和功能点均为游戏内数据，不推断现实品格。"
+        },
+        {
+          "id": "BOSSGANGS02.ALT2",
+          "scene": "天气设置",
+          "text": "发现夜城会换季，设置里也能关。",
+          "question_type": "situational_action",
+          "source_ids": [
+            "BOSSGANG_LAUNCH"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "关掉，走街时想看得更稳定",
+              "signal": "pace_flexible"
+            },
+            {
+              "id": "B",
+              "label": "留着变化，看看街景怎么变",
+              "signal": "style_director"
+            }
+          ],
+          "design_purpose": "在场景氛围、路线、室内与户外之间选眼前行动",
+          "interpretation_boundary": "只记录玩家在虚构夜城的体验偏好。分数和功能点均为游戏内数据，不推断现实品格。"
+        }
+      ]
+    },
+    {
+      "id": "BOSSGANGS03",
+      "number": 3,
+      "scene": "会所陈设",
+      "variants": [
+        {
+          "id": "BOSSGANGS03.V1",
+          "scene": "空一块地方",
+          "text": "建筑模式打开，吧台旁还有块空地。",
+          "question_type": "situational_action",
+          "source_ids": [
+            "BOSSGANG_BUILD"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "先试一组和吧台合拍的家具",
+              "signal": "style_director"
+            },
+            {
+              "id": "B",
+              "label": "先保留空位，等布局想清楚",
+              "signal": "creative_edit_trial"
+            }
+          ],
+          "design_purpose": "给不同经营和外观动机可区分的短选择",
+          "interpretation_boundary": "只记录玩家在虚构夜城的体验偏好。分数和功能点均为游戏内数据，不推断现实品格。"
+        },
+        {
+          "id": "BOSSGANGS03.ALT1",
+          "scene": "圆座显眼",
+          "text": "看着 Malibu 的圆座，你想先做什么？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "BOSSGANG_CLUB"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "从紫色灯光认出镇场的那组",
+              "signal": "style_director"
+            },
+            {
+              "id": "B",
+              "label": "看清每组座位在平面上的位置",
+              "signal": "systems_builder"
+            }
+          ],
+          "design_purpose": "给不同经营和外观动机可区分的短选择",
+          "interpretation_boundary": "只记录玩家在虚构夜城的体验偏好。分数和功能点均为游戏内数据，不推断现实品格。"
+        },
+        {
+          "id": "BOSSGANGS03.ALT2",
+          "scene": "看店的人",
+          "text": "店一直要打开菜单看，你会？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "BOSSGANG_SHOP",
+            "BOSSGANG_PC"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "看看可否交给游戏里的经理",
+              "signal": "systems_builder"
+            },
+            {
+              "id": "B",
+              "label": "自己继续管，想熟悉店里各处",
+              "signal": "practice_seeker"
+            }
+          ],
+          "design_purpose": "给不同经营和外观动机可区分的短选择",
+          "interpretation_boundary": "只记录玩家在虚构夜城的体验偏好。分数和功能点均为游戏内数据，不推断现实品格。"
+        }
+      ]
+    },
+    {
+      "id": "BOSSGANGS04",
+      "number": 4,
+      "scene": "虚拟车造型",
+      "variants": [
+        {
+          "id": "BOSSGANGS04.V1",
+          "scene": "红色车停好",
+          "text": "车辆外观页打开是红车，你先选哪儿？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "BOSSGANG_CAR"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "挑一个部位来回预览",
+              "signal": "creative_edit_trial"
+            },
+            {
+              "id": "B",
+              "label": "先看车体整体换了什么样",
+              "signal": "style_director"
+            }
+          ],
+          "design_purpose": "只问可见视觉效果和游戏预览",
+          "interpretation_boundary": "只记录玩家在虚构夜城的体验偏好。分数和功能点均为游戏内数据，不推断现实品格。"
+        },
+        {
+          "id": "BOSSGANGS04.ALT1",
+          "scene": "外观选不下",
+          "text": "两套游戏车外观都好看，你怎么定？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "BOSSGANG_CAR"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "挑更适合自己角色的那套",
+              "signal": "role_player"
+            },
+            {
+              "id": "B",
+              "label": "换几次预览再挑",
+              "signal": "creative_edit_trial"
+            }
+          ],
+          "design_purpose": "只问可见视觉效果和游戏预览",
+          "interpretation_boundary": "只记录玩家在虚构夜城的体验偏好。分数和功能点均为游戏内数据，不推断现实品格。"
+        },
+        {
+          "id": "BOSSGANGS04.ALT2",
+          "scene": "陈列室",
+          "text": "进本作宅邸的车辆陈列室，你先看？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "BOSSGANG_LAUNCH"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "看看车和室内风格搭不搭",
+              "signal": "style_director"
+            },
+            {
+              "id": "B",
+              "label": "最喜欢那台车的造型",
+              "signal": "collector"
+            }
+          ],
+          "design_purpose": "只问可见视觉效果和游戏预览",
+          "interpretation_boundary": "只记录玩家在虚构夜城的体验偏好。分数和功能点均为游戏内数据，不推断现实品格。"
+        }
+      ]
+    },
+    {
+      "id": "BOSSGANGS05",
+      "number": 5,
+      "scene": "小游戏的心思",
+      "variants": [
+        {
+          "id": "BOSSGANGS05.V1",
+          "scene": "摊前下一单",
+          "text": "摊前的人来了，你先看订单还是看人？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "BOSSGANG_DOG"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "先把订单牌上的图标看清",
+              "signal": "puzzle_breaker"
+            },
+            {
+              "id": "B",
+              "label": "先看新客人这次长什么样",
+              "signal": "role_player"
+            }
+          ],
+          "design_purpose": "街头工作只比较虚构任务显示和经营感",
+          "interpretation_boundary": "只记录玩家在虚构夜城的体验偏好。分数和功能点均为游戏内数据，不推断现实品格。"
+        },
+        {
+          "id": "BOSSGANGS05.ALT1",
+          "scene": "出租车给点数",
+          "text": "做过出租车工作，拿到功能库点数后？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "BOSSGANG_TAXI",
+            "BOSSGANG_VAULT",
+            "BOSSGANG_PC"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "接着认一认没去过的街区",
+              "signal": "wanderer"
+            },
+            {
+              "id": "B",
+              "label": "打开功能库看看能点什么",
+              "signal": "build_alchemist"
+            }
+          ],
+          "design_purpose": "街头工作只比较虚构任务显示和经营感",
+          "interpretation_boundary": "只记录玩家在虚构夜城的体验偏好。分数和功能点均为游戏内数据，不推断现实品格。"
+        },
+        {
+          "id": "BOSSGANGS05.ALT2",
+          "scene": "小摊歇一下",
+          "text": "热狗摊这单做完，你还想留在这吗？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "BOSSGANG_DOG",
+            "BOSSGANG_COAST"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "再接一份，熟悉订单图标",
+              "signal": "practice_seeker"
+            },
+            {
+              "id": "B",
+              "label": "先收手，去看夜城街景",
+              "signal": "wanderer"
+            }
+          ],
+          "design_purpose": "街头工作只比较虚构任务显示和经营感",
+          "interpretation_boundary": "只记录玩家在虚构夜城的体验偏好。分数和功能点均为游戏内数据，不推断现实品格。"
+        }
+      ]
+    },
+    {
+      "id": "BOSSGANGS06",
+      "number": 6,
+      "scene": "功能库的选择",
+      "variants": [
+        {
+          "id": "BOSSGANGS06.V1",
+          "scene": "紫色分类",
+          "text": "功能库摊开一片紫色图标，你先翻？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "BOSSGANG_VAULT"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "挑一栏自己最想做的先看",
+              "signal": "quest_board"
+            },
+            {
+              "id": "B",
+              "label": "看看各栏的图标各管什么",
+              "signal": "management_status_review"
+            }
+          ],
+          "design_purpose": "在可见树形页中选关注点而不提供流程",
+          "interpretation_boundary": "只记录玩家在虚构夜城的体验偏好。分数和功能点均为游戏内数据，不推断现实品格。"
+        },
+        {
+          "id": "BOSSGANGS06.ALT1",
+          "scene": "节点亮起",
+          "text": "功能库里有个新节点亮起来了。",
+          "question_type": "situational_action",
+          "source_ids": [
+            "BOSSGANG_VAULT"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "顺着这一栏看看后续",
+              "signal": "growth_keeper"
+            },
+            {
+              "id": "B",
+              "label": "去别栏看看还有哪些用途",
+              "signal": "play_inventor"
+            }
+          ],
+          "design_purpose": "在可见树形页中选关注点而不提供流程",
+          "interpretation_boundary": "只记录玩家在虚构夜城的体验偏好。分数和功能点均为游戏内数据，不推断现实品格。"
+        },
+        {
+          "id": "BOSSGANGS06.ALT2",
+          "scene": "留着点",
+          "text": "功能库给了点数，但你还没定想开哪项。",
+          "question_type": "situational_action",
+          "source_ids": [
+            "BOSSGANG_TAXI",
+            "BOSSGANG_VAULT"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "就找一个新功能体验下",
+              "signal": "play_inventor"
+            },
+            {
+              "id": "B",
+              "label": "留到有想法再点",
+              "signal": "pace_flexible"
+            }
+          ],
+          "design_purpose": "在可见树形页中选关注点而不提供流程",
+          "interpretation_boundary": "只记录玩家在虚构夜城的体验偏好。分数和功能点均为游戏内数据，不推断现实品格。"
+        }
+      ]
+    },
+    {
+      "id": "BOSSGANGS07",
+      "number": 7,
+      "scene": "室内外和视角",
+      "variants": [
+        {
+          "id": "BOSSGANGS07.V1",
+          "scene": "门口和店里",
+          "text": "看 Malibu 的时候，你先看外面还是里面？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "BOSSGANG_STREET",
+            "BOSSGANG_CLUB"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "先看街上招牌一亮是什么效果",
+              "signal": "style_director"
+            },
+            {
+              "id": "B",
+              "label": "进去看人群和座位",
+              "signal": "role_player"
+            }
+          ],
+          "design_purpose": "用已实现的场景呈现方式选择观察目标",
+          "interpretation_boundary": "只记录玩家在虚构夜城的体验偏好。分数和功能点均为游戏内数据，不推断现实品格。"
+        },
+        {
+          "id": "BOSSGANGS07.ALT1",
+          "scene": "吧台上方",
+          "text": "俯视吧台那一角，画面上有两件事。",
+          "question_type": "situational_action",
+          "source_ids": [
+            "BOSSGANG_BUILD",
+            "BOSSGANG_CLUB"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "看看灯带照出什么颜色",
+              "signal": "style_director"
+            },
+            {
+              "id": "B",
+              "label": "辨一下室内座位和空位",
+              "signal": "systems_builder"
+            }
+          ],
+          "design_purpose": "用已实现的场景呈现方式选择观察目标",
+          "interpretation_boundary": "只记录玩家在虚构夜城的体验偏好。分数和功能点均为游戏内数据，不推断现实品格。"
+        },
+        {
+          "id": "BOSSGANGS07.ALT2",
+          "scene": "手柄菜单",
+          "text": "用手柄打开这作的菜单，你先做什么？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "BOSSGANG_LAUNCH",
+            "BOSSGANG_PC"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "多翻几栏找要看的功能",
+              "signal": "navigation_information_review"
+            },
+            {
+              "id": "B",
+              "label": "确认后回街头继续逛",
+              "signal": "wanderer"
+            }
+          ],
+          "design_purpose": "用已实现的场景呈现方式选择观察目标",
+          "interpretation_boundary": "只记录玩家在虚构夜城的体验偏好。分数和功能点均为游戏内数据，不推断现实品格。"
+        }
+      ]
+    },
+    {
+      "id": "BOSSGANGS08",
+      "number": 8,
+      "scene": "经营一天的尾巴",
+      "variants": [
+        {
+          "id": "BOSSGANGS08.V1",
+          "scene": "超市管理",
+          "text": "超市能交给经理了，你会？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "BOSSGANG_SHOP"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "交给经理，想去做别的日常",
+              "signal": "pace_flexible"
+            },
+            {
+              "id": "B",
+              "label": "先自己看看游戏菜单怎么分栏",
+              "signal": "practice_seeker"
+            }
+          ],
+          "design_purpose": "在容易见到的店面、天气、陈设之间选收尾活动",
+          "interpretation_boundary": "只记录玩家在虚构夜城的体验偏好。分数和功能点均为游戏内数据，不推断现实品格。"
+        },
+        {
+          "id": "BOSSGANGS08.ALT1",
+          "scene": "海边有空",
+          "text": "还没准备收游戏，走到海边灯柱这段。",
+          "question_type": "situational_action",
+          "source_ids": [
+            "BOSSGANG_COAST",
+            "BOSSGANG_PC"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "再看看这片夜色",
+              "signal": "cozy_resident"
+            },
+            {
+              "id": "B",
+              "label": "摊开地图找一个下次想逛的区",
+              "signal": "navigation_information_review"
+            }
+          ],
+          "design_purpose": "在容易见到的店面、天气、陈设之间选收尾活动",
+          "interpretation_boundary": "只记录玩家在虚构夜城的体验偏好。分数和功能点均为游戏内数据，不推断现实品格。"
+        },
+        {
+          "id": "BOSSGANGS08.ALT2",
+          "scene": "夜店打烊般空闲",
+          "text": "吧台旁还有时间收拾，你想？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "BOSSGANG_BUILD"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "换出建筑页再看看整个屋子",
+              "signal": "feedback_engine"
+            },
+            {
+              "id": "B",
+              "label": "把装饰样子再调一调",
+              "signal": "creative_edit_trial"
+            }
+          ],
+          "design_purpose": "在容易见到的店面、天气、陈设之间选收尾活动",
+          "interpretation_boundary": "只记录玩家在虚构夜城的体验偏好。分数和功能点均为游戏内数据，不推断现实品格。"
+        }
+      ]
+    },
+    {
+      "id": "BOSSGANGS09",
+      "number": 9,
+      "scene": "回忆夜城",
+      "variants": [
+        {
+          "id": "BOSSGANGS09.V1",
+          "scene": "蓝字的店",
+          "text": "想起 Malibu 那块蓝招牌，你记得什么？",
+          "question_type": "experience_reflection",
+          "source_ids": [
+            "BOSSGANG_STREET",
+            "BOSSGANG_CLUB"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "街外蓝字和店里紫灯的反差",
+              "signal": "style_director"
+            },
+            {
+              "id": "B",
+              "label": "终于认清入口在哪儿",
+              "signal": "wanderer"
+            }
+          ],
+          "design_purpose": "分别回顾熟图记忆、美术和新地方",
+          "interpretation_boundary": "只记录玩家在虚构夜城的体验偏好。分数和功能点均为游戏内数据，不推断现实品格。"
+        },
+        {
+          "id": "BOSSGANGS09.ALT1",
+          "scene": "一夜两样天",
+          "text": "回想开着动态天气玩，你更记得？",
+          "question_type": "experience_reflection",
+          "source_ids": [
+            "BOSSGANG_LAUNCH"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "在几种天气里都走过同一条路",
+              "signal": "wanderer"
+            },
+            {
+              "id": "B",
+              "label": "街景一变就是另一种颜色",
+              "signal": "style_director"
+            }
+          ],
+          "design_purpose": "分别回顾熟图记忆、美术和新地方",
+          "interpretation_boundary": "只记录玩家在虚构夜城的体验偏好。分数和功能点均为游戏内数据，不推断现实品格。"
+        },
+        {
+          "id": "BOSSGANGS09.ALT2",
+          "scene": "海边一段",
+          "text": "想起那排海边的白灯柱，你先想起？",
+          "question_type": "experience_reflection",
+          "source_ids": [
+            "BOSSGANG_COAST"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "同一色调里的棕榈和车灯",
+              "signal": "style_director"
+            },
+            {
+              "id": "B",
+              "label": "还有哪条街从那边没逛过",
+              "signal": "wanderer"
+            }
+          ],
+          "design_purpose": "分别回顾熟图记忆、美术和新地方",
+          "interpretation_boundary": "只记录玩家在虚构夜城的体验偏好。分数和功能点均为游戏内数据，不推断现实品格。"
+        }
+      ]
+    },
+    {
+      "id": "BOSSGANGS10",
+      "number": 10,
+      "scene": "回忆报纸与工作",
+      "variants": [
+        {
+          "id": "BOSSGANGS10.V1",
+          "scene": "报纸翻着玩",
+          "text": "回想你点开日报的那次，什么有意思？",
+          "question_type": "experience_reflection",
+          "source_ids": [
+            "BOSSGANG_NEWS"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "边栏夹着能试的工作",
+              "signal": "quest_board"
+            },
+            {
+              "id": "B",
+              "label": "新闻让城里像在发生别的事",
+              "signal": "story_keeper"
+            }
+          ],
+          "design_purpose": "从过去读到的事物、角色、 order 中回想",
+          "interpretation_boundary": "只记录玩家在虚构夜城的体验偏好。分数和功能点均为游戏内数据，不推断现实品格。"
+        },
+        {
+          "id": "BOSSGANGS10.ALT1",
+          "scene": "第一单热狗",
+          "text": "想起刚看懂的第一份摊位订单，你记得？",
+          "question_type": "experience_reflection",
+          "source_ids": [
+            "BOSSGANG_DOG"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "订单上的那几个小图",
+              "signal": "puzzle_breaker"
+            },
+            {
+              "id": "B",
+              "label": "站在小摊前的人",
+              "signal": "role_player"
+            }
+          ],
+          "design_purpose": "从过去读到的事物、角色、 order 中回想",
+          "interpretation_boundary": "只记录玩家在虚构夜城的体验偏好。分数和功能点均为游戏内数据，不推断现实品格。"
+        },
+        {
+          "id": "BOSSGANGS10.ALT2",
+          "scene": "出租车做完",
+          "text": "想起你做完那次出租车任务，哪段舒服？",
+          "question_type": "experience_reflection",
+          "source_ids": [
+            "BOSSGANG_TAXI",
+            "BOSSGANG_PC"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "功能库上的点数添了些",
+              "signal": "growth_keeper"
+            },
+            {
+              "id": "B",
+              "label": "它让我认了新街区",
+              "signal": "wanderer"
+            }
+          ],
+          "design_purpose": "从过去读到的事物、角色、 order 中回想",
+          "interpretation_boundary": "只记录玩家在虚构夜城的体验偏好。分数和功能点均为游戏内数据，不推断现实品格。"
+        }
+      ]
+    },
+    {
+      "id": "BOSSGANGS11",
+      "number": 11,
+      "scene": "回忆外观",
+      "variants": [
+        {
+          "id": "BOSSGANGS11.V1",
+          "scene": "红车侧面",
+          "text": "想起车辆页里的红车，你最愿意说起？",
+          "question_type": "experience_reflection",
+          "source_ids": [
+            "BOSSGANG_CAR"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "它经过预览后选定的样子",
+              "signal": "style_director"
+            },
+            {
+              "id": "B",
+              "label": "挑部位时试来试去的过程",
+              "signal": "play_inventor"
+            }
+          ],
+          "design_purpose": "区分视觉定调、亲手调整和空间构成",
+          "interpretation_boundary": "只记录玩家在虚构夜城的体验偏好。分数和功能点均为游戏内数据，不推断现实品格。"
+        },
+        {
+          "id": "BOSSGANGS11.ALT1",
+          "scene": "家具摆好后",
+          "text": "回想自己用建筑模式时，哪刻最满意？",
+          "question_type": "experience_reflection",
+          "source_ids": [
+            "BOSSGANG_BUILD"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "腾出空位以后整个布局顺了",
+              "signal": "systems_builder"
+            },
+            {
+              "id": "B",
+              "label": "家具和吧台看着成了一体",
+              "signal": "style_director"
+            }
+          ],
+          "design_purpose": "区分视觉定调、亲手调整和空间构成",
+          "interpretation_boundary": "只记录玩家在虚构夜城的体验偏好。分数和功能点均为游戏内数据，不推断现实品格。"
+        },
+        {
+          "id": "BOSSGANGS11.ALT2",
+          "scene": "俱乐部看下去",
+          "text": "想起俯视夜店那一屏，你印象深的是？",
+          "question_type": "experience_reflection",
+          "source_ids": [
+            "BOSSGANG_CLUB"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "蓝紫灯和圆座",
+              "signal": "style_director"
+            },
+            {
+              "id": "B",
+              "label": "好几处都想走近看看",
+              "signal": "wanderer"
+            }
+          ],
+          "design_purpose": "区分视觉定调、亲手调整和空间构成",
+          "interpretation_boundary": "只记录玩家在虚构夜城的体验偏好。分数和功能点均为游戏内数据，不推断现实品格。"
+        }
+      ]
+    },
+    {
+      "id": "BOSSGANGS12",
+      "number": 12,
+      "scene": "回忆城市长大",
+      "variants": [
+        {
+          "id": "BOSSGANGS12.V1",
+          "scene": "功能库开过",
+          "text": "回想功能库你点亮的一处，你喜欢什么？",
+          "question_type": "experience_reflection",
+          "source_ids": [
+            "BOSSGANG_VAULT"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "一直想开的那项终于有了",
+              "signal": "growth_keeper"
+            },
+            {
+              "id": "B",
+              "label": "自己从图里找到想开的那项",
+              "signal": "puzzle_breaker"
+            }
+          ],
+          "design_purpose": "选一条实际体验中有成果或偏好的线",
+          "interpretation_boundary": "只记录玩家在虚构夜城的体验偏好。分数和功能点均为游戏内数据，不推断现实品格。"
+        },
+        {
+          "id": "BOSSGANGS12.ALT1",
+          "scene": "店里看了一圈",
+          "text": "回顾经营过的游戏店面，你更在意？",
+          "question_type": "experience_reflection",
+          "source_ids": [
+            "BOSSGANG_SHOP",
+            "BOSSGANG_BUILD"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "它慢慢有了自己想要的风格",
+              "signal": "style_director"
+            },
+            {
+              "id": "B",
+              "label": "它最后按想法顺畅地运行",
+              "signal": "systems_builder"
+            }
+          ],
+          "design_purpose": "选一条实际体验中有成果或偏好的线",
+          "interpretation_boundary": "只记录玩家在虚构夜城的体验偏好。分数和功能点均为游戏内数据，不推断现实品格。"
+        },
+        {
+          "id": "BOSSGANGS12.ALT2",
+          "scene": "带朋友介绍游戏",
+          "text": "想起玩到的夜城，你会先讲什么？",
+          "question_type": "experience_reflection",
+          "source_ids": [
+            "BOSSGANG_PC",
+            "BOSSGANG_NEWS"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "日报像在串起小城故事",
+              "signal": "story_keeper"
+            },
+            {
+              "id": "B",
+              "label": "哪个城区最好认、最好逛",
+              "signal": "wanderer"
+            }
+          ],
+          "design_purpose": "选一条实际体验中有成果或偏好的线",
+          "interpretation_boundary": "只记录玩家在虚构夜城的体验偏好。分数和功能点均为游戏内数据，不推断现实品格。"
+        }
+      ]
+    }
+  ],
+  "version": "0.5.0+9aa3adb01ace"
+}

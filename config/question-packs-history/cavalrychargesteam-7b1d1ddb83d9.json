@@ -1,0 +1,993 @@
+{
+  "id": "cavalrychargesteam",
+  "title": "骑兵冲突·三国争霸",
+  "game_ids": [
+    "steam-3349670"
+  ],
+  "scope": "成都六道无鱼科技 Steam 3349670 正式公开 Windows 本体，按已在 PC 端看到的简中界面作答。跨端共用账号不作为选题所需，题内不要求任何当下在线状态。",
+  "author_review": "edition_verified_official_mechanics_checked_and_copy_reviewed",
+  "player_trial": "not_performed",
+  "status": "released_exploratory",
+  "editorial_notes": [
+    "Cavalry Charge·Three Kingdoms 为同一条目的英文名。Steam 正式 app 于 2024-12-15 UTC 发行，商店受地区显示前一日。商品说明保留早期先行测试文字，开发团队也独立区分 Steam 正式本体与试玩。",
+    "题材集中封地／世界按钮、临川等民情提示、国力子页、英雄和宝物子面板。从未入同服务器、无特定阵营进度或未收齐同名人物时可换。"
+  ],
+  "modes": [
+    {
+      "id": "default",
+      "label": "骑兵冲突·三国争霸 · Steam Windows",
+      "initial_variants": {}
+    }
+  ],
+  "slots": [
+    {
+      "id": "QBCTS01",
+      "number": 1,
+      "scene": "从封地出门",
+      "variants": [
+        {
+          "id": "QBCTS01.V1",
+          "scene": "驿馆和官邸",
+          "text": "回到封地就看见官邸和下面的驿馆。你先点哪儿？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "QBCT_ESTATE"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "官邸，看看当前的等级",
+              "signal": "growth_keeper"
+            },
+            {
+              "id": "B",
+              "label": "驿馆，看看这里还有什么内容",
+              "signal": "wanderer"
+            }
+          ],
+          "design_purpose": "选择跟任务还是先看城内设施",
+          "interpretation_boundary": "仅解释在虚构城图、任务、收藏和角色资料里的个人游玩偏好。题面不涉现实交易、战争方式及当前服务。"
+        },
+        {
+          "id": "QBCTS01.ALT1",
+          "scene": "当天的临川民情",
+          "text": "底下还挂着临川民情，封地事也没办。你先做什么？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "QBCT_ESTATE",
+            "QBCT_WORLD"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "留在封地，先整理手头的物资",
+              "signal": "systems_builder"
+            },
+            {
+              "id": "B",
+              "label": "点任务，先接上临川这一步",
+              "signal": "quest_board"
+            }
+          ],
+          "design_purpose": "选择跟任务还是先看城内设施",
+          "interpretation_boundary": "仅解释在虚构城图、任务、收藏和角色资料里的个人游玩偏好。题面不涉现实交易、战争方式及当前服务。"
+        },
+        {
+          "id": "QBCTS01.ALT2",
+          "scene": "门口资源总览",
+          "text": "刚进封地还有几分钟，你通常先去哪儿？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "QBCT_ESTATE",
+            "QBCT_WORLD"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "看资源总览，弄明白几项余额",
+              "signal": "management_status_review"
+            },
+            {
+              "id": "B",
+              "label": "点世界，回上次看过的城旁",
+              "signal": "wanderer"
+            }
+          ],
+          "design_purpose": "选择跟任务还是先看城内设施",
+          "interpretation_boundary": "仅解释在虚构城图、任务、收藏和角色资料里的个人游玩偏好。题面不涉现实交易、战争方式及当前服务。"
+        }
+      ]
+    },
+    {
+      "id": "QBCTS02",
+      "number": 2,
+      "scene": "任务栏和地图感叹号",
+      "variants": [
+        {
+          "id": "QBCTS02.V1",
+          "scene": "柴桑和临川",
+          "text": "柴桑亮了“新民情”，底栏还指着临川。你先去哪个？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "QBCT_WORLD"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "先办掉临川，照底栏进度走",
+              "signal": "quest_board"
+            },
+            {
+              "id": "B",
+              "label": "先点柴桑，看看刚出来的事",
+              "signal": "wanderer"
+            }
+          ],
+          "design_purpose": "界面多个游玩入口里先追眼前目标或涉猎事件",
+          "interpretation_boundary": "仅解释在虚构城图、任务、收藏和角色资料里的个人游玩偏好。题面不涉现实交易、战争方式及当前服务。"
+        },
+        {
+          "id": "QBCTS02.ALT1",
+          "scene": "庐陵的新民情",
+          "text": "庐陵城上亮了感叹号。你怎么接？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "QBCT_WORLD",
+            "QBCT_ESTATE"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "直接点城上的提示看看",
+              "signal": "wanderer"
+            },
+            {
+              "id": "B",
+              "label": "先开任务列表，对一眼自己在办什么",
+              "signal": "quest_board"
+            }
+          ],
+          "design_purpose": "界面多个游玩入口里先追眼前目标或涉猎事件",
+          "interpretation_boundary": "仅解释在虚构城图、任务、收藏和角色资料里的个人游玩偏好。题面不涉现实交易、战争方式及当前服务。"
+        },
+        {
+          "id": "QBCTS02.ALT2",
+          "scene": "有名的城在湖边",
+          "text": "世界图上江夏和鄱阳之间是大片水面。你怎么逛下去？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "QBCT_WORLD"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "找底栏任务指的城，一步步去办",
+              "signal": "quest_board"
+            },
+            {
+              "id": "B",
+              "label": "沿着水边继续认城和港口",
+              "signal": "wanderer"
+            }
+          ],
+          "design_purpose": "界面多个游玩入口里先追眼前目标或涉猎事件",
+          "interpretation_boundary": "仅解释在虚构城图、任务、收藏和角色资料里的个人游玩偏好。题面不涉现实交易、战争方式及当前服务。"
+        }
+      ]
+    },
+    {
+      "id": "QBCTS03",
+      "number": 3,
+      "scene": "国力页怎么看",
+      "variants": [
+        {
+          "id": "QBCTS03.V1",
+          "scene": "三面旗底下",
+          "text": "国力页上图下表，你先看哪一块？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "QBCT_COUNTRY"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "看上面三个颜色块各在什么位置",
+              "signal": "navigation_information_review"
+            },
+            {
+              "id": "B",
+              "label": "看下面的县城和郡城数，说得更明白",
+              "signal": "management_status_review"
+            }
+          ],
+          "design_purpose": "用全图与分类统计整理信息",
+          "interpretation_boundary": "仅解释在虚构城图、任务、收藏和角色资料里的个人游玩偏好。题面不涉现实交易、战争方式及当前服务。"
+        },
+        {
+          "id": "QBCTS03.ALT1",
+          "scene": "国家页切标签",
+          "text": "国家页现在停在“国力”，手头有一点空档。你会去哪页？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "QBCT_COUNTRY"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "点“任务”，接下来还有事可做吗",
+              "signal": "quest_board"
+            },
+            {
+              "id": "B",
+              "label": "点“官职”，看看自己的位置",
+              "signal": "rank_worker"
+            }
+          ],
+          "design_purpose": "用全图与分类统计整理信息",
+          "interpretation_boundary": "仅解释在虚构城图、任务、收藏和角色资料里的个人游玩偏好。题面不涉现实交易、战争方式及当前服务。"
+        },
+        {
+          "id": "QBCTS03.ALT2",
+          "scene": "国力的样子",
+          "text": "三国的城旗和数量都看过了，你接下来更想做什么？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "QBCT_COUNTRY",
+            "QBCT_WORLD"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "回世界图，把一处熟悉的城对应上",
+              "signal": "wanderer"
+            },
+            {
+              "id": "B",
+              "label": "在表里继续比各类城的数量",
+              "signal": "systems_builder"
+            }
+          ],
+          "design_purpose": "用全图与分类统计整理信息",
+          "interpretation_boundary": "仅解释在虚构城图、任务、收藏和角色资料里的个人游玩偏好。题面不涉现实交易、战争方式及当前服务。"
+        }
+      ]
+    },
+    {
+      "id": "QBCTS04",
+      "number": 4,
+      "scene": "英雄列表怎么翻",
+      "variants": [
+        {
+          "id": "QBCTS04.V1",
+          "scene": "已招募和未招募",
+          "text": "打开英雄页，你会留在哪个栏目？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "QBCT_LIST"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "翻到未招募，认几个没见过的人",
+              "signal": "collector"
+            },
+            {
+              "id": "B",
+              "label": "留在已招募，看看现在队里有谁",
+              "signal": "management_status_review"
+            }
+          ],
+          "design_purpose": "在培养已有人物或了解其他角色之间选",
+          "interpretation_boundary": "仅解释在虚构城图、任务、收藏和角色资料里的个人游玩偏好。题面不涉现实交易、战争方式及当前服务。"
+        },
+        {
+          "id": "QBCTS04.ALT1",
+          "scene": "黄月英和姜维标了新",
+          "text": "英雄列表里几张牌带着“新”。你会怎么翻？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "QBCT_LIST",
+            "QBCT_GUAN"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "挨着点开，看看这些新来的角色",
+              "signal": "collector"
+            },
+            {
+              "id": "B",
+              "label": "先看一直在培养的那个人有没有变化",
+              "signal": "growth_keeper"
+            }
+          ],
+          "design_purpose": "在培养已有人物或了解其他角色之间选",
+          "interpretation_boundary": "仅解释在虚构城图、任务、收藏和角色资料里的个人游玩偏好。题面不涉现实交易、战争方式及当前服务。"
+        },
+        {
+          "id": "QBCTS04.ALT2",
+          "scene": "从巾帼标签进去",
+          "text": "想在长名单里找黄月英，你通常怎么找？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "QBCT_LIST",
+            "QBCT_FATE"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "按脸找她，顺便翻翻附近的人",
+              "signal": "wanderer"
+            },
+            {
+              "id": "B",
+              "label": "先用下方“巾帼”筛一轮",
+              "signal": "systems_builder"
+            }
+          ],
+          "design_purpose": "在培养已有人物或了解其他角色之间选",
+          "interpretation_boundary": "仅解释在虚构城图、任务、收藏和角色资料里的个人游玩偏好。题面不涉现实交易、战争方式及当前服务。"
+        }
+      ]
+    },
+    {
+      "id": "QBCTS05",
+      "number": 5,
+      "scene": "属性页换什么",
+      "variants": [
+        {
+          "id": "QBCTS05.V1",
+          "scene": "关羽有了升级机会",
+          "text": "关羽的属性页能点升级，这次你想怎么用材料？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "QBCT_GUAN",
+            "QBCT_LIST"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "现在升上去，看看属性变化",
+              "signal": "growth_keeper"
+            },
+            {
+              "id": "B",
+              "label": "材料先留着，看看下一位英雄要不要用",
+              "signal": "systems_builder"
+            }
+          ],
+          "design_purpose": "可用角色属性和升级反馈中的虚构养成",
+          "interpretation_boundary": "仅解释在虚构城图、任务、收藏和角色资料里的个人游玩偏好。题面不涉现实交易、战争方式及当前服务。"
+        },
+        {
+          "id": "QBCTS05.ALT1",
+          "scene": "人物经验满条",
+          "text": "常用英雄的经验条满了，但还没看过他的宝物页。先做什么？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "QBCT_GUAN",
+            "QBCT_TREASURE"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "先点宝物，看看还有哪些位置",
+              "signal": "collector"
+            },
+            {
+              "id": "B",
+              "label": "先解决经验条，再去做其他事",
+              "signal": "growth_keeper"
+            }
+          ],
+          "design_purpose": "可用角色属性和升级反馈中的虚构养成",
+          "interpretation_boundary": "仅解释在虚构城图、任务、收藏和角色资料里的个人游玩偏好。题面不涉现实交易、战争方式及当前服务。"
+        },
+        {
+          "id": "QBCTS05.ALT2",
+          "scene": "角色下边一排签",
+          "text": "人物的属性和技能标签都能点，你第一次打开先看什么？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "QBCT_GUAN",
+            "QBCT_PC"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "先扫一遍属性，大概认清这个人",
+              "signal": "management_status_review"
+            },
+            {
+              "id": "B",
+              "label": "先开技能页，看看他有什么特别的",
+              "signal": "build_alchemist"
+            }
+          ],
+          "design_purpose": "可用角色属性和升级反馈中的虚构养成",
+          "interpretation_boundary": "仅解释在虚构城图、任务、收藏和角色资料里的个人游玩偏好。题面不涉现实交易、战争方式及当前服务。"
+        }
+      ]
+    },
+    {
+      "id": "QBCTS06",
+      "number": 6,
+      "scene": "顺着宿命图找人",
+      "variants": [
+        {
+          "id": "QBCTS06.V1",
+          "scene": "诸葛亮连着黄月英",
+          "text": "诸葛亮的宿命页连着黄月英，你接着看什么？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "QBCT_FATE"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "看哪些连线已经亮、哪些还没亮",
+              "signal": "collector"
+            },
+            {
+              "id": "B",
+              "label": "读完这组人的关联说明",
+              "signal": "story_keeper"
+            }
+          ],
+          "design_purpose": "关注角色关联或游戏里未满项目",
+          "interpretation_boundary": "仅解释在虚构城图、任务、收藏和角色资料里的个人游玩偏好。题面不涉现实交易、战争方式及当前服务。"
+        },
+        {
+          "id": "QBCTS06.ALT1",
+          "scene": "周瑜还是灰的",
+          "text": "宿命图上周瑜头像是灰的。你想先处理什么？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "QBCT_FATE",
+            "QBCT_LIST"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "看看这个灰头像是怎么连到中间的",
+              "signal": "collector"
+            },
+            {
+              "id": "B",
+              "label": "回英雄页，先照顾自己已有的人",
+              "signal": "growth_keeper"
+            }
+          ],
+          "design_purpose": "关注角色关联或游戏里未满项目",
+          "interpretation_boundary": "仅解释在虚构城图、任务、收藏和角色资料里的个人游玩偏好。题面不涉现实交易、战争方式及当前服务。"
+        },
+        {
+          "id": "QBCTS06.ALT2",
+          "scene": "从大头头像进角色",
+          "text": "在已招募里点到熟人，详情页有“属性”和“宿命”。你先看哪个？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "QBCT_FATE",
+            "QBCT_GUAN",
+            "QBCT_LIST"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "进宿命，看看哪个人会与他连起来",
+              "signal": "story_keeper"
+            },
+            {
+              "id": "B",
+              "label": "进属性，先看自己的培养进度",
+              "signal": "growth_keeper"
+            }
+          ],
+          "design_purpose": "关注角色关联或游戏里未满项目",
+          "interpretation_boundary": "仅解释在虚构城图、任务、收藏和角色资料里的个人游玩偏好。题面不涉现实交易、战争方式及当前服务。"
+        }
+      ]
+    },
+    {
+      "id": "QBCTS07",
+      "number": 7,
+      "scene": "宝物页怎么逛",
+      "variants": [
+        {
+          "id": "QBCTS07.V1",
+          "scene": "郭嘉的宝物围一圈",
+          "text": "郭嘉的宝物围着太极图。你想先点哪儿？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "QBCT_TREASURE"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "点亮出来的宝典，看看道具画成什么样",
+              "signal": "style_director"
+            },
+            {
+              "id": "B",
+              "label": "去珍宝阁，先看看还有其他什么",
+              "signal": "collector"
+            }
+          ],
+          "design_purpose": "收藏品外观与角色整理",
+          "interpretation_boundary": "仅解释在虚构城图、任务、收藏和角色资料里的个人游玩偏好。题面不涉现实交易、战争方式及当前服务。"
+        },
+        {
+          "id": "QBCTS07.ALT1",
+          "scene": "刚拿到一件游戏宝物",
+          "text": "整理英雄时发现一件新宝物。你拿来做什么？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "QBCT_TREASURE",
+            "QBCT_LIST"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "先去珍宝阁认清它是哪一类",
+              "signal": "collector"
+            },
+            {
+              "id": "B",
+              "label": "先在宝物页给常用的英雄看看能不能放",
+              "signal": "build_alchemist"
+            }
+          ],
+          "design_purpose": "收藏品外观与角色整理",
+          "interpretation_boundary": "仅解释在虚构城图、任务、收藏和角色资料里的个人游玩偏好。题面不涉现实交易、战争方式及当前服务。"
+        },
+        {
+          "id": "QBCTS07.ALT2",
+          "scene": "宝物和立绘抢眼",
+          "text": "英雄页同时能看立绘和宝物，你打算留在哪里？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "QBCT_TREASURE",
+            "QBCT_LIST"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "留在宝物页逛坐骑和奇珍",
+              "signal": "collector"
+            },
+            {
+              "id": "B",
+              "label": "切回英雄列表，多翻两个人的立绘",
+              "signal": "style_director"
+            }
+          ],
+          "design_purpose": "收藏品外观与角色整理",
+          "interpretation_boundary": "仅解释在虚构城图、任务、收藏和角色资料里的个人游玩偏好。题面不涉现实交易、战争方式及当前服务。"
+        }
+      ]
+    },
+    {
+      "id": "QBCTS08",
+      "number": 8,
+      "scene": "结束前的城市杂事",
+      "variants": [
+        {
+          "id": "QBCTS08.V1",
+          "scene": "官邸之后再去哪",
+          "text": "封地的官邸看过了，你还留几分钟干什么？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "QBCT_ESTATE",
+            "QBCT_WORLD"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "打开仓库，最后理一下虚拟资源",
+              "signal": "systems_builder"
+            },
+            {
+              "id": "B",
+              "label": "回世界图，看地图上有没有熟城",
+              "signal": "wanderer"
+            }
+          ],
+          "design_purpose": "安排虚构任务、设施和库存的最后几分钟",
+          "interpretation_boundary": "仅解释在虚构城图、任务、收藏和角色资料里的个人游玩偏好。题面不涉现实交易、战争方式及当前服务。"
+        },
+        {
+          "id": "QBCTS08.ALT1",
+          "scene": "豫章旁边几个生产点",
+          "text": "豫章边上能看到农田和林场。你先做什么？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "QBCT_WORLD",
+            "QBCT_ESTATE"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "沿城外多看看这些地产分布",
+              "signal": "wanderer"
+            },
+            {
+              "id": "B",
+              "label": "切回封地看资源，先知道现在都有多少",
+              "signal": "management_status_review"
+            }
+          ],
+          "design_purpose": "安排虚构任务、设施和库存的最后几分钟",
+          "interpretation_boundary": "仅解释在虚构城图、任务、收藏和角色资料里的个人游玩偏好。题面不涉现实交易、战争方式及当前服务。"
+        },
+        {
+          "id": "QBCTS08.ALT2",
+          "scene": "国家任务放到明天",
+          "text": "国家页里任务没清完。你想先给这一段画个什么句号？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "QBCT_COUNTRY",
+            "QBCT_LIST"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "先去英雄页看培养，任务留到下次",
+              "signal": "growth_keeper"
+            },
+            {
+              "id": "B",
+              "label": "把手头最接近结尾的任务接着做完",
+              "signal": "quest_board"
+            }
+          ],
+          "design_purpose": "安排虚构任务、设施和库存的最后几分钟",
+          "interpretation_boundary": "仅解释在虚构城图、任务、收藏和角色资料里的个人游玩偏好。题面不涉现实交易、战争方式及当前服务。"
+        }
+      ]
+    },
+    {
+      "id": "QBCTS09",
+      "number": 9,
+      "scene": "连城大图留下的印象",
+      "variants": [
+        {
+          "id": "QBCTS09.V1",
+          "scene": "柴桑和豫章的地标",
+          "text": "回想世界图，你更记得柴桑一带的什么？",
+          "question_type": "experience_reflection",
+          "source_ids": [
+            "QBCT_WORLD"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "水面、城楼和一块块林场",
+              "signal": "style_director"
+            },
+            {
+              "id": "B",
+              "label": "能顺着城名认出豫章和临川的位置",
+              "signal": "wanderer"
+            }
+          ],
+          "design_purpose": "回顾地图细节、视野和颜色区分",
+          "interpretation_boundary": "仅解释在虚构城图、任务、收藏和角色资料里的个人游玩偏好。题面不涉现实交易、战争方式及当前服务。"
+        },
+        {
+          "id": "QBCTS09.ALT1",
+          "scene": "封地那座金顶",
+          "text": "封地画面里，你最先想起什么？",
+          "question_type": "experience_reflection",
+          "source_ids": [
+            "QBCT_ESTATE"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "每座建筑都有自己的用途和等级",
+              "signal": "systems_builder"
+            },
+            {
+              "id": "B",
+              "label": "官邸的金顶和旁边的水流",
+              "signal": "style_director"
+            }
+          ],
+          "design_purpose": "回顾地图细节、视野和颜色区分",
+          "interpretation_boundary": "仅解释在虚构城图、任务、收藏和角色资料里的个人游玩偏好。题面不涉现实交易、战争方式及当前服务。"
+        },
+        {
+          "id": "QBCTS09.ALT2",
+          "scene": "国力小图的三色",
+          "text": "你回忆国力页，哪点印象更深？",
+          "question_type": "experience_reflection",
+          "source_ids": [
+            "QBCT_COUNTRY"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "魏蜀吴的三面旗和三块颜色",
+              "signal": "style_director"
+            },
+            {
+              "id": "B",
+              "label": "每个国家同一套城池类别，方便对着看",
+              "signal": "management_status_review"
+            }
+          ],
+          "design_purpose": "回顾地图细节、视野和颜色区分",
+          "interpretation_boundary": "仅解释在虚构城图、任务、收藏和角色资料里的个人游玩偏好。题面不涉现实交易、战争方式及当前服务。"
+        }
+      ]
+    },
+    {
+      "id": "QBCTS10",
+      "number": 10,
+      "scene": "人物图好记的地方",
+      "variants": [
+        {
+          "id": "QBCTS10.V1",
+          "scene": "关羽的那张图",
+          "text": "关羽这页，什么让你记得更久？",
+          "question_type": "experience_reflection",
+          "source_ids": [
+            "QBCT_GUAN"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "自己确实把他的等级一点点升上去了",
+              "signal": "growth_keeper"
+            },
+            {
+              "id": "B",
+              "label": "长髯、绿衣和很显眼的金护肩",
+              "signal": "style_director"
+            }
+          ],
+          "design_purpose": "回想最鲜明的造型、角色关连和进度",
+          "interpretation_boundary": "仅解释在虚构城图、任务、收藏和角色资料里的个人游玩偏好。题面不涉现实交易、战争方式及当前服务。"
+        },
+        {
+          "id": "QBCTS10.ALT1",
+          "scene": "宿命图的连线",
+          "text": "想起诸葛亮那张宿命图，最有意思的是哪点？",
+          "question_type": "experience_reflection",
+          "source_ids": [
+            "QBCT_FATE"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "人物名字一下就被串到一起",
+              "signal": "story_keeper"
+            },
+            {
+              "id": "B",
+              "label": "头像一灰一亮，能看懂自己差哪步",
+              "signal": "feedback_engine"
+            }
+          ],
+          "design_purpose": "回想最鲜明的造型、角色关连和进度",
+          "interpretation_boundary": "仅解释在虚构城图、任务、收藏和角色资料里的个人游玩偏好。题面不涉现实交易、战争方式及当前服务。"
+        },
+        {
+          "id": "QBCTS10.ALT2",
+          "scene": "翻了好几张英雄卡",
+          "text": "英雄名单翻到后来，哪点更吸引你？",
+          "question_type": "experience_reflection",
+          "source_ids": [
+            "QBCT_LIST"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "发现几个老熟人都画成了我记得的样子",
+              "signal": "role_player"
+            },
+            {
+              "id": "B",
+              "label": "原本不太熟的面孔渐渐攒起来",
+              "signal": "collector"
+            }
+          ],
+          "design_purpose": "回想最鲜明的造型、角色关连和进度",
+          "interpretation_boundary": "仅解释在虚构城图、任务、收藏和角色资料里的个人游玩偏好。题面不涉现实交易、战争方式及当前服务。"
+        }
+      ]
+    },
+    {
+      "id": "QBCTS11",
+      "number": 11,
+      "scene": "物件与一段进度",
+      "variants": [
+        {
+          "id": "QBCTS11.V1",
+          "scene": "武帝墨宝",
+          "text": "在宝物页看见过武帝墨宝的话，哪点更好记？",
+          "question_type": "experience_reflection",
+          "source_ids": [
+            "QBCT_TREASURE"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "摊开的字页，被放进一整套金色图案里",
+              "signal": "style_director"
+            },
+            {
+              "id": "B",
+              "label": "宝典放在自己的位置，和其他类别一眼分开",
+              "signal": "systems_builder"
+            }
+          ],
+          "design_purpose": "回顾游戏特有收藏视觉和任务回馈",
+          "interpretation_boundary": "仅解释在虚构城图、任务、收藏和角色资料里的个人游玩偏好。题面不涉现实交易、战争方式及当前服务。"
+        },
+        {
+          "id": "QBCTS11.ALT1",
+          "scene": "一次民情完成",
+          "text": "办完一个城的民情，最让你有完成感的是什么？",
+          "question_type": "experience_reflection",
+          "source_ids": [
+            "QBCT_WORLD"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "跟着城镇的小事认识了这个地方",
+              "signal": "story_keeper"
+            },
+            {
+              "id": "B",
+              "label": "地图上一个待办点可以放下了",
+              "signal": "quest_board"
+            }
+          ],
+          "design_purpose": "回顾游戏特有收藏视觉和任务回馈",
+          "interpretation_boundary": "仅解释在虚构城图、任务、收藏和角色资料里的个人游玩偏好。题面不涉现实交易、战争方式及当前服务。"
+        },
+        {
+          "id": "QBCTS11.ALT2",
+          "scene": "刚出现在名单里的人",
+          "text": "第一次看到角色卡上那个“新”，印象是什么？",
+          "question_type": "experience_reflection",
+          "source_ids": [
+            "QBCT_LIST",
+            "QBCT_FATE"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "又有个新面孔能慢慢培养",
+              "signal": "growth_keeper"
+            },
+            {
+              "id": "B",
+              "label": "想把相关的几个自己喜欢的人也找出来",
+              "signal": "collector"
+            }
+          ],
+          "design_purpose": "回顾游戏特有收藏视觉和任务回馈",
+          "interpretation_boundary": "仅解释在虚构城图、任务、收藏和角色资料里的个人游玩偏好。题面不涉现实交易、战争方式及当前服务。"
+        }
+      ]
+    },
+    {
+      "id": "QBCTS12",
+      "number": 12,
+      "scene": "封地和世界之间",
+      "variants": [
+        {
+          "id": "QBCTS12.V1",
+          "scene": "从封地切到城图",
+          "text": "回想“世界”和“封地”来回切的体验，哪点更合你胃口？",
+          "question_type": "experience_reflection",
+          "source_ids": [
+            "QBCT_ESTATE",
+            "QBCT_WORLD"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "推开封地就有一连串城名可以认",
+              "signal": "wanderer"
+            },
+            {
+              "id": "B",
+              "label": "可以从建筑和仓库里慢慢收拾自己的一块地",
+              "signal": "systems_builder"
+            }
+          ],
+          "design_purpose": "回顾界面切换与游玩节奏",
+          "interpretation_boundary": "仅解释在虚构城图、任务、收藏和角色资料里的个人游玩偏好。题面不涉现实交易、战争方式及当前服务。"
+        },
+        {
+          "id": "QBCTS12.ALT1",
+          "scene": "资源和任务都可以先放下",
+          "text": "想起这作玩得最顺的一次，你记得的是什么？",
+          "question_type": "experience_reflection",
+          "source_ids": [
+            "QBCT_ESTATE",
+            "QBCT_WORLD"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "查完资源再回世界，事情理得清楚",
+              "signal": "management_status_review"
+            },
+            {
+              "id": "B",
+              "label": "顺着一条任务把几个城认识了一遍",
+              "signal": "quest_board"
+            }
+          ],
+          "design_purpose": "回顾界面切换与游玩节奏",
+          "interpretation_boundary": "仅解释在虚构城图、任务、收藏和角色资料里的个人游玩偏好。题面不涉现实交易、战争方式及当前服务。"
+        },
+        {
+          "id": "QBCTS12.ALT2",
+          "scene": "城图上的彩色标记",
+          "text": "回想世界图右边和上方的各种标记，你更依靠哪一块？",
+          "question_type": "experience_reflection",
+          "source_ids": [
+            "QBCT_WORLD"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "城上的“新民情”提醒我还有新东西可看",
+              "signal": "wanderer"
+            },
+            {
+              "id": "B",
+              "label": "右上小图让我回去更好找位置",
+              "signal": "navigation_information_review"
+            }
+          ],
+          "design_purpose": "回顾界面切换与游玩节奏",
+          "interpretation_boundary": "仅解释在虚构城图、任务、收藏和角色资料里的个人游玩偏好。题面不涉现实交易、战争方式及当前服务。"
+        }
+      ]
+    }
+  ],
+  "version": "0.5.0+7b1d1ddb83d9"
+}

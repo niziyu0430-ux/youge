@@ -1,0 +1,1008 @@
+{
+  "id": "native.mcosu",
+  "title": "McOsu",
+  "game_ids": [
+    "steam-607260"
+  ],
+  "scope": "McKay Steam Windows 桌面版 33.15（public 26573824；VR 明示为可选换题）",
+  "author_review": "source_checked_and_editorially_revised",
+  "player_trial": "not_performed",
+  "status": "released_exploratory",
+  "editorial_notes": [
+    "官方标题 McOsu 沿用英文，Steam 商店语言评测有 203 篇简体中文，题面解释英文菜单。",
+    "以独立 Windows 桌面练习客户端为主；保留练习段落的定位和重跑，未把 osu! 的录像档当本作能力。",
+    "FPoSu 是本作桌面第一人称玩法，VR 只出现在可替换并明确已体验的题里。"
+  ],
+  "modes": [
+    {
+      "id": "default",
+      "label": "McKay Steam Windows 桌面版 33.15（public 26573824；VR 明示为可选换题）",
+      "initial_variants": {}
+    }
+  ],
+  "slots": [
+    {
+      "id": "NATIVE.MCOSU01",
+      "number": 1,
+      "variants": [
+        {
+          "text": "曲库按艺人排着。你会按熟悉的作者找一首，还是看本地分数表挑一首最想重练的？",
+          "scene": "想练一首先打开什么",
+          "question_type": "situational_action",
+          "source_ids": [
+            "MCOSUSTEAM_PC",
+            "MCOSUSTEAM_NEWS"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "按作者找，想试他另一首以前没点开的图",
+              "signal": "wanderer"
+            },
+            {
+              "id": "B",
+              "label": "按成绩选，最想把已经接近的纪录再抬一下",
+              "signal": "rank_worker"
+            }
+          ],
+          "design_purpose": "从选歌排序、练习资料和速度栏设置限定目标。",
+          "interpretation_boundary": "以 McOsu Steam 自身的本地图、练习界面、实验模式和成绩为准。",
+          "id": "NATIVE.MCOSU01.primary"
+        },
+        {
+          "text": "McOsu 能按名字切分本地成绩。你会另建一个练习名字分开记，还是沿用平时那份看总变化？",
+          "scene": "想练一首先打开什么",
+          "question_type": "situational_action",
+          "source_ids": [
+            "MCOSUSTEAM_PC",
+            "MCOSUSTEAM_NODE",
+            "MCOSUSTEAM_NEWS"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "沿用名字，想一眼看见平时的分数有没有进步",
+              "signal": "feedback_engine"
+            },
+            {
+              "id": "B",
+              "label": "另存练习成绩，免得两类记录混在一起",
+              "signal": "systems_builder"
+            }
+          ],
+          "design_purpose": "从选歌排序、练习资料和速度栏设置限定目标。",
+          "interpretation_boundary": "以 McOsu Steam 自身的本地图、练习界面、实验模式和成绩为准。",
+          "id": "NATIVE.MCOSU01.alt-1"
+        },
+        {
+          "text": "第一次点开一张快歌，速度滑条就在面板里。你会先按原速读一遍，还是先放慢听一听节拍？",
+          "scene": "想练一首先打开什么",
+          "question_type": "situational_action",
+          "source_ids": [
+            "MCOSUSTEAM_PC",
+            "MCOSUSTEAM_CODE",
+            "MCOSUSTEAM_LOCATE"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "先按原速，想知道完整打下来是什么节奏",
+              "signal": "practice_seeker"
+            },
+            {
+              "id": "B",
+              "label": "先放慢，想把这一首的几个节奏认出来",
+              "signal": "puzzle_breaker"
+            }
+          ],
+          "design_purpose": "从选歌排序、练习资料和速度栏设置限定目标。",
+          "interpretation_boundary": "以 McOsu Steam 自身的本地图、练习界面、实验模式和成绩为准。",
+          "id": "NATIVE.MCOSU01.alt-2"
+        }
+      ]
+    },
+    {
+      "id": "NATIVE.MCOSU02",
+      "number": 2,
+      "variants": [
+        {
+          "text": "一首歌只有副歌难。你会设好快速存读点来回练，还是每次从开头接进副歌？",
+          "scene": "一段卡住了打算怎么复练",
+          "question_type": "situational_action",
+          "source_ids": [
+            "MCOSUSTEAM_PC",
+            "MCOSUSTEAM_LOCATE",
+            "MCOSUSTEAM_SKIN"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "从开头来，想看看前面的节奏能不能自然接上",
+              "signal": "style_director"
+            },
+            {
+              "id": "B",
+              "label": "设个点，想把不顺的几拍在短时间里练熟",
+              "signal": "practice_seeker"
+            }
+          ],
+          "design_purpose": "拖动、快速存读与换段都有实际练习入口。",
+          "interpretation_boundary": "以 McOsu Steam 自身的本地图、练习界面、实验模式和成绩为准。",
+          "id": "NATIVE.MCOSU02.primary"
+        },
+        {
+          "text": "在进度条上发现两个卡点。你会先跳到后段看看，还是在前段设一个点把手头这段练完？",
+          "scene": "一段卡住了打算怎么复练",
+          "question_type": "situational_action",
+          "source_ids": [
+            "MCOSUSTEAM_LOCATE",
+            "MCOSUSTEAM_SKIN"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "先跳后段，前后看一遍才能知道哪里最容易掉",
+              "signal": "puzzle_breaker"
+            },
+            {
+              "id": "B",
+              "label": "留在前段，准备先把一段完整地按下来",
+              "signal": "practice_seeker"
+            }
+          ],
+          "design_purpose": "拖动、快速存读与换段都有实际练习入口。",
+          "interpretation_boundary": "以 McOsu Steam 自身的本地图、练习界面、实验模式和成绩为准。",
+          "id": "NATIVE.MCOSU02.alt-1"
+        },
+        {
+          "text": "长谱中间有一大段空白。你想用 McOsu 的空段跳过接着练，还是保留整段听音乐？",
+          "scene": "一段卡住了打算怎么复练",
+          "question_type": "situational_action",
+          "source_ids": [
+            "MCOSUSTEAM_PC",
+            "MCOSUSTEAM_CODE"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "保留空拍，想听伴奏怎样接到下一段",
+              "signal": "style_director"
+            },
+            {
+              "id": "B",
+              "label": "跳过，想把时间留给马上会出现的音符",
+              "signal": "quest_board"
+            }
+          ],
+          "design_purpose": "拖动、快速存读与换段都有实际练习入口。",
+          "interpretation_boundary": "以 McOsu Steam 自身的本地图、练习界面、实验模式和成绩为准。",
+          "id": "NATIVE.MCOSU02.alt-2"
+        }
+      ]
+    },
+    {
+      "id": "NATIVE.MCOSU03",
+      "number": 3,
+      "variants": [
+        {
+          "text": "想把乐曲加速，但圆圈出现速度也会跟着变。你会锁定 AR，还是让两项一起变化？",
+          "scene": "同张谱的数值先动哪里",
+          "question_type": "situational_action",
+          "source_ids": [
+            "MCOSUSTEAM_LOCATE",
+            "MCOSUSTEAM_PC"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "锁定 AR，想只比较曲速变快后的手感",
+              "signal": "puzzle_breaker"
+            },
+            {
+              "id": "B",
+              "label": "一起变，想看看整体提高一档是什么样",
+              "signal": "practice_seeker"
+            }
+          ],
+          "design_purpose": "锁圈速、大小与判定窗口有不同效果。",
+          "interpretation_boundary": "以 McOsu Steam 自身的本地图、练习界面、实验模式和成绩为准。",
+          "id": "NATIVE.MCOSU03.primary"
+        },
+        {
+          "text": "这次只想改一个数值。你会先动圆圈大小 CS，还是先动判定难度 OD？",
+          "scene": "同张谱的数值先动哪里",
+          "question_type": "situational_action",
+          "source_ids": [
+            "MCOSUSTEAM_PC",
+            "MCOSUSTEAM_LOCATE"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "先改判定，想看看敲准节奏还差多少",
+              "signal": "feedback_engine"
+            },
+            {
+              "id": "B",
+              "label": "先改大小，想知道自己的鼠标定位哪里不稳",
+              "signal": "practice_seeker"
+            }
+          ],
+          "design_purpose": "锁圈速、大小与判定窗口有不同效果。",
+          "interpretation_boundary": "以 McOsu Steam 自身的本地图、练习界面、实验模式和成绩为准。",
+          "id": "NATIVE.MCOSU03.alt-1"
+        },
+        {
+          "text": "不同谱面上的 AR 不一样。你会锁到同一个 AR 来练，还是各用原值感受不同图的进圈节奏？",
+          "scene": "同张谱的数值先动哪里",
+          "question_type": "situational_action",
+          "source_ids": [
+            "MCOSUSTEAM_LOCATE",
+            "MCOSUSTEAM_PC",
+            "MCOSUSTEAM_RUN"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "锁同一个，拿不同曲子比较起来更清楚",
+              "signal": "systems_builder"
+            },
+            {
+              "id": "B",
+              "label": "用原值，每张图自己的读法我都想试试",
+              "signal": "wanderer"
+            }
+          ],
+          "design_purpose": "锁圈速、大小与判定窗口有不同效果。",
+          "interpretation_boundary": "以 McOsu Steam 自身的本地图、练习界面、实验模式和成绩为准。",
+          "id": "NATIVE.MCOSU03.alt-2"
+        }
+      ]
+    },
+    {
+      "id": "NATIVE.MCOSU04",
+      "number": 4,
+      "variants": [
+        {
+          "text": "这一局还在打，McOsu 可以临时开选项。你会现在调一下练习倍率，还是保留刚才的设定打到结算？",
+          "scene": "局里允许打开的真实选项",
+          "question_type": "situational_action",
+          "source_ids": [
+            "MCOSUSTEAM_PC",
+            "MCOSUSTEAM_NEWS"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "打完再调，想先拿一份能和上次对照的结果",
+              "signal": "practice_seeker"
+            },
+            {
+              "id": "B",
+              "label": "先调一下，想马上知道这一段慢一点是否好读",
+              "signal": "feedback_engine"
+            }
+          ],
+          "design_purpose": "F1 实验项、经典 Hidden 和自动 Score V2。",
+          "interpretation_boundary": "以 McOsu Steam 自身的本地图、练习界面、实验模式和成绩为准。",
+          "id": "NATIVE.MCOSU04.primary"
+        },
+        {
+          "text": "33.15 的 Hidden 可以保留旧式滑条显示。你会试经典显示，还是用现有显示练一遍？",
+          "scene": "局里允许打开的真实选项",
+          "question_type": "situational_action",
+          "source_ids": [
+            "MCOSUSTEAM_PATCH",
+            "MCOSUSTEAM_NEWS"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "试经典，想看看滑条还在时自己能不能看得更清",
+              "signal": "play_inventor"
+            },
+            {
+              "id": "B",
+              "label": "用现有显示，想练到看见一下就能记住曲线",
+              "signal": "practice_seeker"
+            }
+          ],
+          "design_purpose": "F1 实验项、经典 Hidden 和自动 Score V2。",
+          "interpretation_boundary": "以 McOsu Steam 自身的本地图、练习界面、实验模式和成绩为准。",
+          "id": "NATIVE.MCOSU04.alt-1"
+        },
+        {
+          "text": "练习档能设置每次都启用 Score V2。你会打开它看统一的成绩，还是每次按这张谱想练什么来选？",
+          "scene": "局里允许打开的真实选项",
+          "question_type": "situational_action",
+          "source_ids": [
+            "MCOSUSTEAM_PATCH",
+            "MCOSUSTEAM_NEWS"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "逐次选，这一轮想保持更多调整空间",
+              "signal": "play_inventor"
+            },
+            {
+              "id": "B",
+              "label": "一直开，不同曲子的结果放一起容易看",
+              "signal": "systems_builder"
+            }
+          ],
+          "design_purpose": "F1 实验项、经典 Hidden 和自动 Score V2。",
+          "interpretation_boundary": "以 McOsu Steam 自身的本地图、练习界面、实验模式和成绩为准。",
+          "id": "NATIVE.MCOSU04.alt-2"
+        }
+      ]
+    },
+    {
+      "id": "NATIVE.MCOSU05",
+      "number": 5,
+      "variants": [
+        {
+          "text": "实验项里可以隐藏转盘 No Spinners。你会先打开专练圈和滑条，还是保留转盘把整首练顺？",
+          "scene": "把练习场面换个样",
+          "question_type": "situational_action",
+          "source_ids": [
+            "MCOSUSTEAM_NEWS",
+            "MCOSUSTEAM_PC"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "去掉转盘，先把这首最不确定的击键和滑条练好",
+              "signal": "practice_seeker"
+            },
+            {
+              "id": "B",
+              "label": "留转盘，看完整图里各种段落能不能一起接上",
+              "signal": "quest_board"
+            }
+          ],
+          "design_purpose": "实验模式和皮肤选择彼此独立。",
+          "interpretation_boundary": "以 McOsu Steam 自身的本地图、练习界面、实验模式和成绩为准。",
+          "id": "NATIVE.MCOSU05.primary"
+        },
+        {
+          "text": "看到实验项里有谱面翻转。你会拿熟歌翻一次，还是维持原方向继续练熟手的路线？",
+          "scene": "把练习场面换个样",
+          "question_type": "situational_action",
+          "source_ids": [
+            "MCOSUSTEAM_PC",
+            "MCOSUSTEAM_CODE"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "保持原方向，刚跑顺这一段还想再多练两遍",
+              "signal": "practice_seeker"
+            },
+            {
+              "id": "B",
+              "label": "翻一次，想知道自己记住的是图形还是方向",
+              "signal": "play_inventor"
+            }
+          ],
+          "design_purpose": "实验模式和皮肤选择彼此独立。",
+          "interpretation_boundary": "以 McOsu Steam 自身的本地图、练习界面、实验模式和成绩为准。",
+          "id": "NATIVE.MCOSU05.alt-1"
+        },
+        {
+          "text": "工坊里装好了新皮肤。要练快速图，你会先换出看着舒服的新颜色，还是先用熟悉的圆圈跑一遍？",
+          "scene": "把练习场面换个样",
+          "question_type": "situational_action",
+          "source_ids": [
+            "MCOSUSTEAM_PC",
+            "MCOSUSTEAM_SKIN"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "换新皮肤，选一套画面顺眼才更想打下去",
+              "signal": "style_director"
+            },
+            {
+              "id": "B",
+              "label": "先用熟的圆圈，这次最想练准时机",
+              "signal": "practice_seeker"
+            }
+          ],
+          "design_purpose": "实验模式和皮肤选择彼此独立。",
+          "interpretation_boundary": "以 McOsu Steam 自身的本地图、练习界面、实验模式和成绩为准。",
+          "id": "NATIVE.MCOSU05.alt-2"
+        }
+      ]
+    },
+    {
+      "id": "NATIVE.MCOSU06",
+      "number": 6,
+      "variants": [
+        {
+          "text": "结算后，本地成绩可以按 pp 排，也可以按判定分布的波动值 UR 排。你会先看哪列？",
+          "scene": "成绩结算最该先看什么",
+          "question_type": "situational_action",
+          "source_ids": [
+            "MCOSUSTEAM_NEWS",
+            "MCOSUSTEAM_PC"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "先看 UR，想看节奏有没有更稳",
+              "signal": "feedback_engine"
+            },
+            {
+              "id": "B",
+              "label": "先按 pp，想知道这一回在自己的成绩里排哪儿",
+              "signal": "rank_worker"
+            }
+          ],
+          "design_purpose": "本地排序、界面反馈和临时提示的取舍。",
+          "interpretation_boundary": "以 McOsu Steam 自身的本地图、练习界面、实验模式和成绩为准。",
+          "id": "NATIVE.MCOSU06.primary"
+        },
+        {
+          "text": "练一张总按慢的谱，局内统计能随时看，打完也有结算。你会开着统计，还是打完一整首再看？",
+          "scene": "成绩结算最该先看什么",
+          "question_type": "situational_action",
+          "source_ids": [
+            "MCOSUSTEAM_PC",
+            "MCOSUSTEAM_NEWS",
+            "MCOSUSTEAM_SKIN"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "开着，想知道从哪一段开始自己总慢一点",
+              "signal": "feedback_engine"
+            },
+            {
+              "id": "B",
+              "label": "打完再看，想先跟着音乐过完整首",
+              "signal": "style_director"
+            }
+          ],
+          "design_purpose": "本地排序、界面反馈和临时提示的取舍。",
+          "interpretation_boundary": "以 McOsu Steam 自身的本地图、练习界面、实验模式和成绩为准。",
+          "id": "NATIVE.MCOSU06.alt-1"
+        },
+        {
+          "text": "判定提示的 300 可以打开。你会让每次打准都有显示，还是只留比较看得出失误的提示？",
+          "scene": "成绩结算最该先看什么",
+          "question_type": "situational_action",
+          "source_ids": [
+            "MCOSUSTEAM_LOOK",
+            "MCOSUSTEAM_SKIN"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "保留较少的提示，让接下来的圈清楚一点",
+              "signal": "puzzle_breaker"
+            },
+            {
+              "id": "B",
+              "label": "开起来，想看到这回每次按准时屏幕怎么响应",
+              "signal": "feedback_engine"
+            }
+          ],
+          "design_purpose": "本地排序、界面反馈和临时提示的取舍。",
+          "interpretation_boundary": "以 McOsu Steam 自身的本地图、练习界面、实验模式和成绩为准。",
+          "id": "NATIVE.MCOSU06.alt-2"
+        }
+      ]
+    },
+    {
+      "id": "NATIVE.MCOSU07",
+      "number": 7,
+      "variants": [
+        {
+          "text": "同一张谱能在桌面普通视角和 FPoSu 第一人称里练。今晚你会从哪一种开始？",
+          "scene": "桌面视角要不要换",
+          "question_type": "situational_action",
+          "source_ids": [
+            "MCOSUSTEAM_PC",
+            "MCOSUSTEAM_NEWS"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "用普通视角，上一回没按顺的几拍想接着练",
+              "signal": "practice_seeker"
+            },
+            {
+              "id": "B",
+              "label": "试第一人称，熟歌换个空间想看看怎么打",
+              "signal": "play_inventor"
+            }
+          ],
+          "design_purpose": "FPoSu、桌面背景和明确体验过的 VR 换题。",
+          "interpretation_boundary": "以 McOsu Steam 自身的本地图、练习界面、实验模式和成绩为准。",
+          "id": "NATIVE.MCOSU07.primary"
+        },
+        {
+          "text": "如果玩过 FPoSu，同一首歌可以开天空盒。你会留着立体背景，还是先关掉专心看圆圈？",
+          "scene": "桌面视角要不要换",
+          "question_type": "situational_action",
+          "source_ids": [
+            "MCOSUSTEAM_NEWS",
+            "MCOSUSTEAM_PC"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "先关，练这一段想让出现位置更容易读",
+              "signal": "puzzle_breaker"
+            },
+            {
+              "id": "B",
+              "label": "留天空盒，想让这一首看起来像在自己的场景里",
+              "signal": "style_director"
+            }
+          ],
+          "design_purpose": "FPoSu、桌面背景和明确体验过的 VR 换题。",
+          "interpretation_boundary": "以 McOsu Steam 自身的本地图、练习界面、实验模式和成绩为准。",
+          "id": "NATIVE.MCOSU07.alt-1"
+        },
+        {
+          "text": "如果戴头显玩过 McOsu，VR 击打场能换大小。你会调大让动作舒展，还是缩小更容易看全？",
+          "scene": "桌面视角要不要换",
+          "question_type": "situational_action",
+          "source_ids": [
+            "MCOSUSTEAM_LOOK",
+            "MCOSUSTEAM_PC"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "调大，想把这首歌打得更像在大场地里",
+              "signal": "style_director"
+            },
+            {
+              "id": "B",
+              "label": "缩小，先把几个位置都看明白再练节奏",
+              "signal": "practice_seeker"
+            }
+          ],
+          "design_purpose": "FPoSu、桌面背景和明确体验过的 VR 换题。",
+          "interpretation_boundary": "以 McOsu Steam 自身的本地图、练习界面、实验模式和成绩为准。",
+          "id": "NATIVE.MCOSU07.alt-2"
+        }
+      ]
+    },
+    {
+      "id": "NATIVE.MCOSU08",
+      "number": 8,
+      "variants": [
+        {
+          "text": "在 FPoSu 里看到一串说不上原因的失误。你会开 Auto 看一遍游戏示范，还是先自己把速度调慢？",
+          "scene": "这趟没打顺时该接哪一步",
+          "question_type": "situational_action",
+          "source_ids": [
+            "MCOSUSTEAM_DEMO",
+            "MCOSUSTEAM_LOCATE",
+            "MCOSUSTEAM_PC"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "自己降速，想找手上到底在哪拍开始跟不上",
+              "signal": "practice_seeker"
+            },
+            {
+              "id": "B",
+              "label": "看示范，先看圆圈是按什么节奏出现的",
+              "signal": "puzzle_breaker"
+            }
+          ],
+          "design_purpose": "用自动示范、单段反复和排行目标三种练习入口。",
+          "interpretation_boundary": "以 McOsu Steam 自身的本地图、练习界面、实验模式和成绩为准。",
+          "id": "NATIVE.MCOSU08.primary"
+        },
+        {
+          "text": "用快速读点总能打过难段，整首还没过。你会这次关掉来回定位跑到底，还是把难段再练几遍？",
+          "scene": "这趟没打顺时该接哪一步",
+          "question_type": "situational_action",
+          "source_ids": [
+            "MCOSUSTEAM_LOCATE",
+            "MCOSUSTEAM_PC"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "整首跑到底，想看看一口气接住会打成什么样",
+              "signal": "rank_worker"
+            },
+            {
+              "id": "B",
+              "label": "多练难段，想让每次按到那儿都一样稳",
+              "signal": "practice_seeker"
+            }
+          ],
+          "design_purpose": "用自动示范、单段反复和排行目标三种练习入口。",
+          "interpretation_boundary": "以 McOsu Steam 自身的本地图、练习界面、实验模式和成绩为准。",
+          "id": "NATIVE.MCOSU08.alt-1"
+        },
+        {
+          "text": "自己的练习档里已经有几次同曲成绩。你会追一次最好分数，还是换谱检查刚练的节奏能不能迁过去？",
+          "scene": "这趟没打顺时该接哪一步",
+          "question_type": "situational_action",
+          "source_ids": [
+            "MCOSUSTEAM_PC",
+            "MCOSUSTEAM_NEWS",
+            "MCOSUSTEAM_NODE"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "换一首，想知道自己学会的是节奏还是旧图",
+              "signal": "puzzle_breaker"
+            },
+            {
+              "id": "B",
+              "label": "追最好分数，想把已经差一点的纪录超过去",
+              "signal": "rank_worker"
+            }
+          ],
+          "design_purpose": "用自动示范、单段反复和排行目标三种练习入口。",
+          "interpretation_boundary": "以 McOsu Steam 自身的本地图、练习界面、实验模式和成绩为准。",
+          "id": "NATIVE.MCOSU08.alt-2"
+        }
+      ]
+    },
+    {
+      "id": "NATIVE.MCOSU09",
+      "number": 9,
+      "variants": [
+        {
+          "text": "第一次用进度条直接跳到副歌，你更记得找段落不费劲，还是一遍遍练后那一小截终于打顺？",
+          "scene": "回想一种练习方式",
+          "question_type": "experience_reflection",
+          "source_ids": [
+            "MCOSUSTEAM_LOCATE",
+            "MCOSUSTEAM_SKIN"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "找得快，可以立刻去试心里想到的几个地方",
+              "signal": "systems_builder"
+            },
+            {
+              "id": "B",
+              "label": "打顺难段，那时终于明白手上该怎么接",
+              "signal": "practice_seeker"
+            }
+          ],
+          "design_purpose": "难段缩放、存读与圆圈数值各有可回忆的体验。",
+          "interpretation_boundary": "以 McOsu Steam 自身的本地图、练习界面、实验模式和成绩为准。",
+          "id": "NATIVE.MCOSU09.primary"
+        },
+        {
+          "text": "调过速度再回原速时，你更在意看自己能追上了，还是喜欢听出原来没留意的节拍？",
+          "scene": "回想一种练习方式",
+          "question_type": "experience_reflection",
+          "source_ids": [
+            "MCOSUSTEAM_PC",
+            "MCOSUSTEAM_LOCATE"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "听出新节拍，熟歌慢过一遍像是多听了一层",
+              "signal": "style_director"
+            },
+            {
+              "id": "B",
+              "label": "追上了，速度调回来以后最容易听见自己的进步",
+              "signal": "growth_keeper"
+            }
+          ],
+          "design_purpose": "难段缩放、存读与圆圈数值各有可回忆的体验。",
+          "interpretation_boundary": "以 McOsu Steam 自身的本地图、练习界面、实验模式和成绩为准。",
+          "id": "NATIVE.MCOSU09.alt-1"
+        },
+        {
+          "text": "把 AR 和 OD 锁过以后，你更享受同一条件下比较两张谱，还是解除锁定时每张都有不一样的读法？",
+          "scene": "回想一种练习方式",
+          "question_type": "experience_reflection",
+          "source_ids": [
+            "MCOSUSTEAM_LOCATE",
+            "MCOSUSTEAM_NEWS"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "喜欢比较，能看出问题是谱还是我这次的手感",
+              "signal": "puzzle_breaker"
+            },
+            {
+              "id": "B",
+              "label": "喜欢各有节奏，同样一类图也会让我想换着玩",
+              "signal": "wanderer"
+            }
+          ],
+          "design_purpose": "难段缩放、存读与圆圈数值各有可回忆的体验。",
+          "interpretation_boundary": "以 McOsu Steam 自身的本地图、练习界面、实验模式和成绩为准。",
+          "id": "NATIVE.MCOSU09.alt-2"
+        }
+      ]
+    },
+    {
+      "id": "NATIVE.MCOSU10",
+      "number": 10,
+      "variants": [
+        {
+          "text": "用工坊皮肤练过几首后，你更记得一种配色，还是发现某套滑条在反复练习时更容易看清？",
+          "scene": "皮肤和视角留下什么",
+          "question_type": "experience_reflection",
+          "source_ids": [
+            "MCOSUSTEAM_SKIN",
+            "MCOSUSTEAM_PC"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "记得易读，后来就用它来练最容易断的那段",
+              "signal": "systems_builder"
+            },
+            {
+              "id": "B",
+              "label": "记得配色，看见同一种图案还会想起那几首",
+              "signal": "style_director"
+            }
+          ],
+          "design_purpose": "可明确使用每个选项的个人回顾。",
+          "interpretation_boundary": "以 McOsu Steam 自身的本地图、练习界面、实验模式和成绩为准。",
+          "id": "NATIVE.MCOSU10.primary"
+        },
+        {
+          "text": "在 McOsu 试过把背景调暗后，你更喜欢几乎只看见圈，还是留一点原图和音乐搭在一起？",
+          "scene": "皮肤和视角留下什么",
+          "question_type": "experience_reflection",
+          "source_ids": [
+            "MCOSUSTEAM_LOOK",
+            "MCOSUSTEAM_PC"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "只看圈，专心的时候更容易认准先后",
+              "signal": "puzzle_breaker"
+            },
+            {
+              "id": "B",
+              "label": "留原图，练熟歌也想保有它一开始的氛围",
+              "signal": "style_director"
+            }
+          ],
+          "design_purpose": "可明确使用每个选项的个人回顾。",
+          "interpretation_boundary": "以 McOsu Steam 自身的本地图、练习界面、实验模式和成绩为准。",
+          "id": "NATIVE.MCOSU10.alt-1"
+        },
+        {
+          "text": "切去 FPoSu 打过熟歌时，你最记得视角换掉的感觉，还是那张图又出现了需要重新练的地方？",
+          "scene": "皮肤和视角留下什么",
+          "question_type": "experience_reflection",
+          "source_ids": [
+            "MCOSUSTEAM_PC",
+            "MCOSUSTEAM_NEWS",
+            "MCOSUSTEAM_DEMO"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "记得重新练的段落，原来看熟的也得换种读法",
+              "signal": "practice_seeker"
+            },
+            {
+              "id": "B",
+              "label": "记得视角，空间拉开以后像第一次来到这张谱",
+              "signal": "style_director"
+            }
+          ],
+          "design_purpose": "可明确使用每个选项的个人回顾。",
+          "interpretation_boundary": "以 McOsu Steam 自身的本地图、练习界面、实验模式和成绩为准。",
+          "id": "NATIVE.MCOSU10.alt-2"
+        }
+      ]
+    },
+    {
+      "id": "NATIVE.MCOSU11",
+      "number": 11,
+      "variants": [
+        {
+          "text": "用两个本地名字分别记练习后，你更喜欢切开看阶段结果，还是平时只注意自己完整打过的最好纪录？",
+          "scene": "本地成绩告诉了你什么",
+          "question_type": "experience_reflection",
+          "source_ids": [
+            "MCOSUSTEAM_PC",
+            "MCOSUSTEAM_NEWS",
+            "MCOSUSTEAM_NODE"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "喜欢分开看，知道哪次是在试临时设置",
+              "signal": "systems_builder"
+            },
+            {
+              "id": "B",
+              "label": "更在意最好纪录，每次就想看看能否再超过一次",
+              "signal": "rank_worker"
+            }
+          ],
+          "design_purpose": "个人档案、判定分布和新计分方式。",
+          "interpretation_boundary": "以 McOsu Steam 自身的本地图、练习界面、实验模式和成绩为准。",
+          "id": "NATIVE.MCOSU11.primary"
+        },
+        {
+          "text": "第一次按 UR 查成绩时，你更关心击键稳不稳，还是翻到平时没放在首位的那一场？",
+          "scene": "本地成绩告诉了你什么",
+          "question_type": "experience_reflection",
+          "source_ids": [
+            "MCOSUSTEAM_NEWS",
+            "MCOSUSTEAM_PC"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "看看那一场，换个顺序才发现有一次其实发挥不错",
+              "signal": "puzzle_breaker"
+            },
+            {
+              "id": "B",
+              "label": "关心稳不稳，打了几回才有一项比较明显的差别",
+              "signal": "feedback_engine"
+            }
+          ],
+          "design_purpose": "个人档案、判定分布和新计分方式。",
+          "interpretation_boundary": "以 McOsu Steam 自身的本地图、练习界面、实验模式和成绩为准。",
+          "id": "NATIVE.MCOSU11.alt-1"
+        },
+        {
+          "text": "用过 Score V2 以后，你更爱在同一规则下重打一张图，还是更想配合不同实验项测几种结果？",
+          "scene": "本地成绩告诉了你什么",
+          "question_type": "experience_reflection",
+          "source_ids": [
+            "MCOSUSTEAM_PATCH",
+            "MCOSUSTEAM_NEWS"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "同一规则重打，喜欢看自己每次能否更稳定",
+              "signal": "practice_seeker"
+            },
+            {
+              "id": "B",
+              "label": "换实验项，想知道不同规则叠在一起有什么感觉",
+              "signal": "play_inventor"
+            }
+          ],
+          "design_purpose": "个人档案、判定分布和新计分方式。",
+          "interpretation_boundary": "以 McOsu Steam 自身的本地图、练习界面、实验模式和成绩为准。",
+          "id": "NATIVE.MCOSU11.alt-2"
+        }
+      ]
+    },
+    {
+      "id": "NATIVE.MCOSU12",
+      "number": 12,
+      "variants": [
+        {
+          "text": "早先靠快速存读练熟的歌，现在再翻到它。你更想完整跑一次看看提升，还是再随手跳到当时练的那段？",
+          "scene": "为什么又回来打开一张谱",
+          "question_type": "experience_reflection",
+          "source_ids": [
+            "MCOSUSTEAM_LOCATE",
+            "MCOSUSTEAM_PC"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "跳到那段，手上还记得这几拍时会想再试",
+              "signal": "cozy_resident"
+            },
+            {
+              "id": "B",
+              "label": "完整跑，想看看熟了以后这一首成绩到底差多少",
+              "signal": "growth_keeper"
+            }
+          ],
+          "design_purpose": "具体到练习点、成套谱和可见设置。",
+          "interpretation_boundary": "以 McOsu Steam 自身的本地图、练习界面、实验模式和成绩为准。",
+          "id": "NATIVE.MCOSU12.primary"
+        },
+        {
+          "text": "从默认歌单换到按艺人挑图以后，你更记得发现了一张好听的图，还是终于把某种节奏连续练过几回？",
+          "scene": "为什么又回来打开一张谱",
+          "question_type": "experience_reflection",
+          "source_ids": [
+            "MCOSUSTEAM_NEWS",
+            "MCOSUSTEAM_PC"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "发现好听的图，练之前没想到会喜欢这些歌",
+              "signal": "wanderer"
+            },
+            {
+              "id": "B",
+              "label": "记得连续练，选择同类图比较容易把那段练顺",
+              "signal": "practice_seeker"
+            }
+          ],
+          "design_purpose": "具体到练习点、成套谱和可见设置。",
+          "interpretation_boundary": "以 McOsu Steam 自身的本地图、练习界面、实验模式和成绩为准。",
+          "id": "NATIVE.MCOSU12.alt-1"
+        },
+        {
+          "text": "回想 33.15 的经典 Hidden 滑条，你更希望以后一直用一套稳定显示，还是喜欢换着试两种显示有什么不同？",
+          "scene": "为什么又回来打开一张谱",
+          "question_type": "experience_reflection",
+          "source_ids": [
+            "MCOSUSTEAM_PATCH",
+            "MCOSUSTEAM_NEWS",
+            "MCOSUSTEAM_SKIN"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "两种都试，有时换一下才看出老习惯带来的差别",
+              "signal": "play_inventor"
+            },
+            {
+              "id": "B",
+              "label": "用一套稳定的，练多了不用再适应画面",
+              "signal": "cozy_resident"
+            }
+          ],
+          "design_purpose": "具体到练习点、成套谱和可见设置。",
+          "interpretation_boundary": "以 McOsu Steam 自身的本地图、练习界面、实验模式和成绩为准。",
+          "id": "NATIVE.MCOSU12.alt-2"
+        }
+      ]
+    }
+  ],
+  "version": "0.5.0+a3ea69e34d33"
+}

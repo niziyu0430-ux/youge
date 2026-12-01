@@ -1,0 +1,974 @@
+{
+  "id": "cardhuntersteam",
+  "title": "Card Hunter（卡牌桌游）",
+  "game_ids": [
+    "steam-293260"
+  ],
+  "scope": "Blue Manchu 创建的 Card Hunter，Steam Windows 客户端 2015 年 7 月 13 日发行，官方 2020 年移交 The Knights of Unity。取原生 Steam 本体服务器里的单人冒险、牌组和可选历史合作。",
+  "author_review": "edition_verified_official_mechanics_checked_and_copy_reviewed",
+  "player_trial": "not_performed",
+  "status": "released_exploratory",
+  "editorial_notes": [
+    "Steam 简中商品页仍叫 Card Hunter，且标注游戏未提供简中。核验时同页显示 242 篇简中评测，超过展示所需 50 篇。中文括注是玩法说明。",
+    "保留 Gary、Melvin、Mauve Manticore 和 Caverns of Chaos 等原英文界面名称，必要时附中文说明。",
+    "不把新手 Greenfang 引导设成可反复重开，编辑模式和联机均以玩家已解锁或体验为条件。"
+  ],
+  "modes": [
+    {
+      "id": "default",
+      "label": "Card Hunter（卡牌桌游） · Steam Windows 原生客户端",
+      "initial_variants": {}
+    }
+  ],
+  "slots": [
+    {
+      "id": "CRDHNTS01",
+      "number": 1,
+      "scene": "先往哪张桌子坐",
+      "variants": [
+        {
+          "id": "CRDHNTS01.V1",
+          "scene": "Gary 推来一张新地图",
+          "text": "Gary 把新的冒险摆到桌上，你还有时间看一会儿。先干什么？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "CRDHNT_steam"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "把他讲的设定听完再动棋子",
+              "signal": "story_keeper"
+            },
+            {
+              "id": "B",
+              "label": "先看看桌上有哪些格子，准备怎么走",
+              "signal": "puzzle_breaker"
+            }
+          ],
+          "design_purpose": "测听故事、看新区域或接既定任务",
+          "interpretation_boundary": "单人战役也依赖游戏服务器，题面只问已经玩过或确实看到的场景，不承诺服务、匹配时效，也不含网页 Flash、现实牌局的投注、付费或掉率。纸棋盘上的回合、卡面和编辑选择完全限于游戏。"
+        },
+        {
+          "id": "CRDHNTS01.ALT1",
+          "scene": "Greenfang 的入门局",
+          "text": "刚经历完 Greenfang 的开局教学。你接下来想试什么？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "CRDHNT_early"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "按刚见过的规则配自己的第一支队伍",
+              "signal": "build_alchemist"
+            },
+            {
+              "id": "B",
+              "label": "继续 Gary 的冒险，想知道桌边还有什么故事",
+              "signal": "story_keeper"
+            }
+          ],
+          "design_purpose": "测听故事、看新区域或接既定任务",
+          "interpretation_boundary": "单人战役也依赖游戏服务器，题面只问已经玩过或确实看到的场景，不承诺服务、匹配时效，也不含网页 Flash、现实牌局的投注、付费或掉率。纸棋盘上的回合、卡面和编辑选择完全限于游戏。"
+        },
+        {
+          "id": "CRDHNTS01.ALT2",
+          "scene": "树林关过后",
+          "text": "刚打完 Goblins in the Woods，地图上开出了新的刊物关。你先去哪里？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "CRDHNT_edition"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "先试 Mauve Manticore，想看别人做的桌游关",
+              "signal": "play_inventor"
+            },
+            {
+              "id": "B",
+              "label": "沿自己这支队继续跑 Gary 的主线",
+              "signal": "quest_board"
+            }
+          ],
+          "design_purpose": "测听故事、看新区域或接既定任务",
+          "interpretation_boundary": "单人战役也依赖游戏服务器，题面只问已经玩过或确实看到的场景，不承诺服务、匹配时效，也不含网页 Flash、现实牌局的投注、付费或掉率。纸棋盘上的回合、卡面和编辑选择完全限于游戏。"
+        }
+      ]
+    },
+    {
+      "id": "CRDHNTS02",
+      "number": 2,
+      "scene": "新装备就是新卡",
+      "variants": [
+        {
+          "id": "CRDHNTS02.V1",
+          "scene": "一件装备换来几张牌",
+          "text": "拿到一件新装备，它会给角色换上一组牌。你准备怎么决定？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "CRDHNT_basic"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "带上跑一场游戏关卡，看看新牌用起来顺不顺",
+              "signal": "build_alchemist"
+            },
+            {
+              "id": "B",
+              "label": "先把它和原装备的卡面摆着比较",
+              "signal": "management_status_review"
+            }
+          ],
+          "design_purpose": "用装备、配牌和查看现有状态测取舍",
+          "interpretation_boundary": "单人战役也依赖游戏服务器，题面只问已经玩过或确实看到的场景，不承诺服务、匹配时效，也不含网页 Flash、现实牌局的投注、付费或掉率。纸棋盘上的回合、卡面和编辑选择完全限于游戏。"
+        },
+        {
+          "id": "CRDHNTS02.ALT1",
+          "scene": "上桌前改小队",
+          "text": "从冒险入口点开改队，可以带城堡里另一人。你准备怎么配？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "CRDHNT_coop"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "用原来的队，熟悉每个人的牌",
+              "signal": "pace_flexible"
+            },
+            {
+              "id": "B",
+              "label": "换一个角色，想试另一种手牌组合",
+              "signal": "build_alchemist"
+            }
+          ],
+          "design_purpose": "用装备、配牌和查看现有状态测取舍",
+          "interpretation_boundary": "单人战役也依赖游戏服务器，题面只问已经玩过或确实看到的场景，不承诺服务、匹配时效，也不含网页 Flash、现实牌局的投注、付费或掉率。纸棋盘上的回合、卡面和编辑选择完全限于游戏。"
+        },
+        {
+          "id": "CRDHNTS02.ALT2",
+          "scene": "角色卡堆见底",
+          "text": "角色头像旁的牌堆数量快见底了。你会先看什么？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "CRDHNT_basic"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "照着这轮手上的牌继续玩",
+              "signal": "pace_flexible"
+            },
+            {
+              "id": "B",
+              "label": "打开弃牌堆，回想刚才用过哪些牌",
+              "signal": "game_recording"
+            }
+          ],
+          "design_purpose": "用装备、配牌和查看现有状态测取舍",
+          "interpretation_boundary": "单人战役也依赖游戏服务器，题面只问已经玩过或确实看到的场景，不承诺服务、匹配时效，也不含网页 Flash、现实牌局的投注、付费或掉率。纸棋盘上的回合、卡面和编辑选择完全限于游戏。"
+        }
+      ]
+    },
+    {
+      "id": "CRDHNTS03",
+      "number": 3,
+      "scene": "这回合留下什么",
+      "variants": [
+        {
+          "id": "CRDHNTS03.V1",
+          "scene": "回合末只留两张",
+          "text": "回合结束，手里四张牌只能留两张。你更想留下哪类？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "CRDHNT_basic"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "留刚才好几次都用得上的牌",
+              "signal": "feedback_engine"
+            },
+            {
+              "id": "B",
+              "label": "留还没试过、下轮想搭一搭的牌",
+              "signal": "build_alchemist"
+            }
+          ],
+          "design_purpose": "用保留牌、过牌和移动反馈区分想法",
+          "interpretation_boundary": "单人战役也依赖游戏服务器，题面只问已经玩过或确实看到的场景，不承诺服务、匹配时效，也不含网页 Flash、现实牌局的投注、付费或掉率。纸棋盘上的回合、卡面和编辑选择完全限于游戏。"
+        },
+        {
+          "id": "CRDHNTS03.ALT1",
+          "scene": "轮到自己可以过",
+          "text": "手里有牌能打，界面也能选过。你怎么取舍？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "CRDHNT_basic"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "先过，想看看对面怎么出牌",
+              "signal": "puzzle_breaker"
+            },
+            {
+              "id": "B",
+              "label": "打已经想好的那张牌",
+              "signal": "quest_board"
+            }
+          ],
+          "design_purpose": "用保留牌、过牌和移动反馈区分想法",
+          "interpretation_boundary": "单人战役也依赖游戏服务器，题面只问已经玩过或确实看到的场景，不承诺服务、匹配时效，也不含网页 Flash、现实牌局的投注、付费或掉率。纸棋盘上的回合、卡面和编辑选择完全限于游戏。"
+        },
+        {
+          "id": "CRDHNTS03.ALT2",
+          "scene": "每轮送的移动牌",
+          "text": "本轮又拿到角色自带的移动牌。棋盘前头还有空格，你选什么？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "CRDHNT_basic"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "先挪小人，看看新格子能做什么",
+              "signal": "wanderer"
+            },
+            {
+              "id": "B",
+              "label": "先用手上别的牌，移动留着一会儿再说",
+              "signal": "pace_flexible"
+            }
+          ],
+          "design_purpose": "用保留牌、过牌和移动反馈区分想法",
+          "interpretation_boundary": "单人战役也依赖游戏服务器，题面只问已经玩过或确实看到的场景，不承诺服务、匹配时效，也不含网页 Flash、现实牌局的投注、付费或掉率。纸棋盘上的回合、卡面和编辑选择完全限于游戏。"
+        }
+      ]
+    },
+    {
+      "id": "CRDHNTS04",
+      "number": 4,
+      "scene": "棋盘出现新格子",
+      "variants": [
+        {
+          "id": "CRDHNTS04.V1",
+          "scene": "见到发光的胜利格",
+          "text": "桌上出现发光的胜利格，这轮刚开始。你先看什么？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "CRDHNT_basic"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "先看界面离目标还差几颗胜利星",
+              "signal": "game_recording"
+            },
+            {
+              "id": "B",
+              "label": "先数棋子和格子相隔几步",
+              "signal": "puzzle_breaker"
+            }
+          ],
+          "design_purpose": "用可视地形、特殊规则和出牌说明选择",
+          "interpretation_boundary": "单人战役也依赖游戏服务器，题面只问已经玩过或确实看到的场景，不承诺服务、匹配时效，也不含网页 Flash、现实牌局的投注、付费或掉率。纸棋盘上的回合、卡面和编辑选择完全限于游戏。"
+        },
+        {
+          "id": "CRDHNTS04.ALT1",
+          "scene": "一格始终没有高亮",
+          "text": "选移动牌后，棋子前有一格没亮。你会怎么做？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "CRDHNT_basic"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "看清是深水还是有东西挡着",
+              "signal": "puzzle_breaker"
+            },
+            {
+              "id": "B",
+              "label": "选另一个已经亮的格子，先把这轮打完",
+              "signal": "quest_board"
+            }
+          ],
+          "design_purpose": "用可视地形、特殊规则和出牌说明选择",
+          "interpretation_boundary": "单人战役也依赖游戏服务器，题面只问已经玩过或确实看到的场景，不承诺服务、匹配时效，也不含网页 Flash、现实牌局的投注、付费或掉率。纸棋盘上的回合、卡面和编辑选择完全限于游戏。"
+        },
+        {
+          "id": "CRDHNTS04.ALT2",
+          "scene": "带倒数的附着牌",
+          "text": "棋子身上有张附着牌，回合数正在往下减。你先关心什么？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "CRDHNT_basic"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "看它这一轮有没有触发新的效果",
+              "signal": "feedback_engine"
+            },
+            {
+              "id": "B",
+              "label": "看还会持续几轮，再定手上这一步",
+              "signal": "systems_builder"
+            }
+          ],
+          "design_purpose": "用可视地形、特殊规则和出牌说明选择",
+          "interpretation_boundary": "单人战役也依赖游戏服务器，题面只问已经玩过或确实看到的场景，不承诺服务、匹配时效，也不含网页 Flash、现实牌局的投注、付费或掉率。纸棋盘上的回合、卡面和编辑选择完全限于游戏。"
+        }
+      ]
+    },
+    {
+      "id": "CRDHNTS05",
+      "number": 5,
+      "scene": "另外一种冒险摆好了",
+      "variants": [
+        {
+          "id": "CRDHNTS05.V1",
+          "scene": "刊物给了预设小队",
+          "text": "打开 Mauve Manticore，棋子和牌已经配好了。你先做什么？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "CRDHNT_early"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "翻翻不熟悉的牌，再开第一回合",
+              "signal": "puzzle_breaker"
+            },
+            {
+              "id": "B",
+              "label": "先玩一回合，想看这一组角色的手感",
+              "signal": "practice_seeker"
+            }
+          ],
+          "design_purpose": "用主战役、固定小队、可选随机模块作取舍",
+          "interpretation_boundary": "单人战役也依赖游戏服务器，题面只问已经玩过或确实看到的场景，不承诺服务、匹配时效，也不含网页 Flash、现实牌局的投注、付费或掉率。纸棋盘上的回合、卡面和编辑选择完全限于游戏。"
+        },
+        {
+          "id": "CRDHNTS05.ALT1",
+          "scene": "可去混沌洞穴",
+          "text": "跑过等级 15 的冒险，地图上看见 Gary 新开的混沌洞穴。你会先做什么？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "CRDHNT_cave"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "先用自己练起来的队接原来的战役",
+              "signal": "growth_keeper"
+            },
+            {
+              "id": "B",
+              "label": "进去看看会遇到哪些不同的棋盘",
+              "signal": "wanderer"
+            }
+          ],
+          "design_purpose": "用主战役、固定小队、可选随机模块作取舍",
+          "interpretation_boundary": "单人战役也依赖游戏服务器，题面只问已经玩过或确实看到的场景，不承诺服务、匹配时效，也不含网页 Flash、现实牌局的投注、付费或掉率。纸棋盘上的回合、卡面和编辑选择完全限于游戏。"
+        },
+        {
+          "id": "CRDHNTS05.ALT2",
+          "scene": "重返混沌洞穴",
+          "text": "解锁重返混沌洞穴后，这回能用自组队。你会带哪支？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "CRDHNT_cave"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "自己一直在养的熟队",
+              "signal": "growth_keeper"
+            },
+            {
+              "id": "B",
+              "label": "带一组还没放在一起用过的棋子",
+              "signal": "build_alchemist"
+            }
+          ],
+          "design_purpose": "用主战役、固定小队、可选随机模块作取舍",
+          "interpretation_boundary": "单人战役也依赖游戏服务器，题面只问已经玩过或确实看到的场景，不承诺服务、匹配时效，也不含网页 Flash、现实牌局的投注、付费或掉率。纸棋盘上的回合、卡面和编辑选择完全限于游戏。"
+        }
+      ]
+    },
+    {
+      "id": "CRDHNTS06",
+      "number": 6,
+      "scene": "亲自摆一张桌子",
+      "variants": [
+        {
+          "id": "CRDHNTS06.V1",
+          "scene": "编辑器的第一张棋盘",
+          "text": "你打开棋盘编辑器，空桌上还什么都没有。你先摆什么？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "CRDHNT_editor"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "先摆格子轮廓，看看场地够不够走",
+              "signal": "creative_edit_trial"
+            },
+            {
+              "id": "B",
+              "label": "从地板图块开始，想清楚这个地方长什么样",
+              "signal": "style_director"
+            }
+          ],
+          "design_purpose": "用不同编辑任务测审美、游玩、复盘",
+          "interpretation_boundary": "单人战役也依赖游戏服务器，题面只问已经玩过或确实看到的场景，不承诺服务、匹配时效，也不含网页 Flash、现实牌局的投注、付费或掉率。纸棋盘上的回合、卡面和编辑选择完全限于游戏。"
+        },
+        {
+          "id": "CRDHNTS06.ALT1",
+          "scene": "桌边装饰和格线",
+          "text": "自制棋盘的格子已经摆好。下一步你最想做什么？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "CRDHNT_editor"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "给桌边加几件道具，做出自己喜欢的样子",
+              "signal": "style_director"
+            },
+            {
+              "id": "B",
+              "label": "先开一局试试，看看格子识不识别",
+              "signal": "feedback_engine"
+            }
+          ],
+          "design_purpose": "用不同编辑任务测审美、游玩、复盘",
+          "interpretation_boundary": "单人战役也依赖游戏服务器，题面只问已经玩过或确实看到的场景，不承诺服务、匹配时效，也不含网页 Flash、现实牌局的投注、付费或掉率。纸棋盘上的回合、卡面和编辑选择完全限于游戏。"
+        },
+        {
+          "id": "CRDHNTS06.ALT2",
+          "scene": "自己做好的冒险",
+          "text": "第一份场景编辑完了。你会怎么收尾？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "CRDHNT_editor"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "先试打一轮，想知道和脑中想的是否一样",
+              "signal": "feedback_engine"
+            },
+            {
+              "id": "B",
+              "label": "保存当前版本，留着下回接着改",
+              "signal": "game_recording"
+            }
+          ],
+          "design_purpose": "用不同编辑任务测审美、游玩、复盘",
+          "interpretation_boundary": "单人战役也依赖游戏服务器，题面只问已经玩过或确实看到的场景，不承诺服务、匹配时效，也不含网页 Flash、现实牌局的投注、付费或掉率。纸棋盘上的回合、卡面和编辑选择完全限于游戏。"
+        }
+      ]
+    },
+    {
+      "id": "CRDHNTS07",
+      "number": 7,
+      "scene": "今天是继续还是换口味",
+      "variants": [
+        {
+          "id": "CRDHNTS07.V1",
+          "scene": "准备第二次单人冒险",
+          "text": "一段冒险已经过了，还能挑下一张地图。你怎么选？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "CRDHNT_steam"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "跑 Gary 刚提到的下一段",
+              "signal": "story_keeper"
+            },
+            {
+              "id": "B",
+              "label": "挑一张还未试过的棋盘，看看规则怎么变",
+              "signal": "wanderer"
+            }
+          ],
+          "design_purpose": "测记录、机动习惯和合作选择",
+          "interpretation_boundary": "单人战役也依赖游戏服务器，题面只问已经玩过或确实看到的场景，不承诺服务、匹配时效，也不含网页 Flash、现实牌局的投注、付费或掉率。纸棋盘上的回合、卡面和编辑选择完全限于游戏。"
+        },
+        {
+          "id": "CRDHNTS07.ALT1",
+          "scene": "还有人没拿定角色",
+          "text": "曾经和朋友开过战役的话，大家还没决定角色，你会怎么选？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "CRDHNT_coop"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "看朋友选了什么牌组，换个牌组搭一搭",
+              "signal": "systems_builder"
+            },
+            {
+              "id": "B",
+              "label": "挑自己最熟的，留时间一起聊怎么开始",
+              "signal": "social_spark"
+            }
+          ],
+          "design_purpose": "测记录、机动习惯和合作选择",
+          "interpretation_boundary": "单人战役也依赖游戏服务器，题面只问已经玩过或确实看到的场景，不承诺服务、匹配时效，也不含网页 Flash、现实牌局的投注、付费或掉率。纸棋盘上的回合、卡面和编辑选择完全限于游戏。"
+        },
+        {
+          "id": "CRDHNTS07.ALT2",
+          "scene": "卡面的常用图标",
+          "text": "一张新卡带着你常见的图标。它第一次进手牌，你想做什么？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "CRDHNT_basic"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "先读完整卡面，再和旧牌比",
+              "signal": "management_status_review"
+            },
+            {
+              "id": "B",
+              "label": "等能用时试一回，看看游戏反馈",
+              "signal": "practice_seeker"
+            }
+          ],
+          "design_purpose": "测记录、机动习惯和合作选择",
+          "interpretation_boundary": "单人战役也依赖游戏服务器，题面只问已经玩过或确实看到的场景，不承诺服务、匹配时效，也不含网页 Flash、现实牌局的投注、付费或掉率。纸棋盘上的回合、卡面和编辑选择完全限于游戏。"
+        }
+      ]
+    },
+    {
+      "id": "CRDHNTS08",
+      "number": 8,
+      "scene": "桌上多了一种新情况",
+      "variants": [
+        {
+          "id": "CRDHNTS08.V1",
+          "scene": "手里的特质牌",
+          "text": "抽到没见过的特质牌，游戏提示它得先打。你最先做什么？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "CRDHNT_basic"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "先照规则打出，直接看棋盘上发生什么",
+              "signal": "feedback_engine"
+            },
+            {
+              "id": "B",
+              "label": "先展开读效果，看看接下来会改变什么",
+              "signal": "puzzle_breaker"
+            }
+          ],
+          "design_purpose": "测先理解规则或先尝试",
+          "interpretation_boundary": "单人战役也依赖游戏服务器，题面只问已经玩过或确实看到的场景，不承诺服务、匹配时效，也不含网页 Flash、现实牌局的投注、付费或掉率。纸棋盘上的回合、卡面和编辑选择完全限于游戏。"
+        },
+        {
+          "id": "CRDHNTS08.ALT1",
+          "scene": "没看过的棋盘颜色",
+          "text": "刊物里的一个社区关用了和 Gary 完全不同的桌面。开局前你看哪里？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "CRDHNT_mag"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "看图块和边角装饰是怎么搭的",
+              "signal": "style_director"
+            },
+            {
+              "id": "B",
+              "label": "看它和以前的棋盘有哪些规则不同",
+              "signal": "puzzle_breaker"
+            }
+          ],
+          "design_purpose": "测先理解规则或先尝试",
+          "interpretation_boundary": "单人战役也依赖游戏服务器，题面只问已经玩过或确实看到的场景，不承诺服务、匹配时效，也不含网页 Flash、现实牌局的投注、付费或掉率。纸棋盘上的回合、卡面和编辑选择完全限于游戏。"
+        },
+        {
+          "id": "CRDHNTS08.ALT2",
+          "scene": "合作轮到自己先打",
+          "text": "曾经合作时轮到你先选出牌或过牌。那一刻你更常做哪件事？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "CRDHNT_coop"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "先试自己想出的那张牌，看看这一轮会怎样",
+              "signal": "practice_seeker"
+            },
+            {
+              "id": "B",
+              "label": "先和朋友说想法，听听他们手里有什么",
+              "signal": "social_spark"
+            }
+          ],
+          "design_purpose": "测先理解规则或先尝试",
+          "interpretation_boundary": "单人战役也依赖游戏服务器，题面只问已经玩过或确实看到的场景，不承诺服务、匹配时效，也不含网页 Flash、现实牌局的投注、付费或掉率。纸棋盘上的回合、卡面和编辑选择完全限于游戏。"
+        }
+      ]
+    },
+    {
+      "id": "CRDHNTS09",
+      "number": 9,
+      "scene": "牌、棋子和桌游的笑点",
+      "variants": [
+        {
+          "id": "CRDHNTS09.V1",
+          "scene": "第一次见 Gary 主持",
+          "text": "回想早期 Gary 当主持的样子，哪点最容易想起来？",
+          "question_type": "experience_reflection",
+          "source_ids": [
+            "CRDHNT_steam"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "像有人亲自在桌边讲这场冒险",
+              "signal": "story_keeper"
+            },
+            {
+              "id": "B",
+              "label": "卡片和小人摆在他面前，像真上了桌",
+              "signal": "style_director"
+            }
+          ],
+          "design_purpose": "回顾造型、主持人的说话方式与玩法",
+          "interpretation_boundary": "单人战役也依赖游戏服务器，题面只问已经玩过或确实看到的场景，不承诺服务、匹配时效，也不含网页 Flash、现实牌局的投注、付费或掉率。纸棋盘上的回合、卡面和编辑选择完全限于游戏。"
+        },
+        {
+          "id": "CRDHNTS09.ALT1",
+          "scene": "Melvin 讲规则",
+          "text": "想起 Melvin 的规则说明，你更喜欢哪部分？",
+          "question_type": "experience_reflection",
+          "source_ids": [
+            "CRDHNT_basic"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "能对照棋盘把回合规则一次弄明白",
+              "signal": "puzzle_breaker"
+            },
+            {
+              "id": "B",
+              "label": "原来规则教程也能写成有人在跟你说话",
+              "signal": "story_keeper"
+            }
+          ],
+          "design_purpose": "回顾造型、主持人的说话方式与玩法",
+          "interpretation_boundary": "单人战役也依赖游戏服务器，题面只问已经玩过或确实看到的场景，不承诺服务、匹配时效，也不含网页 Flash、现实牌局的投注、付费或掉率。纸棋盘上的回合、卡面和编辑选择完全限于游戏。"
+        },
+        {
+          "id": "CRDHNTS09.ALT2",
+          "scene": "像纸棋子的小队",
+          "text": "回想桌上的纸棋子，你最喜欢看哪一点？",
+          "question_type": "experience_reflection",
+          "source_ids": [
+            "CRDHNT_steam"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "人物剪影和桌面颜色配在一起",
+              "signal": "style_director"
+            },
+            {
+              "id": "B",
+              "label": "觉得自己真在指挥一小队熟悉的角色",
+              "signal": "role_player"
+            }
+          ],
+          "design_purpose": "回顾造型、主持人的说话方式与玩法",
+          "interpretation_boundary": "单人战役也依赖游戏服务器，题面只问已经玩过或确实看到的场景，不承诺服务、匹配时效，也不含网页 Flash、现实牌局的投注、付费或掉率。纸棋盘上的回合、卡面和编辑选择完全限于游戏。"
+        }
+      ]
+    },
+    {
+      "id": "CRDHNTS10",
+      "number": 10,
+      "scene": "组好一套自己的牌",
+      "variants": [
+        {
+          "id": "CRDHNTS10.V1",
+          "scene": "第一次换装备后",
+          "text": "想起第一次换件装备就连带换了几张牌，哪个感觉更深？",
+          "question_type": "experience_reflection",
+          "source_ids": [
+            "CRDHNT_basic"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "突然又有好几张没见过的牌可认",
+              "signal": "collector"
+            },
+            {
+              "id": "B",
+              "label": "像自己改了一整套打法",
+              "signal": "build_alchemist"
+            }
+          ],
+          "design_purpose": "回顾装备生成、卡面和画面反馈",
+          "interpretation_boundary": "单人战役也依赖游戏服务器，题面只问已经玩过或确实看到的场景，不承诺服务、匹配时效，也不含网页 Flash、现实牌局的投注、付费或掉率。纸棋盘上的回合、卡面和编辑选择完全限于游戏。"
+        },
+        {
+          "id": "CRDHNTS10.ALT1",
+          "scene": "看胜利星到点",
+          "text": "想起某局在胜利格拿到最后一颗星，你更喜欢哪一点？",
+          "question_type": "experience_reflection",
+          "source_ids": [
+            "CRDHNT_basic"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "弄明白那张棋盘是怎么计分的",
+              "signal": "puzzle_breaker"
+            },
+            {
+              "id": "B",
+              "label": "棋盘明确给了我这轮完成的反馈",
+              "signal": "feedback_engine"
+            }
+          ],
+          "design_purpose": "回顾装备生成、卡面和画面反馈",
+          "interpretation_boundary": "单人战役也依赖游戏服务器，题面只问已经玩过或确实看到的场景，不承诺服务、匹配时效，也不含网页 Flash、现实牌局的投注、付费或掉率。纸棋盘上的回合、卡面和编辑选择完全限于游戏。"
+        },
+        {
+          "id": "CRDHNTS10.ALT2",
+          "scene": "整理过弃牌堆",
+          "text": "回想第一次回看弃牌堆，什么让你后来还想看？",
+          "question_type": "experience_reflection",
+          "source_ids": [
+            "CRDHNT_basic"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "发现牌组里有的牌进手比自己想的频繁",
+              "signal": "management_status_review"
+            },
+            {
+              "id": "B",
+              "label": "能知道刚刚几步到底用了哪些牌",
+              "signal": "game_recording"
+            }
+          ],
+          "design_purpose": "回顾装备生成、卡面和画面反馈",
+          "interpretation_boundary": "单人战役也依赖游戏服务器，题面只问已经玩过或确实看到的场景，不承诺服务、匹配时效，也不含网页 Flash、现实牌局的投注、付费或掉率。纸棋盘上的回合、卡面和编辑选择完全限于游戏。"
+        }
+      ]
+    },
+    {
+      "id": "CRDHNTS11",
+      "number": 11,
+      "scene": "从官方桌换到社区桌",
+      "variants": [
+        {
+          "id": "CRDHNTS11.V1",
+          "scene": "初见杂志关",
+          "text": "回想第一次玩 Mauve Manticore，你最容易想起什么？",
+          "question_type": "experience_reflection",
+          "source_ids": [
+            "CRDHNT_edition"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "别的玩家比我想的更会布置桌面",
+              "signal": "style_director"
+            },
+            {
+              "id": "B",
+              "label": "明明还是同一款游戏，挑战却出乎意料",
+              "signal": "play_inventor"
+            }
+          ],
+          "design_purpose": "回顾自创、共享成品与规则",
+          "interpretation_boundary": "单人战役也依赖游戏服务器，题面只问已经玩过或确实看到的场景，不承诺服务、匹配时效，也不含网页 Flash、现实牌局的投注、付费或掉率。纸棋盘上的回合、卡面和编辑选择完全限于游戏。"
+        },
+        {
+          "id": "CRDHNTS11.ALT1",
+          "scene": "拿预配牌试路",
+          "text": "回想用刊物里的预配队通关，哪个地方更有趣？",
+          "question_type": "experience_reflection",
+          "source_ids": [
+            "CRDHNT_early"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "原来有这些牌和角色我还没自己用过",
+              "signal": "wanderer"
+            },
+            {
+              "id": "B",
+              "label": "突然得在同样的桌游里换一种想法",
+              "signal": "puzzle_breaker"
+            }
+          ],
+          "design_purpose": "回顾自创、共享成品与规则",
+          "interpretation_boundary": "单人战役也依赖游戏服务器，题面只问已经玩过或确实看到的场景，不承诺服务、匹配时效，也不含网页 Flash、现实牌局的投注、付费或掉率。纸棋盘上的回合、卡面和编辑选择完全限于游戏。"
+        },
+        {
+          "id": "CRDHNTS11.ALT2",
+          "scene": "自做棋盘第一次跑",
+          "text": "如果给自己做过棋盘，最想马上再玩的是哪一点？",
+          "question_type": "experience_reflection",
+          "source_ids": [
+            "CRDHNT_editor"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "让之前想好的地图真的能跑起来了",
+              "signal": "play_inventor"
+            },
+            {
+              "id": "B",
+              "label": "试完就能知道哪里要重摆",
+              "signal": "feedback_engine"
+            }
+          ],
+          "design_purpose": "回顾自创、共享成品与规则",
+          "interpretation_boundary": "单人战役也依赖游戏服务器，题面只问已经玩过或确实看到的场景，不承诺服务、匹配时效，也不含网页 Flash、现实牌局的投注、付费或掉率。纸棋盘上的回合、卡面和编辑选择完全限于游戏。"
+        }
+      ]
+    },
+    {
+      "id": "CRDHNTS12",
+      "number": 12,
+      "scene": "还有哪一局想再开",
+      "variants": [
+        {
+          "id": "CRDHNTS12.V1",
+          "scene": "Caverns of Chaos 的下一间",
+          "text": "走过混沌洞穴以后，什么最容易让你再开一局？",
+          "question_type": "experience_reflection",
+          "source_ids": [
+            "CRDHNT_cave"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "想看自己能不能把更多关连着过去",
+              "signal": "rank_worker"
+            },
+            {
+              "id": "B",
+              "label": "下一间的棋盘和人物没见过",
+              "signal": "wanderer"
+            }
+          ],
+          "design_purpose": "比较熟悉规则、多人回忆与新鲜感",
+          "interpretation_boundary": "单人战役也依赖游戏服务器，题面只问已经玩过或确实看到的场景，不承诺服务、匹配时效，也不含网页 Flash、现实牌局的投注、付费或掉率。纸棋盘上的回合、卡面和编辑选择完全限于游戏。"
+        },
+        {
+          "id": "CRDHNTS12.ALT1",
+          "scene": "合玩时轮到朋友",
+          "text": "回想曾经和朋友一起跑 Gary 的局，最记得什么？",
+          "question_type": "experience_reflection",
+          "source_ids": [
+            "CRDHNT_coop"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "每人一个小人，大家互相等着说完",
+              "signal": "social_spark"
+            },
+            {
+              "id": "B",
+              "label": "选了平时不会用的人，学了新的一套牌",
+              "signal": "practice_seeker"
+            }
+          ],
+          "design_purpose": "比较熟悉规则、多人回忆与新鲜感",
+          "interpretation_boundary": "单人战役也依赖游戏服务器，题面只问已经玩过或确实看到的场景，不承诺服务、匹配时效，也不含网页 Flash、现实牌局的投注、付费或掉率。纸棋盘上的回合、卡面和编辑选择完全限于游戏。"
+        },
+        {
+          "id": "CRDHNTS12.ALT2",
+          "scene": "再开一张桌面",
+          "text": "哪种场景最让你想回 Card Hunter？",
+          "question_type": "experience_reflection",
+          "source_ids": [
+            "CRDHNT_steam"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "把 Gary 刚摆上的冒险接着看完",
+              "signal": "story_keeper"
+            },
+            {
+              "id": "B",
+              "label": "找件不同装备，用另一套牌再打一张熟图",
+              "signal": "build_alchemist"
+            }
+          ],
+          "design_purpose": "比较熟悉规则、多人回忆与新鲜感",
+          "interpretation_boundary": "单人战役也依赖游戏服务器，题面只问已经玩过或确实看到的场景，不承诺服务、匹配时效，也不含网页 Flash、现实牌局的投注、付费或掉率。纸棋盘上的回合、卡面和编辑选择完全限于游戏。"
+        }
+      ]
+    }
+  ],
+  "version": "0.5.0+7d994b5c6c79"
+}

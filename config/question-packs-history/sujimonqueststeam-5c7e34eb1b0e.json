@@ -1,0 +1,973 @@
+{
+  "id": "sujimonqueststeam",
+  "title": "勇闯一线天",
+  "game_ids": [
+    "steam-1551630"
+  ],
+  "scope": "Black Train 开发、Kagura Games 发行的 Steam Windows 单人本体，2023-11-10 发行。",
+  "author_review": "edition_verified_official_mechanics_checked_and_copy_reviewed",
+  "player_trial": "not_performed",
+  "status": "released_exploratory",
+  "editorial_notes": [
+    "英文 Sujimon Quest。Steam 简中店页称女主嘉尔，官方截图里也有加鲁的称呼。题目统一采用店页的嘉尔。",
+    "出版商对本体设有成人提示。题面和评分只取普通村庄冒险内容以及已证实的游戏菜单，不呈现成人内容或现实伤害。"
+  ],
+  "modes": [
+    {
+      "id": "default",
+      "label": "勇闯一线天 · Steam Windows",
+      "initial_variants": {}
+    }
+  ],
+  "slots": [
+    {
+      "id": "SUJIMONQUESTS01",
+      "number": 1,
+      "scene": "白天先去哪儿",
+      "variants": [
+        {
+          "id": "SUJIMONQUESTS01.V1",
+          "scene": "村民白天有事找你",
+          "text": "白天，村里有人提起想请你帮忙，你也准备出村。你先做什么？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "SUJIMONQUEST_BASE"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "留下问清楚村民需要什么",
+              "signal": "story_keeper"
+            },
+            {
+              "id": "B",
+              "label": "先出发，继续找传说中的那个人",
+              "signal": "quest_board"
+            }
+          ],
+          "design_purpose": "村落的已知行动和出发方向",
+          "interpretation_boundary": "只问 Steam 本体里真实可见的村落、委托、去神社的路、虚构角色、游戏菜单和叙事。普通开场可回忆不用安装可选外置内容。"
+        },
+        {
+          "id": "SUJIMONQUESTS01.ALT1",
+          "scene": "已经熟悉的各间屋子",
+          "text": "白天回村，想接着帮忙或再看没去过的地方。你会去哪？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "SUJIMONQUEST_BASE"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "看看第一次来时走漏的地方",
+              "signal": "wanderer"
+            },
+            {
+              "id": "B",
+              "label": "找刚才请我帮忙的那位",
+              "signal": "quest_board"
+            }
+          ],
+          "design_purpose": "村落的已知行动和出发方向",
+          "interpretation_boundary": "只问 Steam 本体里真实可见的村落、委托、去神社的路、虚构角色、游戏菜单和叙事。普通开场可回忆不用安装可选外置内容。"
+        },
+        {
+          "id": "SUJIMONQUESTS01.ALT2",
+          "scene": "天色变了再绕村",
+          "text": "同一片村子白天走过一遍，天黑后有时间。你要怎么走？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "SUJIMONQUEST_BASE"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "先看原路有哪里不一样",
+              "signal": "puzzle_breaker"
+            },
+            {
+              "id": "B",
+              "label": "从白天没去的那头走",
+              "signal": "wanderer"
+            }
+          ],
+          "design_purpose": "村落的已知行动和出发方向",
+          "interpretation_boundary": "只问 Steam 本体里真实可见的村落、委托、去神社的路、虚构角色、游戏菜单和叙事。普通开场可回忆不用安装可选外置内容。"
+        }
+      ]
+    },
+    {
+      "id": "SUJIMONQUESTS02",
+      "number": 2,
+      "scene": "通往深林的路",
+      "variants": [
+        {
+          "id": "SUJIMONQUESTS02.V1",
+          "scene": "去森林深处",
+          "text": "太阳还没升起，嘉尔说要往东去森林深处。你接下来会？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "SUJIMONQUEST_DAWN"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "先看看现在这片空地和路口",
+              "signal": "wanderer"
+            },
+            {
+              "id": "B",
+              "label": "沿她说的方向进森林",
+              "signal": "quest_board"
+            }
+          ],
+          "design_purpose": "根据可见树林和主角方向提示选择",
+          "interpretation_boundary": "只问 Steam 本体里真实可见的村落、委托、去神社的路、虚构角色、游戏菜单和叙事。普通开场可回忆不用安装可选外置内容。"
+        },
+        {
+          "id": "SUJIMONQUESTS02.ALT1",
+          "scene": "进树线前的空地",
+          "text": "出了开阔地就要进森林。要是方向有点拿不准，你先怎么做？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "SUJIMONQUEST_DAWN"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "记住来时的树线和路口再进去",
+              "signal": "navigation_information_review"
+            },
+            {
+              "id": "B",
+              "label": "先走一小段，看看面前能通到哪",
+              "signal": "wanderer"
+            }
+          ],
+          "design_purpose": "根据可见树林和主角方向提示选择",
+          "interpretation_boundary": "只问 Steam 本体里真实可见的村落、委托、去神社的路、虚构角色、游戏菜单和叙事。普通开场可回忆不用安装可选外置内容。"
+        },
+        {
+          "id": "SUJIMONQUESTS02.ALT2",
+          "scene": "第一次看见神社",
+          "text": "灰白台阶和水边的神社刚出现在眼前。你会先去哪？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "SUJIMONQUEST_SHRINE"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "先把水边和台阶的方位认清楚",
+              "signal": "navigation_information_review"
+            },
+            {
+              "id": "B",
+              "label": "沿台阶进神社，接着找人",
+              "signal": "quest_board"
+            }
+          ],
+          "design_purpose": "根据可见树林和主角方向提示选择",
+          "interpretation_boundary": "只问 Steam 本体里真实可见的村落、委托、去神社的路、虚构角色、游戏菜单和叙事。普通开场可回忆不用安装可选外置内容。"
+        }
+      ]
+    },
+    {
+      "id": "SUJIMONQUESTS03",
+      "number": 3,
+      "scene": "池边停留",
+      "variants": [
+        {
+          "id": "SUJIMONQUESTS03.V1",
+          "scene": "有花的池塘",
+          "text": "到了有花的池边，你听见嘉尔想起父亲。接着会？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "SUJIMONQUEST_LOTUS"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "读完，看看她为什么惦记父亲",
+              "signal": "story_keeper"
+            },
+            {
+              "id": "B",
+              "label": "记下这个地方，继续去神社",
+              "signal": "quest_board"
+            }
+          ],
+          "design_purpose": "以眼前的地标、提示与路程为取舍",
+          "interpretation_boundary": "只问 Steam 本体里真实可见的村落、委托、去神社的路、虚构角色、游戏菜单和叙事。普通开场可回忆不用安装可选外置内容。"
+        },
+        {
+          "id": "SUJIMONQUESTS03.ALT1",
+          "scene": "树林中的水",
+          "text": "看见林间那一小片水，前面的草路也通。你会？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "SUJIMONQUEST_LOTUS"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "沿草路往神社方向继续",
+              "signal": "quest_board"
+            },
+            {
+              "id": "B",
+              "label": "沿水边走看看能到哪里",
+              "signal": "wanderer"
+            }
+          ],
+          "design_purpose": "以眼前的地标、提示与路程为取舍",
+          "interpretation_boundary": "只问 Steam 本体里真实可见的村落、委托、去神社的路、虚构角色、游戏菜单和叙事。普通开场可回忆不用安装可选外置内容。"
+        },
+        {
+          "id": "SUJIMONQUESTS03.ALT2",
+          "scene": "进神社前的提示",
+          "text": "池边提示目标是森林神社。你判断该往哪走时，更信哪种线索？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "SUJIMONQUEST_LOTUS"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "按刚才读过的台词找方向",
+              "signal": "navigation_information_review"
+            },
+            {
+              "id": "B",
+              "label": "先沿眼前的地形探一段",
+              "signal": "wanderer"
+            }
+          ],
+          "design_purpose": "以眼前的地标、提示与路程为取舍",
+          "interpretation_boundary": "只问 Steam 本体里真实可见的村落、委托、去神社的路、虚构角色、游戏菜单和叙事。普通开场可回忆不用安装可选外置内容。"
+        }
+      ]
+    },
+    {
+      "id": "SUJIMONQUESTS04",
+      "number": 4,
+      "scene": "第一次见辰巳",
+      "variants": [
+        {
+          "id": "SUJIMONQUESTS04.V1",
+          "scene": "屋里第一次对话",
+          "text": "屋里的人还没说自己是谁，就答应帮嘉尔。你会怎么接着看？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "SUJIMONQUEST_ROOM"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "往下一句读，想知道他是不是要找的人",
+              "signal": "puzzle_breaker"
+            },
+            {
+              "id": "B",
+              "label": "先听他说打算怎么帮村子",
+              "signal": "story_keeper"
+            }
+          ],
+          "design_purpose": "把具体对话与代入感变成可见选择",
+          "interpretation_boundary": "只问 Steam 本体里真实可见的村落、委托、去神社的路、虚构角色、游戏菜单和叙事。普通开场可回忆不用安装可选外置内容。"
+        },
+        {
+          "id": "SUJIMONQUESTS04.ALT1",
+          "scene": "辰巳从另一处世界来",
+          "text": "知道辰巳来自另一个世界后，你想先顺着哪个问题玩？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "SUJIMONQUEST_BASE"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "追他怎么到了这一边",
+              "signal": "story_keeper"
+            },
+            {
+              "id": "B",
+              "label": "跟两个人去解决村里的事",
+              "signal": "quest_board"
+            }
+          ],
+          "design_purpose": "把具体对话与代入感变成可见选择",
+          "interpretation_boundary": "只问 Steam 本体里真实可见的村落、委托、去神社的路、虚构角色、游戏菜单和叙事。普通开场可回忆不用安装可选外置内容。"
+        },
+        {
+          "id": "SUJIMONQUESTS04.ALT2",
+          "scene": "屋内台词说完",
+          "text": "房里和辰巳的对话结束了。你下一步会？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "SUJIMONQUEST_ROOM"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "直接跟到两个人同行的下一段",
+              "signal": "quest_board"
+            },
+            {
+              "id": "B",
+              "label": "在屋里走走，把刚才的地方认一下",
+              "signal": "wanderer"
+            }
+          ],
+          "design_purpose": "把具体对话与代入感变成可见选择",
+          "interpretation_boundary": "只问 Steam 本体里真实可见的村落、委托、去神社的路、虚构角色、游戏菜单和叙事。普通开场可回忆不用安装可选外置内容。"
+        }
+      ]
+    },
+    {
+      "id": "SUJIMONQUESTS05",
+      "number": 5,
+      "scene": "回合只看菜单",
+      "variants": [
+        {
+          "id": "SUJIMONQUESTS05.V1",
+          "scene": "一开面板",
+          "text": "林间突然进回合，右下有魔法和道具。你先看哪个？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "SUJIMONQUEST_MENU"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "先看嘉尔这时有哪些魔法",
+              "signal": "puzzle_breaker"
+            },
+            {
+              "id": "B",
+              "label": "先打开道具，看手头备了什么",
+              "signal": "management_status_review"
+            }
+          ],
+          "design_purpose": "用实机按钮、状态和养成取舍",
+          "interpretation_boundary": "只问 Steam 本体里真实可见的村落、委托、去神社的路、虚构角色、游戏菜单和叙事。普通开场可回忆不用安装可选外置内容。"
+        },
+        {
+          "id": "SUJIMONQUESTS05.ALT1",
+          "scene": "状态与操作栏",
+          "text": "回合面板左边写着体力和魔力。你接下来会先？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "SUJIMONQUEST_MENU"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "先看当前菜单亮着哪些可选项",
+              "signal": "navigation_information_review"
+            },
+            {
+              "id": "B",
+              "label": "确认这次魔力还有多少",
+              "signal": "management_status_review"
+            }
+          ],
+          "design_purpose": "用实机按钮、状态和养成取舍",
+          "interpretation_boundary": "只问 Steam 本体里真实可见的村落、委托、去神社的路、虚构角色、游戏菜单和叙事。普通开场可回忆不用安装可选外置内容。"
+        },
+        {
+          "id": "SUJIMONQUESTS05.ALT2",
+          "scene": "回合里两种做法",
+          "text": "进第一次林间回合，你想先按哪一类游戏选项？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "SUJIMONQUEST_MENU"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "选防御，看一回合之后状态怎么变",
+              "signal": "feedback_engine"
+            },
+            {
+              "id": "B",
+              "label": "开魔法栏，先读当前招式的效果",
+              "signal": "puzzle_breaker"
+            }
+          ],
+          "design_purpose": "用实机按钮、状态和养成取舍",
+          "interpretation_boundary": "只问 Steam 本体里真实可见的村落、委托、去神社的路、虚构角色、游戏菜单和叙事。普通开场可回忆不用安装可选外置内容。"
+        }
+      ]
+    },
+    {
+      "id": "SUJIMONQUESTS06",
+      "number": 6,
+      "scene": "路上捡不捡",
+      "variants": [
+        {
+          "id": "SUJIMONQUESTS06.V1",
+          "scene": "掉在树边的宝箱",
+          "text": "经过树林时看到地上有小宝箱。你原本正往下一张图走。会怎么办？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "SUJIMONQUEST_GEAR"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "先走到下一个地点，再决定回不回来",
+              "signal": "quest_board"
+            },
+            {
+              "id": "B",
+              "label": "折过去看宝箱里有什么",
+              "signal": "collector"
+            }
+          ],
+          "design_purpose": "基于装备和可观察的掉落决定时间",
+          "interpretation_boundary": "只问 Steam 本体里真实可见的村落、委托、去神社的路、虚构角色、游戏菜单和叙事。普通开场可回忆不用安装可选外置内容。"
+        },
+        {
+          "id": "SUJIMONQUESTS06.ALT1",
+          "scene": "路上拿到新装备",
+          "text": "游戏路上发现一件装备，你已经有用顺的那套。你怎样处理？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "SUJIMONQUEST_GEAR"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "开装备页看新旧差在哪儿",
+              "signal": "build_alchemist"
+            },
+            {
+              "id": "B",
+              "label": "先放进物品栏，沿原路继续",
+              "signal": "quest_board"
+            }
+          ],
+          "design_purpose": "基于装备和可观察的掉落决定时间",
+          "interpretation_boundary": "只问 Steam 本体里真实可见的村落、委托、去神社的路、虚构角色、游戏菜单和叙事。普通开场可回忆不用安装可选外置内容。"
+        },
+        {
+          "id": "SUJIMONQUESTS06.ALT2",
+          "scene": "出村先查东西",
+          "text": "去神社前，你想确认准备够不够。你先花时间在哪？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "SUJIMONQUEST_BASE"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "找村民把这趟要去的地方问清楚",
+              "signal": "story_keeper"
+            },
+            {
+              "id": "B",
+              "label": "看看道具栏里已经有什么",
+              "signal": "management_status_review"
+            }
+          ],
+          "design_purpose": "基于装备和可观察的掉落决定时间",
+          "interpretation_boundary": "只问 Steam 本体里真实可见的村落、委托、去神社的路、虚构角色、游戏菜单和叙事。普通开场可回忆不用安装可选外置内容。"
+        }
+      ]
+    },
+    {
+      "id": "SUJIMONQUESTS07",
+      "number": 7,
+      "scene": "见过不同的同伴",
+      "variants": [
+        {
+          "id": "SUJIMONQUESTS07.V1",
+          "scene": "两人的第一段路",
+          "text": "嘉尔和辰巳终于同行，你会先多看看哪边？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "SUJIMONQUEST_ROLES"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "嘉尔还在担心的村里那些事",
+              "signal": "story_keeper"
+            },
+            {
+              "id": "B",
+              "label": "辰巳跟着她来到陌生地方的反应",
+              "signal": "role_player"
+            }
+          ],
+          "design_purpose": "尽量用早期主线和后来确有的幻想组队",
+          "interpretation_boundary": "只问 Steam 本体里真实可见的村落、委托、去神社的路、虚构角色、游戏菜单和叙事。普通开场可回忆不用安装可选外置内容。"
+        },
+        {
+          "id": "SUJIMONQUESTS07.ALT1",
+          "scene": "新面孔愿意加入",
+          "text": "有位能加入的游戏同伴出现。原来的两人已经玩顺，你会？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "SUJIMONQUEST_BASE"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "先照熟悉的一队继续推进",
+              "signal": "practice_seeker"
+            },
+            {
+              "id": "B",
+              "label": "把新同伴带上试一段",
+              "signal": "build_alchemist"
+            }
+          ],
+          "design_purpose": "尽量用早期主线和后来确有的幻想组队",
+          "interpretation_boundary": "只问 Steam 本体里真实可见的村落、委托、去神社的路、虚构角色、游戏菜单和叙事。普通开场可回忆不用安装可选外置内容。"
+        },
+        {
+          "id": "SUJIMONQUESTS07.ALT2",
+          "scene": "对传说好奇",
+          "text": "进神社前只知道传说那位在附近，你更想先弄清什么？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "SUJIMONQUEST_SHRINE"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "去找答案，看看那位到底是谁",
+              "signal": "puzzle_breaker"
+            },
+            {
+              "id": "B",
+              "label": "回想嘉尔一路为什么非来不可",
+              "signal": "story_keeper"
+            }
+          ],
+          "design_purpose": "尽量用早期主线和后来确有的幻想组队",
+          "interpretation_boundary": "只问 Steam 本体里真实可见的村落、委托、去神社的路、虚构角色、游戏菜单和叙事。普通开场可回忆不用安装可选外置内容。"
+        }
+      ]
+    },
+    {
+      "id": "SUJIMONQUESTS08",
+      "number": 8,
+      "scene": "环境信息怎么选",
+      "variants": [
+        {
+          "id": "SUJIMONQUESTS08.V1",
+          "scene": "树下的独白",
+          "text": "嘉尔停下来对自己说话，画面里也能看见分岔。你先留意什么？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "SUJIMONQUEST_DAWN"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "往两边扫一眼，看哪条路自己没走过",
+              "signal": "wanderer"
+            },
+            {
+              "id": "B",
+              "label": "先读台词里的去向",
+              "signal": "navigation_information_review"
+            }
+          ],
+          "design_purpose": "在场景和文本之间作行动判断",
+          "interpretation_boundary": "只问 Steam 本体里真实可见的村落、委托、去神社的路、虚构角色、游戏菜单和叙事。普通开场可回忆不用安装可选外置内容。"
+        },
+        {
+          "id": "SUJIMONQUESTS08.ALT1",
+          "scene": "神社地砖和入口",
+          "text": "进森林神社后，灰石地砖铺出几段不同的路。你接着怎么看？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "SUJIMONQUEST_SHRINE"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "先找台词指向的那一边",
+              "signal": "quest_board"
+            },
+            {
+              "id": "B",
+              "label": "靠边走走，把建筑布局看明白",
+              "signal": "wanderer"
+            }
+          ],
+          "design_purpose": "在场景和文本之间作行动判断",
+          "interpretation_boundary": "只问 Steam 本体里真实可见的村落、委托、去神社的路、虚构角色、游戏菜单和叙事。普通开场可回忆不用安装可选外置内容。"
+        },
+        {
+          "id": "SUJIMONQUESTS08.ALT2",
+          "scene": "再要进一段林地",
+          "text": "从村里出来重新进林地时，你一般先做什么？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "SUJIMONQUEST_PLAY"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "先换一条没多走过的边路",
+              "signal": "wanderer"
+            },
+            {
+              "id": "B",
+              "label": "按先前熟悉的方向走",
+              "signal": "practice_seeker"
+            }
+          ],
+          "design_purpose": "在场景和文本之间作行动判断",
+          "interpretation_boundary": "只问 Steam 本体里真实可见的村落、委托、去神社的路、虚构角色、游戏菜单和叙事。普通开场可回忆不用安装可选外置内容。"
+        }
+      ]
+    },
+    {
+      "id": "SUJIMONQUESTS09",
+      "number": 9,
+      "scene": "主角两人印象",
+      "variants": [
+        {
+          "id": "SUJIMONQUESTS09.V1",
+          "scene": "嘉尔出村的原因",
+          "text": "回想嘉尔第一次决定离开村子，你最记得哪部分？",
+          "question_type": "experience_reflection",
+          "source_ids": [
+            "SUJIMONQUEST_BASE"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "她想救下村里那些人",
+              "signal": "story_keeper"
+            },
+            {
+              "id": "B",
+              "label": "我跟她一起走出熟悉村子的一刻",
+              "signal": "role_player"
+            }
+          ],
+          "design_purpose": "回顾开场对话与关系",
+          "interpretation_boundary": "只问 Steam 本体里真实可见的村落、委托、去神社的路、虚构角色、游戏菜单和叙事。普通开场可回忆不用安装可选外置内容。"
+        },
+        {
+          "id": "SUJIMONQUESTS09.ALT1",
+          "scene": "辰巳的前后反差",
+          "text": "从屋里相遇开始，辰巳哪一点留下印象？",
+          "question_type": "experience_reflection",
+          "source_ids": [
+            "SUJIMONQUEST_ROLES"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "突然发现他是从另一处世界来的",
+              "signal": "puzzle_breaker"
+            },
+            {
+              "id": "B",
+              "label": "看起来不好说话，开口却愿意帮忙",
+              "signal": "story_keeper"
+            }
+          ],
+          "design_purpose": "回顾开场对话与关系",
+          "interpretation_boundary": "只问 Steam 本体里真实可见的村落、委托、去神社的路、虚构角色、游戏菜单和叙事。普通开场可回忆不用安装可选外置内容。"
+        },
+        {
+          "id": "SUJIMONQUESTS09.ALT2",
+          "scene": "屋里还没亮出名字",
+          "text": "第一次见到屋里的人时，他还没说名字。你喜欢哪个瞬间？",
+          "question_type": "experience_reflection",
+          "source_ids": [
+            "SUJIMONQUEST_ROOM"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "他张口就肯定嘉尔做过的事",
+              "signal": "story_keeper"
+            },
+            {
+              "id": "B",
+              "label": "开始猜他和传说有什么关系",
+              "signal": "puzzle_breaker"
+            }
+          ],
+          "design_purpose": "回顾开场对话与关系",
+          "interpretation_boundary": "只问 Steam 本体里真实可见的村落、委托、去神社的路、虚构角色、游戏菜单和叙事。普通开场可回忆不用安装可选外置内容。"
+        }
+      ]
+    },
+    {
+      "id": "SUJIMONQUESTS10",
+      "number": 10,
+      "scene": "路上的风景",
+      "variants": [
+        {
+          "id": "SUJIMONQUESTS10.V1",
+          "scene": "林池很安静",
+          "text": "回想那片林间池塘，你一想到哪里就知道是那里？",
+          "question_type": "experience_reflection",
+          "source_ids": [
+            "SUJIMONQUEST_LOTUS"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "那条贴着水面绕过来的小路",
+              "signal": "wanderer"
+            },
+            {
+              "id": "B",
+              "label": "水里那小片颜色不同的花",
+              "signal": "style_director"
+            }
+          ],
+          "design_purpose": "回想三种确切场景的像素视觉与方向",
+          "interpretation_boundary": "只问 Steam 本体里真实可见的村落、委托、去神社的路、虚构角色、游戏菜单和叙事。普通开场可回忆不用安装可选外置内容。"
+        },
+        {
+          "id": "SUJIMONQUESTS10.ALT1",
+          "scene": "一眼看见树线",
+          "text": "进森林前的亮色空地，什么更留在脑里？",
+          "question_type": "experience_reflection",
+          "source_ids": [
+            "SUJIMONQUEST_DAWN"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "成排树和亮草地拼在一起的样子",
+              "signal": "style_director"
+            },
+            {
+              "id": "B",
+              "label": "找东边方向时反复对了几次路",
+              "signal": "navigation_information_review"
+            }
+          ],
+          "design_purpose": "回想三种确切场景的像素视觉与方向",
+          "interpretation_boundary": "只问 Steam 本体里真实可见的村落、委托、去神社的路、虚构角色、游戏菜单和叙事。普通开场可回忆不用安装可选外置内容。"
+        },
+        {
+          "id": "SUJIMONQUESTS10.ALT2",
+          "scene": "森林神社的模样",
+          "text": "到神社的时候，你更记得游戏的哪部分？",
+          "question_type": "experience_reflection",
+          "source_ids": [
+            "SUJIMONQUEST_SHRINE"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "终于弄清嘉尔要到的地方是什么样",
+              "signal": "wanderer"
+            },
+            {
+              "id": "B",
+              "label": "灰石台阶和旁边的水",
+              "signal": "style_director"
+            }
+          ],
+          "design_purpose": "回想三种确切场景的像素视觉与方向",
+          "interpretation_boundary": "只问 Steam 本体里真实可见的村落、委托、去神社的路、虚构角色、游戏菜单和叙事。普通开场可回忆不用安装可选外置内容。"
+        }
+      ]
+    },
+    {
+      "id": "SUJIMONQUESTS11",
+      "number": 11,
+      "scene": "玩的过程为什么有意思",
+      "variants": [
+        {
+          "id": "SUJIMONQUESTS11.V1",
+          "scene": "林间第一次开菜单",
+          "text": "回想第一次看到魔法和道具都在的那场，你最记得哪点？",
+          "question_type": "experience_reflection",
+          "source_ids": [
+            "SUJIMONQUEST_MENU"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "发现能在同一回合切着看不同选项",
+              "signal": "puzzle_breaker"
+            },
+            {
+              "id": "B",
+              "label": "越来越熟悉这套经典回合节奏",
+              "signal": "practice_seeker"
+            }
+          ],
+          "design_purpose": "回顾回合界面、任务和分路选择",
+          "interpretation_boundary": "只问 Steam 本体里真实可见的村落、委托、去神社的路、虚构角色、游戏菜单和叙事。普通开场可回忆不用安装可选外置内容。"
+        },
+        {
+          "id": "SUJIMONQUESTS11.ALT1",
+          "scene": "白日帮过一次忙",
+          "text": "回想在村里接受的那件事，什么让你还愿意管下一件？",
+          "question_type": "experience_reflection",
+          "source_ids": [
+            "SUJIMONQUEST_BASE"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "喜欢把答应的事一个个做完",
+              "signal": "quest_board"
+            },
+            {
+              "id": "B",
+              "label": "想听村民亲口说清他遇到什么",
+              "signal": "story_keeper"
+            }
+          ],
+          "design_purpose": "回顾回合界面、任务和分路选择",
+          "interpretation_boundary": "只问 Steam 本体里真实可见的村落、委托、去神社的路、虚构角色、游戏菜单和叙事。普通开场可回忆不用安装可选外置内容。"
+        },
+        {
+          "id": "SUJIMONQUESTS11.ALT2",
+          "scene": "拐回去捡到了",
+          "text": "回想一次偏离原定方向找到的游戏道具，哪点满足感更强？",
+          "question_type": "experience_reflection",
+          "source_ids": [
+            "SUJIMONQUEST_GEAR"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "走漏的角落真有东西能捡",
+              "signal": "collector"
+            },
+            {
+              "id": "B",
+              "label": "我想起路怎么接，回头很快找到了",
+              "signal": "navigation_information_review"
+            }
+          ],
+          "design_purpose": "回顾回合界面、任务和分路选择",
+          "interpretation_boundary": "只问 Steam 本体里真实可见的村落、委托、去神社的路、虚构角色、游戏菜单和叙事。普通开场可回忆不用安装可选外置内容。"
+        }
+      ]
+    },
+    {
+      "id": "SUJIMONQUESTS12",
+      "number": 12,
+      "scene": "想再回到哪段",
+      "variants": [
+        {
+          "id": "SUJIMONQUESTS12.V1",
+          "scene": "开头重新走一次",
+          "text": "如果要从开场再玩一段，你会补什么？",
+          "question_type": "experience_reflection",
+          "source_ids": [
+            "SUJIMONQUEST_BASE"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "在进森林前把每条路多逛一下",
+              "signal": "wanderer"
+            },
+            {
+              "id": "B",
+              "label": "在村里多问两句，把大家的情况弄明白",
+              "signal": "story_keeper"
+            }
+          ],
+          "design_purpose": "按普通剧情、走图与养成回顾",
+          "interpretation_boundary": "只问 Steam 本体里真实可见的村落、委托、去神社的路、虚构角色、游戏菜单和叙事。普通开场可回忆不用安装可选外置内容。"
+        },
+        {
+          "id": "SUJIMONQUESTS12.ALT1",
+          "scene": "再看池边那段",
+          "text": "想起池边嘉尔说想让父亲回来，你还想看什么？",
+          "question_type": "experience_reflection",
+          "source_ids": [
+            "SUJIMONQUEST_LOTUS"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "她接下来的决定怎么受这件事影响",
+              "signal": "story_keeper"
+            },
+            {
+              "id": "B",
+              "label": "那次经过池边时我忽略了哪些画面",
+              "signal": "style_director"
+            }
+          ],
+          "design_purpose": "按普通剧情、走图与养成回顾",
+          "interpretation_boundary": "只问 Steam 本体里真实可见的村落、委托、去神社的路、虚构角色、游戏菜单和叙事。普通开场可回忆不用安装可选外置内容。"
+        },
+        {
+          "id": "SUJIMONQUESTS12.ALT2",
+          "scene": "已经找到的同伴",
+          "text": "想起第一次带进队伍的新同伴，你更愿意重玩什么？",
+          "question_type": "experience_reflection",
+          "source_ids": [
+            "SUJIMONQUEST_BASE"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "接着看他们后来还有什么故事",
+              "signal": "story_keeper"
+            },
+            {
+              "id": "B",
+              "label": "换一组伙伴，比较菜单里的选择",
+              "signal": "build_alchemist"
+            }
+          ],
+          "design_purpose": "按普通剧情、走图与养成回顾",
+          "interpretation_boundary": "只问 Steam 本体里真实可见的村落、委托、去神社的路、虚构角色、游戏菜单和叙事。普通开场可回忆不用安装可选外置内容。"
+        }
+      ]
+    }
+  ],
+  "version": "0.5.0+5c7e34eb1b0e"
+}

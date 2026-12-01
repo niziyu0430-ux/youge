@@ -396,10 +396,11 @@ def main():
                 'catalogue_origin':'native_pc_supplement', 'inclusion_rationale':'中文PC端游、独立客户端或历史常玩作品补充；不包含手机专属产品。'}
         if check.get('status') not in ['publisher_identity_observed','verified_historical_reference']:
             game['candidate_reason'] = '发行方来源或作品名称仍需核对'
-        # Global store and Chinese service pages can describe the same PC work.
-        # Only exact original-name matches merge; similarly named sequels never do.
+        # A native release may share its title with an unrelated Steam game.
+        distinct_steam_ids = set(seed.get('distinct_steam_ids', ()))
         equivalent=next((existing for existing in games.values() if
                         existing['id'].startswith('steam-') and
+                        existing['id'] not in distinct_steam_ids and
                         key(existing['original_title'])==key(game['original_title'])),None)
         if equivalent:
             if not game.get('candidate_reason'):

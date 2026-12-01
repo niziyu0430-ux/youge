@@ -1,0 +1,1000 @@
+{
+  "id": "bombvehiclesteam",
+  "title": "爆弹战车：放置点击",
+  "game_ids": [
+    "steam-3376850"
+  ],
+  "scope": "2025-06-19 发行的 RimmindGame Windows 简中单机 Steam App 3376850 本体，含正式公开的抢先体验更新。只问已经玩到的美术、放置、车库和管理栏目。",
+  "author_review": "edition_verified_official_mechanics_checked_and_copy_reviewed",
+  "player_trial": "not_performed",
+  "status": "released_exploratory",
+  "editorial_notes": [
+    "官方英文 Bomb Vehicle Idle Clicker。Steam 是已经公开的抢先体验本体。车图 UI 以更新后实际玩过的版本理解；不假定展示图里的每个载具都包含在本体。",
+    "避开需另买的列车、赤红狼王、猛犸、战争女仆等。农场、研究、更新新增渲染为体验后才选的替换，每槽仍有普通汽车、装备或进度替换。"
+  ],
+  "modes": [
+    {
+      "id": "default",
+      "label": "爆弹战车：放置点击 · Steam Windows",
+      "initial_variants": {}
+    }
+  ],
+  "slots": [
+    {
+      "id": "BOMBVEHS01",
+      "number": 1,
+      "scene": "选车时先看什么",
+      "variants": [
+        {
+          "id": "BOMBVEHS01.V1",
+          "scene": "两张车卡",
+          "text": "强化车间里有一辆眼熟的皮卡和一辆没用过的车。你先点哪个？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "BOMBVEH_FACTORY"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "先开皮卡的信息，看目前养到哪儿了",
+              "signal": "growth_keeper"
+            },
+            {
+              "id": "B",
+              "label": "先点新车看看外观和介绍",
+              "signal": "wanderer"
+            }
+          ],
+          "design_purpose": "车库信息与喜欢的车辆外观",
+          "interpretation_boundary": "仅问虚构游戏菜单、物件、车辆外观、放置进度和角色管理，不涉及现实爆炸、武器、车辆维修、交易或数值套利。"
+        },
+        {
+          "id": "BOMBVEHS01.ALT1",
+          "scene": "还在第一页",
+          "text": "车卡排满了，底下还有翻页。你这会儿做什么？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "BOMBVEH_FACTORY"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "往后翻一页，看看还有什么车型",
+              "signal": "collector"
+            },
+            {
+              "id": "B",
+              "label": "先把眼前喜欢的那辆选好",
+              "signal": "role_player"
+            }
+          ],
+          "design_purpose": "车库信息与喜欢的车辆外观",
+          "interpretation_boundary": "仅问虚构游戏菜单、物件、车辆外观、放置进度和角色管理，不涉及现实爆炸、武器、车辆维修、交易或数值套利。"
+        },
+        {
+          "id": "BOMBVEHS01.ALT2",
+          "scene": "已有新车",
+          "text": "刚收下一辆游戏车。这会儿时间不多，你想做什么？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "BOMBVEH_BASE",
+            "BOMBVEH_FACTORY",
+            "BOMBVEH_QUEUE"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "先从队列页换上，看看它出现时什么样",
+              "signal": "build_alchemist"
+            },
+            {
+              "id": "B",
+              "label": "先读这辆的信息，其他之后再说",
+              "signal": "navigation_information_review"
+            }
+          ],
+          "design_purpose": "车库信息与喜欢的车辆外观",
+          "interpretation_boundary": "仅问虚构游戏菜单、物件、车辆外观、放置进度和角色管理，不涉及现实爆炸、武器、车辆维修、交易或数值套利。"
+        }
+      ]
+    },
+    {
+      "id": "BOMBVEHS02",
+      "number": 2,
+      "scene": "把车摆进队列",
+      "variants": [
+        {
+          "id": "BOMBVEHS02.V1",
+          "scene": "队列里的老车",
+          "text": "队列里全是熟悉的车，今天只想改一处。你怎么选？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "BOMBVEH_QUEUE"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "给新拿到的腾个位置，先看这一局",
+              "signal": "build_alchemist"
+            },
+            {
+              "id": "B",
+              "label": "把最喜欢的留在栏里，换另一个",
+              "signal": "role_player"
+            }
+          ],
+          "design_purpose": "在游戏界面保持熟悉组合或试外观差异",
+          "interpretation_boundary": "仅问虚构游戏菜单、物件、车辆外观、放置进度和角色管理，不涉及现实爆炸、武器、车辆维修、交易或数值套利。"
+        },
+        {
+          "id": "BOMBVEHS02.ALT1",
+          "scene": "等到三张车卡都亮起来",
+          "text": "队列有三张车卡，你想只留下两种车身样式。怎么排？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "BOMBVEH_QUEUE",
+            "BOMBVEH_SUN"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "先让几辆在画面上看起来好认",
+              "signal": "style_director"
+            },
+            {
+              "id": "B",
+              "label": "留着上次的队列，省点时间开下一局",
+              "signal": "quest_board"
+            }
+          ],
+          "design_purpose": "在游戏界面保持熟悉组合或试外观差异",
+          "interpretation_boundary": "仅问虚构游戏菜单、物件、车辆外观、放置进度和角色管理，不涉及现实爆炸、武器、车辆维修、交易或数值套利。"
+        },
+        {
+          "id": "BOMBVEHS02.ALT2",
+          "scene": "换车就只有几分钟",
+          "text": "眼前车卡可以换了，你会怎么试？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "BOMBVEH_QUEUE"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "一口气排成没用过的一组",
+              "signal": "play_inventor"
+            },
+            {
+              "id": "B",
+              "label": "只换掉一张，记得比较前后的感觉",
+              "signal": "feedback_engine"
+            }
+          ],
+          "design_purpose": "在游戏界面保持熟悉组合或试外观差异",
+          "interpretation_boundary": "仅问虚构游戏菜单、物件、车辆外观、放置进度和角色管理，不涉及现实爆炸、武器、车辆维修、交易或数值套利。"
+        }
+      ]
+    },
+    {
+      "id": "BOMBVEHS03",
+      "number": 3,
+      "scene": "装备格和零碎快塞满",
+      "variants": [
+        {
+          "id": "BOMBVEHS03.V1",
+          "scene": "有锁的小角标",
+          "text": "仓库里有些格带小锁。你会怎么翻？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "BOMBVEH_GEAR",
+            "BOMBVEH_UPDATE"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "先把锁住的留在收藏里，再查看新东西",
+              "signal": "collector"
+            },
+            {
+              "id": "B",
+              "label": "先找刚进来那件的详情，其他不用现在仔细看",
+              "signal": "navigation_information_review"
+            }
+          ],
+          "design_purpose": "在游戏装备菜单整理或维持进度",
+          "interpretation_boundary": "仅问虚构游戏菜单、物件、车辆外观、放置进度和角色管理，不涉及现实爆炸、武器、车辆维修、交易或数值套利。"
+        },
+        {
+          "id": "BOMBVEHS03.ALT1",
+          "scene": "车旁几个空格",
+          "text": "车周围有几格装备还空着。你先做什么？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "BOMBVEH_GEAR"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "先看看原来常用的装法能不能补齐",
+              "signal": "systems_builder"
+            },
+            {
+              "id": "B",
+              "label": "打开一件新部件，看看它有没有对应的格",
+              "signal": "build_alchemist"
+            }
+          ],
+          "design_purpose": "在游戏装备菜单整理或维持进度",
+          "interpretation_boundary": "仅问虚构游戏菜单、物件、车辆外观、放置进度和角色管理，不涉及现实爆炸、武器、车辆维修、交易或数值套利。"
+        },
+        {
+          "id": "BOMBVEHS03.ALT2",
+          "scene": "一堆东西刚落进来",
+          "text": "挂机回来，装备页多了不少图标。你怎么收尾？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "BOMBVEH_GEAR",
+            "BOMBVEH_BASE"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "先点开几件有意思的，读它们的游戏属性",
+              "signal": "collector"
+            },
+            {
+              "id": "B",
+              "label": "等退回车库再一次处理，先接着过关",
+              "signal": "quest_board"
+            }
+          ],
+          "design_purpose": "在游戏装备菜单整理或维持进度",
+          "interpretation_boundary": "仅问虚构游戏菜单、物件、车辆外观、放置进度和角色管理，不涉及现实爆炸、武器、车辆维修、交易或数值套利。"
+        }
+      ]
+    },
+    {
+      "id": "BOMBVEHS04",
+      "number": 4,
+      "scene": "去哪个车间",
+      "variants": [
+        {
+          "id": "BOMBVEHS04.V1",
+          "scene": "两件游戏装备符合升级",
+          "text": "升级车间里有两件能融合的游戏装备。你怎么来？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "BOMBVEH_WORK"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "有多件需要整理时用一键，再继续玩",
+              "signal": "systems_builder"
+            },
+            {
+              "id": "B",
+              "label": "自己挑一次，看看页面的结果",
+              "signal": "feedback_engine"
+            }
+          ],
+          "design_purpose": "在游戏功能选择里的整理和阶段安排",
+          "interpretation_boundary": "仅问虚构游戏菜单、物件、车辆外观、放置进度和角色管理，不涉及现实爆炸、武器、车辆维修、交易或数值套利。"
+        },
+        {
+          "id": "BOMBVEHS04.ALT1",
+          "scene": "现在不想翻那么多",
+          "text": "战争工厂开着，手上还有重复的图标。你先去哪？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "BOMBVEH_WORK"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "去回收车间，逐件处理不想留的",
+              "signal": "management_status_review"
+            },
+            {
+              "id": "B",
+              "label": "去材料车间看看手上几种颜色还缺什么",
+              "signal": "systems_builder"
+            }
+          ],
+          "design_purpose": "在游戏功能选择里的整理和阶段安排",
+          "interpretation_boundary": "仅问虚构游戏菜单、物件、车辆外观、放置进度和角色管理，不涉及现实爆炸、武器、车辆维修、交易或数值套利。"
+        },
+        {
+          "id": "BOMBVEHS04.ALT2",
+          "scene": "批量跑在后面",
+          "text": "已经有一批强化工作要处理。你会怎么安排？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "BOMBVEH_WORK",
+            "BOMBVEH_UPDATE"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "留在车间，等这批出来再核对装备",
+              "signal": "feedback_engine"
+            },
+            {
+              "id": "B",
+              "label": "让它在后台跑，先回关卡界面",
+              "signal": "pace_flexible"
+            }
+          ],
+          "design_purpose": "在游戏功能选择里的整理和阶段安排",
+          "interpretation_boundary": "仅问虚构游戏菜单、物件、车辆外观、放置进度和角色管理，不涉及现实爆炸、武器、车辆维修、交易或数值套利。"
+        }
+      ]
+    },
+    {
+      "id": "BOMBVEHS05",
+      "number": 5,
+      "scene": "先看进度还是看风景",
+      "variants": [
+        {
+          "id": "BOMBVEHS05.V1",
+          "scene": "右下有个任务数字",
+          "text": "深紫天空下车队自己跑着。你目光先放哪儿？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "BOMBVEH_CLOUD"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "看看右下任务数字还差多少",
+              "signal": "quest_board"
+            },
+            {
+              "id": "B",
+              "label": "先看两辆车从风车背景前开过去",
+              "signal": "style_director"
+            }
+          ],
+          "design_purpose": "对已经进入的普通关卡读任务或观看",
+          "interpretation_boundary": "仅问虚构游戏菜单、物件、车辆外观、放置进度和角色管理，不涉及现实爆炸、武器、车辆维修、交易或数值套利。"
+        },
+        {
+          "id": "BOMBVEHS05.ALT1",
+          "scene": "换了沙地颜色",
+          "text": "车队跑到有仙人掌的区域，你先留意什么？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "BOMBVEH_SUN"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "沿着任务条跟这一段的游戏进度",
+              "signal": "quest_board"
+            },
+            {
+              "id": "B",
+              "label": "看看地区里还有哪些没见过的图案",
+              "signal": "wanderer"
+            }
+          ],
+          "design_purpose": "对已经进入的普通关卡读任务或观看",
+          "interpretation_boundary": "仅问虚构游戏菜单、物件、车辆外观、放置进度和角色管理，不涉及现实爆炸、武器、车辆维修、交易或数值套利。"
+        },
+        {
+          "id": "BOMBVEHS05.ALT2",
+          "scene": "一眼发现车卡",
+          "text": "花田那页，左上车辆卡和右下任务都看得见。你怎么跟进度？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "BOMBVEH_MEADOW",
+            "BOMBVEH_QUEUE"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "先认车卡，看看谁正和自己想的一样",
+              "signal": "role_player"
+            },
+            {
+              "id": "B",
+              "label": "先跟任务计数，等它走完这一段",
+              "signal": "quest_board"
+            }
+          ],
+          "design_purpose": "对已经进入的普通关卡读任务或观看",
+          "interpretation_boundary": "仅问虚构游戏菜单、物件、车辆外观、放置进度和角色管理，不涉及现实爆炸、武器、车辆维修、交易或数值套利。"
+        }
+      ]
+    },
+    {
+      "id": "BOMBVEHS06",
+      "number": 6,
+      "scene": "留着完整画面还是换设置",
+      "variants": [
+        {
+          "id": "BOMBVEHS06.V1",
+          "scene": "挂机要不要换显示",
+          "text": "要让游戏先跑一会儿。选项里有简化显示，你会用吗？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "BOMBVEH_UPDATE",
+            "BOMBVEH_BASE",
+            "BOMBVEH_CLOUD"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "留在完整模式，回来看颜色和车怎么动",
+              "signal": "style_director"
+            },
+            {
+              "id": "B",
+              "label": "先切简化，让它安静跑上一阵",
+              "signal": "pace_flexible"
+            }
+          ],
+          "design_purpose": "调整注意力或画面负担",
+          "interpretation_boundary": "仅问虚构游戏菜单、物件、车辆外观、放置进度和角色管理，不涉及现实爆炸、武器、车辆维修、交易或数值套利。"
+        },
+        {
+          "id": "BOMBVEHS06.ALT1",
+          "scene": "回来先按哪页",
+          "text": "挂了一阵回来，当前区域还在跑。你先做什么？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "BOMBVEH_MEADOW",
+            "BOMBVEH_FACTORY",
+            "BOMBVEH_GEAR"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "看游戏右下目前跑到哪一步",
+              "signal": "quest_board"
+            },
+            {
+              "id": "B",
+              "label": "直接去车库，翻翻刚才有哪些新收获",
+              "signal": "collector"
+            }
+          ],
+          "design_purpose": "调整注意力或画面负担",
+          "interpretation_boundary": "仅问虚构游戏菜单、物件、车辆外观、放置进度和角色管理，不涉及现实爆炸、武器、车辆维修、交易或数值套利。"
+        },
+        {
+          "id": "BOMBVEHS06.ALT2",
+          "scene": "想仔细看场景",
+          "text": "之前一直用简化显示，今晚想坐下玩几分钟。你先做什么？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "BOMBVEH_UPDATE",
+            "BOMBVEH_MEADOW",
+            "BOMBVEH_FACTORY"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "保持简化，先理理车库待处理的事",
+              "signal": "systems_builder"
+            },
+            {
+              "id": "B",
+              "label": "切回完整画面，看看花田背景和车辆",
+              "signal": "style_director"
+            }
+          ],
+          "design_purpose": "调整注意力或画面负担",
+          "interpretation_boundary": "仅问虚构游戏菜单、物件、车辆外观、放置进度和角色管理，不涉及现实爆炸、武器、车辆维修、交易或数值套利。"
+        }
+      ]
+    },
+    {
+      "id": "BOMBVEHS07",
+      "number": 7,
+      "scene": "颜色背后的管理",
+      "variants": [
+        {
+          "id": "BOMBVEHS07.V1",
+          "scene": "绿色研究页的两栏",
+          "text": "研究中心左边是项目进度，右边有研究员。你先看哪栏？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "BOMBVEH_LAB"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "看一眼哪条快跑完，接着安排项目",
+              "signal": "systems_builder"
+            },
+            {
+              "id": "B",
+              "label": "先查看研究员头像，看看这一组都有谁",
+              "signal": "role_player"
+            }
+          ],
+          "design_purpose": "在研究/普通车库做可达的进度安排",
+          "interpretation_boundary": "仅问虚构游戏菜单、物件、车辆外观、放置进度和角色管理，不涉及现实爆炸、武器、车辆维修、交易或数值套利。"
+        },
+        {
+          "id": "BOMBVEHS07.ALT1",
+          "scene": "学院是另一个页签",
+          "text": "研究项目还在走，学院能点开了。你要去哪里？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "BOMBVEH_LAB"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "留在当前列表，先理好进行的项目",
+              "signal": "systems_builder"
+            },
+            {
+              "id": "B",
+              "label": "翻学院看看研究员能做什么",
+              "signal": "growth_keeper"
+            }
+          ],
+          "design_purpose": "在研究/普通车库做可达的进度安排",
+          "interpretation_boundary": "仅问虚构游戏菜单、物件、车辆外观、放置进度和角色管理，不涉及现实爆炸、武器、车辆维修、交易或数值套利。"
+        },
+        {
+          "id": "BOMBVEHS07.ALT2",
+          "scene": "车库回来只剩片刻",
+          "text": "车库里显示不少车卡和可提升栏目。你现在优先哪件事？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "BOMBVEH_FACTORY",
+            "BOMBVEH_BASE"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "把力气留给现在常用的一辆",
+              "signal": "growth_keeper"
+            },
+            {
+              "id": "B",
+              "label": "先把自己能选的车都认一遍",
+              "signal": "collector"
+            }
+          ],
+          "design_purpose": "在研究/普通车库做可达的进度安排",
+          "interpretation_boundary": "仅问虚构游戏菜单、物件、车辆外观、放置进度和角色管理，不涉及现实爆炸、武器、车辆维修、交易或数值套利。"
+        }
+      ]
+    },
+    {
+      "id": "BOMBVEHS08",
+      "number": 8,
+      "scene": "自由留一段时间",
+      "variants": [
+        {
+          "id": "BOMBVEHS08.V1",
+          "scene": "农场右栏有倒时",
+          "text": "农场的地块里显示产量预估和倒时。你准备怎么做？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "BOMBVEH_FARM"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "翻去建筑中心，看看有哪些东西能摆",
+              "signal": "systems_builder"
+            },
+            {
+              "id": "B",
+              "label": "看看当前地块什么时候跑完",
+              "signal": "management_status_review"
+            }
+          ],
+          "design_purpose": "在游戏地块、车库和关卡之间安排活动",
+          "interpretation_boundary": "仅问虚构游戏菜单、物件、车辆外观、放置进度和角色管理，不涉及现实爆炸、武器、车辆维修、交易或数值套利。"
+        },
+        {
+          "id": "BOMBVEHS08.ALT1",
+          "scene": "新地块已经能看",
+          "text": "末日农场里刚看见一块新地。你怎么花剩下的时间？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "BOMBVEH_FARM",
+            "BOMBVEH_FACTORY"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "点开新地，看看能安排怎样的虚拟用途",
+              "signal": "systems_builder"
+            },
+            {
+              "id": "B",
+              "label": "先切回之前的车库进度，地块下回再看",
+              "signal": "quest_board"
+            }
+          ],
+          "design_purpose": "在游戏地块、车库和关卡之间安排活动",
+          "interpretation_boundary": "仅问虚构游戏菜单、物件、车辆外观、放置进度和角色管理，不涉及现实爆炸、武器、车辆维修、交易或数值套利。"
+        },
+        {
+          "id": "BOMBVEHS08.ALT2",
+          "scene": "现在车还在自己跑",
+          "text": "车还沿着花田跑，你想办完一项别的事再关。去哪？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "BOMBVEH_MEADOW",
+            "BOMBVEH_GEAR",
+            "BOMBVEH_WORK"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "先把右下的这段目标等完，再停",
+              "signal": "quest_board"
+            },
+            {
+              "id": "B",
+              "label": "去车间查一件刚攒到的游戏零件",
+              "signal": "collector"
+            }
+          ],
+          "design_purpose": "在游戏地块、车库和关卡之间安排活动",
+          "interpretation_boundary": "仅问虚构游戏菜单、物件、车辆外观、放置进度和角色管理，不涉及现实爆炸、武器、车辆维修、交易或数值套利。"
+        }
+      ]
+    },
+    {
+      "id": "BOMBVEHS09",
+      "number": 9,
+      "scene": "划过横屏的背景",
+      "variants": [
+        {
+          "id": "BOMBVEHS09.V1",
+          "scene": "沙地和紫云",
+          "text": "玩过沙地或紫云区域回想起来，哪点留得更久？",
+          "question_type": "experience_reflection",
+          "source_ids": [
+            "BOMBVEH_SUN",
+            "BOMBVEH_CLOUD"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "两段颜色差很多，连风车和仙人掌也好认",
+              "signal": "style_director"
+            },
+            {
+              "id": "B",
+              "label": "边跑边看到任务条一格格走过去",
+              "signal": "feedback_engine"
+            }
+          ],
+          "design_purpose": "回想游戏区域画面和放置反馈",
+          "interpretation_boundary": "仅问虚构游戏菜单、物件、车辆外观、放置进度和角色管理，不涉及现实爆炸、武器、车辆维修、交易或数值套利。"
+        },
+        {
+          "id": "BOMBVEHS09.ALT1",
+          "scene": "花田图比想象明亮",
+          "text": "想起花田背景，你更记得哪样？",
+          "question_type": "experience_reflection",
+          "source_ids": [
+            "BOMBVEH_MEADOW",
+            "BOMBVEH_QUEUE"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "队列里熟悉的那辆车出现在新的地方",
+              "signal": "role_player"
+            },
+            {
+              "id": "B",
+              "label": "蓝天、白云和画在一条线上开过去的车",
+              "signal": "style_director"
+            }
+          ],
+          "design_purpose": "回想游戏区域画面和放置反馈",
+          "interpretation_boundary": "仅问虚构游戏菜单、物件、车辆外观、放置进度和角色管理，不涉及现实爆炸、武器、车辆维修、交易或数值套利。"
+        },
+        {
+          "id": "BOMBVEHS09.ALT2",
+          "scene": "那次挂了一会儿",
+          "text": "有一回挂在当前区域相当顺，什么感觉最明显？",
+          "question_type": "experience_reflection",
+          "source_ids": [
+            "BOMBVEH_BASE",
+            "BOMBVEH_CLOUD",
+            "BOMBVEH_UPDATE"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "离开几分钟不需要一直盯屏幕",
+              "signal": "pace_flexible"
+            },
+            {
+              "id": "B",
+              "label": "回来一对比，知道当前那段前进了多少",
+              "signal": "feedback_engine"
+            }
+          ],
+          "design_purpose": "回想游戏区域画面和放置反馈",
+          "interpretation_boundary": "仅问虚构游戏菜单、物件、车辆外观、放置进度和角色管理，不涉及现实爆炸、武器、车辆维修、交易或数值套利。"
+        }
+      ]
+    },
+    {
+      "id": "BOMBVEHS10",
+      "number": 10,
+      "scene": "车库里留下的记忆",
+      "variants": [
+        {
+          "id": "BOMBVEHS10.V1",
+          "scene": "认识皮卡和跑车",
+          "text": "车库那几屏里，哪一点让你记住了一辆车？",
+          "question_type": "experience_reflection",
+          "source_ids": [
+            "BOMBVEH_FACTORY",
+            "BOMBVEH_QUEUE"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "它是我一直没舍得从队列换下去的一辆",
+              "signal": "role_player"
+            },
+            {
+              "id": "B",
+              "label": "车子的颜色和轮廓一眼认得",
+              "signal": "style_director"
+            }
+          ],
+          "design_purpose": "回想载具外观、收藏和装备菜单",
+          "interpretation_boundary": "仅问虚构游戏菜单、物件、车辆外观、放置进度和角色管理，不涉及现实爆炸、武器、车辆维修、交易或数值套利。"
+        },
+        {
+          "id": "BOMBVEHS10.ALT1",
+          "scene": "车身旁一圈零件",
+          "text": "装备页你更容易回想起什么？",
+          "question_type": "experience_reflection",
+          "source_ids": [
+            "BOMBVEH_GEAR"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "车身周围一圈格，配好的零件看着很整齐",
+              "signal": "systems_builder"
+            },
+            {
+              "id": "B",
+              "label": "右边有些我一直想收藏的独特图标",
+              "signal": "collector"
+            }
+          ],
+          "design_purpose": "回想载具外观、收藏和装备菜单",
+          "interpretation_boundary": "仅问虚构游戏菜单、物件、车辆外观、放置进度和角色管理，不涉及现实爆炸、武器、车辆维修、交易或数值套利。"
+        },
+        {
+          "id": "BOMBVEHS10.ALT2",
+          "scene": "车画换过以后",
+          "text": "如果经历过新车图更新，你先想到什么？",
+          "question_type": "experience_reflection",
+          "source_ids": [
+            "BOMBVEH_UPDATE",
+            "BOMBVEH_FACTORY"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "重新翻一遍，发现还有以前没留意的车",
+              "signal": "collector"
+            },
+            {
+              "id": "B",
+              "label": "我常用的车换画法以后更好认",
+              "signal": "style_director"
+            }
+          ],
+          "design_purpose": "回想载具外观、收藏和装备菜单",
+          "interpretation_boundary": "仅问虚构游戏菜单、物件、车辆外观、放置进度和角色管理，不涉及现实爆炸、武器、车辆维修、交易或数值套利。"
+        }
+      ]
+    },
+    {
+      "id": "BOMBVEHS11",
+      "number": 11,
+      "scene": "车间和研究留下什么",
+      "variants": [
+        {
+          "id": "BOMBVEHS11.V1",
+          "scene": "车间点完一轮",
+          "text": "用过升级车间以后，哪件事让你更省心？",
+          "question_type": "experience_reflection",
+          "source_ids": [
+            "BOMBVEH_WORK"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "能在页面上一点点确认想留下的东西",
+              "signal": "feedback_engine"
+            },
+            {
+              "id": "B",
+              "label": "有一键处理，赶时间也能把背包整理掉",
+              "signal": "systems_builder"
+            }
+          ],
+          "design_purpose": "回想清理、移动资源和培养进度",
+          "interpretation_boundary": "仅问虚构游戏菜单、物件、车辆外观、放置进度和角色管理，不涉及现实爆炸、武器、车辆维修、交易或数值套利。"
+        },
+        {
+          "id": "BOMBVEHS11.ALT1",
+          "scene": "研究员的头像",
+          "text": "研究中心让你印象比较深的是什么？",
+          "question_type": "experience_reflection",
+          "source_ids": [
+            "BOMBVEH_LAB"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "左侧几条各走各的研究进度",
+              "signal": "management_status_review"
+            },
+            {
+              "id": "B",
+              "label": "右侧一排表情和衣着不一样的研究员",
+              "signal": "style_director"
+            }
+          ],
+          "design_purpose": "回想清理、移动资源和培养进度",
+          "interpretation_boundary": "仅问虚构游戏菜单、物件、车辆外观、放置进度和角色管理，不涉及现实爆炸、武器、车辆维修、交易或数值套利。"
+        },
+        {
+          "id": "BOMBVEHS11.ALT2",
+          "scene": "地块的样子",
+          "text": "末日农场里，地块那块方格图对你意味着什么？",
+          "question_type": "experience_reflection",
+          "source_ids": [
+            "BOMBVEH_FARM"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "布局有一大块空间让我慢慢安排",
+              "signal": "systems_builder"
+            },
+            {
+              "id": "B",
+              "label": "很喜欢地块从空着变成有颜色的过程",
+              "signal": "style_director"
+            }
+          ],
+          "design_purpose": "回想清理、移动资源和培养进度",
+          "interpretation_boundary": "仅问虚构游戏菜单、物件、车辆外观、放置进度和角色管理，不涉及现实爆炸、武器、车辆维修、交易或数值套利。"
+        }
+      ]
+    },
+    {
+      "id": "BOMBVEHS12",
+      "number": 12,
+      "scene": "下次登录还想做什么",
+      "variants": [
+        {
+          "id": "BOMBVEHS12.V1",
+          "scene": "开进另一个区域",
+          "text": "回想某次跨到新背景，你当时最想做什么？",
+          "question_type": "experience_reflection",
+          "source_ids": [
+            "BOMBVEH_SUN",
+            "BOMBVEH_CLOUD",
+            "BOMBVEH_BASE"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "让我常用的几辆继续攒进度",
+              "signal": "growth_keeper"
+            },
+            {
+              "id": "B",
+              "label": "看看接下来的场景换成什么",
+              "signal": "wanderer"
+            }
+          ],
+          "design_purpose": "回想下一次回到本体的真实动机",
+          "interpretation_boundary": "仅问虚构游戏菜单、物件、车辆外观、放置进度和角色管理，不涉及现实爆炸、武器、车辆维修、交易或数值套利。"
+        },
+        {
+          "id": "BOMBVEHS12.ALT1",
+          "scene": "仓库里那一页",
+          "text": "之前在车库见到过漂亮的新物件，哪一点觉得值？",
+          "question_type": "experience_reflection",
+          "source_ids": [
+            "BOMBVEH_GEAR"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "能看出每格各放的是什么",
+              "signal": "systems_builder"
+            },
+            {
+              "id": "B",
+              "label": "拿到没见过的图标就想继续找",
+              "signal": "collector"
+            }
+          ],
+          "design_purpose": "回想下一次回到本体的真实动机",
+          "interpretation_boundary": "仅问虚构游戏菜单、物件、车辆外观、放置进度和角色管理，不涉及现实爆炸、武器、车辆维修、交易或数值套利。"
+        },
+        {
+          "id": "BOMBVEHS12.ALT2",
+          "scene": "玩得顺的一晚",
+          "text": "有一晚这作玩得顺，隔天还想开它。为什么？",
+          "question_type": "experience_reflection",
+          "source_ids": [
+            "BOMBVEH_BASE",
+            "BOMBVEH_QUEUE",
+            "BOMBVEH_MEADOW"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "想用不同外形的车辆重新排个画面",
+              "signal": "style_director"
+            },
+            {
+              "id": "B",
+              "label": "想检查挂着的那段有没有接上任务",
+              "signal": "quest_board"
+            }
+          ],
+          "design_purpose": "回想下一次回到本体的真实动机",
+          "interpretation_boundary": "仅问虚构游戏菜单、物件、车辆外观、放置进度和角色管理，不涉及现实爆炸、武器、车辆维修、交易或数值套利。"
+        }
+      ]
+    }
+  ],
+  "version": "0.5.0+4a03392ede5a"
+}

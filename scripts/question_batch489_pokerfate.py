@@ -1,0 +1,206 @@
+"""Poker Fate - 二次元美少女在线德州扑克 Steam 4042800 Windows 专属题。"""
+
+from question_authoring import SIGNALS, pack, source
+
+
+def _source(key, name, url, note):
+    return {
+        **source("POKERFATE489_" + key, name, url, 'official_product', note,
+                 "7 Points Digital Tech Limited 2026 年 1 月 3 日发行的正式 Steam Windows 客户端 Poker Fate，App 4042800。英文曾用 Poker Fate – Anime Girls Texas Hold'em，简中店名可因运营宣传临时变化。题库只含虚拟牌桌模式、牌谱、联机社交与界面装饰，不涉及付费、限时联动或现实棋牌建议。"),
+        'checked_at': '2026-12-01',
+    }
+
+
+SOURCES = [
+    _source("store", "7 Points Digital Tech 简中 Steam 本体页",
+            "https://store.steampowered.com/app/4042800/Poker_Fate/?l=schinese",
+            "正式 Windows 版本，免费虚拟牌桌、好友场、新手教学、牌谱、观战、SNG、MTT、奥马哈、牌手养成和装饰。"),
+    _source("en", "Poker Fate 英文 Steam 本体",
+            "https://store.steampowered.com/app/4042800/",
+            "发行日期、英文稳定名称、Steam 平台玩法、简中界面及跨平台联机。"),
+    _source("lobby", "官方简中截图：蓝海大厅",
+            "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4042800/43cdac3baa04bbaf95c4b7d317752d465a518681/ss_43cdac3baa04bbaf95c4b7d317752d465a518681.1920x1080.jpg?t=1795316859",
+            "大厅同显好友房、玩法合集、德州扑克、赛事、牌手、牌局回放、成就和排行榜。"),
+    _source("table", "官方简中截图：常规德州扑克",
+            "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4042800/d1321fcb943bc3366dd52246c4a23529dddb6898/ss_d1321fcb943bc3366dd52246c4a23529dddb6898.1920x1080.jpg?t=1795316859",
+            "绿紫名牌、各座位的牌手立绘、自己手牌和桌面区域，游戏按钮只是此画面背景。"),
+    _source("profile", "官方简中截图：玩家信息",
+            "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4042800/f0aaa07efc3ac082df257b64d1d66971946bcb25/ss_f0aaa07efc3ac082df257b64d1d66971946bcb25.1920x1080.jpg?t=1795316859",
+            "玩家信息的喜爱牌手、收藏、成就，以及可编辑标记和分享。"),
+    _source("care", "官方简中截图：牌手养成",
+            "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4042800/2200b87131daa921845d7f92c150abef7079ccbe/ss_2200b87131daa921845d7f92c150abef7079ccbe.1920x1080.jpg?t=1795316859",
+            "当前等级、已获礼物可赠送、等级节点和誓约入口。"),
+    _source("tourney", "官方简中截图：赛事列表",
+            "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4042800/3bc28653a2ab92df6f9d0de8e8467b2a4647ed28/ss_3bc28653a2ab92df6f9d0de8e8467b2a4647ed28.1920x1080.jpg?t=1795316859",
+            "我的、SNG、MTT 标签，SNG 列表中的免费练习赛。"),
+    _source("replay", "官方 7 月 9 日实装更新",
+            "https://steamcommunity.com/games/4042800/announcements/detail/711153447479548004",
+            "多桌赛观战随关注玩家换桌、好友房明牌观战、回放切前后手并给加星记录写备注、个人页最佳手牌、牌面/牌背预设、PC 快捷键与无边框模式。"),
+    _source("styles", "官方 9 月 3 日实装更新",
+            "https://steamcommunity.com/games/4042800/announcements/detail/688641789988438634",
+            "装扮预设命名上限 16 字符、桌面演出预览含牌手语音。"),
+    _source("academy", "官方 11 月 24 日实装更新",
+            "https://steamcommunity.com/games/4042800/announcements/detail/705537268888110420",
+            "Poker Academy 已开放，入桌前可使用常驻引导。"),
+    _source("lesson", "官方 Poker Academy 玩法介绍",
+            "https://steamcommunity.com/games/4042800/announcements/detail/705537268888109951",
+            "规则、基础、进阶三个章节，问答及场景复盘两类关卡，随 11 月 24 日更新转为常驻。"),
+]
+
+
+def _slot(number, purpose, rows):
+    variants = []
+    for index, (scene, text, refs, choices) in enumerate(rows):
+        turn = (number + index - 1) % len(choices)
+        options = choices[turn:] + choices[:turn]
+        variants.append({
+            'key': ('V1', 'ALT1', 'ALT2')[index], 'scene': scene, 'text': text,
+            'question_type': 'situational_action' if number <= 8 else 'experience_reflection',
+            'source_ids': ["POKERFATE489_" + key for key in refs.split()], 'modes': [],
+            'options': [{'id': chr(65 + pos), 'label': name, 'signal': SIGNALS[signal]}
+                        for pos, (name, signal) in enumerate(options)],
+            'design_purpose': purpose,
+            'interpretation_boundary': "题库只含虚拟牌桌模式、牌谱、联机社交与界面装饰，不涉及付费、限时联动或现实棋牌建议。",
+        })
+    return {'number': number, 'scene': rows[0][0], 'variants': variants}
+
+
+PACKS = [pack(
+    "pokerfate489", "Poker Fate - 二次元美少女在线德州扑克", ["steam-4042800"],
+    "7 Points Digital Tech Limited 2026 年 1 月 3 日发行的正式 Steam Windows 客户端 Poker Fate，App 4042800。英文曾用 Poker Fate – Anime Girls Texas Hold'em，简中店名可因运营宣传临时变化。",
+    [
+        _slot(1, "从大厅选择当下想玩的桌面节奏", [
+            ("quick-or-tournament",
+             "在蓝海大厅，你今天想进好友房还是看赛事？", "lobby store en",
+             [("进好友房，跟认识的人玩一会儿", "o"), ("看赛事列表，挑一场想试的赛制", "k")]),
+            ("sng-or-mtt",
+             "赛事页里的 SNG 和 MTT，你今天更想进哪个？", "tourney store",
+             [("SNG，想从一桌打到结束", "q"), ("MTT，想看看多桌赛怎么推进", "w")]),
+            ("omaha-or-holdem",
+             "在玩法合集看到奥马哈，你会换个模式吗？", "store lobby",
+             [("去奥马哈看看桌面规则有什么变化", "w"), ("回德州扑克，继续玩熟悉的模式", "p")]),
+        ]),
+        _slot(2, "选一种当前能用的新手练习", [
+            ("academy-choice",
+             "刚进扑克学院，你更想做问答还是看场景复盘？", "academy lesson",
+             [("做问答，看看自己记住多少", "p"), ("看场景复盘，看看规则怎么用在牌桌界面", "f")]),
+            ("sng-practice",
+             "SNG 里看到免费练习赛，你会报名还是先观战？", "tourney store",
+             [("报名练习赛，亲自熟悉一桌到底的节奏", "p"), ("先看别人打一段，再决定报不报名", "y")]),
+            ("tutorial-in-lobby",
+             "大厅里还摸不清流程，你会先开教学还是去好友房？", "store lobby",
+             [("先走一遍教学，把界面认全", "y"), ("进好友房，跟朋友边玩边熟悉", "o")]),
+        ]),
+        _slot(3, "用回放把注意力落在一种线索上", [
+            ("starred-note",
+             "翻到已加星的牌谱，你会补备注还是继续翻？", "replay",
+             [("写下当时为什么把这手留下来", "y"), ("按下一手，看看后面的牌局", "w")]),
+            ("lobby-replay-first",
+             "刚回蓝海大厅，你会点牌局回放还是直接开新桌？", "lobby store",
+             [("先翻刚才那桌的记录", "y"), ("去下一桌，保持玩牌的节奏", "q")]),
+            ("compare-two-hands",
+             "在牌谱里看完前一手，你会继续看哪一部分？", "replay",
+             [("多停一会儿，对照这手的不同阶段", "y"), ("切到后一手，看桌上的节奏变没变", "f")]),
+        ]),
+        _slot(4, "和好友或正在观战的玩家相处", [
+            ("friendly-open-cards",
+             "好友房能明牌观战时，你会留在观众席吗？", "replay",
+             [("留下看看大家的牌怎么一轮轮明起来", "y"), ("问朋友下一局能不能一起坐上桌", "o")]),
+            ("spectator-move",
+             "MTT 观战的人换桌了，你会跟过去还是回列表？", "replay store",
+             [("跟过去，想看看他这一局打到哪儿", "r"), ("回列表，换一桌看看", "w")]),
+            ("share-replay",
+             "碰到一份有意思的牌谱，你会分享给朋友吗？", "store",
+             [("发给朋友，一起聊刚才那一段", "o"), ("自己留着回看，先想想为什么记得它", "y")]),
+        ]),
+        _slot(5, "把已拥有的装扮用在自己重视的地方", [
+            ("card-front-or-back",
+             "换牌面和牌背时，你会先选哪一面？", "replay",
+             [("先挑牌面，我想看得清楚些", "h"), ("从牌背开始，我喜欢翻牌前的样子", "a")]),
+            ("lobby-table-look",
+             "想把 Poker Fate 换个样子，你会先换大厅还是牌桌？", "store replay",
+             [("换大厅，我每次打开都会先看到", "a"), ("换牌桌，想让下一场坐下来就有点新鲜", "w")]),
+            ("allin-audio-preview",
+             "试听过桌面演出的声音，你会当场换掉旧演出吗？", "styles store",
+             [("换上新的，听听在实际对局里怎样", "i"), ("继续用熟悉的那段", "p")]),
+        ]),
+        _slot(6, "决定把界面设置和下一次对局的时间怎么分", [
+            ("keyboard-or-pointer",
+             "PC 更新加入快捷键后，你会练一练还是继续用鼠标？", "replay",
+             [("试几次，用熟了就少来回找按钮", "p"), ("先继续点屏幕，保留原来的手感", "h")]),
+            ("borderless-option",
+             "想一边看牌谱一边切窗口，你会换无边框模式吗？", "replay",
+             [("换，来回切着看比较顺手", "y"), ("维持现在的画面，剩下的回大厅再查", "h")]),
+            ("saved-style-name",
+             "存一套新装扮预设，你会按什么取名字？", "styles store",
+             [("按大厅和牌桌的颜色来命名", "a"), ("按它要用在哪种牌局来命名", "y")]),
+        ]),
+        _slot(7, "在个人页和养成页选择愿意累积的内容", [
+            ("profile-favorite",
+             "玩家资料页还有喜爱牌手空位，你想先填谁？", "profile",
+             [("填上最近常带上桌的牌手", "p"), ("留给自己最喜欢的那个角色", "r")]),
+            ("gift-choice",
+             "牌手养成页有现成礼物，你会现在送还是留着？", "care",
+             [("现在送给这阵子常一起玩的牌手", "r"), ("留着，等更想培养的牌手", "b")]),
+            ("profile-record-or-collection",
+             "打开玩家信息，你会先看收藏还是去翻最佳手牌？", "profile replay",
+             [("看牌手和饰品又收了几样", "c"), ("看看历史里的最佳手牌变了没有", "k")]),
+        ]),
+        _slot(8, "决定新一局之前怎样利用大厅", [
+            ("lobby-achievements",
+             "刚回大厅，你更想点成就还是打开排行榜？", "lobby store",
+             [("看有哪些目标刚刚点亮", "c"), ("看看自己现在排到哪里", "k")]),
+            ("main-map-social-choice",
+             "朋友还没来好友房，你先看一会儿牌谱还是等人？", "lobby store",
+             [("回顾刚才那桌，等消息再进房", "y"), ("先等大家到齐，再一起开始", "o")]),
+            ("table-emote",
+             "虚拟牌桌上有人发来一张贴图，你会怎么回？", "store table",
+             [("挑一张牌手贴图，回个招呼", "o"), ("把注意力留在这一轮游戏", "q")]),
+        ]),
+        _slot(9, "回想 Poker Fate 的牌桌与大厅印象", [
+            ("voice-recollection",
+             "第一次听见牌手语音，哪一头更容易留在你脑中？", "store styles",
+             [("那个人物说话的语气", "r"), ("声音在桌面演出里响起的时机", "f")]),
+            ("lobby-recollection",
+             "想起蓝海大厅，你先想到摩天轮还是右边的入口？", "lobby",
+             [("夜景和背景摩天轮", "a"), ("每次进来都想先选一张牌桌", "q")]),
+            ("table-recollection",
+             "想起坐满牌手的桌面，你最容易记住什么？", "table store",
+             [("每个座位旁的人物和表情", "r"), ("沿着桌边轮到谁的节奏", "f")]),
+        ]),
+        _slot(10, "回想学习界面和观战最有用的部分", [
+            ("academy-recollection",
+             "离开扑克学院后，你更记得哪一种练习？", "lesson academy",
+             [("问答让我看清记错了哪条", "y"), ("场景回放比较像真正坐在桌边", "f")]),
+            ("spectator-recollection",
+             "观战一会儿之后，你更想记下哪个细节？", "store replay",
+             [("那张桌从开局到结束怎样变化", "y"), ("当时一直跟着看的那位牌手", "r")]),
+            ("notes-recollection",
+             "回想写过备注的牌谱，你更常回来找什么？", "replay",
+             [("找当时卡住的画面，重新顺一遍", "p"), ("找那张自己想留作纪念的记录", "c")]),
+        ]),
+        _slot(11, "回顾比赛、日常和人际的吸引力", [
+            ("sng-recollection",
+             "想起第一次打完 SNG，最记得哪件事？", "tourney store",
+             [("一桌的节奏，从开始一直到结算", "f"), ("能看到自己走到了什么名次", "k")]),
+            ("mtt-recollection",
+             "想起第一次看 MTT，你更在意哪件事？", "tourney replay",
+             [("多桌赛里同一名玩家怎么一路换桌", "r"), ("开赛、换桌和结束组成的整个流程", "q")]),
+            ("friendly-recollection",
+             "好友房最让你想再开一局的是什么？", "store replay",
+             [("熟人一起玩时的聊天和反应", "o"), ("能留下一份牌谱，回头一起看", "c")]),
+        ]),
+        _slot(12, "回想偏好来自人物、个人档案还是装扮", [
+            ("favorite-profile-recollection",
+             "点开资料页时，哪块最像你的 Poker Fate 记录？", "profile replay",
+             [("自己选出来的喜爱牌手", "r"), ("积下来的成就与比赛记录", "c")]),
+            ("raising-recollection",
+             "想起把喜欢的牌手练起来，你更记得什么？", "care store",
+             [("每次加深一点熟悉感", "r"), ("一格一格走到新等级", "g")]),
+            ("decor-recollection",
+             "换过装扮后，你更常记得哪类变化？", "store replay styles",
+             [("整张桌和牌背变了个样", "a"), ("重要时刻触发的演出和声音", "f")]),
+        ]),
+    ],
+    SOURCES,
+)]

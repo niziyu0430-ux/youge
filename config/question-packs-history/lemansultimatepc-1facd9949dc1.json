@@ -1,0 +1,1042 @@
+{
+  "id": "lemansultimatepc",
+  "title": "勒芒终极赛",
+  "game_ids": [
+    "steam-2399420"
+  ],
+  "scope": "Windows 正式本体 1.4 系列的单人 Race Weekend、2023 百年赛季、本机保存和回放，少量确证免费车。",
+  "author_review": "edition_verified_official_mechanics_checked_and_copy_reviewed",
+  "player_trial": "not_performed",
+  "status": "released_exploratory",
+  "editorial_notes": [
+    "正式于 2025-07-22 离开抢先体验。Steam 商品名 Le Mans Ultimate，简体简介用“勒芒终极版”，本库沿用《勒芒终极赛》。",
+    "只采用单人已实装本体项目。排除 RaceControl、订阅、付费赛道和当时未核实上线的独立职业生涯。",
+    "12 道专属加 4 道跨游戏题，最多补问 2 道，每道专属题可换两次。"
+  ],
+  "modes": [
+    {
+      "id": "default",
+      "label": "勒芒终极赛 · PC 本体单人",
+      "initial_variants": {}
+    }
+  ],
+  "slots": [
+    {
+      "id": "LMUPC01",
+      "number": 1,
+      "scene": "用哪一格打开自己的周末",
+      "variants": [
+        {
+          "id": "LMUPC01.V1",
+          "scene": "萨尔特半小时安排",
+          "text": "勒芒萨尔特的周末菜单已经打开。今晚只有半小时，你会只开正赛，还是留一点时间给练习？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "LMU_BASE",
+            "LMU_MODE",
+            "LMU_WEEKEND"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "只开正赛，想让今晚尽快有一个完整结果",
+              "signal": "pace_flexible"
+            },
+            {
+              "id": "B",
+              "label": "留练习，想先在游戏里看看这份赛程的样子",
+              "signal": "practice_seeker"
+            }
+          ],
+          "design_purpose": "在真实的单人周末赛事入口设置这次要玩的环节。",
+          "interpretation_boundary": "只问设置环节，不使用真实赛道驾驶动作。"
+        },
+        {
+          "id": "LMUPC01.ALT1",
+          "scene": "富士排位或私密练习",
+          "text": "富士只够开一个环节。你会开私密练习自己看看，还是开排位拿个起跑顺序？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "LMU_BASE",
+            "LMU_WEEKEND",
+            "LMU_MODE"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "开排位，尽快看到这一次排在什么位置",
+              "signal": "rank_worker"
+            },
+            {
+              "id": "B",
+              "label": "开私密练习，想先一个人认识场地",
+              "signal": "practice_seeker"
+            }
+          ],
+          "design_purpose": "在真实的单人周末赛事入口设置这次要玩的环节。",
+          "interpretation_boundary": "私密练习只隐藏游戏对手，赛前的两入口均已可选。"
+        },
+        {
+          "id": "LMUPC01.ALT2",
+          "scene": "赛百灵只练过，没正式比过",
+          "text": "赛百灵的练习开过几次。你这回会把练习、排位、正赛都开上，还是只加一个短正赛？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "LMU_BASE",
+            "LMU_WEEKEND",
+            "LMU_MODE"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "都开，想看这几个环节接起来的感觉",
+              "signal": "systems_builder"
+            },
+            {
+              "id": "B",
+              "label": "只开正赛，今晚要试的是比赛本身",
+              "signal": "pace_flexible"
+            }
+          ],
+          "design_purpose": "在真实的单人周末赛事入口设置这次要玩的环节。",
+          "interpretation_boundary": "只使用本体可自订的周末环节组合。"
+        }
+      ]
+    },
+    {
+      "id": "LMUPC02",
+      "number": 2,
+      "scene": "同组对手够不够",
+      "variants": [
+        {
+          "id": "LMUPC02.V1",
+          "scene": "三组与单组可以切换",
+          "text": "2023 萨尔特周末，Hypercar、LMP2 和 GTE 都可开。你会留三组同场，还是先做只选自己这组的比赛？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "LMU_BASE",
+            "LMU_WEEKEND",
+            "LMU_CLASS"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "留自己这组，想先弄清这一组的名次",
+              "signal": "rank_worker"
+            },
+            {
+              "id": "B",
+              "label": "留三组，想看最后三张成绩表是什么样",
+              "signal": "systems_builder"
+            }
+          ],
+          "design_purpose": "用需要辨别的三组同场车型及本体 AI 菜单作决定。",
+          "interpretation_boundary": "赛事组别由本地菜单配置，不给实车组别策略。"
+        },
+        {
+          "id": "LMUPC02.ALT1",
+          "scene": "巴林两类车挤在一个周末",
+          "text": "巴林想用 Oreca 07。你会留 LMP2 和 GTE 同场，还是把其它类别关掉看同组？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "LMU_BASE",
+            "LMU_WEEKEND"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "开两类，想看看一场里不同组别都长什么样",
+              "signal": "play_inventor"
+            },
+            {
+              "id": "B",
+              "label": "只开 LMP2，这回只想跟同样的车比较",
+              "signal": "compare_available_setup"
+            }
+          ],
+          "design_purpose": "用需要辨别的三组同场车型及本体 AI 菜单作决定。",
+          "interpretation_boundary": "所有选用类别都是 2023 本体，界面可限制类别。"
+        },
+        {
+          "id": "LMUPC02.ALT2",
+          "scene": "斯帕练习有没有别的车影",
+          "text": "斯帕练习页能切私密。你会把对手隐藏，还是留着其他车辆同时出现？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "LMU_BASE",
+            "LMU_WEEKEND"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "留着，想看练习时这几类车同场的样子",
+              "signal": "play_inventor"
+            },
+            {
+              "id": "B",
+              "label": "隐藏，想让这次练习的画面简单一点",
+              "signal": "practice_seeker"
+            }
+          ],
+          "design_purpose": "用需要辨别的三组同场车型及本体 AI 菜单作决定。",
+          "interpretation_boundary": "本体正式版实际具备的私密练习选项。"
+        }
+      ]
+    },
+    {
+      "id": "LMUPC03",
+      "number": 3,
+      "scene": "选哪台车给这一场",
+      "variants": [
+        {
+          "id": "LMUPC03.V1",
+          "scene": "Ferrari 499P 和 Toyota GR010 同时有",
+          "text": "Hypercar 选车里有 Ferrari 499P 和 Toyota GR010。你想沿用熟的那台，还是给这站换一辆？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "LMU_BASE",
+            "LMU_WEEKEND"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "沿用，想给自己喜欢的那台车再加一站",
+              "signal": "role_player"
+            },
+            {
+              "id": "B",
+              "label": "换一辆，想看看同一组的另一台在游戏里什么感觉",
+              "signal": "compare_available_setup"
+            }
+          ],
+          "design_purpose": "对照具体已开放的真实授权本体机模与赛季选项。",
+          "interpretation_boundary": "两台属于 2023 本体，不比较现实性能参数。"
+        },
+        {
+          "id": "LMUPC03.ALT1",
+          "scene": "2023 GTE 两种常见外形",
+          "text": "在选 GTE，Corvette C8.R 和 Porsche 911 RSR-19 都有。你会先看车队涂装，还是直接选常用那台开赛？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "LMU_BASE",
+            "LMU_WEEKEND",
+            "LMU_CLASS"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "先选常用那台，已经等着把这一局接上了",
+              "signal": "role_player"
+            },
+            {
+              "id": "B",
+              "label": "先看涂装，想看看哪辆在这一站最合眼",
+              "signal": "style_director"
+            }
+          ],
+          "design_purpose": "对照具体已开放的真实授权本体机模与赛季选项。",
+          "interpretation_boundary": "涂装和车辆以本体 2023 车单实际已显示为前提。"
+        },
+        {
+          "id": "LMUPC03.ALT2",
+          "scene": "新季里的 Valkyrie 和原来的 499P",
+          "text": "本体能开的新季里有 Valkyrie，2023 档里还有 499P。你今天会先点哪一个？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "LMU_FREE",
+            "LMU_BASE",
+            "LMU_RELEASE"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "进新季看 Valkyrie，想体验一次免费加入的新车",
+              "signal": "wanderer"
+            },
+            {
+              "id": "B",
+              "label": "回 2023 玩 499P，想接着用自己熟悉的车",
+              "signal": "role_player"
+            }
+          ],
+          "design_purpose": "对照具体已开放的真实授权本体机模与赛季选项。",
+          "interpretation_boundary": "只在单人能选的两个本体页面间取舍，不假定车型跨季共存。"
+        }
+      ]
+    },
+    {
+      "id": "LMUPC04",
+      "number": 4,
+      "scene": "夜色、天气和赛事时长怎么排",
+      "variants": [
+        {
+          "id": "LMUPC04.V1",
+          "scene": "萨尔特夜里开还是变成夜里",
+          "text": "萨尔特的开始时段可以改。你想直接开一场夜赛，还是让画面从白天慢慢变到夜里？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "LMU_BASE",
+            "LMU_MODE",
+            "LMU_WEEKEND"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "从白天开，想看一场里天光怎么慢慢变掉",
+              "signal": "wanderer"
+            },
+            {
+              "id": "B",
+              "label": "直接开夜赛，我想一进来就看两边的灯",
+              "signal": "style_director"
+            }
+          ],
+          "design_purpose": "用单人赛事设置的虚拟时段和场景显示建立一次比赛。",
+          "interpretation_boundary": "使用实际赛事时段和时间流速去呈现本体画面。"
+        },
+        {
+          "id": "LMUPC04.ALT1",
+          "scene": "斯帕窗口的五格天气",
+          "text": "斯帕自订天气有五格。你会留同一种天气，还是改其中一段看看画面变化？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "LMU_BASE",
+            "LMU_WEEKEND"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "留一种，想比较前后环节时少一点变化",
+              "signal": "compare_available_setup"
+            },
+            {
+              "id": "B",
+              "label": "改一段，想留意比赛画面在哪儿变了",
+              "signal": "play_inventor"
+            }
+          ],
+          "design_purpose": "用单人赛事设置的虚拟时段和场景显示建立一次比赛。",
+          "interpretation_boundary": "只用本体天气类型格，不使用具体天气应对技术。"
+        },
+        {
+          "id": "LMUPC04.ALT2",
+          "scene": "想在巴林先看熟悉的光线",
+          "text": "巴林设成黄昏后，你会固定短一点的赛事，还是拉长一些看它变暗？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "LMU_BASE",
+            "LMU_WEEKEND",
+            "LMU_COURSES"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "拉长一点，想留意整场从亮到暗的变化",
+              "signal": "style_director"
+            },
+            {
+              "id": "B",
+              "label": "先开短一点，这次就想看黄昏的画面",
+              "signal": "pace_flexible"
+            }
+          ],
+          "design_purpose": "用单人赛事设置的虚拟时段和场景显示建立一次比赛。",
+          "interpretation_boundary": "选择正式版可设的游戏赛事时长与开始时间。"
+        }
+      ]
+    },
+    {
+      "id": "LMUPC05",
+      "number": 5,
+      "scene": "已有存档时这局从哪继续",
+      "variants": [
+        {
+          "id": "LMUPC05.V1",
+          "scene": "一场长赛中途给了保存选项",
+          "text": "萨尔特的长赛已经玩了一段，游戏现在能保存。你会在这儿结束今晚，还是再打一段？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "LMU_SAVE",
+            "LMU_SAVEUI",
+            "LMU_BASE"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "先存，想把剩下的留到下次认真玩",
+              "signal": "pace_flexible"
+            },
+            {
+              "id": "B",
+              "label": "接着打，想让这一晚的节奏多走一段",
+              "signal": "stated_objective_progress"
+            }
+          ],
+          "design_purpose": "在真实长赛存档与可打开的周末之间作选择。",
+          "interpretation_boundary": "只在本体显示存档选项时成立，无进维修区动作说明。"
+        },
+        {
+          "id": "LMUPC05.ALT1",
+          "scene": "老存档还在同时想开蒙扎",
+          "text": "存档里还留着没打完的萨尔特。今天你会读回来接着打，还是开一个蒙扎短周末？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "LMU_SAVE",
+            "LMU_SAVEUI",
+            "LMU_BASE",
+            "LMU_MODE"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "开蒙扎，想换一场不同规模的体验",
+              "signal": "wanderer"
+            },
+            {
+              "id": "B",
+              "label": "读萨尔特，这场已经有一段自己的成绩了",
+              "signal": "game_recording"
+            }
+          ],
+          "design_purpose": "在真实长赛存档与可打开的周末之间作选择。",
+          "interpretation_boundary": "已实际保存可读的本地赛事。"
+        },
+        {
+          "id": "LMUPC05.ALT2",
+          "scene": "赛百灵已存下此时状态",
+          "text": "有能续玩的赛百灵进度。今晚你还想用原比赛的设置继续，还是另开一场重新选组别？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "LMU_SAVE",
+            "LMU_SAVEUI",
+            "LMU_WEEKEND",
+            "LMU_BASE"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "续存档，想保留先前玩出来的过程",
+              "signal": "game_recording"
+            },
+            {
+              "id": "B",
+              "label": "开新场，把想试的车组放到同一个周末里",
+              "signal": "systems_builder"
+            }
+          ],
+          "design_purpose": "在真实长赛存档与可打开的周末之间作选择。",
+          "interpretation_boundary": "续赛与新场是两个本地合法入口。"
+        }
+      ]
+    },
+    {
+      "id": "LMUPC06",
+      "number": 6,
+      "scene": "结束时先看哪一张表",
+      "variants": [
+        {
+          "id": "LMUPC06.V1",
+          "scene": "总名次与组别名次不一样",
+          "text": "萨尔特刚结算。你会先切到自己的组别看名次，还是留在全场看看三类车怎么排？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "LMU_CLASS",
+            "LMU_BASE",
+            "LMU_WEEKEND"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "留全场，想知道整个比赛打出来是什么样",
+              "signal": "management_status_review"
+            },
+            {
+              "id": "B",
+              "label": "看自己组，想确认这场跟同组比成什么样",
+              "signal": "rank_worker"
+            }
+          ],
+          "design_purpose": "用组别筛选、回放面板和比赛反馈作赛后取舍。",
+          "interpretation_boundary": "正式成绩页可过滤组别，题设赛况含多组。"
+        },
+        {
+          "id": "LMUPC06.ALT1",
+          "scene": "自己的回放和整场结算",
+          "text": "富士一场打完，回放里能换镜头。你会先看刚才记得的一幕，还是继续看成绩？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "LMU_CAM",
+            "LMU_CLASS",
+            "LMU_BASE"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "先看回放，想知道外部画面是什么样",
+              "signal": "feedback_engine"
+            },
+            {
+              "id": "B",
+              "label": "先看成绩，想看这场在组别里排哪儿",
+              "signal": "management_status_review"
+            }
+          ],
+          "design_purpose": "用组别筛选、回放面板和比赛反馈作赛后取舍。",
+          "interpretation_boundary": "只用本体当次实际可进入的结算和回放。"
+        },
+        {
+          "id": "LMUPC06.ALT2",
+          "scene": "天气栏或时间栏可以查看",
+          "text": "斯帕这场天气变了。游戏里能看天气页，也能看单圈时间。你先翻哪一项？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "LMU_DISPLAY",
+            "LMU_CLASS",
+            "LMU_WEEKEND"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "看单圈时间，想对照自己这回和上回差多少",
+              "signal": "feedback_engine"
+            },
+            {
+              "id": "B",
+              "label": "先看天气栏，想弄清那一段画面变化是不是预报里的",
+              "signal": "game_reference_first"
+            }
+          ],
+          "design_purpose": "用组别筛选、回放面板和比赛反馈作赛后取舍。",
+          "interpretation_boundary": "使用游戏内实际能看到的预报和计时，不讨论驾驶应对。"
+        }
+      ]
+    },
+    {
+      "id": "LMUPC07",
+      "number": 7,
+      "scene": "给赛事画面选哪种外观",
+      "variants": [
+        {
+          "id": "LMUPC07.V1",
+          "scene": "Porsche 963 有多套车队涂装",
+          "text": "选 Porsche 963 时两套涂装都可用。你会沿用认得的那套，还是选刚在车单上看到的？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "LMU_BASE",
+            "LMU_WEEKEND",
+            "LMU_CLASS"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "沿用老的，这台车和那个外观早就对上了",
+              "signal": "role_player"
+            },
+            {
+              "id": "B",
+              "label": "用新涂装，想在回放里看看它跟赛道配不配",
+              "signal": "style_director"
+            }
+          ],
+          "design_purpose": "借标准本体涂装、回放相机和比赛所在地图设计画面。",
+          "interpretation_boundary": "2023 本体菜单已显示的涂装。"
+        },
+        {
+          "id": "LMUPC07.ALT1",
+          "scene": "蒙扎回放要看车还是看周围",
+          "text": "蒙扎回放刚打开，你会选更容易看到车身的镜头，还是留在能看比赛其他车的角度？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "LMU_BASE",
+            "LMU_CAM"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "看其他车，想知道刚才那一段整个画面怎么展开",
+              "signal": "wanderer"
+            },
+            {
+              "id": "B",
+              "label": "认车身，想把这台 GTE 的样子看清",
+              "signal": "style_director"
+            }
+          ],
+          "design_purpose": "借标准本体涂装、回放相机和比赛所在地图设计画面。",
+          "interpretation_boundary": "以本体回放相机当次已有不同视角为前提。"
+        },
+        {
+          "id": "LMUPC07.ALT2",
+          "scene": "同台车型选队标或原来颜色",
+          "text": "Ferrari 488 GTE Evo 的车单上，两种本体车队涂装都能选。你更想换队标玩一场，还是保留自己认得的颜色？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "LMU_BASE",
+            "LMU_WEEKEND",
+            "LMU_CLASS"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "换成另一队，进结算时想看看车换了什么样",
+              "signal": "creative_option_review"
+            },
+            {
+              "id": "B",
+              "label": "保留颜色，它已经是我玩这个组时认得的车",
+              "signal": "role_player"
+            }
+          ],
+          "design_purpose": "借标准本体涂装、回放相机和比赛所在地图设计画面。",
+          "interpretation_boundary": "使用本体可选官方车队车单，无外部涂装。"
+        }
+      ]
+    },
+    {
+      "id": "LMUPC08",
+      "number": 8,
+      "scene": "下一场要换地点还是换玩法",
+      "variants": [
+        {
+          "id": "LMUPC08.V1",
+          "scene": "从斯帕再开一场或去波尔蒂芒",
+          "text": "斯帕的 2023 周末刚打完。你会保留这张图换个组别，还是去波尔蒂芒开一站？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "LMU_BASE",
+            "LMU_COURSES",
+            "LMU_WEEKEND"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "去波尔蒂芒，想给个人赛历多留一站",
+              "signal": "wanderer"
+            },
+            {
+              "id": "B",
+              "label": "换组别试斯帕，想在熟地图看比赛不同在哪",
+              "signal": "compare_available_setup"
+            }
+          ],
+          "design_purpose": "比较玩家已经能打开的本体标准赛历。",
+          "interpretation_boundary": "选两处已能开的 2023 本体赛道。"
+        },
+        {
+          "id": "LMUPC08.ALT1",
+          "scene": "萨尔特周末后看富士",
+          "text": "本体赛道只剩富士没打开过。你想去富士看一场，还是给刚打过的萨尔特补排位？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "LMU_BASE",
+            "LMU_MODE",
+            "LMU_WEEKEND"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "去富士，想看最后一张没玩过的本体赛道",
+              "signal": "collector"
+            },
+            {
+              "id": "B",
+              "label": "补萨尔特排位，想把自己这场的流程补完整",
+              "signal": "practice_seeker"
+            }
+          ],
+          "design_purpose": "比较玩家已经能打开的本体标准赛历。",
+          "interpretation_boundary": "描述已出现的本体模式及排位，不声称有生涯任务。"
+        },
+        {
+          "id": "LMUPC08.ALT2",
+          "scene": "在赛百灵结束再挑另一个课目",
+          "text": "赛百灵已经完成一场短赛。你会在这儿开一段私密练习，还是保持相同赛事设置切到蒙扎？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "LMU_BASE",
+            "LMU_WEEKEND",
+            "LMU_MODE"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "换蒙扎，同一套菜单下比较两个地方",
+              "signal": "compare_available_setup"
+            },
+            {
+              "id": "B",
+              "label": "留赛百灵，想专门回去看它的几个场景",
+              "signal": "practice_seeker"
+            }
+          ],
+          "design_purpose": "比较玩家已经能打开的本体标准赛历。",
+          "interpretation_boundary": "两处本体地图都支持个人周末选项。"
+        }
+      ]
+    },
+    {
+      "id": "LMUPC09",
+      "number": 9,
+      "scene": "回想耐力赛里最有印象的一刻",
+      "variants": [
+        {
+          "id": "LMUPC09.V1",
+          "scene": "自己打过一场萨尔特日转夜",
+          "text": "萨尔特日转夜的周末已经打完。你更记得第一次看灯慢慢亮，还是等到游戏结算那刻？",
+          "question_type": "experience_reflection",
+          "source_ids": [
+            "LMU_BASE",
+            "LMU_MODE",
+            "LMU_WEEKEND"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "灯慢慢亮，当时画面才开始像夜里的勒芒",
+              "signal": "style_director"
+            },
+            {
+              "id": "B",
+              "label": "结算，想知道一直打到夜里最后留下什么结果",
+              "signal": "feedback_engine"
+            }
+          ],
+          "design_purpose": "回顾游戏内确实体验过的时段、镜头和整场反馈。",
+          "interpretation_boundary": "回顾本人确实跑过的本地日夜比赛。"
+        },
+        {
+          "id": "LMUPC09.ALT1",
+          "scene": "巴林模拟夜景和虚拟时间",
+          "text": "巴林玩过两种时段。你最愿意重开夜间的灯景，还是回到自己第一次留下成绩的时段？",
+          "question_type": "experience_reflection",
+          "source_ids": [
+            "LMU_BASE",
+            "LMU_COURSES",
+            "LMU_WEEKEND"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "开第一次的时段，那场的成绩比画面更记得",
+              "signal": "feedback_engine"
+            },
+            {
+              "id": "B",
+              "label": "开夜间，想再看那一站变亮的地方",
+              "signal": "style_director"
+            }
+          ],
+          "design_purpose": "回顾游戏内确实体验过的时段、镜头和整场反馈。",
+          "interpretation_boundary": "以本人已实际体验两种本地时段为准。"
+        },
+        {
+          "id": "LMUPC09.ALT2",
+          "scene": "斯帕虚拟雨景和晴天各一局",
+          "text": "斯帕打过晴天和模拟雨天。回想那个周末，你更常想起两场对比，还是想起其中一场的完整画面？",
+          "question_type": "experience_reflection",
+          "source_ids": [
+            "LMU_BASE",
+            "LMU_WEEKEND",
+            "LMU_DISPLAY"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "两场的差别，同一张图两次开起来很不一样",
+              "signal": "compare_available_setup"
+            },
+            {
+              "id": "B",
+              "label": "其中一场，那个天色下的赛道印象深",
+              "signal": "style_director"
+            }
+          ],
+          "design_purpose": "回顾游戏内确实体验过的时段、镜头和整场反馈。",
+          "interpretation_boundary": "只回顾本人在游戏天气画面里的体验。"
+        }
+      ]
+    },
+    {
+      "id": "LMUPC10",
+      "number": 10,
+      "scene": "混合比赛留给你的印象",
+      "variants": [
+        {
+          "id": "LMUPC10.V1",
+          "scene": "三类同场做过一晚",
+          "text": "已经打完过三组同场的勒芒。下次你会保留三组，还是想把其中一个擅长的组单独拿出来打？",
+          "question_type": "experience_reflection",
+          "source_ids": [
+            "LMU_BASE",
+            "LMU_WEEKEND",
+            "LMU_CLASS"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "只开一组，想知道换成同组更集中时会怎样",
+              "signal": "compare_available_setup"
+            },
+            {
+              "id": "B",
+              "label": "保留三组，整场最后有几份结果才像我想玩的感觉",
+              "signal": "systems_builder"
+            }
+          ],
+          "design_purpose": "用原版耐力赛车组和本地成绩回顾。",
+          "interpretation_boundary": "题设本人已真正体验 2023 本体三组。"
+        },
+        {
+          "id": "LMUPC10.ALT1",
+          "scene": "第一次完成一场 Oreca 07",
+          "text": "第一次用 Oreca 07 跑完后，你现在更记得自己组的结果，还是周围还有其他车型的画面？",
+          "question_type": "experience_reflection",
+          "source_ids": [
+            "LMU_BASE",
+            "LMU_WEEKEND",
+            "LMU_CLASS"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "自己组的结果，第一次知道我和同组都在哪儿",
+              "signal": "rank_worker"
+            },
+            {
+              "id": "B",
+              "label": "周围那些车，第一次看到多种车同时出现",
+              "signal": "style_director"
+            }
+          ],
+          "design_purpose": "用原版耐力赛车组和本地成绩回顾。",
+          "interpretation_boundary": "对已经出现在当前存档的本体多组竞赛回顾。"
+        },
+        {
+          "id": "LMUPC10.ALT2",
+          "scene": "先记得哪份结算",
+          "text": "结果页里你先后翻过全场和 GTE。现在更愿意重看自己的组别名次，还是回看当时的整体排序？",
+          "question_type": "experience_reflection",
+          "source_ids": [
+            "LMU_BASE",
+            "LMU_CLASS"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "看整体，想把整场是什么样再过一遍",
+              "signal": "management_status_review"
+            },
+            {
+              "id": "B",
+              "label": "看 GTE，平时我会多关心这一组的变化",
+              "signal": "rank_worker"
+            }
+          ],
+          "design_purpose": "用原版耐力赛车组和本地成绩回顾。",
+          "interpretation_boundary": "采用玩家能实际查看的本机结果，避开线上榜。"
+        }
+      ]
+    },
+    {
+      "id": "LMUPC11",
+      "number": 11,
+      "scene": "选车时除了快慢还留下什么",
+      "variants": [
+        {
+          "id": "LMUPC11.V1",
+          "scene": "富士两种车看过不同画面",
+          "text": "富士用过 499P 也用过 Corvette C8.R。最想回去看的，是熟悉那台车的画面，还是两类车的差异？",
+          "question_type": "experience_reflection",
+          "source_ids": [
+            "LMU_BASE",
+            "LMU_COURSES",
+            "LMU_WEEKEND"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "熟悉那台，开车单时还是会先想到它",
+              "signal": "role_player"
+            },
+            {
+              "id": "B",
+              "label": "两类差异，想看看在同一天色效果会怎么变",
+              "signal": "compare_available_setup"
+            }
+          ],
+          "design_purpose": "借本体车辆外观和赛道取舍回顾自己想保留的搭配。",
+          "interpretation_boundary": "两台为本体实际体验过的 2023 车辆，分属各自类别。"
+        },
+        {
+          "id": "LMUPC11.ALT1",
+          "scene": "选的两个厂牌互不替代",
+          "text": "Porsche 963 和 Peugeot 9X8 都在个人周末用过。回想最记得的是车手视角，还是在回放里看到的外形？",
+          "question_type": "experience_reflection",
+          "source_ids": [
+            "LMU_BASE",
+            "LMU_CAM",
+            "LMU_WEEKEND"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "外形，换镜头后才看出自己最中意哪个",
+              "signal": "style_director"
+            },
+            {
+              "id": "B",
+              "label": "车手视角，两台车里看到的场景差得挺明显",
+              "signal": "role_player"
+            }
+          ],
+          "design_purpose": "借本体车辆外观和赛道取舍回顾自己想保留的搭配。",
+          "interpretation_boundary": "只比较本体已经玩过的画面。"
+        },
+        {
+          "id": "LMUPC11.ALT2",
+          "scene": "选涂装影响到记住一场",
+          "text": "同一台 963 换过两套涂装。你更想重看第一次选到喜欢涂装的那场，还是自己跑得最好的一场？",
+          "question_type": "experience_reflection",
+          "source_ids": [
+            "LMU_BASE",
+            "LMU_CLASS",
+            "LMU_CAM"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "第一次那场，喜欢的颜色终于出现在赛道上",
+              "signal": "style_director"
+            },
+            {
+              "id": "B",
+              "label": "最好那场，看到那台车就会想起当时的结果",
+              "signal": "feedback_engine"
+            }
+          ],
+          "design_purpose": "借本体车辆外观和赛道取舍回顾自己想保留的搭配。",
+          "interpretation_boundary": "以本人实际用过两套本体外观并能回想比赛为前提。"
+        }
+      ]
+    },
+    {
+      "id": "LMUPC12",
+      "number": 12,
+      "scene": "现在重开会接哪一种周末",
+      "variants": [
+        {
+          "id": "LMUPC12.V1",
+          "scene": "过夜后回到同一场赛事",
+          "text": "赛百灵曾存过一次再接着玩。你记得更多的是回来的那刻，还是最后两段放在一起的成绩？",
+          "question_type": "experience_reflection",
+          "source_ids": [
+            "LMU_SAVE",
+            "LMU_SAVEUI",
+            "LMU_BASE"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "整场成绩，两次玩的内容终于成了同一份结果",
+              "signal": "feedback_engine"
+            },
+            {
+              "id": "B",
+              "label": "回来那刻，晚点再开还能继续挺合我的节奏",
+              "signal": "pace_flexible"
+            }
+          ],
+          "design_purpose": "回顾本人已经使用过的本体存档、回放和赛事节奏。",
+          "interpretation_boundary": "本人已保存并继续同一单人场次。"
+        },
+        {
+          "id": "LMUPC12.ALT1",
+          "scene": "排位与正赛都真正玩过",
+          "text": "波尔蒂芒的排位和正赛都做过。再给你一小段时间，你更愿意重开排位试一个名次，还是直接开个完整短赛？",
+          "question_type": "experience_reflection",
+          "source_ids": [
+            "LMU_BASE",
+            "LMU_WEEKEND",
+            "LMU_MODE"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "排位，想把已经玩过的时间拿来对照",
+              "signal": "practice_seeker"
+            },
+            {
+              "id": "B",
+              "label": "短赛，想重新经历从组别排列到出结果的过程",
+              "signal": "systems_builder"
+            }
+          ],
+          "design_purpose": "回顾本人已经使用过的本体存档、回放和赛事节奏。",
+          "interpretation_boundary": "只用 PC 本体的两个独立赛事环节。"
+        },
+        {
+          "id": "LMUPC12.ALT2",
+          "scene": "回放里看到天气几次变化",
+          "text": "你有一次从回放里看清天气变了几次。重开时想继续研究这段，还是用新设置再制造一场？",
+          "question_type": "experience_reflection",
+          "source_ids": [
+            "LMU_CAM",
+            "LMU_WEEKEND",
+            "LMU_MODE"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "另开一场，想看看自己换一个天气格会变成什么样",
+              "signal": "creative_edit_trial"
+            },
+            {
+              "id": "B",
+              "label": "看旧回放，想找出自己当时没注意的那处变化",
+              "signal": "game_recording"
+            }
+          ],
+          "design_purpose": "回顾本人已经使用过的本体存档、回放和赛事节奏。",
+          "interpretation_boundary": "只用本机能回看的比赛及游戏天气设定，不模拟现实应对。"
+        }
+      ]
+    }
+  ],
+  "version": "0.5.0+1facd9949dc1"
+}

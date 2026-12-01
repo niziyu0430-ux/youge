@@ -1,0 +1,973 @@
+{
+  "id": "astralbattlefieldsteam",
+  "title": "Astral Battlefield / 星界战场",
+  "game_ids": [
+    "steam-1098500"
+  ],
+  "scope": "Bitca 原生 Windows 正式版中的 8×4 桌游盘面、翻地板、能量、像素棋子和单人或本地双人体验。",
+  "author_review": "edition_verified_official_mechanics_checked_and_copy_reviewed",
+  "player_trial": "not_performed",
+  "status": "released_exploratory",
+  "editorial_notes": [
+    "棋面含未翻、空地板和已出现棋子。行动题围绕各个已经允许的棋面选项，不把一种表面效果当作所有棋子的通用效果。",
+    "红蓝颜色、能量数字、格角数字及菜单位置采用发行截图，不假定有回放、排行榜或技能预览按钮。"
+  ],
+  "modes": [
+    {
+      "id": "default",
+      "label": "Astral Battlefield / 星界战场 · Steam Windows",
+      "initial_variants": {}
+    }
+  ],
+  "slots": [
+    {
+      "id": "ASTRALBATTLEFIELDS01",
+      "number": 1,
+      "scene": "start",
+      "variants": [
+        {
+          "id": "ASTRALBATTLEFIELDS01.V1",
+          "scene": "localfirst",
+          "text": "和朋友坐一块时，你想怎么开第一盘？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "ASTRALBATTLEFIELD_STEAM"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "同屏下，边下边说刚翻到了什么",
+              "signal": "social_spark"
+            },
+            {
+              "id": "B",
+              "label": "单人先下熟两轮，熟了再一起玩",
+              "signal": "practice_seeker"
+            }
+          ],
+          "design_purpose": "从本地模式或开局呈现选择",
+          "interpretation_boundary": "只按 Steam App 1098500 正式版。开发者浏览器原型只用以印证与发行版共有的规则，不引用独有按钮或测试功能。题包支持只玩过单人的玩家。"
+        },
+        {
+          "id": "ASTRALBATTLEFIELDS01.ALT1",
+          "scene": "freshboard",
+          "text": "8×4 棋盘全盖着。第一次翻，你会挑哪块？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "ASTRALBATTLEFIELD_STEAM"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "点边上一块，看看能翻出谁",
+              "signal": "wanderer"
+            },
+            {
+              "id": "B",
+              "label": "先揭一块中间的",
+              "signal": "puzzle_breaker"
+            }
+          ],
+          "design_purpose": "从本地模式或开局呈现选择",
+          "interpretation_boundary": "只按 Steam App 1098500 正式版。开发者浏览器原型只用以印证与发行版共有的规则，不引用独有按钮或测试功能。题包支持只玩过单人的玩家。"
+        },
+        {
+          "id": "ASTRALBATTLEFIELDS01.ALT2",
+          "scene": "recognize",
+          "text": "红蓝棋子刚翻出来。你下前最先确认哪个？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "ASTRALBATTLEFIELD_BOARD"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "看棋子颜色，认清是哪边的",
+              "signal": "navigation_information_review"
+            },
+            {
+              "id": "B",
+              "label": "看棋子样子，认认是哪一种",
+              "signal": "style_director"
+            }
+          ],
+          "design_purpose": "从本地模式或开局呈现选择",
+          "interpretation_boundary": "只按 Steam App 1098500 正式版。开发者浏览器原型只用以印证与发行版共有的规则，不引用独有按钮或测试功能。题包支持只玩过单人的玩家。"
+        }
+      ]
+    },
+    {
+      "id": "ASTRALBATTLEFIELDS02",
+      "number": 2,
+      "scene": "chooseflip",
+      "variants": [
+        {
+          "id": "ASTRALBATTLEFIELDS02.V1",
+          "scene": "corners",
+          "text": "左边角落还没翻，右边挨着两枚棋子也有盖格。你翻哪边？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "ASTRALBATTLEFIELD_STEAM"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "翻棋子旁，顺着已经看清的格子翻",
+              "signal": "puzzle_breaker"
+            },
+            {
+              "id": "B",
+              "label": "翻角落，看看那片空白是什么",
+              "signal": "wanderer"
+            }
+          ],
+          "design_purpose": "在不同方向的盖格之间做决定",
+          "interpretation_boundary": "只按 Steam App 1098500 正式版。开发者浏览器原型只用以印证与发行版共有的规则，不引用独有按钮或测试功能。题包支持只玩过单人的玩家。"
+        },
+        {
+          "id": "ASTRALBATTLEFIELDS02.ALT1",
+          "scene": "splitboard",
+          "text": "开局左半边已经翻了好几格。轮到你再翻，会翻哪儿？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "ASTRALBATTLEFIELD_STEAM"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "先翻左边剩的，看看这里能不能看全",
+              "signal": "collector"
+            },
+            {
+              "id": "B",
+              "label": "换右边，认识一下另一侧",
+              "signal": "wanderer"
+            }
+          ],
+          "design_purpose": "在不同方向的盖格之间做决定",
+          "interpretation_boundary": "只按 Steam App 1098500 正式版。开发者浏览器原型只用以印证与发行版共有的规则，不引用独有按钮或测试功能。题包支持只玩过单人的玩家。"
+        },
+        {
+          "id": "ASTRALBATTLEFIELDS02.ALT2",
+          "scene": "unexpectedred",
+          "text": "你用蓝方，刚才却翻出一枚红棋。再轮到你时怎么办？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "ASTRALBATTLEFIELD_STEAM"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "先看红棋是什么类型，再选棋面动作",
+              "signal": "puzzle_breaker"
+            },
+            {
+              "id": "B",
+              "label": "挑另一张盖格，看看这次还有谁",
+              "signal": "wanderer"
+            }
+          ],
+          "design_purpose": "在不同方向的盖格之间做决定",
+          "interpretation_boundary": "只按 Steam App 1098500 正式版。开发者浏览器原型只用以印证与发行版共有的规则，不引用独有按钮或测试功能。题包支持只玩过单人的玩家。"
+        }
+      ]
+    },
+    {
+      "id": "ASTRALBATTLEFIELDS03",
+      "number": 3,
+      "scene": "energypick",
+      "variants": [
+        {
+          "id": "ASTRALBATTLEFIELDS03.V1",
+          "scene": "charged",
+          "text": "能量已经够放技能，前方仍有很多盖格。轮到你选什么？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "ASTRALBATTLEFIELD_STEAM"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "放一次技能，试试会发生什么",
+              "signal": "play_inventor"
+            },
+            {
+              "id": "B",
+              "label": "先翻格，再攒一点能量",
+              "signal": "growth_keeper"
+            }
+          ],
+          "design_purpose": "分配翻格积累的虚构技能能量",
+          "interpretation_boundary": "只按 Steam App 1098500 正式版。开发者浏览器原型只用以印证与发行版共有的规则，不引用独有按钮或测试功能。题包支持只玩过单人的玩家。"
+        },
+        {
+          "id": "ASTRALBATTLEFIELDS03.ALT1",
+          "scene": "fewer",
+          "text": "你的能量比对面少，手里也有个能放的技能。你这步怎么选？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "ASTRALBATTLEFIELD_STEAM"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "用掉这一手，试眼前能用的技能",
+              "signal": "practice_seeker"
+            },
+            {
+              "id": "B",
+              "label": "翻一格，把能量差缩小一点",
+              "signal": "management_status_review"
+            }
+          ],
+          "design_purpose": "分配翻格积累的虚构技能能量",
+          "interpretation_boundary": "只按 Steam App 1098500 正式版。开发者浏览器原型只用以印证与发行版共有的规则，不引用独有按钮或测试功能。题包支持只玩过单人的玩家。"
+        },
+        {
+          "id": "ASTRALBATTLEFIELDS03.ALT2",
+          "scene": "latepool",
+          "text": "棋盘快揭完了，能量还够放一次喜欢的技能。你这回合做什么？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "ASTRALBATTLEFIELD_STEAM"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "留到之后才用，先选最后几块之一",
+              "signal": "build_alchemist"
+            },
+            {
+              "id": "B",
+              "label": "先用技能，看看当前棋面会怎么变",
+              "signal": "feedback_engine"
+            }
+          ],
+          "design_purpose": "分配翻格积累的虚构技能能量",
+          "interpretation_boundary": "只按 Steam App 1098500 正式版。开发者浏览器原型只用以印证与发行版共有的规则，不引用独有按钮或测试功能。题包支持只玩过单人的玩家。"
+        }
+      ]
+    },
+    {
+      "id": "ASTRALBATTLEFIELDS04",
+      "number": 4,
+      "scene": "displayread",
+      "variants": [
+        {
+          "id": "ASTRALBATTLEFIELDS04.V1",
+          "scene": "distinctmarkers",
+          "text": "选中棋子后，起点框和目标框颜色不同。你先看哪边？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "ASTRALBATTLEFIELD_TRACE"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "沿着亮线找目标落在哪格",
+              "signal": "puzzle_breaker"
+            },
+            {
+              "id": "B",
+              "label": "先认清自己到底选中了哪枚",
+              "signal": "navigation_information_review"
+            }
+          ],
+          "design_purpose": "在回合信息、选格反馈和棋子之间切换",
+          "interpretation_boundary": "只按 Steam App 1098500 正式版。开发者浏览器原型只用以印证与发行版共有的规则，不引用独有按钮或测试功能。题包支持只玩过单人的玩家。"
+        },
+        {
+          "id": "ASTRALBATTLEFIELDS04.ALT1",
+          "scene": "whosup",
+          "text": "人机走完一手后，你先看哪处？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "ASTRALBATTLEFIELD_TRACE"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "右下角，看轮到哪一方",
+              "signal": "navigation_information_review"
+            },
+            {
+              "id": "B",
+              "label": "棋盘，看最后有哪些棋子的位置变了",
+              "signal": "feedback_engine"
+            }
+          ],
+          "design_purpose": "在回合信息、选格反馈和棋子之间切换",
+          "interpretation_boundary": "只按 Steam App 1098500 正式版。开发者浏览器原型只用以印证与发行版共有的规则，不引用独有按钮或测试功能。题包支持只玩过单人的玩家。"
+        },
+        {
+          "id": "ASTRALBATTLEFIELDS04.ALT2",
+          "scene": "energybar",
+          "text": "刚翻开一格，你先注意到什么？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "ASTRALBATTLEFIELD_BOARD"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "看这一格到底出现了谁",
+              "signal": "wanderer"
+            },
+            {
+              "id": "B",
+              "label": "看顶端能量有没有变化",
+              "signal": "management_status_review"
+            }
+          ],
+          "design_purpose": "在回合信息、选格反馈和棋子之间切换",
+          "interpretation_boundary": "只按 Steam App 1098500 正式版。开发者浏览器原型只用以印证与发行版共有的规则，不引用独有按钮或测试功能。题包支持只玩过单人的玩家。"
+        }
+      ]
+    },
+    {
+      "id": "ASTRALBATTLEFIELDS05",
+      "number": 5,
+      "scene": "pieces",
+      "variants": [
+        {
+          "id": "ASTRALBATTLEFIELDS05.V1",
+          "scene": "different",
+          "text": "同一边有两种刚认出的棋子，而且都能操作。先试哪枚？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "ASTRALBATTLEFIELD_STEAM"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "试没认熟的那枚，看看能力",
+              "signal": "play_inventor"
+            },
+            {
+              "id": "B",
+              "label": "选知道怎么用的那枚，先走顺这回合",
+              "signal": "practice_seeker"
+            }
+          ],
+          "design_purpose": "在七类像素棋子里选择怎么熟悉",
+          "interpretation_boundary": "只按 Steam App 1098500 正式版。开发者浏览器原型只用以印证与发行版共有的规则，不引用独有按钮或测试功能。题包支持只玩过单人的玩家。"
+        },
+        {
+          "id": "ASTRALBATTLEFIELDS05.ALT1",
+          "scene": "hovership",
+          "text": "翻出坐悬浮座、插着旗的那枚棋子。你会先做什么？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "ASTRALBATTLEFIELD_FX"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "继续看它能和哪几个格子互动",
+              "signal": "puzzle_breaker"
+            },
+            {
+              "id": "B",
+              "label": "停一下，认这枚棋子的造型",
+              "signal": "style_director"
+            }
+          ],
+          "design_purpose": "在七类像素棋子里选择怎么熟悉",
+          "interpretation_boundary": "只按 Steam App 1098500 正式版。开发者浏览器原型只用以印证与发行版共有的规则，不引用独有按钮或测试功能。题包支持只玩过单人的玩家。"
+        },
+        {
+          "id": "ASTRALBATTLEFIELDS05.ALT2",
+          "scene": "helmets",
+          "text": "两边都翻出了一个戴护目镜的棋子。你先比什么？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "ASTRALBATTLEFIELD_BOARD"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "比红蓝配色怎么区分",
+              "signal": "style_director"
+            },
+            {
+              "id": "B",
+              "label": "比它们旁边各处有哪些格子露出来",
+              "signal": "puzzle_breaker"
+            }
+          ],
+          "design_purpose": "在七类像素棋子里选择怎么熟悉",
+          "interpretation_boundary": "只按 Steam App 1098500 正式版。开发者浏览器原型只用以印证与发行版共有的规则，不引用独有按钮或测试功能。题包支持只玩过单人的玩家。"
+        }
+      ]
+    },
+    {
+      "id": "ASTRALBATTLEFIELDS06",
+      "number": 6,
+      "scene": "order",
+      "variants": [
+        {
+          "id": "ASTRALBATTLEFIELDS06.V1",
+          "scene": "mixedtiles",
+          "text": "棋边一块是空的，挨着它还有盖格。轮到你先看哪块？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "ASTRALBATTLEFIELD_BOARD"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "去揭盖格，看看空地旁边藏着谁",
+              "signal": "wanderer"
+            },
+            {
+              "id": "B",
+              "label": "看明格，核一下自己能走的范围",
+              "signal": "puzzle_breaker"
+            }
+          ],
+          "design_purpose": "选择在翻地板和已知棋面中先看什么",
+          "interpretation_boundary": "只按 Steam App 1098500 正式版。开发者浏览器原型只用以印证与发行版共有的规则，不引用独有按钮或测试功能。题包支持只玩过单人的玩家。"
+        },
+        {
+          "id": "ASTRALBATTLEFIELDS06.ALT1",
+          "scene": "thirdempty",
+          "text": "连着翻到几块空地。再到你时，你怎么走下一步？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "ASTRALBATTLEFIELD_STEAM"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "沿刚才的方向再翻一块",
+              "signal": "collector"
+            },
+            {
+              "id": "B",
+              "label": "停下来用一次已经能选的棋子",
+              "signal": "practice_seeker"
+            }
+          ],
+          "design_purpose": "选择在翻地板和已知棋面中先看什么",
+          "interpretation_boundary": "只按 Steam App 1098500 正式版。开发者浏览器原型只用以印证与发行版共有的规则，不引用独有按钮或测试功能。题包支持只玩过单人的玩家。"
+        },
+        {
+          "id": "ASTRALBATTLEFIELDS06.ALT2",
+          "scene": "shiftdown",
+          "text": "剩下的盖格只在边缘。还要再翻吗？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "ASTRALBATTLEFIELD_BOARD"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "用已经翻开的棋子走一手",
+              "signal": "quest_board"
+            },
+            {
+              "id": "B",
+              "label": "把边缘剩的情况也看一眼",
+              "signal": "wanderer"
+            }
+          ],
+          "design_purpose": "选择在翻地板和已知棋面中先看什么",
+          "interpretation_boundary": "只按 Steam App 1098500 正式版。开发者浏览器原型只用以印证与发行版共有的规则，不引用独有按钮或测试功能。题包支持只玩过单人的玩家。"
+        }
+      ]
+    },
+    {
+      "id": "ASTRALBATTLEFIELDS07",
+      "number": 7,
+      "scene": "effects",
+      "variants": [
+        {
+          "id": "ASTRALBATTLEFIELDS07.V1",
+          "scene": "numbersnear",
+          "text": "棋子一抬手，好几格跳出了黄色数字。你先看什么？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "ASTRALBATTLEFIELD_FX"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "对着格子看，每枚棋子变了多少",
+              "signal": "feedback_engine"
+            },
+            {
+              "id": "B",
+              "label": "看亮线，认清刚才是哪枚棋子在动",
+              "signal": "puzzle_breaker"
+            }
+          ],
+          "design_purpose": "用正式版界面读棋而不是依赖未核功能",
+          "interpretation_boundary": "只按 Steam App 1098500 正式版。开发者浏览器原型只用以印证与发行版共有的规则，不引用独有按钮或测试功能。题包支持只玩过单人的玩家。"
+        },
+        {
+          "id": "ASTRALBATTLEFIELDS07.ALT1",
+          "scene": "menuorplay",
+          "text": "第一次下到棋面颜色有点乱，左上有菜单。你怎么做？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "ASTRALBATTLEFIELD_TRACE"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "留在棋盘上，先认红蓝两边的标记",
+              "signal": "navigation_information_review"
+            },
+            {
+              "id": "B",
+              "label": "点开看看，缓一缓再判断",
+              "signal": "pace_flexible"
+            }
+          ],
+          "design_purpose": "用正式版界面读棋而不是依赖未核功能",
+          "interpretation_boundary": "只按 Steam App 1098500 正式版。开发者浏览器原型只用以印证与发行版共有的规则，不引用独有按钮或测试功能。题包支持只玩过单人的玩家。"
+        },
+        {
+          "id": "ASTRALBATTLEFIELDS07.ALT2",
+          "scene": "litwide",
+          "text": "一条亮线跨了好几格。亮光过去后，你最想确认什么？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "ASTRALBATTLEFIELD_TRACE"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "看连线两端是哪两枚棋子",
+              "signal": "puzzle_breaker"
+            },
+            {
+              "id": "B",
+              "label": "看受影响的格子最后亮成了什么样",
+              "signal": "feedback_engine"
+            }
+          ],
+          "design_purpose": "用正式版界面读棋而不是依赖未核功能",
+          "interpretation_boundary": "只按 Steam App 1098500 正式版。开发者浏览器原型只用以印证与发行版共有的规则，不引用独有按钮或测试功能。题包支持只玩过单人的玩家。"
+        }
+      ]
+    },
+    {
+      "id": "ASTRALBATTLEFIELDS08",
+      "number": 8,
+      "scene": "reopen",
+      "variants": [
+        {
+          "id": "ASTRALBATTLEFIELDS08.V1",
+          "scene": "againai",
+          "text": "刚结束单人局，还有一盘的时间。你怎么开？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "ASTRALBATTLEFIELD_STEAM"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "身边有人就同屏来一局",
+              "signal": "social_spark"
+            },
+            {
+              "id": "B",
+              "label": "再下单人，练刚才没用熟的棋子",
+              "signal": "practice_seeker"
+            }
+          ],
+          "design_purpose": "给下一盘挑一个与上一盘不同的体验",
+          "interpretation_boundary": "只按 Steam App 1098500 正式版。开发者浏览器原型只用以印证与发行版共有的规则，不引用独有按钮或测试功能。题包支持只玩过单人的玩家。"
+        },
+        {
+          "id": "ASTRALBATTLEFIELDS08.ALT1",
+          "scene": "moretypes",
+          "text": "已经在一盘见过好几种棋子。下一盘有机会，你最想玩哪枚？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "ASTRALBATTLEFIELD_STEAM"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "先认刚才没看过的一个像素角色",
+              "signal": "collector"
+            },
+            {
+              "id": "B",
+              "label": "先试玩过的角色换了位置有什么变化",
+              "signal": "play_inventor"
+            }
+          ],
+          "design_purpose": "给下一盘挑一个与上一盘不同的体验",
+          "interpretation_boundary": "只按 Steam App 1098500 正式版。开发者浏览器原型只用以印证与发行版共有的规则，不引用独有按钮或测试功能。题包支持只玩过单人的玩家。"
+        },
+        {
+          "id": "ASTRALBATTLEFIELDS08.ALT2",
+          "scene": "sameenergy",
+          "text": "开局双方能量看起来差不多。你先决定什么？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "ASTRALBATTLEFIELD_STEAM"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "先盯自己的第一枚棋，看之后能怎么玩",
+              "signal": "puzzle_breaker"
+            },
+            {
+              "id": "B",
+              "label": "先翻一张，接着看能量怎么变",
+              "signal": "management_status_review"
+            }
+          ],
+          "design_purpose": "给下一盘挑一个与上一盘不同的体验",
+          "interpretation_boundary": "只按 Steam App 1098500 正式版。开发者浏览器原型只用以印证与发行版共有的规则，不引用独有按钮或测试功能。题包支持只玩过单人的玩家。"
+        }
+      ]
+    },
+    {
+      "id": "ASTRALBATTLEFIELDS09",
+      "number": 9,
+      "scene": "memoryart",
+      "variants": [
+        {
+          "id": "ASTRALBATTLEFIELDS09.V1",
+          "scene": "redshield",
+          "text": "想起一盘中的红蓝棋子，你最有印象是哪一点？",
+          "question_type": "experience_reflection",
+          "source_ids": [
+            "ASTRALBATTLEFIELD_BOARD"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "两边同一种棋也有不同配色",
+              "signal": "style_director"
+            },
+            {
+              "id": "B",
+              "label": "哪枚棋一眼就容易认出来",
+              "signal": "puzzle_breaker"
+            }
+          ],
+          "design_purpose": "回想像素桌游给自己留下的画面",
+          "interpretation_boundary": "只按 Steam App 1098500 正式版。开发者浏览器原型只用以印证与发行版共有的规则，不引用独有按钮或测试功能。题包支持只玩过单人的玩家。"
+        },
+        {
+          "id": "ASTRALBATTLEFIELDS09.ALT1",
+          "scene": "pixelmarkers",
+          "text": "回想棋子带旗的造型，你先想起什么？",
+          "question_type": "experience_reflection",
+          "source_ids": [
+            "ASTRALBATTLEFIELD_FX"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "它在某一盘从盖格里现身的位置",
+              "signal": "wanderer"
+            },
+            {
+              "id": "B",
+              "label": "旗子和悬浮座撞在一起的样子",
+              "signal": "style_director"
+            }
+          ],
+          "design_purpose": "回想像素桌游给自己留下的画面",
+          "interpretation_boundary": "只按 Steam App 1098500 正式版。开发者浏览器原型只用以印证与发行版共有的规则，不引用独有按钮或测试功能。题包支持只玩过单人的玩家。"
+        },
+        {
+          "id": "ASTRALBATTLEFIELDS09.ALT2",
+          "scene": "unfoldmemory",
+          "text": "回想第一块地板翻开，哪个细节最有意思？",
+          "question_type": "experience_reflection",
+          "source_ids": [
+            "ASTRALBATTLEFIELD_DEV"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "像素棋子升上来的那一下",
+              "signal": "style_director"
+            },
+            {
+              "id": "B",
+              "label": "原来那格的棋子跟自己猜的不一样",
+              "signal": "feedback_engine"
+            }
+          ],
+          "design_purpose": "回想像素桌游给自己留下的画面",
+          "interpretation_boundary": "只按 Steam App 1098500 正式版。开发者浏览器原型只用以印证与发行版共有的规则，不引用独有按钮或测试功能。题包支持只玩过单人的玩家。"
+        }
+      ]
+    },
+    {
+      "id": "ASTRALBATTLEFIELDS10",
+      "number": 10,
+      "scene": "memoryenergy",
+      "variants": [
+        {
+          "id": "ASTRALBATTLEFIELDS10.V1",
+          "scene": "countermemory",
+          "text": "顶端能量加了一点的时候，什么让你更想接着下？",
+          "question_type": "experience_reflection",
+          "source_ids": [
+            "ASTRALBATTLEFIELD_STEAM"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "期待再翻出另一种棋子",
+              "signal": "collector"
+            },
+            {
+              "id": "B",
+              "label": "喜欢看点数慢慢攒起来",
+              "signal": "growth_keeper"
+            }
+          ],
+          "design_purpose": "回想能量和技能带来的变化",
+          "interpretation_boundary": "只按 Steam App 1098500 正式版。开发者浏览器原型只用以印证与发行版共有的规则，不引用独有按钮或测试功能。题包支持只玩过单人的玩家。"
+        },
+        {
+          "id": "ASTRALBATTLEFIELDS10.ALT1",
+          "scene": "spendmemory",
+          "text": "第一次成功用了消耗能量的技能，你更记得什么？",
+          "question_type": "experience_reflection",
+          "source_ids": [
+            "ASTRALBATTLEFIELD_STEAM"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "知道翻几回合攒下来的点用在哪",
+              "signal": "build_alchemist"
+            },
+            {
+              "id": "B",
+              "label": "棋盘一下出现了新动静",
+              "signal": "feedback_engine"
+            }
+          ],
+          "design_purpose": "回想能量和技能带来的变化",
+          "interpretation_boundary": "只按 Steam App 1098500 正式版。开发者浏览器原型只用以印证与发行版共有的规则，不引用独有按钮或测试功能。题包支持只玩过单人的玩家。"
+        },
+        {
+          "id": "ASTRALBATTLEFIELDS10.ALT2",
+          "scene": "lowbank",
+          "text": "想起一次能量不太够的棋局，你最记得哪类回合？",
+          "question_type": "experience_reflection",
+          "source_ids": [
+            "ASTRALBATTLEFIELD_STEAM"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "已经能用的棋子一样能继续玩",
+              "signal": "play_inventor"
+            },
+            {
+              "id": "B",
+              "label": "多翻一格终于攒到手",
+              "signal": "growth_keeper"
+            }
+          ],
+          "design_purpose": "回想能量和技能带来的变化",
+          "interpretation_boundary": "只按 Steam App 1098500 正式版。开发者浏览器原型只用以印证与发行版共有的规则，不引用独有按钮或测试功能。题包支持只玩过单人的玩家。"
+        }
+      ]
+    },
+    {
+      "id": "ASTRALBATTLEFIELDS11",
+      "number": 11,
+      "scene": "memorylore",
+      "variants": [
+        {
+          "id": "ASTRALBATTLEFIELDS11.V1",
+          "scene": "projection",
+          "text": "回想星光投射的设定，你对哪一点更有印象？",
+          "question_type": "experience_reflection",
+          "source_ids": [
+            "ASTRALBATTLEFIELD_STEAM"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "地球上的人被投到同一块棋盘上",
+              "signal": "story_keeper"
+            },
+            {
+              "id": "B",
+              "label": "两边最后都变成了颜色鲜明的像素棋子",
+              "signal": "style_director"
+            }
+          ],
+          "design_purpose": "回想棋盘的现实之外和同屏场景",
+          "interpretation_boundary": "只按 Steam App 1098500 正式版。开发者浏览器原型只用以印证与发行版共有的规则，不引用独有按钮或测试功能。题包支持只玩过单人的玩家。"
+        },
+        {
+          "id": "ASTRALBATTLEFIELDS11.ALT1",
+          "scene": "archive",
+          "text": "故事说太空基地存着人类文明的资料。你想到什么？",
+          "question_type": "experience_reflection",
+          "source_ids": [
+            "ASTRALBATTLEFIELD_STEAM"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "想知道基地周围还有什么棋面可能",
+              "signal": "wanderer"
+            },
+            {
+              "id": "B",
+              "label": "想知道这些资料为什么要放在那里",
+              "signal": "story_keeper"
+            }
+          ],
+          "design_purpose": "回想棋盘的现实之外和同屏场景",
+          "interpretation_boundary": "只按 Steam App 1098500 正式版。开发者浏览器原型只用以印证与发行版共有的规则，不引用独有按钮或测试功能。题包支持只玩过单人的玩家。"
+        },
+        {
+          "id": "ASTRALBATTLEFIELDS11.ALT2",
+          "scene": "deskstory",
+          "text": "回想跟人同屏或自己跟电脑下的一盘，什么更值得再体验？",
+          "question_type": "experience_reflection",
+          "source_ids": [
+            "ASTRALBATTLEFIELD_STEAM"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "看另一方这次会从哪格开局",
+              "signal": "puzzle_breaker"
+            },
+            {
+              "id": "B",
+              "label": "看对面下一步时自己会不会猜中",
+              "signal": "feedback_engine"
+            }
+          ],
+          "design_purpose": "回想棋盘的现实之外和同屏场景",
+          "interpretation_boundary": "只按 Steam App 1098500 正式版。开发者浏览器原型只用以印证与发行版共有的规则，不引用独有按钮或测试功能。题包支持只玩过单人的玩家。"
+        }
+      ]
+    },
+    {
+      "id": "ASTRALBATTLEFIELDS12",
+      "number": 12,
+      "scene": "memorymatch",
+      "variants": [
+        {
+          "id": "ASTRALBATTLEFIELDS12.V1",
+          "scene": "blankafter",
+          "text": "把一格翻开却什么都没有。回想这个瞬间，什么更有意思？",
+          "question_type": "experience_reflection",
+          "source_ids": [
+            "ASTRALBATTLEFIELD_STEAM"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "下一次又会翻出什么",
+              "signal": "wanderer"
+            },
+            {
+              "id": "B",
+              "label": "地板真开了还是块空格",
+              "signal": "style_director"
+            }
+          ],
+          "design_purpose": "回想随机棋面变化为什么有意思",
+          "interpretation_boundary": "只按 Steam App 1098500 正式版。开发者浏览器原型只用以印证与发行版共有的规则，不引用独有按钮或测试功能。题包支持只玩过单人的玩家。"
+        },
+        {
+          "id": "ASTRALBATTLEFIELDS12.ALT1",
+          "scene": "seventypes",
+          "text": "七种棋下过几种后，什么最有成就感？",
+          "question_type": "experience_reflection",
+          "source_ids": [
+            "ASTRALBATTLEFIELD_STEAM"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "从外形就能认出手里的几个",
+              "signal": "collector"
+            },
+            {
+              "id": "B",
+              "label": "不用多想就知道常用棋可以怎么操作",
+              "signal": "practice_seeker"
+            }
+          ],
+          "design_purpose": "回想随机棋面变化为什么有意思",
+          "interpretation_boundary": "只按 Steam App 1098500 正式版。开发者浏览器原型只用以印证与发行版共有的规则，不引用独有按钮或测试功能。题包支持只玩过单人的玩家。"
+        },
+        {
+          "id": "ASTRALBATTLEFIELDS12.ALT2",
+          "scene": "lastopen",
+          "text": "回想有一盘盖格基本翻光，你最满意哪点？",
+          "question_type": "experience_reflection",
+          "source_ids": [
+            "ASTRALBATTLEFIELD_BITCA"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "开头翻的位置，每次都能换成别的",
+              "signal": "play_inventor"
+            },
+            {
+              "id": "B",
+              "label": "能看清局面从陌生变成熟悉",
+              "signal": "puzzle_breaker"
+            }
+          ],
+          "design_purpose": "回想随机棋面变化为什么有意思",
+          "interpretation_boundary": "只按 Steam App 1098500 正式版。开发者浏览器原型只用以印证与发行版共有的规则，不引用独有按钮或测试功能。题包支持只玩过单人的玩家。"
+        }
+      ]
+    }
+  ],
+  "version": "0.5.0+1a72894fb3d0"
+}

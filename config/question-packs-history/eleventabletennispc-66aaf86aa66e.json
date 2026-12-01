@@ -1,0 +1,1020 @@
+{
+  "id": "eleventabletennispc",
+  "title": "Eleven Table Tennis（VR 乒乓球）",
+  "game_ids": [
+    "steam-488310"
+  ],
+  "scope": "Windows SteamVR 正式本体，AI 单人、自由对打、发球机和小游戏、内置场景和 PC 旁观画面。",
+  "author_review": "edition_verified_official_mechanics_checked_and_copy_reviewed",
+  "player_trial": "not_performed",
+  "status": "released_exploratory",
+  "editorial_notes": [
+    "英文商品名附中文玩法说明，Steam 有简中界面和 180 篇简中评测。Quest 商店原生应用是另一个发行入口。",
+    "按已发布的 SteamVR 本体模式核，未采用透视混合现实、限时在线竞技、回放规划和付费桌台。",
+    "12 道专属加 4 道跨游戏题，最多补问 2 道，每道专属题可换两次。"
+  ],
+  "modes": [
+    {
+      "id": "default",
+      "label": "Eleven Table Tennis · Windows SteamVR",
+      "initial_variants": {}
+    }
+  ],
+  "slots": [
+    {
+      "id": "ETTPC01",
+      "number": 1,
+      "scene": "开局给对打还是给比赛",
+      "variants": [
+        {
+          "id": "ETTPC01.V1",
+          "scene": "直接对 AI 打一局",
+          "text": "打开 Eleven，AI 自由对打和计分比赛都能玩。今天只有几分钟，你先开哪个？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "ETT_STORE",
+            "ETT_MODES",
+            "ETT_FREEHIT"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "自由对打，想随时收住这段游戏",
+              "signal": "pace_flexible"
+            },
+            {
+              "id": "B",
+              "label": "计分比赛，想有一场明明白白的结果",
+              "signal": "feedback_engine"
+            }
+          ],
+          "design_purpose": "依据游戏中自由对打与独立计分对局的差别行动。",
+          "interpretation_boundary": "适用于本人已在 Windows SteamVR 正式版打开的单人项目。"
+        },
+        {
+          "id": "ETTPC01.ALT1",
+          "scene": "调 AI 难度或照常玩",
+          "text": "单人赛刚赢了一次。下一局你会保留原来的 AI 难度，还是调一点看看？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "ETT_STORE",
+            "ETT_AI"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "调一点，想看看跟下一档比会是什么样",
+              "signal": "rank_worker"
+            },
+            {
+              "id": "B",
+              "label": "保留，想知道刚才的结果能不能再来一次",
+              "signal": "practice_seeker"
+            }
+          ],
+          "design_purpose": "依据游戏中自由对打与独立计分对局的差别行动。",
+          "interpretation_boundary": "适用于本人已在 Windows SteamVR 正式版打开的单人项目。"
+        },
+        {
+          "id": "ETTPC01.ALT2",
+          "scene": "少失误开关的选择",
+          "text": "自由对打设置里有少失误开关。你想打开看一段更长的对练，还是留着现在的普通模式？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "ETT_AI",
+            "ETT_FREEHIT",
+            "ETT_PADDLE"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "打开，想把一段来回多留一会儿",
+              "signal": "style_director"
+            },
+            {
+              "id": "B",
+              "label": "留普通，想看看平常 AI 回过来什么",
+              "signal": "play_inventor"
+            }
+          ],
+          "design_purpose": "依据游戏中自由对打与独立计分对局的差别行动。",
+          "interpretation_boundary": "适用于本人已在 Windows SteamVR 正式版打开的单人项目。"
+        }
+      ]
+    },
+    {
+      "id": "ETTPC02",
+      "number": 2,
+      "scene": "发球机只留一种练习还是试别的",
+      "variants": [
+        {
+          "id": "ETTPC02.V1",
+          "scene": "沿用预设或另存",
+          "text": "发球机里有一套常用预设。你想沿用它看今天的感觉，还是另存一套新的只试一会儿？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "ETT_BALL",
+            "ETT_LAB"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "另存，想给突发的想法留个位置",
+              "signal": "creative_edit_trial"
+            },
+            {
+              "id": "B",
+              "label": "沿用，想知道今天和上次差在哪儿",
+              "signal": "practice_seeker"
+            }
+          ],
+          "design_purpose": "从可存的发球机预设切换训练体验。",
+          "interpretation_boundary": "适用于本人已在 Windows SteamVR 正式版打开的单人项目。"
+        },
+        {
+          "id": "ETTPC02.ALT1",
+          "scene": "两份旧预设如何接起来",
+          "text": "发球机列表有两套你之前留过的练习。剩下几分钟，是把旧的一套做完，还是两套各试一会儿？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "ETT_BALL",
+            "ETT_LAB"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "做完一套，喜欢把这段练习收完整",
+              "signal": "feedback_engine"
+            },
+            {
+              "id": "B",
+              "label": "各试一会儿，想在同一晚比较两种感觉",
+              "signal": "play_inventor"
+            }
+          ],
+          "design_purpose": "从可存的发球机预设切换训练体验。",
+          "interpretation_boundary": "适用于本人已在 Windows SteamVR 正式版打开的单人项目。"
+        },
+        {
+          "id": "ETTPC02.ALT2",
+          "scene": "把新预设保存到哪一份",
+          "text": "发球机刚试出一个想留的设置。你会给旧预设存个新版本，还是另起一个名字方便找？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "ETT_BALL",
+            "ETT_LAB"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "另起名字，想分开记住前后两套",
+              "signal": "systems_builder"
+            },
+            {
+              "id": "B",
+              "label": "存进旧的，以后仍从同一个入口开",
+              "signal": "pace_flexible"
+            }
+          ],
+          "design_purpose": "从可存的发球机预设切换训练体验。",
+          "interpretation_boundary": "适用于本人已在 Windows SteamVR 正式版打开的单人项目。"
+        }
+      ]
+    },
+    {
+      "id": "ETTPC03",
+      "number": 3,
+      "scene": "切成球墙还是四区",
+      "variants": [
+        {
+          "id": "ETTPC03.V1",
+          "scene": "墙面读数和四区目标",
+          "text": "墙面小游戏能看球速，四区要看落在哪格。你更想把今晚最后几分钟留给谁？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "ETT_LAB",
+            "ETT_WALL"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "墙面，想有一个直观数字可以比较",
+              "signal": "practice_seeker"
+            },
+            {
+              "id": "B",
+              "label": "四区，想看看不同区域轮流出现的感觉",
+              "signal": "play_inventor"
+            }
+          ],
+          "design_purpose": "每次小游戏以不同反馈和完成方式作选择。",
+          "interpretation_boundary": "适用于本人已在 Windows SteamVR 正式版打开的单人项目。"
+        },
+        {
+          "id": "ETTPC03.ALT1",
+          "scene": "四区打过后还想玩什么",
+          "text": "四区刚结束，手头还有时间。你会再玩一回看看能不能超过上次，还是切到发球练习？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "ETT_LAB",
+            "ETT_SERVE"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "切去发球练习，今天想换一个任务",
+              "signal": "play_inventor"
+            },
+            {
+              "id": "B",
+              "label": "再玩四区，想对照刚才自己的表现",
+              "signal": "rank_worker"
+            }
+          ],
+          "design_purpose": "每次小游戏以不同反馈和完成方式作选择。",
+          "interpretation_boundary": "适用于本人已在 Windows SteamVR 正式版打开的单人项目。"
+        },
+        {
+          "id": "ETTPC03.ALT2",
+          "scene": "球墙不一定用来刷数字",
+          "text": "墙面小游戏刚出现一组速度读数。你会继续看几次数字能差多少，还是收掉墙面去跟 AI 自由打？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "ETT_WALL",
+            "ETT_FREEHIT"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "再看几次，把有意思的差别看清楚",
+              "signal": "navigation_information_review"
+            },
+            {
+              "id": "B",
+              "label": "去自由打，想把单人时间留给来回对练",
+              "signal": "style_director"
+            }
+          ],
+          "design_purpose": "每次小游戏以不同反馈和完成方式作选择。",
+          "interpretation_boundary": "适用于本人已在 Windows SteamVR 正式版打开的单人项目。"
+        }
+      ]
+    },
+    {
+      "id": "ETTPC04",
+      "number": 4,
+      "scene": "换虚拟球室时把什么放在前面",
+      "variants": [
+        {
+          "id": "ETTPC04.V1",
+          "scene": "小屋或工作室",
+          "text": "Chalet 小屋和工作室都可选。今天还想测发球机，你会回已经熟的工作室，还是带着原预设去小屋？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "ETT_ROOMS",
+            "ETT_BALL",
+            "ETT_LAB"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "去小屋，想看看同一练习换个背景怎样",
+              "signal": "style_director"
+            },
+            {
+              "id": "B",
+              "label": "回工作室，尽量保留上次的对照条件",
+              "signal": "practice_seeker"
+            }
+          ],
+          "design_purpose": "使用 Steam 正式环境与本人自由选择的体验。",
+          "interpretation_boundary": "适用于本人已在 Windows SteamVR 正式版打开的单人项目。"
+        },
+        {
+          "id": "ETTPC04.ALT1",
+          "scene": "竞技馆和家里之前哪个",
+          "text": "下次 AI 单场前，环境菜单还开着。你会选场馆 Arena，还是回较安静的 Chalet？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "ETT_ROOMS",
+            "ETT_ARENA",
+            "ETT_STORE"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "选场馆，想有一场正式比赛的感觉",
+              "signal": "rank_worker"
+            },
+            {
+              "id": "B",
+              "label": "回小屋，那种画面更合今天的心情",
+              "signal": "style_director"
+            }
+          ],
+          "design_purpose": "使用 Steam 正式环境与本人自由选择的体验。",
+          "interpretation_boundary": "适用于本人已在 Windows SteamVR 正式版打开的单人项目。"
+        },
+        {
+          "id": "ETTPC04.ALT2",
+          "scene": "在同一个场景继续或出去看看",
+          "text": "工作室光影更新之后已经玩过一次。你会再开这里把练习做全，还是从房间菜单选个没仔细看过的？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "ETT_ROOMS",
+            "ETT_ARENA",
+            "ETT_MODES"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "换房间，想看看别处的桌面和光线",
+              "signal": "play_inventor"
+            },
+            {
+              "id": "B",
+              "label": "再开工作室，想把上回的练习接下去",
+              "signal": "feedback_engine"
+            }
+          ],
+          "design_purpose": "使用 Steam 正式环境与本人自由选择的体验。",
+          "interpretation_boundary": "适用于本人已在 Windows SteamVR 正式版打开的单人项目。"
+        }
+      ]
+    },
+    {
+      "id": "ETTPC05",
+      "number": 5,
+      "scene": "预览虚拟球的时候先看哪一项",
+      "variants": [
+        {
+          "id": "ETTPC05.V1",
+          "scene": "标志和模糊效果",
+          "text": "球的视觉页能先看标志和动态模糊。你会留着默认开始，还是先换一点设置比较预览？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "ETT_VIS"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "留默认，今天想把时间留给对局",
+              "signal": "pace_flexible"
+            },
+            {
+              "id": "B",
+              "label": "先比较，想看什么显示最容易认出球",
+              "signal": "navigation_information_review"
+            }
+          ],
+          "design_purpose": "用内置球视觉预览和已存在的画面选项作选择。",
+          "interpretation_boundary": "适用于本人已在 Windows SteamVR 正式版打开的单人项目。"
+        },
+        {
+          "id": "ETTPC05.ALT1",
+          "scene": "先测清楚球还是先换房间",
+          "text": "小屋里有时没看清球的标志。你会先试视觉页的标志效果，还是暂时保留设定换工作室看看？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "ETT_VIS",
+            "ETT_ROOMS"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "换工作室，想看看和背景有没有关系",
+              "signal": "play_inventor"
+            },
+            {
+              "id": "B",
+              "label": "调标志，只改一项更容易看出区别",
+              "signal": "practice_seeker"
+            }
+          ],
+          "design_purpose": "用内置球视觉预览和已存在的画面选项作选择。",
+          "interpretation_boundary": "适用于本人已在 Windows SteamVR 正式版打开的单人项目。"
+        },
+        {
+          "id": "ETTPC05.ALT2",
+          "scene": "预览画面要看什么",
+          "text": "打开球的视觉预览，你想先看模拟旋转速度变了画面有什么不同，还是先调整标志在预览里的显眼程度？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "ETT_VIS"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "先看速度变化，想看看什么时候还能认出来",
+              "signal": "navigation_information_review"
+            },
+            {
+              "id": "B",
+              "label": "先改标志，想让画面符合自己的习惯",
+              "signal": "creative_edit_trial"
+            }
+          ],
+          "design_purpose": "用内置球视觉预览和已存在的画面选项作选择。",
+          "interpretation_boundary": "适用于本人已在 Windows SteamVR 正式版打开的单人项目。"
+        }
+      ]
+    },
+    {
+      "id": "ETTPC06",
+      "number": 6,
+      "scene": "保持球拍还是另存一套",
+      "variants": [
+        {
+          "id": "ETTPC06.V1",
+          "scene": "原球拍和另一副胶皮",
+          "text": "球拍预设已经用惯了。你会在开自由对打前换一套已存的胶皮，还是保留原来那套？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "ETT_PADDLE",
+            "ETT_BALL",
+            "ETT_FREEHIT"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "留原来，想在相同条件下玩一段",
+              "signal": "practice_seeker"
+            },
+            {
+              "id": "B",
+              "label": "换一套，想看看今天能不能感觉出差别",
+              "signal": "play_inventor"
+            }
+          ],
+          "design_purpose": "只通过 Steam 虚拟球拍及胶皮预设形成选择。",
+          "interpretation_boundary": "适用于本人已在 Windows SteamVR 正式版打开的单人项目。"
+        },
+        {
+          "id": "ETTPC06.ALT1",
+          "scene": "两套位置预设",
+          "text": "球拍的两份位置预设都在菜单里。你要试一个旧档做对照，还是另存一份新预设再玩？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "ETT_PADDLE",
+            "ETT_SPECTATE"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "用旧档，想先找回已经习惯的感觉",
+              "signal": "practice_seeker"
+            },
+            {
+              "id": "B",
+              "label": "另存新的，想留下今晚试出来的配置",
+              "signal": "creative_edit_trial"
+            }
+          ],
+          "design_purpose": "只通过 Steam 虚拟球拍及胶皮预设形成选择。",
+          "interpretation_boundary": "适用于本人已在 Windows SteamVR 正式版打开的单人项目。"
+        },
+        {
+          "id": "ETTPC06.ALT2",
+          "scene": "教程或设备设置页",
+          "text": "刚把游戏中的桌子重新居中。你会回教程复习一下这些菜单，还是直接留这个位置开单人？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "ETT_SPECTATE",
+            "ETT_STORE"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "直接开单人，眼下的画面已经合适",
+              "signal": "pace_flexible"
+            },
+            {
+              "id": "B",
+              "label": "重看教程，想弄清哪一处以后还能改",
+              "signal": "navigation_information_review"
+            }
+          ],
+          "design_purpose": "只通过 Steam 虚拟球拍及胶皮预设形成选择。",
+          "interpretation_boundary": "适用于本人已在 Windows SteamVR 正式版打开的单人项目。"
+        }
+      ]
+    },
+    {
+      "id": "ETTPC07",
+      "number": 7,
+      "scene": "给电脑屏幕上的观众看多少",
+      "variants": [
+        {
+          "id": "ETTPC07.V1",
+          "scene": "旁观画面或者自己静静玩",
+          "text": "朋友站在电脑旁边，也想看你玩一局。你会打开本机观众画面，还是先跟 AI 试完这局再给他看？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "ETT_SPECTATE",
+            "ETT_STORE"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "现在打开，想让他也看看这场怎么玩",
+              "signal": "growth_keeper"
+            },
+            {
+              "id": "B",
+              "label": "先试完，想自己玩熟一次再展示",
+              "signal": "practice_seeker"
+            }
+          ],
+          "design_purpose": "本机旁观显示只出现在该 SteamVR 电脑上。",
+          "interpretation_boundary": "适用于本人已在 Windows SteamVR 正式版打开的单人项目。"
+        },
+        {
+          "id": "ETTPC07.ALT1",
+          "scene": "显示控制器与否",
+          "text": "电脑的旁观画面已经打开。你会先显示控制器让人看懂操作，还是隐藏它们让屏幕干净一些？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "ETT_PADDLE",
+            "ETT_SPECTATE"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "隐藏，想把画面留给球桌和球拍",
+              "signal": "style_director"
+            },
+            {
+              "id": "B",
+              "label": "显示，希望看的人明白游戏接收到什么",
+              "signal": "navigation_information_review"
+            }
+          ],
+          "design_purpose": "本机旁观显示只出现在该 SteamVR 电脑上。",
+          "interpretation_boundary": "适用于本人已在 Windows SteamVR 正式版打开的单人项目。"
+        },
+        {
+          "id": "ETTPC07.ALT2",
+          "scene": "先展示 AI 单场还是发球机",
+          "text": "旁边的人第一次看 Eleven 的电脑画面。你会先给他看一场 AI 计分，还是先展示发球机的预设？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "ETT_SPECTATE",
+            "ETT_STORE",
+            "ETT_BALL"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "AI 计分，想让他看到完整一局怎么结束",
+              "signal": "feedback_engine"
+            },
+            {
+              "id": "B",
+              "label": "发球机，先给他看游戏里不容易猜到的玩具",
+              "signal": "play_inventor"
+            }
+          ],
+          "design_purpose": "本机旁观显示只出现在该 SteamVR 电脑上。",
+          "interpretation_boundary": "适用于本人已在 Windows SteamVR 正式版打开的单人项目。"
+        }
+      ]
+    },
+    {
+      "id": "ETTPC08",
+      "number": 8,
+      "scene": "发球练习收尾换什么",
+      "variants": [
+        {
+          "id": "ETTPC08.V1",
+          "scene": "发球练习后一个决定",
+          "text": "发球练习做完几轮，今晚最后一段想用来再练一次，还是换成 AI 双方计分？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "ETT_SERVE",
+            "ETT_STORE"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "换成计分，把这晚玩成一局完整比赛",
+              "signal": "feedback_engine"
+            },
+            {
+              "id": "B",
+              "label": "再练一次，想把刚才忘掉的一步补回来",
+              "signal": "practice_seeker"
+            }
+          ],
+          "design_purpose": "从确认存在的 Serve Practice、AI 和训练菜单作短选择。",
+          "interpretation_boundary": "适用于本人已在 Windows SteamVR 正式版打开的单人项目。"
+        },
+        {
+          "id": "ETTPC08.ALT1",
+          "scene": "发球练习是独立模式",
+          "text": "Serve Practice 已开着，菜单还能返回发球机。你想继续专心做眼前这一项，还是换一种会出球的练习？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "ETT_SERVE",
+            "ETT_BALL",
+            "ETT_LAB"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "留在这里，今天只想完成这一项",
+              "signal": "feedback_engine"
+            },
+            {
+              "id": "B",
+              "label": "换发球机，看看另一种练习会是什么节奏",
+              "signal": "play_inventor"
+            }
+          ],
+          "design_purpose": "从确认存在的 Serve Practice、AI 和训练菜单作短选择。",
+          "interpretation_boundary": "适用于本人已在 Windows SteamVR 正式版打开的单人项目。"
+        },
+        {
+          "id": "ETTPC08.ALT2",
+          "scene": "环境更新和一次练习",
+          "text": "在小屋刚打完自由对练。今天最后想看的是新光线下的球，还是发球练习做完后的感觉？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "ETT_ROOMS",
+            "ETT_FREEHIT",
+            "ETT_SERVE",
+            "ETT_VIS"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "去发球练习，想有一个具体的收尾",
+              "signal": "feedback_engine"
+            },
+            {
+              "id": "B",
+              "label": "留小屋，想把刚看到的画面多留一会儿",
+              "signal": "style_director"
+            }
+          ],
+          "design_purpose": "从确认存在的 Serve Practice、AI 和训练菜单作短选择。",
+          "interpretation_boundary": "适用于本人已在 Windows SteamVR 正式版打开的单人项目。"
+        }
+      ]
+    },
+    {
+      "id": "ETTPC09",
+      "number": 9,
+      "scene": "最先回想起哪个房间",
+      "variants": [
+        {
+          "id": "ETTPC09.V1",
+          "scene": "环境和玩法留下谁",
+          "text": "竞技馆和工作室都玩过。最想重开的是画面新鲜的那间，还是自己最熟的那张球台？",
+          "question_type": "experience_reflection",
+          "source_ids": [
+            "ETT_ROOMS",
+            "ETT_ARENA"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "画面新鲜的，回去还想看看几个角落",
+              "signal": "play_inventor"
+            },
+            {
+              "id": "B",
+              "label": "最熟的，马上就记得怎么玩过",
+              "signal": "practice_seeker"
+            }
+          ],
+          "design_purpose": "只回顾已经玩过的虚拟球室。",
+          "interpretation_boundary": "适用于本人已在 Windows SteamVR 正式版打开的单人项目。"
+        },
+        {
+          "id": "ETTPC09.ALT1",
+          "scene": "小屋安静和得分时刻",
+          "text": "你在 Chalet 打过一局记得很牢的比赛。现在先想起来的是小屋的气氛，还是最后几分？",
+          "question_type": "experience_reflection",
+          "source_ids": [
+            "ETT_ROOMS",
+            "ETT_STORE"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "最后几分，回想时先数的是比分变化",
+              "signal": "rank_worker"
+            },
+            {
+              "id": "B",
+              "label": "小屋的气氛，摘下头显之后还记得那张桌子",
+              "signal": "style_director"
+            }
+          ],
+          "design_purpose": "只回顾已经玩过的虚拟球室。",
+          "interpretation_boundary": "适用于本人已在 Windows SteamVR 正式版打开的单人项目。"
+        },
+        {
+          "id": "ETTPC09.ALT2",
+          "scene": "看过同一个球室的两种画面",
+          "text": "有一次你自己戴头显玩，也看过同个房间的本机旁观画面。现在更想让朋友看到哪一个？",
+          "question_type": "experience_reflection",
+          "source_ids": [
+            "ETT_ROOMS",
+            "ETT_SPECTATE"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "头显视角，最能说明我为什么喜欢那个房间",
+              "signal": "style_director"
+            },
+            {
+              "id": "B",
+              "label": "旁观画面，别人更容易和我一起看到来回",
+              "signal": "growth_keeper"
+            }
+          ],
+          "design_purpose": "只回顾已经玩过的虚拟球室。",
+          "interpretation_boundary": "适用于本人已在 Windows SteamVR 正式版打开的单人项目。"
+        }
+      ]
+    },
+    {
+      "id": "ETTPC10",
+      "number": 10,
+      "scene": "单人对练留下什么",
+      "variants": [
+        {
+          "id": "ETTPC10.V1",
+          "scene": "自由打和计分先从何讲起",
+          "text": "你先自由对打，后来才认真打 AI 计分。现在要讲为什么会接着玩，先讲不断来回的感觉，还是第一场结果？",
+          "question_type": "experience_reflection",
+          "source_ids": [
+            "ETT_STORE",
+            "ETT_FREEHIT",
+            "ETT_AI"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "第一场结果，打完以后很想再看一次",
+              "signal": "feedback_engine"
+            },
+            {
+              "id": "B",
+              "label": "自由来回，一段没比分的时间就能玩很久",
+              "signal": "style_director"
+            }
+          ],
+          "design_purpose": "回顾本人实际玩过的 AI 或训练选项。",
+          "interpretation_boundary": "适用于本人已在 Windows SteamVR 正式版打开的单人项目。"
+        },
+        {
+          "id": "ETTPC10.ALT1",
+          "scene": "调过两档难度的印象",
+          "text": "AI 难度调过两回以后，记得最牢的是原来一直用的那档，还是昨天第一次开的那档？",
+          "question_type": "experience_reflection",
+          "source_ids": [
+            "ETT_AI",
+            "ETT_STORE"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "原来那档，能对照自己每次玩出来的区别",
+              "signal": "practice_seeker"
+            },
+            {
+              "id": "B",
+              "label": "第一次的新档，那局的过程和之前很不同",
+              "signal": "play_inventor"
+            }
+          ],
+          "design_purpose": "回顾本人实际玩过的 AI 或训练选项。",
+          "interpretation_boundary": "适用于本人已在 Windows SteamVR 正式版打开的单人项目。"
+        },
+        {
+          "id": "ETTPC10.ALT2",
+          "scene": "一次在球墙一次在四区",
+          "text": "球墙和四区小游戏都玩过。哪次结束后，你会自然地说今天这个玩够了？",
+          "question_type": "experience_reflection",
+          "source_ids": [
+            "ETT_LAB",
+            "ETT_WALL"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "四区，整个挑战做完更有收尾感",
+              "signal": "feedback_engine"
+            },
+            {
+              "id": "B",
+              "label": "球墙，看了一组读数就觉得这次有了记录",
+              "signal": "navigation_information_review"
+            }
+          ],
+          "design_purpose": "回顾本人实际玩过的 AI 或训练选项。",
+          "interpretation_boundary": "适用于本人已在 Windows SteamVR 正式版打开的单人项目。"
+        }
+      ]
+    },
+    {
+      "id": "ETTPC11",
+      "number": 11,
+      "scene": "记住的是界面还是完整体验",
+      "variants": [
+        {
+          "id": "ETTPC11.V1",
+          "scene": "球的标志或小屋反光",
+          "text": "你分别改过球的视觉效果、换过不同光线的球室。哪次更让你觉得这个虚拟场景是你选的？",
+          "question_type": "experience_reflection",
+          "source_ids": [
+            "ETT_VIS",
+            "ETT_ROOMS"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "改球的效果，很快就能在预览里看到差别",
+              "signal": "creative_edit_trial"
+            },
+            {
+              "id": "B",
+              "label": "换球室，感觉像去了另一个地方",
+              "signal": "style_director"
+            }
+          ],
+          "design_purpose": "回顾已自定预设中的虚拟视觉或练习决策。",
+          "interpretation_boundary": "适用于本人已在 Windows SteamVR 正式版打开的单人项目。"
+        },
+        {
+          "id": "ETTPC11.ALT1",
+          "scene": "靠球拍预设还是发球机预设",
+          "text": "菜单里既有自己留的球拍预设，也有发球机预设。重新打开最想先找回哪一套？",
+          "question_type": "experience_reflection",
+          "source_ids": [
+            "ETT_PADDLE",
+            "ETT_BALL"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "发球机，有几个练习能从那套接上",
+              "signal": "systems_builder"
+            },
+            {
+              "id": "B",
+              "label": "球拍，使用那套已经有了习惯",
+              "signal": "style_director"
+            }
+          ],
+          "design_purpose": "回顾已自定预设中的虚拟视觉或练习决策。",
+          "interpretation_boundary": "适用于本人已在 Windows SteamVR 正式版打开的单人项目。"
+        },
+        {
+          "id": "ETTPC11.ALT2",
+          "scene": "同屏旁观或自己只看了成绩",
+          "text": "你给别人开过电脑旁观画面，也曾只管自己打完。现在更愿意回忆的是有人一起看，还是自己慢慢完成？",
+          "question_type": "experience_reflection",
+          "source_ids": [
+            "ETT_SPECTATE",
+            "ETT_STORE"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "有人一起看，他还记得我当时说了什么",
+              "signal": "growth_keeper"
+            },
+            {
+              "id": "B",
+              "label": "自己打完，我更记得那局最后的感觉",
+              "signal": "feedback_engine"
+            }
+          ],
+          "design_purpose": "回顾已自定预设中的虚拟视觉或练习决策。",
+          "interpretation_boundary": "适用于本人已在 Windows SteamVR 正式版打开的单人项目。"
+        }
+      ]
+    },
+    {
+      "id": "ETTPC12",
+      "number": 12,
+      "scene": "重开游戏最想找哪个乐趣",
+      "variants": [
+        {
+          "id": "ETTPC12.V1",
+          "scene": "恢复以前某个设置",
+          "text": "换过虚拟球拍位置，也改过发球机配置。回想那晚，哪个变化更让你想下次继续调？",
+          "question_type": "experience_reflection",
+          "source_ids": [
+            "ETT_PADDLE",
+            "ETT_BALL",
+            "ETT_SPECTATE"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "发球机设置，还想试自己没存过的一套",
+              "signal": "creative_edit_trial"
+            },
+            {
+              "id": "B",
+              "label": "球拍位置，第一次注意到小变化也看得出来",
+              "signal": "style_director"
+            }
+          ],
+          "design_purpose": "从已体验项目中提取真实再玩偏好。",
+          "interpretation_boundary": "适用于本人已在 Windows SteamVR 正式版打开的单人项目。"
+        },
+        {
+          "id": "ETTPC12.ALT1",
+          "scene": "第一个能跟上的 AI 回合",
+          "text": "开过少失误对练和普通对练。现在最愿意再开哪一次的模式？",
+          "question_type": "experience_reflection",
+          "source_ids": [
+            "ETT_AI",
+            "ETT_FREEHIT"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "少失误，喜欢一段来回持续长一点",
+              "signal": "style_director"
+            },
+            {
+              "id": "B",
+              "label": "普通，想看自己下一次会遇到什么",
+              "signal": "play_inventor"
+            }
+          ],
+          "design_purpose": "从已体验项目中提取真实再玩偏好。",
+          "interpretation_boundary": "适用于本人已在 Windows SteamVR 正式版打开的单人项目。"
+        },
+        {
+          "id": "ETTPC12.ALT2",
+          "scene": "发球练习或真正的一局 AI",
+          "text": "你玩过单独发球练习，也打完过 AI 计分。最愿意再打开的是可以反复试的练习，还是有结算的一整局？",
+          "question_type": "experience_reflection",
+          "source_ids": [
+            "ETT_SERVE",
+            "ETT_STORE"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "有结算的一局，喜欢玩到比分定下来",
+              "signal": "feedback_engine"
+            },
+            {
+              "id": "B",
+              "label": "反复试的练习，能用很短时间就接着玩",
+              "signal": "pace_flexible"
+            }
+          ],
+          "design_purpose": "从已体验项目中提取真实再玩偏好。",
+          "interpretation_boundary": "适用于本人已在 Windows SteamVR 正式版打开的单人项目。"
+        }
+      ]
+    }
+  ],
+  "version": "0.5.0+66aaf86aa66e"
+}

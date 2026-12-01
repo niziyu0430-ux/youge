@@ -1,0 +1,973 @@
+{
+  "id": "silkroaddefensesteam",
+  "title": "东方王朝-丝路保卫战",
+  "game_ids": [
+    "steam-2050510"
+  ],
+  "scope": "星环游戏 2023 年 8 月正式发行的 Windows 单人本体界面和内容。Steam 显示 8 月 25 日，开发商公告时区为北京时间 8 月 26 日。",
+  "author_review": "edition_verified_official_mechanics_checked_and_copy_reviewed",
+  "player_trial": "not_performed",
+  "status": "released_exploratory",
+  "editorial_notes": [
+    "官方简中商品名使用连字符。公告中有《东方王朝：丝路保卫战》，英文曾为 Oriental Dynasty - Silk Road defense war，当前购买行也用 Eastern Empire - Silk Road。",
+    "以正式版地图、图鉴、天赋和虚构技能演出为依据，不写现实军事做法或概率数值。"
+  ],
+  "modes": [
+    {
+      "id": "default",
+      "label": "东方王朝-丝路保卫战 · Steam Windows",
+      "initial_variants": {}
+    }
+  ],
+  "slots": [
+    {
+      "id": "SILKROADDEFENSES01",
+      "number": 1,
+      "scene": "出征前翻哪页",
+      "variants": [
+        {
+          "id": "SILKROADDEFENSES01.V1",
+          "scene": "第一次翻开战报",
+          "text": "关卡战报左边有地图，右边有剧情。点出征前你先看哪边？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "SILKROADDEFENSE_REPORT"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "先看路线的样子",
+              "signal": "navigation_information_review"
+            },
+            {
+              "id": "B",
+              "label": "先读这一关讲的事",
+              "signal": "story_keeper"
+            }
+          ],
+          "design_purpose": "从同一关的真实读图、星级和模式作选择",
+          "interpretation_boundary": "以玩家实际体验的主地图、营地、英雄、架空故事和棋盘为准。正式版的两条额外支线只做可换情境。"
+        },
+        {
+          "id": "SILKROADDEFENSES01.ALT1",
+          "scene": "三星还差一颗",
+          "text": "战报上差一星，下一关已经能进。你这会儿只有时间打一关。",
+          "question_type": "situational_action",
+          "source_ids": [
+            "SILKROADDEFENSE_REPORT"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "去新关，看使团后来遇到什么",
+              "signal": "story_keeper"
+            },
+            {
+              "id": "B",
+              "label": "重打一回把漏掉的星补上",
+              "signal": "collector"
+            }
+          ],
+          "design_purpose": "从同一关的真实读图、星级和模式作选择",
+          "interpretation_boundary": "以玩家实际体验的主地图、营地、英雄、架空故事和棋盘为准。正式版的两条额外支线只做可换情境。"
+        },
+        {
+          "id": "SILKROADDEFENSES01.ALT2",
+          "scene": "已经走过战役",
+          "text": "同一关战役已玩过，旁边还有其他模式。你先做什么？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "SILKROADDEFENSE_ACH"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "换到精英之路，看看条件有什么不同",
+              "signal": "practice_seeker"
+            },
+            {
+              "id": "B",
+              "label": "去主线下一关接着走",
+              "signal": "quest_board"
+            }
+          ],
+          "design_purpose": "从同一关的真实读图、星级和模式作选择",
+          "interpretation_boundary": "以玩家实际体验的主地图、营地、英雄、架空故事和棋盘为准。正式版的两条额外支线只做可换情境。"
+        }
+      ]
+    },
+    {
+      "id": "SILKROADDEFENSES02",
+      "number": 2,
+      "scene": "营地的星先给谁",
+      "variants": [
+        {
+          "id": "SILKROADDEFENSES02.V1",
+          "scene": "工器坊与粮仓",
+          "text": "营地刚攒够些星，你会先开哪个建筑看提升？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "SILKROADDEFENSE_JUNE"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "先去粮仓看英雄恢复相关的提升",
+              "signal": "growth_keeper"
+            },
+            {
+              "id": "B",
+              "label": "先去工器坊看建造改动",
+              "signal": "systems_builder"
+            }
+          ],
+          "design_purpose": "围绕真实建筑和营地点数做不同取舍",
+          "interpretation_boundary": "以玩家实际体验的主地图、营地、英雄、架空故事和棋盘为准。正式版的两条额外支线只做可换情境。"
+        },
+        {
+          "id": "SILKROADDEFENSES02.ALT1",
+          "scene": "营地还有好多建筑",
+          "text": "营地星数只够升一点。新建筑和熟悉的旧项都能看，你会？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "SILKROADDEFENSE_CAMP"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "先翻还没怎么用过的建筑",
+              "signal": "wanderer"
+            },
+            {
+              "id": "B",
+              "label": "继续升常用建筑里的那项",
+              "signal": "growth_keeper"
+            }
+          ],
+          "design_purpose": "围绕真实建筑和营地点数做不同取舍",
+          "interpretation_boundary": "以玩家实际体验的主地图、营地、英雄、架空故事和棋盘为准。正式版的两条额外支线只做可换情境。"
+        },
+        {
+          "id": "SILKROADDEFENSES02.ALT2",
+          "scene": "记得有个重置",
+          "text": "营地里有重置。回头发现自己改了想玩的英雄，你会？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "SILKROADDEFENSE_CAMP"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "先留旧点法，试一关再看",
+              "signal": "practice_seeker"
+            },
+            {
+              "id": "B",
+              "label": "重置一次，按新想法分配",
+              "signal": "build_alchemist"
+            }
+          ],
+          "design_purpose": "围绕真实建筑和营地点数做不同取舍",
+          "interpretation_boundary": "以玩家实际体验的主地图、营地、英雄、架空故事和棋盘为准。正式版的两条额外支线只做可换情境。"
+        }
+      ]
+    },
+    {
+      "id": "SILKROADDEFENSES03",
+      "number": 3,
+      "scene": "英雄页怎么挑",
+      "variants": [
+        {
+          "id": "SILKROADDEFENSES03.V1",
+          "scene": "万朔当使者",
+          "text": "玩万朔的主线要出发了。你先补一点常用技能，还是先读英雄简介？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "SILKROADDEFENSE_HERO"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "先把常用的一项升一点",
+              "signal": "growth_keeper"
+            },
+            {
+              "id": "B",
+              "label": "先看他在使团里是什么身份",
+              "signal": "story_keeper"
+            }
+          ],
+          "design_purpose": "取角色介绍、升级和实际上阵作选择",
+          "interpretation_boundary": "以玩家实际体验的主地图、营地、英雄、架空故事和棋盘为准。正式版的两条额外支线只做可换情境。"
+        },
+        {
+          "id": "SILKROADDEFENSES03.ALT1",
+          "scene": "换到安西白首",
+          "text": "安西白首已经能选，原先的英雄等级更高。你下一关选谁？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "SILKROADDEFENSE_RELEASE"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "保留高等级的常用英雄",
+              "signal": "growth_keeper"
+            },
+            {
+              "id": "B",
+              "label": "换安西白首，看看不同的手感",
+              "signal": "play_inventor"
+            }
+          ],
+          "design_purpose": "取角色介绍、升级和实际上阵作选择",
+          "interpretation_boundary": "以玩家实际体验的主地图、营地、英雄、架空故事和棋盘为准。正式版的两条额外支线只做可换情境。"
+        },
+        {
+          "id": "SILKROADDEFENSES03.ALT2",
+          "scene": "英雄技能进入新等级",
+          "text": "英雄页右边有几个技能，剩下的点只够先选一个。你会？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "SILKROADDEFENSE_HERO"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "把点给最常用的那项",
+              "signal": "practice_seeker"
+            },
+            {
+              "id": "B",
+              "label": "解锁还没见过动效的那项",
+              "signal": "play_inventor"
+            }
+          ],
+          "design_purpose": "取角色介绍、升级和实际上阵作选择",
+          "interpretation_boundary": "以玩家实际体验的主地图、营地、英雄、架空故事和棋盘为准。正式版的两条额外支线只做可换情境。"
+        }
+      ]
+    },
+    {
+      "id": "SILKROADDEFENSES04",
+      "number": 4,
+      "scene": "神器是换还是留",
+      "variants": [
+        {
+          "id": "SILKROADDEFENSES04.V1",
+          "scene": "第一件解锁",
+          "text": "刚靠成就开出一件神器，你先做什么？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "SILKROADDEFENSE_ARTIFACT"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "继续下一关，先把神器留在列表",
+              "signal": "quest_board"
+            },
+            {
+              "id": "B",
+              "label": "打开神器页，试着装进空格",
+              "signal": "build_alchemist"
+            }
+          ],
+          "design_purpose": "以确切三格菜单和选中说明安排选择",
+          "interpretation_boundary": "以玩家实际体验的主地图、营地、英雄、架空故事和棋盘为准。正式版的两条额外支线只做可换情境。"
+        },
+        {
+          "id": "SILKROADDEFENSES04.ALT1",
+          "scene": "三格装满以后",
+          "text": "三个神器位都满了，又有新神器解锁。你怎么选？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "SILKROADDEFENSE_ARTIFACT"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "换掉很少用的一件试新搭配",
+              "signal": "build_alchemist"
+            },
+            {
+              "id": "B",
+              "label": "保留熟悉的三件，等过一关再换",
+              "signal": "practice_seeker"
+            }
+          ],
+          "design_purpose": "以确切三格菜单和选中说明安排选择",
+          "interpretation_boundary": "以玩家实际体验的主地图、营地、英雄、架空故事和棋盘为准。正式版的两条额外支线只做可换情境。"
+        },
+        {
+          "id": "SILKROADDEFENSES04.ALT2",
+          "scene": "神器的来历",
+          "text": "神器详情同时写了背景和效果。出征前你先读哪段？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "SILKROADDEFENSE_RELEASE"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "看能怎样和当前装备搭",
+              "signal": "build_alchemist"
+            },
+            {
+              "id": "B",
+              "label": "读它和这趟旅途有什么关系",
+              "signal": "story_keeper"
+            }
+          ],
+          "design_purpose": "以确切三格菜单和选中说明安排选择",
+          "interpretation_boundary": "以玩家实际体验的主地图、营地、英雄、架空故事和棋盘为准。正式版的两条额外支线只做可换情境。"
+        }
+      ]
+    },
+    {
+      "id": "SILKROADDEFENSES05",
+      "number": 5,
+      "scene": "关卡里的选择",
+      "variants": [
+        {
+          "id": "SILKROADDEFENSES05.V1",
+          "scene": "开场金币要不要花",
+          "text": "进了荒漠木桥，路旁好几个标记点，金币只够先用一处。你怎么开始？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "SILKROADDEFENSE_BRIDGE"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "先点一块，花金币试第一样建筑",
+              "signal": "systems_builder"
+            },
+            {
+              "id": "B",
+              "label": "先留钱，看看这张图怎么走",
+              "signal": "navigation_information_review"
+            }
+          ],
+          "design_purpose": "绕可见游戏资源和风格标记控制节奏",
+          "interpretation_boundary": "以玩家实际体验的主地图、营地、英雄、架空故事和棋盘为准。正式版的两条额外支线只做可换情境。"
+        },
+        {
+          "id": "SILKROADDEFENSES05.ALT1",
+          "scene": "城镇标牌",
+          "text": "白天的城街有几个都能点的建造位。波次还没开始，你会？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "SILKROADDEFENSE_DAY"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "挑一个熟悉的位，盖完直接开波",
+              "signal": "quest_board"
+            },
+            {
+              "id": "B",
+              "label": "先对比几处标牌能盖什么",
+              "signal": "puzzle_breaker"
+            }
+          ],
+          "design_purpose": "绕可见游戏资源和风格标记控制节奏",
+          "interpretation_boundary": "以玩家实际体验的主地图、营地、英雄、架空故事和棋盘为准。正式版的两条额外支线只做可换情境。"
+        },
+        {
+          "id": "SILKROADDEFENSES05.ALT2",
+          "scene": "一波结束留空格",
+          "text": "这一波结束，棋盘上还有空位。你更想？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "SILKROADDEFENSE_BASE"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "把钱用在已有的建筑升级",
+              "signal": "growth_keeper"
+            },
+            {
+              "id": "B",
+              "label": "留够一片地，试没建过的东西",
+              "signal": "play_inventor"
+            }
+          ],
+          "design_purpose": "绕可见游戏资源和风格标记控制节奏",
+          "interpretation_boundary": "以玩家实际体验的主地图、营地、英雄、架空故事和棋盘为准。正式版的两条额外支线只做可换情境。"
+        }
+      ]
+    },
+    {
+      "id": "SILKROADDEFENSES06",
+      "number": 6,
+      "scene": "天气与日夜",
+      "variants": [
+        {
+          "id": "SILKROADDEFENSES06.V1",
+          "scene": "晴空标志",
+          "text": "荒漠桥头刚加载，上方是太阳图标。开波前你先干什么？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "SILKROADDEFENSE_BRIDGE"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "先完成熟悉的建造准备",
+              "signal": "practice_seeker"
+            },
+            {
+              "id": "B",
+              "label": "先扫一遍地图标出的路线",
+              "signal": "navigation_information_review"
+            }
+          ],
+          "design_purpose": "以现场光照、夜战教学或场景选择为题",
+          "interpretation_boundary": "以玩家实际体验的主地图、营地、英雄、架空故事和棋盘为准。正式版的两条额外支线只做可换情境。"
+        },
+        {
+          "id": "SILKROADDEFENSES06.ALT1",
+          "scene": "夜战第一次提示",
+          "text": "第一次进夜战，教学提示能浏览。你会先看完吗？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "SILKROADDEFENSE_RELEASE"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "看完教学再点开始",
+              "signal": "puzzle_breaker"
+            },
+            {
+              "id": "B",
+              "label": "看过第一条就进关，边玩边懂",
+              "signal": "practice_seeker"
+            }
+          ],
+          "design_purpose": "以现场光照、夜战教学或场景选择为题",
+          "interpretation_boundary": "以玩家实际体验的主地图、营地、英雄、架空故事和棋盘为准。正式版的两条额外支线只做可换情境。"
+        },
+        {
+          "id": "SILKROADDEFENSES06.ALT2",
+          "scene": "点亮灯塔后",
+          "text": "夜关的灯塔刚点亮，画面和原先不一样了。你下一眼看哪儿？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "SILKROADDEFENSE_JUNE"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "看上方波次，准备接着玩",
+              "signal": "management_status_review"
+            },
+            {
+              "id": "B",
+              "label": "看哪部分因为有光变清楚了",
+              "signal": "feedback_engine"
+            }
+          ],
+          "design_purpose": "以现场光照、夜战教学或场景选择为题",
+          "interpretation_boundary": "以玩家实际体验的主地图、营地、英雄、架空故事和棋盘为准。正式版的两条额外支线只做可换情境。"
+        }
+      ]
+    },
+    {
+      "id": "SILKROADDEFENSES07",
+      "number": 7,
+      "scene": "在主线与支线间选",
+      "variants": [
+        {
+          "id": "SILKROADDEFENSES07.V1",
+          "scene": "使团刚出发",
+          "text": "看过使团为什么重开丝路的开场，你会先做什么？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "SILKROADDEFENSE_BASE"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "接着看下一地图里有哪些人",
+              "signal": "story_keeper"
+            },
+            {
+              "id": "B",
+              "label": "回打开过的早期图，补还没注意的细节",
+              "signal": "wanderer"
+            }
+          ],
+          "design_purpose": "按玩家经历挑回去看剧情或再走一关",
+          "interpretation_boundary": "以玩家实际体验的主地图、营地、英雄、架空故事和棋盘为准。正式版的两条额外支线只做可换情境。"
+        },
+        {
+          "id": "SILKROADDEFENSES07.ALT1",
+          "scene": "罗刹国出现异象",
+          "text": "罗刹国支线已经开了，天生异象那段你还没看。现在去哪？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "SILKROADDEFENSE_RELEASE"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "先回本章，做完没收尾的关",
+              "signal": "quest_board"
+            },
+            {
+              "id": "B",
+              "label": "先走皇都那条故事线",
+              "signal": "story_keeper"
+            }
+          ],
+          "design_purpose": "按玩家经历挑回去看剧情或再走一关",
+          "interpretation_boundary": "以玩家实际体验的主地图、营地、英雄、架空故事和棋盘为准。正式版的两条额外支线只做可换情境。"
+        },
+        {
+          "id": "SILKROADDEFENSES07.ALT2",
+          "scene": "收到尼罗河来信",
+          "text": "尼罗河支线已经解锁，跟着求援信还能走一段。你会？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "SILKROADDEFENSE_RELEASE"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "顺信去看看对岸的国度",
+              "signal": "wanderer"
+            },
+            {
+              "id": "B",
+              "label": "等主线结束再来，把眼前一关先走完",
+              "signal": "quest_board"
+            }
+          ],
+          "design_purpose": "按玩家经历挑回去看剧情或再走一关",
+          "interpretation_boundary": "以玩家实际体验的主地图、营地、英雄、架空故事和棋盘为准。正式版的两条额外支线只做可换情境。"
+        }
+      ]
+    },
+    {
+      "id": "SILKROADDEFENSES08",
+      "number": 8,
+      "scene": "局里或局后要看什么",
+      "variants": [
+        {
+          "id": "SILKROADDEFENSES08.V1",
+          "scene": "看初始波次",
+          "text": "刚进白天的城街，金币和波次都在左上。你先看哪项？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "SILKROADDEFENSE_DAY"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "地图里想先试的建筑需要多少资源",
+              "signal": "systems_builder"
+            },
+            {
+              "id": "B",
+              "label": "这一关有几波，知道留多少时间",
+              "signal": "management_status_review"
+            }
+          ],
+          "design_purpose": "不同界面里的信息或再次动手",
+          "interpretation_boundary": "以玩家实际体验的主地图、营地、英雄、架空故事和棋盘为准。正式版的两条额外支线只做可换情境。"
+        },
+        {
+          "id": "SILKROADDEFENSES08.ALT1",
+          "scene": "图鉴新条目",
+          "text": "又遇到一处新地图，图鉴也有新东西可看。你会？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "SILKROADDEFENSE_BASE"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "回图鉴，看看沿途收录了什么",
+              "signal": "collector"
+            },
+            {
+              "id": "B",
+              "label": "继续下一关，让新地方先出现",
+              "signal": "wanderer"
+            }
+          ],
+          "design_purpose": "不同界面里的信息或再次动手",
+          "interpretation_boundary": "以玩家实际体验的主地图、营地、英雄、架空故事和棋盘为准。正式版的两条额外支线只做可换情境。"
+        },
+        {
+          "id": "SILKROADDEFENSES08.ALT2",
+          "scene": "地底的仪式进度",
+          "text": "进到有金色壁画的地底长道，上面有剧情事件计数。你先看什么？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "SILKROADDEFENSE_MURAL"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "先沿地图弄清为什么会绕成这样",
+              "signal": "navigation_information_review"
+            },
+            {
+              "id": "B",
+              "label": "先读屏幕上的进度提示",
+              "signal": "management_status_review"
+            }
+          ],
+          "design_purpose": "不同界面里的信息或再次动手",
+          "interpretation_boundary": "以玩家实际体验的主地图、营地、英雄、架空故事和棋盘为准。正式版的两条额外支线只做可换情境。"
+        }
+      ]
+    },
+    {
+      "id": "SILKROADDEFENSES09",
+      "number": 9,
+      "scene": "记住丝路哪种风景",
+      "variants": [
+        {
+          "id": "SILKROADDEFENSES09.V1",
+          "scene": "城街变成夜里",
+          "text": "同一条城街，白天和夜里都玩过。你重点记住了什么？",
+          "question_type": "experience_reflection",
+          "source_ids": [
+            "SILKROADDEFENSE_NIGHT"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "屋檐和窗灯在夜里变得特别显眼",
+              "signal": "style_director"
+            },
+            {
+              "id": "B",
+              "label": "路还是那条路，自己却重新认了一次",
+              "signal": "navigation_information_review"
+            }
+          ],
+          "design_purpose": "想起玩过的画面与自己的读图体验",
+          "interpretation_boundary": "以玩家实际体验的主地图、营地、英雄、架空故事和棋盘为准。正式版的两条额外支线只做可换情境。"
+        },
+        {
+          "id": "SILKROADDEFENSES09.ALT1",
+          "scene": "尼罗河边的船",
+          "text": "看过尼罗河关卡后，哪件事更愿意再看一次？",
+          "question_type": "experience_reflection",
+          "source_ids": [
+            "SILKROADDEFENSE_EGYPT"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "地图还有哪处通道我没弄明白",
+              "signal": "wanderer"
+            },
+            {
+              "id": "B",
+              "label": "河水边停船和土色房屋的画法",
+              "signal": "style_director"
+            }
+          ],
+          "design_purpose": "想起玩过的画面与自己的读图体验",
+          "interpretation_boundary": "以玩家实际体验的主地图、营地、英雄、架空故事和棋盘为准。正式版的两条额外支线只做可换情境。"
+        },
+        {
+          "id": "SILKROADDEFENSES09.ALT2",
+          "scene": "白雪与蓝绿屋顶",
+          "text": "罗刹国的雪城里，哪点你想到就能认出来？",
+          "question_type": "experience_reflection",
+          "source_ids": [
+            "SILKROADDEFENSE_SNOW"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "蓝绿屋顶和雪叠在一起",
+              "signal": "style_director"
+            },
+            {
+              "id": "B",
+              "label": "城里几条路绕得不一样",
+              "signal": "navigation_information_review"
+            }
+          ],
+          "design_purpose": "想起玩过的画面与自己的读图体验",
+          "interpretation_boundary": "以玩家实际体验的主地图、营地、英雄、架空故事和棋盘为准。正式版的两条额外支线只做可换情境。"
+        }
+      ]
+    },
+    {
+      "id": "SILKROADDEFENSES10",
+      "number": 10,
+      "scene": "想继续结交谁",
+      "variants": [
+        {
+          "id": "SILKROADDEFENSES10.V1",
+          "scene": "大黎使团开始的理由",
+          "text": "玩过开场后，哪部分让你更愿意随着使团往下走？",
+          "question_type": "experience_reflection",
+          "source_ids": [
+            "SILKROADDEFENSE_BASE"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "想看看每个新地方长什么样",
+              "signal": "wanderer"
+            },
+            {
+              "id": "B",
+              "label": "想知道使者到了新地方会遇见谁",
+              "signal": "story_keeper"
+            }
+          ],
+          "design_purpose": "回顾角色本身与队伍养成",
+          "interpretation_boundary": "以玩家实际体验的主地图、营地、英雄、架空故事和棋盘为准。正式版的两条额外支线只做可换情境。"
+        },
+        {
+          "id": "SILKROADDEFENSES10.ALT1",
+          "scene": "安西白首的角色缘由",
+          "text": "见过安西白首以后，你怎么记住他的？",
+          "question_type": "experience_reflection",
+          "source_ids": [
+            "SILKROADDEFENSE_RELEASE"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "他为什么多年都在边陲",
+              "signal": "story_keeper"
+            },
+            {
+              "id": "B",
+              "label": "我第一次选他去打下一关的感觉",
+              "signal": "role_player"
+            }
+          ],
+          "design_purpose": "回顾角色本身与队伍养成",
+          "interpretation_boundary": "以玩家实际体验的主地图、营地、英雄、架空故事和棋盘为准。正式版的两条额外支线只做可换情境。"
+        },
+        {
+          "id": "SILKROADDEFENSES10.ALT2",
+          "scene": "自己手里一路用的人",
+          "text": "玩了一阵，回想英雄页里一路留下的人，哪点有分量？",
+          "question_type": "experience_reflection",
+          "source_ids": [
+            "SILKROADDEFENSE_HERO"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "我喜欢他站在这段故事里的样子",
+              "signal": "role_player"
+            },
+            {
+              "id": "B",
+              "label": "我慢慢把他的技能点亮了",
+              "signal": "growth_keeper"
+            }
+          ],
+          "design_purpose": "回顾角色本身与队伍养成",
+          "interpretation_boundary": "以玩家实际体验的主地图、营地、英雄、架空故事和棋盘为准。正式版的两条额外支线只做可换情境。"
+        }
+      ]
+    },
+    {
+      "id": "SILKROADDEFENSES11",
+      "number": 11,
+      "scene": "玩法哪一处好玩",
+      "variants": [
+        {
+          "id": "SILKROADDEFENSES11.V1",
+          "scene": "第一次给营地加星",
+          "text": "第一次给营地用过星后，你更乐意回味什么？",
+          "question_type": "experience_reflection",
+          "source_ids": [
+            "SILKROADDEFENSE_CAMP"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "场景里真的有了我想升级的地方",
+              "signal": "systems_builder"
+            },
+            {
+              "id": "B",
+              "label": "拿几颗星就能试一套新思路",
+              "signal": "play_inventor"
+            }
+          ],
+          "design_purpose": "回想实际成长和附加玩法",
+          "interpretation_boundary": "以玩家实际体验的主地图、营地、英雄、架空故事和棋盘为准。正式版的两条额外支线只做可换情境。"
+        },
+        {
+          "id": "SILKROADDEFENSES11.ALT1",
+          "scene": "英雄和神器配起来",
+          "text": "当你换了一件神器，和常用英雄一起继续一关。哪点更值得记？",
+          "question_type": "experience_reflection",
+          "source_ids": [
+            "SILKROADDEFENSE_ARTIFACT"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "那件以前锁着的神器也终于用过了",
+              "signal": "collector"
+            },
+            {
+              "id": "B",
+              "label": "新搭配和原先玩起来不一样",
+              "signal": "build_alchemist"
+            }
+          ],
+          "design_purpose": "回想实际成长和附加玩法",
+          "interpretation_boundary": "以玩家实际体验的主地图、营地、英雄、架空故事和棋盘为准。正式版的两条额外支线只做可换情境。"
+        },
+        {
+          "id": "SILKROADDEFENSES11.ALT2",
+          "scene": "第一回读夜战提示",
+          "text": "夜战里先看了正式版的提示，回想后更喜欢什么？",
+          "question_type": "experience_reflection",
+          "source_ids": [
+            "SILKROADDEFENSE_RELEASE"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "画面变暗后还有不同规则能摸索",
+              "signal": "puzzle_breaker"
+            },
+            {
+              "id": "B",
+              "label": "游戏把原先熟悉的地图变了样",
+              "signal": "style_director"
+            }
+          ],
+          "design_purpose": "回想实际成长和附加玩法",
+          "interpretation_boundary": "以玩家实际体验的主地图、营地、英雄、架空故事和棋盘为准。正式版的两条额外支线只做可换情境。"
+        }
+      ]
+    },
+    {
+      "id": "SILKROADDEFENSES12",
+      "number": 12,
+      "scene": "旅途过去还想回哪儿",
+      "variants": [
+        {
+          "id": "SILKROADDEFENSES12.V1",
+          "scene": "再翻一次战报",
+          "text": "隔了一阵再翻战报书，你会先看哪样？",
+          "question_type": "experience_reflection",
+          "source_ids": [
+            "SILKROADDEFENSE_REPORT"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "自己哪一关还有没填满的星",
+              "signal": "game_recording"
+            },
+            {
+              "id": "B",
+              "label": "曾想继续读的那段剧情",
+              "signal": "story_keeper"
+            }
+          ],
+          "design_purpose": "从看场景、复盘与补关方面回顾",
+          "interpretation_boundary": "以玩家实际体验的主地图、营地、英雄、架空故事和棋盘为准。正式版的两条额外支线只做可换情境。"
+        },
+        {
+          "id": "SILKROADDEFENSES12.ALT1",
+          "scene": "浅色石桥和河湾",
+          "text": "走过有喷泉、石桥和船的地图后，哪点更愿意多看一回？",
+          "question_type": "experience_reflection",
+          "source_ids": [
+            "SILKROADDEFENSE_ROME"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "喷泉和建筑让这里认得出来",
+              "signal": "style_director"
+            },
+            {
+              "id": "B",
+              "label": "桥连着河两边，路线让我想重新认一遍",
+              "signal": "wanderer"
+            }
+          ],
+          "design_purpose": "从看场景、复盘与补关方面回顾",
+          "interpretation_boundary": "以玩家实际体验的主地图、营地、英雄、架空故事和棋盘为准。正式版的两条额外支线只做可换情境。"
+        },
+        {
+          "id": "SILKROADDEFENSES12.ALT2",
+          "scene": "继续收藏途中见闻",
+          "text": "图鉴已经有了几页，什么还会让你再进游戏？",
+          "question_type": "experience_reflection",
+          "source_ids": [
+            "SILKROADDEFENSE_BASE"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "想知道使团最后怎样回去",
+              "signal": "story_keeper"
+            },
+            {
+              "id": "B",
+              "label": "想补全一路错过的奇闻",
+              "signal": "collector"
+            }
+          ],
+          "design_purpose": "从看场景、复盘与补关方面回顾",
+          "interpretation_boundary": "以玩家实际体验的主地图、营地、英雄、架空故事和棋盘为准。正式版的两条额外支线只做可换情境。"
+        }
+      ]
+    }
+  ],
+  "version": "0.5.0+592077c3682f"
+}

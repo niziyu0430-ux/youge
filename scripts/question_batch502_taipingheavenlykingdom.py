@@ -1,0 +1,206 @@
+"""太平天国 Steam 4204190 Windows 专属题。"""
+
+from question_authoring import SIGNALS, pack, source
+
+
+def _source(key, name, url, note):
+    return {
+        **source("TAIPINGHEAVENLYKINGDOM502_" + key, name, url, 'official_product', note,
+                 "班超工作室 Steam 4204190，2025 年 12 月 18 日发行的原生 Windows 简中本体。英文 Taiping Heavenly Kingdom，旧商品名及游戏主图《大国崛起：1860》。限 1860 线性叙事/战棋本体的阅读、地图、游戏界面取舍；固定叙事按阅读顺序作答，不假定可更改人物决定。1949、1953 及石达开扩展不在题中。"),
+        'checked_at': '2026-12-01',
+    }
+
+
+SOURCES = [
+    _source("store", "班超工作室 Steam 正式商店",
+            "https://store.steampowered.com/app/4204190/1860/?l=schinese",
+            "Steam 同 App 中文《太平天国》，Windows 本体；金田到南京，洪秀全、杨秀清、石达开，剧情和线性战棋交替。"),
+    _source("act22", "班超工作室 Steam 22 关更新",
+            "https://store.steampowered.com/news/app/4204190/view/494967984678240768",
+            "确认本体第 22 关《天京事变》及关卡有胜利目标。"),
+    _source("addon", "班超工作室 Steam 扩展上线公告",
+            "https://steamcommunity.com/games/4204190/announcements/detail/679639664218343683",
+            "区分 1949、1953 另售 DLC 和 1860 本体。"),
+    _source("title", "Steam 官方《大国崛起：1860》字样",
+            "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4204190/c6c692ec31391e60c78eec21528fe68eb7105e6d/ss_c6c692ec31391e60c78eec21528fe68eb7105e6d.1920x1080.jpg?t=1792431604",
+            "同 app 官方封面旧商品名，确认游戏内美术和文案版本边界。"),
+    _source("citadel", "Steam 官方水边城楼地图",
+            "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4204190/86088fc2419c12b66a5dec725aba9d273c44f603/ss_86088fc2419c12b66a5dec725aba9d273c44f603.1920x1080.jpg?t=1792431604",
+            "地图有水面、山石、楼台、桥道和角色棋子。"),
+    _source("anqing", "Steam 官方洪秀全、洪仁玕、李秀成对白",
+            "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4204190/01302356ce98c54ee58ca239b4c5632f55ea283f/ss_01302356ce98c54ee58ca239b4c5632f55ea283f.1920x1080.jpg?t=1792431604",
+            "浅色殿内讨论安庆、江浙和天京，角色名字依次列出。"),
+    _source("qing-office", "Steam 官方曾国藩与胡林翼对白",
+            "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4204190/ab0d3db8ed7d8e4311fa5bd189c23f886394f425/ss_ab0d3db8ed7d8e4311fa5bd189c23f886394f425.1920x1080.jpg?t=1792431604",
+            "清方厅堂有山水画和对话列，二人谈及安庆、苏州等地。"),
+    _source("red-hall", "Steam 官方李秀成和杨辅清对白",
+            "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4204190/c0642bbd3f5ef42e6dad08edd58cd80f3f8568de/ss_c0642bbd3f5ef42e6dad08edd58cd80f3f8568de.1920x1080.jpg?t=1792431604",
+            "红柱大堂里围绕上海、嘉兴的固定谈话。"),
+    _source("outer-gate", "Steam 官方广场城门地图",
+            "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4204190/e51daf13520e22d8da6457cb72a0554df7b1a95e/ss_e51daf13520e22d8da6457cb72a0554df7b1a95e.1920x1080.jpg?t=1792431604",
+            "地图中有城门、院落、帐篷、旗帜、角色棋子及地块信息角标。"),
+    _source("trailer", "班超工作室《大国崛起》游戏演示",
+            "https://video.akamai.steamstatic.com/store_trailers/4204190/79386467/d5d530febce870bf7823a70d8344a62a281ee512/1764308963/hls_264_master.m3u8?t=1764826136",
+            "0:00 殿中叙事；0:13 前后显示 Player Phase、山道地图，后续有角色菜单、地图格、面板和回合反馈。"),
+    _source("board", "班超工作室《大国崛起：1860宣传》实机",
+            "https://video.akamai.steamstatic.com/store_trailers/4204190/1863872151/56fdc9d798def941d79e4fd04109a11c99a3a35e/1764312291/hls_264_master.m3u8?t=1764826137",
+            "显示山路关卡角色、红蓝提示格、角色状态小框、地图信息和回合计数。"),
+]
+
+
+def _slot(number, purpose, rows):
+    variants = []
+    for index, (scene, text, refs, choices) in enumerate(rows):
+        turn = (number + index - 1) % len(choices)
+        options = choices[turn:] + choices[:turn]
+        variants.append({
+            'key': ('V1', 'ALT1', 'ALT2')[index], 'scene': scene, 'text': text,
+            'question_type': 'situational_action' if number <= 8 else 'experience_reflection',
+            'source_ids': ["TAIPINGHEAVENLYKINGDOM502_" + key for key in refs.split()], 'modes': [],
+            'options': [{'id': chr(65 + pos), 'label': name, 'signal': SIGNALS[signal]}
+                        for pos, (name, signal) in enumerate(options)],
+            'design_purpose': purpose,
+            'interpretation_boundary': "限 1860 线性叙事/战棋本体的阅读、地图、游戏界面取舍；固定叙事按阅读顺序作答，不假定可更改人物决定。1949、1953 及石达开扩展不在题中。",
+        })
+    return {'number': number, 'scene': rows[0][0], 'variants': variants}
+
+
+PACKS = [pack(
+    "taipingheavenlykingdom502", "太平天国", ["steam-4204190"],
+    "班超工作室 Steam 4204190，2025 年 12 月 18 日发行的原生 Windows 简中本体。英文 Taiping Heavenly Kingdom，旧商品名及游戏主图《大国崛起：1860》。",
+    [
+        _slot(1, "阅读开场时抓住第一个兴趣点", [
+            ("jintian-entry",
+             "开篇写到广西金田，你先记地点还是跟着洪秀全读？", "store",
+             [("先记金田，后面好对照", "w"), ("跟洪秀全，先看他怎么开口", "r")]),
+            ("rhyme-opening",
+             "金田故事开头的谶诗，你会停下来读一遍吗？", "store",
+             [("会，想想它在暗示什么", "p"), ("往下看，先认识故事里的人", "s")]),
+            ("intro-red-room",
+             "红色内室的对白一出来，你先看头像还是读台词？", "trailer",
+             [("看头像，先确认是谁在说", "r"), ("先读台词，大致懂情节再看名", "s")]),
+        ]),
+        _slot(2, "同一段政务对白里的阅读顺序", [
+            ("anqing-perspectives",
+             "洪秀全、洪仁玕谈安庆，你先理地名还是看两人意见？", "anqing",
+             [("先弄清安庆和天京各是哪儿", "w"), ("看两人为什么有不同想法", "r")]),
+            ("qing-office-response",
+             "曾国藩说了两段，你先读完他，还是看胡林翼怎么接？", "qing-office",
+             [("先读完，免得漏掉上下文", "t"), ("先看看胡林翼怎么回", "r")]),
+            ("shanghai-jiaxing",
+             "李秀成和杨辅清提到上海、嘉兴，你先抓地名还是语气？", "red-hall",
+             [("抓地名，把这段对话理顺", "y"), ("留意语气，看两人是不是一条心", "r")]),
+        ]),
+        _slot(3, "初看实际关卡地图时先读哪层界面", [
+            ("mountain-map",
+             "山道战棋关一开始，你先看全图还是点开角色？", "trailer board",
+             [("先扫一遍山路、木桥和水边", "w"), ("先点开熟悉的角色，认一下棋子", "r")]),
+            ("citadel-edge",
+             "城楼旁全是水面，你先看楼台布局还是认棋子？", "citadel",
+             [("先看楼台、桥道和水面怎么摆", "w"), ("先用棋子外观辨认场上是谁", "r")]),
+            ("city-gate-tile",
+             "到了城门广场，你先看角落的地块提示，还是看城门？", "outer-gate",
+             [("先看提示，弄清游戏认作什么地面", "y"), ("先看城门和广场，认一认画面", "w")]),
+        ]),
+        _slot(4, "角色和地块的已知界面使用", [
+            ("character-panel",
+             "山道上点出角色面板，你先看数值还是看下方说明？", "trailer board",
+             [("先扫一眼数值", "f"), ("先看词条写了什么意思", "y")]),
+            ("phase-banner",
+             "屏幕闪出玩家回合，你先点名将还是扫一遍棋盘？", "trailer board",
+             [("先点自己熟悉的武将", "r"), ("先看棋盘现在是什么样", "y")]),
+            ("color-grid",
+             "山路上亮出红蓝格，你会停下看边界，还是看完就继续？", "trailer board",
+             [("多看两眼，想搞懂颜色区别", "p"), ("已有数，继续这一回合", "q")]),
+        ]),
+        _slot(5, "线性关卡中的进度节奏", [
+            ("chapter22-opening",
+             "进入《天京事变》时，你先读关卡目标还是看人物？", "act22 store",
+             [("先读目标，知道这一关要做什么", "q"), ("先认这一章出场的人", "r")]),
+            ("dialogue-to-board",
+             "从殿内对白切到山道棋盘时，你先回想对白还是看地图？", "trailer",
+             [("想一想对白怎么把人带到这儿", "s"), ("先认地形和角色位置", "w")]),
+            ("round-number",
+             "山道回合数字弹出时，你会留意进度还是继续看角色？", "board",
+             [("看一眼过了几回合", "f"), ("注意棋子下一刻有什么变化", "r")]),
+        ]),
+        _slot(6, "在阅读与地图之间选一个观察目标", [
+            ("mountain-bottom",
+             "镜头移到山道下边，你先看栅栏附近还是角色状态框？", "board",
+             [("先认这一路的场景变化", "w"), ("先看看目前角色的状态", "f")]),
+            ("stone-or-water",
+             "城楼图切进来时，你先认山石水面还是城内排布？", "citadel",
+             [("顺着外缘看地形", "w"), ("看里面的棋子和楼台怎样分开", "y")]),
+            ("later-tianjing",
+             "读到从金田走向南京，你会继续闯关还是捋一遍地名？", "store",
+             [("继续下一关，顺着故事走", "q"), ("先把目前出现的地名在脑里连起来", "y")]),
+        ]),
+        _slot(7, "在不同信息呈现之间取舍", [
+            ("redhall-speakers",
+             "红柱大堂里李秀成两次开口，你会先读他还是先看杨辅清？", "red-hall",
+             [("先读完李秀成的前后话", "s"), ("先读杨辅清夹在中间的问句", "r")]),
+            ("office-painting",
+             "曾国藩和胡林翼对话时，你会留一眼给背后的山水画吗？", "qing-office",
+             [("会，想看看这一方的厅堂", "a"), ("继续读两人聊了什么", "s")]),
+            ("yellow-portraits",
+             "洪秀全那场会面，你会看三人的不同头像，还是一路读下去？", "anqing",
+             [("先对上头像和名字", "r"), ("顺着台词往下读", "s")]),
+        ]),
+        _slot(8, "结合本体两种模式决定下一步", [
+            ("campaign-purpose",
+             "短时间只够玩一段，你想看一幕殿内对白还是过一回合？", "store trailer",
+             [("看人物这回怎么说", "s"), ("去格子图动一下棋子", "t")]),
+            ("map-portrait",
+             "山道左下出现角色头像，你会多读一眼，还是继续看盘面？", "board",
+             [("看看名字和头像是不是已经认熟", "r"), ("先把屏幕上这一回合看完", "t")]),
+            ("old-keyart",
+             "认出《大国崛起：1860》后，你想看封面还是接着玩本篇？", "title store addon",
+             [("看看标题美术和上面的人物", "a"), ("直接进剧情，从金田开始", "s")]),
+        ]),
+        _slot(9, "哪种线索留下较强的戏剧记忆", [
+            ("leaders-memory",
+             "回想金田开头，洪秀全和地点变化，你先想起哪样？", "store",
+             [("洪秀全在故事里是什么样", "r"), ("故事从哪儿开始一路到哪儿", "w")]),
+            ("room-memory",
+             "洪仁玕那场对白，你更记得意见不同还是浅色大殿？", "anqing",
+             [("几个角色说话的分歧", "r"), ("灯、柱子和殿里的颜色", "a")]),
+            ("rival-memory",
+             "读过曾国藩和胡林翼那幕，你记住了人物还是地名？", "qing-office",
+             [("记住两个人说话的口吻", "r"), ("记得他们提到安庆、苏州", "y")]),
+        ]),
+        _slot(10, "最突出的棋盘识别线索", [
+            ("range-memory",
+             "回想山道棋盘，你更记得蓝红格，还是木桥旁的水？", "board",
+             [("蓝红格，颜色一眼最明确", "y"), ("木桥和水，地图样子先浮出来", "w")]),
+            ("gate-memory",
+             "城门广场那一幕，你记得棋子站位还是城楼本身？", "outer-gate",
+             [("棋子在宽地上排开的样子", "y"), ("城楼和门洞的画法", "a")]),
+            ("surround-memory",
+             "回想水里的城楼图，你更多靠角色还是靠地形认出来？", "citadel",
+             [("棋子小人有不同颜色和样子", "r"), ("那片水和山石不容易混", "w")]),
+        ]),
+        _slot(11, "理解叙事时的两个兴趣方向", [
+            ("contrast-memory",
+             "读李秀成与杨辅清时，哪样留下印象，语气还是红柱厅？", "red-hall",
+             [("两个人对话的语气", "r"), ("红柱和金龙的会面场景", "a")]),
+            ("jing-memory",
+             "想起《天京事变》那一关，你更记得章名还是目标提示？", "act22 store",
+             [("章名让我一下想到剧情节点", "s"), ("目标提示帮我记住怎么玩这一章", "q")]),
+            ("historical-span",
+             "读到南京后，你觉得最有意思的是人物变动还是地点跨度？", "store",
+             [("人越来越多，身份和立场跟着变", "r"), ("从金田到南京，地图上的跨度", "w")]),
+        ]),
+        _slot(12, "评价本体的叙事与界面体验", [
+            ("medium-memory",
+             "这作让你想继续玩的，是三段式对白框还是回合棋盘？", "anqing red-hall trailer store",
+             [("想看下一场谁来说话", "s"), ("想接着走下一轮格子", "t")]),
+            ("panel-memory",
+             "山道那张图，你更认得角色面板，还是玩家回合的字？", "trailer board",
+             [("角色面板上的名牌和数字", "r"), ("回合字样一闪就知道轮到谁", "f")]),
+            ("cover-memory",
+             "回想旧标题《大国崛起：1860》，你先想起封面还是开场故事？", "title store",
+             [("封面上的旧标题和旗帜", "a"), ("故事从广西金田铺开那一段", "s")]),
+        ]),
+    ],
+    SOURCES,
+)]

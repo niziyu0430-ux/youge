@@ -1,0 +1,1021 @@
+{
+  "id": "f1manager2024pc",
+  "title": "F1 Manager 2024",
+  "game_ids": [
+    "steam-2591280"
+  ],
+  "scope": "Steam Windows 标准版与免费更新的本地经理生涯、自建车队、自定义赛季和 2024 历史重演。",
+  "author_review": "edition_verified_official_mechanics_checked_and_copy_reviewed",
+  "player_trial": "not_performed",
+  "status": "released_exploratory",
+  "editorial_notes": [
+    "包括 1.9 和 1.11 发布的标准内容，专属涂装和豪华版幻想挑战不在案例中。",
+    "12 道专属、4 道跨游戏题，最多补问 2 道，每道专属题有两道替换。"
+  ],
+  "modes": [
+    {
+      "id": "default",
+      "label": "F1 Manager 2024 · PC 正篇经理模式",
+      "initial_variants": {}
+    }
+  ],
+  "slots": [
+    {
+      "id": "F1M24PC01",
+      "number": 1,
+      "scene": "新车队打算怎么起步",
+      "variants": [
+        {
+          "id": "F1M24PC01.V1",
+          "scene": "从零搭第十一队",
+          "text": "自建车队能从新人队开局，也能用条件更好的背景。第一档你会从哪头开始？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "F1M24_ORIGIN",
+            "F1M24_BRAND"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "新人队，想看一支小队怎么一年年变好",
+              "signal": "growth_keeper"
+            },
+            {
+              "id": "B",
+              "label": "条件好些，想第一年就争靠前的位置",
+              "signal": "rank_worker"
+            }
+          ],
+          "design_purpose": "内置车队出身、设施与车手开局取舍。",
+          "interpretation_boundary": "仅比较本体 Create A Team 的已提供开局。"
+        },
+        {
+          "id": "F1M24PC01.ALT1",
+          "scene": "预设还是自己填资源",
+          "text": "自建队开局可以用现成背景，也能自己设预算和设施。你这次想怎么开？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "F1M24_ORIGIN",
+            "F1M24_BRAND",
+            "F1M24_EDIT"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "自己设，想配一个刚好合适的开局",
+              "signal": "systems_builder"
+            },
+            {
+              "id": "B",
+              "label": "用现成背景，想照它给的处境开第一年",
+              "signal": "route_choice"
+            }
+          ],
+          "design_purpose": "内置车队出身、设施与车手开局取舍。",
+          "interpretation_boundary": "用官方内置背景及其可选游戏参数。"
+        },
+        {
+          "id": "F1M24PC01.ALT2",
+          "scene": "设好了队伍但还没选接管对象",
+          "text": "自定义赛季已经摆好第 11 支队。你会管理它，还是到威廉姆斯试试和它比？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "F1M24_BRAND",
+            "F1M24_EDIT"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "自己带第 11 支队，看我刚做的阵容会走到哪",
+              "signal": "growth_keeper"
+            },
+            {
+              "id": "B",
+              "label": "去威廉姆斯，从另一边看那支新队有什么表现",
+              "signal": "play_inventor"
+            }
+          ],
+          "design_purpose": "内置车队出身、设施与车手开局取舍。",
+          "interpretation_boundary": "须使用 1.11 或之后的内置自定义赛季入口。"
+        }
+      ]
+    },
+    {
+      "id": "F1M24PC02",
+      "number": 2,
+      "scene": "外观做到哪一步",
+      "variants": [
+        {
+          "id": "F1M24PC02.V1",
+          "scene": "车队先出名字还是外观",
+          "text": "第 11 支队刚建好。你想先定车标，还是先挑一套车身配色？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "F1M24_ORIGIN",
+            "F1M24_BRAND"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "先配车身，想先看它上赛道会是什么样",
+              "signal": "creative_option_review"
+            },
+            {
+              "id": "B",
+              "label": "先定车标，想让自己一眼认出这支队",
+              "signal": "style_director"
+            }
+          ],
+          "design_purpose": "使用内置车队标志、涂装及赛事展示前的真实选择。",
+          "interpretation_boundary": "使用当前本体可用的队标与涂装工具。"
+        },
+        {
+          "id": "F1M24PC02.ALT1",
+          "scene": "车标刚被盖住一块",
+          "text": "涂装上有一块位置同时想放队徽和赞助标志。你会把哪一个摆在更显眼处？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "F1M24_BRAND",
+            "F1M24_SPONSOR",
+            "F1M24_EDIT"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "放自己队徽，想先让人认出车队",
+              "signal": "style_director"
+            },
+            {
+              "id": "B",
+              "label": "放赞助标志，想把内置赞助涂装做完整",
+              "signal": "creative_workflow_plan"
+            }
+          ],
+          "design_purpose": "使用内置车队标志、涂装及赛事展示前的真实选择。",
+          "interpretation_boundary": "以当前贴花编辑器能放置的部位为准。"
+        },
+        {
+          "id": "F1M24PC02.ALT2",
+          "scene": "先看设计还是继续赛季",
+          "text": "内置涂装预览已经能看见自己配好的车。你会再改一轮图案，还是先进第一个比赛周末？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "F1M24_ORIGIN",
+            "F1M24_BRAND"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "进比赛周末，想看设计好的车终于上场",
+              "signal": "available_operation_trial"
+            },
+            {
+              "id": "B",
+              "label": "再改一轮，前后看起来还没对上",
+              "signal": "creative_option_review"
+            }
+          ],
+          "design_purpose": "使用内置车队标志、涂装及赛事展示前的真实选择。",
+          "interpretation_boundary": "涂装当前已可保存和装备。"
+        }
+      ]
+    },
+    {
+      "id": "F1M24PC03",
+      "number": 3,
+      "scene": "怎么排下一个赛季",
+      "variants": [
+        {
+          "id": "F1M24PC03.V1",
+          "scene": "自定义赛历还排得下摩纳哥",
+          "text": "新开自定义赛历。你想把摩纳哥移到更前面，还是留下它在原来的位置？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "F1M24_CAL",
+            "F1M24_SCREEN"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "提前，想早点碰到今年最想看的那场",
+              "signal": "self_selected_goal_progress"
+            },
+            {
+              "id": "B",
+              "label": "留原位，想沿熟悉的顺序慢慢走过去",
+              "signal": "growth_keeper"
+            }
+          ],
+          "design_purpose": "测试已经交付的赛历、预设和年度切换功能。",
+          "interpretation_boundary": "使用 1.11 的开档赛历编辑；摩纳哥是本体站点。"
+        },
+        {
+          "id": "F1M24PC03.ALT1",
+          "scene": "上海周末要不要冲刺",
+          "text": "编辑赛历时，上海这一站可以设成冲刺周末。你会留冲刺，还是给它设普通周末？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "F1M24_CAL",
+            "F1M24_SCREEN",
+            "F1M24_SIM"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "改普通，想把注意力留给这站的正赛",
+              "signal": "pace_flexible"
+            },
+            {
+              "id": "B",
+              "label": "留冲刺，想多看一场短比赛",
+              "signal": "rank_worker"
+            }
+          ],
+          "design_purpose": "测试已经交付的赛历、预设和年度切换功能。",
+          "interpretation_boundary": "仅在 1.11 已开放的编辑赛历中设置。"
+        },
+        {
+          "id": "F1M24PC03.ALT2",
+          "scene": "赛季末日历选项",
+          "text": "这季结束了。新赛历能保留、部分打乱或全打乱。你想点哪个？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "F1M24_CAL"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "部分打乱，想留住大半又有几个意外",
+              "signal": "pace_flexible"
+            },
+            {
+              "id": "B",
+              "label": "全打乱，想翻开一份顺序全新的日历",
+              "signal": "wanderer"
+            },
+            {
+              "id": "C",
+              "label": "保留，想在相同顺序下比两季变化",
+              "signal": "compare_available_setup"
+            }
+          ],
+          "design_purpose": "测试已经交付的赛历、预设和年度切换功能。",
+          "interpretation_boundary": "沿用 1.11 的内置赛季末三个选项。"
+        }
+      ]
+    },
+    {
+      "id": "F1M24PC04",
+      "number": 4,
+      "scene": "谁来加入球队",
+      "variants": [
+        {
+          "id": "F1M24PC04.V1",
+          "scene": "F2 已有心仪新人",
+          "text": "F2 有一个喜欢的新人。你会现在签附属合约继续培养，还是留个名额等看过别的人？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "F1M24_AFF",
+            "F1M24_FOCUS"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "再看，想比较过几个候选再用这个名额",
+              "signal": "management_status_review"
+            },
+            {
+              "id": "B",
+              "label": "先签，让他继续跑 F2，我在游戏里跟着看成长",
+              "signal": "growth_keeper"
+            }
+          ],
+          "design_purpose": "依据真实的两套招募路径和球探页面安排选人。",
+          "interpretation_boundary": "当前存档允许谈附属合约，未来升迁无保证。"
+        },
+        {
+          "id": "F1M24PC04.ALT1",
+          "scene": "合同传闻到了邮箱",
+          "text": "邮箱说有个关注的车手正和别队谈。球探报告也到了，你会先读报告，还是打开他现在的合约？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "F1M24_FOCUS",
+            "F1M24_FACILITY"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "读报告，想知道他和自己车队合不合",
+              "signal": "management_status_review"
+            },
+            {
+              "id": "B",
+              "label": "看合约，想先弄清眼下还能不能谈",
+              "signal": "objective_requirement_review"
+            }
+          ],
+          "design_purpose": "依据真实的两套招募路径和球探页面安排选人。",
+          "interpretation_boundary": "使用 1.9 邮件与本体已可见合同。"
+        },
+        {
+          "id": "F1M24PC04.ALT2",
+          "scene": "自己建一个新车手",
+          "text": "新建赛季时还能加一名车手。你会用游戏名单里的人，还是建一个自己的新人？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "F1M24_EDIT",
+            "F1M24_BRAND"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "建新人，想给这季留一个自己设定的人物",
+              "signal": "creative_edit_trial"
+            },
+            {
+              "id": "B",
+              "label": "用现实名单，想看看已经认识的人换队会怎样",
+              "signal": "role_player"
+            }
+          ],
+          "design_purpose": "依据真实的两套招募路径和球探页面安排选人。",
+          "interpretation_boundary": "在 1.11 新档创建中选择，本体无外部编辑器依赖。"
+        }
+      ]
+    },
+    {
+      "id": "F1M24PC05",
+      "number": 5,
+      "scene": "心态看完怎么安排",
+      "variants": [
+        {
+          "id": "F1M24PC05.V1",
+          "scene": "车手和职员意见不同",
+          "text": "心态看板里，一名车手满意，另一组职员有意见。你先看哪个人的细项？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "F1M24_MENTAL",
+            "F1M24_SPONSOR"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "看有意见的那组，想知道哪里安排得不顺",
+              "signal": "management_status_review"
+            },
+            {
+              "id": "B",
+              "label": "看满意的车手，想弄清什么让他乐意待在队里",
+              "signal": "social_spark"
+            }
+          ],
+          "design_purpose": "从职员状态、附属培养和虚拟队伍日程表达选择。",
+          "interpretation_boundary": "两条游戏反馈当前确实可观察。"
+        },
+        {
+          "id": "F1M24PC05.ALT1",
+          "scene": "附属车手的重心",
+          "text": "一位 F2 附属车手可以继续练自己，也能分时间协助游戏里的赛车研发。你会怎么排？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "F1M24_AFF",
+            "F1M24_FOCUS"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "安排协助，想在这季让更多人参与同一个项目",
+              "signal": "systems_builder"
+            },
+            {
+              "id": "B",
+              "label": "继续培养他自己，想给以后留一个成熟的车手",
+              "signal": "growth_keeper"
+            }
+          ],
+          "design_purpose": "从职员状态、附属培养和虚拟队伍日程表达选择。",
+          "interpretation_boundary": "按 1.9 开放的游戏培养重心，未提供研发参数。"
+        },
+        {
+          "id": "F1M24PC05.ALT2",
+          "scene": "维修组训练表不想排满",
+          "text": "维修组最近训练多，游戏面板显示有些累。下周你会留一天休息，还是维持目前日程？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "F1M24_CREW",
+            "F1M24_MENTAL"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "留休息，想看看队伍状态能不能恢复一点",
+              "signal": "management_status_review"
+            },
+            {
+              "id": "B",
+              "label": "维持目前日程，想把这一轮训练计划先跑完",
+              "signal": "stated_objective_progress"
+            }
+          ],
+          "design_purpose": "从职员状态、附属培养和虚拟队伍日程表达选择。",
+          "interpretation_boundary": "只调整游戏训练日历，无真实人员或维修操作。"
+        }
+      ]
+    },
+    {
+      "id": "F1M24PC06",
+      "number": 6,
+      "scene": "赞助商和研发谁先看",
+      "variants": [
+        {
+          "id": "F1M24PC06.V1",
+          "scene": "赞助方案里的两个关注点",
+          "text": "两套赞助方案都能选。你会先看游戏给的奖励，还是先看要车队参加哪些活动？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "F1M24_BRAND",
+            "F1M24_SPONSOR"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "先看活动，想知道接下来会占团队多少时间",
+              "signal": "work_task_preparation_plan"
+            },
+            {
+              "id": "B",
+              "label": "先看奖励，想知道能多开哪个项目",
+              "signal": "management_status_review"
+            }
+          ],
+          "design_purpose": "用本体经营的面板和可执行安排比较先后。",
+          "interpretation_boundary": "只比较当前游戏方案。"
+        },
+        {
+          "id": "F1M24PC06.ALT1",
+          "scene": "已经收到资金准备投入",
+          "text": "收到游戏里的赞助款。设施还有一项能升，赛车也可以开新研发。你会先安排哪边？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "F1M24_SPONSOR",
+            "F1M24_FACILITY"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "先升设施，想让同一支队后面几季用得上",
+              "signal": "systems_builder"
+            },
+            {
+              "id": "B",
+              "label": "先开研发，想这季就看到新项目的结果",
+              "signal": "stated_objective_progress"
+            }
+          ],
+          "design_purpose": "用本体经营的面板和可执行安排比较先后。",
+          "interpretation_boundary": "两项游戏项目均可操作，预算无现实含义。"
+        },
+        {
+          "id": "F1M24PC06.ALT2",
+          "scene": "车手可帮忙完成赞助目标",
+          "text": "一位车手本月还在提升个人能力。赞助目标快到期，你会让他转去帮商业活动吗？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "F1M24_FOCUS",
+            "F1M24_SPONSOR"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "保持原计划，想把他的培养继续做下去",
+              "signal": "growth_keeper"
+            },
+            {
+              "id": "B",
+              "label": "让他帮忙，想把本期赞助目标收尾",
+              "signal": "stated_objective_progress"
+            }
+          ],
+          "design_purpose": "用本体经营的面板和可执行安排比较先后。",
+          "interpretation_boundary": "采用游戏培养重心和现有赞助目标，不保证结果。"
+        }
+      ]
+    },
+    {
+      "id": "F1M24PC07",
+      "number": 7,
+      "scene": "比赛车库里先看哪边",
+      "variants": [
+        {
+          "id": "F1M24PC07.V1",
+          "scene": "只剩十分钟看巴林",
+          "text": "巴林比赛周末已经打开。今天时间不多，你要模拟完，还是自己管着看一段？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "F1M24_SIM",
+            "F1M24_SCREEN",
+            "F1M24_BRAND"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "模拟，今天想先知道最后的结果",
+              "signal": "pace_flexible"
+            },
+            {
+              "id": "B",
+              "label": "自己看一段，想把这场的过程一起看下去",
+              "signal": "feedback_engine"
+            }
+          ],
+          "design_purpose": "从周末模拟、比赛画面与本地面板选择重点。",
+          "interpretation_boundary": "本体比赛周末模拟与手动观看均可选。"
+        },
+        {
+          "id": "F1M24PC07.ALT1",
+          "scene": "铃鹿比赛信息看哪块",
+          "text": "铃鹿正赛在跑。你先打开全屏图看两台车的位置，还是看一个车手的面板？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "F1M24_SCREEN",
+            "F1M24_CAM"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "看车手面板，想知道刚才哪项状态变了",
+              "signal": "device_status_review"
+            },
+            {
+              "id": "B",
+              "label": "看全屏图，想了解两辆车各在哪儿",
+              "signal": "navigation_information_review"
+            }
+          ],
+          "design_purpose": "从周末模拟、比赛画面与本地面板选择重点。",
+          "interpretation_boundary": "只看本体游戏地图和面板。"
+        },
+        {
+          "id": "F1M24PC07.ALT2",
+          "scene": "比赛画面切到哪里",
+          "text": "比赛刚起步。你比较想看直升机机位，还是选一辆自己的车看车载？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "F1M24_CAM",
+            "F1M24_SCREEN"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "看直升机，想先看清整串车的位置",
+              "signal": "navigation_information_review"
+            },
+            {
+              "id": "B",
+              "label": "看车载，想知道这个车手从座位上看见什么",
+              "signal": "feedback_engine"
+            }
+          ],
+          "design_purpose": "从周末模拟、比赛画面与本地面板选择重点。",
+          "interpretation_boundary": "只切换现有转播镜头。"
+        }
+      ]
+    },
+    {
+      "id": "F1M24PC08",
+      "number": 8,
+      "scene": "比赛重演想看哪一场",
+      "variants": [
+        {
+          "id": "F1M24PC08.V1",
+          "scene": "发车阵与单个时刻",
+          "text": "打开比赛重演。你想从完整发车阵开始，还是点一个有现成目标的比赛时刻？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "F1M24_REPLAY",
+            "F1M24_BRAND"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "点短情境，想直接完成屏幕上那条任务",
+              "signal": "objective_requirement_review"
+            },
+            {
+              "id": "B",
+              "label": "从发车阵开始，想接着看整场会怎么走",
+              "signal": "story_keeper"
+            }
+          ],
+          "design_purpose": "只采用 2024 本体历史重演及明确可用的两类入口。",
+          "interpretation_boundary": "使用正篇 Starting Grid 和 Race Moment。"
+        },
+        {
+          "id": "F1M24PC08.ALT1",
+          "scene": "拉斯维加斯之前看什么",
+          "text": "拉斯维加斯的发车阵已选中。你会先看游戏预设的名单，还是先选想管理的队再进去？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "F1M24_REPLAY",
+            "F1M24_EDIT",
+            "F1M24_SCREEN"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "先看发车阵，想知道这一局从哪个位置起",
+              "signal": "navigation_information_review"
+            },
+            {
+              "id": "B",
+              "label": "先选队，想从自己关注的车手视角看这一场",
+              "signal": "role_player"
+            }
+          ],
+          "design_purpose": "只采用 2024 本体历史重演及明确可用的两类入口。",
+          "interpretation_boundary": "只用本体发车阵允许选择的车队。"
+        },
+        {
+          "id": "F1M24PC08.ALT2",
+          "scene": "比赛时刻也有难度提示",
+          "text": "两个原版比赛时刻都能开。你会挑目标看着有意思的，还是照难度找一场合适的？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "F1M24_REPLAY",
+            "F1M24_BRAND"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "看难度，想知道大概会占用多少时间",
+              "signal": "objective_requirement_review"
+            },
+            {
+              "id": "B",
+              "label": "看目标，先选我想改写结果的那场",
+              "signal": "self_selected_goal_progress"
+            }
+          ],
+          "design_purpose": "只采用 2024 本体历史重演及明确可用的两类入口。",
+          "interpretation_boundary": "只使用本体自带且当前已可见的挑战。"
+        }
+      ]
+    },
+    {
+      "id": "F1M24PC09",
+      "number": 9,
+      "scene": "养队时哪个变化记得久",
+      "variants": [
+        {
+          "id": "F1M24PC09.V1",
+          "scene": "附属名单第一次有人留下",
+          "text": "想起第一位 F2 附属车手。你先记得在心态面板看到他的变化，还是他继续比赛的那段时间？",
+          "question_type": "experience_reflection",
+          "source_ids": [
+            "F1M24_AFF",
+            "F1M24_MENTAL",
+            "F1M24_FOCUS"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "看板变化，想知道自己做的事有没有帮上他",
+              "signal": "management_status_review"
+            },
+            {
+              "id": "B",
+              "label": "他还在比赛的那段，像是慢慢等他长成",
+              "signal": "growth_keeper"
+            }
+          ],
+          "design_purpose": "回顾心态、附属车手与以往游戏队伍。",
+          "interpretation_boundary": "仅回顾用自己的档案实际签过的人。"
+        },
+        {
+          "id": "F1M24PC09.ALT1",
+          "scene": "收到第一笔赞助之后",
+          "text": "自建队第一次选赞助时，更有印象的是商谈页面，还是车身出现那个新标志？",
+          "question_type": "experience_reflection",
+          "source_ids": [
+            "F1M24_SPONSOR",
+            "F1M24_BRAND"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "车身上的标志，看到时才觉得像一支正式车队",
+              "signal": "style_director"
+            },
+            {
+              "id": "B",
+              "label": "商谈页面，当时得想想车队能抽多少空配合",
+              "signal": "work_task_preparation_plan"
+            }
+          ],
+          "design_purpose": "回顾心态、附属车手与以往游戏队伍。",
+          "interpretation_boundary": "只回顾虚拟赞助及内置贴花。"
+        },
+        {
+          "id": "F1M24PC09.ALT2",
+          "scene": "收到第一条合同传闻",
+          "text": "你见过球探邮件里那个熟悉名字。最记得的是传闻本身，还是点进去看见他和自己队的匹配理由？",
+          "question_type": "experience_reflection",
+          "source_ids": [
+            "F1M24_FOCUS",
+            "F1M24_MENTAL"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "传闻本身，突然想知道他最后会去哪",
+              "signal": "play_inventor"
+            },
+            {
+              "id": "B",
+              "label": "匹配理由，想看看为什么游戏说他适合或不适合",
+              "signal": "management_status_review"
+            }
+          ],
+          "design_purpose": "回顾心态、附属车手与以往游戏队伍。",
+          "interpretation_boundary": "回顾实际见过的既有游戏邮件。"
+        }
+      ]
+    },
+    {
+      "id": "F1M24PC10",
+      "number": 10,
+      "scene": "最想重看哪个比赛画面",
+      "variants": [
+        {
+          "id": "F1M24PC10.V1",
+          "scene": "上海冲刺周末留下的一幕",
+          "text": "玩过上海的冲刺周末。你最容易想起全屏图上两台车的位置，还是镜头扫过车群？",
+          "question_type": "experience_reflection",
+          "source_ids": [
+            "F1M24_CAL",
+            "F1M24_CAM",
+            "F1M24_SCREEN"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "镜头扫过车群，那画面一下又回来了",
+              "signal": "feedback_engine"
+            },
+            {
+              "id": "B",
+              "label": "图上的位置，想起当时两台车在哪儿",
+              "signal": "navigation_information_review"
+            }
+          ],
+          "design_purpose": "从本体镜头、地图和历史赛事回顾体验。",
+          "interpretation_boundary": "只回顾实际玩过的本地冲刺周末。"
+        },
+        {
+          "id": "F1M24PC10.ALT1",
+          "scene": "历史重演结束时",
+          "text": "玩过一次历史发车阵。你更愿意记住最后名次，还是从原阵容跑出另一种结果的过程？",
+          "question_type": "experience_reflection",
+          "source_ids": [
+            "F1M24_REPLAY",
+            "F1M24_BRAND"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "名次，想再开一次和那个数字比",
+              "signal": "rank_worker"
+            },
+            {
+              "id": "B",
+              "label": "过程，同一批人也能跑出另一段事",
+              "signal": "story_keeper"
+            }
+          ],
+          "design_purpose": "从本体镜头、地图和历史赛事回顾体验。",
+          "interpretation_boundary": "回顾本体历史重演，了解现实成绩没有改变。"
+        },
+        {
+          "id": "F1M24PC10.ALT2",
+          "scene": "看板之外的比赛感",
+          "text": "看过自建队初次发车。你先会想起直升机拍到的车队全景，还是车载里看到自己配的车色？",
+          "question_type": "experience_reflection",
+          "source_ids": [
+            "F1M24_CAM",
+            "F1M24_BRAND",
+            "F1M24_ORIGIN"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "车载，第一次在比赛里近距离看自己的配色",
+              "signal": "style_director"
+            },
+            {
+              "id": "B",
+              "label": "全景，记得那是自己的车混在其他队中",
+              "signal": "feedback_engine"
+            }
+          ],
+          "design_purpose": "从本体镜头、地图和历史赛事回顾体验。",
+          "interpretation_boundary": "回顾游戏内实际可见的本体场面。"
+        }
+      ]
+    },
+    {
+      "id": "F1M24PC11",
+      "number": 11,
+      "scene": "自建赛季最想留什么",
+      "variants": [
+        {
+          "id": "F1M24PC11.V1",
+          "scene": "换过一张自己的赛历",
+          "text": "回想 1.11 自己排过的赛历，你最想把这张存为预设，还是下次重新排？",
+          "question_type": "experience_reflection",
+          "source_ids": [
+            "F1M24_CAL",
+            "F1M24_EDIT"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "存预设，想留住几站连起来的感觉",
+              "signal": "creative_save_local"
+            },
+            {
+              "id": "B",
+              "label": "重排，想让下个档有不同的前几站",
+              "signal": "wanderer"
+            }
+          ],
+          "design_purpose": "赛季预设、起跑环境、模拟顺序的长期偏好。",
+          "interpretation_boundary": "本体允许保存自定义赛季的配置。"
+        },
+        {
+          "id": "F1M24PC11.ALT1",
+          "scene": "调过别队开局强度",
+          "text": "曾经自己改过对手的开局条件。想起来你更喜欢看自己追上它，还是看看不管它也会怎么发展？",
+          "question_type": "experience_reflection",
+          "source_ids": [
+            "F1M24_EDIT",
+            "F1M24_CAL"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "看它自己发展，想知道这份名单会跑出什么",
+              "signal": "simulation_process_observation"
+            },
+            {
+              "id": "B",
+              "label": "看自己追上去，喜欢这个清楚的目标",
+              "signal": "rank_worker"
+            }
+          ],
+          "design_purpose": "赛季预设、起跑环境、模拟顺序的长期偏好。",
+          "interpretation_boundary": "只回顾已玩过的自定义单机档。"
+        },
+        {
+          "id": "F1M24PC11.ALT2",
+          "scene": "本季末的抽签式换顺序",
+          "text": "你用过赛季末的随机赛历。最先记住的是哪站突然被提前，还是整季的节奏变了？",
+          "question_type": "experience_reflection",
+          "source_ids": [
+            "F1M24_CAL"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "那一站，看到它挪到前面我立刻想去看看",
+              "signal": "wanderer"
+            },
+            {
+              "id": "B",
+              "label": "整季节奏，原来用惯的安排得重想一遍",
+              "signal": "systems_builder"
+            }
+          ],
+          "design_purpose": "赛季预设、起跑环境、模拟顺序的长期偏好。",
+          "interpretation_boundary": "曾在本体赛季末体验随机改排。"
+        }
+      ]
+    },
+    {
+      "id": "F1M24PC12",
+      "number": 12,
+      "scene": "团队里最难忘的一步",
+      "variants": [
+        {
+          "id": "F1M24PC12.V1",
+          "scene": "设计中心邮件第一次到",
+          "text": "车队第一次升级设计中心。最有印象的是收到设施邮件，还是终于可接着安排自己的研发？",
+          "question_type": "experience_reflection",
+          "source_ids": [
+            "F1M24_FACILITY",
+            "F1M24_FOCUS"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "接上研发，能看原计划开始下一步",
+              "signal": "stated_objective_progress"
+            },
+            {
+              "id": "B",
+              "label": "那封邮件，知道自己这段建设有了结果",
+              "signal": "growth_keeper"
+            }
+          ],
+          "design_purpose": "依实际游戏的研发、培养和赛事取舍回顾投入。",
+          "interpretation_boundary": "回顾实际在本地完成过的设施升级。"
+        },
+        {
+          "id": "F1M24PC12.ALT1",
+          "scene": "训练习惯变过以后",
+          "text": "你改过一期维修组训练表。回想起来，更记得人员状态有变化，还是这次排出的日历用着顺？",
+          "question_type": "experience_reflection",
+          "source_ids": [
+            "F1M24_CREW",
+            "F1M24_MENTAL"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "人员状态，看到训练后的反馈我才觉得有意思",
+              "signal": "management_status_review"
+            },
+            {
+              "id": "B",
+              "label": "日历用着顺，后来常照这种节奏开新的周末",
+              "signal": "systems_builder"
+            }
+          ],
+          "design_purpose": "依实际游戏的研发、培养和赛事取舍回顾投入。",
+          "interpretation_boundary": "只回顾本体维修组安排。"
+        },
+        {
+          "id": "F1M24PC12.ALT2",
+          "scene": "模拟过几场比赛",
+          "text": "模拟过几个周末后，你会更想回看积分表，还是下一次亲自管一整场？",
+          "question_type": "experience_reflection",
+          "source_ids": [
+            "F1M24_SIM",
+            "F1M24_SCREEN",
+            "F1M24_CAM"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "亲自管一场，想看看游戏里从头到尾发生了什么",
+              "signal": "feedback_engine"
+            },
+            {
+              "id": "B",
+              "label": "看积分表，想知道模拟把车队带到了哪儿",
+              "signal": "management_status_review"
+            }
+          ],
+          "design_purpose": "依实际游戏的研发、培养和赛事取舍回顾投入。",
+          "interpretation_boundary": "比较已经解锁的经理操作和本地赛后信息。"
+        }
+      ]
+    }
+  ],
+  "version": "0.5.0+cbefb4c2f750"
+}

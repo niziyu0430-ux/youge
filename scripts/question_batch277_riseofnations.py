@@ -1,0 +1,252 @@
+"""Rise of Nations questionnaire for the Windows Steam Extended Edition."""
+
+from question_authoring import SIGNALS, pack
+
+
+PREFIX = 'RON287450'
+
+
+def reference(key, title, url, kind, supports, limits):
+    return {
+        'id': f'{PREFIX}_{key}', 'title': title, 'url': url,
+        'kind': kind, 'checked_at': '2026-12-01', 'supports': supports, 'limits': limits,
+    }
+
+
+SOURCES = [
+    reference('STEAM', 'Xbox Game Studios：Steam 延伸版产品页',
+              'https://store.steampowered.com/app/287450/Rise_of_Nations_Extended_Edition/?l=schinese', 'developer',
+              ['App 287450、原版和 Thrones and Patriots 合集、地图类型、世界奇观及 Steam 成就'],
+              '该款 Steam 游戏未提供官方简体中文界面，题目采用常用中文称呼。'),
+    reference('BUILD', 'SteamDB：Windows 公开构建',
+              'https://steamdb.info/app/287450/depots/', 'store_build_history',
+              ['Steam 公开分支为 build 14787288，于 2024 年 6 月 27 日推送'],
+              '用于标识发行版本。'),
+    reference('UPDATE', '开发团队：2024 年 6 月 27 日公告',
+              'https://store.steampowered.com/news/posts/?enddate=1719522999&feed=steam_community_announcements', 'developer',
+              ['公开构建迁移至 PlayFab，厂商称其余玩法维持原状'],
+              '取本游戏对应的更新公告，不推断地区的多人服务连通性。'),
+    reference('MANUAL', 'Microsoft／Big Huge Games：官方原版手册',
+              'https://steamcdn-a.akamaihd.net/steam/apps/287450/manuals/Manual.PDF?t=1523572459', 'developer',
+              ['城市经济圈和建筑、科技与时代、图书馆和大学、市场与商队、稀有资源、世界地图和奖励卡'],
+              '手册是原版规则基线，版本特有选项以延伸版实录和合集手册补足。'),
+    reference('QUICK', 'Microsoft／Big Huge Games：图书馆与民族特性速查',
+              'https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/287450/manuals/Quick%20Reference%20Guide.PDF?t=1564604770',
+              'developer', ['市政增加城市数并拓宽边界、商业提高采集速率和商队上限、科学降低科技成本'],
+              '只使用原版和延伸版均保留的科技类别，费用不采用纸质速查表。'),
+    reference('XBOX', 'Xbox Wire：延伸版包含原作及资料片',
+              'https://news.xbox.com/en-us/2017/09/22/rise-of-nations-extended-edition-available-now/', 'developer',
+              ['随延伸版附送四个单机战役，包括新世界、拿破仑及亚历山大'],
+              'Windows 发布公告用于说明合集内容，Steam 可用功能以 App 287450 为准。'),
+    reference('THRONES', 'Microsoft／Big Huge Games：合集手册中的资料片',
+              'https://manualmachine.com/gamespc/riseofnationsgoldedition/1119618-user-manual/', 'developer',
+              ['Thrones and Patriots 的参议院、首都迁移、空中花园、紫禁城与新世界的三类起点'],
+              '厂商原始手册的存档副本，仅用于明确标出附带资料片内容的题目。'),
+    reference('UI', '延伸版中文实录：地图、资源栏和战役菜单',
+              'https://www.gamersky.com/handbook/201406/372287.shtml', 'firsthand_gameplay',
+              ['缩略地图、当前时代、战役局的世界状态、贡献点、稀缺资源和奇迹窗口'],
+              '用当期中文称呼，不采用实录的对抗内容。'),
+    reference('CITY', '延伸版中文实录：城市、设施和财富收入',
+              'https://www.gamersky.com/handbook/201406/372287_2.shtml?tag=wap', 'firsthand_gameplay',
+              ['城市周边建筑、大学、市场、商人和商队'],
+              '个别设施的数值与时代条件以官方手册交叉核对。'),
+    reference('AGES', '延伸版中文实录：采集、贸易和时代推进',
+              'https://www.gamersky.com/handbook/201406/372287_8.shtml?tag=wap', 'firsthand_gameplay',
+              ['新增城镇、新时代设施、常用资源名称、可切换的商队城市及奇观'],
+              '只用游戏菜单和单局资源变化，原文的个别数值不采用。'),
+    reference('MODES', 'Steam 延伸版实玩：自定义开局和地图样式',
+              'https://steamcommunity.com/profiles/76561198040702503/recommended/287450', 'firsthand_gameplay',
+              ['地图样式、科技竞速、游戏规则和发展速度设置'],
+              '采取界面实录的菜单选项。'),
+    reference('GOALS', 'Steam 延伸版实玩：科技竞速、奇观胜利与战役',
+              'https://steamcommunity.com/sharedfiles/filedetails/?id=398993495', 'firsthand_gameplay',
+              ['快速对局可调整起始和结束时代、奇观门槛、科技胜利模式与战役选择'],
+              '只用可在本体界面查看的设置，从不同路线取得成就的捷径不入题。'),
+    reference('EDITOR', 'Windows Steam 版录屏：场景地图编辑器',
+              'https://www.youtube.com/watch?v=WJuLju1mYXg', 'firsthand_gameplay',
+              ['自制地图可配置场地和游戏起始内容，可在游戏中测试'],
+              '只用本地场景编辑。'),
+    reference('PLAYBACK', 'Steam 延伸版玩家实录：已录制对局回放',
+              'https://steamcommunity.com/app/287450/discussions/0/4032475816297768906/', 'firsthand_gameplay',
+              ['快速对局可留存游戏回放'],
+              '题目限定已经录下并可播放的一局。'),
+    reference('ECON', '延伸版实玩：资源栏采集速率和商业限制',
+              'https://scientificgamer.com/thoughts-rise-of-nations-extended-edition/', 'firsthand_gameplay',
+              ['左上角可查看实时采集率，商业科技提升速率上限；后期可研究经济类最终科技'],
+              '只用在官方手册亦可确认的基本队列与资源界面。'),
+    reference('ACHIEV', 'Steam 开发者成就清单',
+              'https://steamcommunity.com/stats/287450/achievements/', 'developer',
+              ['延伸版记录完成四项最终科技、奇观成就及世界战役完成记录'],
+              '成就用于辅助确认玩法存在，不把刷成就作为作答目标。'),
+]
+
+
+SLOTS = [
+    ('首座城放不下所有计划', '用资源圈和地域产出观察城市落点与建设次序。', [
+        ('市政允许再建一城。一个落点圈住大片树林，另一个有两处可建矿的山脚。你挑哪里？',
+         'MANUAL QUICK CITY', [('选树林，先给后续城市建设攒木材', 'g'),
+                               ('选山脚，把一直缺的金属补上', 'q')]),
+        ('首都的田快到了上限，图书馆也刚开了新城市名额。你先建粮仓，还是另起一座城？',
+         'MANUAL QUICK CITY', [('先建粮仓，让现在这些田多产粮', 'p'),
+                               ('先建新城，把第二片能开田的地方圈进来', 'w')]),
+        ('尼罗河三角洲开局，你的城就在水边。缺食物时，你先在城边开田，还是造码头放渔船？',
+         'STEAM MANUAL CITY', [('先开田，想在一座城里把粮食稳住', 'g'),
+                               ('先去水边，想把地图上的渔场用起来', 't')]),
+    ]),
+    ('图书馆先点哪一行', '用年龄推进条件和共享研究预算比较采集、扩城和研发节奏。', [
+        ('图书馆只能先点一项。木材采集速度已经碰到上限，新城的名额也用完了。你先点商业还是市政？',
+         'MANUAL QUICK ECON', [('点商业，先把木材采集上限抬起来', 'c'),
+                               ('点市政，想让下一座城先落地', 'g')]),
+        ('古典时代按钮已经亮了，科学也够点一级。你是马上升时代，还是先把后续研究做便宜些？',
+         'MANUAL QUICK AGES', [('先到古典时代，想早点用新设施', 'w'),
+                               ('先点科学，再把后面的几个项目一起排好', 'p')]),
+        ('图书馆在等知识，大学还有空位，也能点学者效率升级。你的预算先给哪一边？',
+         'MANUAL QUICK CITY', [('先添一位学者，空着的位置先用上', 'c'),
+                               ('先升效率，让大学里现有的学者多产知识', 'k')]),
+    ]),
+    ('市场挂着两件事', '用市场不同功能观察玩家偏好短期周转、稀有加成或长期收入。', [
+        ('商队刚从市场出来，会自动去附近的城。另一座自家城市更远，你会让它改去那里吗？',
+         'MANUAL CITY AGES', [('改走远的，愿意等更远那条商路开始进账', 'p'),
+                              ('让它走原路，想早点把这座近城接上', 'c')]),
+        ('研究只差一点金属。你有多余的木材，市场已能买卖。现在换金属，还是等矿里慢慢攒够？',
+         'MANUAL CITY AGES', [('卖一批木材补金属，让研究别停着', 'c'),
+                              ('等矿里送来，木材留给城里的项目', 'h')]),
+        ('新市场能出商队，也能出商人。地图刚露出一处稀有资源，你先让谁出门？',
+         'MANUAL CITY UI', [('先派商人去稀有资源点，想看看这局会拿到什么加成', 'w'),
+                           ('先派商队连上自家两座城，想早点开始收财富', 'g')]),
+    ]),
+    ('地图亮了一块', '比较地图上资源、遗迹及来自城内研究的可见信息。', [
+        ('地图上刚露出一座遗迹，另一边还有一大片没探过。你让侦察单位先往哪走？',
+         'MANUAL UI', [('先到遗迹，想把这次性奖励拿到手', 'c'),
+                       ('先开没见过的地图，想找找附近还有什么', 'w')]),
+        ('小地图上有两个稀有资源点，商人的首站要选一个。是去补缺的资源，还是去拿没用过的额外加成？',
+         'MANUAL UI CITY', [('先补少的那种常用资源，城里的计划正等它', 'g'),
+                            ('先拿没试过的加成，想试一局会有什么变化', 't')]),
+        ('研究快到科学六级了，地图还剩一大片黑区。你会先等研究揭图，还是让现有单位再探一段？',
+         'MANUAL QUICK UI', [('等研究完成，自己先安排城里的事', 'q'),
+                             ('现在就探，想提前看到那边的资源', 'w')]),
+    ]),
+    ('大工程占了一笔预算', '用奇观建造和城市预算衡量玩家愿意押在哪一项长期进度上。', [
+        ('建造栏已经有金字塔，另一座城还等着第一座大学。这一批资源，你先给谁？',
+         'STEAM MANUAL CITY', [('先开金字塔，这局想留下一座早期奇观', 'a'),
+                               ('先盖大学，尽早把知识产出补起来', 'g')]),
+        ('奇观胜利还差几分，埃菲尔铁塔的建造按钮亮了。你先开工，还是把资源留给下一时代？',
+         'STEAM MANUAL GOALS', [('先造铁塔，把奇观胜利往前推', 'c'),
+                               ('把资源留给升时代，还想玩玩后面的城市', 'w')]),
+        ('玩到附带资料片时，空中花园和大学里的学者效率升级都已开放。你先做哪项？',
+         'THRONES MANUAL CITY', [('先建空中花园，想同时拿到奇观点和知识进账', 'g'),
+                                 ('先升大学，短期先把现有学者用好', 'k')]),
+    ]),
+    ('开局规则由你设', '通过快速对局中的胜利条件、地貌和时代限制分辨玩家想玩的体验。', [
+        ('快速对局开自定义，你想比谁先到目标时代，还是用奇观点决定胜负？',
+         'STEAM MODES GOALS', [('选科技竞速，想把图书馆的节奏走顺', 'k'),
+                               ('选奇观胜利，想看这局哪些大工程能落成', 'a')]),
+        ('下局想换地图，亚马孙雨林和喜马拉雅都在列表里。你选哪里开第一座城？',
+         'STEAM MODES', [('选亚马孙雨林，想试试大片树林之间怎么放城市', 'w'),
+                         ('选喜马拉雅，想在不同的地形里重新安排城镇', 't')]),
+        ('只想打一场短的科技竞速。你是让比赛在古典时代结束，还是把终点往后调？',
+         'GOALS MODES MANUAL', [('停在古典时代，想先比清楚最早那几项选择', 'c'),
+                                ('把终点往后移，想让大学和更多科技都能派上用场', 'p')]),
+    ]),
+    ('空地图怎么做成一关', '用编辑器、自定义地图开局和资料片的实际菜单观察玩家怎么改设定。', [
+        ('在场景编辑器做一张双人图。你先放两边的首城与资源，还是先画河道和林地？',
+         'EDITOR STEAM MANUAL', [('先放城市和资源，进图就能试两边的开局', 'q'),
+                                 ('先画河流和树林，想看看地图会长成什么样', 'a')]),
+        ('自制地图第一次进游戏，城和地形都已放好。你先走一遍开局，还是回编辑器补上两座城的稀有资源？',
+         'EDITOR MANUAL UI', [('先玩一遍，看看现在能不能顺手开城', 'k'),
+                              ('先补资源点，想让两边各有能试的开局', 'o')]),
+        ('附带资料片里，刚进古典时代就能建参议院。你盖在现在的首都，还是盖去新城一起迁都？',
+         'THRONES CITY', [('留在老首都，想让原来的城市继续当中心', 'g'),
+                          ('盖去新城，想让这座新城从现在起当首都', 'b')]),
+    ]),
+    ('回合地图上怎么花贡献点', '用原版世界战役界面比较即时奖励、地图交易与保留选项。', [
+        ('“征服世界”这回合有贡献点可花。你先买张随机奖励卡，还是留着在外交里购买地区？',
+         'MANUAL UI GOALS', [('买张卡，想看看能抽到什么用得上的加成', 't'),
+                             ('先存着，想在外交界面上多留一点选择', 'h')]),
+        ('世界地图上，有一张能带来起始资源的奖励卡。这一关已经允许用卡，你现在用还是先存着？',
+         'MANUAL UI', [('现在用，希望这一关的城能更快开起来', 'c'),
+                       ('留到下次，等遇到开局更缺资源的关卡', 'p')]),
+        ('世界地图刚跳到下一回合。你先打开世界事件，还是先从势力面板确认还剩几回合升时代？',
+         'MANUAL UI', [('看世界事件，想知道别的势力刚刚做了什么', 'o'),
+                       ('看升时代倒数，好安排自己接下来几回合', 'q')]),
+    ]),
+    ('哪一座城让你记住了这局', '在真实建筑、资源和时代变化中回顾玩家在意的城市过程。', [
+        ('回想第一次从古典时代玩到后期，你更想重看首都的粮仓开始生效，还是第一座大学开始产知识？',
+         'MANUAL CITY AGES', [('看粮仓建好，原来那几块田终于够用', 'g'),
+                              ('看学者开始工作，想起图书馆里刚打开的东西', 'k')]),
+        ('市场和寺庙都能增加财富。回看开局，你更记得商队第一次进另一座城，还是寺庙税收起来的那段？',
+         'MANUAL CITY AGES', [('记得商队到站，两座城终于有来往了', 'o'),
+                              ('记得寺庙税收，想起边界变化时资源栏也跟着变了', 'q')]),
+        ('工业时代第一次看到炼油厂和陆上的油井时，你想重看城里多出的建筑，还是地图上接进来的油田？',
+         'MANUAL CITY AGES', [('看炼油厂，想记住每个时代城里的样子', 'a'),
+                              ('看油井，想知道原来那块地图是怎么用上的', 'w')]),
+    ]),
+    ('是为了奇观，还是奇观背后的变化', '用亲历的奇观结果回顾造型、计分和附带功能。', [
+        ('同一局造过金字塔和泰姬陵。若只重看一个完工画面，你选哪个？',
+         'STEAM MANUAL UI', [('看金字塔，想起那时候城还很小', 'h'),
+                            ('看泰姬陵，想重看城和建筑一起成形的样子', 'a')]),
+        ('靠奇观点赢过一次后，你更记得看到分数快够时的安排，还是最后一座奇观建起来的样子？',
+         'STEAM MANUAL GOALS UI', [('记得看分数，想把那几项花费重新算一遍', 'q'),
+                                   ('记得奇观完工，我想再看看当时的那座城', 'a')]),
+        ('在附带资料片造过紫禁城后，你更想看它刚成为额外城市的那刻，还是过了一阵地图上整片城市的样子？',
+         'THRONES UI', [('回到刚建好，我想看看新城一下子给了什么', 't'),
+                       ('看后来整片城，想重看自己怎样安排这一块地图', 'a')]),
+    ]),
+    ('世界地图怎么讲自己的事', '以战役开局、事件记录和可以切换的视角回顾玩家更在意哪段故事。', [
+        ('打完一轮“征服世界”，再开新档时，你更想用原来的国家换一个开局决定，还是换个国家从另一端看地图？',
+         'MANUAL UI GOALS', [('用原来那个，想试试当初没舍得花的贡献点', 'k'),
+                             ('换个国家，想知道另一端的地图怎么开出来', 'w')]),
+        ('附带资料片的“新世界”能选欧洲、原住民或美国路线。玩过一边后，下一次你想从哪条线看开局？',
+         'XBOX THRONES GOALS', [('从欧洲路线开始，想看他们到来时地图怎样展开', 'w'),
+                               ('从原住民路线开始，想看原先住在那儿的人怎样看变化', 'o'),
+                               ('从美国路线开始，想看脱离原势力后怎样起步', 'b')]),
+        ('在原版世界战役里，第一次从外交买到地区和第一次领到奇观奖励，你记得哪一段更清楚？',
+         'MANUAL UI GOALS', [('买到地区那次，想起那张地图原来可以这样变', 't'),
+                             ('领到奇观那次，想起那一格给了什么新东西', 'a')]),
+    ]),
+    ('下一场怎么重新开', '复盘一局后在回放片段、重试的目标和后期科技之间作选择。', [
+        ('回放能打开时，你想先看第一支商队走出市场，还是看图书馆把时代推进的那一刻？',
+         'PLAYBACK MANUAL UI', [('看第一支商队，想知道两座城是怎么接起来的', 'o'),
+                                ('看升时代，我想知道当时攒了什么才够开始', 'k')]),
+        ('在信息时代攒齐过最终科技。再开一局，你更想复现一口气攒四项的节奏，还是改用短一点的科技竞速？',
+         'ACHIEV MANUAL AGES GOALS', [('再试四项，想把末段的知识产出做得更顺', 'p'),
+                                      ('改短局，想回到开局那几个紧巴巴的研究选择', 'c')]),
+        ('看过亚马孙雨林里的旧存档。你想沿用原来的开局地图改放第二城，还是换到尼罗河三角洲？',
+         'STEAM MODES MANUAL UI', [('重用旧地图，想看看第二城换地方后有什么变化', 'k'),
+                                   ('换尼罗河地图，想试试靠水开局有多不一样', 'w')]),
+    ]),
+]
+
+
+def authored_slot(number, scene, purpose, rows):
+    variants = []
+    for index, (key, (prompt, references, choices)) in enumerate(zip(('V1', 'ALT1', 'ALT2'), rows, strict=True)):
+        offset = (number + index - 1) % len(choices)
+        ordered = choices[offset:] + choices[:offset]
+        variants.append({
+            'key': key,
+            'text': prompt,
+            'scene': scene,
+            'question_type': 'situational_action' if number <= 8 else 'experience_reflection',
+            'source_ids': [f'{PREFIX}_{source_key}' for source_key in references.split()],
+            'modes': [],
+            'options': [
+                {'id': letter, 'label': label, 'signal': SIGNALS[signal]}
+                for letter, (label, signal) in zip('ABCD', ordered)
+            ],
+            'design_purpose': purpose,
+            'interpretation_boundary': '按照《国家的崛起：扩展版》中实际玩过的城市、世界地图和房间设置作答。',
+        })
+    return {'number': number, 'scene': scene, 'variants': variants}
+
+
+PACKS = [pack(
+    'native.rise-of-nations-extended-edition-pc', '国家的崛起：扩展版', ['steam-287450'],
+    'Windows Steam 扩展版，含原版及 Thrones and Patriots',
+    [authored_slot(number, *row) for number, row in enumerate(SLOTS, 1)],
+    notes=(
+        'Steam App 287450，Windows 公开构建 14787288（2024-06-27），Steam 语言表未列官简。题目使用玩家熟悉的简体名称。',
+        '12 道首出题均用原版保留的内容，替换题中的空中花园、参议院、紫禁城和新世界明确标为随合集附带的资料片玩法。',
+        '快速对局、场景编辑及原版世界战役以独立界面为准。草稿不混用《崛起传奇》和非官方模组内容。',
+    ),
+)]

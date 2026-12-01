@@ -1,0 +1,991 @@
+{
+  "id": "talesofwakanasteam",
+  "title": "哇咔纳传说",
+  "game_ids": [
+    "steam-2489950"
+  ],
+  "scope": "2026年6月15日公开的 Steam Windows 正式单人版，兼顾已发布的本体营地、辅助设置、挑战及普通主线。",
+  "author_review": "edition_verified_official_mechanics_checked_and_copy_reviewed",
+  "player_trial": "not_performed",
+  "status": "released_exploratory",
+  "editorial_notes": [
+    "主问题覆盖普通章节，营地后增功能、偏后谜题和 Boss 连战可换为更早或更常见的情境。",
+    "将营地调整、屏幕震动开关、新宠物和音乐盒系于开发者已发布更新；公测预告和未完成路标不设题。",
+    "官方中文哇咔纳传说，英文 Tales Of Wakana；官网可下载的同名 Demo 另外列出。"
+  ],
+  "modes": [
+    {
+      "id": "default",
+      "label": "哇咔纳传说 · Steam Windows",
+      "initial_variants": {}
+    }
+  ],
+  "slots": [
+    {
+      "id": "WAKANAS01",
+      "number": 1,
+      "scene": "点点的地图",
+      "variants": [
+        {
+          "id": "WAKANAS01.V1",
+          "scene": "地图新格",
+          "text": "点点刚在地图上开出新关，你去哪？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "WAKANA_STORE",
+            "WAKANA_NEWS"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "去看新关怎么开场",
+              "signal": "quest_board"
+            },
+            {
+              "id": "B",
+              "label": "回上一关补个漏",
+              "signal": "collector"
+            }
+          ],
+          "design_purpose": "区分顺着故事继续和自己改路线。",
+          "interpretation_boundary": "这里记录点点公主这趟冒险中让你愿意多花时间的事。"
+        },
+        {
+          "id": "WAKANAS01.ALT1",
+          "scene": "打开支路",
+          "text": "大地图上主线旁开了支关，你走哪格？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "WAKANA_STORE"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "先看没走过的支关",
+              "signal": "wanderer"
+            },
+            {
+              "id": "B",
+              "label": "先走去勇气宝石的主线",
+              "signal": "story_keeper"
+            }
+          ],
+          "design_purpose": "区分顺着故事继续和自己改路线。",
+          "interpretation_boundary": "这里记录点点公主这趟冒险中让你愿意多花时间的事。"
+        },
+        {
+          "id": "WAKANAS01.ALT2",
+          "scene": "树林小图",
+          "text": "林中几层平台看着差不多，你怎么走？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "WAKANA_FOREST"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "看小地图认自己在哪层",
+              "signal": "navigation_information_review"
+            },
+            {
+              "id": "B",
+              "label": "先跳去没上过的平台",
+              "signal": "wanderer"
+            }
+          ],
+          "design_purpose": "区分顺着故事继续和自己改路线。",
+          "interpretation_boundary": "这里记录点点公主这趟冒险中让你愿意多花时间的事。"
+        }
+      ]
+    },
+    {
+      "id": "WAKANAS02",
+      "number": 2,
+      "scene": "童话对白",
+      "variants": [
+        {
+          "id": "WAKANAS02.V1",
+          "scene": "树林管理员",
+          "text": "到了迷雾森林，你先找什么？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "WAKANA_STORE",
+            "WAKANA_FOREST"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "先认栈道和周围的路",
+              "signal": "wanderer"
+            },
+            {
+              "id": "B",
+              "label": "先找管理员兔酱说话",
+              "signal": "role_player"
+            }
+          ],
+          "design_purpose": "区分角色好奇和场景探索的注意优先。",
+          "interpretation_boundary": "这里记录点点公主这趟冒险中让你愿意多花时间的事。"
+        },
+        {
+          "id": "WAKANAS02.ALT1",
+          "scene": "紫矿洞",
+          "text": "豆豆在紫矿洞说笑，你接下来做什么？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "WAKANA_CAVE",
+            "WAKANA_STORY"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "站住看他说完",
+              "signal": "story_keeper"
+            },
+            {
+              "id": "B",
+              "label": "接着看水晶后面还有什么",
+              "signal": "wanderer"
+            }
+          ],
+          "design_purpose": "区分角色好奇和场景探索的注意优先。",
+          "interpretation_boundary": "这里记录点点公主这趟冒险中让你愿意多花时间的事。"
+        },
+        {
+          "id": "WAKANAS02.ALT2",
+          "scene": "石中剑",
+          "text": "路上遇到找石中剑的豆豆，你还有几分钟。",
+          "question_type": "situational_action",
+          "source_ids": [
+            "WAKANA_STORE"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "去下一段路看看",
+              "signal": "quest_board"
+            },
+            {
+              "id": "B",
+              "label": "多听听他在找什么",
+              "signal": "role_player"
+            }
+          ],
+          "design_purpose": "区分角色好奇和场景探索的注意优先。",
+          "interpretation_boundary": "这里记录点点公主这趟冒险中让你愿意多花时间的事。"
+        }
+      ]
+    },
+    {
+      "id": "WAKANAS03",
+      "number": 3,
+      "scene": "装备与能力",
+      "variants": [
+        {
+          "id": "WAKANAS03.V1",
+          "scene": "装备分支",
+          "text": "强化之星只够先升一路，你先点哪边？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "WAKANA_STORE",
+            "WAKANA_TREE"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "接着升我顺手的那一路",
+              "signal": "growth_keeper"
+            },
+            {
+              "id": "B",
+              "label": "从剑换斧或反过来，试另一边",
+              "signal": "build_alchemist"
+            }
+          ],
+          "design_purpose": "区分深化已经在玩的路线和尝试变化。",
+          "interpretation_boundary": "这里记录点点公主这趟冒险中让你愿意多花时间的事。"
+        },
+        {
+          "id": "WAKANAS03.ALT1",
+          "scene": "法术页",
+          "text": "冰、电、风都能选，你想先留哪类？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "WAKANA_STORE",
+            "WAKANA_ACH"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "换成最近没怎么用的",
+              "signal": "build_alchemist"
+            },
+            {
+              "id": "B",
+              "label": "保留最熟的那一系",
+              "signal": "practice_seeker"
+            }
+          ],
+          "design_purpose": "区分深化已经在玩的路线和尝试变化。",
+          "interpretation_boundary": "这里记录点点公主这趟冒险中让你愿意多花时间的事。"
+        },
+        {
+          "id": "WAKANAS03.ALT2",
+          "scene": "小拐杖",
+          "text": "装备页翻到圣诞小拐杖，你会做什么？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "WAKANA_TREE",
+            "WAKANA_STORE"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "换上看小红帽拿着什么样",
+              "signal": "style_director"
+            },
+            {
+              "id": "B",
+              "label": "留着现用装备，接着闯关",
+              "signal": "quest_board"
+            }
+          ],
+          "design_purpose": "区分深化已经在玩的路线和尝试变化。",
+          "interpretation_boundary": "这里记录点点公主这趟冒险中让你愿意多花时间的事。"
+        }
+      ]
+    },
+    {
+      "id": "WAKANAS04",
+      "number": 4,
+      "scene": "关内岔线",
+      "variants": [
+        {
+          "id": "WAKANAS04.V1",
+          "scene": "空中钥匙",
+          "text": "麻将牌上方有把钥匙，你先做什么？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "WAKANA_TILES"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "先看看周围几块平台怎么接",
+              "signal": "puzzle_breaker"
+            },
+            {
+              "id": "B",
+              "label": "先跳过去拿钥匙",
+              "signal": "collector"
+            }
+          ],
+          "design_purpose": "比较拿道具、看关卡和推进当下进度。",
+          "interpretation_boundary": "这里记录点点公主这趟冒险中让你愿意多花时间的事。"
+        },
+        {
+          "id": "WAKANAS04.ALT1",
+          "scene": "棋盘房",
+          "text": "看到两块大棋盘，你会先往哪儿走？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "WAKANA_CHESS"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "走近看棋子怎么排的",
+              "signal": "puzzle_breaker"
+            },
+            {
+              "id": "B",
+              "label": "沿普通木平台往前探",
+              "signal": "wanderer"
+            }
+          ],
+          "design_purpose": "比较拿道具、看关卡和推进当下进度。",
+          "interpretation_boundary": "这里记录点点公主这趟冒险中让你愿意多花时间的事。"
+        },
+        {
+          "id": "WAKANAS04.ALT2",
+          "scene": "关卡边角",
+          "text": "主路旁露出一个宝箱，你现在去拿吗？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "WAKANA_STORE"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "接着跑主路，过关以后再回",
+              "signal": "quest_board"
+            },
+            {
+              "id": "B",
+              "label": "先绕过去开箱",
+              "signal": "collector"
+            }
+          ],
+          "design_purpose": "比较拿道具、看关卡和推进当下进度。",
+          "interpretation_boundary": "这里记录点点公主这趟冒险中让你愿意多花时间的事。"
+        }
+      ]
+    },
+    {
+      "id": "WAKANAS05",
+      "number": 5,
+      "scene": "玩得顺不顺",
+      "variants": [
+        {
+          "id": "WAKANAS05.V1",
+          "scene": "震动开关",
+          "text": "放法术时屏幕晃得厉害，你怎么选？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "WAKANA_NEWS"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "去设置关掉震动",
+              "signal": "pace_flexible"
+            },
+            {
+              "id": "B",
+              "label": "留着震动，再打一段适应一下",
+              "signal": "practice_seeker"
+            }
+          ],
+          "design_purpose": "区分调整读图条件和靠重复熟悉的偏好。",
+          "interpretation_boundary": "这里记录点点公主这趟冒险中让你愿意多花时间的事。"
+        },
+        {
+          "id": "WAKANAS05.ALT1",
+          "scene": "黑底跳台",
+          "text": "黑底里只有跳台边缘发光，你先做什么？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "WAKANA_NEON"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "先跳一小段熟悉间距",
+              "signal": "practice_seeker"
+            },
+            {
+              "id": "B",
+              "label": "站一会儿看清台阶",
+              "signal": "puzzle_breaker"
+            }
+          ],
+          "design_purpose": "区分调整读图条件和靠重复熟悉的偏好。",
+          "interpretation_boundary": "这里记录点点公主这趟冒险中让你愿意多花时间的事。"
+        },
+        {
+          "id": "WAKANAS05.ALT2",
+          "scene": "回存档点",
+          "text": "在一关里绕回来好几次，你接下来怎么走？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "WAKANA_NEWS",
+            "WAKANA_STORE"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "从菜单回存档点重新认路",
+              "signal": "navigation_information_review"
+            },
+            {
+              "id": "B",
+              "label": "留在这里查还没走过的岔口",
+              "signal": "wanderer"
+            }
+          ],
+          "design_purpose": "区分调整读图条件和靠重复熟悉的偏好。",
+          "interpretation_boundary": "这里记录点点公主这趟冒险中让你愿意多花时间的事。"
+        }
+      ]
+    },
+    {
+      "id": "WAKANAS06",
+      "number": 6,
+      "scene": "营地歇脚",
+      "variants": [
+        {
+          "id": "WAKANAS06.V1",
+          "scene": "回到营地",
+          "text": "一关过完，回到营地，你先干什么？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "WAKANA_NEWS",
+            "WAKANA_TREE"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "直接回大地图选下一关",
+              "signal": "quest_board"
+            },
+            {
+              "id": "B",
+              "label": "进装备页看看能不能升级",
+              "signal": "growth_keeper"
+            }
+          ],
+          "design_purpose": "区分营地养成、休息和进下一关的时机。",
+          "interpretation_boundary": "这里记录点点公主这趟冒险中让你愿意多花时间的事。"
+        },
+        {
+          "id": "WAKANAS06.ALT1",
+          "scene": "营地宠物",
+          "text": "营地商店有会补状态的史莱姆，你怎么选？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "WAKANA_NEWS"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "换上史莱姆，带它玩一关",
+              "signal": "build_alchemist"
+            },
+            {
+              "id": "B",
+              "label": "继续带现在这只",
+              "signal": "cozy_resident"
+            }
+          ],
+          "design_purpose": "区分营地养成、休息和进下一关的时机。",
+          "interpretation_boundary": "这里记录点点公主这趟冒险中让你愿意多花时间的事。"
+        },
+        {
+          "id": "WAKANAS06.ALT2",
+          "scene": "夜巡眼睛",
+          "text": "刚拿到夜巡者美瞳，你想现在看变身吗？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "WAKANA_LENS"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "先走完当前这关",
+              "signal": "quest_board"
+            },
+            {
+              "id": "B",
+              "label": "先试试变身的样子",
+              "signal": "style_director"
+            }
+          ],
+          "design_purpose": "区分营地养成、休息和进下一关的时机。",
+          "interpretation_boundary": "这里记录点点公主这趟冒险中让你愿意多花时间的事。"
+        }
+      ]
+    },
+    {
+      "id": "WAKANAS07",
+      "number": 7,
+      "scene": "关卡特别玩法",
+      "variants": [
+        {
+          "id": "WAKANAS07.V1",
+          "scene": "关卡二通关",
+          "text": "第二关过了，你今晚还能玩一小会儿。",
+          "question_type": "situational_action",
+          "source_ids": [
+            "WAKANA_ACH",
+            "WAKANA_NEWS"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "重进第二关，试个更熟的走法",
+              "signal": "practice_seeker"
+            },
+            {
+              "id": "B",
+              "label": "上地图去下一关看看",
+              "signal": "wanderer"
+            }
+          ],
+          "design_purpose": "比较重玩和切换活动，也问普通新关体验。",
+          "interpretation_boundary": "这里记录点点公主这趟冒险中让你愿意多花时间的事。"
+        },
+        {
+          "id": "WAKANAS07.ALT1",
+          "scene": "竞速再来",
+          "text": "一段竞速已经过了，你还会留多久？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "WAKANA_STORE"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "收工，去找别的支关",
+              "signal": "wanderer"
+            },
+            {
+              "id": "B",
+              "label": "再跑一遍，看能不能快一点",
+              "signal": "rank_worker"
+            }
+          ],
+          "design_purpose": "比较重玩和切换活动，也问普通新关体验。",
+          "interpretation_boundary": "这里记录点点公主这趟冒险中让你愿意多花时间的事。"
+        },
+        {
+          "id": "WAKANAS07.ALT2",
+          "scene": "塔防第五关",
+          "text": "打过第五关塔防，你下次上线先玩哪段？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "WAKANA_NEWS",
+            "WAKANA_STORE",
+            "WAKANA_ACH"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "回第五关再过几波",
+              "signal": "practice_seeker"
+            },
+            {
+              "id": "B",
+              "label": "选个有跳台的普通关",
+              "signal": "wanderer"
+            }
+          ],
+          "design_purpose": "比较重玩和切换活动，也问普通新关体验。",
+          "interpretation_boundary": "这里记录点点公主这趟冒险中让你愿意多花时间的事。"
+        }
+      ]
+    },
+    {
+      "id": "WAKANAS08",
+      "number": 8,
+      "scene": "画面留下什么",
+      "variants": [
+        {
+          "id": "WAKANAS08.V1",
+          "scene": "林中粉记号",
+          "text": "亮树林里有粉色标记，你更想多看什么？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "WAKANA_PINK"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "看看粉色和树影配在一起的样子",
+              "signal": "style_director"
+            },
+            {
+              "id": "B",
+              "label": "看标记指的方向",
+              "signal": "navigation_information_review"
+            }
+          ],
+          "design_purpose": "观察关注场景画面、人物或路线的习惯。",
+          "interpretation_boundary": "这里记录点点公主这趟冒险中让你愿意多花时间的事。"
+        },
+        {
+          "id": "WAKANAS08.ALT1",
+          "scene": "洞里像素",
+          "text": "紫矿洞那段快走到头了，你会在哪儿停？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "WAKANA_STORY"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "去水晶和石像边上看看",
+              "signal": "style_director"
+            },
+            {
+              "id": "B",
+              "label": "站在豆豆旁把对白看完",
+              "signal": "story_keeper"
+            }
+          ],
+          "design_purpose": "观察关注场景画面、人物或路线的习惯。",
+          "interpretation_boundary": "这里记录点点公主这趟冒险中让你愿意多花时间的事。"
+        },
+        {
+          "id": "WAKANAS08.ALT2",
+          "scene": "萌系点点",
+          "text": "刚看到红帽点点，你还没走远，会注意什么？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "WAKANA_STORE"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "最早的关卡往哪边展开",
+              "signal": "wanderer"
+            },
+            {
+              "id": "B",
+              "label": "点点的红衣和白头发",
+              "signal": "style_director"
+            }
+          ],
+          "design_purpose": "观察关注场景画面、人物或路线的习惯。",
+          "interpretation_boundary": "这里记录点点公主这趟冒险中让你愿意多花时间的事。"
+        }
+      ]
+    },
+    {
+      "id": "WAKANAS09",
+      "number": 9,
+      "scene": "点点这段故事",
+      "variants": [
+        {
+          "id": "WAKANAS09.V1",
+          "scene": "开场动机",
+          "text": "回想点点想当勇者，你最记得哪件事？",
+          "question_type": "experience_reflection",
+          "source_ids": [
+            "WAKANA_STORE"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "她为什么想证明自己",
+              "signal": "role_player"
+            },
+            {
+              "id": "B",
+              "label": "她上路后一路遇见的人",
+              "signal": "story_keeper"
+            }
+          ],
+          "design_purpose": "区分对白趣味、身体叙事和角色的目标。",
+          "interpretation_boundary": "这里记录点点公主这趟冒险中让你愿意多花时间的事。"
+        },
+        {
+          "id": "WAKANAS09.ALT1",
+          "scene": "遇到兔酱",
+          "text": "想起兔酱，你对哪点更有印象？",
+          "question_type": "experience_reflection",
+          "source_ids": [
+            "WAKANA_STORE"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "一本正经地介绍一个童话人物的感觉",
+              "signal": "story_keeper"
+            },
+            {
+              "id": "B",
+              "label": "她是迷雾森林的管理员",
+              "signal": "role_player"
+            }
+          ],
+          "design_purpose": "区分对白趣味、身体叙事和角色的目标。",
+          "interpretation_boundary": "这里记录点点公主这趟冒险中让你愿意多花时间的事。"
+        },
+        {
+          "id": "WAKANAS09.ALT2",
+          "scene": "豆豆台词",
+          "text": "玩完还记得豆豆，是什么让你记住他的？",
+          "question_type": "experience_reflection",
+          "source_ids": [
+            "WAKANA_CAVE",
+            "WAKANA_STORE"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "路上讲的奇怪玩笑",
+              "signal": "role_player"
+            },
+            {
+              "id": "B",
+              "label": "他要找石中剑这件事",
+              "signal": "story_keeper"
+            }
+          ],
+          "design_purpose": "区分对白趣味、身体叙事和角色的目标。",
+          "interpretation_boundary": "这里记录点点公主这趟冒险中让你愿意多花时间的事。"
+        }
+      ]
+    },
+    {
+      "id": "WAKANAS10",
+      "number": 10,
+      "scene": "逐关长进",
+      "variants": [
+        {
+          "id": "WAKANAS10.V1",
+          "scene": "第一关过了",
+          "text": "第一次过第一关，哪一刻让你觉得有进展？",
+          "question_type": "experience_reflection",
+          "source_ids": [
+            "WAKANA_ACH",
+            "WAKANA_STORE"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "手已经记住点点怎么跳了",
+              "signal": "practice_seeker"
+            },
+            {
+              "id": "B",
+              "label": "看到大地图又能继续走了",
+              "signal": "quest_board"
+            }
+          ],
+          "design_purpose": "比较打通关卡、试出新的成长路线和账号进度。",
+          "interpretation_boundary": "这里记录点点公主这趟冒险中让你愿意多花时间的事。"
+        },
+        {
+          "id": "WAKANAS10.ALT1",
+          "scene": "法术成长",
+          "text": "回想学会新的元素能力，哪种收获更实在？",
+          "question_type": "experience_reflection",
+          "source_ids": [
+            "WAKANA_STORE",
+            "WAKANA_ACH"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "熟悉的那系又强了一点",
+              "signal": "growth_keeper"
+            },
+            {
+              "id": "B",
+              "label": "有理由换另一套玩法了",
+              "signal": "build_alchemist"
+            }
+          ],
+          "design_purpose": "比较打通关卡、试出新的成长路线和账号进度。",
+          "interpretation_boundary": "这里记录点点公主这趟冒险中让你愿意多花时间的事。"
+        },
+        {
+          "id": "WAKANAS10.ALT2",
+          "scene": "武器一路",
+          "text": "把剑刃或战斧一路练上去，最过瘾的是？",
+          "question_type": "experience_reflection",
+          "source_ids": [
+            "WAKANA_ACH",
+            "WAKANA_TREE"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "发现两条路线选起来真不一样",
+              "signal": "build_alchemist"
+            },
+            {
+              "id": "B",
+              "label": "看强化一级一级积起来",
+              "signal": "growth_keeper"
+            }
+          ],
+          "design_purpose": "比较打通关卡、试出新的成长路线和账号进度。",
+          "interpretation_boundary": "这里记录点点公主这趟冒险中让你愿意多花时间的事。"
+        }
+      ]
+    },
+    {
+      "id": "WAKANAS11",
+      "number": 11,
+      "scene": "手感和小玩具",
+      "variants": [
+        {
+          "id": "WAKANAS11.V1",
+          "scene": "黑白棋局",
+          "text": "从黑白棋盘那段出来，你记得更清楚的是？",
+          "question_type": "experience_reflection",
+          "source_ids": [
+            "WAKANA_CHESS"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "自己怎么从格子边走过去",
+              "signal": "practice_seeker"
+            },
+            {
+              "id": "B",
+              "label": "那堆棋子像摆在大舞台上",
+              "signal": "style_director"
+            }
+          ],
+          "design_purpose": "比较练手、谜题与休闲玩具带来的回味。",
+          "interpretation_boundary": "这里记录点点公主这趟冒险中让你愿意多花时间的事。"
+        },
+        {
+          "id": "WAKANAS11.ALT1",
+          "scene": "音乐盒",
+          "text": "开过营地的音乐盒后，你最爱听哪种曲子？",
+          "question_type": "experience_reflection",
+          "source_ids": [
+            "WAKANA_NEWS"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "没怎么留意过，慢慢听出来的",
+              "signal": "wanderer"
+            },
+            {
+              "id": "B",
+              "label": "一听就想起自己在哪一关的",
+              "signal": "story_keeper"
+            }
+          ],
+          "design_purpose": "比较练手、谜题与休闲玩具带来的回味。",
+          "interpretation_boundary": "这里记录点点公主这趟冒险中让你愿意多花时间的事。"
+        },
+        {
+          "id": "WAKANAS11.ALT2",
+          "scene": "躲不过的跳台",
+          "text": "普通关反复跳过同一段，哪件事更让你开心？",
+          "question_type": "experience_reflection",
+          "source_ids": [
+            "WAKANA_STORE",
+            "WAKANA_FOREST"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "手终于记住怎么跳了",
+              "signal": "practice_seeker"
+            },
+            {
+              "id": "B",
+              "label": "后来还看到旁边一条路",
+              "signal": "wanderer"
+            }
+          ],
+          "design_purpose": "比较练手、谜题与休闲玩具带来的回味。",
+          "interpretation_boundary": "这里记录点点公主这趟冒险中让你愿意多花时间的事。"
+        }
+      ]
+    },
+    {
+      "id": "WAKANAS12",
+      "number": 12,
+      "scene": "回去再玩",
+      "variants": [
+        {
+          "id": "WAKANAS12.V1",
+          "scene": "清成就",
+          "text": "先通了几关，翻 Steam 成就列表时哪项让你想回去？",
+          "question_type": "experience_reflection",
+          "source_ids": [
+            "WAKANA_ACH"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "还没打通的普通主线关",
+              "signal": "quest_board"
+            },
+            {
+              "id": "B",
+              "label": "没练满的元素技能",
+              "signal": "growth_keeper"
+            }
+          ],
+          "design_purpose": "区分再次打开游戏的具体理由。",
+          "interpretation_boundary": "这里记录点点公主这趟冒险中让你愿意多花时间的事。"
+        },
+        {
+          "id": "WAKANAS12.ALT1",
+          "scene": "连战之后",
+          "text": "打过 Boss 连战，你最想和人说什么？",
+          "question_type": "experience_reflection",
+          "source_ids": [
+            "WAKANA_NEWS",
+            "WAKANA_STORE"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "一口气过了多少场",
+              "signal": "rank_worker"
+            },
+            {
+              "id": "B",
+              "label": "哪只 Boss 的造型最奇怪",
+              "signal": "style_director"
+            }
+          ],
+          "design_purpose": "区分再次打开游戏的具体理由。",
+          "interpretation_boundary": "这里记录点点公主这趟冒险中让你愿意多花时间的事。"
+        },
+        {
+          "id": "WAKANAS12.ALT2",
+          "scene": "宝箱漏了",
+          "text": "点点有一关过了，玩完还在想它，通常为什么？",
+          "question_type": "experience_reflection",
+          "source_ids": [
+            "WAKANA_STORE"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "想知道故事里那人后来怎样",
+              "signal": "story_keeper"
+            },
+            {
+              "id": "B",
+              "label": "还有宝箱或支路没看",
+              "signal": "collector"
+            }
+          ],
+          "design_purpose": "区分再次打开游戏的具体理由。",
+          "interpretation_boundary": "这里记录点点公主这趟冒险中让你愿意多花时间的事。"
+        }
+      ]
+    }
+  ],
+  "version": "0.5.0+6a518476c5cb"
+}

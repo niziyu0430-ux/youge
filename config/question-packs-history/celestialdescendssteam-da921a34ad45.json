@@ -1,0 +1,991 @@
+{
+  "id": "celestialdescendssteam",
+  "title": "天临混元",
+  "game_ids": [
+    "steam-2765320"
+  ],
+  "scope": "Steam Windows 已公开的原生单人抢先体验本体；仅采用至 v0.1.9 有资料可证的游戏内情境",
+  "author_review": "edition_verified_official_mechanics_checked_and_copy_reviewed",
+  "player_trial": "not_performed",
+  "status": "released_exploratory",
+  "editorial_notes": [
+    "Destined Game Studio 的 Steam Windows 单人本体 2026-07-22 公开抢先体验；官方简中正名《天临混元》，英文入口 Celestial Descends。",
+    "2026-11-27 官方公告 v0.1.9 已有 21 至 22 章收束地界，本包不要求进入这两章或等待天界开发。",
+    "排除独立试玩、未实装的剧情和结局。游玩过初期菜单、探索和战棋界面的玩家可用对应替换题。"
+  ],
+  "modes": [
+    {
+      "id": "default",
+      "label": "天临混元 · Steam Windows",
+      "initial_variants": {}
+    }
+  ],
+  "slots": [
+    {
+      "id": "CELESTIALS01",
+      "number": 1,
+      "scene": "第一次怎么看",
+      "variants": [
+        {
+          "id": "CELESTIALS01.V1",
+          "scene": "天命外的人",
+          "text": "刚知道主角不在天命棋谱上，你更想先做什么？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "CELESTIAL_PC"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "顺着剧情找原因",
+              "signal": "story_keeper"
+            },
+            {
+              "id": "B",
+              "label": "去试试这人玩起来怎样",
+              "signal": "play_inventor"
+            }
+          ],
+          "design_purpose": "早期即能遇到的叙事、难度与回合信息",
+          "interpretation_boundary": "选择只描述玩家在虚构仙侠世界里的玩法偏好，不推断现实品格、能力或应对方式。"
+        },
+        {
+          "id": "CELESTIALS01.ALT1",
+          "scene": "选难度",
+          "text": "开局挑难度，你想哪种开场？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "CELESTIAL_PC"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "选更难一档琢磨回合",
+              "signal": "puzzle_breaker"
+            },
+            {
+              "id": "B",
+              "label": "先用简单档听完整段故事",
+              "signal": "story_keeper"
+            }
+          ],
+          "design_purpose": "早期即能遇到的叙事、难度与回合信息",
+          "interpretation_boundary": "选择只描述玩家在虚构仙侠世界里的玩法偏好，不推断现实品格、能力或应对方式。"
+        },
+        {
+          "id": "CELESTIALS01.ALT2",
+          "scene": "第一块盘面",
+          "text": "头几场看到石台上铺着格子，你先瞄？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "CELESTIAL_STONE"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "看回合栏和小地图",
+              "signal": "navigation_information_review"
+            },
+            {
+              "id": "B",
+              "label": "看看场地和屋脊画成什么样",
+              "signal": "style_director"
+            }
+          ],
+          "design_purpose": "早期即能遇到的叙事、难度与回合信息",
+          "interpretation_boundary": "选择只描述玩家在虚构仙侠世界里的玩法偏好，不推断现实品格、能力或应对方式。"
+        }
+      ]
+    },
+    {
+      "id": "CELESTIALS02",
+      "number": 2,
+      "scene": "路口怎么选",
+      "variants": [
+        {
+          "id": "CELESTIALS02.V1",
+          "scene": "落日晚路",
+          "text": "看到发光的圆门和紫色岩壁，你会？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "CELESTIAL_PORTAL"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "点出发，接着往前",
+              "signal": "quest_board"
+            },
+            {
+              "id": "B",
+              "label": "在圆门旁停一停看天色",
+              "signal": "cozy_resident"
+            }
+          ],
+          "design_purpose": "同游戏户外不同看点，选支线、声音或目的地",
+          "interpretation_boundary": "选择只描述玩家在虚构仙侠世界里的玩法偏好，不推断现实品格、能力或应对方式。"
+        },
+        {
+          "id": "CELESTIALS02.ALT1",
+          "scene": "御鲲之后",
+          "text": "御鲲游览时，主线之外还有地方没去。",
+          "question_type": "situational_action",
+          "source_ids": [
+            "CELESTIAL_PC"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "去一个没走过的地方",
+              "signal": "wanderer"
+            },
+            {
+              "id": "B",
+              "label": "先去已标明的目的地",
+              "signal": "quest_board"
+            }
+          ],
+          "design_purpose": "同游戏户外不同看点，选支线、声音或目的地",
+          "interpretation_boundary": "选择只描述玩家在虚构仙侠世界里的玩法偏好，不推断现实品格、能力或应对方式。"
+        },
+        {
+          "id": "CELESTIALS02.ALT2",
+          "scene": "工坊经过",
+          "text": "走进天枢工坊，你先留意什么？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "CELESTIAL_V18",
+            "CELESTIAL_PC"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "接着找故事要去的地方",
+              "signal": "quest_board"
+            },
+            {
+              "id": "B",
+              "label": "听一会儿这里的环境声",
+              "signal": "style_director"
+            }
+          ],
+          "design_purpose": "同游戏户外不同看点，选支线、声音或目的地",
+          "interpretation_boundary": "选择只描述玩家在虚构仙侠世界里的玩法偏好，不推断现实品格、能力或应对方式。"
+        }
+      ]
+    },
+    {
+      "id": "CELESTIALS03",
+      "number": 3,
+      "scene": "伙伴如何留意",
+      "variants": [
+        {
+          "id": "CELESTIALS03.V1",
+          "scene": "头像一排",
+          "text": "角色页底下排了几个队友，你想看哪位？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "CELESTIAL_ALLY"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "切到刚认识的那位",
+              "signal": "role_player"
+            },
+            {
+              "id": "B",
+              "label": "继续研究现在用的人",
+              "signal": "build_alchemist"
+            }
+          ],
+          "design_purpose": "通过初期属性窗、队伍和已有章节人物来选重心",
+          "interpretation_boundary": "选择只描述玩家在虚构仙侠世界里的玩法偏好，不推断现实品格、能力或应对方式。"
+        },
+        {
+          "id": "CELESTIALS03.ALT1",
+          "scene": "秋叶入队",
+          "text": "第五章秋叶真人入队，你接着想做什么？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "CELESTIAL_V19",
+            "CELESTIAL_ALLY",
+            "CELESTIAL_PC"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "接着看主线怎么写他",
+              "signal": "story_keeper"
+            },
+            {
+              "id": "B",
+              "label": "去属性页看看他的本事",
+              "signal": "build_alchemist"
+            }
+          ],
+          "design_purpose": "通过初期属性窗、队伍和已有章节人物来选重心",
+          "interpretation_boundary": "选择只描述玩家在虚构仙侠世界里的玩法偏好，不推断现实品格、能力或应对方式。"
+        },
+        {
+          "id": "CELESTIALS03.ALT2",
+          "scene": "面板与造型",
+          "text": "队友的数值、模型同时摆眼前，你先看？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "CELESTIAL_ALLY"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "看技能列和属性",
+              "signal": "management_status_review"
+            },
+            {
+              "id": "B",
+              "label": "看这个人的衣饰和配色",
+              "signal": "style_director"
+            }
+          ],
+          "design_purpose": "通过初期属性窗、队伍和已有章节人物来选重心",
+          "interpretation_boundary": "选择只描述玩家在虚构仙侠世界里的玩法偏好，不推断现实品格、能力或应对方式。"
+        }
+      ]
+    },
+    {
+      "id": "CELESTIALS04",
+      "number": 4,
+      "scene": "虚构装备构筑",
+      "variants": [
+        {
+          "id": "CELESTIALS04.V1",
+          "scene": "蓝光武器",
+          "text": "本命武器页亮着蓝光，你先看哪？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "CELESTIAL_RELIC"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "看升级后会变的数字",
+              "signal": "growth_keeper"
+            },
+            {
+              "id": "B",
+              "label": "看武器的外形和配色",
+              "signal": "style_director"
+            }
+          ],
+          "design_purpose": "三个已实现的不同养成选择",
+          "interpretation_boundary": "选择只描述玩家在虚构仙侠世界里的玩法偏好，不推断现实品格、能力或应对方式。"
+        },
+        {
+          "id": "CELESTIALS04.ALT1",
+          "scene": "新符石",
+          "text": "拿到个新符石，你想放进哪套里？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "CELESTIAL_PC",
+            "CELESTIAL_RELIC"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "试着添进常用的配法",
+              "signal": "build_alchemist"
+            },
+            {
+              "id": "B",
+              "label": "围着它另想一套",
+              "signal": "play_inventor"
+            }
+          ],
+          "design_purpose": "三个已实现的不同养成选择",
+          "interpretation_boundary": "选择只描述玩家在虚构仙侠世界里的玩法偏好，不推断现实品格、能力或应对方式。"
+        },
+        {
+          "id": "CELESTIALS04.ALT2",
+          "scene": "炼制的材料",
+          "text": "炼制页有几样能用的材料，你想？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "CELESTIAL_PC"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "试一个还没做过的游戏配方",
+              "signal": "play_inventor"
+            },
+            {
+              "id": "B",
+              "label": "先做自己熟悉的法宝",
+              "signal": "build_alchemist"
+            }
+          ],
+          "design_purpose": "三个已实现的不同养成选择",
+          "interpretation_boundary": "选择只描述玩家在虚构仙侠世界里的玩法偏好，不推断现实品格、能力或应对方式。"
+        }
+      ]
+    },
+    {
+      "id": "CELESTIALS05",
+      "number": 5,
+      "scene": "盘面如何浏览",
+      "variants": [
+        {
+          "id": "CELESTIALS05.V1",
+          "scene": "提示挡了一角",
+          "text": "技能说明盖住了一些格子，你会？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "CELESTIAL_V18",
+            "CELESTIAL_GRID"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "读完说明再往下走",
+              "signal": "navigation_information_review"
+            },
+            {
+              "id": "B",
+              "label": "先收起说明看全图",
+              "signal": "puzzle_breaker"
+            }
+          ],
+          "design_purpose": "真实可见的盘面、小地图、提示或退场选择",
+          "interpretation_boundary": "选择只描述玩家在虚构仙侠世界里的玩法偏好，不推断现实品格、能力或应对方式。"
+        },
+        {
+          "id": "CELESTIALS05.ALT1",
+          "scene": "回合盘里",
+          "text": "石台上的小地图和角色信息都开着。",
+          "question_type": "situational_action",
+          "source_ids": [
+            "CELESTIAL_STONE"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "多看一眼有变动的角色栏",
+              "signal": "management_status_review"
+            },
+            {
+              "id": "B",
+              "label": "对下小地图上的几处标记",
+              "signal": "navigation_information_review"
+            }
+          ],
+          "design_purpose": "真实可见的盘面、小地图、提示或退场选择",
+          "interpretation_boundary": "选择只描述玩家在虚构仙侠世界里的玩法偏好，不推断现实品格、能力或应对方式。"
+        },
+        {
+          "id": "CELESTIALS05.ALT2",
+          "scene": "退出前想想",
+          "text": "这一局没玩顺，看到退出确认，你会？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "CELESTIAL_V19",
+            "CELESTIAL_PC"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "先留在盘面里多试一轮",
+              "signal": "practice_seeker"
+            },
+            {
+              "id": "B",
+              "label": "确认退出，回去想想配队",
+              "signal": "build_alchemist"
+            }
+          ],
+          "design_purpose": "真实可见的盘面、小地图、提示或退场选择",
+          "interpretation_boundary": "选择只描述玩家在虚构仙侠世界里的玩法偏好，不推断现实品格、能力或应对方式。"
+        }
+      ]
+    },
+    {
+      "id": "CELESTIALS06",
+      "number": 6,
+      "scene": "探索之外的事",
+      "variants": [
+        {
+          "id": "CELESTIALS06.V1",
+          "scene": "溪边两个去处",
+          "text": "在苍狼之溪，你想先找幽珀还是去钓鱼？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "CELESTIAL_V18",
+            "CELESTIAL_FISH"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "在溪边钓一会儿",
+              "signal": "cozy_resident"
+            },
+            {
+              "id": "B",
+              "label": "去看看幽珀的灵宠",
+              "signal": "collector"
+            }
+          ],
+          "design_purpose": "选择愿意停留的任务、收集与休闲体验",
+          "interpretation_boundary": "选择只描述玩家在虚构仙侠世界里的玩法偏好，不推断现实品格、能力或应对方式。"
+        },
+        {
+          "id": "CELESTIALS06.ALT1",
+          "scene": "金蝉树和主线",
+          "text": "金蝉树还能养，主线也能往前走。",
+          "question_type": "situational_action",
+          "source_ids": [
+            "CELESTIAL_PC"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "先留一会儿照看树",
+              "signal": "growth_keeper"
+            },
+            {
+              "id": "B",
+              "label": "接着看主角碰上谁",
+              "signal": "story_keeper"
+            }
+          ],
+          "design_purpose": "选择愿意停留的任务、收集与休闲体验",
+          "interpretation_boundary": "选择只描述玩家在虚构仙侠世界里的玩法偏好，不推断现实品格、能力或应对方式。"
+        },
+        {
+          "id": "CELESTIALS06.ALT2",
+          "scene": "门旁有角色",
+          "text": "到圆门旁看见有人站着，你会？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "CELESTIAL_PORTAL"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "留意地形和出发指示",
+              "signal": "navigation_information_review"
+            },
+            {
+              "id": "B",
+              "label": "走近看看他头上的提示",
+              "signal": "role_player"
+            }
+          ],
+          "design_purpose": "选择愿意停留的任务、收集与休闲体验",
+          "interpretation_boundary": "选择只描述玩家在虚构仙侠世界里的玩法偏好，不推断现实品格、能力或应对方式。"
+        }
+      ]
+    },
+    {
+      "id": "CELESTIALS07",
+      "number": 7,
+      "scene": "收藏怎么安排",
+      "variants": [
+        {
+          "id": "CELESTIALS07.V1",
+          "scene": "灵果只能先给一个",
+          "text": "这颗灵果想先给谁？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "CELESTIAL_V18"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "给一直在用的那位",
+              "signal": "growth_keeper"
+            },
+            {
+              "id": "B",
+              "label": "给刚入队、想试试的那位",
+              "signal": "play_inventor"
+            }
+          ],
+          "design_purpose": "围绕游戏内背包、灵果页、可见成长选择",
+          "interpretation_boundary": "选择只描述玩家在虚构仙侠世界里的玩法偏好，不推断现实品格、能力或应对方式。"
+        },
+        {
+          "id": "CELESTIALS07.ALT1",
+          "scene": "灵果和旧项",
+          "text": "背包里有了灵果，也有要用的炼制材料。",
+          "question_type": "situational_action",
+          "source_ids": [
+            "CELESTIAL_V18",
+            "CELESTIAL_PC"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "先做攒材料想炼的东西",
+              "signal": "quest_board"
+            },
+            {
+              "id": "B",
+              "label": "先去角色页看灵果栏",
+              "signal": "management_status_review"
+            }
+          ],
+          "design_purpose": "围绕游戏内背包、灵果页、可见成长选择",
+          "interpretation_boundary": "选择只描述玩家在虚构仙侠世界里的玩法偏好，不推断现实品格、能力或应对方式。"
+        },
+        {
+          "id": "CELESTIALS07.ALT2",
+          "scene": "两处花材料",
+          "text": "你想养队友，本命武器也能升级。",
+          "question_type": "situational_action",
+          "source_ids": [
+            "CELESTIAL_PC",
+            "CELESTIAL_ALLY",
+            "CELESTIAL_RELIC"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "先在角色那里推进一项",
+              "signal": "growth_keeper"
+            },
+            {
+              "id": "B",
+              "label": "先看看本命武器的升级",
+              "signal": "build_alchemist"
+            }
+          ],
+          "design_purpose": "围绕游戏内背包、灵果页、可见成长选择",
+          "interpretation_boundary": "选择只描述玩家在虚构仙侠世界里的玩法偏好，不推断现实品格、能力或应对方式。"
+        }
+      ]
+    },
+    {
+      "id": "CELESTIALS08",
+      "number": 8,
+      "scene": "剧情一屏",
+      "variants": [
+        {
+          "id": "CELESTIALS08.V1",
+          "scene": "听秋叶的语音",
+          "text": "第一次听到秋叶真人开口，你会？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "CELESTIAL_V18",
+            "CELESTIAL_PC"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "看完对白就接着走",
+              "signal": "pace_flexible"
+            },
+            {
+              "id": "B",
+              "label": "听完他怎么说再翻页",
+              "signal": "story_keeper"
+            }
+          ],
+          "design_purpose": "自己决定看文字、看演出，或为新角色停下来",
+          "interpretation_boundary": "选择只描述玩家在虚构仙侠世界里的玩法偏好，不推断现实品格、能力或应对方式。"
+        },
+        {
+          "id": "CELESTIALS08.ALT1",
+          "scene": "看主角还是看异境",
+          "text": "主线进了个陌生地方，你先看什么？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "CELESTIAL_PC"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "看角色对这里是什么反应",
+              "signal": "role_player"
+            },
+            {
+              "id": "B",
+              "label": "看看外围能走到哪儿",
+              "signal": "wanderer"
+            }
+          ],
+          "design_purpose": "自己决定看文字、看演出，或为新角色停下来",
+          "interpretation_boundary": "选择只描述玩家在虚构仙侠世界里的玩法偏好，不推断现实品格、能力或应对方式。"
+        },
+        {
+          "id": "CELESTIALS08.ALT2",
+          "scene": "通关后做什么",
+          "text": "过了一个章节，新地形和属性页都能看。",
+          "question_type": "situational_action",
+          "source_ids": [
+            "CELESTIAL_PC",
+            "CELESTIAL_ALLY"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "打开角色页看成长",
+              "signal": "growth_keeper"
+            },
+            {
+              "id": "B",
+              "label": "去认新地方的路",
+              "signal": "wanderer"
+            }
+          ],
+          "design_purpose": "自己决定看文字、看演出，或为新角色停下来",
+          "interpretation_boundary": "选择只描述玩家在虚构仙侠世界里的玩法偏好，不推断现实品格、能力或应对方式。"
+        }
+      ]
+    },
+    {
+      "id": "CELESTIALS09",
+      "number": 9,
+      "scene": "回想故事的开头",
+      "variants": [
+        {
+          "id": "CELESTIALS09.V1",
+          "scene": "天命之外回想",
+          "text": "回想开篇，你更记得哪样？",
+          "question_type": "experience_reflection",
+          "source_ids": [
+            "CELESTIAL_PC"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "主角不在棋谱上的设定",
+              "signal": "story_keeper"
+            },
+            {
+              "id": "B",
+              "label": "我起步那会儿就试过的配队",
+              "signal": "build_alchemist"
+            }
+          ],
+          "design_purpose": "回忆角色、黏住注意的设定与关键角色关系",
+          "interpretation_boundary": "选择只描述玩家在虚构仙侠世界里的玩法偏好，不推断现实品格、能力或应对方式。"
+        },
+        {
+          "id": "CELESTIALS09.ALT1",
+          "scene": "遇到秋叶",
+          "text": "想起第五章的秋叶真人，你记住了？",
+          "question_type": "experience_reflection",
+          "source_ids": [
+            "CELESTIAL_V19",
+            "CELESTIAL_ALLY"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "第一次查看他的属性和主动技能",
+              "signal": "build_alchemist"
+            },
+            {
+              "id": "B",
+              "label": "入队这个故事节点",
+              "signal": "story_keeper"
+            }
+          ],
+          "design_purpose": "回忆角色、黏住注意的设定与关键角色关系",
+          "interpretation_boundary": "选择只描述玩家在虚构仙侠世界里的玩法偏好，不推断现实品格、能力或应对方式。"
+        },
+        {
+          "id": "CELESTIALS09.ALT2",
+          "scene": "师尊之后",
+          "text": "打过《师尊》那章，你更在意什么？",
+          "question_type": "experience_reflection",
+          "source_ids": [
+            "CELESTIAL_V18",
+            "CELESTIAL_PC"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "霜凌离队之后故事怎么走",
+              "signal": "story_keeper"
+            },
+            {
+              "id": "B",
+              "label": "少一人之后队伍怎么变",
+              "signal": "build_alchemist"
+            }
+          ],
+          "design_purpose": "回忆角色、黏住注意的设定与关键角色关系",
+          "interpretation_boundary": "选择只描述玩家在虚构仙侠世界里的玩法偏好，不推断现实品格、能力或应对方式。"
+        }
+      ]
+    },
+    {
+      "id": "CELESTIALS10",
+      "number": 10,
+      "scene": "回想旅途中",
+      "variants": [
+        {
+          "id": "CELESTIALS10.V1",
+          "scene": "圆门想起",
+          "text": "想起暮色里的圆门，你脑中先浮出？",
+          "question_type": "experience_reflection",
+          "source_ids": [
+            "CELESTIAL_PORTAL"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "从那里再出发的期待",
+              "signal": "wanderer"
+            },
+            {
+              "id": "B",
+              "label": "圆门透出来的那点光",
+              "signal": "style_director"
+            }
+          ],
+          "design_purpose": "真实画面、休闲或地图给人留下的记忆",
+          "interpretation_boundary": "选择只描述玩家在虚构仙侠世界里的玩法偏好，不推断现实品格、能力或应对方式。"
+        },
+        {
+          "id": "CELESTIALS10.ALT1",
+          "scene": "苍狼之溪停留",
+          "text": "回想你在苍狼之溪停留时，想起哪样？",
+          "question_type": "experience_reflection",
+          "source_ids": [
+            "CELESTIAL_V18",
+            "CELESTIAL_FISH"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "当时守着溪水钓鱼",
+              "signal": "cozy_resident"
+            },
+            {
+              "id": "B",
+              "label": "在野外找到了幽珀",
+              "signal": "role_player"
+            }
+          ],
+          "design_purpose": "真实画面、休闲或地图给人留下的记忆",
+          "interpretation_boundary": "选择只描述玩家在虚构仙侠世界里的玩法偏好，不推断现实品格、能力或应对方式。"
+        },
+        {
+          "id": "CELESTIALS10.ALT2",
+          "scene": "世界图打开",
+          "text": "想起第一次能走大地图，你怀念什么？",
+          "question_type": "experience_reflection",
+          "source_ids": [
+            "CELESTIAL_PC"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "地名背后会遇到的支线故事",
+              "signal": "story_keeper"
+            },
+            {
+              "id": "B",
+              "label": "可以不跟着主线走的感觉",
+              "signal": "wanderer"
+            }
+          ],
+          "design_purpose": "真实画面、休闲或地图给人留下的记忆",
+          "interpretation_boundary": "选择只描述玩家在虚构仙侠世界里的玩法偏好，不推断现实品格、能力或应对方式。"
+        }
+      ]
+    },
+    {
+      "id": "CELESTIALS11",
+      "number": 11,
+      "scene": "回想养成",
+      "variants": [
+        {
+          "id": "CELESTIALS11.V1",
+          "scene": "装备自己搭过",
+          "text": "想起一套用顺手的符石，你更在意？",
+          "question_type": "experience_reflection",
+          "source_ids": [
+            "CELESTIAL_PC",
+            "CELESTIAL_RELIC"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "几枚符石终于搭到一块",
+              "signal": "build_alchemist"
+            },
+            {
+              "id": "B",
+              "label": "琢磨过程中试过的新搭法",
+              "signal": "play_inventor"
+            }
+          ],
+          "design_purpose": "辨认曾经让自己满意的养成进展",
+          "interpretation_boundary": "选择只描述玩家在虚构仙侠世界里的玩法偏好，不推断现实品格、能力或应对方式。"
+        },
+        {
+          "id": "CELESTIALS11.ALT1",
+          "scene": "摘到果子",
+          "text": "想起游戏里的第一颗灵果，有意思的是？",
+          "question_type": "experience_reflection",
+          "source_ids": [
+            "CELESTIAL_V18"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "常用的队友又长了一点",
+              "signal": "growth_keeper"
+            },
+            {
+              "id": "B",
+              "label": "发现藤的位置",
+              "signal": "wanderer"
+            }
+          ],
+          "design_purpose": "辨认曾经让自己满意的养成进展",
+          "interpretation_boundary": "选择只描述玩家在虚构仙侠世界里的玩法偏好，不推断现实品格、能力或应对方式。"
+        },
+        {
+          "id": "CELESTIALS11.ALT2",
+          "scene": "常看那位队友",
+          "text": "想起常点进角色页的那位，你记住了？",
+          "question_type": "experience_reflection",
+          "source_ids": [
+            "CELESTIAL_ALLY"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "角色模型站在画面里的样子",
+              "signal": "style_director"
+            },
+            {
+              "id": "B",
+              "label": "后来人物成长到了什么程度",
+              "signal": "growth_keeper"
+            }
+          ],
+          "design_purpose": "辨认曾经让自己满意的养成进展",
+          "interpretation_boundary": "选择只描述玩家在虚构仙侠世界里的玩法偏好，不推断现实品格、能力或应对方式。"
+        }
+      ]
+    },
+    {
+      "id": "CELESTIALS12",
+      "number": 12,
+      "scene": "回想一局的感觉",
+      "variants": [
+        {
+          "id": "CELESTIALS12.V1",
+          "scene": "屋脊棋盘回忆",
+          "text": "回想石台上的那场，你先记起？",
+          "question_type": "experience_reflection",
+          "source_ids": [
+            "CELESTIAL_STONE"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "自己读懂了回合栏的那刻",
+              "signal": "puzzle_breaker"
+            },
+            {
+              "id": "B",
+              "label": "屋脊和盘面合在一起的样子",
+              "signal": "style_director"
+            }
+          ],
+          "design_purpose": "从游戏本身的回合、环境与盘面回顾出发",
+          "interpretation_boundary": "选择只描述玩家在虚构仙侠世界里的玩法偏好，不推断现实品格、能力或应对方式。"
+        },
+        {
+          "id": "CELESTIALS12.ALT1",
+          "scene": "林里氛围",
+          "text": "想起树林里那片发亮的棋格，记得哪样？",
+          "question_type": "experience_reflection",
+          "source_ids": [
+            "CELESTIAL_GRID"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "树根围住盘面的画面",
+              "signal": "style_director"
+            },
+            {
+              "id": "B",
+              "label": "当时终于认明白一份技能说明",
+              "signal": "puzzle_breaker"
+            }
+          ],
+          "design_purpose": "从游戏本身的回合、环境与盘面回顾出发",
+          "interpretation_boundary": "选择只描述玩家在虚构仙侠世界里的玩法偏好，不推断现实品格、能力或应对方式。"
+        },
+        {
+          "id": "CELESTIALS12.ALT2",
+          "scene": "难度感受",
+          "text": "回想刚开始选的难度，你玩得最开心时？",
+          "question_type": "experience_reflection",
+          "source_ids": [
+            "CELESTIAL_PC",
+            "CELESTIAL_STONE"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "慢慢弄明白盘面是怎么回事",
+              "signal": "puzzle_breaker"
+            },
+            {
+              "id": "B",
+              "label": "顺着故事没怎么停下来",
+              "signal": "story_keeper"
+            }
+          ],
+          "design_purpose": "从游戏本身的回合、环境与盘面回顾出发",
+          "interpretation_boundary": "选择只描述玩家在虚构仙侠世界里的玩法偏好，不推断现实品格、能力或应对方式。"
+        }
+      ]
+    }
+  ],
+  "version": "0.5.0+da921a34ad45"
+}

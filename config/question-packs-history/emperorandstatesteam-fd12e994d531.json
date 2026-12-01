@@ -1,0 +1,988 @@
+{
+  "id": "emperorandstatesteam",
+  "title": "皇帝与社稷",
+  "game_ids": [
+    "steam-2716930"
+  ],
+  "scope": "已经公开的 Steam Windows 抢先体验本体；朝堂奏议、宫城、名臣、州府和内府库",
+  "author_review": "edition_verified_official_mechanics_checked_and_copy_reviewed",
+  "player_trial": "not_performed",
+  "status": "released_exploratory",
+  "editorial_notes": [
+    "2024-07-26 Windows 抢先体验发行，2026-11-20 官方载明 v0.74，仍为抢先体验；不以商店路线图为现成功能。",
+    "支持者包独占内容不入题；不要求走到某个朝代、后期或结局。"
+  ],
+  "modes": [
+    {
+      "id": "default",
+      "label": "皇帝与社稷 · Steam Windows",
+      "initial_variants": {}
+    }
+  ],
+  "slots": [
+    {
+      "id": "EMSTATES01",
+      "number": 1,
+      "scene": "坐上朝堂",
+      "variants": [
+        {
+          "id": "EMSTATES01.V1",
+          "scene": "大臣开口",
+          "text": "朝臣拿出一份奏议，你先看什么？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "EMSTATE_COURT"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "把他说的缘由读完",
+              "signal": "story_keeper"
+            },
+            {
+              "id": "B",
+              "label": "先看右侧会变哪些数",
+              "signal": "systems_builder"
+            }
+          ],
+          "design_purpose": "读奏议时先从哪一类游戏信息取舍",
+          "interpretation_boundary": "仅描述玩家在本作里的游玩习惯，不评判治国能力，不把虚构数值当作现实判断。"
+        },
+        {
+          "id": "EMSTATES01.ALT1",
+          "scene": "选项摆开",
+          "text": "朝会好几种处理法，你怎么挑？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "EMSTATE_COURT"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "把几个选项的影响看一遍",
+              "signal": "puzzle_breaker"
+            },
+            {
+              "id": "B",
+              "label": "先找合这位皇帝作风的",
+              "signal": "role_player"
+            }
+          ],
+          "design_purpose": "读奏议时先从哪一类游戏信息取舍",
+          "interpretation_boundary": "仅描述玩家在本作里的游玩习惯，不评判治国能力，不把虚构数值当作现实判断。"
+        },
+        {
+          "id": "EMSTATES01.ALT2",
+          "scene": "下朝以后",
+          "text": "朝堂告一段落，还有一点时间。",
+          "question_type": "situational_action",
+          "source_ids": [
+            "EMSTATE_PC"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "去看看皇帝属性",
+              "signal": "management_status_review"
+            },
+            {
+              "id": "B",
+              "label": "接着翻下一道政令",
+              "signal": "quest_board"
+            }
+          ],
+          "design_purpose": "读奏议时先从哪一类游戏信息取舍",
+          "interpretation_boundary": "仅描述玩家在本作里的游玩习惯，不评判治国能力，不把虚构数值当作现实判断。"
+        }
+      ]
+    },
+    {
+      "id": "EMSTATES02",
+      "number": 2,
+      "scene": "名臣怎么选",
+      "variants": [
+        {
+          "id": "EMSTATES02.V1",
+          "scene": "新榜单",
+          "text": "秋试发榜，你最先翻什么？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "EMSTATE_PC"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "哪几个人的能力对得上空缺",
+              "signal": "systems_builder"
+            },
+            {
+              "id": "B",
+              "label": "榜上有没有熟悉的名臣",
+              "signal": "collector"
+            }
+          ],
+          "design_purpose": "在官员名单、个人档案和科举可见信息间取舍",
+          "interpretation_boundary": "仅描述玩家在本作里的游玩习惯，不评判治国能力，不把虚构数值当作现实判断。"
+        },
+        {
+          "id": "EMSTATES02.ALT1",
+          "scene": "两人都不错",
+          "text": "官员表上两人都合适，你怎么定？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "EMSTATE_LIST",
+            "EMSTATE_BIO"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "并排比一比两人的数值",
+              "signal": "management_status_review"
+            },
+            {
+              "id": "B",
+              "label": "点进详情读读人物经历",
+              "signal": "story_keeper"
+            }
+          ],
+          "design_purpose": "在官员名单、个人档案和科举可见信息间取舍",
+          "interpretation_boundary": "仅描述玩家在本作里的游玩习惯，不评判治国能力，不把虚构数值当作现实判断。"
+        },
+        {
+          "id": "EMSTATES02.ALT2",
+          "scene": "回流开关",
+          "text": "开新档看到落榜回流，你怎么设？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "EMSTATE_VERS"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "关着，顺着这次发榜玩",
+              "signal": "play_inventor"
+            },
+            {
+              "id": "B",
+              "label": "打开，想以后再遇见错过的人",
+              "signal": "collector"
+            }
+          ],
+          "design_purpose": "在官员名单、个人档案和科举可见信息间取舍",
+          "interpretation_boundary": "仅描述玩家在本作里的游玩习惯，不评判治国能力，不把虚构数值当作现实判断。"
+        }
+      ]
+    },
+    {
+      "id": "EMSTATES03",
+      "number": 3,
+      "scene": "皇帝的几项属性",
+      "variants": [
+        {
+          "id": "EMSTATES03.V1",
+          "scene": "理政还是才艺",
+          "text": "四项属性摊开，今天只想练一项。",
+          "question_type": "situational_action",
+          "source_ids": [
+            "EMSTATE_PC"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "练理政，把常用的养顺",
+              "signal": "growth_keeper"
+            },
+            {
+              "id": "B",
+              "label": "练才艺，看看这条路",
+              "signal": "play_inventor"
+            }
+          ],
+          "design_purpose": "在养成资源和眼前待办之间做短选择",
+          "interpretation_boundary": "仅描述玩家在本作里的游玩习惯，不评判治国能力，不把虚构数值当作现实判断。"
+        },
+        {
+          "id": "EMSTATES03.ALT1",
+          "scene": "理政门槛",
+          "text": "理政离成就还差一点，你会？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "EMSTATE_ACT",
+            "EMSTATE_PC"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "先接着处理当前奏章",
+              "signal": "quest_board"
+            },
+            {
+              "id": "B",
+              "label": "花这一段时间把理政补上",
+              "signal": "rank_worker"
+            }
+          ],
+          "design_purpose": "在养成资源和眼前待办之间做短选择",
+          "interpretation_boundary": "仅描述玩家在本作里的游玩习惯，不评判治国能力，不把虚构数值当作现实判断。"
+        },
+        {
+          "id": "EMSTATES03.ALT2",
+          "scene": "勇健和仁德",
+          "text": "这次宫里有空，你想养哪项？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "EMSTATE_PC"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "把没怎么练的勇健补一补",
+              "signal": "growth_keeper"
+            },
+            {
+              "id": "B",
+              "label": "继续走这个档的仁德路线",
+              "signal": "role_player"
+            }
+          ],
+          "design_purpose": "在养成资源和眼前待办之间做短选择",
+          "interpretation_boundary": "仅描述玩家在本作里的游玩习惯，不评判治国能力，不把虚构数值当作现实判断。"
+        }
+      ]
+    },
+    {
+      "id": "EMSTATES04",
+      "number": 4,
+      "scene": "宫中怎么走",
+      "variants": [
+        {
+          "id": "EMSTATES04.V1",
+          "scene": "建筑翻页",
+          "text": "营造图一打开，你先翻哪边？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "EMSTATE_BUILD"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "先看费用和建造天数",
+              "signal": "systems_builder"
+            },
+            {
+              "id": "B",
+              "label": "看各殿的画和布局",
+              "signal": "style_director"
+            }
+          ],
+          "design_purpose": "宫城的空间与建造给不同玩家的短行动",
+          "interpretation_boundary": "仅描述玩家在本作里的游玩习惯，不评判治国能力，不把虚构数值当作现实判断。"
+        },
+        {
+          "id": "EMSTATES04.ALT1",
+          "scene": "御花园换季",
+          "text": "御花园换季了，正好路过。",
+          "question_type": "situational_action",
+          "source_ids": [
+            "EMSTATE_VERS",
+            "EMSTATE_PC"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "留一会儿看这季园景",
+              "signal": "cozy_resident"
+            },
+            {
+              "id": "B",
+              "label": "今天还有一条奏议，先走",
+              "signal": "quest_board"
+            }
+          ],
+          "design_purpose": "宫城的空间与建造给不同玩家的短行动",
+          "interpretation_boundary": "仅描述玩家在本作里的游玩习惯，不评判治国能力，不把虚构数值当作现实判断。"
+        },
+        {
+          "id": "EMSTATES04.ALT2",
+          "scene": "延英殿计划",
+          "text": "你看到了延英殿，眼下有别的工程。",
+          "question_type": "situational_action",
+          "source_ids": [
+            "EMSTATE_ACT",
+            "EMSTATE_BUILD"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "先把手里的工程收尾",
+              "signal": "quest_board"
+            },
+            {
+              "id": "B",
+              "label": "把延英殿排进计划",
+              "signal": "systems_builder"
+            }
+          ],
+          "design_purpose": "宫城的空间与建造给不同玩家的短行动",
+          "interpretation_boundary": "仅描述玩家在本作里的游玩习惯，不评判治国能力，不把虚构数值当作现实判断。"
+        }
+      ]
+    },
+    {
+      "id": "EMSTATES05",
+      "number": 5,
+      "scene": "疆域阅读",
+      "variants": [
+        {
+          "id": "EMSTATES05.V1",
+          "scene": "初开州图",
+          "text": "头回展开各色州地图，你先看哪？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "EMSTATE_MAP"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "顺着色块认地名",
+              "signal": "wanderer"
+            },
+            {
+              "id": "B",
+              "label": "点开当前州的数据",
+              "signal": "management_status_review"
+            }
+          ],
+          "design_purpose": "从州域、边界及详尽数值中选自己最想先弄清的",
+          "interpretation_boundary": "仅描述玩家在本作里的游玩习惯，不评判治国能力，不把虚构数值当作现实判断。"
+        },
+        {
+          "id": "EMSTATES05.ALT1",
+          "scene": "省府定名册",
+          "text": "省府的州名单和地图颜色都在眼前。",
+          "question_type": "situational_action",
+          "source_ids": [
+            "EMSTATE_PREF",
+            "EMSTATE_PC"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "逐个看一遍这些州的资料",
+              "signal": "systems_builder"
+            },
+            {
+              "id": "B",
+              "label": "按地图把相邻几州连起来",
+              "signal": "wanderer"
+            }
+          ],
+          "design_purpose": "从州域、边界及详尽数值中选自己最想先弄清的",
+          "interpretation_boundary": "仅描述玩家在本作里的游玩习惯，不评判治国能力，不把虚构数值当作现实判断。"
+        },
+        {
+          "id": "EMSTATES05.ALT2",
+          "scene": "州旁又一州",
+          "text": "看完一州详情，旁边还有没点过的州。",
+          "question_type": "situational_action",
+          "source_ids": [
+            "EMSTATE_MAP"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "理清手里这州的数值",
+              "signal": "puzzle_breaker"
+            },
+            {
+              "id": "B",
+              "label": "点开邻州认个地方",
+              "signal": "wanderer"
+            }
+          ],
+          "design_purpose": "从州域、边界及详尽数值中选自己最想先弄清的",
+          "interpretation_boundary": "仅描述玩家在本作里的游玩习惯，不评判治国能力，不把虚构数值当作现实判断。"
+        }
+      ]
+    },
+    {
+      "id": "EMSTATES06",
+      "number": 6,
+      "scene": "厅局项目",
+      "variants": [
+        {
+          "id": "EMSTATES06.V1",
+          "scene": "求贤诏",
+          "text": "今儿能发求贤诏，你还有政令没批。",
+          "question_type": "situational_action",
+          "source_ids": [
+            "EMSTATE_ACT",
+            "EMSTATE_PC"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "把当前政令批完再说",
+              "signal": "quest_board"
+            },
+            {
+              "id": "B",
+              "label": "先发诏，想见见新人",
+              "signal": "collector"
+            }
+          ],
+          "design_purpose": "三种本作可见的命令或机构",
+          "interpretation_boundary": "仅描述玩家在本作里的游玩习惯，不评判治国能力，不把虚构数值当作现实判断。"
+        },
+        {
+          "id": "EMSTATES06.ALT1",
+          "scene": "粮储总数",
+          "text": "看到粮储够用，你在界面接着看什么？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "EMSTATE_ACT",
+            "EMSTATE_MAP",
+            "EMSTATE_STOCK"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "想看看库里还存了哪些东西",
+              "signal": "collector"
+            },
+            {
+              "id": "B",
+              "label": "看看地方州的数值",
+              "signal": "management_status_review"
+            }
+          ],
+          "design_purpose": "三种本作可见的命令或机构",
+          "interpretation_boundary": "仅描述玩家在本作里的游玩习惯，不评判治国能力，不把虚构数值当作现实判断。"
+        },
+        {
+          "id": "EMSTATES06.ALT2",
+          "scene": "翰林院新建",
+          "text": "能建翰林院了，宫里还有别处想修。",
+          "question_type": "situational_action",
+          "source_ids": [
+            "EMSTATE_VERS",
+            "EMSTATE_BUILD"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "先把眼前那组宫殿修完整",
+              "signal": "style_director"
+            },
+            {
+              "id": "B",
+              "label": "先做能推进学术的翰林院",
+              "signal": "systems_builder"
+            }
+          ],
+          "design_purpose": "三种本作可见的命令或机构",
+          "interpretation_boundary": "仅描述玩家在本作里的游玩习惯，不评判治国能力，不把虚构数值当作现实判断。"
+        }
+      ]
+    },
+    {
+      "id": "EMSTATES07",
+      "number": 7,
+      "scene": "官员是人还是数字",
+      "variants": [
+        {
+          "id": "EMSTATES07.V1",
+          "scene": "房杜在名单上",
+          "text": "房玄龄和杜如晦都已在朝，你会？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "EMSTATE_ACT",
+            "EMSTATE_BIO"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "读读两人的详情",
+              "signal": "story_keeper"
+            },
+            {
+              "id": "B",
+              "label": "看看他们在朝中各管什么",
+              "signal": "systems_builder"
+            }
+          ],
+          "design_purpose": "在官员个性、合适的位置和故事之间分配注意",
+          "interpretation_boundary": "仅描述玩家在本作里的游玩习惯，不评判治国能力，不把虚构数值当作现实判断。"
+        },
+        {
+          "id": "EMSTATES07.ALT1",
+          "scene": "人选有履历",
+          "text": "提拔前翻开一份人物资料，你先读？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "EMSTATE_BIO"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "看属性适不适合这差事",
+              "signal": "puzzle_breaker"
+            },
+            {
+              "id": "B",
+              "label": "读他经历过的事",
+              "signal": "story_keeper"
+            }
+          ],
+          "design_purpose": "在官员个性、合适的位置和故事之间分配注意",
+          "interpretation_boundary": "仅描述玩家在本作里的游玩习惯，不评判治国能力，不把虚构数值当作现实判断。"
+        },
+        {
+          "id": "EMSTATES07.ALT2",
+          "scene": "初识立绘",
+          "text": "朝堂来了个你不认识的官员。",
+          "question_type": "situational_action",
+          "source_ids": [
+            "EMSTATE_COURT"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "先看他的名字和样子",
+              "signal": "role_player"
+            },
+            {
+              "id": "B",
+              "label": "先看他提出了什么",
+              "signal": "quest_board"
+            }
+          ],
+          "design_purpose": "在官员个性、合适的位置和故事之间分配注意",
+          "interpretation_boundary": "仅描述玩家在本作里的游玩习惯，不评判治国能力，不把虚构数值当作现实判断。"
+        }
+      ]
+    },
+    {
+      "id": "EMSTATES08",
+      "number": 8,
+      "scene": "内府与行程",
+      "variants": [
+        {
+          "id": "EMSTATES08.V1",
+          "scene": "内府一格",
+          "text": "内府库格子不少，你想先点哪类？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "EMSTATE_STOCK",
+            "EMSTATE_BUILD"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "点建造常用的木料",
+              "signal": "systems_builder"
+            },
+            {
+              "id": "B",
+              "label": "点一个没认出来的宝物",
+              "signal": "collector"
+            }
+          ],
+          "design_purpose": "确定游戏内物品与这回合时间如何花",
+          "interpretation_boundary": "仅描述玩家在本作里的游玩习惯，不评判治国能力，不把虚构数值当作现实判断。"
+        },
+        {
+          "id": "EMSTATES08.ALT1",
+          "scene": "看图还是盖",
+          "text": "营造页开着，这项工程也能晚些再做。",
+          "question_type": "situational_action",
+          "source_ids": [
+            "EMSTATE_BUILD"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "选中想盖的那一处",
+              "signal": "systems_builder"
+            },
+            {
+              "id": "B",
+              "label": "再看看园林预览再关",
+              "signal": "style_director"
+            }
+          ],
+          "design_purpose": "确定游戏内物品与这回合时间如何花",
+          "interpretation_boundary": "仅描述玩家在本作里的游玩习惯，不评判治国能力，不把虚构数值当作现实判断。"
+        },
+        {
+          "id": "EMSTATES08.ALT2",
+          "scene": "奏事还是进宫",
+          "text": "这段时间还能办事，你想去哪？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "EMSTATE_PC"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "进宫练一项皇帝属性",
+              "signal": "growth_keeper"
+            },
+            {
+              "id": "B",
+              "label": "回朝堂读奏议",
+              "signal": "quest_board"
+            }
+          ],
+          "design_purpose": "确定游戏内物品与这回合时间如何花",
+          "interpretation_boundary": "仅描述玩家在本作里的游玩习惯，不评判治国能力，不把虚构数值当作现实判断。"
+        }
+      ]
+    },
+    {
+      "id": "EMSTATES09",
+      "number": 9,
+      "scene": "回想一段朝堂",
+      "variants": [
+        {
+          "id": "EMSTATES09.V1",
+          "scene": "记下是非",
+          "text": "回想一场难选的朝会，你记得哪样？",
+          "question_type": "experience_reflection",
+          "source_ids": [
+            "EMSTATE_COURT"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "大臣们递上来的理由",
+              "signal": "story_keeper"
+            },
+            {
+              "id": "B",
+              "label": "选完时属性的变动",
+              "signal": "feedback_engine"
+            }
+          ],
+          "design_purpose": "记住角色或当时最费心的事",
+          "interpretation_boundary": "仅描述玩家在本作里的游玩习惯，不评判治国能力，不把虚构数值当作现实判断。"
+        },
+        {
+          "id": "EMSTATES09.ALT1",
+          "scene": "记朝臣",
+          "text": "隔一阵想起那列朝臣，你还记得？",
+          "question_type": "experience_reflection",
+          "source_ids": [
+            "EMSTATE_COURT"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "自己当时在忙哪道政令",
+              "signal": "quest_board"
+            },
+            {
+              "id": "B",
+              "label": "哪位官员有鲜明的样子",
+              "signal": "role_player"
+            }
+          ],
+          "design_purpose": "记住角色或当时最费心的事",
+          "interpretation_boundary": "仅描述玩家在本作里的游玩习惯，不评判治国能力，不把虚构数值当作现实判断。"
+        },
+        {
+          "id": "EMSTATES09.ALT2",
+          "scene": "记一任皇帝",
+          "text": "回想你玩过的一任皇帝，有意思的是？",
+          "question_type": "experience_reflection",
+          "source_ids": [
+            "EMSTATE_PC"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "一点点养出的属性",
+              "signal": "growth_keeper"
+            },
+            {
+              "id": "B",
+              "label": "你替他做的那些决定",
+              "signal": "role_player"
+            }
+          ],
+          "design_purpose": "记住角色或当时最费心的事",
+          "interpretation_boundary": "仅描述玩家在本作里的游玩习惯，不评判治国能力，不把虚构数值当作现实判断。"
+        }
+      ]
+    },
+    {
+      "id": "EMSTATES10",
+      "number": 10,
+      "scene": "回想宫城",
+      "variants": [
+        {
+          "id": "EMSTATES10.V1",
+          "scene": "御园那一季",
+          "text": "想起换季后进过的御花园，你记得？",
+          "question_type": "experience_reflection",
+          "source_ids": [
+            "EMSTATE_VERS",
+            "EMSTATE_BUILD"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "当时还在想下一处修什么",
+              "signal": "systems_builder"
+            },
+            {
+              "id": "B",
+              "label": "那一季的园子长什么样",
+              "signal": "cozy_resident"
+            }
+          ],
+          "design_purpose": "记真正看过的景色、建筑或养成",
+          "interpretation_boundary": "仅描述玩家在本作里的游玩习惯，不评判治国能力，不把虚构数值当作现实判断。"
+        },
+        {
+          "id": "EMSTATES10.ALT1",
+          "scene": "营造页一眼",
+          "text": "回想宫殿营造图，你还记得？",
+          "question_type": "experience_reflection",
+          "source_ids": [
+            "EMSTATE_BUILD"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "几处建筑各自的样子",
+              "signal": "style_director"
+            },
+            {
+              "id": "B",
+              "label": "自己先做了哪项工程",
+              "signal": "quest_board"
+            }
+          ],
+          "design_purpose": "记真正看过的景色、建筑或养成",
+          "interpretation_boundary": "仅描述玩家在本作里的游玩习惯，不评判治国能力，不把虚构数值当作现实判断。"
+        },
+        {
+          "id": "EMSTATES10.ALT2",
+          "scene": "看过族谱",
+          "text": "想起你翻开的那页族谱，什么有意思？",
+          "question_type": "experience_reflection",
+          "source_ids": [
+            "EMSTATE_VERS",
+            "EMSTATE_PC"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "盘算培养过的人怎么接班",
+              "signal": "systems_builder"
+            },
+            {
+              "id": "B",
+              "label": "人物一代代接上的关系",
+              "signal": "story_keeper"
+            }
+          ],
+          "design_purpose": "记真正看过的景色、建筑或养成",
+          "interpretation_boundary": "仅描述玩家在本作里的游玩习惯，不评判治国能力，不把虚构数值当作现实判断。"
+        }
+      ]
+    },
+    {
+      "id": "EMSTATES11",
+      "number": 11,
+      "scene": "回想中意的名臣",
+      "variants": [
+        {
+          "id": "EMSTATES11.V1",
+          "scene": "榜上名字",
+          "text": "想起一次秋试发榜，你还记得哪样？",
+          "question_type": "experience_reflection",
+          "source_ids": [
+            "EMSTATE_PC"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "榜上出现的熟悉姓名",
+              "signal": "collector"
+            },
+            {
+              "id": "B",
+              "label": "哪人刚好能填我的空缺",
+              "signal": "systems_builder"
+            }
+          ],
+          "design_purpose": "找出让人记住某个游戏角色的理由",
+          "interpretation_boundary": "仅描述玩家在本作里的游玩习惯，不评判治国能力，不把虚构数值当作现实判断。"
+        },
+        {
+          "id": "EMSTATES11.ALT1",
+          "scene": "记下房杜",
+          "text": "你的档里房杜同朝过，你印象更深？",
+          "question_type": "experience_reflection",
+          "source_ids": [
+            "EMSTATE_ACT",
+            "EMSTATE_LIST"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "他们各自安排得顺不顺",
+              "signal": "systems_builder"
+            },
+            {
+              "id": "B",
+              "label": "两个熟名字终于都上了榜",
+              "signal": "collector"
+            }
+          ],
+          "design_purpose": "找出让人记住某个游戏角色的理由",
+          "interpretation_boundary": "仅描述玩家在本作里的游玩习惯，不评判治国能力，不把虚构数值当作现实判断。"
+        },
+        {
+          "id": "EMSTATES11.ALT2",
+          "scene": "读到经历",
+          "text": "回想你认真看过的一份官员详情。",
+          "question_type": "experience_reflection",
+          "source_ids": [
+            "EMSTATE_BIO"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "他身上的一段故事",
+              "signal": "story_keeper"
+            },
+            {
+              "id": "B",
+              "label": "那页有意思的特质",
+              "signal": "build_alchemist"
+            }
+          ],
+          "design_purpose": "找出让人记住某个游戏角色的理由",
+          "interpretation_boundary": "仅描述玩家在本作里的游玩习惯，不评判治国能力，不把虚构数值当作现实判断。"
+        }
+      ]
+    },
+    {
+      "id": "EMSTATES12",
+      "number": 12,
+      "scene": "回想一张铺开的表",
+      "variants": [
+        {
+          "id": "EMSTATES12.V1",
+          "scene": "州图回看",
+          "text": "想起当时展开的地图，你记得哪样？",
+          "question_type": "experience_reflection",
+          "source_ids": [
+            "EMSTATE_MAP",
+            "EMSTATE_PREF"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "几次改划区前后的差别",
+              "signal": "systems_builder"
+            },
+            {
+              "id": "B",
+              "label": "某几个州总能从颜色认出来",
+              "signal": "style_director"
+            }
+          ],
+          "design_purpose": "挑一个在游戏中留下感觉的可视化版面",
+          "interpretation_boundary": "仅描述玩家在本作里的游玩习惯，不评判治国能力，不把虚构数值当作现实判断。"
+        },
+        {
+          "id": "EMSTATES12.ALT1",
+          "scene": "仓里收藏",
+          "text": "回想你翻内府库时，有意思的是？",
+          "question_type": "experience_reflection",
+          "source_ids": [
+            "EMSTATE_STOCK"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "见过一件造型挺特别的宝物",
+              "signal": "collector"
+            },
+            {
+              "id": "B",
+              "label": "想要的料子都在手边",
+              "signal": "systems_builder"
+            }
+          ],
+          "design_purpose": "挑一个在游戏中留下感觉的可视化版面",
+          "interpretation_boundary": "仅描述玩家在本作里的游玩习惯，不评判治国能力，不把虚构数值当作现实判断。"
+        },
+        {
+          "id": "EMSTATES12.ALT2",
+          "scene": "四项属性回看",
+          "text": "想起皇帝的四项属性，最有成就感的是？",
+          "question_type": "experience_reflection",
+          "source_ids": [
+            "EMSTATE_PC"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "每项都试过后选出自己顺手的",
+              "signal": "play_inventor"
+            },
+            {
+              "id": "B",
+              "label": "有一项终于养起来了",
+              "signal": "growth_keeper"
+            }
+          ],
+          "design_purpose": "挑一个在游戏中留下感觉的可视化版面",
+          "interpretation_boundary": "仅描述玩家在本作里的游玩习惯，不评判治国能力，不把虚构数值当作现实判断。"
+        }
+      ]
+    }
+  ],
+  "version": "0.5.0+fd12e994d531"
+}

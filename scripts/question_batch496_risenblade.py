@@ -1,0 +1,206 @@
+"""崛起之刃 Steam 4347620 Windows 专属题。"""
+
+from question_authoring import SIGNALS, pack, source
+
+
+def _source(key, name, url, note):
+    return {
+        **source("RISENBLADE496_" + key, name, url, 'official_product', note,
+                 "Satk 开发、Karus 与 Phoenix Game 发行的《崛起之刃》（Risen Blade），Steam 4347620，2026 年 7 月正式发行的 1.0 Windows 单人本体。情境只涉及本体像素关卡、天赋和职业卡、设置及游戏内反馈。角色、效果与数值随本轮所选构筑变化。"),
+        'checked_at': '2026-12-01',
+    }
+
+
+SOURCES = [
+    _source("store", "Satk Steam 简中正式本体",
+            "https://store.steampowered.com/app/4347620/Risen_Blade/?l=schinese",
+            "正式 PC 游戏；职业、职业升级、多样天赋、组合、速度与防御等游戏内构筑。"),
+    _source("access", "Satk Steam 无障碍和控制说明",
+            "https://store.steampowered.com/app/4347620/Risen_Blade/",
+            "键盘可独立使用、可用 Xbox 控制器；镜头舒适性、音量和菜单旁白。"),
+    _source("release", "Satk 1.0 正式发售公告",
+            "https://steamcommunity.com/games/4347620/announcements/detail/713407148452742898",
+            "官方 1.0 Full Release Out Now，同一个 Steam App，不包含试玩。"),
+    _source("pine", "Satk 实机：幽绿场地",
+            "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4347620/08bbd9ba10c6fd28353b4368ec869de99e7fdee0/ss_08bbd9ba10c6fd28353b4368ec869de99e7fdee0.1920x1080.jpg?t=1784689243",
+            "树影、圆形地面标记、发光物、左上连击数字和人物旁状态条。"),
+    _source("two", "Satk 实机：双眼巨影",
+            "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4347620/92f6d7ec10abc3adec9ee579d3621f57d638c7bd/ss_92f6d7ec10abc3adec9ee579d3621f57d638c7bd.1920x1080.jpg?t=1784689243",
+            "暖色关卡和巨大像素剪影，地面圆圈，顶部连击与底部首领条；官方实机视频显示 The Two。"),
+    _source("busy", "Satk 实机：蘑菇和连击",
+            "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4347620/60465258c485ef947eea56ed04cff0cbc17b8d90/ss_60465258c485ef947eea56ed04cff0cbc17b8d90.1920x1080.jpg?t=1784689243",
+            "紫色光、粉色小蘑菇、画面中跳出的数字、左上连击和天赋图标。"),
+    _source("class", "Satk 实机：简中职业三选一",
+            "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4347620/ac649df52f3e92c5aa853478f400802ad6faf12c/ss_ac649df52f3e92c5aa853478f400802ad6faf12c.1920x1080.jpg?t=1784689243",
+            "职业卡明确显示风暴守卫、剑圣、刃舞者，带各自配色与星标。"),
+    _source("perk", "Satk 实机：简中天赋三选一",
+            "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4347620/f9fd7d15c2edf68cc0138f6bbb257b1e162ae59d/ss_f9fd7d15c2edf68cc0138f6bbb257b1e162ae59d.1920x1080.jpg?t=1784689243",
+            "天赋一次只选一项，示例为连锁雷、刃核、刃落，显示说明、等级和新标。"),
+    _source("snow", "Satk 实机：灰白场地",
+            "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4347620/b8eea0c735a62146d168d153a063b1c4e7bdf7ef/ss_b8eea0c735a62146d168d153a063b1c4e7bdf7ef.1920x1080.jpg?t=1784689243",
+            "灰白地面、红枝、圆石与小段色光，有角色、连击、生命和天赋显示。"),
+    _source("angel", "Satk 实机：The Angel",
+            "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4347620/cfb200c843f7067af70de6ed92dd0247513d92cd/ss_cfb200c843f7067af70de6ed92dd0247513d92cd.1920x1080.jpg?t=1784689243",
+            "偏红场地、左上连击和图标、地面圆石、底部 The Angel 名称和首领条。"),
+    _source("trailer", "Satk 官方实机录像",
+            "https://video.akamai.steamstatic.com/store_trailers/4347620/1875349261/a2f34726b97ffc54b14290dd533d6d5c1e8bd628/1768834485/hls_264_master.m3u8?t=1782203210",
+            "可见不同着色场景、角色移动、The Tree/The Spider/The Two 名字和首领条，以及不同星标职业与天赋选择。"),
+]
+
+
+def _slot(number, purpose, rows):
+    variants = []
+    for index, (scene, text, refs, choices) in enumerate(rows):
+        turn = (number + index - 1) % len(choices)
+        options = choices[turn:] + choices[:turn]
+        variants.append({
+            'key': ('V1', 'ALT1', 'ALT2')[index], 'scene': scene, 'text': text,
+            'question_type': 'situational_action' if number <= 8 else 'experience_reflection',
+            'source_ids': ["RISENBLADE496_" + key for key in refs.split()], 'modes': [],
+            'options': [{'id': chr(65 + pos), 'label': name, 'signal': SIGNALS[signal]}
+                        for pos, (name, signal) in enumerate(options)],
+            'design_purpose': purpose,
+            'interpretation_boundary': "情境只涉及本体像素关卡、天赋和职业卡、设置及游戏内反馈。角色、效果与数值随本轮所选构筑变化。",
+        })
+    return {'number': number, 'scene': rows[0][0], 'variants': variants}
+
+
+PACKS = [pack(
+    "risenblade496", "崛起之刃", ["steam-4347620"],
+    "Satk 开发、Karus 与 Phoenix Game 发行的《崛起之刃》（Risen Blade），Steam 4347620，2026 年 7 月正式发行的 1.0 Windows 单人本体。",
+    [
+        _slot(1, "给一轮游戏准备自己更顺手的输入方式", [
+            ("pc-input",
+             "开一轮前桌上有键盘和手柄，你拿哪个？", "store access",
+             [("键盘，我熟悉这种按法", "t"), ("手柄，想试连续移动的手感", "p")]),
+            ("camera-settings",
+             "连击一起来画面有点晃，你会先去调镜头吗？", "access busy",
+             [("调一下舒适选项，再来试一轮", "h"), ("先保持原样，想看看自己会不会适应", "t")]),
+            ("volume-settings",
+             "像素场里声音一多，你会调音量还是先打完这轮？", "access store",
+             [("先调低一点，保留听得清的声音", "h"), ("按原音量玩完，想一直保持这局节奏", "q")]),
+        ]),
+        _slot(2, "职业选择按这次想体验什么来做", [
+            ("class-first-three",
+             "三张职业卡都能选，你先试风暴守卫还是刃舞者？", "class",
+             [("风暴守卫，换到我还没怎么用的职业", "i"), ("刃舞者，继续练自己常用的角色", "t")]),
+            ("class-art-or-stars",
+             "职业卡的角色和星标都不同，你先看哪一块？", "class trailer",
+             [("先看小人和配色，挑顺眼的", "a"), ("先按星标识别卡，再看职业名", "y")]),
+            ("class-repeat",
+             "上一轮选了剑圣，这轮又刷到了，你还选它吗？", "class store",
+             [("再选，想把同一个职业玩得更熟", "t"), ("换张新卡，这回看看另一种构筑", "i")]),
+        ]),
+        _slot(3, "读清楚本轮只能带一个的天赋", [
+            ("chain-or-core",
+             "只能挑一个天赋，你升连锁雷还是加个刃核？", "perk",
+             [("把已经在用的连锁雷接着升", "b"), ("选新出现的刃核，看看会怎样", "i")]),
+            ("blade-fall-text",
+             "刃落那张卡标了「新」，你先读说明还是直接试？", "perk",
+             [("先读，弄懂这个天赋有什么效果", "y"), ("直接选一次，看实机比读文字更快", "f")]),
+            ("defensive-speed-next",
+             "想改掉上一轮玩不顺的地方，你先试加速还是加防御？", "store",
+             [("先试偏速度，想看看移动是否更顺", "i"), ("偏防御，想多给自己一些余地", "b")]),
+        ]),
+        _slot(4, "进入像素场地时先定自己的观察目标", [
+            ("dark-ring",
+             "进幽绿场地看到圆形石环，你先认场地还是继续推进？", "pine trailer",
+             [("先到石环附近认认这片地", "w"), ("继续按目前的节奏玩，不专门去看", "q")]),
+            ("pale-red-trees",
+             "转到灰白地面，你会先找红枝当参照，还是跟着角色条？", "snow",
+             [("先认红枝和石环的位置", "w"), ("把眼睛留在人脚下的状态条", "y")]),
+            ("mushroom-round",
+             "小蘑菇铺进屏幕了，你想追连击数字还是先看场地？", "busy",
+             [("继续看连击这一段能走多远", "k"), ("先留意哪里还有能走的空地", "p")]),
+        ]),
+        _slot(5, "根据首领名字和构筑状态看哪一层反馈", [
+            ("tree-silhouette",
+             "The Tree 刚显出剪影时，你会先留意哪里？", "trailer",
+             [("看它出现时的样子和场景", "a"), ("看底边提示，认清是哪一个首领", "y")]),
+            ("angel-bars",
+             "进了 The Angel 的红场，你先扫底边还是左上？", "angel",
+             [("先扫底边的首领进度条", "q"), ("看左上自己这轮积了什么", "b")]),
+            ("the-two-zone",
+             "双眼巨影出现，地面亮起圆圈，你会继续按原节奏吗？", "two trailer",
+             [("先留意圆圈展开的样子，再接着玩", "y"), ("继续操作，靠实机反馈调整", "t")]),
+        ]),
+        _slot(6, "选短时间里最想做的一件游戏内事", [
+            ("combo-vs-new-perk",
+             "左上连击数正涨，你更想维持它，还是看看新天赋反馈？", "busy perk",
+             [("维持这段连击，看能到多少", "k"), ("看看刚加的天赋有没有出现", "f")]),
+            ("selected-perks-hud",
+             "天赋多了几枚图标，你会先认图标还是继续试手感？", "busy angel",
+             [("趁现在扫一眼，记住已选的组合", "b"), ("继续玩，等实际出现效果再认", "t")]),
+            ("two-counters",
+             "连击数字和角色脚边状态同时变，你先看哪个？", "pine busy",
+             [("看左上，想知道这段连击出了多少", "k"), ("看脚边，想确认自己的状态", "h")]),
+        ]),
+        _slot(7, "决定重来一轮时具体想保留什么", [
+            ("retry-same",
+             "没玩顺的一轮结束了，你会保留职业再练，还是换职业？", "release store class",
+             [("选同一职业，看看这次是否更稳", "t"), ("换职业，换一套起手体验", "i")]),
+            ("next-round-perks",
+             "开下一轮时遇到熟悉天赋，你会按旧组合选吗？", "store perk",
+             [("会，想试把之前的组合做得更完整", "b"), ("先试没用过的一个效果", "w")]),
+            ("new-look-menu",
+             "换了新控制方式，你会先试一局还是把菜单再找熟？", "access release",
+             [("先进场试，看看角色动起来怎样", "p"), ("在菜单先认一遍常用按钮", "y")]),
+        ]),
+        _slot(8, "遇到不同场合时按想要的体验调整", [
+            ("first-class-or-narration",
+             "能读到职业名时，你会开菜单旁白还是自己看卡？", "access class",
+             [("用旁白听一遍，选时更省力", "h"), ("自己看卡片，顺便看每位的配色", "a")]),
+            ("known-spider",
+             "看到 The Spider 的名字后，你会先看进度条还是周围画面？", "trailer",
+             [("先看这里的首领条，心里有个进度", "q"), ("先把画面周围的场地认清楚", "w")]),
+            ("red-impact",
+             "进偏红的场地后，你先把目光放在自己还是动画上？", "angel",
+             [("跟着自己的像素角色，保持操作感", "t"), ("看看周围灯光和特效这次怎么变", "a")]),
+        ]),
+        _slot(9, "回想最有辨识度的三个场地瞬间", [
+            ("forest-memory",
+             "想起幽绿场地，你先记得树影还是左上连击？", "pine",
+             [("树影、地上小亮点和中央石环", "a"), ("第一次看见连击数持续往上走", "k")]),
+            ("snow-memory",
+             "灰白场地最让你记住的是颜色还是新职业的手感？", "snow store",
+             [("灰白地上那几棵红枝", "a"), ("新职业到了另一片场地还是能认出来", "t")]),
+            ("giant-memory",
+             "回想抬头那道双眼巨影，你更记得它还是地上的变化？", "two",
+             [("巨影一出来就占了半张画面", "a"), ("圆圈亮起后这一轮节奏不一样", "f")]),
+        ]),
+        _slot(10, "回想构筑或试用时真正留下的印象", [
+            ("perk-chain-memory",
+             "回想选连锁雷的那轮，你主要记得哪一点？", "perk trailer",
+             [("闪电接过去的画面一下就能认出来", "f"), ("那个效果后来确实接上了我的组合", "b")]),
+            ("class-card-memory",
+             "职业三选一时，你最记得的是配色还是选完的差别？", "class store",
+             [("风暴守卫和刃舞者的星标与配色", "a"), ("之后自己玩起来和上一局的差异", "t")]),
+            ("new-tag-memory",
+             "天赋图上出现「新」标时，什么最吸引你？", "perk",
+             [("想试一个描述以前没见过的效果", "w"), ("想验证能不能和现有能力配起来", "b")]),
+        ]),
+        _slot(11, "回顾提示最有用的方向", [
+            ("big-combo-memory",
+             "想起蘑菇特别多的那轮，印象是画面还是连击记录？", "busy",
+             [("特效和小人挤在一起的画面", "a"), ("那轮连击达到自己记得的高度", "k")]),
+            ("tree-health-memory",
+             "想起 The Tree 那场，你在意的是走了多远还是场景？", "trailer",
+             [("首领条一点一点过去的过程", "q"), ("黑色树影站在森林里的感觉", "a")]),
+            ("healing-icon-memory",
+             "回想左上一排天赋图标，你最喜欢看到什么变化？", "busy angel store",
+             [("图标慢慢多了起来", "g"), ("渐渐能一眼认出自己的这套组合", "b")]),
+        ]),
+        _slot(12, "回想重试最想回到哪种体验", [
+            ("final-angel-memory",
+             "想起 The Angel，先想到红色场地还是那根首领条？", "angel",
+             [("整片场地忽然变成暗红", "a"), ("底边进度和连击一起动", "f")]),
+            ("move-control-memory",
+             "换过键鼠或手柄以后，你最愿留住哪种感觉？", "access store",
+             [("一转方向就能跟上自己的想法", "t"), ("不用惦记按键，玩起来更放松", "h")]),
+            ("restart-memory",
+             "哪一点最让你想再开一轮《崛起之刃》？", "store release",
+             [("还没试过另一组职业和天赋", "i"), ("同一套还能越来越顺手", "t")]),
+        ]),
+    ],
+    SOURCES,
+)]

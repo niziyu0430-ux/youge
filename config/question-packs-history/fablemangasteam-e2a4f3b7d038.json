@@ -1,0 +1,1002 @@
+{
+  "id": "fablemangasteam",
+  "title": "杀手寓言 Manga Build Roguelike",
+  "game_ids": [
+    "steam-3187880"
+  ],
+  "scope": "MONO ENTERTAINMENT 和讲谈社正式发行的 Steam App 3187880 Windows 简体中文版单机本体。按漫画格、普通难度、已经解锁的解谜或角色内容作答。",
+  "author_review": "edition_verified_official_mechanics_checked_and_copy_reviewed",
+  "player_trial": "not_performed",
+  "status": "released_exploratory",
+  "editorial_notes": [
+    "Steam 发行时间显示 2025 年 11 月 5 日，讲谈社日本日历显示 11 月 6 日；为同一次发行及相同 App，与试玩 3969600 分开。",
+    "人物用正式简中称呼。普通难度、明与每局核心分镜有成套替换；专家、洋子、铃木和解谜只在已经体验后提及。"
+  ],
+  "modes": [
+    {
+      "id": "default",
+      "label": "杀手寓言 Manga Build Roguelike · Steam Windows",
+      "initial_variants": {}
+    }
+  ],
+  "slots": [
+    {
+      "id": "FMANGAS01",
+      "number": 1,
+      "scene": "先放哪一格",
+      "variants": [
+        {
+          "id": "FMANGAS01.V1",
+          "scene": "纸是空的",
+          "text": "商店街第一张页还是空白，你拿到长条和小方格。先放哪个？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "FMANGA_STREET",
+            "FMANGA_PANEL"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "先给长条找个放得下的位置",
+              "signal": "puzzle_breaker"
+            },
+            {
+              "id": "B",
+              "label": "先摆想先看到的那一格",
+              "signal": "build_alchemist"
+            }
+          ],
+          "design_purpose": "在有限页面中优先处理形状或想先看到的效果",
+          "interpretation_boundary": "只看玩家如何做版面取舍、选择游玩节奏并理解画面或对白。无现实行为指引，个别小游戏只问画面与评分。"
+        },
+        {
+          "id": "FMANGAS01.ALT1",
+          "scene": "拐角不好塞",
+          "text": "手里有个拐角格，你怎么开始拼这一页？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "FMANGA_STREET",
+            "FMANGA_PANEL"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "先排好两个想连起来看的格",
+              "signal": "build_alchemist"
+            },
+            {
+              "id": "B",
+              "label": "先放拐角格，剩下用小格补",
+              "signal": "puzzle_breaker"
+            }
+          ],
+          "design_purpose": "在有限页面中优先处理形状或想先看到的效果",
+          "interpretation_boundary": "只看玩家如何做版面取舍、选择游玩节奏并理解画面或对白。无现实行为指引，个别小游戏只问画面与评分。"
+        },
+        {
+          "id": "FMANGAS01.ALT2",
+          "scene": "抽到两个闪步",
+          "text": "林地这一页抽到两个“闪步”。你想怎么留位置？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "FMANGA_FOREST",
+            "FMANGA_PANEL"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "先安排一个，看看剩下的形状能不能接上",
+              "signal": "puzzle_breaker"
+            },
+            {
+              "id": "B",
+              "label": "两个都摆进去，试试连续触发",
+              "signal": "build_alchemist"
+            }
+          ],
+          "design_purpose": "在有限页面中优先处理形状或想先看到的效果",
+          "interpretation_boundary": "只看玩家如何做版面取舍、选择游玩节奏并理解画面或对白。无现实行为指引，个别小游戏只问画面与评分。"
+        }
+      ]
+    },
+    {
+      "id": "FMANGAS02",
+      "number": 2,
+      "scene": "漫画读序",
+      "variants": [
+        {
+          "id": "FMANGAS02.V1",
+          "scene": "已经拼出一页",
+          "text": "漫画格摆好了，你还没点“行动开始”。这时做什么？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "FMANGA_STREET",
+            "FMANGA_PANEL"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "点开始，看看刚拼出来是什么样",
+              "signal": "feedback_engine"
+            },
+            {
+              "id": "B",
+              "label": "从右上往左下扫一遍，再开始",
+              "signal": "navigation_information_review"
+            }
+          ],
+          "design_purpose": "核对开始前的版面顺序或立即看结果",
+          "interpretation_boundary": "只看玩家如何做版面取舍、选择游玩节奏并理解画面或对白。无现实行为指引，个别小游戏只问画面与评分。"
+        },
+        {
+          "id": "FMANGAS02.ALT1",
+          "scene": "两格效果换顺序",
+          "text": "两个格子都放得下，换位置就会换触发顺序。你怎么试？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "FMANGA_PANEL",
+            "FMANGA_STREET"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "先按漫画读序推一遍",
+              "signal": "puzzle_breaker"
+            },
+            {
+              "id": "B",
+              "label": "把两格对调，看看这一页跑起来怎样",
+              "signal": "practice_seeker"
+            }
+          ],
+          "design_purpose": "核对开始前的版面顺序或立即看结果",
+          "interpretation_boundary": "只看玩家如何做版面取舍、选择游玩节奏并理解画面或对白。无现实行为指引，个别小游戏只问画面与评分。"
+        },
+        {
+          "id": "FMANGAS02.ALT2",
+          "scene": "翻到下一张",
+          "text": "下一张页又抽到熟悉的两格。你还用刚才的搭配吗？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "FMANGA_PANEL",
+            "FMANGA_STREET"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "有空间就换个顺序看效果",
+              "signal": "play_inventor"
+            },
+            {
+              "id": "B",
+              "label": "先沿用刚跑顺的读序",
+              "signal": "feedback_engine"
+            }
+          ],
+          "design_purpose": "核对开始前的版面顺序或立即看结果",
+          "interpretation_boundary": "只看玩家如何做版面取舍、选择游玩节奏并理解画面或对白。无现实行为指引，个别小游戏只问画面与评分。"
+        }
+      ]
+    },
+    {
+      "id": "FMANGAS03",
+      "number": 3,
+      "scene": "纸上有破洞",
+      "variants": [
+        {
+          "id": "FMANGAS03.V1",
+          "scene": "孔在中间",
+          "text": "新一页中间破了，手里的大格放不下。你先试什么？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "FMANGA_FOREST",
+            "FMANGA_PLAY"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "换小形状，绕过缺口拼一页",
+              "signal": "puzzle_breaker"
+            },
+            {
+              "id": "B",
+              "label": "手里有修复机会，就先把破页补好",
+              "signal": "systems_builder"
+            }
+          ],
+          "design_purpose": "页面空间不完整时决定绕开、修补或重排",
+          "interpretation_boundary": "只看玩家如何做版面取舍、选择游玩节奏并理解画面或对白。无现实行为指引，个别小游戏只问画面与评分。"
+        },
+        {
+          "id": "FMANGAS03.ALT1",
+          "scene": "洞靠近起手区",
+          "text": "右上附近有破洞，后面还留着成片空位。你先怎么排？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "FMANGA_FOREST",
+            "FMANGA_PANEL"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "先把最想留的格子放好，再补前面的页",
+              "signal": "build_alchemist"
+            },
+            {
+              "id": "B",
+              "label": "从第一块完整的地方顺着排",
+              "signal": "puzzle_breaker"
+            }
+          ],
+          "design_purpose": "页面空间不完整时决定绕开、修补或重排",
+          "interpretation_boundary": "只看玩家如何做版面取舍、选择游玩节奏并理解画面或对白。无现实行为指引，个别小游戏只问画面与评分。"
+        },
+        {
+          "id": "FMANGAS03.ALT2",
+          "scene": "剩一个空位",
+          "text": "破页旁只剩一个空位，手上的小格勉强能挤进去。你会放吗？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "FMANGA_FOREST",
+            "FMANGA_STREET"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "就放进去，让这页按现有方案跑",
+              "signal": "feedback_engine"
+            },
+            {
+              "id": "B",
+              "label": "把现有的格重排一次，试着腾出更整的地方",
+              "signal": "puzzle_breaker"
+            }
+          ],
+          "design_purpose": "页面空间不完整时决定绕开、修补或重排",
+          "interpretation_boundary": "只看玩家如何做版面取舍、选择游玩节奏并理解画面或对白。无现实行为指引，个别小游戏只问画面与评分。"
+        }
+      ]
+    },
+    {
+      "id": "FMANGAS04",
+      "number": 4,
+      "scene": "手里这些格",
+      "variants": [
+        {
+          "id": "FMANGAS04.V1",
+          "scene": "手上多是长条",
+          "text": "抽上来的几格大多是长条，你会怎么处理？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "FMANGA_STREET"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "能重新抽取时，换一手试试",
+              "signal": "play_inventor"
+            },
+            {
+              "id": "B",
+              "label": "先用手里现有的格拼到能跑",
+              "signal": "puzzle_breaker"
+            }
+          ],
+          "design_purpose": "决定整手重拼或调整卡组",
+          "interpretation_boundary": "只看玩家如何做版面取舍、选择游玩节奏并理解画面或对白。无现实行为指引，个别小游戏只问画面与评分。"
+        },
+        {
+          "id": "FMANGAS04.ALT1",
+          "scene": "商店里改卡组",
+          "text": "路上进店，虚拟预算只够改一次。你怎么挑？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "FMANGA_PLAY",
+            "FMANGA_PANEL"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "删掉这趟老是摆不进去的那格",
+              "signal": "systems_builder"
+            },
+            {
+              "id": "B",
+              "label": "买个没用过的新形状，试试搭配",
+              "signal": "build_alchemist"
+            }
+          ],
+          "design_purpose": "决定整手重拼或调整卡组",
+          "interpretation_boundary": "只看玩家如何做版面取舍、选择游玩节奏并理解画面或对白。无现实行为指引，个别小游戏只问画面与评分。"
+        },
+        {
+          "id": "FMANGAS04.ALT2",
+          "scene": "场上方案摆不顺",
+          "text": "点开始前发现前后两个格排反了。你怎么改？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "FMANGA_STREET",
+            "FMANGA_PANEL"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "重新组合，把整张页顺一下",
+              "signal": "build_alchemist"
+            },
+            {
+              "id": "B",
+              "label": "移开其中一格，其他照旧",
+              "signal": "feedback_engine"
+            }
+          ],
+          "design_purpose": "决定整手重拼或调整卡组",
+          "interpretation_boundary": "只看玩家如何做版面取舍、选择游玩节奏并理解画面或对白。无现实行为指引，个别小游戏只问画面与评分。"
+        }
+      ]
+    },
+    {
+      "id": "FMANGAS05",
+      "number": 5,
+      "scene": "还剩多少页",
+      "variants": [
+        {
+          "id": "FMANGAS05.V1",
+          "scene": "五页目标",
+          "text": "商店街左上写着五页目标，已经用掉三页。你现在怎么摆？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "FMANGA_STREET",
+            "FMANGA_PANEL"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "复用已经跑顺的拼法，尽快收尾",
+              "signal": "quest_board"
+            },
+            {
+              "id": "B",
+              "label": "多花一点时间，重排这轮不顺的格",
+              "signal": "puzzle_breaker"
+            }
+          ],
+          "design_purpose": "在页数目标和练习之间安排一局",
+          "interpretation_boundary": "只看玩家如何做版面取舍、选择游玩节奏并理解画面或对白。无现实行为指引，个别小游戏只问画面与评分。"
+        },
+        {
+          "id": "FMANGAS05.ALT1",
+          "scene": "普通纪录",
+          "text": "明的普通难度通关了，选择页记下了页数。你下一局怎么开？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "FMANGA_SELECT",
+            "FMANGA_PC"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "如果洋子能选了，换她玩一遍",
+              "signal": "role_player"
+            },
+            {
+              "id": "B",
+              "label": "还是用明，试着少花几页",
+              "signal": "rank_worker"
+            }
+          ],
+          "design_purpose": "在页数目标和练习之间安排一局",
+          "interpretation_boundary": "只看玩家如何做版面取舍、选择游玩节奏并理解画面或对白。无现实行为指引，个别小游戏只问画面与评分。"
+        },
+        {
+          "id": "FMANGAS05.ALT2",
+          "scene": "一页给定格",
+          "text": "解谜模式只给一页和固定几格，初排没成功。你怎么重来？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "FMANGA_PUZZLE",
+            "FMANGA_PANEL"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "留住这次放得顺的部分，只换一两格",
+              "signal": "practice_seeker"
+            },
+            {
+              "id": "B",
+              "label": "清掉重排，从先读哪一格开始想",
+              "signal": "puzzle_breaker"
+            }
+          ],
+          "design_purpose": "在页数目标和练习之间安排一局",
+          "interpretation_boundary": "只看玩家如何做版面取舍、选择游玩节奏并理解画面或对白。无现实行为指引，个别小游戏只问画面与评分。"
+        }
+      ]
+    },
+    {
+      "id": "FMANGAS06",
+      "number": 6,
+      "scene": "接下来的玩法",
+      "variants": [
+        {
+          "id": "FMANGAS06.V1",
+          "scene": "明的菜单",
+          "text": "第一次进入角色页，只能选明。按开始前，你先看什么？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "FMANGA_SELECT"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "看看普通难度在哪，准备进场试一页",
+              "signal": "quest_board"
+            },
+            {
+              "id": "B",
+              "label": "读完他那几行人物介绍",
+              "signal": "story_keeper"
+            }
+          ],
+          "design_purpose": "按想练的东西或想看的内容选择本体路线",
+          "interpretation_boundary": "只看玩家如何做版面取舍、选择游玩节奏并理解画面或对白。无现实行为指引，个别小游戏只问画面与评分。"
+        },
+        {
+          "id": "FMANGAS06.ALT1",
+          "scene": "两个角色都能用",
+          "text": "洋子已经解锁，下一趟你选谁？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "FMANGA_SELECT",
+            "FMANGA_PC"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "选洋子，看看这次会拿到哪些漫画格",
+              "signal": "build_alchemist"
+            },
+            {
+              "id": "B",
+              "label": "留在明身上，继续熟悉自己的排法",
+              "signal": "practice_seeker"
+            }
+          ],
+          "design_purpose": "按想练的东西或想看的内容选择本体路线",
+          "interpretation_boundary": "只看玩家如何做版面取舍、选择游玩节奏并理解画面或对白。无现实行为指引，个别小游戏只问画面与评分。"
+        },
+        {
+          "id": "FMANGAS06.ALT2",
+          "scene": "有解谜可进",
+          "text": "空下来只想玩一小会儿，你进哪个模式？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "FMANGA_PC",
+            "FMANGA_PUZZLE",
+            "FMANGA_PLAY"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "开普通，看这次能走到哪儿",
+              "signal": "wanderer"
+            },
+            {
+              "id": "B",
+              "label": "进解谜，专心解一页",
+              "signal": "puzzle_breaker"
+            }
+          ],
+          "design_purpose": "按想练的东西或想看的内容选择本体路线",
+          "interpretation_boundary": "只看玩家如何做版面取舍、选择游玩节奏并理解画面或对白。无现实行为指引，个别小游戏只问画面与评分。"
+        }
+      ]
+    },
+    {
+      "id": "FMANGAS07",
+      "number": 7,
+      "scene": "短环节与声音画面",
+      "variants": [
+        {
+          "id": "FMANGAS07.V1",
+          "scene": "小游戏说明一页",
+          "text": "碰到短小游戏，说明页列出几个颜色的分档。你先做什么？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "FMANGA_SCORE"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "读清高一档差几题，再开始",
+              "signal": "rank_worker"
+            },
+            {
+              "id": "B",
+              "label": "看一眼规则就开始，边玩边记",
+              "signal": "pace_flexible"
+            }
+          ],
+          "design_purpose": "选择即时观察、短难题或继续普通流程",
+          "interpretation_boundary": "只看玩家如何做版面取舍、选择游玩节奏并理解画面或对白。无现实行为指引，个别小游戏只问画面与评分。"
+        },
+        {
+          "id": "FMANGAS07.ALT1",
+          "scene": "已经达到一档",
+          "text": "小游戏已经拿到一个满意的档，你还想做什么？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "FMANGA_PUZZLE",
+            "FMANGA_SCORE"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "留意这次分档，下次来试着再高一点",
+              "signal": "rank_worker"
+            },
+            {
+              "id": "B",
+              "label": "进下一段，看看会不会拿到新格",
+              "signal": "quest_board"
+            }
+          ],
+          "design_purpose": "选择即时观察、短难题或继续普通流程",
+          "interpretation_boundary": "只看玩家如何做版面取舍、选择游玩节奏并理解画面或对白。无现实行为指引，个别小游戏只问画面与评分。"
+        },
+        {
+          "id": "FMANGAS07.ALT2",
+          "scene": "一页动起来",
+          "text": "按下开始，黑白格变成商店街的像素动画。你目光先放哪儿？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "FMANGA_STREET",
+            "FMANGA_PANEL"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "顺着格子的触发来核对读序",
+              "signal": "feedback_engine"
+            },
+            {
+              "id": "B",
+              "label": "就看明和街景一起动起来",
+              "signal": "style_director"
+            }
+          ],
+          "design_purpose": "选择即时观察、短难题或继续普通流程",
+          "interpretation_boundary": "只看玩家如何做版面取舍、选择游玩节奏并理解画面或对白。无现实行为指引，个别小游戏只问画面与评分。"
+        }
+      ]
+    },
+    {
+      "id": "FMANGAS08",
+      "number": 8,
+      "scene": "牌组成形后",
+      "variants": [
+        {
+          "id": "FMANGAS08.V1",
+          "scene": "拿到新漫画格",
+          "text": "普通进度拿到一块新格，下页可以试。你怎么安排？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "FMANGA_PC",
+            "FMANGA_PANEL"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "先把已经好用的几个格摆全",
+              "signal": "feedback_engine"
+            },
+            {
+              "id": "B",
+              "label": "给新格留块空地，看看摆进页里是什么样",
+              "signal": "build_alchemist"
+            }
+          ],
+          "design_purpose": "普通流程中对新格子和页面资源做取舍",
+          "interpretation_boundary": "只看玩家如何做版面取舍、选择游玩节奏并理解画面或对白。无现实行为指引，个别小游戏只问画面与评分。"
+        },
+        {
+          "id": "FMANGAS08.ALT1",
+          "scene": "胶带与补牌",
+          "text": "店里有修破页的胶带和可以加进组的格，这次只拿一样。你选什么？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "FMANGA_PLAY"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "先拿胶带，留个办法收拾破页",
+              "signal": "systems_builder"
+            },
+            {
+              "id": "B",
+              "label": "挑个新格，未来多一个拼法",
+              "signal": "build_alchemist"
+            }
+          ],
+          "design_purpose": "普通流程中对新格子和页面资源做取舍",
+          "interpretation_boundary": "只看玩家如何做版面取舍、选择游玩节奏并理解画面或对白。无现实行为指引，个别小游戏只问画面与评分。"
+        },
+        {
+          "id": "FMANGAS08.ALT2",
+          "scene": "遇见分路",
+          "text": "普通流程走到分路，你怎么决定接下来的方向？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "FMANGA_PLAY"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "去还没见过的内容那边看看",
+              "signal": "wanderer"
+            },
+            {
+              "id": "B",
+              "label": "看看哪条能把已有的格改强",
+              "signal": "growth_keeper"
+            }
+          ],
+          "design_purpose": "普通流程中对新格子和页面资源做取舍",
+          "interpretation_boundary": "只看玩家如何做版面取舍、选择游玩节奏并理解画面或对白。无现实行为指引，个别小游戏只问画面与评分。"
+        }
+      ]
+    },
+    {
+      "id": "FMANGAS09",
+      "number": 9,
+      "scene": "页面活过来",
+      "variants": [
+        {
+          "id": "FMANGAS09.V1",
+          "scene": "黑白与霓虹",
+          "text": "回想商店街那一段，你更记得哪个画面？",
+          "question_type": "experience_reflection",
+          "source_ids": [
+            "FMANGA_STREET"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "黑白分镜在格子里慢慢拼成一页",
+              "signal": "creative_edit_trial"
+            },
+            {
+              "id": "B",
+              "label": "像素招牌和满街的颜色",
+              "signal": "style_director"
+            }
+          ],
+          "design_purpose": "回顾漫画与像素之间的画面反馈",
+          "interpretation_boundary": "只看玩家如何做版面取舍、选择游玩节奏并理解画面或对白。无现实行为指引，个别小游戏只问画面与评分。"
+        },
+        {
+          "id": "FMANGAS09.ALT1",
+          "scene": "林地的黑洞",
+          "text": "回想林地那张破页，什么比较难忘？",
+          "question_type": "experience_reflection",
+          "source_ids": [
+            "FMANGA_FOREST"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "纸面像是真的撕破了一样",
+              "signal": "style_director"
+            },
+            {
+              "id": "B",
+              "label": "黑洞一出来，原先的排法只好改",
+              "signal": "puzzle_breaker"
+            }
+          ],
+          "design_purpose": "回顾漫画与像素之间的画面反馈",
+          "interpretation_boundary": "只看玩家如何做版面取舍、选择游玩节奏并理解画面或对白。无现实行为指引，个别小游戏只问画面与评分。"
+        },
+        {
+          "id": "FMANGAS09.ALT2",
+          "scene": "第一次看读序",
+          "text": "第一次看到格子按漫画读序动起来，哪里有意思？",
+          "question_type": "experience_reflection",
+          "source_ids": [
+            "FMANGA_PC",
+            "FMANGA_PANEL"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "每格能不能按预想的前后次序触发",
+              "signal": "feedback_engine"
+            },
+            {
+              "id": "B",
+              "label": "像自己排了一页会动的漫画",
+              "signal": "creative_edit_trial"
+            }
+          ],
+          "design_purpose": "回顾漫画与像素之间的画面反馈",
+          "interpretation_boundary": "只看玩家如何做版面取舍、选择游玩节奏并理解画面或对白。无现实行为指引，个别小游戏只问画面与评分。"
+        }
+      ]
+    },
+    {
+      "id": "FMANGAS10",
+      "number": 10,
+      "scene": "选人时记住了什么",
+      "variants": [
+        {
+          "id": "FMANGAS10.V1",
+          "scene": "明的选人页",
+          "text": "明的角色选择页，你现在还记得什么？",
+          "question_type": "experience_reflection",
+          "source_ids": [
+            "FMANGA_SELECT"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "普通难度下面那行最佳页数纪录",
+              "signal": "rank_worker"
+            },
+            {
+              "id": "B",
+              "label": "明的黑白立绘，像直接从原作里出来",
+              "signal": "style_director"
+            }
+          ],
+          "design_purpose": "回顾人物原作识别与拼页差异",
+          "interpretation_boundary": "只看玩家如何做版面取舍、选择游玩节奏并理解画面或对白。无现实行为指引，个别小游戏只问画面与评分。"
+        },
+        {
+          "id": "FMANGAS10.ALT1",
+          "scene": "改玩另一个人",
+          "text": "用过洋子或铃木以后，哪一点最能区分他们？",
+          "question_type": "experience_reflection",
+          "source_ids": [
+            "FMANGA_SELECT",
+            "FMANGA_PANEL",
+            "FMANGA_PC"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "想起人物性格和外形",
+              "signal": "role_player"
+            },
+            {
+              "id": "B",
+              "label": "想起手里哪些格摆起来和平时不同",
+              "signal": "build_alchemist"
+            }
+          ],
+          "design_purpose": "回顾人物原作识别与拼页差异",
+          "interpretation_boundary": "只看玩家如何做版面取舍、选择游玩节奏并理解画面或对白。无现实行为指引，个别小游戏只问画面与评分。"
+        },
+        {
+          "id": "FMANGAS10.ALT2",
+          "scene": "只用明也记得",
+          "text": "就算只玩过明，现在想起他，你先想起什么？",
+          "question_type": "experience_reflection",
+          "source_ids": [
+            "FMANGA_SELECT",
+            "FMANGA_STREET"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "他跑进商店街时的像素造型",
+              "signal": "style_director"
+            },
+            {
+              "id": "B",
+              "label": "菜单文字里写的那条一年期限",
+              "signal": "story_keeper"
+            }
+          ],
+          "design_purpose": "回顾人物原作识别与拼页差异",
+          "interpretation_boundary": "只看玩家如何做版面取舍、选择游玩节奏并理解画面或对白。无现实行为指引，个别小游戏只问画面与评分。"
+        }
+      ]
+    },
+    {
+      "id": "FMANGAS11",
+      "number": 11,
+      "scene": "再来一局的理由",
+      "variants": [
+        {
+          "id": "FMANGAS11.V1",
+          "scene": "已经通关的页数",
+          "text": "普通通关之后，最可能让你再开一局的是什么？",
+          "question_type": "experience_reflection",
+          "source_ids": [
+            "FMANGA_SELECT",
+            "FMANGA_PLAY"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "我想看看能不能把用页纪录改小",
+              "signal": "rank_worker"
+            },
+            {
+              "id": "B",
+              "label": "我想换一批格，拼点没玩过的东西",
+              "signal": "build_alchemist"
+            }
+          ],
+          "design_purpose": "回顾页数、目标突破或可用格变化",
+          "interpretation_boundary": "只看玩家如何做版面取舍、选择游玩节奏并理解画面或对白。无现实行为指引，个别小游戏只问画面与评分。"
+        },
+        {
+          "id": "FMANGAS11.ALT1",
+          "scene": "一页终于拼好",
+          "text": "解谜卡过一阵，后来总算把这一页排好。你最满意哪里？",
+          "question_type": "experience_reflection",
+          "source_ids": [
+            "FMANGA_PUZZLE",
+            "FMANGA_PANEL"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "不看提示也能一次把整页跑完",
+              "signal": "practice_seeker"
+            },
+            {
+              "id": "B",
+              "label": "揪出到底是哪两个格顺序弄反了",
+              "signal": "puzzle_breaker"
+            }
+          ],
+          "design_purpose": "回顾页数、目标突破或可用格变化",
+          "interpretation_boundary": "只看玩家如何做版面取舍、选择游玩节奏并理解画面或对白。无现实行为指引，个别小游戏只问画面与评分。"
+        },
+        {
+          "id": "FMANGAS11.ALT2",
+          "scene": "破页还能走下去",
+          "text": "那一回有好几格坏了，你还是把页跑完了。最想记住什么？",
+          "question_type": "experience_reflection",
+          "source_ids": [
+            "FMANGA_FOREST",
+            "FMANGA_PANEL"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "用小格绕过缺口的办法",
+              "signal": "puzzle_breaker"
+            },
+            {
+              "id": "B",
+              "label": "可以继续下一张页，进度没断",
+              "signal": "quest_board"
+            }
+          ],
+          "design_purpose": "回顾页数、目标突破或可用格变化",
+          "interpretation_boundary": "只看玩家如何做版面取舍、选择游玩节奏并理解画面或对白。无现实行为指引，个别小游戏只问画面与评分。"
+        }
+      ]
+    },
+    {
+      "id": "FMANGAS12",
+      "number": 12,
+      "scene": "普通局之外的印象",
+      "variants": [
+        {
+          "id": "FMANGAS12.V1",
+          "scene": "两个人坐在柜台",
+          "text": "回想洋子和河合在柜台那段，你先想起什么？",
+          "question_type": "experience_reflection",
+          "source_ids": [
+            "FMANGA_CHAT"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "暖色柜台和两个人的像素表情",
+              "signal": "style_director"
+            },
+            {
+              "id": "B",
+              "label": "河合说话的样子和洋子的反应",
+              "signal": "story_keeper"
+            }
+          ],
+          "design_purpose": "回顾虚构人物对白、插图和短挑战节奏",
+          "interpretation_boundary": "只看玩家如何做版面取舍、选择游玩节奏并理解画面或对白。无现实行为指引，个别小游戏只问画面与评分。"
+        },
+        {
+          "id": "FMANGAS12.ALT1",
+          "scene": "小游戏那张说明",
+          "text": "回想小游戏说明页，哪一处容易留下印象？",
+          "question_type": "experience_reflection",
+          "source_ids": [
+            "FMANGA_SCORE"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "从低到高盖在左边的分档印章",
+              "signal": "rank_worker"
+            },
+            {
+              "id": "B",
+              "label": "中间放出来的那一格黑白原作",
+              "signal": "collector"
+            }
+          ],
+          "design_purpose": "回顾虚构人物对白、插图和短挑战节奏",
+          "interpretation_boundary": "只看玩家如何做版面取舍、选择游玩节奏并理解画面或对白。无现实行为指引，个别小游戏只问画面与评分。"
+        },
+        {
+          "id": "FMANGAS12.ALT2",
+          "scene": "一页之外还有什么",
+          "text": "回想一段普通流程，哪一点让你想接着玩？",
+          "question_type": "experience_reflection",
+          "source_ids": [
+            "FMANGA_PC",
+            "FMANGA_PANEL",
+            "FMANGA_PLAY"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "以为塞不下的格，后来总能想出别的摆法",
+              "signal": "puzzle_breaker"
+            },
+            {
+              "id": "B",
+              "label": "前面还有没见过的插曲和小游戏",
+              "signal": "story_keeper"
+            }
+          ],
+          "design_purpose": "回顾虚构人物对白、插图和短挑战节奏",
+          "interpretation_boundary": "只看玩家如何做版面取舍、选择游玩节奏并理解画面或对白。无现实行为指引，个别小游戏只问画面与评分。"
+        }
+      ]
+    }
+  ],
+  "version": "0.5.0+e2a4f3b7d038"
+}

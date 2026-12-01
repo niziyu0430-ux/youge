@@ -1,0 +1,1003 @@
+{
+  "id": "wearefootball2024pc",
+  "title": "WE ARE FOOTBALL 2024（足球经营）",
+  "game_ids": [
+    "steam-1951410"
+  ],
+  "scope": "Windows Steam 2024 本体，从已有俱乐部、自建、国家队起档到 3D 赛场、训练和历史。",
+  "author_review": "edition_verified_official_mechanics_checked_and_copy_reviewed",
+  "player_trial": "not_performed",
+  "status": "released_exploratory",
+  "editorial_notes": [
+    "Steam 官方使用英文 WE ARE FOOTBALL 2024，支持简中界面，已有 51 条中文评测快照；官网 2024 Win PC 独立续作。",
+    "第三次正式更新中的试训、热图和个人奖杯房只在注明场景使用。初作和 2027、外部名单不混用。",
+    "每次 12 个专属位置各有两个实写替代，4 道通用，最多 2 道补问。"
+  ],
+  "modes": [
+    {
+      "id": "default",
+      "label": "WE ARE FOOTBALL 2024 · Steam PC 本体",
+      "initial_variants": {}
+    }
+  ],
+  "slots": [
+    {
+      "id": "WAF24PC01",
+      "number": 1,
+      "scene": "第一次开档要接哪份工作",
+      "variants": [
+        {
+          "id": "WAF24PC01.V1",
+          "scene": "从零建队和接手现队",
+          "text": "开新档，你想自建俱乐部，还是挑一支已有球队接过来？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "WAF24_STORE",
+            "WAF24_PRESS",
+            "WAF24_MODES"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "自建，从队徽到第一批球员都想自己定",
+              "signal": "creative_edit_trial"
+            },
+            {
+              "id": "B",
+              "label": "接已有球队，想先认识这批原来的球员",
+              "signal": "role_player"
+            }
+          ],
+          "design_purpose": "按 2024 实际俱乐部和国家队起点选择。",
+          "interpretation_boundary": "以本人玩过的 Windows Steam《WE ARE FOOTBALL 2024》本体档为准。"
+        },
+        {
+          "id": "WAF24PC01.ALT1",
+          "scene": "国家队短赛和俱乐部职业",
+          "text": "想带国家队打一届就收尾，还是开真实职业档，从俱乐部邀约里选？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "WAF24_MODES",
+            "WAF24_STORE"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "开职业档，想看看自己会在几支队之间走到哪",
+              "signal": "growth_keeper"
+            },
+            {
+              "id": "B",
+              "label": "打一届，想先把有起点和终点的赛程走完",
+              "signal": "feedback_engine"
+            }
+          ],
+          "design_purpose": "按 2024 实际俱乐部和国家队起点选择。",
+          "interpretation_boundary": "以本人玩过的 Windows Steam《WE ARE FOOTBALL 2024》本体档为准。"
+        },
+        {
+          "id": "WAF24PC01.ALT2",
+          "scene": "带男足还是看女足数据库",
+          "text": "自由选择俱乐部的开档，你带记得的男足球队，还是从女足名单里选一支？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "WAF24_STORE",
+            "WAF24_PRESS",
+            "WAF24_MODES"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "带熟队，想接着玩自己早就关注的人",
+              "signal": "role_player"
+            },
+            {
+              "id": "B",
+              "label": "看女足名单，想认识以前没跟过的阵容",
+              "signal": "play_inventor"
+            }
+          ],
+          "design_purpose": "按 2024 实际俱乐部和国家队起点选择。",
+          "interpretation_boundary": "以本人玩过的 Windows Steam《WE ARE FOOTBALL 2024》本体档为准。"
+        }
+      ]
+    },
+    {
+      "id": "WAF24PC02",
+      "number": 2,
+      "scene": "这一周先管哪项训练",
+      "variants": [
+        {
+          "id": "WAF24PC02.V1",
+          "scene": "双赛周一套或分组",
+          "text": "这周有两场。你给需要恢复的球员单分一组，还是先把全体周计划改成恢复？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "WAF24_TRAIN",
+            "WAF24_WEEK"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "全队都改，这周想把安排做简单些",
+              "signal": "pace_flexible"
+            },
+            {
+              "id": "B",
+              "label": "单分一组，想给没上场的人留原来的训练",
+              "signal": "build_alchemist"
+            }
+          ],
+          "design_purpose": "用周计划、训练分组和历史计划做实际取舍。",
+          "interpretation_boundary": "以本人玩过的 Windows Steam《WE ARE FOOTBALL 2024》本体档为准。"
+        },
+        {
+          "id": "WAF24PC02.ALT1",
+          "scene": "沿用上季或重排",
+          "text": "新赛季能带来上一季的训练安排。你先沿用，还是按这次赛程从头排？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "WAF24_TRAIN",
+            "WAF24_START"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "沿用，想保留已经试过能接上的安排",
+              "signal": "management_status_review"
+            },
+            {
+              "id": "B",
+              "label": "重排，想让每周计划贴合这一季的赛程",
+              "signal": "systems_builder"
+            }
+          ],
+          "design_purpose": "用周计划、训练分组和历史计划做实际取舍。",
+          "interpretation_boundary": "以本人玩过的 Windows Steam《WE ARE FOOTBALL 2024》本体档为准。"
+        },
+        {
+          "id": "WAF24PC02.ALT2",
+          "scene": "助教分组提议或自己拖名单",
+          "text": "训练组还没排。你先看助教的分组建议，还是直接把这周要练的人拖出来？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "WAF24_TRAIN"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "自己先排，想把备战和培养的名单分开",
+              "signal": "build_alchemist"
+            },
+            {
+              "id": "B",
+              "label": "先看建议，看看他是不是留意到我忘记的人",
+              "signal": "navigation_information_review"
+            }
+          ],
+          "design_purpose": "用周计划、训练分组和历史计划做实际取舍。",
+          "interpretation_boundary": "以本人玩过的 Windows Steam《WE ARE FOOTBALL 2024》本体档为准。"
+        }
+      ]
+    },
+    {
+      "id": "WAF24PC03",
+      "number": 3,
+      "scene": "名单里的新人先怎么跟",
+      "variants": [
+        {
+          "id": "WAF24PC03.V1",
+          "scene": "加观察或给试训",
+          "text": "发现一个还没决定要不要签的人。你先加观察名单，还是请来试训看看？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "WAF24_UP3"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "先观察，想过几周再看资料有什么变化",
+              "signal": "management_status_review"
+            },
+            {
+              "id": "B",
+              "label": "先试训，想看看和本队球员放在一起怎么样",
+              "signal": "play_inventor"
+            }
+          ],
+          "design_purpose": "第三次更新已上线的观察、试训及青训。",
+          "interpretation_boundary": "以本人玩过的 Windows Steam《WE ARE FOOTBALL 2024》本体档为准。"
+        },
+        {
+          "id": "WAF24PC03.ALT1",
+          "scene": "青年练新位置或原来位置",
+          "text": "青训里一人已在原位置练了一阵。你让他试新位置，还是接着练眼下的位置？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "WAF24_UP3",
+            "WAF24_TRAIN"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "接着练，想看他把已经喜欢的角色练深",
+              "signal": "growth_keeper"
+            },
+            {
+              "id": "B",
+              "label": "试新位置，想知道他是不是还有另一种用法",
+              "signal": "play_inventor"
+            }
+          ],
+          "design_purpose": "第三次更新已上线的观察、试训及青训。",
+          "interpretation_boundary": "以本人玩过的 Windows Steam《WE ARE FOOTBALL 2024》本体档为准。"
+        },
+        {
+          "id": "WAF24PC03.ALT2",
+          "scene": "筛选日和已有青训队",
+          "text": "青训筛选日到了。你先翻本次来的人，还是回青训页看已有球员本周的进度？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "WAF24_STORE",
+            "WAF24_TRAIN"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "翻筛选日，想先看看能不能发现陌生面孔",
+              "signal": "play_inventor"
+            },
+            {
+              "id": "B",
+              "label": "回青训页，跟了一季的人我想接着看",
+              "signal": "growth_keeper"
+            }
+          ],
+          "design_purpose": "第三次更新已上线的观察、试训及青训。",
+          "interpretation_boundary": "以本人玩过的 Windows Steam《WE ARE FOOTBALL 2024》本体档为准。"
+        }
+      ]
+    },
+    {
+      "id": "WAF24PC04",
+      "number": 4,
+      "scene": "比赛日先看什么",
+      "variants": [
+        {
+          "id": "WAF24PC04.V1",
+          "scene": "只看本队或打开会议",
+          "text": "赛季最后一轮，别的场次也会影响名次。你只看本队，还是开会议模式跟几场？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "WAF24_MATCH",
+            "WAF24_PRESS"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "开会议，想看几个比分怎么把积分表改了",
+              "signal": "management_status_review"
+            },
+            {
+              "id": "B",
+              "label": "只看本队，我想把自己这场从头跟到尾",
+              "signal": "role_player"
+            }
+          ],
+          "design_purpose": "独有的 3D 会议、动作框和可调镜头。",
+          "interpretation_boundary": "以本人玩过的 Windows Steam《WE ARE FOOTBALL 2024》本体档为准。"
+        },
+        {
+          "id": "WAF24PC04.ALT1",
+          "scene": "3D 留动作框或看顺畅画面",
+          "text": "3D 回合里会弹动作提示框。你留着看当时有什么选项，还是关掉把画面接顺？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "WAF24_MATCH"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "留动作框，想看清游戏是在什么时候问我",
+              "signal": "navigation_information_review"
+            },
+            {
+              "id": "B",
+              "label": "关掉，喜欢把一段比赛连着看完",
+              "signal": "style_director"
+            }
+          ],
+          "design_purpose": "独有的 3D 会议、动作框和可调镜头。",
+          "interpretation_boundary": "以本人玩过的 Windows Steam《WE ARE FOOTBALL 2024》本体档为准。"
+        },
+        {
+          "id": "WAF24PC04.ALT2",
+          "scene": "同片段换视角或留原镜头",
+          "text": "3D 片段正在播。你换个视角看看无球的人，还是守着现在的镜头把这次进攻看完？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "WAF24_MATCH",
+            "WAF24_PRESS"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "留原镜头，先把这一段完整看明白",
+              "signal": "feedback_engine"
+            },
+            {
+              "id": "B",
+              "label": "换视角，想看镜头之外还有谁在动",
+              "signal": "play_inventor"
+            }
+          ],
+          "design_purpose": "独有的 3D 会议、动作框和可调镜头。",
+          "interpretation_boundary": "以本人玩过的 Windows Steam《WE ARE FOOTBALL 2024》本体档为准。"
+        }
+      ]
+    },
+    {
+      "id": "WAF24PC05",
+      "number": 5,
+      "scene": "半场前后先看谁说的话",
+      "variants": [
+        {
+          "id": "WAF24PC05.V1",
+          "scene": "听完半场讲话或先回阵容",
+          "text": "半场外请的激励员已经开讲。你听完，还是先结束讲话去看下半场名单？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "WAF24_HALF",
+            "WAF24_WEEK"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "听完，想看看这次他说的是哪一段",
+              "signal": "role_player"
+            },
+            {
+              "id": "B",
+              "label": "回名单，想趁这个空当把阵容接好",
+              "signal": "management_status_review"
+            }
+          ],
+          "design_purpose": "用真实的中场演出、球员名单和助教说明。",
+          "interpretation_boundary": "以本人玩过的 Windows Steam《WE ARE FOOTBALL 2024》本体档为准。"
+        },
+        {
+          "id": "WAF24PC05.ALT1",
+          "scene": "助教换人的理由或立即接着看",
+          "text": "助教完成换人，理由写进实时播报。你停下来读这条，还是先把接下来的片段看完？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "WAF24_HALF",
+            "WAF24_MATCH"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "先看比赛，想看到换了人之后画面怎么变",
+              "signal": "play_inventor"
+            },
+            {
+              "id": "B",
+              "label": "读播报，想知道他为什么会主动换这个人",
+              "signal": "navigation_information_review"
+            }
+          ],
+          "design_purpose": "用真实的中场演出、球员名单和助教说明。",
+          "interpretation_boundary": "以本人玩过的 Windows Steam《WE ARE FOOTBALL 2024》本体档为准。"
+        },
+        {
+          "id": "WAF24PC05.ALT2",
+          "scene": "赛前首发与比赛周精力",
+          "text": "名单里一位常用球员这周打得多。你还让他首发，还是把机会给替补、留他在板凳上？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "WAF24_TRAIN",
+            "WAF24_WEEK"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "仍首发，想让已经配合顺的阵容接着打",
+              "signal": "build_alchemist"
+            },
+            {
+              "id": "B",
+              "label": "上替补，想给平时没出场的人一整段机会",
+              "signal": "growth_keeper"
+            }
+          ],
+          "design_purpose": "用真实的中场演出、球员名单和助教说明。",
+          "interpretation_boundary": "以本人玩过的 Windows Steam《WE ARE FOOTBALL 2024》本体档为准。"
+        }
+      ]
+    },
+    {
+      "id": "WAF24PC06",
+      "number": 6,
+      "scene": "主场建设先做什么",
+      "variants": [
+        {
+          "id": "WAF24PC06.V1",
+          "scene": "补座位还是先建奖杯馆",
+          "text": "俱乐部这次只先做一个项目。你加看台座席，还是建一个能走进去的球队博物馆？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "WAF24_STADIUM",
+            "WAF24_MUSEUM"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "建博物馆，想给以前一起拿的奖杯找个地方",
+              "signal": "collector"
+            },
+            {
+              "id": "B",
+              "label": "加座席，想让下一次主场多一点人",
+              "signal": "systems_builder"
+            }
+          ],
+          "design_purpose": "真实的基础设施、看台和球衣定制。",
+          "interpretation_boundary": "以本人玩过的 Windows Steam《WE ARE FOOTBALL 2024》本体档为准。"
+        },
+        {
+          "id": "WAF24PC06.ALT1",
+          "scene": "座位图案或草皮",
+          "text": "球场编辑器打开了。你先做看台座位图案，还是换一套草皮图样？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "WAF24_STADIUM"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "座位图案，我想远远一看就能认出主场",
+              "signal": "style_director"
+            },
+            {
+              "id": "B",
+              "label": "草皮图样，想看新画面配比赛镜头是什么感觉",
+              "signal": "creative_edit_trial"
+            }
+          ],
+          "design_purpose": "真实的基础设施、看台和球衣定制。",
+          "interpretation_boundary": "以本人玩过的 Windows Steam《WE ARE FOOTBALL 2024》本体档为准。"
+        },
+        {
+          "id": "WAF24PC06.ALT2",
+          "scene": "新球衣或留旧装",
+          "text": "赛季前的球衣页能另设号码颜色。你改一套队服，还是留上赛季那套只排号码？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "WAF24_START",
+            "WAF24_STORE"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "留旧队服，比较在意谁接哪一个号码",
+              "signal": "role_player"
+            },
+            {
+              "id": "B",
+              "label": "改队服，想给这一季一个不同的样子",
+              "signal": "style_director"
+            }
+          ],
+          "design_purpose": "真实的基础设施、看台和球衣定制。",
+          "interpretation_boundary": "以本人玩过的 Windows Steam《WE ARE FOOTBALL 2024》本体档为准。"
+        }
+      ]
+    },
+    {
+      "id": "WAF24PC07",
+      "number": 7,
+      "scene": "俱乐部事务先翻哪一栏",
+      "variants": [
+        {
+          "id": "WAF24PC07.V1",
+          "scene": "商品饼图或被动收入",
+          "text": "两张新报表都在手边。你先看球迷商品销售饼图，还是看俱乐部的被动收入汇总？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "WAF24_UP3"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "商品图，想知道球迷最近在买什么",
+              "signal": "navigation_information_review"
+            },
+            {
+              "id": "B",
+              "label": "被动收入，想看哪些项目能长久支持这家俱乐部",
+              "signal": "management_status_review"
+            }
+          ],
+          "design_purpose": "支持第三次更新的已有收支、商品和球迷面板。",
+          "interpretation_boundary": "以本人玩过的 Windows Steam《WE ARE FOOTBALL 2024》本体档为准。"
+        },
+        {
+          "id": "WAF24PC07.ALT1",
+          "scene": "自己设球迷关系或照旧",
+          "text": "自建俱乐部可以设球迷友谊和宿敌。你先安排一组会在赛季相遇的球队，还是留默认？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "WAF24_UP3",
+            "WAF24_STORE"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "留默认，想看看自然踢下去会和谁渐渐在意起来",
+              "signal": "play_inventor"
+            },
+            {
+              "id": "B",
+              "label": "自己设，喜欢给几场普通联赛也添一段来由",
+              "signal": "creative_edit_trial"
+            }
+          ],
+          "design_purpose": "支持第三次更新的已有收支、商品和球迷面板。",
+          "interpretation_boundary": "以本人玩过的 Windows Steam《WE ARE FOOTBALL 2024》本体档为准。"
+        },
+        {
+          "id": "WAF24PC07.ALT2",
+          "scene": "赞助商日讲话走现成或自己选",
+          "text": "到赞助商日，要说几句。你点沉稳的中立选项，还是认真看完备选再选一句？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "WAF24_MEDIA"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "用中立，想把注意力留给这周其他安排",
+              "signal": "pace_flexible"
+            },
+            {
+              "id": "B",
+              "label": "仔细挑，想看看这位经理平常会怎样说话",
+              "signal": "role_player"
+            }
+          ],
+          "design_purpose": "支持第三次更新的已有收支、商品和球迷面板。",
+          "interpretation_boundary": "以本人玩过的 Windows Steam《WE ARE FOOTBALL 2024》本体档为准。"
+        }
+      ]
+    },
+    {
+      "id": "WAF24PC08",
+      "number": 8,
+      "scene": "一周和一场先看哪份记录",
+      "variants": [
+        {
+          "id": "WAF24PC08.V1",
+          "scene": "镜头回放或赛后热图",
+          "text": "比赛打完。你先用报告上的摄像按钮看进球，还是开热图看整场活动范围？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "WAF24_HALF",
+            "WAF24_UP3"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "看热图，想知道哪些区域整场一直有人来回",
+              "signal": "navigation_information_review"
+            },
+            {
+              "id": "B",
+              "label": "看进球，想把刚才没仔细看的一幕再看一遍",
+              "signal": "game_recording"
+            }
+          ],
+          "design_purpose": "周事件、进球录像、模拟时钟与统计。",
+          "interpretation_boundary": "以本人玩过的 Windows Steam《WE ARE FOOTBALL 2024》本体档为准。"
+        },
+        {
+          "id": "WAF24PC08.ALT1",
+          "scene": "周事件回看或开下一周",
+          "text": "这一周的事件略过了一条。你先打开本周事件列表查一下，还是接着排下周训练？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "WAF24_WEEK",
+            "WAF24_TRAIN"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "先回查，想知道漏掉的是不是跟现在的安排有关",
+              "signal": "navigation_information_review"
+            },
+            {
+              "id": "B",
+              "label": "接着排，这周已经结束，我想先把下一步做好",
+              "signal": "systems_builder"
+            }
+          ],
+          "design_purpose": "周事件、进球录像、模拟时钟与统计。",
+          "interpretation_boundary": "以本人玩过的 Windows Steam《WE ARE FOOTBALL 2024》本体档为准。"
+        },
+        {
+          "id": "WAF24PC08.ALT2",
+          "scene": "到目标日期或暂停查数据",
+          "text": "你把存档设成模拟到赛季末。中途弹出积分表，你先暂停看陆续发生的事，还是让它跑完再看？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "WAF24_SIM"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "跑完再看，想先知道这一季最后落在哪里",
+              "signal": "feedback_engine"
+            },
+            {
+              "id": "B",
+              "label": "先暂停，想看看事情大约从哪一轮开始变的",
+              "signal": "navigation_information_review"
+            }
+          ],
+          "design_purpose": "周事件、进球录像、模拟时钟与统计。",
+          "interpretation_boundary": "以本人玩过的 Windows Steam《WE ARE FOOTBALL 2024》本体档为准。"
+        }
+      ]
+    },
+    {
+      "id": "WAF24PC09",
+      "number": 9,
+      "scene": "哪段建队经历还记得",
+      "variants": [
+        {
+          "id": "WAF24PC09.V1",
+          "scene": "看到自己的主场或第一位新人",
+          "text": "从零建队以后，你最先想起第一次看到主场成形，还是第一个自己挑的青训球员？",
+          "question_type": "experience_reflection",
+          "source_ids": [
+            "WAF24_MODES",
+            "WAF24_STADIUM",
+            "WAF24_STORE"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "主场，记得打开 3D 一下子认出自己配的看台",
+              "signal": "style_director"
+            },
+            {
+              "id": "B",
+              "label": "青训球员，后来名单上有他就想起建队那会儿",
+              "signal": "role_player"
+            }
+          ],
+          "design_purpose": "回想 2024 的俱乐部营造与个人视角。",
+          "interpretation_boundary": "以本人玩过的 Windows Steam《WE ARE FOOTBALL 2024》本体档为准。"
+        },
+        {
+          "id": "WAF24PC09.ALT1",
+          "scene": "球队博物馆或个人奖杯房",
+          "text": "两处里你更想回去走一遍哪里？球队的博物馆，还是经理自己的奖杯房？",
+          "question_type": "experience_reflection",
+          "source_ids": [
+            "WAF24_MUSEUM",
+            "WAF24_UP3"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "经理奖杯房，想看看自己一路留下了哪些记录",
+              "signal": "collector"
+            },
+            {
+              "id": "B",
+              "label": "球队博物馆，几座杯会想起当时一起打的那些人",
+              "signal": "role_player"
+            }
+          ],
+          "design_purpose": "回想 2024 的俱乐部营造与个人视角。",
+          "interpretation_boundary": "以本人玩过的 Windows Steam《WE ARE FOOTBALL 2024》本体档为准。"
+        },
+        {
+          "id": "WAF24PC09.ALT2",
+          "scene": "首个试训亮点或青年变阵",
+          "text": "更记得第一位试训后想留下的人，还是练了新位置的青训球员第一次在名单上出现？",
+          "question_type": "experience_reflection",
+          "source_ids": [
+            "WAF24_UP3"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "试训，那人没见过却一下把我看住了",
+              "signal": "play_inventor"
+            },
+            {
+              "id": "B",
+              "label": "青训，跟了很久终于能把他放进不同的位置",
+              "signal": "growth_keeper"
+            }
+          ],
+          "design_purpose": "回想 2024 的俱乐部营造与个人视角。",
+          "interpretation_boundary": "以本人玩过的 Windows Steam《WE ARE FOOTBALL 2024》本体档为准。"
+        }
+      ]
+    },
+    {
+      "id": "WAF24PC10",
+      "number": 10,
+      "scene": "看过去一季的哪个片段",
+      "variants": [
+        {
+          "id": "WAF24PC10.V1",
+          "scene": "升降级汇总或一场进球片段",
+          "text": "赛季结束，更愿意留一张升降级汇总，还是重看自己那场关键比赛的进球？",
+          "question_type": "experience_reflection",
+          "source_ids": [
+            "WAF24_UP3",
+            "WAF24_HALF"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "重看进球，能从一幕想起那天在等什么",
+              "signal": "role_player"
+            },
+            {
+              "id": "B",
+              "label": "留汇总，喜欢一眼看清这一季哪些队升了、哪些队降了",
+              "signal": "game_recording"
+            }
+          ],
+          "design_purpose": "比较实际存档里的档案、报道和赛季节点。",
+          "interpretation_boundary": "以本人玩过的 Windows Steam《WE ARE FOOTBALL 2024》本体档为准。"
+        },
+        {
+          "id": "WAF24PC10.ALT1",
+          "scene": "报纸照片或赛后热图",
+          "text": "回看一场不好忘的比赛，你更容易认出报纸上的比赛截图，还是那张赛后热图？",
+          "question_type": "experience_reflection",
+          "source_ids": [
+            "WAF24_UP3"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "报纸照片，那一帧把当时的画面定住了",
+              "signal": "style_director"
+            },
+            {
+              "id": "B",
+              "label": "热图，回头还能看出整场的共同节奏",
+              "signal": "navigation_information_review"
+            }
+          ],
+          "design_purpose": "比较实际存档里的档案、报道和赛季节点。",
+          "interpretation_boundary": "以本人玩过的 Windows Steam《WE ARE FOOTBALL 2024》本体档为准。"
+        },
+        {
+          "id": "WAF24PC10.ALT2",
+          "scene": "助教播报与半场话",
+          "text": "同一场比赛，你先记起助教解释为什么换人，还是半场激励员说的那一段？",
+          "question_type": "experience_reflection",
+          "source_ids": [
+            "WAF24_HALF"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "半场讲话，那一段比比分更像这款游戏",
+              "signal": "role_player"
+            },
+            {
+              "id": "B",
+              "label": "换人解释，后来我才知道他从哪儿看出要变",
+              "signal": "navigation_information_review"
+            }
+          ],
+          "design_purpose": "比较实际存档里的档案、报道和赛季节点。",
+          "interpretation_boundary": "以本人玩过的 Windows Steam《WE ARE FOOTBALL 2024》本体档为准。"
+        }
+      ]
+    },
+    {
+      "id": "WAF24PC11",
+      "number": 11,
+      "scene": "最后一轮留哪种感觉",
+      "variants": [
+        {
+          "id": "WAF24PC11.V1",
+          "scene": "会议里另一场进球或自己收尾",
+          "text": "联赛最后一轮，你更记得会议模式切到别队进球，还是自己场次结束时的那个画面？",
+          "question_type": "experience_reflection",
+          "source_ids": [
+            "WAF24_MATCH",
+            "WAF24_PRESS"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "切别场，记得好几队一起等结果的感觉",
+              "signal": "play_inventor"
+            },
+            {
+              "id": "B",
+              "label": "本队结束，刚才所有安排到这一刻算是走完",
+              "signal": "role_player"
+            }
+          ],
+          "design_purpose": "回想会议、多队同屏情境或短期赛事。",
+          "interpretation_boundary": "以本人玩过的 Windows Steam《WE ARE FOOTBALL 2024》本体档为准。"
+        },
+        {
+          "id": "WAF24PC11.ALT1",
+          "scene": "本地热座换手或一起看比分",
+          "text": "本地热座玩过的话，你先想起把位置轮给朋友做决定，还是后来两个人一起看积分表？",
+          "question_type": "experience_reflection",
+          "source_ids": [
+            "WAF24_STORE",
+            "WAF24_MATCH"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "一起看分，前面两种选择到最后才对得上",
+              "signal": "management_status_review"
+            },
+            {
+              "id": "B",
+              "label": "轮到朋友，最有意思的是他总能选出和我不同的做法",
+              "signal": "social_spark"
+            }
+          ],
+          "design_purpose": "回想会议、多队同屏情境或短期赛事。",
+          "interpretation_boundary": "以本人玩过的 Windows Steam《WE ARE FOOTBALL 2024》本体档为准。"
+        },
+        {
+          "id": "WAF24PC11.ALT2",
+          "scene": "只打一届国家队或长期俱乐部",
+          "text": "只带一届国家队和经营很久的俱乐部，哪一种更值得你再打开旧档？",
+          "question_type": "experience_reflection",
+          "source_ids": [
+            "WAF24_MODES",
+            "WAF24_MUSEUM"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "国家队，想再看看那几场是怎么一路打完的",
+              "signal": "feedback_engine"
+            },
+            {
+              "id": "B",
+              "label": "俱乐部，球员和球场变了几次才有这个样子",
+              "signal": "growth_keeper"
+            }
+          ],
+          "design_purpose": "回想会议、多队同屏情境或短期赛事。",
+          "interpretation_boundary": "以本人玩过的 Windows Steam《WE ARE FOOTBALL 2024》本体档为准。"
+        }
+      ]
+    },
+    {
+      "id": "WAF24PC12",
+      "number": 12,
+      "scene": "队名之外你认得这个档什么",
+      "variants": [
+        {
+          "id": "WAF24PC12.V1",
+          "scene": "球衣号码或看台图案",
+          "text": "只凭一张比赛截图认自己的队，你先看球衣和号码，还是看主场看台的图案？",
+          "question_type": "experience_reflection",
+          "source_ids": [
+            "WAF24_START",
+            "WAF24_STADIUM"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "看看台，那个配色是我自己一点点选出来的",
+              "signal": "style_director"
+            },
+            {
+              "id": "B",
+              "label": "看球衣，号码一出现就想起当时把它给了谁",
+              "signal": "role_player"
+            }
+          ],
+          "design_purpose": "用真实的配色、报表和地方符号回忆。",
+          "interpretation_boundary": "以本人玩过的 Windows Steam《WE ARE FOOTBALL 2024》本体档为准。"
+        },
+        {
+          "id": "WAF24PC12.ALT1",
+          "scene": "训练计划或一段球员进步",
+          "text": "这季更想留下的是那张反复改过的周计划，还是训练报告里一个人成长的记录？",
+          "question_type": "experience_reflection",
+          "source_ids": [
+            "WAF24_TRAIN",
+            "WAF24_WEEK"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "周计划，看得出每一轮怎样接下一轮",
+              "signal": "systems_builder"
+            },
+            {
+              "id": "B",
+              "label": "球员进步，想看看他一路变化到哪里",
+              "signal": "growth_keeper"
+            }
+          ],
+          "design_purpose": "用真实的配色、报表和地方符号回忆。",
+          "interpretation_boundary": "以本人玩过的 Windows Steam《WE ARE FOOTBALL 2024》本体档为准。"
+        },
+        {
+          "id": "WAF24PC12.ALT2",
+          "scene": "商品热度或扩建后的画面",
+          "text": "回顾俱乐部，你更记得商品报表上突然多出来的一块，还是主场扩建后第一次出现在比赛画面？",
+          "question_type": "experience_reflection",
+          "source_ids": [
+            "WAF24_UP3",
+            "WAF24_STADIUM"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "主场画面，记得眼前确实多出一块以前没有的看台",
+              "signal": "style_director"
+            },
+            {
+              "id": "B",
+              "label": "商品报表，想知道球迷为什么喜欢那件东西",
+              "signal": "navigation_information_review"
+            }
+          ],
+          "design_purpose": "用真实的配色、报表和地方符号回忆。",
+          "interpretation_boundary": "以本人玩过的 Windows Steam《WE ARE FOOTBALL 2024》本体档为准。"
+        }
+      ]
+    }
+  ],
+  "version": "0.5.0+6d8c8a1a75ba"
+}

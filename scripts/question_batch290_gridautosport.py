@@ -1,0 +1,267 @@
+"""Original questions for the 2014 Windows standard edition of GRID Autosport."""
+
+from question_authoring import SIGNALS
+
+MANUAL = ('https://cdn.cloudflare.steamstatic.com/steam/apps/255220/manuals/'
+          'GRID_AUTOSPORT_Std_Manual_PC_AU_v1.pdf?t=1593617496')
+FERAL = 'https://www.feralinteractive.com/en/manuals/gridautosport/latest/linux/'
+NEWS = 'https://store.steampowered.com/news/posts/?appids=255220&enddate=1403009988'
+
+
+def source(key, title, url, fact, limit, kind='official_support'):
+    return dict(id=f'GAS_{key}', title=title, url=url, kind=kind, checked_at='2026-12-01',
+                supports=[fact], limits=limit)
+
+
+SOURCES = [
+    source('EDITION', 'Codemasters Windows 标准版手册 · 产品与 Steam 发行',
+           MANUAL, '2014 PC 版英文正式名 GRID Autosport，Steam App 255220，本体支持本地生涯、自定义赛和分屏。',
+           '不混入 GRID 2、2019 年 GRID、GRID Legends、移动版或付费扩展。', 'official_product'),
+    source('ZH', '游民星空 PC 专题 · 《超级房车赛：汽车运动》',
+           'https://www.gamersky.com/z/grida/',
+           '中文 PC 媒体一贯使用《超级房车赛：汽车运动》。',
+           '只以此核对中文通称，不列为 Steam 官方界面中文。', 'reference'),
+    source('STATUS', 'EA 官方在线服务调整 · 2025 年 11 月 8 日',
+           'https://www.ea.com/legal/service-updates/a-h',
+           'EA 将 Steam 的 GRID Autosport 列在 2025 年 11 月 8 日的在线服务关闭条目。',
+           '不宣称任何第三方联机状态，只用 Windows 本地功能。'),
+    source('DELIST', 'SteamDB 记录 · 原版 App 255220 已从 Steam 商店下架',
+           'https://steamdb.info/app/255220/',
+           'App 255220 已下架，过去已购买的用户仍有公开实玩和成就记录。',
+           '不引导获取授权或改变商店区域。', 'reference'),
+    source('CAREER', 'Codemasters Windows 本体手册第 6 页 · 五项专长、邀约和目标',
+           MANUAL + '#page=8', '分类各有生涯可走深或补其他分类，车队提供车辆，存在车队经理和赞助目标。',
+           '只用已发生的赛季、邀请和目标，不把线上车辆经验用到生涯。'),
+    source('PARTNER', 'Feral 官方桌面说明 · 车队邀约及生涯装备',
+           FERAL, '开新赛季需选车队邀约，队伍带来比赛用车、队友和可用的选项。',
+           '桌面移植手册佐证机制，系统仍以 Windows PC 手册为准。'),
+    source('TEAM', 'Codemasters 2014 赛前公告 · Team KICKER 与 Ravenwest',
+           NEWS, '正式产品公告给出 Team KICKER、Ravenwest、Monster Energy 在各比赛项目的生涯归属。',
+           '邀请取决于当前存档，每个问题都以两项已出现为前提。', 'developer'),
+    source('ACH', '官方 Steam 成就 · 生涯、杯赛、车队和分屏',
+           'https://steamcommunity.com/stats/255220/achievements/',
+           '确认房车、耐力、开轮式、改装与街头进度、达成车队和赞助目标、Ravenwest、排位、离线自定义及双人分屏。',
+           '忽略线上及 DLC 成就，既有成就可作为玩法佐证。', 'official_product'),
+    source('TRACK', 'Codemasters 赛道清单 · 雪邦、哈拉马和旧金山',
+           'https://steamcommunity.com/app/255220/discussions/0/540743212817805754/?l=english',
+           '原版赛道清单确认雪邦、哈拉马、旧金山、品牌等赛道地点及部分昼夜变体。',
+           '以赛事类型中真实可选的配置为准，不采用赛道包。', 'developer'),
+    source('ENTRY', 'Codemasters 官方发布预告 · 原版赛道和分类',
+           'https://www.youtube.com/watch?v=HjkAYhXSa2k',
+           '列出 Mount Panorama、Spa-Francorchamps、Okutama、Yas Marina、Indianapolis 等本体赛道，与五大赛车分类。',
+           '本题只涉及其游戏赛历，不涉及真实路线操作。', 'developer'),
+    source('VEHICLES', 'Codemasters 本体车库公告 · Honda Civic 等',
+           NEWS, '公告明确包括 Honda Civic Touring Car、Mazda 787B、Lola B05/52 和 McLaren P1 等已加入本体车款。',
+           '按本体比赛可选择的名单或实际使用体验。', 'developer'),
+    source('SESSION', 'Windows 生涯实玩 · 练习、排位和夜间耐力',
+           'https://www.youtube.com/watch?v=pIVTzkOfDmk',
+           'PC 实玩录屏展示职业前的练习、排位和有时间限制的夜间耐力赛，零售成就另证排位。',
+           '实录为上市前 PC 版，使用时在正式版成就及产品手册交叉确认。', 'firsthand_gameplay'),
+    source('CUP', 'Codemasters Windows 手册第 6 页 · Custom Cup 与本地分屏',
+           MANUAL + '#page=8',
+           'Custom Cup 配置单场或小型杯赛，可选类别、赛道与赛车；本机有两人分屏。成就确认五场分屏。',
+           '只用可离线进行的比赛与分屏，不使用在线 Playlist。'),
+    source('HUD', 'Codemasters Windows 手册第 3 页 · 界面显示',
+           MANUAL + '#page=5', '屏幕信息包括名次、小地图、时间或计分、圈数和车辆状态，耐力有轮胎状态。',
+           '仅比较显示内容，不给现实运动或驾驶操作。'),
+    source('RADIO', 'Codemasters Windows 手册第 4–5 页 · 队内电台',
+           MANUAL + '#page=6', '游戏队内电台可查询分段时间、对手名次、车况与队友名次。',
+           '以已有电台功能及游戏内信息为前提。'),
+    source('REPLAY', 'Codemasters Windows 手册第 2 页 · 回闪、赛后回放及音频',
+           MANUAL + '#page=4', '回闪可读回已发生的游戏片段，结算后可正常播放、慢放和换回放视角；支持不同输出 EQ。',
+           '只用本机可见设置和本次比赛回放，不牵扯在线上传。'),
+]
+
+
+def scene(name, prompt, options, keys, limit):
+    return name, prompt, options, keys.split(), limit
+
+
+GROUPS = [
+    ('下一季走同一项还是试另一项', '选择本体职业生涯里的分类专长或综合进展。', [
+        scene('房车赛季刚结束', '房车第一季刚结束。你会继续升房车级别，还是赴一个已经能选的耐力赛季？',
+              [('继续房车，想看看这一项能打到多深', 'g'), ('试耐力，想先体验另一项的整个赛季', 'w')],
+              'CAREER ACH', '两个原版赛季均在当前存档显示可选。'),
+        scene('国际 GP 和国际耐力同时开', '国际 GP 锦标赛和国际耐力锦标赛都已解锁。下一季想签哪一项？',
+              [('国际 GP，想看开轮式这边再上一级是什么样', 'q'), ('国际耐力，这次想进另一套长赛节奏', 'w')],
+              'CAREER ACH ENTRY', '两项均为本体已解锁的比赛，不假定默认可进。'),
+        scene('五项中改装还留空', '你的五类比赛只剩改装赛没跑过一季。你会去补改装，还是继续熟悉的那一类？',
+              [('补改装，想让五个类别都有自己的记录', 'c'), ('留在熟悉的类别，想把那边再推近一点', 'g')],
+              'CAREER ACH', '只谈主职业的赛季履历，不使用在线等级。'),
+    ]),
+    ('邀约放在眼前要选谁', '比较本体的实名车队邀约及合同选择。', [
+        scene('KICKER 和 Ravenwest 同时发来', '房车赛季前，KICKER 和 Ravenwest 都发了邀约。你会先点哪封？',
+              [('点 KICKER，想看看这支队配给我的车和队友', 'management_status_review'),
+               ('点 Ravenwest，想先看看追了这么久终于给了什么', 'q')],
+              'TEAM CAREER ACH', '以两封真实邀约同在当前生涯为题设。'),
+        scene('常用车还是想试新车', '两份合约都能签。一队配你熟悉的车，另一队的车还没用过。你会选哪份？',
+              [('熟悉的车，想把这季的注意力放回比赛', 'r'), ('没用过的车，想体验不同的比赛安排', 'compare_available_setup')],
+              'CAREER PARTNER', '只用游戏内实际可见的车队配车。'),
+        scene('Monster Energy 刚发来街头邀请', 'Monster Energy 发了街头赛邀约，你还可以回旧队继续。你这季想去哪里？',
+              [('去 Monster Energy，想看新队的目标怎么写', 'available_operation_trial'), ('留着旧队，想把上季没办到的做完', 'quest_progress_review')],
+              'TEAM CAREER PARTNER', '题设两队都有当前比赛邀约，街头赛仅游戏菜单。'),
+    ]),
+    ('开赛前只能多做一件事', '按本体赛前练习、排位和当前目标作时间分配。', [
+        scene('哈拉马练习和排位之间', '到了哈拉马，赛前还有练习和排位。你只想多开一个环节，先去哪个？',
+              [('去练习，想先看看这个版本的哈拉马', 't'), ('去排位，想给自己留个正式起跑位置', 'k')],
+              'TRACK SESSION ACH', '以两入口在所选生涯比赛当前可用为前提。'),
+        scene('雪邦熟悉但有新目标', '雪邦跑过几回。下一场开始前，你会先看队里这轮的目标，还是先跑一段练习？',
+              [('先翻目标，这一站有什么具体要求想记一下', 'objective_requirement_review'),
+               ('先开练习，看熟悉的地方今天玩起来怎么样', 't')],
+              'TRACK CAREER SESSION', '使用已获得的队伍目标及该赛事练习。'),
+        scene('分开看看排位成绩和赛季信息', '排位已经结束。你先想看这次的起跑位，还是算这站对赛季目标有什么关系？',
+              [('看起跑位，排的这一节现在想看结果', 'f'), ('回想赛季目标，看这场还有哪件事要办', 'quest_progress_review')],
+              'ACH CAREER SESSION', '限原版已完成排位的赛前页面。'),
+    ]),
+    ('电台先问什么', '在车队电台真正可用的消息入口间选择。', [
+        scene('个人时间和队友名次', '耐力赛还在跑，电台能报分段时间或队友名次。你先问哪项？',
+              [('问分段时间，想知道自己这一段跟前面差多少', 'f'), ('问队友名次，想知道他那边赛况怎么样', 'o')],
+              'RADIO HUD SESSION', '题设生涯当前同时有两项本地队内电台。'),
+        scene('对手位置和车况', '电台能报车况，也能报对手名次。这场你会先听哪边？',
+              [('先听车况，这一场的状态刚好想弄清楚', 'management_status_review'),
+               ('先听对手名次，想知道眼下这场是谁领先', 'navigation_information_review')],
+              'RADIO HUD', '只查看游戏数据，不据此描述现实驾驶。'),
+        scene('夜间 HUD 和电台各有提示', '夜间耐力赛里，画面有轮胎状态，队内电台也能播车况。你先看哪条信息？',
+              [('看轮胎提示，想对照刚才和现在的显示', 'management_status_review'),
+               ('听车队报车况，想看看它会概括哪些事', 'game_reference_first')],
+              'HUD RADIO SESSION', '轮胎显示属于耐力 HUD；两项都在当前生涯可用。'),
+    ]),
+    ('自己排一份赛事菜单', '用 Custom Cup 试双赛道、赛车分类或单场与杯赛。', [
+        scene('这次只选一场还是做个小杯赛', '自定义杯能开单场，也能排几站。你今晚会先开一个赛道还是排成小杯赛？',
+              [('单场，想把这次的车和赛道简单试出来', 'pace_flexible'),
+               ('小杯赛，想看几条不同赛道累积出来的成绩', 'y')],
+              'CUP ACH', '仅 Windows 本地 Custom Cup 页面。'),
+        scene('本体赛道从哈拉马到旧金山', '自定义菜单里想换口味。你会先开哈拉马的场地项目，还是在旧金山开一场游戏里的街道赛？',
+              [('哈拉马，想回上次跑过的那个场地', 'h'),
+               ('旧金山，想看看换一座城市赛道是什么感觉', 'w')],
+              'TRACK CUP ENTRY', '只问已可用的两种本地虚构赛事配置。'),
+        scene('把夜版布兰兹哈奇放在末站', '自定义杯要排最后一站。你会放布兰兹哈奇夜版，还是留白天版跟先前那场对照？',
+              [('放夜版，最后一场想换个画面', 'a'), ('留白天版，想对照相同地点的两场结果', 't')],
+              'TRACK CUP', '本体已列该赛道的昼夜配置，所选赛种同时支持两者。'),
+    ]),
+    ('看见回闪和回放怎么分配', '用本地回闪、继续或赛后回看的真实按钮作取舍。', [
+        scene('回闪图标只剩一次', '本地比赛中想重来刚才那一小段，画面还剩一次回闪。你会现在用，还是留到后面？',
+              [('现在用，我想立刻重试刚过去的片段', 't'),
+               ('留着，先看这场接着会变成什么样', 'pace_flexible')],
+              'REPLAY HUD', '回闪可用且次数当前为一，不写游戏之外的处置。'),
+        scene('结果页上的回放入口仍在', '赛后能打开回放。你想慢放看刚才两车的位置变化，还是先读整场的结算？',
+              [('先慢放，我想看看画面里那一下是怎么变的', 'f'),
+               ('先读结算，想先看车队的整场结果', 'management_status_review')],
+              'REPLAY CAREER', '只问本体赛后回放和结算页。'),
+        scene('电影回放换一个视角', '车后的回放已经看过了。你会换镜头再看一处记得最清楚的片段，还是回来开下一场？',
+              [('换镜头，想换个角度看看那段场面', 'a'), ('开下一场，刚才的过程记住就行', 'pace_flexible')],
+              'REPLAY CAREER', '本局回放尚可播放，无须上传或借助外置录像。'),
+    ]),
+    ('同屏赛开几场', '比较 Windows 原版同机分屏安排和体验。', [
+        scene('朋友已经坐到第二个手柄旁', '同机分屏马上开。你们会只安排一场，还是排五场有一个总结果？',
+              [('安排一场，先让两个人都试一回', 'pace_flexible'),
+               ('排五场，一晚有几个不同的场地玩', 'o')],
+              'CUP ACH', '本体可做单场及五事件本地分屏。'),
+        scene('换人前两位都认识奥多摩', '两人都认识奥多摩，旁边的选项还有雪邦。分屏这回从哪里开？',
+              [('奥多摩，想和朋友在共同熟悉的地方比', 'o'),
+               ('雪邦，想两个人同时试一处没怎么跑的地图', 'w')],
+              'TRACK CUP', '为当前分屏页可选择的两张已启用本地赛道。'),
+        scene('分屏已经有共同的成绩', '分屏杯出结果后朋友还想继续。你会保持刚才的比赛组合重来，还是换另一类赛车？',
+              [('同一套再来，想让第二次有现成的对照', 't'),
+               ('换赛车类别，想知道今天还能碰到什么玩法', 'available_operation_trial')],
+              'CUP CAREER ACH', '仅重设本地自定义项目类别。'),
+    ]),
+    ('本体车单先选哪台', '在 2014 年原版真实车库和同类对手之间取舍。', [
+        scene('Honda Civic 还是另一台房车', '自定义房车赛里有 Honda Civic Touring Car，也有你惯用的那台。先拿哪辆开一局？',
+              [('用 Civic，想看看熟悉赛道配新车会是什么感觉', 'compare_available_setup'),
+               ('用惯用的车，想先把这场的目标做好', 'r')],
+              'VEHICLES CUP', '两车均为赛事允许的本体选项。'),
+        scene('两台耐力车分别有项目', '自定义里已找到 Mazda 787B 和 Lola B05/52 对应的项目。你会选有熟悉那台的，还是想试另一台？',
+              [('选熟悉车的那一项，比较想打个已经有预期的项目', 'h'),
+               ('换到另一台的项目，想看看两个类别感觉差在哪', 'compare_available_setup')],
+              'VEHICLES CUP', '本体两台车在各自对应的类别可用，不当成可在同一组同时选择。'),
+        scene('把车带去第二个赛道', '已经用 McLaren P1 打过一场。同一场地能挑新车，也能换地方留这辆车。你想怎么排？',
+              [('留场地换车，这样更容易记住它们差在哪儿', 'compare_available_setup'),
+               ('留 P1 换场地，想看它去不同地方是什么感觉', 'w')],
+              'VEHICLES CUP TRACK', '采用当前自定义本体类别允许的择车及赛道配置。'),
+    ]),
+    ('职业第一件有意义的事', '回顾第一次邀约、车队目标与赛季跨度。', [
+        scene('Ravenwest 终于签了一季', '已经替 Ravenwest 跑完过一季。记得更深的是收到邀约那刻，还是拿这队的车跑完全部赛事？',
+              [('收到邀约那刻，等它在职业页出现等了好久', 'q'),
+               ('跑完整季的过程，慢慢才把这支队的比赛打顺', 'g')],
+              'TEAM ACH CAREER', '以本人曾签过这支队且完成实际赛季为前提。'),
+        scene('两个车队目标第一次完成', '同一季里，车队的两项目标第一次都完成了。你记得最后一场，还是目标页上两行都打勾？',
+              [('最后一场，到终点时发生的事还记得', 's'),
+               ('目标页两行都亮了，那时才觉得这个赛季圆满了', 'stated_objective_progress')],
+              'CAREER ACH', '用本人真实看过的赛季完成状态。'),
+        scene('五类都留下过履历', '五类比赛都打过一季了。回想起来，你更愿意重开一路打下去的那一类，还是重试自己最少玩的那类？',
+              [('开最熟那类，想把它的比赛再往上走一步', 'g'), ('重试最少玩的，想知道那支线还有什么', 'w')],
+              'CAREER ACH', '只回顾各真实本体职业分项。'),
+    ]),
+    ('回想一次耐力和一次短比赛', '回顾真正的耐力显示、分屏和单人自定义时长。', [
+        scene('夜间耐力的具体印象', '打完过夜间耐力赛。还记得更多的是灯光照亮赛道，还是最后几圈一直看的状态栏？',
+              [('灯光，想起那场时先看到的是夜里的画面', 'a'),
+               ('状态栏，当时特别想看车况和分段还有什么变化', 'management_status_review')],
+              'HUD SESSION TRACK', '本人实际开过夜间耐力并看到相应画面。'),
+        scene('朋友一起打过一个杯赛', '分屏一场和分屏小杯赛你都玩过。更想重来的是一场有输有赢，还是打几站最后算总结果？',
+              [('一场，那次很快就跟朋友比出个结果', 'pace_flexible'),
+               ('几站，想看我们整晚的表现怎么变', 'o')],
+              'CUP ACH', '原版同机使用，不要求增加额外参加人数。'),
+        scene('布兰兹哈奇同一条跑过两种时候', '布兰兹哈奇的白天和夜间都玩过。你现在还会先打开哪一种？',
+              [('白天，想回我已经熟得能认出细节的画面', 'h'),
+               ('夜间，会想起第一次看到它换了样子的感觉', 'a')],
+              'TRACK CUP', '比较本人实际跑过的本体昼夜。'),
+    ]),
+    ('常用设备和回放有什么记忆', '比较回闪前后的经历、镜头和本体音频选项。', [
+        scene('一次回闪之后跑过终点', '用过一次回闪后完成那场。你更记得回去试同一段，还是几圈后终于出了一个结果？',
+              [('回来试同一段，能立刻对照两次挺有意思', 't'),
+               ('最后结果，想知道重来一次对整场留下了什么', 'f')],
+              'REPLAY HUD', '只回顾既有本地游戏记录。'),
+        scene('从结果页打开过回放', '有场结果已经忘了，回放里换过的镜头却记得。现在再打开，你想接着换角度，还是从头顺放一次？',
+              [('换角度，想看原来没注意到的地方', 'a'),
+               ('从头顺放，想看这场从开赛是怎么变的', 's')],
+              'REPLAY', '回顾当时仍能点开的本场回放。'),
+        scene('耳机音效和小音箱对比', '你试过本体音效里的耳机和小音箱预设。你记得差别最大的是环境声还是车队电台？',
+              [('环境声，同一条赛道感觉离我近了些', 'a'),
+               ('电台，我更容易分出队友报了什么', 'navigation_information_review')],
+              'REPLAY RADIO', '以游戏内实际听过的两种本体音频预设为准。'),
+    ]),
+    ('最后更想回哪一场', '回顾各车库项目和非联网进度来源。', [
+        scene('没有得第一也完成赞助目标', '有场没得第一，却完成了赞助目标。你更想重打争好一点的名次，还是接着找下一项赞助目标？',
+              [('重打，我对那次排名还有想试的地方', 'k'),
+               ('接着看目标，做这些时会找到不同的比赛安排', 'quest_progress_review')],
+              'CAREER ACH', '仅比较本体确有的车队赞助条件和比赛成绩。'),
+        scene('最顺的不是成绩最高的一辆车', 'Honda Civic 和后来常用的另一台房车都开过。你更愿意找回熟悉的 Civic，还是换回给你最好名次的那台？',
+              [('找 Civic，回这个游戏就想再碰到它', 'r'),
+               ('找成绩好的那一台，想对照自己还能不能跑成那样', 't')],
+              'VEHICLES CAREER CUP', '两辆本体车已为本人实际用过。'),
+        scene('自己排的那一杯和车队一季', '打过自定义小杯赛，也完成过一季职业。下次最想接着打开哪边？',
+              [('小杯赛，我想把赛事顺序换一下再打', 'y'),
+               ('职业档，想看看过去那季让哪些邀约出现', 'g')],
+              'CUP CAREER PARTNER', '比较本地两种游戏模式。'),
+    ]),
+]
+
+
+def make_slot(number, group):
+    name, purpose, scenes = group
+    slot_id = f'GASPC{number:02d}'
+    variants = []
+    for index, (key, row) in enumerate(zip(('V1', 'ALT1', 'ALT2'), scenes)):
+        title, prompt, options, sources, limit = row
+        offset = (number + index - 1) % len(options)
+        ordered = options[offset:] + options[:offset]
+        variants.append(dict(id=f'{slot_id}.{key}', scene=title, text=prompt,
+                             question_type='situational_action' if number <= 8 else 'experience_reflection',
+                             source_ids=[f'GAS_{code}' for code in sources], modes=[],
+                             options=[dict(id=chr(65 + i), label=label, signal=SIGNALS.get(signal, signal))
+                                      for i, (label, signal) in enumerate(ordered)],
+                             design_purpose=purpose, interpretation_boundary=limit))
+    return dict(id=slot_id, number=number, scene=name, variants=variants)
+
+
+PACKS = [dict(id='gridautosportpc', title='超级房车赛：汽车运动', game_ids=['steam-255220'],
+              scope='2014 年 Windows 标准本体，已持有用户的职业、自定义杯、同机分屏和结算回放。',
+              author_review='edition_verified_official_mechanics_checked_and_copy_reviewed',
+              player_trial='not_performed', status='released_exploratory',
+              editorial_notes=['中文媒体和玩家通称《超级房车赛：汽车运动》，Steam 原名 GRID Autosport；这是 2014 原版。',
+                               'Steam 已下架，EA 关闭已列在线服务，题目仅使用已持有副本中可打开的本地内容。',
+                               '排除付费赛道、额外规则和 RaceNet；职业中的 GRID Legends Series 系本作赛制名，题面避同名后作。',
+                               '12 道专属加 4 道跨游戏题，最多补问 2 道，每道专属题可换两次。'],
+              modes=[dict(id='default', label='超级房车赛：汽车运动 · PC 本体', initial_variants={})],
+              slots=[make_slot(number, group) for number, group in enumerate(GROUPS, 1)])]

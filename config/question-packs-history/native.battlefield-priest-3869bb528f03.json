@@ -1,0 +1,993 @@
+{
+  "id": "native.battlefield-priest",
+  "title": "战火祭司",
+  "game_ids": [
+    "steam-2084960"
+  ],
+  "scope": "BananaDogGames 自研自发的《战火祭司》BattlefieldPriest，Steam 2084960 公开 Windows 单人正式版，构建 9414819。",
+  "author_review": "source_checked_and_editorially_revised",
+  "player_trial": "not_performed",
+  "status": "released_exploratory",
+  "editorial_notes": [
+    "Steam 简中正文、简中本地化应用名和开发者公告一致指向《战火祭司》。本体 2022-08-15 发布，公开分支来自 2022-08-30。",
+    "开发者官方简中玩法预告 00:13–00:21 可见 Paladin 技能页、切换自动规则和三栏星级训练图，早期波数、金币、人口和继续计时可在同一预告核实。",
+    "不将商店英文和简中文案里不一致的兵种、技能总数或旧角色名当定数。题目仅用实机可复核的界面和可选体验。"
+  ],
+  "modes": [
+    {
+      "id": "default",
+      "label": "BananaDogGames 自研自发的《战火祭司》BattlefieldPriest，Steam 2084960 公开 Windows 单人正式版，构建 9414819。",
+      "initial_variants": {}
+    }
+  ],
+  "slots": [
+    {
+      "id": "NATIVE.BATTLEFIELD-PRIEST01",
+      "number": 1,
+      "variants": [
+        {
+          "text": "头回开《战火祭司》，你先选哪种主角？",
+          "scene": "四位主角",
+          "question_type": "situational_action",
+          "source_ids": [
+            "BPRIEST_STORE",
+            "BPRIEST_EN"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "选会治愈魔法的，试试照顾小队",
+              "signal": "social_spark"
+            },
+            {
+              "id": "B",
+              "label": "挑外形最合眼缘的那位",
+              "signal": "style_director"
+            }
+          ],
+          "design_purpose": "角色选择与主线角色身份，选项是玩家真实偏好。",
+          "interpretation_boundary": "只问虚构魔法、对话背景、像素场景和实际招募、训练、技能栏、读档界面，关卡只讨论游戏计时和虚构资源。",
+          "id": "NATIVE.BATTLEFIELD-PRIEST01.primary"
+        },
+        {
+          "text": "玩过一趟，四位主角里你下次想选谁？",
+          "scene": "四位主角",
+          "question_type": "situational_action",
+          "source_ids": [
+            "BPRIEST_STORE"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "用上次的主角，把技能玩熟",
+              "signal": "practice_seeker"
+            },
+            {
+              "id": "B",
+              "label": "选还没用过的那位",
+              "signal": "play_inventor"
+            }
+          ],
+          "design_purpose": "角色选择与主线角色身份，选项是玩家真实偏好。",
+          "interpretation_boundary": "只问虚构魔法、对话背景、像素场景和实际招募、训练、技能栏、读档界面，关卡只讨论游戏计时和虚构资源。",
+          "id": "NATIVE.BATTLEFIELD-PRIEST01.alt-1"
+        },
+        {
+          "text": "王子的治愈魔法上手了，你想先练什么？",
+          "scene": "四位主角",
+          "question_type": "situational_action",
+          "source_ids": [
+            "BPRIEST_EN",
+            "BPRIEST_INV"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "看绿字，摸清每次能回多少",
+              "signal": "feedback_engine"
+            },
+            {
+              "id": "B",
+              "label": "弄懂范围，记住光圈能罩多大",
+              "signal": "puzzle_breaker"
+            }
+          ],
+          "design_purpose": "角色选择与主线角色身份，选项是玩家真实偏好。",
+          "interpretation_boundary": "只问虚构魔法、对话背景、像素场景和实际招募、训练、技能栏、读档界面，关卡只讨论游戏计时和虚构资源。",
+          "id": "NATIVE.BATTLEFIELD-PRIEST01.alt-2"
+        }
+      ]
+    },
+    {
+      "id": "NATIVE.BATTLEFIELD-PRIEST02",
+      "number": 2,
+      "variants": [
+        {
+          "text": "开局攒到一点金币，先点召唤还是训练？",
+          "scene": "召唤、训练和预算",
+          "question_type": "situational_action",
+          "source_ids": [
+            "BPRIEST_TR",
+            "BPRIEST_WAVE"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "先看训练页，想把钱花在解锁上",
+              "signal": "systems_builder"
+            },
+            {
+              "id": "B",
+              "label": "先看能召谁，把阵容补起来",
+              "signal": "growth_keeper"
+            }
+          ],
+          "design_purpose": "只有虚构菜单投资，没有部署或军事指导。",
+          "interpretation_boundary": "只问虚构魔法、对话背景、像素场景和实际招募、训练、技能栏、读档界面，关卡只讨论游戏计时和虚构资源。",
+          "id": "NATIVE.BATTLEFIELD-PRIEST02.primary"
+        },
+        {
+          "text": "训练里已有亮图标，也有剪影。你先看哪个？",
+          "scene": "召唤、训练和预算",
+          "question_type": "situational_action",
+          "source_ids": [
+            "BPRIEST_TR"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "看剪影，找现在还没开的那格",
+              "signal": "collector"
+            },
+            {
+              "id": "B",
+              "label": "看已亮的，弄清这局能用什么",
+              "signal": "quest_board"
+            }
+          ],
+          "design_purpose": "只有虚构菜单投资，没有部署或军事指导。",
+          "interpretation_boundary": "只问虚构魔法、对话背景、像素场景和实际招募、训练、技能栏、读档界面，关卡只讨论游戏计时和虚构资源。",
+          "id": "NATIVE.BATTLEFIELD-PRIEST02.alt-1"
+        },
+        {
+          "text": "刚打开三栏单位页，你怎么挑？",
+          "scene": "召唤、训练和预算",
+          "question_type": "situational_action",
+          "source_ids": [
+            "BPRIEST_TR",
+            "BPRIEST_EN"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "挑一个没见过的图标试试",
+              "signal": "play_inventor"
+            },
+            {
+              "id": "B",
+              "label": "选看过说明、用起来踏实的",
+              "signal": "practice_seeker"
+            }
+          ],
+          "design_purpose": "只有虚构菜单投资，没有部署或军事指导。",
+          "interpretation_boundary": "只问虚构魔法、对话背景、像素场景和实际招募、训练、技能栏、读档界面，关卡只讨论游戏计时和虚构资源。",
+          "id": "NATIVE.BATTLEFIELD-PRIEST02.alt-2"
+        }
+      ]
+    },
+    {
+      "id": "NATIVE.BATTLEFIELD-PRIEST03",
+      "number": 3,
+      "variants": [
+        {
+          "text": "场上捡到新技能，四格已经排满。你会？",
+          "scene": "技能书和技能槽",
+          "question_type": "situational_action",
+          "source_ids": [
+            "BPRIEST_STORE",
+            "BPRIEST_TR",
+            "BPRIEST_INV"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "替换最少按的那格试试",
+              "signal": "play_inventor"
+            },
+            {
+              "id": "B",
+              "label": "先收进书里，技能栏保持顺手",
+              "signal": "practice_seeker"
+            }
+          ],
+          "design_purpose": "道具被拾取后可在虚构书内装配、拖动及空槽保留。",
+          "interpretation_boundary": "只问虚构魔法、对话背景、像素场景和实际招募、训练、技能栏、读档界面，关卡只讨论游戏计时和虚构资源。",
+          "id": "NATIVE.BATTLEFIELD-PRIEST03.primary"
+        },
+        {
+          "text": "刚打开紫色技能书，你会先摆哪几格？",
+          "scene": "技能书和技能槽",
+          "question_type": "situational_action",
+          "source_ids": [
+            "BPRIEST_TR",
+            "BPRIEST_INV"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "留一格给之后捡来的魔法",
+              "signal": "systems_builder"
+            },
+            {
+              "id": "B",
+              "label": "把在用的魔法摆到熟悉的位置",
+              "signal": "feedback_engine"
+            }
+          ],
+          "design_purpose": "道具被拾取后可在虚构书内装配、拖动及空槽保留。",
+          "interpretation_boundary": "只问虚构魔法、对话背景、像素场景和实际招募、训练、技能栏、读档界面，关卡只讨论游戏计时和虚构资源。",
+          "id": "NATIVE.BATTLEFIELD-PRIEST03.alt-1"
+        },
+        {
+          "text": "只拾到一项新魔法，还没看过效果。你怎么做？",
+          "scene": "技能书和技能槽",
+          "question_type": "situational_action",
+          "source_ids": [
+            "BPRIEST_STORE",
+            "BPRIEST_TR"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "先看看它的图标和说明",
+              "signal": "puzzle_breaker"
+            },
+            {
+              "id": "B",
+              "label": "装到空槽，看看用出来的样子",
+              "signal": "play_inventor"
+            }
+          ],
+          "design_purpose": "道具被拾取后可在虚构书内装配、拖动及空槽保留。",
+          "interpretation_boundary": "只问虚构魔法、对话背景、像素场景和实际招募、训练、技能栏、读档界面，关卡只讨论游戏计时和虚构资源。",
+          "id": "NATIVE.BATTLEFIELD-PRIEST03.alt-2"
+        }
+      ]
+    },
+    {
+      "id": "NATIVE.BATTLEFIELD-PRIEST04",
+      "number": 4,
+      "variants": [
+        {
+          "text": "治愈技能可切自动，你开吗？",
+          "scene": "治愈栏与冷却",
+          "question_type": "situational_action",
+          "source_ids": [
+            "BPRIEST_TR",
+            "BPRIEST_SAVE"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "保持手动，想自己选什么时候按",
+              "signal": "feedback_engine"
+            },
+            {
+              "id": "B",
+              "label": "开，把注意力留给其他界面",
+              "signal": "systems_builder"
+            }
+          ],
+          "design_purpose": "实机说明证实自动/手动可切换。只问游戏数学和特效。",
+          "interpretation_boundary": "只问虚构魔法、对话背景、像素场景和实际招募、训练、技能栏、读档界面，关卡只讨论游戏计时和虚构资源。",
+          "id": "NATIVE.BATTLEFIELD-PRIEST04.primary"
+        },
+        {
+          "text": "治愈页列了能力、范围和冷却，你先看哪项？",
+          "scene": "治愈栏与冷却",
+          "question_type": "situational_action",
+          "source_ids": [
+            "BPRIEST_INV",
+            "BPRIEST_SAVE"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "看冷却，想知道多久能再用",
+              "signal": "practice_seeker"
+            },
+            {
+              "id": "B",
+              "label": "看范围，弄清能照应多少人",
+              "signal": "social_spark"
+            }
+          ],
+          "design_purpose": "实机说明证实自动/手动可切换。只问游戏数学和特效。",
+          "interpretation_boundary": "只问虚构魔法、对话背景、像素场景和实际招募、训练、技能栏、读档界面，关卡只讨论游戏计时和虚构资源。",
+          "id": "NATIVE.BATTLEFIELD-PRIEST04.alt-1"
+        },
+        {
+          "text": "还在等治愈技能冷却，你看哪处？",
+          "scene": "治愈栏与冷却",
+          "question_type": "situational_action",
+          "source_ids": [
+            "BPRIEST_TR",
+            "BPRIEST_SAVE"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "看场上角色的绿色恢复数字",
+              "signal": "feedback_engine"
+            },
+            {
+              "id": "B",
+              "label": "看键位上那圈进度",
+              "signal": "practice_seeker"
+            }
+          ],
+          "design_purpose": "实机说明证实自动/手动可切换。只问游戏数学和特效。",
+          "interpretation_boundary": "只问虚构魔法、对话背景、像素场景和实际招募、训练、技能栏、读档界面，关卡只讨论游戏计时和虚构资源。",
+          "id": "NATIVE.BATTLEFIELD-PRIEST04.alt-2"
+        }
+      ]
+    },
+    {
+      "id": "NATIVE.BATTLEFIELD-PRIEST05",
+      "number": 5,
+      "variants": [
+        {
+          "text": "第二波还有几秒，你现在点提前开始吗？",
+          "scene": "早期倒数",
+          "question_type": "situational_action",
+          "source_ids": [
+            "BPRIEST_WAVE"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "早点开，想接着看这局",
+              "signal": "quest_board"
+            },
+            {
+              "id": "B",
+              "label": "等等，手头的安排还没理完",
+              "signal": "systems_builder"
+            }
+          ],
+          "design_purpose": "等待准备、提前开始都可通过实际 HUD 进行。",
+          "interpretation_boundary": "只问虚构魔法、对话背景、像素场景和实际招募、训练、技能栏、读档界面，关卡只讨论游戏计时和虚构资源。",
+          "id": "NATIVE.BATTLEFIELD-PRIEST05.primary"
+        },
+        {
+          "text": "下一波在倒数，先看屏幕的哪一栏？",
+          "scene": "早期倒数",
+          "question_type": "situational_action",
+          "source_ids": [
+            "BPRIEST_WAVE",
+            "BPRIEST_TR"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "看底下四格，记住装的哪几个",
+              "signal": "puzzle_breaker"
+            },
+            {
+              "id": "B",
+              "label": "看人数和金币，确认还能加几位",
+              "signal": "systems_builder"
+            }
+          ],
+          "design_purpose": "等待准备、提前开始都可通过实际 HUD 进行。",
+          "interpretation_boundary": "只问虚构魔法、对话背景、像素场景和实际招募、训练、技能栏、读档界面，关卡只讨论游戏计时和虚构资源。",
+          "id": "NATIVE.BATTLEFIELD-PRIEST05.alt-1"
+        },
+        {
+          "text": "波数提示出来了，你还想翻一次书吗？",
+          "scene": "早期倒数",
+          "question_type": "situational_action",
+          "source_ids": [
+            "BPRIEST_WAVE",
+            "BPRIEST_INV"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "打开确认，刚才那格换过了",
+              "signal": "puzzle_breaker"
+            },
+            {
+              "id": "B",
+              "label": "就用现在这套，先玩完这一波",
+              "signal": "quest_board"
+            }
+          ],
+          "design_purpose": "等待准备、提前开始都可通过实际 HUD 进行。",
+          "interpretation_boundary": "只问虚构魔法、对话背景、像素场景和实际招募、训练、技能栏、读档界面，关卡只讨论游戏计时和虚构资源。",
+          "id": "NATIVE.BATTLEFIELD-PRIEST05.alt-2"
+        }
+      ]
+    },
+    {
+      "id": "NATIVE.BATTLEFIELD-PRIEST06",
+      "number": 6,
+      "variants": [
+        {
+          "text": "见到训练页的三栏，你先翻哪类？",
+          "scene": "虚构阵容选页",
+          "question_type": "situational_action",
+          "source_ids": [
+            "BPRIEST_EN",
+            "BPRIEST_TR"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "先看森林之子或鱼人，想试点新鲜的",
+              "signal": "play_inventor"
+            },
+            {
+              "id": "B",
+              "label": "先看人族，想从熟悉的那栏挑",
+              "signal": "role_player"
+            }
+          ],
+          "design_purpose": "人族、森林之子、鱼人为英版原文族群，简中按玩家熟悉描述。",
+          "interpretation_boundary": "只问虚构魔法、对话背景、像素场景和实际招募、训练、技能栏、读档界面，关卡只讨论游戏计时和虚构资源。",
+          "id": "NATIVE.BATTLEFIELD-PRIEST06.primary"
+        },
+        {
+          "text": "两个训练图标标价不同，你现在会？",
+          "scene": "虚构阵容选页",
+          "question_type": "situational_action",
+          "source_ids": [
+            "BPRIEST_TR"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "先开已买得起的那格",
+              "signal": "growth_keeper"
+            },
+            {
+              "id": "B",
+              "label": "留着金币，想开贵一些的",
+              "signal": "systems_builder"
+            }
+          ],
+          "design_purpose": "人族、森林之子、鱼人为英版原文族群，简中按玩家熟悉描述。",
+          "interpretation_boundary": "只问虚构魔法、对话背景、像素场景和实际招募、训练、技能栏、读档界面，关卡只讨论游戏计时和虚构资源。",
+          "id": "NATIVE.BATTLEFIELD-PRIEST06.alt-1"
+        },
+        {
+          "text": "刚解锁一种新单位，介绍有立绘和数值。先看哪边？",
+          "scene": "虚构阵容选页",
+          "question_type": "situational_action",
+          "source_ids": [
+            "BPRIEST_TR"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "看数字，弄清和已有的差在哪",
+              "signal": "puzzle_breaker"
+            },
+            {
+              "id": "B",
+              "label": "看立绘，想认出它是谁",
+              "signal": "style_director"
+            }
+          ],
+          "design_purpose": "人族、森林之子、鱼人为英版原文族群，简中按玩家熟悉描述。",
+          "interpretation_boundary": "只问虚构魔法、对话背景、像素场景和实际招募、训练、技能栏、读档界面，关卡只讨论游戏计时和虚构资源。",
+          "id": "NATIVE.BATTLEFIELD-PRIEST06.alt-2"
+        }
+      ]
+    },
+    {
+      "id": "NATIVE.BATTLEFIELD-PRIEST07",
+      "number": 7,
+      "variants": [
+        {
+          "text": "回到《战火祭司》，有以前的存档。你想？",
+          "scene": "这一局接着玩",
+          "question_type": "situational_action",
+          "source_ids": [
+            "BPRIEST_STORE",
+            "BPRIEST_SAVE"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "接着原来的祭司走下去",
+              "signal": "growth_keeper"
+            },
+            {
+              "id": "B",
+              "label": "另开一局，换个主角试试",
+              "signal": "play_inventor"
+            }
+          ],
+          "design_purpose": "继续前一次或再次开局与局内收集，本体有存档。",
+          "interpretation_boundary": "只问虚构魔法、对话背景、像素场景和实际招募、训练、技能栏、读档界面，关卡只讨论游戏计时和虚构资源。",
+          "id": "NATIVE.BATTLEFIELD-PRIEST07.primary"
+        },
+        {
+          "text": "屏幕弹出三个图标，你先看哪个？",
+          "scene": "这一局接着玩",
+          "question_type": "situational_action",
+          "source_ids": [
+            "BPRIEST_ICONS",
+            "BPRIEST_TR"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "先看小龙、小鼠这类陌生的图标",
+              "signal": "wanderer"
+            },
+            {
+              "id": "B",
+              "label": "看自己认得的那个",
+              "signal": "feedback_engine"
+            }
+          ],
+          "design_purpose": "继续前一次或再次开局与局内收集，本体有存档。",
+          "interpretation_boundary": "只问虚构魔法、对话背景、像素场景和实际招募、训练、技能栏、读档界面，关卡只讨论游戏计时和虚构资源。",
+          "id": "NATIVE.BATTLEFIELD-PRIEST07.alt-1"
+        },
+        {
+          "text": "金币够花，还留有几个位置。你想先怎么用？",
+          "scene": "这一局接着玩",
+          "question_type": "situational_action",
+          "source_ids": [
+            "BPRIEST_WAVE",
+            "BPRIEST_TR"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "加自己已经用熟的角色",
+              "signal": "practice_seeker"
+            },
+            {
+              "id": "B",
+              "label": "试以前没加过的一个",
+              "signal": "play_inventor"
+            }
+          ],
+          "design_purpose": "继续前一次或再次开局与局内收集，本体有存档。",
+          "interpretation_boundary": "只问虚构魔法、对话背景、像素场景和实际招募、训练、技能栏、读档界面，关卡只讨论游戏计时和虚构资源。",
+          "id": "NATIVE.BATTLEFIELD-PRIEST07.alt-2"
+        }
+      ]
+    },
+    {
+      "id": "NATIVE.BATTLEFIELD-PRIEST08",
+      "number": 8,
+      "variants": [
+        {
+          "text": "还是草地石路那一段，你愿意再玩一轮吗？",
+          "scene": "继续这段关卡",
+          "question_type": "situational_action",
+          "source_ids": [
+            "BPRIEST_WAVE",
+            "BPRIEST_STORE"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "接着看变化，想走到红树林那段",
+              "signal": "wanderer"
+            },
+            {
+              "id": "B",
+              "label": "愿意，想把早期的界面顺一遍",
+              "signal": "practice_seeker"
+            }
+          ],
+          "design_purpose": "不同场景下属于游戏内节奏选择，早期场景可答。",
+          "interpretation_boundary": "只问虚构魔法、对话背景、像素场景和实际招募、训练、技能栏、读档界面，关卡只讨论游戏计时和虚构资源。",
+          "id": "NATIVE.BATTLEFIELD-PRIEST08.primary"
+        },
+        {
+          "text": "蓝帐篷旁刚出来几位队员，你先留意什么？",
+          "scene": "继续这段关卡",
+          "question_type": "situational_action",
+          "source_ids": [
+            "BPRIEST_WAVE",
+            "BPRIEST_TR"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "看看头像和场上的造型能否对上",
+              "signal": "collector"
+            },
+            {
+              "id": "B",
+              "label": "数一下还空着多少个位置",
+              "signal": "systems_builder"
+            }
+          ],
+          "design_purpose": "不同场景下属于游戏内节奏选择，早期场景可答。",
+          "interpretation_boundary": "只问虚构魔法、对话背景、像素场景和实际招募、训练、技能栏、读档界面，关卡只讨论游戏计时和虚构资源。",
+          "id": "NATIVE.BATTLEFIELD-PRIEST08.alt-1"
+        },
+        {
+          "text": "正切换到下一块像素地图，你是怎么看的？",
+          "scene": "继续这段关卡",
+          "question_type": "situational_action",
+          "source_ids": [
+            "BPRIEST_TR",
+            "BPRIEST_FX"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "看金币和计时，心里有数就继续",
+              "signal": "quest_board"
+            },
+            {
+              "id": "B",
+              "label": "看场景变色，记住刚进新地方的感觉",
+              "signal": "style_director"
+            }
+          ],
+          "design_purpose": "不同场景下属于游戏内节奏选择，早期场景可答。",
+          "interpretation_boundary": "只问虚构魔法、对话背景、像素场景和实际招募、训练、技能栏、读档界面，关卡只讨论游戏计时和虚构资源。",
+          "id": "NATIVE.BATTLEFIELD-PRIEST08.alt-2"
+        }
+      ]
+    },
+    {
+      "id": "NATIVE.BATTLEFIELD-PRIEST09",
+      "number": 9,
+      "variants": [
+        {
+          "text": "想到《战火祭司》的开头，你先想起什么？",
+          "scene": "王国印象",
+          "question_type": "experience_reflection",
+          "source_ids": [
+            "BPRIEST_STORE",
+            "BPRIEST_EN"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "王子靠治愈魔法承担守护的事",
+              "signal": "story_keeper"
+            },
+            {
+              "id": "B",
+              "label": "安静王国和怪物同框的反差",
+              "signal": "style_director"
+            }
+          ],
+          "design_purpose": "首段剧情前提和奇幻表现。 ",
+          "interpretation_boundary": "只问虚构魔法、对话背景、像素场景和实际招募、训练、技能栏、读档界面，关卡只讨论游戏计时和虚构资源。",
+          "id": "NATIVE.BATTLEFIELD-PRIEST09.primary"
+        },
+        {
+          "text": "第一次见到场上的绿色治疗圈，什么好认？",
+          "scene": "王国印象",
+          "question_type": "experience_reflection",
+          "source_ids": [
+            "BPRIEST_TR",
+            "BPRIEST_EN"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "跳起来的绿字，终于看懂回了多少",
+              "signal": "feedback_engine"
+            },
+            {
+              "id": "B",
+              "label": "光圈的样子，一亮就看出来了",
+              "signal": "style_director"
+            }
+          ],
+          "design_purpose": "首段剧情前提和奇幻表现。 ",
+          "interpretation_boundary": "只问虚构魔法、对话背景、像素场景和实际招募、训练、技能栏、读档界面，关卡只讨论游戏计时和虚构资源。",
+          "id": "NATIVE.BATTLEFIELD-PRIEST09.alt-1"
+        },
+        {
+          "text": "回想红树林后变暗的地方，你记住了哪样？",
+          "scene": "王国印象",
+          "question_type": "experience_reflection",
+          "source_ids": [
+            "BPRIEST_TR",
+            "BPRIEST_FX"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "鲜红地面接上灰黑地面那一瞬",
+              "signal": "style_director"
+            },
+            {
+              "id": "B",
+              "label": "黄树旁露出另一座绿色巢穴",
+              "signal": "wanderer"
+            }
+          ],
+          "design_purpose": "首段剧情前提和奇幻表现。 ",
+          "interpretation_boundary": "只问虚构魔法、对话背景、像素场景和实际招募、训练、技能栏、读档界面，关卡只讨论游戏计时和虚构资源。",
+          "id": "NATIVE.BATTLEFIELD-PRIEST09.alt-2"
+        }
+      ]
+    },
+    {
+      "id": "NATIVE.BATTLEFIELD-PRIEST10",
+      "number": 10,
+      "variants": [
+        {
+          "text": "第一次看懂技能书，你觉得哪点最顺手？",
+          "scene": "游戏界面印象",
+          "question_type": "experience_reflection",
+          "source_ids": [
+            "BPRIEST_INV",
+            "BPRIEST_TR"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "用得着的魔法集中放在一起",
+              "signal": "systems_builder"
+            },
+            {
+              "id": "B",
+              "label": "把图标拖到想用的键位",
+              "signal": "feedback_engine"
+            }
+          ],
+          "design_purpose": "通过真实 HUD、技能书和星级训练页回顾乐趣。",
+          "interpretation_boundary": "只问虚构魔法、对话背景、像素场景和实际招募、训练、技能栏、读档界面，关卡只讨论游戏计时和虚构资源。",
+          "id": "NATIVE.BATTLEFIELD-PRIEST10.primary"
+        },
+        {
+          "text": "那排带锁剪影里，哪种变化你更想看？",
+          "scene": "游戏界面印象",
+          "question_type": "experience_reflection",
+          "source_ids": [
+            "BPRIEST_TR"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "有一格终于从剪影变成了立绘",
+              "signal": "collector"
+            },
+            {
+              "id": "B",
+              "label": "看懂一栏不同星级的关系",
+              "signal": "puzzle_breaker"
+            }
+          ],
+          "design_purpose": "通过真实 HUD、技能书和星级训练页回顾乐趣。",
+          "interpretation_boundary": "只问虚构魔法、对话背景、像素场景和实际招募、训练、技能栏、读档界面，关卡只讨论游戏计时和虚构资源。",
+          "id": "NATIVE.BATTLEFIELD-PRIEST10.alt-1"
+        },
+        {
+          "text": "几波之后，哪条小数字让你最有进展感？",
+          "scene": "游戏界面印象",
+          "question_type": "experience_reflection",
+          "source_ids": [
+            "BPRIEST_WAVE",
+            "BPRIEST_TR"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "波数超过上次停下的位置",
+              "signal": "rank_worker"
+            },
+            {
+              "id": "B",
+              "label": "金币终于够买之前看中的一格",
+              "signal": "growth_keeper"
+            }
+          ],
+          "design_purpose": "通过真实 HUD、技能书和星级训练页回顾乐趣。",
+          "interpretation_boundary": "只问虚构魔法、对话背景、像素场景和实际招募、训练、技能栏、读档界面，关卡只讨论游戏计时和虚构资源。",
+          "id": "NATIVE.BATTLEFIELD-PRIEST10.alt-2"
+        }
+      ]
+    },
+    {
+      "id": "NATIVE.BATTLEFIELD-PRIEST11",
+      "number": 11,
+      "variants": [
+        {
+          "text": "玩治愈主角时，你更喜欢哪个部分？",
+          "scene": "祭司和魔法手感",
+          "question_type": "experience_reflection",
+          "source_ids": [
+            "BPRIEST_EN",
+            "BPRIEST_TR"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "看到几位队员状态渐渐恢复",
+              "signal": "social_spark"
+            },
+            {
+              "id": "B",
+              "label": "自己决定魔法栏怎么排",
+              "signal": "build_alchemist"
+            }
+          ],
+          "design_purpose": "只回顾拾取和动画，不涉及实战操作。",
+          "interpretation_boundary": "只问虚构魔法、对话背景、像素场景和实际招募、训练、技能栏、读档界面，关卡只讨论游戏计时和虚构资源。",
+          "id": "NATIVE.BATTLEFIELD-PRIEST11.primary"
+        },
+        {
+          "text": "捡到新技能那会儿，你记得什么？",
+          "scene": "祭司和魔法手感",
+          "question_type": "experience_reflection",
+          "source_ids": [
+            "BPRIEST_STORE",
+            "BPRIEST_INV"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "换上后第一次看到它亮起来",
+              "signal": "feedback_engine"
+            },
+            {
+              "id": "B",
+              "label": "新图标跳出来，能收进技能书",
+              "signal": "collector"
+            }
+          ],
+          "design_purpose": "只回顾拾取和动画，不涉及实战操作。",
+          "interpretation_boundary": "只问虚构魔法、对话背景、像素场景和实际招募、训练、技能栏、读档界面，关卡只讨论游戏计时和虚构资源。",
+          "id": "NATIVE.BATTLEFIELD-PRIEST11.alt-1"
+        },
+        {
+          "text": "玩到场上颜色多起来，你觉得什么更有意思？",
+          "scene": "祭司和魔法手感",
+          "question_type": "experience_reflection",
+          "source_ids": [
+            "BPRIEST_TR",
+            "BPRIEST_FX"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "认出不同魔法特效各长什么样",
+              "signal": "style_director"
+            },
+            {
+              "id": "B",
+              "label": "记清四格里都有哪几种能力",
+              "signal": "practice_seeker"
+            }
+          ],
+          "design_purpose": "只回顾拾取和动画，不涉及实战操作。",
+          "interpretation_boundary": "只问虚构魔法、对话背景、像素场景和实际招募、训练、技能栏、读档界面，关卡只讨论游戏计时和虚构资源。",
+          "id": "NATIVE.BATTLEFIELD-PRIEST11.alt-2"
+        }
+      ]
+    },
+    {
+      "id": "NATIVE.BATTLEFIELD-PRIEST12",
+      "number": 12,
+      "variants": [
+        {
+          "text": "说起蓝帐篷旁的第一段，你还想看哪面？",
+          "scene": "记住哪一局",
+          "question_type": "experience_reflection",
+          "source_ids": [
+            "BPRIEST_WAVE",
+            "BPRIEST_TR"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "看一眼那条石路和草地原来的样子",
+              "signal": "style_director"
+            },
+            {
+              "id": "B",
+              "label": "把上次看漏的技能书好好翻一翻",
+              "signal": "collector"
+            }
+          ],
+          "design_purpose": "一开局就能理解的目标与按进度开放的后续。",
+          "interpretation_boundary": "只问虚构魔法、对话背景、像素场景和实际招募、训练、技能栏、读档界面，关卡只讨论游戏计时和虚构资源。",
+          "id": "NATIVE.BATTLEFIELD-PRIEST12.primary"
+        },
+        {
+          "text": "多开几局后，什么最容易让你想再来一次？",
+          "scene": "记住哪一局",
+          "question_type": "experience_reflection",
+          "source_ids": [
+            "BPRIEST_STORE",
+            "BPRIEST_TR"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "某个主角我还没用习惯",
+              "signal": "practice_seeker"
+            },
+            {
+              "id": "B",
+              "label": "还有另一栏的角色没试过",
+              "signal": "play_inventor"
+            }
+          ],
+          "design_purpose": "一开局就能理解的目标与按进度开放的后续。",
+          "interpretation_boundary": "只问虚构魔法、对话背景、像素场景和实际招募、训练、技能栏、读档界面，关卡只讨论游戏计时和虚构资源。",
+          "id": "NATIVE.BATTLEFIELD-PRIEST12.alt-1"
+        },
+        {
+          "text": "新版切场动画过后，你更舍不得哪种画面？",
+          "scene": "记住哪一局",
+          "question_type": "experience_reflection",
+          "source_ids": [
+            "BPRIEST_FX",
+            "BPRIEST_TR"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "蓝帐和旗子每波都在那里",
+              "signal": "cozy_resident"
+            },
+            {
+              "id": "B",
+              "label": "下一幕没见过的地面和树色",
+              "signal": "wanderer"
+            }
+          ],
+          "design_purpose": "一开局就能理解的目标与按进度开放的后续。",
+          "interpretation_boundary": "只问虚构魔法、对话背景、像素场景和实际招募、训练、技能栏、读档界面，关卡只讨论游戏计时和虚构资源。",
+          "id": "NATIVE.BATTLEFIELD-PRIEST12.alt-2"
+        }
+      ]
+    }
+  ],
+  "version": "0.5.0+3869bb528f03"
+}

@@ -1,0 +1,1016 @@
+{
+  "id": "drivingteststeam",
+  "title": "驾考模拟器",
+  "game_ids": [
+    "steam-1815440"
+  ],
+  "scope": "Lawliet 原生 Windows 本体的青岛取材科二四项、自动挡科三和游戏练习界面。",
+  "author_review": "edition_verified_official_mechanics_checked_and_copy_reviewed",
+  "player_trial": "not_performed",
+  "status": "released_exploratory",
+  "editorial_notes": [
+    "Steam 正式名称《驾考模拟器》／Chinese Driving Test Simulator，App 1815440。Steam 页面发售日显示 2021-12-31，中文同期开售为 2022-01-01。",
+    "科目二只采本体四个评分区，练习支持车内与外部镜头，模拟用车内；科目三只采自动挡模拟。",
+    "题面只问游戏 UI、视角和本人经历，反馈只关乎游戏过程。没有赛后录像、扣分表、现场跑法或现实考试标准。"
+  ],
+  "modes": [
+    {
+      "id": "default",
+      "label": "驾考模拟器 · Steam Windows",
+      "initial_variants": {}
+    }
+  ],
+  "slots": [
+    {
+      "id": "CDTSS01",
+      "number": 1,
+      "scene": "主界面先点哪一科",
+      "variants": [
+        {
+          "id": "CDTSS01.V1",
+          "scene": "两科第一局",
+          "text": "主界面只想开一局。你进科二的场地练习，还是去看科三自动挡模拟？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "CDTS_MENU",
+            "CDTS_TWO",
+            "CDTS_THREE"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "科二，想先在同一个围场里认认有哪些区域",
+              "signal": "wanderer"
+            },
+            {
+              "id": "B",
+              "label": "科三，想看看这个游戏完整路考是怎样呈现的",
+              "signal": "play_inventor"
+            }
+          ],
+          "design_purpose": "科二练习、科三界面和考试菜单。",
+          "interpretation_boundary": "仅回想本人玩过的 Lawliet Steam 版游戏界面、练习和虚拟考试。"
+        },
+        {
+          "id": "CDTSS01.ALT1",
+          "scene": "先读游戏教程还是先进练习",
+          "text": "对科二的场地图没印象。你先读游戏教程，还是按练习进场自己看？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "CDTS_TWO",
+            "CDTS_MENU",
+            "CDTS_GROUND"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "先进场，好奇车窗外有哪些游戏布景",
+              "signal": "wanderer"
+            },
+            {
+              "id": "B",
+              "label": "读教程，想先知道游戏会显示哪些项目",
+              "signal": "navigation_information_review"
+            }
+          ],
+          "design_purpose": "科二练习、科三界面和考试菜单。",
+          "interpretation_boundary": "仅回想本人玩过的 Lawliet Steam 版游戏界面、练习和虚拟考试。"
+        },
+        {
+          "id": "CDTSS01.ALT2",
+          "scene": "科三练习或完整模拟",
+          "text": "科三页面里能选练习和模拟。你想下一局跟着考试提示，还是自己先看看这张图？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "CDTS_THREE",
+            "CDTS_VOICE"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "开模拟，想体验游戏按它的流程推进",
+              "signal": "feedback_engine"
+            },
+            {
+              "id": "B",
+              "label": "进练习，喜欢自己从画面里先认出几处地方",
+              "signal": "wanderer"
+            }
+          ],
+          "design_purpose": "科二练习、科三界面和考试菜单。",
+          "interpretation_boundary": "仅回想本人玩过的 Lawliet Steam 版游戏界面、练习和虚拟考试。"
+        }
+      ]
+    },
+    {
+      "id": "CDTSS02",
+      "number": 2,
+      "scene": "科二练习在哪个区域多待一会儿",
+      "variants": [
+        {
+          "id": "CDTSS02.V1",
+          "scene": "入库区和侧方停车区",
+          "text": "科二自由练习里，入库区和侧方停车区都到了。你先在哪个区域多玩一会？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "CDTS_TWO",
+            "CDTS_GROUND"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "侧方区，想看看同样的游戏车换个场地是什么感觉",
+              "signal": "play_inventor"
+            },
+            {
+              "id": "B",
+              "label": "入库区，想把刚才还没试顺的项目再练几次",
+              "signal": "practice_seeker"
+            }
+          ],
+          "design_purpose": "四个原版区域的空间和游戏偏好。",
+          "interpretation_boundary": "仅回想本人玩过的 Lawliet Steam 版游戏界面、练习和虚拟考试。"
+        },
+        {
+          "id": "CDTSS02.ALT1",
+          "scene": "曲线区与直角区域",
+          "text": "练习只剩一会儿。你想留在连续弯道那块，还是去另一个直角区域？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "CDTS_TWO",
+            "CDTS_GROUND"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "去曲线区，记得刚才长长一片路的样子，想再看看",
+              "signal": "style_director"
+            },
+            {
+              "id": "B",
+              "label": "去直角区域，想换到一个范围小的项目再试一次",
+              "signal": "pace_flexible"
+            }
+          ],
+          "design_purpose": "四个原版区域的空间和游戏偏好。",
+          "interpretation_boundary": "仅回想本人玩过的 Lawliet Steam 版游戏界面、练习和虚拟考试。"
+        },
+        {
+          "id": "CDTSS02.ALT2",
+          "scene": "重复没通过的区域或一趟认场地",
+          "text": "刚练了一次侧方。你先留在这项多接一轮，还是先看看科二场地还摆了哪些区域？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "CDTS_TWO",
+            "CDTS_GROUND",
+            "CDTS_MENU"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "先看其他区域，想把它们在地图上的位置认出来",
+              "signal": "wanderer"
+            },
+            {
+              "id": "B",
+              "label": "再练一轮，希望游戏里这一项能完整做完",
+              "signal": "practice_seeker"
+            }
+          ],
+          "design_purpose": "四个原版区域的空间和游戏偏好。",
+          "interpretation_boundary": "仅回想本人玩过的 Lawliet Steam 版游戏界面、练习和虚拟考试。"
+        }
+      ]
+    },
+    {
+      "id": "CDTSS03",
+      "number": 3,
+      "scene": "把什么提示留在屏幕上",
+      "variants": [
+        {
+          "id": "CDTSS03.V1",
+          "scene": "模拟考文字开或关",
+          "text": "科二模拟考还没进。你勾上“开启文字提示”，还是只留电子考官的声音？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "CDTS_MENU",
+            "CDTS_RESULT"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "勾上文字，想把屏幕上出现的项目名看清",
+              "signal": "navigation_information_review"
+            },
+            {
+              "id": "B",
+              "label": "只听声音，想体会游戏里的考官怎样逐条播报",
+              "signal": "role_player"
+            }
+          ],
+          "design_purpose": "真实 \"开启文字提示\"、考官播报和无提示练习。",
+          "interpretation_boundary": "仅回想本人玩过的 Lawliet Steam 版游戏界面、练习和虚拟考试。"
+        },
+        {
+          "id": "CDTSS03.ALT1",
+          "scene": "无播报自由练习或重新听到播报",
+          "text": "练习场很安静。你再玩一会儿自由练习，还是退出去开有考官播报的模拟考？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "CDTS_MENU",
+            "CDTS_RESULT"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "开模拟，想听整段游戏的项目怎样接起来",
+              "signal": "feedback_engine"
+            },
+            {
+              "id": "B",
+              "label": "留练习，今天想自己慢慢认场地",
+              "signal": "cozy_resident"
+            }
+          ],
+          "design_purpose": "真实 \"开启文字提示\"、考官播报和无提示练习。",
+          "interpretation_boundary": "仅回想本人玩过的 Lawliet Steam 版游戏界面、练习和虚拟考试。"
+        },
+        {
+          "id": "CDTSS03.ALT2",
+          "scene": "科三开局文字还是听播报",
+          "text": "科三灯光模拟里，如果那次屏幕也有字，你先看题面出现了什么，还是等游戏把话说完？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "CDTS_VOICE",
+            "CDTS_RESULT"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "先看字，想把这条游戏提示在心里对一下",
+              "signal": "navigation_information_review"
+            },
+            {
+              "id": "B",
+              "label": "先听完，跟着这段声音的节奏更有代入感",
+              "signal": "role_player"
+            }
+          ],
+          "design_purpose": "真实 \"开启文字提示\"、考官播报和无提示练习。",
+          "interpretation_boundary": "仅回想本人玩过的 Lawliet Steam 版游戏界面、练习和虚拟考试。"
+        }
+      ]
+    },
+    {
+      "id": "CDTSS04",
+      "number": 4,
+      "scene": "练习的时候屏幕怎么摆",
+      "variants": [
+        {
+          "id": "CDTSS04.V1",
+          "scene": "车内或外部鸟瞰",
+          "text": "只在科二练习。你想留第一人称，还是切到外面从高处看小车？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "CDTS_CAM"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "鸟瞰，想一眼看清这块练习区有多大",
+              "signal": "navigation_information_review"
+            },
+            {
+              "id": "B",
+              "label": "车内，想用这个视角逛完场地",
+              "signal": "role_player"
+            }
+          ],
+          "design_purpose": "科二两种实际镜头与车内 HUD。",
+          "interpretation_boundary": "仅回想本人玩过的 Lawliet Steam 版游戏界面、练习和虚拟考试。"
+        },
+        {
+          "id": "CDTSS04.ALT1",
+          "scene": "从外部看布局或回到窗内",
+          "text": "刚用鸟瞰看清侧方区。下一轮继续留外部视角，还是切回车内看同一处？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "CDTS_CAM",
+            "CDTS_GROUND"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "留在外面，还想看这处和其他区域怎么连",
+              "signal": "wanderer"
+            },
+            {
+              "id": "B",
+              "label": "切回车内，好奇外面看到的线到窗边会是怎样",
+              "signal": "play_inventor"
+            }
+          ],
+          "design_purpose": "科二两种实际镜头与车内 HUD。",
+          "interpretation_boundary": "仅回想本人玩过的 Lawliet Steam 版游戏界面、练习和虚拟考试。"
+        },
+        {
+          "id": "CDTSS04.ALT2",
+          "scene": "车窗上方 HUD 还是玻璃后画面",
+          "text": "科二练习的车内画面里，车窗上方有游戏读数。试玩时你先瞄一眼它，还是先看窗外场景？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "CDTS_CAM",
+            "CDTS_GROUND"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "看窗外，想先认一认眼前的蓝色牌子",
+              "signal": "wanderer"
+            },
+            {
+              "id": "B",
+              "label": "瞄一眼读数，看看这次出现哪些变化",
+              "signal": "navigation_information_review"
+            }
+          ],
+          "design_purpose": "科二两种实际镜头与车内 HUD。",
+          "interpretation_boundary": "仅回想本人玩过的 Lawliet Steam 版游戏界面、练习和虚拟考试。"
+        }
+      ]
+    },
+    {
+      "id": "CDTSS05",
+      "number": 5,
+      "scene": "没过后要怎么接下一局",
+      "variants": [
+        {
+          "id": "CDTSS05.V1",
+          "scene": "回主界面再考或进同一场地练",
+          "text": "科二刚弹出考试失败。回主菜单后，你再开一轮考试，还是去同一个场地自由练？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "CDTS_RESULT",
+            "CDTS_MENU",
+            "CDTS_TWO"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "再开考试，刚才没到的地方想接着试",
+              "signal": "practice_seeker"
+            },
+            {
+              "id": "B",
+              "label": "走自由练习，先把这场进了哪几块地方想清楚",
+              "signal": "navigation_information_review"
+            }
+          ],
+          "design_purpose": "重新进场或转练习，提问失败后的反馈。",
+          "interpretation_boundary": "仅回想本人玩过的 Lawliet Steam 版游戏界面、练习和虚拟考试。"
+        },
+        {
+          "id": "CDTSS05.ALT1",
+          "scene": "先听这一条扣分还是之后再想",
+          "text": "游戏宣布这一轮结束。你先听完它说的项目，还是记住刚才那一幕就回主界面？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "CDTS_RESULT"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "回主界面，想按刚记得的画面重新玩一轮",
+              "signal": "practice_seeker"
+            },
+            {
+              "id": "B",
+              "label": "听完，想弄清游戏判失败的是哪一项",
+              "signal": "game_recording"
+            }
+          ],
+          "design_purpose": "重新进场或转练习，提问失败后的反馈。",
+          "interpretation_boundary": "仅回想本人玩过的 Lawliet Steam 版游戏界面、练习和虚拟考试。"
+        },
+        {
+          "id": "CDTSS05.ALT2",
+          "scene": "一时没过换日程还是另选项目",
+          "text": "科三模拟在开头结束了。还想玩一局，你再开同一科，还是换科二在场地里逛一下？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "CDTS_VOICE",
+            "CDTS_RESULT",
+            "CDTS_MENU",
+            "CDTS_GROUND"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "再开同一科，想把这回没见到的后半段玩出来",
+              "signal": "feedback_engine"
+            },
+            {
+              "id": "B",
+              "label": "换科二，想换个安静场景再慢慢玩",
+              "signal": "cozy_resident"
+            }
+          ],
+          "design_purpose": "重新进场或转练习，提问失败后的反馈。",
+          "interpretation_boundary": "仅回想本人玩过的 Lawliet Steam 版游戏界面、练习和虚拟考试。"
+        }
+      ]
+    },
+    {
+      "id": "CDTSS06",
+      "number": 6,
+      "scene": "要留出完整一轮还是一小段",
+      "variants": [
+        {
+          "id": "CDTSS06.V1",
+          "scene": "科二完整考试与单区自练",
+          "text": "能留几分钟给科二时，你开一轮模拟考试，还是只去曲线区看一阵？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "CDTS_TWO",
+            "CDTS_GROUND",
+            "CDTS_RESULT"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "去曲线区，想在不用等结算的场地里慢慢转一圈",
+              "signal": "pace_flexible"
+            },
+            {
+              "id": "B",
+              "label": "开模拟，想听到这一轮最后给出的结果",
+              "signal": "feedback_engine"
+            }
+          ],
+          "design_purpose": "入口、时长偏好和自由练习的选择。",
+          "interpretation_boundary": "仅回想本人玩过的 Lawliet Steam 版游戏界面、练习和虚拟考试。"
+        },
+        {
+          "id": "CDTSS06.ALT1",
+          "scene": "自己的路线与继续熟悉的位置",
+          "text": "科二练习场碰到几个蓝色牌子。下一轮你去没到过的区域，还是只认刚才去过的一片？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "CDTS_GROUND",
+            "CDTS_MENU"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "去没到过的地方，想知道这张围场还有什么",
+              "signal": "wanderer"
+            },
+            {
+              "id": "B",
+              "label": "留熟悉的地方，想把这里在画面里的样子记牢",
+              "signal": "practice_seeker"
+            }
+          ],
+          "design_purpose": "入口、时长偏好和自由练习的选择。",
+          "interpretation_boundary": "仅回想本人玩过的 Lawliet Steam 版游戏界面、练习和虚拟考试。"
+        },
+        {
+          "id": "CDTSS06.ALT2",
+          "scene": "刚通过科二后去哪",
+          "text": "科二第一次过了。你接着看看科三，还是再开一趟科二模拟？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "CDTS_TWO",
+            "CDTS_THREE",
+            "CDTS_FULL"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "再开科二，想体会一下完整通过后的第二次",
+              "signal": "practice_seeker"
+            },
+            {
+              "id": "B",
+              "label": "去科三，这作另一个考试入口还没正经试过",
+              "signal": "play_inventor"
+            }
+          ],
+          "design_purpose": "入口、时长偏好和自由练习的选择。",
+          "interpretation_boundary": "仅回想本人玩过的 Lawliet Steam 版游戏界面、练习和虚拟考试。"
+        }
+      ]
+    },
+    {
+      "id": "CDTSS07",
+      "number": 7,
+      "scene": "第一次遇到虚拟路上的其他车",
+      "variants": [
+        {
+          "id": "CDTSS07.V1",
+          "scene": "有其他车的线路或封闭区域",
+          "text": "想看游戏里的 AI 车辆。你进有路上车辆的科三，还是在科二的围场里再看看？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "CDTS_THREE",
+            "CDTS_GROUND"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "科三，想看当场景多了别的车会变得怎样",
+              "signal": "play_inventor"
+            },
+            {
+              "id": "B",
+              "label": "科二，想仔细看看场内那些摆好的牌子",
+              "signal": "wanderer"
+            }
+          ],
+          "design_purpose": "看场景再选择玩法，不涉及现场操作。",
+          "interpretation_boundary": "仅回想本人玩过的 Lawliet Steam 版游戏界面、练习和虚拟考试。"
+        },
+        {
+          "id": "CDTSS07.ALT1",
+          "scene": "从科三练习记场景或开带播报的全程",
+          "text": "科三已从练习看过一趟。你再逛一遍它的学校路段，还是用模拟模式听游戏报项目？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "CDTS_THREE",
+            "CDTS_VOICE"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "开模拟，想看看同一张图有播报后怎样串起来",
+              "signal": "feedback_engine"
+            },
+            {
+              "id": "B",
+              "label": "再逛一趟，想把窗外记得最清楚的地方认出来",
+              "signal": "wanderer"
+            }
+          ],
+          "design_purpose": "看场景再选择玩法，不涉及现场操作。",
+          "interpretation_boundary": "仅回想本人玩过的 Lawliet Steam 版游戏界面、练习和虚拟考试。"
+        },
+        {
+          "id": "CDTSS07.ALT2",
+          "scene": "先看游戏考试车还是路过的车",
+          "text": "在科三练习中，屏幕里出现别的车辆。你多看两眼考试车，还是先沿着画面认识下一个区域？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "CDTS_THREE",
+            "CDTS_DESIGN"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "多看考试车，喜欢游戏把这里做得像也有人在考试",
+              "signal": "role_player"
+            },
+            {
+              "id": "B",
+              "label": "认识下个区域，想多看一点现在还没见过的场景",
+              "signal": "wanderer"
+            }
+          ],
+          "design_purpose": "看场景再选择玩法，不涉及现场操作。",
+          "interpretation_boundary": "仅回想本人玩过的 Lawliet Steam 版游戏界面、练习和虚拟考试。"
+        }
+      ]
+    },
+    {
+      "id": "CDTSS08",
+      "number": 8,
+      "scene": "想慢玩或按游戏的安排",
+      "variants": [
+        {
+          "id": "CDTSS08.V1",
+          "scene": "第一次跳出红字后换提醒",
+          "text": "第一轮没过，文字提示没开。下一轮保留刚才的设置，还是加上文字再试？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "CDTS_MENU",
+            "CDTS_RESULT"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "加文字，想找出哪一个名字一出来我就没认到",
+              "signal": "navigation_information_review"
+            },
+            {
+              "id": "B",
+              "label": "保留，我想看看只靠刚才那套提示能不能走完",
+              "signal": "practice_seeker"
+            }
+          ],
+          "design_purpose": "通过游戏菜单调整今天的体验节奏。",
+          "interpretation_boundary": "仅回想本人玩过的 Lawliet Steam 版游戏界面、练习和虚拟考试。"
+        },
+        {
+          "id": "CDTSS08.ALT1",
+          "scene": "留一张游戏截图还是开下一局",
+          "text": "科二已经跑完整场。你想先截一张通过画面，还是回菜单直接开下一局？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "CDTS_FULL",
+            "CDTS_RESULT"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "留图，想记住这次游戏终于给出的结果",
+              "signal": "game_recording"
+            },
+            {
+              "id": "B",
+              "label": "开下一局，想让刚刚玩顺的感觉继续一会",
+              "signal": "practice_seeker"
+            }
+          ],
+          "design_purpose": "通过游戏菜单调整今天的体验节奏。",
+          "interpretation_boundary": "仅回想本人玩过的 Lawliet Steam 版游戏界面、练习和虚拟考试。"
+        },
+        {
+          "id": "CDTSS08.ALT2",
+          "scene": "主菜单的车模型和另一个模式",
+          "text": "回主界面后，你多看一眼写着“考试车辆”的模型，还是点另一科看它的场地？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "CDTS_MENU",
+            "CDTS_DESIGN"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "看另一科，想知道窗外会不会换成另一种景色",
+              "signal": "wanderer"
+            },
+            {
+              "id": "B",
+              "label": "多看一眼模型，喜欢这台普通小车也能做成游戏主角",
+              "signal": "style_director"
+            }
+          ],
+          "design_purpose": "通过游戏菜单调整今天的体验节奏。",
+          "interpretation_boundary": "仅回想本人玩过的 Lawliet Steam 版游戏界面、练习和虚拟考试。"
+        }
+      ]
+    },
+    {
+      "id": "CDTSS09",
+      "number": 9,
+      "scene": "最像进入原版模拟的是哪一幕",
+      "variants": [
+        {
+          "id": "CDTSS09.V1",
+          "scene": "车型字样与蓝色标牌",
+          "text": "第一次进游戏，记得更深是菜单车上的“考试车辆”，还是科二考场的蓝牌？",
+          "question_type": "experience_reflection",
+          "source_ids": [
+            "CDTS_MENU",
+            "CDTS_GROUND"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "考试车辆，界面打开就觉得进的是这一作",
+              "signal": "style_director"
+            },
+            {
+              "id": "B",
+              "label": "场地蓝牌，读到上面才知道这片地方是做什么的",
+              "signal": "wanderer"
+            }
+          ],
+          "design_purpose": "原生画面、场景和与声效分别回顾。",
+          "interpretation_boundary": "仅回想本人玩过的 Lawliet Steam 版游戏界面、练习和虚拟考试。"
+        },
+        {
+          "id": "CDTSS09.ALT1",
+          "scene": "电子考官或环境的鸟声",
+          "text": "游戏关掉后还记得哪种声音？电子考官的一段播报，还是考场外的鸟叫？",
+          "question_type": "experience_reflection",
+          "source_ids": [
+            "CDTS_RESULT",
+            "CDTS_VOICE"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "鸟叫，场地安静下来后反而记得更久",
+              "signal": "cozy_resident"
+            },
+            {
+              "id": "B",
+              "label": "电子考官，听见没几句就进入游戏的节奏",
+              "signal": "role_player"
+            }
+          ],
+          "design_purpose": "原生画面、场景和与声效分别回顾。",
+          "interpretation_boundary": "仅回想本人玩过的 Lawliet Steam 版游戏界面、练习和虚拟考试。"
+        },
+        {
+          "id": "CDTSS09.ALT2",
+          "scene": "科二围线和科三车辆",
+          "text": "最先想到的是科二场地的一排线，还是科三里一辆辆经过的其他车辆？",
+          "question_type": "experience_reflection",
+          "source_ids": [
+            "CDTS_GROUND",
+            "CDTS_THREE"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "科二的线，喜欢几块区域在窗外排得一眼认识",
+              "signal": "style_director"
+            },
+            {
+              "id": "B",
+              "label": "科三的车，觉得场地不只是我和几个标记",
+              "signal": "role_player"
+            }
+          ],
+          "design_purpose": "原生画面、场景和与声效分别回顾。",
+          "interpretation_boundary": "仅回想本人玩过的 Lawliet Steam 版游戏界面、练习和虚拟考试。"
+        }
+      ]
+    },
+    {
+      "id": "CDTSS10",
+      "number": 10,
+      "scene": "哪一次让你觉得进步了",
+      "variants": [
+        {
+          "id": "CDTSS10.V1",
+          "scene": "第一次完整打出分数或熟悉小区",
+          "text": "最有成就感的是科二整场出了成绩，还是有一小块练习场你终于一眼认得？",
+          "question_type": "experience_reflection",
+          "source_ids": [
+            "CDTS_FULL",
+            "CDTS_GROUND",
+            "CDTS_RESULT"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "那块场地，最初走两遍还是弄不清每段在哪",
+              "signal": "practice_seeker"
+            },
+            {
+              "id": "B",
+              "label": "整场成绩，从第一段一直打到游戏给结果",
+              "signal": "feedback_engine"
+            }
+          ],
+          "design_purpose": "回忆完成的环节、声音和练习差别。",
+          "interpretation_boundary": "仅回想本人玩过的 Lawliet Steam 版游戏界面、练习和虚拟考试。"
+        },
+        {
+          "id": "CDTSS10.ALT1",
+          "scene": "理解游戏播报或终于看完路线",
+          "text": "科三比上一回多玩了一段。你更记得听明白了考官的提示，还是看到之前没走到的部分？",
+          "question_type": "experience_reflection",
+          "source_ids": [
+            "CDTS_THREE",
+            "CDTS_VOICE"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "听懂提示，游戏说到那页我终于能对上",
+              "signal": "navigation_information_review"
+            },
+            {
+              "id": "B",
+              "label": "到新地方，第一次知道前半段过了后面长什么样",
+              "signal": "wanderer"
+            }
+          ],
+          "design_purpose": "回忆完成的环节、声音和练习差别。",
+          "interpretation_boundary": "仅回想本人玩过的 Lawliet Steam 版游戏界面、练习和虚拟考试。"
+        },
+        {
+          "id": "CDTSS10.ALT2",
+          "scene": "记住模拟失分一项或练到能重试",
+          "text": "回想第一次模拟没过，最有印象的是播报说了哪一项，还是后来回练习又试通了？",
+          "question_type": "experience_reflection",
+          "source_ids": [
+            "CDTS_RESULT",
+            "CDTS_TWO"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "又试通了，记得在同一区域玩了几回才顺",
+              "signal": "practice_seeker"
+            },
+            {
+              "id": "B",
+              "label": "那项播报，想得起屏幕留下的具体反馈",
+              "signal": "game_recording"
+            }
+          ],
+          "design_purpose": "回忆完成的环节、声音和练习差别。",
+          "interpretation_boundary": "仅回想本人玩过的 Lawliet Steam 版游戏界面、练习和虚拟考试。"
+        }
+      ]
+    },
+    {
+      "id": "CDTSS11",
+      "number": 11,
+      "scene": "练习的镜头怎样留在脑子里",
+      "variants": [
+        {
+          "id": "CDTSS11.V1",
+          "scene": "第一人称和外部看全场",
+          "text": "回想科二练习，你第一眼出现的是方向盘和窗框，还是从外面看到的小车和整块地？",
+          "question_type": "experience_reflection",
+          "source_ids": [
+            "CDTS_CAM"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "窗框，喜欢像坐进去以后才看得见外面",
+              "signal": "role_player"
+            },
+            {
+              "id": "B",
+              "label": "外面，看见小车旁边还有一圈搭好的场地",
+              "signal": "style_director"
+            }
+          ],
+          "design_purpose": "车载和俯看的不同记忆。",
+          "interpretation_boundary": "仅回想本人玩过的 Lawliet Steam 版游戏界面、练习和虚拟考试。"
+        },
+        {
+          "id": "CDTSS11.ALT1",
+          "scene": "后视镜动画还是上方 HUD",
+          "text": "最像这作才有的细节，是车内两边的后视镜小画面，还是窗上方的游戏仪表？",
+          "question_type": "experience_reflection",
+          "source_ids": [
+            "CDTS_CAM"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "仪表，后来一瞄就知道当前游戏提示放哪",
+              "signal": "navigation_information_review"
+            },
+            {
+              "id": "B",
+              "label": "后视镜，第一次发现小画面也会跟着场景动",
+              "signal": "style_director"
+            }
+          ],
+          "design_purpose": "车载和俯看的不同记忆。",
+          "interpretation_boundary": "仅回想本人玩过的 Lawliet Steam 版游戏界面、练习和虚拟考试。"
+        },
+        {
+          "id": "CDTSS11.ALT2",
+          "scene": "切外部第一次认场或进入考试的限制",
+          "text": "印象更深的是第一次在练习切到外部镜头，还是考试以后只用车内镜头？",
+          "question_type": "experience_reflection",
+          "source_ids": [
+            "CDTS_CAM",
+            "CDTS_RESULT"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "切外部，终于看到了最初一直认不清的布局",
+              "signal": "wanderer"
+            },
+            {
+              "id": "B",
+              "label": "只看车内，忽然觉得这一轮和练习不是同一种气氛",
+              "signal": "role_player"
+            }
+          ],
+          "design_purpose": "车载和俯看的不同记忆。",
+          "interpretation_boundary": "仅回想本人玩过的 Lawliet Steam 版游戏界面、练习和虚拟考试。"
+        }
+      ]
+    },
+    {
+      "id": "CDTSS12",
+      "number": 12,
+      "scene": "它像一个游戏的地方是什么",
+      "variants": [
+        {
+          "id": "CDTSS12.V1",
+          "scene": "场景和一整轮反馈",
+          "text": "如果要介绍这款游戏，你会先提惜福镇取材的场景，还是每轮最后有考官反馈？",
+          "question_type": "experience_reflection",
+          "source_ids": [
+            "CDTS_DESIGN",
+            "CDTS_RESULT",
+            "CDTS_THREE"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "先提反馈，最记得每次结束它都会给个明确结果",
+              "signal": "feedback_engine"
+            },
+            {
+              "id": "B",
+              "label": "先提场景，地图有几处一看到就觉得很像这作",
+              "signal": "wanderer"
+            }
+          ],
+          "design_purpose": "对原作体验的回顾，无现实能力推断。",
+          "interpretation_boundary": "仅回想本人玩过的 Lawliet Steam 版游戏界面、练习和虚拟考试。"
+        },
+        {
+          "id": "CDTSS12.ALT1",
+          "scene": "灯光模拟开场或后面的学校路段",
+          "text": "科三只留下一个片段。你会留灯光模拟开头的那段语音，还是后来开到学校路段的画面？",
+          "question_type": "experience_reflection",
+          "source_ids": [
+            "CDTS_VOICE",
+            "CDTS_THREE"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "灯光开头，几句播报一响就有开始考试的感觉",
+              "signal": "role_player"
+            },
+            {
+              "id": "B",
+              "label": "学校路段，最意外在虚拟考场里会看到这些场景",
+              "signal": "wanderer"
+            }
+          ],
+          "design_purpose": "对原作体验的回顾，无现实能力推断。",
+          "interpretation_boundary": "仅回想本人玩过的 Lawliet Steam 版游戏界面、练习和虚拟考试。"
+        },
+        {
+          "id": "CDTSS12.ALT2",
+          "scene": "冷色主界面和等待成绩",
+          "text": "你更能认出的是主界面的冷色小车，还是一轮结束后等到成绩反馈的那一刻？",
+          "question_type": "experience_reflection",
+          "source_ids": [
+            "CDTS_MENU",
+            "CDTS_RESULT"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "成绩，等了这一轮，还是最记得游戏最后报了什么",
+              "signal": "game_recording"
+            },
+            {
+              "id": "B",
+              "label": "小车，这个颜色和菜单画面很容易认出来",
+              "signal": "style_director"
+            }
+          ],
+          "design_purpose": "对原作体验的回顾，无现实能力推断。",
+          "interpretation_boundary": "仅回想本人玩过的 Lawliet Steam 版游戏界面、练习和虚拟考试。"
+        }
+      ]
+    }
+  ],
+  "version": "0.5.0+9333bc8cc3a0"
+}

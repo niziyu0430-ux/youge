@@ -1,0 +1,1022 @@
+{
+  "id": "footballtacticsglorypc",
+  "title": "足球战术与荣耀",
+  "game_ids": [
+    "steam-375530"
+  ],
+  "scope": "2018 年原版 Windows 生涯、原本已加入的 Footballpedia 测试和本地同屏模式。",
+  "author_review": "edition_verified_official_mechanics_checked_and_copy_reviewed",
+  "player_trial": "not_performed",
+  "status": "released_exploratory",
+  "editorial_notes": [
+    "中文题包名沿用玩家常用的“足球战术与荣耀”。Steam 原版名称为 Football, Tactics & Glory。",
+    "扩展栏里的 Football Stars、Manager’s Journey 和 World Championship 功能各自另计，不进入题包。",
+    "12 道专属加 4 道跨游戏题，最多补问 2 道，每道专属题可换两次。"
+  ],
+  "modes": [
+    {
+      "id": "default",
+      "label": "足球战术与荣耀 · PC 本体",
+      "initial_variants": {}
+    }
+  ],
+  "slots": [
+    {
+      "id": "FTGPC01",
+      "number": 1,
+      "scene": "一轮还剩几步",
+      "variants": [
+        {
+          "id": "FTGPC01.V1",
+          "scene": "禁区外还亮两种动作",
+          "text": "这轮只剩一步。持球队员面前同时亮着射门和回传，你会点哪个？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "FTG_MATCH",
+            "FTG_PLAY"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "这脚就射，想把眼前的机会用掉",
+              "signal": "play_inventor"
+            },
+            {
+              "id": "B",
+              "label": "回传，让队友接住后再组织",
+              "signal": "management_status_review"
+            }
+          ],
+          "design_purpose": "从可执行动作中选择本轮优先做什么。",
+          "interpretation_boundary": "以球场界面上两项可用为前提，不暗示固定效果。"
+        },
+        {
+          "id": "FTGPC01.ALT1",
+          "scene": "控球还是送出去",
+          "text": "边路球员拿到球。界面上能控球，也能传给身边队友。你会让谁结束这轮？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "FTG_MATCH",
+            "FTG_PLAY"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "传给队友，先换个人接这个球",
+              "signal": "available_operation_trial"
+            },
+            {
+              "id": "B",
+              "label": "让他控着球，看下一轮还有没有空当",
+              "signal": "management_status_review"
+            }
+          ],
+          "design_purpose": "从可执行动作中选择本轮优先做什么。",
+          "interpretation_boundary": "使用本体的控球和传球选项；不推断下轮一定有空当。"
+        },
+        {
+          "id": "FTGPC01.ALT2",
+          "scene": "先动的是哪张球员",
+          "text": "开球后还剩两步。你可以挪一名无球队员，也能直接传球。你会先动哪一个？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "FTG_MATCH",
+            "FTG_CLASS"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "先挪人，让阵形多一个接应点",
+              "signal": "compare_available_setup"
+            },
+            {
+              "id": "B",
+              "label": "先传，想早点看看球到那一侧会怎样",
+              "signal": "play_inventor"
+            }
+          ],
+          "design_purpose": "从可执行动作中选择本轮优先做什么。",
+          "interpretation_boundary": "当前已显示无球可达格及传球目标。"
+        }
+      ]
+    },
+    {
+      "id": "FTGPC02",
+      "number": 2,
+      "scene": "遇到没弄懂的动作",
+      "variants": [
+        {
+          "id": "FTGPC02.V1",
+          "scene": "Footballpedia 测试入口",
+          "text": "想弄懂一个刚看到的动作。你会从 Footballpedia 最后一页进测试，还是下一场看到它时再试？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "FTG_TUTORIAL",
+            "FTG_MATCH"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "留到下一场，想看看它在实战里怎么用",
+              "signal": "available_operation_trial"
+            },
+            {
+              "id": "B",
+              "label": "进测试，想单独把这一招试一遍",
+              "signal": "practice_seeker"
+            }
+          ],
+          "design_purpose": "比较翻内置手册、动手试和在比赛里观察。",
+          "interpretation_boundary": "选内置已有测试或比赛里确实能用的动作。"
+        },
+        {
+          "id": "FTGPC02.ALT1",
+          "scene": "防守型中场站位",
+          "text": "阵容里多了一个防守型中场。你会先看 Footballpedia 的职业页，还是调进首发打一场？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "FTG_CLASS",
+            "FTG_BASE"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "先翻职业页，想看他和通用中场差在哪",
+              "signal": "game_reference_first"
+            },
+            {
+              "id": "B",
+              "label": "先排进首发，看阵形会怎么变",
+              "signal": "compare_available_setup"
+            }
+          ],
+          "design_purpose": "比较翻内置手册、动手试和在比赛里观察。",
+          "interpretation_boundary": "仅在球队已有该职业时使用。"
+        },
+        {
+          "id": "FTGPC02.ALT2",
+          "scene": "动作页还是技能页",
+          "text": "第一次翻 Footballpedia。你最想先看走格、传球这些动作，还是那些球员得练出来的技能？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "FTG_CLASS",
+            "FTG_LEARN"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "先看技能，想看看队里的人能往哪儿练",
+              "signal": "growth_keeper"
+            },
+            {
+              "id": "B",
+              "label": "先看动作，想把每轮能做什么弄明白",
+              "signal": "game_reference_first"
+            }
+          ],
+          "design_purpose": "比较翻内置手册、动手试和在比赛里观察。",
+          "interpretation_boundary": "原版手册动作和技能分开；只比较先读什么。"
+        }
+      ]
+    },
+    {
+      "id": "FTGPC03",
+      "number": 3,
+      "scene": "球员下一步怎么练",
+      "variants": [
+        {
+          "id": "FTGPC03.V1",
+          "scene": "年轻人常站边路",
+          "text": "年轻后卫开始在边路攒专精。你会让他继续踢熟的那边，还是换到能试另一个职业的位置？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "FTG_CLASS",
+            "FTG_SKILL",
+            "FTG_LEARN"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "让他继续踢边路，想看他把这个位置练起来",
+              "signal": "growth_keeper"
+            },
+            {
+              "id": "B",
+              "label": "给他换个位置，想看看另一条专精合不合适",
+              "signal": "compare_available_setup"
+            }
+          ],
+          "design_purpose": "使用职业、专精进度及本体训练能力作选择。",
+          "interpretation_boundary": "题设中另一个岗位可积攒专精，不假定训练立刻成型。"
+        },
+        {
+          "id": "FTGPC03.ALT1",
+          "scene": "Long Pass 有训练入口",
+          "text": "一个中场现在能练长传。你会把训练给他，还是先留意队里另外几个人的可练技能？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "FTG_CLASS",
+            "FTG_LEARN"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "先看其他人的训练页，想知道整队还缺什么",
+              "signal": "management_status_review"
+            },
+            {
+              "id": "B",
+              "label": "先让他练长传，想给这个位置多一种选择",
+              "signal": "build_alchemist"
+            }
+          ],
+          "design_purpose": "使用职业、专精进度及本体训练能力作选择。",
+          "interpretation_boundary": "游戏已向该球员提供 Long Pass；不使用扩展的天赋星级。"
+        },
+        {
+          "id": "FTGPC03.ALT2",
+          "scene": "专精树有两项能点",
+          "text": "球员的专精树亮了两项。一项贴合他现在的工作，另一项补他不常做的事。你会点哪个？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "FTG_SKILL",
+            "FTG_CLASS",
+            "FTG_LEARN"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "点现在就会常用的那项",
+              "signal": "stated_objective_progress"
+            },
+            {
+              "id": "B",
+              "label": "补平时少做的那项，想让他多一个用处",
+              "signal": "build_alchemist"
+            }
+          ],
+          "design_purpose": "使用职业、专精进度及本体训练能力作选择。",
+          "interpretation_boundary": "按本体界面本次实际解锁的选项；不规定永久升级效果。"
+        }
+      ]
+    },
+    {
+      "id": "FTGPC04",
+      "number": 4,
+      "scene": "名单和站位先改哪儿",
+      "variants": [
+        {
+          "id": "FTGPC04.V1",
+          "scene": "对面把人堆在中间",
+          "text": "赛前看到对手中路人多。你会挪一名队员试试从边路展开，还是沿用现在的站位？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "FTG_CLASS",
+            "FTG_MATCH"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "先用熟悉的站位，看开球后再说",
+              "signal": "pace_flexible"
+            },
+            {
+              "id": "B",
+              "label": "先拉开一点，想试试边上有没有空间",
+              "signal": "compare_available_setup"
+            }
+          ],
+          "design_purpose": "比较根据对手布局、职业覆盖与球队熟悉度作赛前选择。",
+          "interpretation_boundary": "可见的是游戏赛前站位，场上后果不作保证。"
+        },
+        {
+          "id": "FTGPC04.ALT1",
+          "scene": "两个后卫的职业不同",
+          "text": "后卫只空一个位置。候选一个是通用后卫，一个是中央后卫。你更想先排谁？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "FTG_CLASS",
+            "FTG_BASE"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "通用后卫，场上换位置时能少牵动一个人",
+              "signal": "management_status_review"
+            },
+            {
+              "id": "B",
+              "label": "中央后卫，想看看这套站位有没有用上他的特点",
+              "signal": "build_alchemist"
+            }
+          ],
+          "design_purpose": "比较根据对手布局、职业覆盖与球队熟悉度作赛前选择。",
+          "interpretation_boundary": "两种职业都在球队、均可列入本场名单；不同位置表现取决于游戏。"
+        },
+        {
+          "id": "FTGPC04.ALT2",
+          "scene": "新援还是熟悉首发",
+          "text": "新买的球员能踢你常排的那个位置。下一场你会让他首发，还是给原来那位？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "FTG_CLASS",
+            "FTG_BASE",
+            "FTG_PLAY"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "留下原来的首发，先沿用熟悉的组合",
+              "signal": "pace_flexible"
+            },
+            {
+              "id": "B",
+              "label": "让新援上场，早一点看看他能做什么",
+              "signal": "available_operation_trial"
+            }
+          ],
+          "design_purpose": "比较根据对手布局、职业覆盖与球队熟悉度作赛前选择。",
+          "interpretation_boundary": "选择正常本体可用的两名候选，不承诺赢球。"
+        }
+      ]
+    },
+    {
+      "id": "FTGPC05",
+      "number": 5,
+      "scene": "俱乐部的钱和时间先给谁",
+      "variants": [
+        {
+          "id": "FTGPC05.V1",
+          "scene": "青年球员和转会市场",
+          "text": "阵容缺个中场。你会先把现有年轻人排进轮换，还是去转会市场看人？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "FTG_BASE",
+            "FTG_PLAY"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "先让年轻人踢几场，看看他能不能接上",
+              "signal": "growth_keeper"
+            },
+            {
+              "id": "B",
+              "label": "先看市场，有合适的就少等几场",
+              "signal": "management_status_review"
+            }
+          ],
+          "design_purpose": "比较原版经营页上可以并行发展但有先后的事项。",
+          "interpretation_boundary": "假定年轻球员已入队，转会入口已开放。"
+        },
+        {
+          "id": "FTGPC05.ALT1",
+          "scene": "教练和球场都能点",
+          "text": "俱乐部眼下只够改一项。教练和球场两页都显示有能做的项目，你会先翻哪页？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "FTG_BASE",
+            "FTG_EDITIONS"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "先看球场，想让打主场时看得见变化",
+              "signal": "style_director"
+            },
+            {
+              "id": "B",
+              "label": "先看教练，想把手上的人慢慢带起来",
+              "signal": "growth_keeper"
+            }
+          ],
+          "design_purpose": "比较原版经营页上可以并行发展但有先后的事项。",
+          "interpretation_boundary": "按游戏里的虚拟俱乐部资源为题设，排除扩展经济规则。"
+        },
+        {
+          "id": "FTGPC05.ALT2",
+          "scene": "报价来了还缺个替补",
+          "text": "有人给你的替补出了报价，你的板凳正好不深。你会让他先留队，还是接报价？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "FTG_BASE",
+            "FTG_PLAY"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "留住他，接下来还能换人",
+              "signal": "management_status_review"
+            },
+            {
+              "id": "B",
+              "label": "接报价，再去找更符合阵形的人",
+              "signal": "build_alchemist"
+            }
+          ],
+          "design_purpose": "比较原版经营页上可以并行发展但有先后的事项。",
+          "interpretation_boundary": "以本体实际出现的出售机会为准；不假定立即签下替代球员。"
+        }
+      ]
+    },
+    {
+      "id": "FTGPC06",
+      "number": 6,
+      "scene": "先办眼前的赛程还是铺下一步",
+      "variants": [
+        {
+          "id": "FTGPC06.V1",
+          "scene": "最后一轮才决定升不升",
+          "text": "只剩一场联赛就知道能不能升级。进比赛前，你会先看积分榜还是直接开球？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "FTG_BASE",
+            "FTG_PLAY",
+            "FTG_MATCH"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "直接开球，想让结果在场上揭晓",
+              "signal": "play_inventor"
+            },
+            {
+              "id": "B",
+              "label": "先看榜，想知道这一场什么结果才够",
+              "signal": "objective_requirement_review"
+            }
+          ],
+          "design_purpose": "比较联赛、杯赛与球队建设。",
+          "interpretation_boundary": "原版联赛升级情境，假定已到决定轮次，不写实际升级算式。"
+        },
+        {
+          "id": "FTGPC06.ALT1",
+          "scene": "杯赛前打开两张页面",
+          "text": "下一场是杯赛。开球前只有空看一页，你会看对手阵形，还是你这边的球员职业？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "FTG_BASE",
+            "FTG_CLASS"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "看对手站位，想找这场和平时有什么不同",
+              "signal": "compare_available_setup"
+            },
+            {
+              "id": "B",
+              "label": "看自己的职业，想看看现有的人能拼出什么阵",
+              "signal": "build_alchemist"
+            }
+          ],
+          "design_purpose": "比较联赛、杯赛与球队建设。",
+          "interpretation_boundary": "本体赛事与赛前编成；两页均可查看。"
+        },
+        {
+          "id": "FTGPC06.ALT2",
+          "scene": "刚从低级联赛升上去",
+          "text": "刚升级，存档停在新赛季。你会留着升级的阵容先打一场，还是先整理一下名单？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "FTG_BASE",
+            "FTG_PLAY"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "先整理名单，给留下来的位置重新排一遍",
+              "signal": "management_status_review"
+            },
+            {
+              "id": "B",
+              "label": "让原班人马先打一场，想看他们到了新组是什么样",
+              "signal": "growth_keeper"
+            }
+          ],
+          "design_purpose": "比较联赛、杯赛与球队建设。",
+          "interpretation_boundary": "按本体真实升级后可回到阵容页，不涉及扩展的董事会目标。"
+        }
+      ]
+    },
+    {
+      "id": "FTGPC07",
+      "number": 7,
+      "scene": "编辑器里先改什么",
+      "variants": [
+        {
+          "id": "FTGPC07.V1",
+          "scene": "新俱乐部还在编辑页",
+          "text": "你刚开了球队编辑器。打算先把俱乐部换成自己熟悉的名字，还是先捏一张首发的脸？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "FTG_BASE",
+            "FTG_STORE"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "先改俱乐部名，让赛程表上叫得顺口",
+              "signal": "creative_edit_trial"
+            },
+            {
+              "id": "B",
+              "label": "先捏一个首发，进比赛时能立刻认出来",
+              "signal": "style_director"
+            }
+          ],
+          "design_purpose": "借本体编辑器选择想留下的球队辨识点。",
+          "interpretation_boundary": "游戏原版允许编辑球队和脸；不需要订阅创意工坊。"
+        },
+        {
+          "id": "FTGPC07.ALT1",
+          "scene": "两名球员看着很像",
+          "text": "编辑脸时发现两个常用球员长得很像。你会让他们看起来更不同，还是留下相似的样子？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "FTG_BASE",
+            "FTG_EDITIONS"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "就让他俩有点像，给自己这支队留个小故事",
+              "signal": "story_keeper"
+            },
+            {
+              "id": "B",
+              "label": "做得更不同，想一眼分出谁是谁",
+              "signal": "style_director"
+            }
+          ],
+          "design_purpose": "借本体编辑器选择想留下的球队辨识点。",
+          "interpretation_boundary": "只改本体编辑器许可的外观。"
+        },
+        {
+          "id": "FTGPC07.ALT2",
+          "scene": "自建俱乐部也能编辑别队",
+          "text": "自建队已经改完。你更想马上回去用它开球，还是再给会碰上的另一支队改个名字？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "FTG_BASE",
+            "FTG_STORE"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "开球，想先看看新队在赛程里是什么样",
+              "signal": "available_operation_trial"
+            },
+            {
+              "id": "B",
+              "label": "再改一支队，想让同组的球队也像自己那套设定",
+              "signal": "creative_option_review"
+            }
+          ],
+          "design_purpose": "借本体编辑器选择想留下的球队辨识点。",
+          "interpretation_boundary": "以本体已准备好的自建队和可编辑球队为准。"
+        }
+      ]
+    },
+    {
+      "id": "FTGPC08",
+      "number": 8,
+      "scene": "一台电脑怎么安排两个人玩",
+      "variants": [
+        {
+          "id": "FTGPC08.V1",
+          "scene": "单场或同屏杯",
+          "text": "朋友坐到同一台电脑前。你会开一场同屏，还是把今晚排成一个同屏杯？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "FTG_COUCH",
+            "FTG_BASE",
+            "FTG_STORE"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "开同屏杯，想知道几场下来谁更稳",
+              "signal": "social_spark"
+            },
+            {
+              "id": "B",
+              "label": "先踢一场，两个人马上就能开始",
+              "signal": "pace_flexible"
+            }
+          ],
+          "design_purpose": "利用本机同屏的真实入口调整一晚的安排。",
+          "interpretation_boundary": "只用 Windows 同机玩法，不需联网。"
+        },
+        {
+          "id": "FTGPC08.ALT1",
+          "scene": "同屏轮到朋友",
+          "text": "轮到朋友，他正在看两个可走的格子。你会提醒刚才的站位变化，还是等他自己下？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "FTG_COUCH",
+            "FTG_CLASS",
+            "FTG_MATCH"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "提醒一声，想听听他原本打算往哪儿走",
+              "signal": "social_spark"
+            },
+            {
+              "id": "B",
+              "label": "先等着，看他选的跟我想的一不一样",
+              "signal": "management_status_review"
+            }
+          ],
+          "design_purpose": "利用本机同屏的真实入口调整一晚的安排。",
+          "interpretation_boundary": "在真实本机轮流界面里讨论或等待。"
+        },
+        {
+          "id": "FTGPC08.ALT2",
+          "scene": "朋友第一次玩回合足球",
+          "text": "要开同屏赛，朋友还没见过行动计数。你会直接开球一起认，还是先开一局演给他看？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "FTG_COUCH",
+            "FTG_MATCH",
+            "FTG_PLAY"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "先开一局给他看，弄明白再正式比",
+              "signal": "game_reference_first"
+            },
+            {
+              "id": "B",
+              "label": "直接开球，走到哪儿就说到哪儿",
+              "signal": "pace_flexible"
+            }
+          ],
+          "design_purpose": "利用本机同屏的真实入口调整一晚的安排。",
+          "interpretation_boundary": "只问本地实玩安排，不要求线上教程。"
+        }
+      ]
+    },
+    {
+      "id": "FTGPC09",
+      "number": 9,
+      "scene": "一场踢完最会重想哪一步",
+      "variants": [
+        {
+          "id": "FTGPC09.V1",
+          "scene": "还记得最后一轮一脚",
+          "text": "赢下过一场只差一球的比赛。你记得更清楚的是最后那脚射门，还是前两步怎么把球送过去？",
+          "question_type": "experience_reflection",
+          "source_ids": [
+            "FTG_MATCH",
+            "FTG_PLAY"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "最后那脚，等它进去的时候最带劲",
+              "signal": "feedback_engine"
+            },
+            {
+              "id": "B",
+              "label": "前面的两步，那次刚好把路线走出来了",
+              "signal": "puzzle_breaker"
+            }
+          ],
+          "design_purpose": "从玩过的回合回想自己更在意的是行动、路线还是结果。",
+          "interpretation_boundary": "回顾真实经历过的一场原版回合赛。"
+        },
+        {
+          "id": "FTGPC09.ALT1",
+          "scene": "回合停在脚下",
+          "text": "你用过控球结束回合。现在想起来，让你愿意等的是想再看对方一步，还是想让持球的人继续掌球？",
+          "question_type": "experience_reflection",
+          "source_ids": [
+            "FTG_MATCH",
+            "FTG_PLAY"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "想让这个人把球留到下一轮",
+              "signal": "role_player"
+            },
+            {
+              "id": "B",
+              "label": "想看看对面先怎么走",
+              "signal": "management_status_review"
+            }
+          ],
+          "design_purpose": "从玩过的回合回想自己更在意的是行动、路线还是结果。",
+          "interpretation_boundary": "只回顾用过的控球，球不保证在下一轮仍属同一人。"
+        },
+        {
+          "id": "FTGPC09.ALT2",
+          "scene": "第一次用球员学出来的技能",
+          "text": "第一次在场上用出练成的技能，哪部分最让你记得？",
+          "question_type": "experience_reflection",
+          "source_ids": [
+            "FTG_CLASS",
+            "FTG_LEARN",
+            "FTG_MATCH"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "小树一路点完，终于让他练出来",
+              "signal": "growth_keeper"
+            },
+            {
+              "id": "B",
+              "label": "技能刚好在这一轮有用，真用出了预想的效果",
+              "signal": "feedback_engine"
+            }
+          ],
+          "design_purpose": "从玩过的回合回想自己更在意的是行动、路线还是结果。",
+          "interpretation_boundary": "只说已学习、已用过的原版技能。"
+        }
+      ]
+    },
+    {
+      "id": "FTGPC10",
+      "number": 10,
+      "scene": "一季下来最舍不得哪个变化",
+      "variants": [
+        {
+          "id": "FTGPC10.V1",
+          "scene": "第一次看见升班",
+          "text": "球队第一次从低级联赛升上去。你更记得升班那一刻，还是下一场碰到陌生球队的感觉？",
+          "question_type": "experience_reflection",
+          "source_ids": [
+            "FTG_BASE",
+            "FTG_PLAY"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "第一场新对手，想看自己带的队到了哪一步",
+              "signal": "wanderer"
+            },
+            {
+              "id": "B",
+              "label": "升班那一下，一个赛季的事终于有了结果",
+              "signal": "stated_objective_progress"
+            }
+          ],
+          "design_purpose": "对照升班、成长与俱乐部建设经历。",
+          "interpretation_boundary": "回顾原版俱乐部联赛，不涉及教练跳槽。"
+        },
+        {
+          "id": "FTGPC10.ALT1",
+          "scene": "一个练大的和一个买来的",
+          "text": "你队里有自己练大的球员，也有很快适应的新援。回想这个存档，你更想聊谁？",
+          "question_type": "experience_reflection",
+          "source_ids": [
+            "FTG_BASE",
+            "FTG_LEARN",
+            "FTG_PLAY"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "自己练大的，记得他从替补到进首发",
+              "signal": "growth_keeper"
+            },
+            {
+              "id": "B",
+              "label": "刚买来的，阵形从他来的那天就变了",
+              "signal": "build_alchemist"
+            }
+          ],
+          "design_purpose": "对照升班、成长与俱乐部建设经历。",
+          "interpretation_boundary": "只用实际培养、买入、排进阵形的经历。"
+        },
+        {
+          "id": "FTGPC10.ALT2",
+          "scene": "建设最先有可见进步",
+          "text": "那次你同时管过球场和球员训练。哪样变化让你更想接着开这个档？",
+          "question_type": "experience_reflection",
+          "source_ids": [
+            "FTG_BASE",
+            "FTG_LEARN"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "阵容里有人练成了原来没有的技能",
+              "signal": "growth_keeper"
+            },
+            {
+              "id": "B",
+              "label": "主场变成了自己想留给这支队的样子",
+              "signal": "style_director"
+            }
+          ],
+          "design_purpose": "对照升班、成长与俱乐部建设经历。",
+          "interpretation_boundary": "题设两项已在本体产生实际变化。"
+        }
+      ]
+    },
+    {
+      "id": "FTGPC11",
+      "number": 11,
+      "scene": "回头想起这支队",
+      "variants": [
+        {
+          "id": "FTGPC11.V1",
+          "scene": "自建队终于踢进联赛",
+          "text": "自建队第一次出现在联赛表里。你会记住自己取的队名，还是那批真正打了比赛的人？",
+          "question_type": "experience_reflection",
+          "source_ids": [
+            "FTG_BASE",
+            "FTG_STORE"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "队名。看到它混在其他队里挺有意思",
+              "signal": "style_director"
+            },
+            {
+              "id": "B",
+              "label": "球员。一个个用了几轮，才觉得是我的队",
+              "signal": "role_player"
+            }
+          ],
+          "design_purpose": "用实际编辑、阵形与球员决策回顾投入来源。",
+          "interpretation_boundary": "原版自建俱乐部已进入赛程。"
+        },
+        {
+          "id": "FTGPC11.ALT1",
+          "scene": "阵形试出来比照着排舒服",
+          "text": "你曾给同一批球员排过两套站位。现在更怀念试各种格子的那几场，还是阵形终于踢顺的那场？",
+          "question_type": "experience_reflection",
+          "source_ids": [
+            "FTG_CLASS",
+            "FTG_MATCH",
+            "FTG_BASE"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "踢顺那场，终于看到之前的调整一起起作用",
+              "signal": "feedback_engine"
+            },
+            {
+              "id": "B",
+              "label": "试的那几场，换个格子就会碰到新问题",
+              "signal": "compare_available_setup"
+            }
+          ],
+          "design_purpose": "用实际编辑、阵形与球员决策回顾投入来源。",
+          "interpretation_boundary": "只回顾游戏阵形编辑及实战，不从胜负推断能力。"
+        },
+        {
+          "id": "FTGPC11.ALT2",
+          "scene": "开球时认出自己捏的球员",
+          "text": "你认出过编辑器里捏的一个首发。更想再捏几个新面孔，还是继续带这批人打下一季？",
+          "question_type": "experience_reflection",
+          "source_ids": [
+            "FTG_BASE",
+            "FTG_PLAY"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "捏几个新人，想看看第二支队能是什么样",
+              "signal": "creative_edit_trial"
+            },
+            {
+              "id": "B",
+              "label": "继续旧档，已经想知道这批人下一季怎么样",
+              "signal": "growth_keeper"
+            }
+          ],
+          "design_purpose": "用实际编辑、阵形与球员决策回顾投入来源。",
+          "interpretation_boundary": "本体球队和脸部编辑与联赛均已实际体验。"
+        }
+      ]
+    },
+    {
+      "id": "FTGPC12",
+      "number": 12,
+      "scene": "哪段经历想再来一次",
+      "variants": [
+        {
+          "id": "FTGPC12.V1",
+          "scene": "一场同屏的记忆",
+          "text": "打完一次同屏杯，现在还记得的更多是最后的名次，还是和朋友轮流走格时聊的那些事？",
+          "question_type": "experience_reflection",
+          "source_ids": [
+            "FTG_COUCH",
+            "FTG_CLASS"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "聊天，两个视角看同一轮特别有意思",
+              "signal": "social_spark"
+            },
+            {
+              "id": "B",
+              "label": "名次，想和同一批人再比一次",
+              "signal": "rank_worker"
+            }
+          ],
+          "design_purpose": "回顾本人在原版局内、教程或同屏的体验。",
+          "interpretation_boundary": "比较实际结束的一次本地同屏杯。"
+        },
+        {
+          "id": "FTGPC12.ALT1",
+          "scene": "教程后来碰到同一个动作",
+          "text": "在手册测试里试过一个动作，后来联赛也用上了。你会更记得第一次试明白，还是第一次放进自己的打法？",
+          "question_type": "experience_reflection",
+          "source_ids": [
+            "FTG_TUTORIAL",
+            "FTG_MATCH",
+            "FTG_LEARN"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "测试里试明白的时候，终于知道它怎么回事",
+              "signal": "practice_seeker"
+            },
+            {
+              "id": "B",
+              "label": "联赛里用上的时候，才觉得真是自己的选择",
+              "signal": "build_alchemist"
+            }
+          ],
+          "design_purpose": "回顾本人在原版局内、教程或同屏的体验。",
+          "interpretation_boundary": "所选动作两种场景都实际体验过。"
+        },
+        {
+          "id": "FTGPC12.ALT2",
+          "scene": "重新开一个底级队的存档",
+          "text": "假如回到刚拿到低级联赛球队那天，你最愿意再过的是第一场摸索，还是一季结束盘点名单？",
+          "question_type": "experience_reflection",
+          "source_ids": [
+            "FTG_BASE",
+            "FTG_CLASS",
+            "FTG_MATCH"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "赛季结束，想再看哪些球员真的变了",
+              "signal": "management_status_review"
+            },
+            {
+              "id": "B",
+              "label": "第一场，刚拿到这几个人时还有很多想试",
+              "signal": "play_inventor"
+            }
+          ],
+          "design_purpose": "回顾本人在原版局内、教程或同屏的体验。",
+          "interpretation_boundary": "用玩过的本体俱乐部阶段回顾，不保证重新开始得出相同队伍。"
+        }
+      ]
+    }
+  ],
+  "version": "0.5.0+419014376146"
+}

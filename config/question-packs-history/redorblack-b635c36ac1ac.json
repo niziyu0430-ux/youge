@@ -1,0 +1,995 @@
+{
+  "id": "redorblack",
+  "title": "红或黑：扑克杀",
+  "game_ids": [
+    "steam-4416760"
+  ],
+  "scope": "Steam 简中公开抢先体验，含当前章节、事件和界面更改",
+  "author_review": "source_checked_and_editorially_revised",
+  "player_trial": "not_performed",
+  "status": "released_exploratory",
+  "editorial_notes": [
+    "先出颜色、弃牌、普通妖灵、封印记录和魂晶章节均在已推出的同一 PC 应用中。"
+  ],
+  "modes": [
+    {
+      "id": "default",
+      "label": "Steam 简中公开抢先体验，含当前章节、事件和界面更改",
+      "initial_variants": {}
+    }
+  ],
+  "slots": [
+    {
+      "id": "REDORBLACK01",
+      "number": 1,
+      "variants": [
+        {
+          "text": "红黑两色都在手里，第一张你怎么挑？",
+          "scene": "color",
+          "question_type": "situational_action",
+          "source_ids": [
+            "ROB_PLAY"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "先出牌较多的那色，留出后手",
+              "signal": "systems_builder"
+            },
+            {
+              "id": "B",
+              "label": "先出最想用的那张，再顺着它的颜色",
+              "signal": "play_inventor"
+            }
+          ],
+          "design_purpose": "第一张牌决定这回合的颜色",
+          "interpretation_boundary": "只解释这次情境的偏好；不由效率、胜负或未体验推断能力与现实人格。",
+          "id": "REDORBLACK01.V1"
+        },
+        {
+          "text": "已经先出了红牌，手里那组黑牌你想怎么留？",
+          "scene": "color的另一情境",
+          "question_type": "situational_action",
+          "source_ids": [
+            "ROB_PLAY"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "留着下回合再试这组",
+              "signal": "growth_keeper"
+            },
+            {
+              "id": "B",
+              "label": "如果牌太多，整理出眼下最想留的几张",
+              "signal": "systems_builder"
+            }
+          ],
+          "design_purpose": "第一张牌决定这回合的颜色",
+          "interpretation_boundary": "只解释这次情境的偏好；不由效率、胜负或未体验推断能力与现实人格。",
+          "id": "REDORBLACK01.ALT1"
+        },
+        {
+          "text": "下一回合要重新选颜色，你会先看哪里？",
+          "scene": "color的第三个场景",
+          "question_type": "situational_action",
+          "source_ids": [
+            "ROB_PLAY"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "看看哪一色能接上手里的花牌",
+              "signal": "build_alchemist"
+            },
+            {
+              "id": "B",
+              "label": "先看对方的手牌显示，再定自己的第一张",
+              "signal": "puzzle_breaker"
+            }
+          ],
+          "design_purpose": "第一张牌决定这回合的颜色",
+          "interpretation_boundary": "只解释这次情境的偏好；不由效率、胜负或未体验推断能力与现实人格。",
+          "id": "REDORBLACK01.ALT2"
+        }
+      ]
+    },
+    {
+      "id": "REDORBLACK02",
+      "number": 2,
+      "variants": [
+        {
+          "text": "对方刚出了张数字牌，你的几张牌都能挡，你选？",
+          "scene": "hand",
+          "question_type": "situational_action",
+          "source_ids": [
+            "ROB_STORE"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "选一张更大的，利用它挡住后明置回手",
+              "signal": "feedback_engine"
+            },
+            {
+              "id": "B",
+              "label": "压着点数选一张，留大牌以后用",
+              "signal": "systems_builder"
+            }
+          ],
+          "design_purpose": "明置、弃牌和游戏中的牌组反馈",
+          "interpretation_boundary": "只解释这次情境的偏好；不由效率、胜负或未体验推断能力与现实人格。",
+          "id": "REDORBLACK02.V1"
+        },
+        {
+          "text": "你想知道还有哪些牌可能回来，你会先看什么？",
+          "scene": "hand的另一情境",
+          "question_type": "situational_action",
+          "source_ids": [
+            "ROB_UPDATE"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "先看自己的手牌数量和颜色",
+              "signal": "puzzle_breaker"
+            },
+            {
+              "id": "B",
+              "label": "打开弃牌堆，翻它的统计",
+              "signal": "collector"
+            }
+          ],
+          "design_purpose": "明置、弃牌和游戏中的牌组反馈",
+          "interpretation_boundary": "只解释这次情境的偏好；不由效率、胜负或未体验推断能力与现实人格。",
+          "id": "REDORBLACK02.ALT1"
+        },
+        {
+          "text": "弃牌时两色的后续都可能用到，你怎么挑？",
+          "scene": "hand的第三个场景",
+          "question_type": "situational_action",
+          "source_ids": [
+            "ROB_STORE"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "先留几个不同用途的花牌、数字和 A",
+              "signal": "build_alchemist"
+            },
+            {
+              "id": "B",
+              "label": "先把能连成一片的同色牌留住",
+              "signal": "systems_builder"
+            }
+          ],
+          "design_purpose": "明置、弃牌和游戏中的牌组反馈",
+          "interpretation_boundary": "只解释这次情境的偏好；不由效率、胜负或未体验推断能力与现实人格。",
+          "id": "REDORBLACK02.ALT2"
+        }
+      ]
+    },
+    {
+      "id": "REDORBLACK03",
+      "number": 3,
+      "variants": [
+        {
+          "text": "小狐狸和蓝色小鱼都能选，你看重什么？",
+          "scene": "starter",
+          "question_type": "situational_action",
+          "source_ids": [
+            "ROB_PLAY"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "选小狐狸，看看妙法怎么影响手牌选择",
+              "signal": "build_alchemist"
+            },
+            {
+              "id": "B",
+              "label": "选蓝色小鱼，试试没玩过的奉天",
+              "signal": "wanderer"
+            }
+          ],
+          "design_purpose": "孟姜给的起手角色与选项",
+          "interpretation_boundary": "只解释这次情境的偏好；不由效率、胜负或未体验推断能力与现实人格。",
+          "id": "REDORBLACK03.V1"
+        },
+        {
+          "text": "新开一趟，起手有小猫咪也有没选过的妖灵，你会？",
+          "scene": "starter的另一情境",
+          "question_type": "situational_action",
+          "source_ids": [
+            "ROB_PLAY"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "接着用熟悉的小猫咪",
+              "signal": "practice_seeker"
+            },
+            {
+              "id": "B",
+              "label": "先读新妖灵的技能，再用它开局",
+              "signal": "wanderer"
+            }
+          ],
+          "design_purpose": "孟姜给的起手角色与选项",
+          "interpretation_boundary": "只解释这次情境的偏好；不由效率、胜负或未体验推断能力与现实人格。",
+          "id": "REDORBLACK03.ALT1"
+        },
+        {
+          "text": "孟姜寄来信，只能选一种属性提升，你会？",
+          "scene": "starter的第三个场景",
+          "question_type": "situational_action",
+          "source_ids": [
+            "ROB_PLAY"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "把目前觉得最缺的补一补",
+              "signal": "systems_builder"
+            },
+            {
+              "id": "B",
+              "label": "挑手上已经用得顺的方向继续养",
+              "signal": "growth_keeper"
+            }
+          ],
+          "design_purpose": "孟姜给的起手角色与选项",
+          "interpretation_boundary": "只解释这次情境的偏好；不由效率、胜负或未体验推断能力与现实人格。",
+          "id": "REDORBLACK03.ALT2"
+        }
+      ]
+    },
+    {
+      "id": "REDORBLACK04",
+      "number": 4,
+      "variants": [
+        {
+          "text": "角色有一排刚获得的技能，你会怎么用？",
+          "scene": "notes",
+          "question_type": "situational_action",
+          "source_ids": [
+            "ROB_UPDATE"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "等看完提示，试试前四项的快捷键",
+              "signal": "practice_seeker"
+            },
+            {
+              "id": "B",
+              "label": "先用鼠标逐张查效果",
+              "signal": "puzzle_breaker"
+            }
+          ],
+          "design_purpose": "实际技能提示和键鼠入口",
+          "interpretation_boundary": "只解释这次情境的偏好；不由效率、胜负或未体验推断能力与现实人格。",
+          "id": "REDORBLACK04.V1"
+        },
+        {
+          "text": "刚开一轮看到技能说明，你更想先研究哪张？",
+          "scene": "notes的另一情境",
+          "question_type": "situational_action",
+          "source_ids": [
+            "ROB_UPDATE"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "跟自己最熟的玩法差别较大的",
+              "signal": "play_inventor"
+            },
+            {
+              "id": "B",
+              "label": "跟现在手牌颜色正好接得上的",
+              "signal": "build_alchemist"
+            }
+          ],
+          "design_purpose": "实际技能提示和键鼠入口",
+          "interpretation_boundary": "只解释这次情境的偏好；不由效率、胜负或未体验推断能力与现实人格。",
+          "id": "REDORBLACK04.ALT1"
+        },
+        {
+          "text": "技能位差不多满了又出现新技能，你会？",
+          "scene": "notes的第三个场景",
+          "question_type": "situational_action",
+          "source_ids": [
+            "ROB_UPDATE"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "少留一项过去用得少的，换新的进来",
+              "signal": "play_inventor"
+            },
+            {
+              "id": "B",
+              "label": "把旧组留住，免得这一轮改乱",
+              "signal": "growth_keeper"
+            }
+          ],
+          "design_purpose": "实际技能提示和键鼠入口",
+          "interpretation_boundary": "只解释这次情境的偏好；不由效率、胜负或未体验推断能力与现实人格。",
+          "id": "REDORBLACK04.ALT2"
+        }
+      ]
+    },
+    {
+      "id": "REDORBLACK05",
+      "number": 5,
+      "variants": [
+        {
+          "text": "进商店见到封印符，你用不用这一趟？",
+          "scene": "seal",
+          "question_type": "situational_action",
+          "source_ids": [
+            "ROB_UPDATE"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "先买一张封印符，准备收妖灵",
+              "signal": "growth_keeper"
+            },
+            {
+              "id": "B",
+              "label": "先不买，用手里的技能继续下一关",
+              "signal": "collector"
+            }
+          ],
+          "design_purpose": "封印符、妖灵和游戏商店",
+          "interpretation_boundary": "只解释这次情境的偏好；不由效率、胜负或未体验推断能力与现实人格。",
+          "id": "REDORBLACK05.V1"
+        },
+        {
+          "text": "遇到一只妖灵已经能用封印符，你想？",
+          "scene": "seal的另一情境",
+          "question_type": "situational_action",
+          "source_ids": [
+            "ROB_STORE"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "花一张封印符，试着和这只结契",
+              "signal": "collector"
+            },
+            {
+              "id": "B",
+              "label": "把符留着，等自己更想收的妖灵",
+              "signal": "growth_keeper"
+            }
+          ],
+          "design_purpose": "封印符、妖灵和游戏商店",
+          "interpretation_boundary": "只解释这次情境的偏好；不由效率、胜负或未体验推断能力与现实人格。",
+          "id": "REDORBLACK05.ALT1"
+        },
+        {
+          "text": "还没确定想收哪只妖灵，你会先做什么？",
+          "scene": "seal的第三个场景",
+          "question_type": "situational_action",
+          "source_ids": [
+            "ROB_UPDATE"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "翻自己的妖灵之书看缺哪类",
+              "signal": "collector"
+            },
+            {
+              "id": "B",
+              "label": "先走到下一关，看看会遇上谁",
+              "signal": "wanderer"
+            }
+          ],
+          "design_purpose": "封印符、妖灵和游戏商店",
+          "interpretation_boundary": "只解释这次情境的偏好；不由效率、胜负或未体验推断能力与现实人格。",
+          "id": "REDORBLACK05.ALT2"
+        }
+      ]
+    },
+    {
+      "id": "REDORBLACK06",
+      "number": 6,
+      "variants": [
+        {
+          "text": "图鉴长了不少，这次你想怎么翻？",
+          "scene": "book",
+          "question_type": "situational_action",
+          "source_ids": [
+            "ROB_UPDATE"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "先去喜欢的妖灵那页看看它的技能",
+              "signal": "role_player"
+            },
+            {
+              "id": "B",
+              "label": "用排序看哪一类过去没仔细看过",
+              "signal": "collector"
+            }
+          ],
+          "design_purpose": "妖灵之书的分类与翻页",
+          "interpretation_boundary": "只解释这次情境的偏好；不由效率、胜负或未体验推断能力与现实人格。",
+          "id": "REDORBLACK06.V1"
+        },
+        {
+          "text": "刚收下了以前没见的妖灵，你点哪儿？",
+          "scene": "book的另一情境",
+          "question_type": "situational_action",
+          "source_ids": [
+            "ROB_STORE"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "先看新技能能不能接上手里的牌",
+              "signal": "build_alchemist"
+            },
+            {
+              "id": "B",
+              "label": "翻图鉴认清它的外形和来历",
+              "signal": "collector"
+            }
+          ],
+          "design_purpose": "妖灵之书的分类与翻页",
+          "interpretation_boundary": "只解释这次情境的偏好；不由效率、胜负或未体验推断能力与现实人格。",
+          "id": "REDORBLACK06.ALT1"
+        },
+        {
+          "text": "回到妖灵之书发现有几个熟面孔，你会？",
+          "scene": "book的第三个场景",
+          "question_type": "situational_action",
+          "source_ids": [
+            "ROB_UPDATE"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "把已用过的几个排出来再比较",
+              "signal": "puzzle_breaker"
+            },
+            {
+              "id": "B",
+              "label": "翻一翻那些还不了解的中间页",
+              "signal": "wanderer"
+            }
+          ],
+          "design_purpose": "妖灵之书的分类与翻页",
+          "interpretation_boundary": "只解释这次情境的偏好；不由效率、胜负或未体验推断能力与现实人格。",
+          "id": "REDORBLACK06.ALT2"
+        }
+      ]
+    },
+    {
+      "id": "REDORBLACK07",
+      "number": 7,
+      "variants": [
+        {
+          "text": "走到随机事件，面板有几个新选项，你先看？",
+          "scene": "journey",
+          "question_type": "situational_action",
+          "source_ids": [
+            "ROB_UPDATE"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "看看要消耗多少魂晶",
+              "signal": "systems_builder"
+            },
+            {
+              "id": "B",
+              "label": "读一读选中的话这段故事会去哪儿",
+              "signal": "story_keeper"
+            }
+          ],
+          "design_purpose": "随机章节、新事件和魂晶",
+          "interpretation_boundary": "只解释这次情境的偏好；不由效率、胜负或未体验推断能力与现实人格。",
+          "id": "REDORBLACK07.V1"
+        },
+        {
+          "text": "旅途还没走完，魂晶已经不多，你会？",
+          "scene": "journey的另一情境",
+          "question_type": "situational_action",
+          "source_ids": [
+            "ROB_UPDATE"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "先把没必要的花销压住",
+              "signal": "growth_keeper"
+            },
+            {
+              "id": "B",
+              "label": "碰到很想试的选项就用一次，看看结果",
+              "signal": "play_inventor"
+            }
+          ],
+          "design_purpose": "随机章节、新事件和魂晶",
+          "interpretation_boundary": "只解释这次情境的偏好；不由效率、胜负或未体验推断能力与现实人格。",
+          "id": "REDORBLACK07.ALT1"
+        },
+        {
+          "text": "看到新增的挑战入口，你会怎么走？",
+          "scene": "journey的第三个场景",
+          "question_type": "situational_action",
+          "source_ids": [
+            "ROB_UPDATE"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "选挑战，想看看能提前得到什么能力",
+              "signal": "wanderer"
+            },
+            {
+              "id": "B",
+              "label": "沿原来的章节继续，不乱这次的节奏",
+              "signal": "growth_keeper"
+            }
+          ],
+          "design_purpose": "随机章节、新事件和魂晶",
+          "interpretation_boundary": "只解释这次情境的偏好；不由效率、胜负或未体验推断能力与现实人格。",
+          "id": "REDORBLACK07.ALT2"
+        }
+      ]
+    },
+    {
+      "id": "REDORBLACK08",
+      "number": 8,
+      "variants": [
+        {
+          "text": "点到一张现在不能用的牌，响起提醒，你会？",
+          "scene": "voice",
+          "question_type": "situational_action",
+          "source_ids": [
+            "ROB_UPDATE"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "换能打的牌，先把这一回合走完",
+              "signal": "quest_board"
+            },
+            {
+              "id": "B",
+              "label": "先停一下看是哪条规则卡住了",
+              "signal": "puzzle_breaker"
+            }
+          ],
+          "design_purpose": "牌面提示和妖灵的普通演出",
+          "interpretation_boundary": "只解释这次情境的偏好；不由效率、胜负或未体验推断能力与现实人格。",
+          "id": "REDORBLACK08.V1"
+        },
+        {
+          "text": "新遇到的妖灵在牌局里说话，你会先留意？",
+          "scene": "voice的另一情境",
+          "question_type": "situational_action",
+          "source_ids": [
+            "ROB_STORE"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "看它发言时画面和文字怎么变",
+              "signal": "style_director"
+            },
+            {
+              "id": "B",
+              "label": "听完它口气怎样再继续",
+              "signal": "role_player"
+            }
+          ],
+          "design_purpose": "牌面提示和妖灵的普通演出",
+          "interpretation_boundary": "只解释这次情境的偏好；不由效率、胜负或未体验推断能力与现实人格。",
+          "id": "REDORBLACK08.ALT1"
+        },
+        {
+          "text": "看到对面妖灵身边有技能说明，你想怎么跟？",
+          "scene": "voice的第三个场景",
+          "question_type": "situational_action",
+          "source_ids": [
+            "ROB_PLAY"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "边出牌边留意刚出现的效果",
+              "signal": "feedback_engine"
+            },
+            {
+              "id": "B",
+              "label": "开头先读完，再看要留哪色",
+              "signal": "puzzle_breaker"
+            }
+          ],
+          "design_purpose": "牌面提示和妖灵的普通演出",
+          "interpretation_boundary": "只解释这次情境的偏好；不由效率、胜负或未体验推断能力与现实人格。",
+          "id": "REDORBLACK08.ALT2"
+        }
+      ]
+    },
+    {
+      "id": "REDORBLACK09",
+      "number": 9,
+      "variants": [
+        {
+          "text": "想起刚掉进妖灵世界的那段，你先想到什么？",
+          "scene": "first-memory",
+          "question_type": "experience_reflection",
+          "source_ids": [
+            "ROB_STORE"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "孟姜救下你以后开始教你扑克牌",
+              "signal": "story_keeper"
+            },
+            {
+              "id": "B",
+              "label": "自己选到第一只妖灵时的样子",
+              "signal": "role_player"
+            }
+          ],
+          "design_purpose": "回想孟姜和初始妖灵",
+          "interpretation_boundary": "只解释这次情境的偏好；不由效率、胜负或未体验推断能力与现实人格。",
+          "id": "REDORBLACK09.V1"
+        },
+        {
+          "text": "再次开旅程，你更想保留哪个习惯？",
+          "scene": "first-memory的另一情境",
+          "question_type": "experience_reflection",
+          "source_ids": [
+            "ROB_PLAY"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "总用自己熟悉的那只起手",
+              "signal": "growth_keeper"
+            },
+            {
+              "id": "B",
+              "label": "每次换一只，重新理解红黑规则",
+              "signal": "play_inventor"
+            }
+          ],
+          "design_purpose": "回想孟姜和初始妖灵",
+          "interpretation_boundary": "只解释这次情境的偏好；不由效率、胜负或未体验推断能力与现实人格。",
+          "id": "REDORBLACK09.ALT1"
+        },
+        {
+          "text": "哪一种起手印象更让你注意《红或黑》？",
+          "scene": "first-memory的第三个场景",
+          "question_type": "experience_reflection",
+          "source_ids": [
+            "ROB_PLAY"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "小狐狸的妙法带来的手牌变化",
+              "signal": "build_alchemist"
+            },
+            {
+              "id": "B",
+              "label": "蓝色小鱼和其他妖灵外形的差别",
+              "signal": "style_director"
+            }
+          ],
+          "design_purpose": "回想孟姜和初始妖灵",
+          "interpretation_boundary": "只解释这次情境的偏好；不由效率、胜负或未体验推断能力与现实人格。",
+          "id": "REDORBLACK09.ALT2"
+        }
+      ]
+    },
+    {
+      "id": "REDORBLACK10",
+      "number": 10,
+      "variants": [
+        {
+          "text": "只记一件这轮最满意的事，你会选？",
+          "scene": "collect-memory",
+          "question_type": "experience_reflection",
+          "source_ids": [
+            "ROB_STORE"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "凑出一组自己真爱用的技能",
+              "signal": "build_alchemist"
+            },
+            {
+              "id": "B",
+              "label": "封印到妖灵之书里一直没见的那只",
+              "signal": "collector"
+            }
+          ],
+          "design_purpose": "回想图鉴和封印",
+          "interpretation_boundary": "只解释这次情境的偏好；不由效率、胜负或未体验推断能力与现实人格。",
+          "id": "REDORBLACK10.V1"
+        },
+        {
+          "text": "翻图鉴时哪种感觉更想重来？",
+          "scene": "collect-memory的另一情境",
+          "question_type": "experience_reflection",
+          "source_ids": [
+            "ROB_UPDATE"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "从外形先认出一路跟自己来的妖灵",
+              "signal": "role_player"
+            },
+            {
+              "id": "B",
+              "label": "看到几张没见过的页面陆续补上",
+              "signal": "collector"
+            }
+          ],
+          "design_purpose": "回想图鉴和封印",
+          "interpretation_boundary": "只解释这次情境的偏好；不由效率、胜负或未体验推断能力与现实人格。",
+          "id": "REDORBLACK10.ALT1"
+        },
+        {
+          "text": "想起商店的封印符，你更喜欢什么节奏？",
+          "scene": "collect-memory的第三个场景",
+          "question_type": "experience_reflection",
+          "source_ids": [
+            "ROB_STORE"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "看到新面孔时就愿意试一回",
+              "signal": "wanderer"
+            },
+            {
+              "id": "B",
+              "label": "存一张给特别喜欢的妖灵",
+              "signal": "growth_keeper"
+            }
+          ],
+          "design_purpose": "回想图鉴和封印",
+          "interpretation_boundary": "只解释这次情境的偏好；不由效率、胜负或未体验推断能力与现实人格。",
+          "id": "REDORBLACK10.ALT2"
+        }
+      ]
+    },
+    {
+      "id": "REDORBLACK11",
+      "number": 11,
+      "variants": [
+        {
+          "text": "哪种时刻最能让你想起自己玩过这款？",
+          "scene": "rules-memory",
+          "question_type": "experience_reflection",
+          "source_ids": [
+            "ROB_STORE"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "第一张牌一下定住这回合的颜色",
+              "signal": "systems_builder"
+            },
+            {
+              "id": "B",
+              "label": "大一点的挡牌回来变成明牌",
+              "signal": "feedback_engine"
+            }
+          ],
+          "design_purpose": "回顾红黑与真正的牌面取舍",
+          "interpretation_boundary": "只解释这次情境的偏好；不由效率、胜负或未体验推断能力与现实人格。",
+          "id": "REDORBLACK11.V1"
+        },
+        {
+          "text": "说起最顺的一盘，你更容易回想哪一处？",
+          "scene": "rules-memory的另一情境",
+          "question_type": "experience_reflection",
+          "source_ids": [
+            "ROB_UPDATE"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "一轮里已经能安排好同色牌的顺序",
+              "signal": "practice_seeker"
+            },
+            {
+              "id": "B",
+              "label": "从弃牌统计发现还剩哪些牌",
+              "signal": "puzzle_breaker"
+            }
+          ],
+          "design_purpose": "回顾红黑与真正的牌面取舍",
+          "interpretation_boundary": "只解释这次情境的偏好；不由效率、胜负或未体验推断能力与现实人格。",
+          "id": "REDORBLACK11.ALT1"
+        },
+        {
+          "text": "如果只回去练一种牌面经验，你想练？",
+          "scene": "rules-memory的第三个场景",
+          "question_type": "experience_reflection",
+          "source_ids": [
+            "ROB_PLAY"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "该留哪色、什么时候换开局色",
+              "signal": "practice_seeker"
+            },
+            {
+              "id": "B",
+              "label": "弃牌后能不能看懂手里还缺什么",
+              "signal": "systems_builder"
+            }
+          ],
+          "design_purpose": "回顾红黑与真正的牌面取舍",
+          "interpretation_boundary": "只解释这次情境的偏好；不由效率、胜负或未体验推断能力与现实人格。",
+          "id": "REDORBLACK11.ALT2"
+        }
+      ]
+    },
+    {
+      "id": "REDORBLACK12",
+      "number": 12,
+      "variants": [
+        {
+          "text": "旅途更新以后，什么最容易让你再开一趟？",
+          "scene": "trip-memory",
+          "question_type": "experience_reflection",
+          "source_ids": [
+            "ROB_UPDATE"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "试试在更少技能位里搭出一组",
+              "signal": "build_alchemist"
+            },
+            {
+              "id": "B",
+              "label": "看新的章节选择还会碰到什么妖灵",
+              "signal": "wanderer"
+            }
+          ],
+          "design_purpose": "回顾一趟旅程怎样往下走",
+          "interpretation_boundary": "只解释这次情境的偏好；不由效率、胜负或未体验推断能力与现实人格。",
+          "id": "REDORBLACK12.V1"
+        },
+        {
+          "text": "还想过一遍某段时，你更记得哪一幕？",
+          "scene": "trip-memory的另一情境",
+          "question_type": "experience_reflection",
+          "source_ids": [
+            "ROB_STORE"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "一个妖灵的普通台词让你停了下来",
+              "signal": "role_player"
+            },
+            {
+              "id": "B",
+              "label": "一场随机事件让这趟走法改了",
+              "signal": "story_keeper"
+            }
+          ],
+          "design_purpose": "回顾一趟旅程怎样往下走",
+          "interpretation_boundary": "只解释这次情境的偏好；不由效率、胜负或未体验推断能力与现实人格。",
+          "id": "REDORBLACK12.ALT1"
+        },
+        {
+          "text": "想留住这一轮，你会更在意哪件事？",
+          "scene": "trip-memory的第三个场景",
+          "question_type": "experience_reflection",
+          "source_ids": [
+            "ROB_UPDATE"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "妖灵之书添了几次自己想留的记录",
+              "signal": "collector"
+            },
+            {
+              "id": "B",
+              "label": "魂晶没空还能走完剩下的章节",
+              "signal": "systems_builder"
+            }
+          ],
+          "design_purpose": "回顾一趟旅程怎样往下走",
+          "interpretation_boundary": "只解释这次情境的偏好；不由效率、胜负或未体验推断能力与现实人格。",
+          "id": "REDORBLACK12.ALT2"
+        }
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "id": "ROB_STORE",
+      "title": "RedOrBlack Windows 简中 Steam 正式公开商店",
+      "url": "https://store.steampowered.com/app/4416760/Red_or_Black_Poker_Slay/?l=schinese",
+      "kind": "official_store",
+      "checked_at": "2026-12-01",
+      "supports": [
+        "版本、孟姜、红黑轮次、数字牌、封印符、妖灵之书、正常台词、随机章节。"
+      ],
+      "limits": "不用于证明人格信号；不采用易变价格、伤害或数量。"
+    },
+    {
+      "id": "ROB_PLAY",
+      "title": "Windows 同 App 实玩评测与角色选项",
+      "url": "https://store.steampowered.com/app/4416760/Red_or_Black_Poker_Slay/?curator_clanid=45063541&l=schinese",
+      "kind": "firsthand",
+      "checked_at": "2026-12-01",
+      "supports": [
+        "同款实际公开 EA 评测的起手妖灵小狐狸、蓝色小鱼、小猫咪、孟姜信件一次只选一个属性、开局技能说明与手牌面板；颜色规则与官方互证。"
+      ],
+      "limits": "不用于证明人格信号；不采用易变价格、伤害或数量。"
+    },
+    {
+      "id": "ROB_UPDATE",
+      "title": "原 Steam 开发者公开发行更新",
+      "url": "https://api.steampowered.com/ISteamNews/GetNewsForApp/v2/?appid=4416760&count=18",
+      "kind": "official_update",
+      "checked_at": "2026-12-01",
+      "supports": [
+        "1848664643344268 章节改为 13、魂晶和挑战事件、四个技能快捷键；1845383656377230 图鉴翻页、商店；1843481262696954 图鉴排序与弃牌统计；1841579228668886 不可选牌语音。"
+      ],
+      "limits": "不用于证明人格信号；不采用易变价格、伤害或数量。"
+    }
+  ],
+  "version": "0.5.0+b635c36ac1ac"
+}

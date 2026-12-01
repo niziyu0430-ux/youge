@@ -1,0 +1,973 @@
+{
+  "id": "civilizationsimulatorsteam",
+  "title": "文明模拟器",
+  "game_ids": [
+    "steam-1887190"
+  ],
+  "scope": "Alan 的 Windows 原生正式单人文字模拟器。只使用开始页、商店加成、随机事件、远古/启蒙时间轴、点击和自动播放。",
+  "author_review": "edition_verified_official_mechanics_checked_and_copy_reviewed",
+  "player_trial": "not_performed",
+  "status": "released_exploratory",
+  "editorial_notes": [
+    "所有时代、事件和商店名称均取自正式简中截图。题目只讨论玩这款模拟器时读日志、设节奏、选商店项目的个人体验。",
+    "遇后期事件的一组也能换到远古、首次进游戏或商店场景。"
+  ],
+  "modes": [
+    {
+      "id": "default",
+      "label": "文明模拟器 · Steam Windows",
+      "initial_variants": {}
+    }
+  ],
+  "slots": [
+    {
+      "id": "CIVILIZATIONSIMULATORS01",
+      "number": 1,
+      "scene": "opening",
+      "variants": [
+        {
+          "id": "CIVILIZATIONSIMULATORS01.V1",
+          "scene": "blackhome",
+          "text": "黑底首页只有三个大按钮，想开始第一局，你会？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "CIVILIZATIONSIMULATOR_HOME"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "点开始，先亲眼看看远古怎么走",
+              "signal": "wanderer"
+            },
+            {
+              "id": "B",
+              "label": "先看商店里都有什么加成",
+              "signal": "collector"
+            }
+          ],
+          "design_purpose": "从页面决定此刻是看加成还是进模拟",
+          "interpretation_boundary": "仅 Steam App 1887190。不同颜色的事件框只作可见呈现，不推断含义；随机事件不可指定，不将题面说成影响特定事件结果，不混其他历史游戏或同名网页。"
+        },
+        {
+          "id": "CIVILIZATIONSIMULATORS01.ALT1",
+          "scene": "zero",
+          "text": "远古开局是第 0 回合，左边还没写事件。你先做什么？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "CIVILIZATIONSIMULATOR_START"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "按单步，先让日志出现一行",
+              "signal": "quest_board"
+            },
+            {
+              "id": "B",
+              "label": "看一眼右边几项初值",
+              "signal": "management_status_review"
+            }
+          ],
+          "design_purpose": "从页面决定此刻是看加成还是进模拟",
+          "interpretation_boundary": "仅 Steam App 1887190。不同颜色的事件框只作可见呈现，不推断含义；随机事件不可指定，不将题面说成影响特定事件结果，不混其他历史游戏或同名网页。"
+        },
+        {
+          "id": "CIVILIZATIONSIMULATORS01.ALT2",
+          "scene": "backcoins",
+          "text": "回首页看到已经攒下一些橙色金币。你现在去哪？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "CIVILIZATIONSIMULATOR_HOME"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "看商店，有没有喜欢的加成",
+              "signal": "growth_keeper"
+            },
+            {
+              "id": "B",
+              "label": "直接开一局，不动这些金币",
+              "signal": "pace_flexible"
+            }
+          ],
+          "design_purpose": "从页面决定此刻是看加成还是进模拟",
+          "interpretation_boundary": "仅 Steam App 1887190。不同颜色的事件框只作可见呈现，不推断含义；随机事件不可指定，不将题面说成影响特定事件结果，不混其他历史游戏或同名网页。"
+        }
+      ]
+    },
+    {
+      "id": "CIVILIZATIONSIMULATORS02",
+      "number": 2,
+      "scene": "speed",
+      "variants": [
+        {
+          "id": "CIVILIZATIONSIMULATORS02.V1",
+          "scene": "manual",
+          "text": "刚进远古，手动和自动都能推进。你怎么试？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "CIVILIZATIONSIMULATOR_STEAM"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "开自动，一次看几段变化",
+              "signal": "wanderer"
+            },
+            {
+              "id": "B",
+              "label": "一回合一回合点，读完再动",
+              "signal": "puzzle_breaker"
+            }
+          ],
+          "design_purpose": "决定事件播放得快慢",
+          "interpretation_boundary": "仅 Steam App 1887190。不同颜色的事件框只作可见呈现，不推断含义；随机事件不可指定，不将题面说成影响特定事件结果，不混其他历史游戏或同名网页。"
+        },
+        {
+          "id": "CIVILIZATIONSIMULATORS02.ALT1",
+          "scene": "severalevents",
+          "text": "前几回合的事件已经读过。接下来怎么推进？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "CIVILIZATIONSIMULATOR_START"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "开自动，等这一页再多一些",
+              "signal": "pace_flexible"
+            },
+            {
+              "id": "B",
+              "label": "继续单步，顺着每行看变化",
+              "signal": "practice_seeker"
+            }
+          ],
+          "design_purpose": "决定事件播放得快慢",
+          "interpretation_boundary": "仅 Steam App 1887190。不同颜色的事件框只作可见呈现，不推断含义；随机事件不可指定，不将题面说成影响特定事件结果，不混其他历史游戏或同名网页。"
+        },
+        {
+          "id": "CIVILIZATIONSIMULATORS02.ALT2",
+          "scene": "busyhistory",
+          "text": "只想大致看一遍这轮文明怎么走，你会？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "CIVILIZATIONSIMULATOR_STEAM"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "放慢一点，每次只看当前一条",
+              "signal": "puzzle_breaker"
+            },
+            {
+              "id": "B",
+              "label": "自动跑一阵，主要看朝代变化",
+              "signal": "wanderer"
+            }
+          ],
+          "design_purpose": "决定事件播放得快慢",
+          "interpretation_boundary": "仅 Steam App 1887190。不同颜色的事件框只作可见呈现，不推断含义；随机事件不可指定，不将题面说成影响特定事件结果，不混其他历史游戏或同名网页。"
+        }
+      ]
+    },
+    {
+      "id": "CIVILIZATIONSIMULATORS03",
+      "number": 3,
+      "scene": "shopchoice",
+      "variants": [
+        {
+          "id": "CIVILIZATIONSIMULATORS03.V1",
+          "scene": "smallbonus",
+          "text": "商店里金鹅让每回合多一金，日晷让游戏更快。你更想先买哪个？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "CIVILIZATIONSIMULATOR_SHOP"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "先买金鹅，看每回合慢慢攒币",
+              "signal": "growth_keeper"
+            },
+            {
+              "id": "B",
+              "label": "存够日晷，下一轮看得更快",
+              "signal": "pace_flexible"
+            }
+          ],
+          "design_purpose": "在加成商店里比较具体项目",
+          "interpretation_boundary": "仅 Steam App 1887190。不同颜色的事件框只作可见呈现，不推断含义；随机事件不可指定，不将题面说成影响特定事件结果，不混其他历史游戏或同名网页。"
+        },
+        {
+          "id": "CIVILIZATIONSIMULATORS03.ALT1",
+          "scene": "calendarsocial",
+          "text": "想用游戏金币换一个加成。历法和《论语》怎么挑？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "CIVILIZATIONSIMULATOR_SHOP"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "选《论语》，想看道德项的变化",
+              "signal": "build_alchemist"
+            },
+            {
+              "id": "B",
+              "label": "选历法，想加一点界面上的经济",
+              "signal": "systems_builder"
+            }
+          ],
+          "design_purpose": "在加成商店里比较具体项目",
+          "interpretation_boundary": "仅 Steam App 1887190。不同颜色的事件框只作可见呈现，不推断含义；随机事件不可指定，不将题面说成影响特定事件结果，不混其他历史游戏或同名网页。"
+        },
+        {
+          "id": "CIVILIZATIONSIMULATORS03.ALT2",
+          "scene": "techstability",
+          "text": "陶罐电池和汉谟拉比法典都能买。金币只够一个，你挑？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "CIVILIZATIONSIMULATOR_SHOP"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "电池，试试科技开局高一点",
+              "signal": "play_inventor"
+            },
+            {
+              "id": "B",
+              "label": "法典，想让稳定起点高一点",
+              "signal": "systems_builder"
+            }
+          ],
+          "design_purpose": "在加成商店里比较具体项目",
+          "interpretation_boundary": "仅 Steam App 1887190。不同颜色的事件框只作可见呈现，不推断含义；随机事件不可指定，不将题面说成影响特定事件结果，不混其他历史游戏或同名网页。"
+        }
+      ]
+    },
+    {
+      "id": "CIVILIZATIONSIMULATORS04",
+      "number": 4,
+      "scene": "logs",
+      "variants": [
+        {
+          "id": "CIVILIZATIONSIMULATORS04.V1",
+          "scene": "astronomy",
+          "text": "远古日志写到部落开始观星。你先看什么？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "CIVILIZATIONSIMULATOR_ANCIENT"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "对照右边，看科技数有没有动",
+              "signal": "feedback_engine"
+            },
+            {
+              "id": "B",
+              "label": "读完整条，想知道它发现了什么",
+              "signal": "story_keeper"
+            }
+          ],
+          "design_purpose": "从已经实装的远古和启蒙日志挑阅读重点",
+          "interpretation_boundary": "仅 Steam App 1887190。不同颜色的事件框只作可见呈现，不推断含义；随机事件不可指定，不将题面说成影响特定事件结果，不混其他历史游戏或同名网页。"
+        },
+        {
+          "id": "CIVILIZATIONSIMULATORS04.ALT1",
+          "scene": "settlement",
+          "text": "日志里提到跟邻近部落和解。你接下来怎么走？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "CIVILIZATIONSIMULATOR_ANCIENT"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "停一下，看之前是怎么走到这里的",
+              "signal": "story_keeper"
+            },
+            {
+              "id": "B",
+              "label": "走下一回合，看看又出现什么",
+              "signal": "wanderer"
+            }
+          ],
+          "design_purpose": "从已经实装的远古和启蒙日志挑阅读重点",
+          "interpretation_boundary": "仅 Steam App 1887190。不同颜色的事件框只作可见呈现，不推断含义；随机事件不可指定，不将题面说成影响特定事件结果，不混其他历史游戏或同名网页。"
+        },
+        {
+          "id": "CIVILIZATIONSIMULATORS04.ALT2",
+          "scene": "mineseeing",
+          "text": "远古的日志刚提到发现矿区。你希望先看哪样？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "CIVILIZATIONSIMULATOR_ANCIENT"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "记住当前面板值，等下一步好比较",
+              "signal": "management_status_review"
+            },
+            {
+              "id": "B",
+              "label": "看下一条会怎么讲，先把故事接下去",
+              "signal": "story_keeper"
+            }
+          ],
+          "design_purpose": "从已经实装的远古和启蒙日志挑阅读重点",
+          "interpretation_boundary": "仅 Steam App 1887190。不同颜色的事件框只作可见呈现，不推断含义；随机事件不可指定，不将题面说成影响特定事件结果，不混其他历史游戏或同名网页。"
+        }
+      ]
+    },
+    {
+      "id": "CIVILIZATIONSIMULATORS05",
+      "number": 5,
+      "scene": "compare",
+      "variants": [
+        {
+          "id": "CIVILIZATIONSIMULATORS05.V1",
+          "scene": "firstlook",
+          "text": "第一条事件出来时，你的视线会往哪？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "CIVILIZATIONSIMULATOR_ANCIENT"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "先读左边的年份和那一句",
+              "signal": "story_keeper"
+            },
+            {
+              "id": "B",
+              "label": "先看右边哪几个数字在变",
+              "signal": "feedback_engine"
+            }
+          ],
+          "design_purpose": "在同一屏的数值和随机事件之间来回看",
+          "interpretation_boundary": "仅 Steam App 1887190。不同颜色的事件框只作可见呈现，不推断含义；随机事件不可指定，不将题面说成影响特定事件结果，不混其他历史游戏或同名网页。"
+        },
+        {
+          "id": "CIVILIZATIONSIMULATORS05.ALT1",
+          "scene": "twochanges",
+          "text": "远古几回合后，科技和道德读数都变了。你先想弄清什么？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "CIVILIZATIONSIMULATOR_ANCIENT"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "看不同数字现在差了多少",
+              "signal": "management_status_review"
+            },
+            {
+              "id": "B",
+              "label": "把左栏按年份读回去，串起发生的事",
+              "signal": "story_keeper"
+            }
+          ],
+          "design_purpose": "在同一屏的数值和随机事件之间来回看",
+          "interpretation_boundary": "仅 Steam App 1887190。不同颜色的事件框只作可见呈现，不推断含义；随机事件不可指定，不将题面说成影响特定事件结果，不混其他历史游戏或同名网页。"
+        },
+        {
+          "id": "CIVILIZATIONSIMULATORS05.ALT2",
+          "scene": "goldandtrophy",
+          "text": "回合还在跑，顶部有奖杯和金币。你更会去看哪边？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "CIVILIZATIONSIMULATOR_HOME"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "看金币，算离商店想要的加成还有多远",
+              "signal": "collector"
+            },
+            {
+              "id": "B",
+              "label": "看奖杯，想知道这轮能不能添一座",
+              "signal": "rank_worker"
+            }
+          ],
+          "design_purpose": "在同一屏的数值和随机事件之间来回看",
+          "interpretation_boundary": "仅 Steam App 1887190。不同颜色的事件框只作可见呈现，不推断含义；随机事件不可指定，不将题面说成影响特定事件结果，不混其他历史游戏或同名网页。"
+        }
+      ]
+    },
+    {
+      "id": "CIVILIZATIONSIMULATORS06",
+      "number": 6,
+      "scene": "progress",
+      "variants": [
+        {
+          "id": "CIVILIZATIONSIMULATORS06.V1",
+          "scene": "reform",
+          "text": "启蒙日志出现教育改革。你接下来先做什么？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "CIVILIZATIONSIMULATOR_LATE"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "回看这一段，找改革前有什么变化",
+              "signal": "puzzle_breaker"
+            },
+            {
+              "id": "B",
+              "label": "再走一回合，看看会接上哪个事件",
+              "signal": "wanderer"
+            }
+          ],
+          "design_purpose": "遇进展或结束时做出实际下一步",
+          "interpretation_boundary": "仅 Steam App 1887190。不同颜色的事件框只作可见呈现，不推断含义；随机事件不可指定，不将题面说成影响特定事件结果，不混其他历史游戏或同名网页。"
+        },
+        {
+          "id": "CIVILIZATIONSIMULATORS06.ALT1",
+          "scene": "lastline",
+          "text": "这局最后一条写着文明分崩离析。你接下来怎么做？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "CIVILIZATIONSIMULATOR_LATE"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "翻一翻前面的记录，看这一轮怎么走到这",
+              "signal": "puzzle_breaker"
+            },
+            {
+              "id": "B",
+              "label": "回首页准备再开一轮",
+              "signal": "play_inventor"
+            }
+          ],
+          "design_purpose": "遇进展或结束时做出实际下一步",
+          "interpretation_boundary": "仅 Steam App 1887190。不同颜色的事件框只作可见呈现，不推断含义；随机事件不可指定，不将题面说成影响特定事件结果，不混其他历史游戏或同名网页。"
+        },
+        {
+          "id": "CIVILIZATIONSIMULATORS06.ALT2",
+          "scene": "earlytrade",
+          "text": "刚遇到一件贸易事件。这次你准备怎么接着玩？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "CIVILIZATIONSIMULATOR_STEAM"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "往后点，看看下一条会不会换个方向",
+              "signal": "wanderer"
+            },
+            {
+              "id": "B",
+              "label": "停一会看事件写了什么",
+              "signal": "story_keeper"
+            }
+          ],
+          "design_purpose": "遇进展或结束时做出实际下一步",
+          "interpretation_boundary": "仅 Steam App 1887190。不同颜色的事件框只作可见呈现，不推断含义；随机事件不可指定，不将题面说成影响特定事件结果，不混其他历史游戏或同名网页。"
+        }
+      ]
+    },
+    {
+      "id": "CIVILIZATIONSIMULATORS07",
+      "number": 7,
+      "scene": "restart",
+      "variants": [
+        {
+          "id": "CIVILIZATIONSIMULATORS07.V1",
+          "scene": "noadd",
+          "text": "手头金币还没够你想要的加成。下一轮怎么来？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "CIVILIZATIONSIMULATOR_STEAM"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "按原样开局，先看这轮能跑多远",
+              "signal": "rank_worker"
+            },
+            {
+              "id": "B",
+              "label": "回商店，先看看已经够用的选项",
+              "signal": "puzzle_breaker"
+            }
+          ],
+          "design_purpose": "为下一轮决定如何尝试不同的起步",
+          "interpretation_boundary": "仅 Steam App 1887190。不同颜色的事件框只作可见呈现，不推断含义；随机事件不可指定，不将题面说成影响特定事件结果，不混其他历史游戏或同名网页。"
+        },
+        {
+          "id": "CIVILIZATIONSIMULATORS07.ALT1",
+          "scene": "coinsafter",
+          "text": "一轮结束回到主页，金币够买东西了。先干什么？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "CIVILIZATIONSIMULATOR_STEAM"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "先直接开下一轮，看随机事件换成什么",
+              "signal": "wanderer"
+            },
+            {
+              "id": "B",
+              "label": "先换一个加成再开，想看区别",
+              "signal": "growth_keeper"
+            }
+          ],
+          "design_purpose": "为下一轮决定如何尝试不同的起步",
+          "interpretation_boundary": "仅 Steam App 1887190。不同颜色的事件框只作可见呈现，不推断含义；随机事件不可指定，不将题面说成影响特定事件结果，不混其他历史游戏或同名网页。"
+        },
+        {
+          "id": "CIVILIZATIONSIMULATORS07.ALT2",
+          "scene": "sundialorslow",
+          "text": "已经能买日晷加快播放。你打算怎么用下次的时间？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "CIVILIZATIONSIMULATOR_SHOP"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "买日晷，快速看更多年份",
+              "signal": "pace_flexible"
+            },
+            {
+              "id": "B",
+              "label": "按原来的速度，慢慢读事件",
+              "signal": "story_keeper"
+            }
+          ],
+          "design_purpose": "为下一轮决定如何尝试不同的起步",
+          "interpretation_boundary": "仅 Steam App 1887190。不同颜色的事件框只作可见呈现，不推断含义；随机事件不可指定，不将题面说成影响特定事件结果，不混其他历史游戏或同名网页。"
+        }
+      ]
+    },
+    {
+      "id": "CIVILIZATIONSIMULATORS08",
+      "number": 8,
+      "scene": "page",
+      "variants": [
+        {
+          "id": "CIVILIZATIONSIMULATORS08.V1",
+          "scene": "timecolours",
+          "text": "事件框同时有白、绿和黄。你会先往哪儿看？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "CIVILIZATIONSIMULATOR_ANCIENT"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "先看有颜色的一条写了什么",
+              "signal": "style_director"
+            },
+            {
+              "id": "B",
+              "label": "按年份把刚出来的几条接着读",
+              "signal": "story_keeper"
+            }
+          ],
+          "design_purpose": "从界面中选最想核对的一条信息",
+          "interpretation_boundary": "仅 Steam App 1887190。不同颜色的事件框只作可见呈现，不推断含义；随机事件不可指定，不将题面说成影响特定事件结果，不混其他历史游戏或同名网页。"
+        },
+        {
+          "id": "CIVILIZATIONSIMULATORS08.ALT1",
+          "scene": "pricecolumn",
+          "text": "商店可往下滚。想挑新项目，你会先看什么？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "CIVILIZATIONSIMULATOR_SHOP"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "滚下去看更下面还有哪些名字",
+              "signal": "collector"
+            },
+            {
+              "id": "B",
+              "label": "先在当前这页把项目效果弄清",
+              "signal": "puzzle_breaker"
+            }
+          ],
+          "design_purpose": "从界面中选最想核对的一条信息",
+          "interpretation_boundary": "仅 Steam App 1887190。不同颜色的事件框只作可见呈现，不推断含义；随机事件不可指定，不将题面说成影响特定事件结果，不混其他历史游戏或同名网页。"
+        },
+        {
+          "id": "CIVILIZATIONSIMULATORS08.ALT2",
+          "scene": "periodshift",
+          "text": "右栏从熟悉的时代换成另一段。你先想了解什么？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "CIVILIZATIONSIMULATOR_LATE"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "看左边前后两条事件的内容",
+              "signal": "story_keeper"
+            },
+            {
+              "id": "B",
+              "label": "看右边的阶段名和回合数",
+              "signal": "management_status_review"
+            }
+          ],
+          "design_purpose": "从界面中选最想核对的一条信息",
+          "interpretation_boundary": "仅 Steam App 1887190。不同颜色的事件框只作可见呈现，不推断含义；随机事件不可指定，不将题面说成影响特定事件结果，不混其他历史游戏或同名网页。"
+        }
+      ]
+    },
+    {
+      "id": "CIVILIZATIONSIMULATORS09",
+      "number": 9,
+      "scene": "rememberwood",
+      "variants": [
+        {
+          "id": "CIVILIZATIONSIMULATORS09.V1",
+          "scene": "firstminer",
+          "text": "回想部落找到矿区那条记录，你记得什么？",
+          "question_type": "experience_reflection",
+          "source_ids": [
+            "CIVILIZATIONSIMULATOR_ANCIENT"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "文字里多了一处能想象的地方",
+              "signal": "wanderer"
+            },
+            {
+              "id": "B",
+              "label": "原来每前进一步会给这么具体的一条事件",
+              "signal": "feedback_engine"
+            }
+          ],
+          "design_purpose": "回想远古的具体几类片段",
+          "interpretation_boundary": "仅 Steam App 1887190。不同颜色的事件框只作可见呈现，不推断含义；随机事件不可指定，不将题面说成影响特定事件结果，不混其他历史游戏或同名网页。"
+        },
+        {
+          "id": "CIVILIZATIONSIMULATORS09.ALT1",
+          "scene": "leaderline",
+          "text": "回想部落首领给大家做榜样那条记录，什么更有意思？",
+          "question_type": "experience_reflection",
+          "source_ids": [
+            "CIVILIZATIONSIMULATOR_ANCIENT"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "过了这么多年，部落里开始出现新风气",
+              "signal": "story_keeper"
+            },
+            {
+              "id": "B",
+              "label": "一句话就能想到一个具体的人",
+              "signal": "role_player"
+            }
+          ],
+          "design_purpose": "回想远古的具体几类片段",
+          "interpretation_boundary": "仅 Steam App 1887190。不同颜色的事件框只作可见呈现，不推断含义；随机事件不可指定，不将题面说成影响特定事件结果，不混其他历史游戏或同名网页。"
+        },
+        {
+          "id": "CIVILIZATIONSIMULATORS09.ALT2",
+          "scene": "firstblank",
+          "text": "想起远古第 0 回合，你最记得什么？",
+          "question_type": "experience_reflection",
+          "source_ids": [
+            "CIVILIZATIONSIMULATOR_START"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "黑底，左边还完全没有年份",
+              "signal": "style_director"
+            },
+            {
+              "id": "B",
+              "label": "每一项数据已经有各自的初值",
+              "signal": "puzzle_breaker"
+            }
+          ],
+          "design_purpose": "回想远古的具体几类片段",
+          "interpretation_boundary": "仅 Steam App 1887190。不同颜色的事件框只作可见呈现，不推断含义；随机事件不可指定，不将题面说成影响特定事件结果，不混其他历史游戏或同名网页。"
+        }
+      ]
+    },
+    {
+      "id": "CIVILIZATIONSIMULATORS10",
+      "number": 10,
+      "scene": "rememberlate",
+      "variants": [
+        {
+          "id": "CIVILIZATIONSIMULATORS10.V1",
+          "scene": "roads",
+          "text": "启蒙日志里有修港口、道路的事件。你更记得什么？",
+          "question_type": "experience_reflection",
+          "source_ids": [
+            "CIVILIZATIONSIMULATOR_LATE"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "同一段还有几件想从头读的事",
+              "signal": "story_keeper"
+            },
+            {
+              "id": "B",
+              "label": "一行字背后能想到城镇设施变多了",
+              "signal": "systems_builder"
+            }
+          ],
+          "design_purpose": "回想时间轴上能留住的故事",
+          "interpretation_boundary": "仅 Steam App 1887190。不同颜色的事件框只作可见呈现，不推断含义；随机事件不可指定，不将题面说成影响特定事件结果，不混其他历史游戏或同名网页。"
+        },
+        {
+          "id": "CIVILIZATIONSIMULATORS10.ALT1",
+          "scene": "arts",
+          "text": "记录说王宫和教堂让艺术与工匠更兴盛。你印象更深的是？",
+          "question_type": "experience_reflection",
+          "source_ids": [
+            "CIVILIZATIONSIMULATOR_LATE"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "这个世界的工匠终于在日志里有了位置",
+              "signal": "role_player"
+            },
+            {
+              "id": "B",
+              "label": "读着几行字能想象那个时代的样子",
+              "signal": "style_director"
+            }
+          ],
+          "design_purpose": "回想时间轴上能留住的故事",
+          "interpretation_boundary": "仅 Steam App 1887190。不同颜色的事件框只作可见呈现，不推断含义；随机事件不可指定，不将题面说成影响特定事件结果，不混其他历史游戏或同名网页。"
+        },
+        {
+          "id": "CIVILIZATIONSIMULATORS10.ALT2",
+          "scene": "years",
+          "text": "回想随机事件一件接一件出现，什么最吸引你？",
+          "question_type": "experience_reflection",
+          "source_ids": [
+            "CIVILIZATIONSIMULATOR_STEAM"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "一本正经的日志转眼出现意料外的情况",
+              "signal": "feedback_engine"
+            },
+            {
+              "id": "B",
+              "label": "故事会提到没想到的文明变化",
+              "signal": "story_keeper"
+            }
+          ],
+          "design_purpose": "回想时间轴上能留住的故事",
+          "interpretation_boundary": "仅 Steam App 1887190。不同颜色的事件框只作可见呈现，不推断含义；随机事件不可指定，不将题面说成影响特定事件结果，不混其他历史游戏或同名网页。"
+        }
+      ]
+    },
+    {
+      "id": "CIVILIZATIONSIMULATORS11",
+      "number": 11,
+      "scene": "rememberup",
+      "variants": [
+        {
+          "id": "CIVILIZATIONSIMULATORS11.V1",
+          "scene": "goose",
+          "text": "第一次换到金鹅加成时，你更留意什么？",
+          "question_type": "experience_reflection",
+          "source_ids": [
+            "CIVILIZATIONSIMULATOR_SHOP"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "之后每回合多出来的那一金",
+              "signal": "growth_keeper"
+            },
+            {
+              "id": "B",
+              "label": "之前看过的加成图标终于买得到",
+              "signal": "collector"
+            }
+          ],
+          "design_purpose": "回想虚构商店里对进度最有感的东西",
+          "interpretation_boundary": "仅 Steam App 1887190。不同颜色的事件框只作可见呈现，不推断含义；随机事件不可指定，不将题面说成影响特定事件结果，不混其他历史游戏或同名网页。"
+        },
+        {
+          "id": "CIVILIZATIONSIMULATORS11.ALT1",
+          "scene": "calendar",
+          "text": "回想买历法前，你最喜欢哪种比较？",
+          "question_type": "experience_reflection",
+          "source_ids": [
+            "CIVILIZATIONSIMULATOR_SHOP"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "它会具体把哪项数值加一点",
+              "signal": "build_alchemist"
+            },
+            {
+              "id": "B",
+              "label": "哪项内容跟历法放在一起最有意思",
+              "signal": "play_inventor"
+            }
+          ],
+          "design_purpose": "回想虚构商店里对进度最有感的东西",
+          "interpretation_boundary": "仅 Steam App 1887190。不同颜色的事件框只作可见呈现，不推断含义；随机事件不可指定，不将题面说成影响特定事件结果，不混其他历史游戏或同名网页。"
+        },
+        {
+          "id": "CIVILIZATIONSIMULATORS11.ALT2",
+          "scene": "newlist",
+          "text": "回想第一次点进金币商店，哪个细节最吸引你？",
+          "question_type": "experience_reflection",
+          "source_ids": [
+            "CIVILIZATIONSIMULATOR_SHOP"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "能认出《论语》、法典这些名字",
+              "signal": "story_keeper"
+            },
+            {
+              "id": "B",
+              "label": "看到列表还可以往下翻",
+              "signal": "collector"
+            }
+          ],
+          "design_purpose": "回想虚构商店里对进度最有感的东西",
+          "interpretation_boundary": "仅 Steam App 1887190。不同颜色的事件框只作可见呈现，不推断含义；随机事件不可指定，不将题面说成影响特定事件结果，不混其他历史游戏或同名网页。"
+        }
+      ]
+    },
+    {
+      "id": "CIVILIZATIONSIMULATORS12",
+      "number": 12,
+      "scene": "rememberpace",
+      "variants": [
+        {
+          "id": "CIVILIZATIONSIMULATORS12.V1",
+          "scene": "longlist",
+          "text": "回想一次开自动，你觉得好玩在哪？",
+          "question_type": "experience_reflection",
+          "source_ids": [
+            "CIVILIZATIONSIMULATOR_STEAM"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "一眨眼日志就攒出一整段故事",
+              "signal": "story_keeper"
+            },
+            {
+              "id": "B",
+              "label": "没怎么动手也看见年份往前走",
+              "signal": "cozy_resident"
+            }
+          ],
+          "design_purpose": "回顾怎样玩一轮最舒服",
+          "interpretation_boundary": "仅 Steam App 1887190。不同颜色的事件框只作可见呈现，不推断含义；随机事件不可指定，不将题面说成影响特定事件结果，不混其他历史游戏或同名网页。"
+        },
+        {
+          "id": "CIVILIZATIONSIMULATORS12.ALT1",
+          "scene": "markyear",
+          "text": "回想手动点出一行新事件时，你记得什么？",
+          "question_type": "experience_reflection",
+          "source_ids": [
+            "CIVILIZATIONSIMULATOR_ANCIENT"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "按一下才多一条，读起来有余裕",
+              "signal": "pace_flexible"
+            },
+            {
+              "id": "B",
+              "label": "下一行终于揭开结果",
+              "signal": "wanderer"
+            }
+          ],
+          "design_purpose": "回顾怎样玩一轮最舒服",
+          "interpretation_boundary": "仅 Steam App 1887190。不同颜色的事件框只作可见呈现，不推断含义；随机事件不可指定，不将题面说成影响特定事件结果，不混其他历史游戏或同名网页。"
+        },
+        {
+          "id": "CIVILIZATIONSIMULATORS12.ALT2",
+          "scene": "homeagain",
+          "text": "回首页看到金币和奖杯并排，什么更想再玩？",
+          "question_type": "experience_reflection",
+          "source_ids": [
+            "CIVILIZATIONSIMULATOR_HOME"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "靠刚增加的金币试下一种加成",
+              "signal": "play_inventor"
+            },
+            {
+              "id": "B",
+              "label": "等这次文明能拿到一座奖杯",
+              "signal": "rank_worker"
+            }
+          ],
+          "design_purpose": "回顾怎样玩一轮最舒服",
+          "interpretation_boundary": "仅 Steam App 1887190。不同颜色的事件框只作可见呈现，不推断含义；随机事件不可指定，不将题面说成影响特定事件结果，不混其他历史游戏或同名网页。"
+        }
+      ]
+    }
+  ],
+  "version": "0.5.0+cb03585ec7cf"
+}

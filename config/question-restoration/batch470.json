@@ -1,0 +1,4931 @@
+{
+  "packs": [
+    {
+      "id": "commandmodernoperations2019",
+      "title": "指挥现代行动",
+      "game_ids": [
+        "steam-1076160"
+      ],
+      "scope": "2019 原生 Windows 消费版 CMO，Steam 1076160；采用本体公共界面，区别 2013 CMANO、各独立付费剧本和专业版。",
+      "author_review": "source_checked_and_editorially_revised",
+      "player_trial": "not_performed",
+      "status": "released_exploratory",
+      "editorial_notes": [
+        "明确可在本体完成所有题目。B 站中文体验确认通称；资料卡只涉及图示与界面，不涉及参数解析或现实用途。"
+      ],
+      "modes": [
+        {
+          "id": "default",
+          "label": "2019 原生 Windows 消费版 CMO，Steam 1076160；采用本体公共界面，区别 2013 CMANO、各独立付费剧本和专业版。",
+          "initial_variants": {}
+        }
+      ],
+      "slots": [
+        {
+          "id": "COMMANDMODERNOPERATIONS201901",
+          "number": 1,
+          "variants": [
+            {
+              "text": "刚打开 CMO 的剧本列表，你只够玩一会儿。右边有年代、简述和复杂度，先看哪项？",
+              "scene": "select",
+              "question_type": "situational_action",
+              "source_ids": [
+                "CMOO_BASE",
+                "CMOO_SEL"
+              ],
+              "modes": [],
+              "options": [
+                {
+                  "id": "A",
+                  "label": "看简述，找个自己很想继续读的设定",
+                  "signal": "story_keeper"
+                },
+                {
+                  "id": "B",
+                  "label": "找复杂度低的剧本，尽快进图",
+                  "signal": "quest_board"
+                },
+                {
+                  "id": "C",
+                  "label": "按年代挑，想看看和上次不一样的背景",
+                  "signal": "wanderer"
+                }
+              ],
+              "design_purpose": "加载窗口的目录和剧本资料板",
+              "interpretation_boundary": "只解释这次情境的偏好；不由效率、胜负或未体验推断能力与现实人格。",
+              "id": "COMMANDMODERNOPERATIONS201901.V1"
+            },
+            {
+              "text": "选中一个剧本，右边写了地点和来龙去脉。你会做什么？",
+              "scene": "select的另一情境",
+              "question_type": "situational_action",
+              "source_ids": [
+                "CMOO_SEL"
+              ],
+              "modes": [],
+              "options": [
+                {
+                  "id": "A",
+                  "label": "把简述读完，再点载入",
+                  "signal": "story_keeper"
+                },
+                {
+                  "id": "B",
+                  "label": "先点载入，看看图上呈现什么样",
+                  "signal": "feedback_engine"
+                },
+                {
+                  "id": "C",
+                  "label": "再翻两个简述，找想花时间看的那一个",
+                  "signal": "wanderer"
+                }
+              ],
+              "design_purpose": "加载窗口的目录和剧本资料板",
+              "interpretation_boundary": "只解释这次情境的偏好；不由效率、胜负或未体验推断能力与现实人格。",
+              "id": "COMMANDMODERNOPERATIONS201901.ALT1"
+            },
+            {
+              "text": "同一天你手上已有一份存档，也看中本体目录里的新剧本。先打开哪个？",
+              "scene": "select的第三个场景",
+              "question_type": "situational_action",
+              "source_ids": [
+                "CMOO_SEL",
+                "CMOO_UI2"
+              ],
+              "modes": [],
+              "options": [
+                {
+                  "id": "A",
+                  "label": "先接着旧存档把这一局看完",
+                  "signal": "quest_board"
+                },
+                {
+                  "id": "B",
+                  "label": "开个新剧本读一遍简报",
+                  "signal": "wanderer"
+                },
+                {
+                  "id": "C",
+                  "label": "先对比两个条目的简介再决定",
+                  "signal": "puzzle_breaker"
+                }
+              ],
+              "design_purpose": "加载窗口的目录和剧本资料板",
+              "interpretation_boundary": "只解释这次情境的偏好；不由效率、胜负或未体验推断能力与现实人格。",
+              "id": "COMMANDMODERNOPERATIONS201901.ALT2"
+            }
+          ]
+        },
+        {
+          "id": "COMMANDMODERNOPERATIONS201902",
+          "number": 2,
+          "variants": [
+            {
+              "text": "你选的剧本可以换一方，简报页正好有下拉框。第一次打开你会怎样看？",
+              "scene": "brief",
+              "question_type": "situational_action",
+              "source_ids": [
+                "CMOO_SEL",
+                "CMOO_FAQ"
+              ],
+              "modes": [],
+              "options": [
+                {
+                  "id": "A",
+                  "label": "把两边简报都翻一下，想看看讲法差在哪",
+                  "signal": "puzzle_breaker"
+                },
+                {
+                  "id": "B",
+                  "label": "换到介绍里没写清的一方，想先认识它",
+                  "signal": "wanderer"
+                },
+                {
+                  "id": "C",
+                  "label": "选原先默认的一方，读完就开局",
+                  "signal": "quest_board"
+                }
+              ],
+              "design_purpose": "不同剧本的说明书和教学弹窗",
+              "interpretation_boundary": "只解释这次情境的偏好；不由效率、胜负或未体验推断能力与现实人格。",
+              "id": "COMMANDMODERNOPERATIONS201902.V1"
+            },
+            {
+              "text": "第一个教程停下来弹出一大段说明。你接着怎么学？",
+              "scene": "brief的另一情境",
+              "question_type": "situational_action",
+              "source_ids": [
+                "CMOO_FAQ",
+                "CMOO_START"
+              ],
+              "modes": [],
+              "options": [
+                {
+                  "id": "A",
+                  "label": "只看这一节要求，其他进去再试",
+                  "signal": "feedback_engine"
+                },
+                {
+                  "id": "B",
+                  "label": "回去先重新打开该剧本的短简介",
+                  "signal": "quest_board"
+                },
+                {
+                  "id": "C",
+                  "label": "看完这段再点继续",
+                  "signal": "story_keeper"
+                }
+              ],
+              "design_purpose": "不同剧本的说明书和教学弹窗",
+              "interpretation_boundary": "只解释这次情境的偏好；不由效率、胜负或未体验推断能力与现实人格。",
+              "id": "COMMANDMODERNOPERATIONS201902.ALT1"
+            },
+            {
+              "text": "同一个入门教程第二次打开，弹窗和简报都还在。你怎么用？",
+              "scene": "brief的第三个场景",
+              "question_type": "situational_action",
+              "source_ids": [
+                "CMOO_FAQ",
+                "CMOO_START"
+              ],
+              "modes": [],
+              "options": [
+                {
+                  "id": "A",
+                  "label": "把简报留着对照，中间卡住再查",
+                  "signal": "systems_builder"
+                },
+                {
+                  "id": "B",
+                  "label": "先自己把面板认熟，需要时再找提示",
+                  "signal": "wanderer"
+                },
+                {
+                  "id": "C",
+                  "label": "按教学弹窗一小节一小节做",
+                  "signal": "practice_seeker"
+                }
+              ],
+              "design_purpose": "不同剧本的说明书和教学弹窗",
+              "interpretation_boundary": "只解释这次情境的偏好；不由效率、胜负或未体验推断能力与现实人格。",
+              "id": "COMMANDMODERNOPERATIONS201902.ALT2"
+            }
+          ]
+        },
+        {
+          "id": "COMMANDMODERNOPERATIONS201903",
+          "number": 3,
+          "variants": [
+            {
+              "text": "地图上同时刷出好几条消息，你只想看清先后。游戏时钟怎么处理？",
+              "scene": "time",
+              "question_type": "situational_action",
+              "source_ids": [
+                "CMOO_UI1",
+                "CMOO_UI2",
+                "CMOO_BASE"
+              ],
+              "modes": [],
+              "options": [
+                {
+                  "id": "A",
+                  "label": "留在正常速度，顺着眼前的画面看",
+                  "signal": "feedback_engine"
+                },
+                {
+                  "id": "B",
+                  "label": "先暂停，按顺序把消息读一遍",
+                  "signal": "systems_builder"
+                },
+                {
+                  "id": "C",
+                  "label": "开时步，一次只看一小段变化",
+                  "signal": "puzzle_breaker"
+                }
+              ],
+              "design_purpose": "时步和暂停用于观察画面",
+              "interpretation_boundary": "只解释这次情境的偏好；不由效率、胜负或未体验推断能力与现实人格。",
+              "id": "COMMANDMODERNOPERATIONS201903.V1"
+            },
+            {
+              "text": "刚载入一个本体教学剧本，时钟还没走。开始前你想先做什么？",
+              "scene": "time的另一情境",
+              "question_type": "situational_action",
+              "source_ids": [
+                "CMOO_FAQ",
+                "CMOO_MAP",
+                "CMOO_UI1"
+              ],
+              "modes": [],
+              "options": [
+                {
+                  "id": "A",
+                  "label": "趁停着把自己常看的面板摆好",
+                  "signal": "systems_builder"
+                },
+                {
+                  "id": "B",
+                  "label": "试试画面缩放和几个图层",
+                  "signal": "wanderer"
+                },
+                {
+                  "id": "C",
+                  "label": "把弹窗和剧本简报读清楚",
+                  "signal": "story_keeper"
+                }
+              ],
+              "design_purpose": "时步和暂停用于观察画面",
+              "interpretation_boundary": "只解释这次情境的偏好；不由效率、胜负或未体验推断能力与现实人格。",
+              "id": "COMMANDMODERNOPERATIONS201903.ALT1"
+            },
+            {
+              "text": "你回来继续一局，地图看着有点陌生。先暂停整理，还是先让剧本走一小会儿？",
+              "scene": "time的第三个场景",
+              "question_type": "situational_action",
+              "source_ids": [
+                "CMOO_BASE",
+                "CMOO_UI1",
+                "CMOO_UI2"
+              ],
+              "modes": [],
+              "options": [
+                {
+                  "id": "A",
+                  "label": "用时步走一点点，跟一下画面变化",
+                  "signal": "puzzle_breaker"
+                },
+                {
+                  "id": "B",
+                  "label": "暂停，把日志最上面几条看清楚",
+                  "signal": "story_keeper"
+                },
+                {
+                  "id": "C",
+                  "label": "保持普通速度，现场看变化",
+                  "signal": "feedback_engine"
+                }
+              ],
+              "design_purpose": "时步和暂停用于观察画面",
+              "interpretation_boundary": "只解释这次情境的偏好；不由效率、胜负或未体验推断能力与现实人格。",
+              "id": "COMMANDMODERNOPERATIONS201903.ALT2"
+            }
+          ]
+        },
+        {
+          "id": "COMMANDMODERNOPERATIONS201904",
+          "number": 4,
+          "variants": [
+            {
+              "text": "同一片海岸看着发糊，游戏装了卫星底图和地形图。你先用哪张看？",
+              "scene": "layers",
+              "question_type": "situational_action",
+              "source_ids": [
+                "CMOO_MAP",
+                "CMOO_UI1"
+              ],
+              "modes": [],
+              "options": [
+                {
+                  "id": "A",
+                  "label": "换到卫星图，找熟悉的海岸轮廓",
+                  "signal": "style_director"
+                },
+                {
+                  "id": "B",
+                  "label": "打开地形图，看看山地标法",
+                  "signal": "puzzle_breaker"
+                },
+                {
+                  "id": "C",
+                  "label": "先保留原图，把地名打开认位置",
+                  "signal": "systems_builder"
+                }
+              ],
+              "design_purpose": "卫星图、地形图和昼夜背景",
+              "interpretation_boundary": "只解释这次情境的偏好；不由效率、胜负或未体验推断能力与现实人格。",
+              "id": "COMMANDMODERNOPERATIONS201904.V1"
+            },
+            {
+              "text": "游戏里的地图从天亮变暗，旁边还要读窗口文字。你会怎么设画面？",
+              "scene": "layers的另一情境",
+              "question_type": "situational_action",
+              "source_ids": [
+                "CMOO_MAP",
+                "CMOO_UI1"
+              ],
+              "modes": [],
+              "options": [
+                {
+                  "id": "A",
+                  "label": "保留昼夜变化，觉得更像在这个时间里",
+                  "signal": "role_player"
+                },
+                {
+                  "id": "B",
+                  "label": "关掉昼夜明暗，让底图容易看",
+                  "signal": "systems_builder"
+                },
+                {
+                  "id": "C",
+                  "label": "收起右栏，让界面多留一点地图",
+                  "signal": "style_director"
+                }
+              ],
+              "design_purpose": "卫星图、地形图和昼夜背景",
+              "interpretation_boundary": "只解释这次情境的偏好；不由效率、胜负或未体验推断能力与现实人格。",
+              "id": "COMMANDMODERNOPERATIONS201904.ALT1"
+            },
+            {
+              "text": "地图缩到能看见一大片地形，地名显得很挤。你会怎么改？",
+              "scene": "layers的第三个场景",
+              "question_type": "situational_action",
+              "source_ids": [
+                "CMOO_MAP",
+                "CMOO_UI1"
+              ],
+              "modes": [],
+              "options": [
+                {
+                  "id": "A",
+                  "label": "关掉地名，只看看底图色块",
+                  "signal": "style_director"
+                },
+                {
+                  "id": "B",
+                  "label": "把地图放大，只留想看的那一段",
+                  "signal": "wanderer"
+                },
+                {
+                  "id": "C",
+                  "label": "换成自己习惯的地形底图，再比较",
+                  "signal": "systems_builder"
+                }
+              ],
+              "design_purpose": "卫星图、地形图和昼夜背景",
+              "interpretation_boundary": "只解释这次情境的偏好；不由效率、胜负或未体验推断能力与现实人格。",
+              "id": "COMMANDMODERNOPERATIONS201904.ALT2"
+            }
+          ]
+        },
+        {
+          "id": "COMMANDMODERNOPERATIONS201905",
+          "number": 5,
+          "variants": [
+            {
+              "text": "日志里好几类消息混在一起，地图上也会冒气泡。你会怎么读？",
+              "scene": "log",
+              "question_type": "situational_action",
+              "source_ids": [
+                "CMOO_UI1",
+                "CMOO_BASE"
+              ],
+              "modes": [],
+              "options": [
+                {
+                  "id": "A",
+                  "label": "看地图上的气泡，事情在哪儿一眼能认",
+                  "signal": "wanderer"
+                },
+                {
+                  "id": "B",
+                  "label": "优先读未读消息，再决定要不要回翻",
+                  "signal": "quest_board"
+                },
+                {
+                  "id": "C",
+                  "label": "进日志分组，一类一类过",
+                  "signal": "systems_builder"
+                }
+              ],
+              "design_purpose": "消息日志 2.0 的玩家选择",
+              "interpretation_boundary": "只解释这次情境的偏好；不由效率、胜负或未体验推断能力与现实人格。",
+              "id": "COMMANDMODERNOPERATIONS201905.V1"
+            },
+            {
+              "text": "你要给旁边的人看刚才发生的一条游戏事件。你会点日志，还是让他自己找？",
+              "scene": "log的另一情境",
+              "question_type": "situational_action",
+              "source_ids": [
+                "CMOO_UI1",
+                "CMOO_BASE"
+              ],
+              "modes": [],
+              "options": [
+                {
+                  "id": "A",
+                  "label": "让他从日志上下文自己找",
+                  "signal": "puzzle_breaker"
+                },
+                {
+                  "id": "B",
+                  "label": "把游戏暂住，打开地图上那条气泡一起看",
+                  "signal": "social_spark"
+                },
+                {
+                  "id": "C",
+                  "label": "点消息让画面移过去",
+                  "signal": "feedback_engine"
+                }
+              ],
+              "design_purpose": "消息日志 2.0 的玩家选择",
+              "interpretation_boundary": "只解释这次情境的偏好；不由效率、胜负或未体验推断能力与现实人格。",
+              "id": "COMMANDMODERNOPERATIONS201905.ALT1"
+            },
+            {
+              "text": "小屏幕上日志占了地图一角。你更习惯怎么安排？",
+              "scene": "log的第三个场景",
+              "question_type": "situational_action",
+              "source_ids": [
+                "CMOO_UI1"
+              ],
+              "modes": [],
+              "options": [
+                {
+                  "id": "A",
+                  "label": "让日志常开，随时接着读",
+                  "signal": "quest_board"
+                },
+                {
+                  "id": "B",
+                  "label": "把气泡留着，先腾出看地图的地方",
+                  "signal": "style_director"
+                },
+                {
+                  "id": "C",
+                  "label": "收起来，要回看时再打开",
+                  "signal": "systems_builder"
+                }
+              ],
+              "design_purpose": "消息日志 2.0 的玩家选择",
+              "interpretation_boundary": "只解释这次情境的偏好；不由效率、胜负或未体验推断能力与现实人格。",
+              "id": "COMMANDMODERNOPERATIONS201905.ALT2"
+            }
+          ]
+        },
+        {
+          "id": "COMMANDMODERNOPERATIONS201906",
+          "number": 6,
+          "variants": [
+            {
+              "text": "右栏遮了你想看的那片地图，鼠标停上去也能弹简要信息。怎么安排？",
+              "scene": "panels",
+              "question_type": "situational_action",
+              "source_ids": [
+                "CMOO_UI1",
+                "CMOO_UI2"
+              ],
+              "modes": [],
+              "options": [
+                {
+                  "id": "A",
+                  "label": "把画面再拉开一点，让两个窗口都放得下",
+                  "signal": "wanderer"
+                },
+                {
+                  "id": "B",
+                  "label": "收起右栏，只看悬浮信息",
+                  "signal": "systems_builder"
+                },
+                {
+                  "id": "C",
+                  "label": "让右栏一直在，省得来回切换",
+                  "signal": "quest_board"
+                }
+              ],
+              "design_purpose": "右栏、悬浮摘要与小地图",
+              "interpretation_boundary": "只解释这次情境的偏好；不由效率、胜负或未体验推断能力与现实人格。",
+              "id": "COMMANDMODERNOPERATIONS201906.V1"
+            },
+            {
+              "text": "点开详情后，窗口的位置和大小和上次不一样。你会怎样处理？",
+              "scene": "panels的另一情境",
+              "question_type": "situational_action",
+              "source_ids": [
+                "CMOO_FAQ",
+                "CMOO_UI1",
+                "CMOO_UI2"
+              ],
+              "modes": [],
+              "options": [
+                {
+                  "id": "A",
+                  "label": "先收掉详情，用小地图找回大方向",
+                  "signal": "wanderer"
+                },
+                {
+                  "id": "B",
+                  "label": "先恢复默认，再看看自己记不记得",
+                  "signal": "cozy_resident"
+                },
+                {
+                  "id": "C",
+                  "label": "把常看的窗口摆到眼熟的位置",
+                  "signal": "systems_builder"
+                }
+              ],
+              "design_purpose": "右栏、悬浮摘要与小地图",
+              "interpretation_boundary": "只解释这次情境的偏好；不由效率、胜负或未体验推断能力与现实人格。",
+              "id": "COMMANDMODERNOPERATIONS201906.ALT1"
+            },
+            {
+              "text": "地图缩放到只剩局部，小地图还在。你接下来更愿意怎么找回整体？",
+              "scene": "panels的第三个场景",
+              "question_type": "situational_action",
+              "source_ids": [
+                "CMOO_BASE",
+                "CMOO_UI1"
+              ],
+              "modes": [],
+              "options": [
+                {
+                  "id": "A",
+                  "label": "保留现在的比例，把窗口布局挪开一点",
+                  "signal": "systems_builder"
+                },
+                {
+                  "id": "B",
+                  "label": "先借小地图看自己在哪一角",
+                  "signal": "quest_board"
+                },
+                {
+                  "id": "C",
+                  "label": "把主地图一路缩小，亲眼看轮廓出现",
+                  "signal": "wanderer"
+                }
+              ],
+              "design_purpose": "右栏、悬浮摘要与小地图",
+              "interpretation_boundary": "只解释这次情境的偏好；不由效率、胜负或未体验推断能力与现实人格。",
+              "id": "COMMANDMODERNOPERATIONS201906.ALT2"
+            }
+          ]
+        },
+        {
+          "id": "COMMANDMODERNOPERATIONS201907",
+          "number": 7,
+          "variants": [
+            {
+              "text": "你打开游戏资料浏览器，条目旁边还有图片。第一次看你先看哪里？",
+              "scene": "db",
+              "question_type": "situational_action",
+              "source_ids": [
+                "CMOO_FAQ",
+                "CMOO_BASE"
+              ],
+              "modes": [],
+              "options": [
+                {
+                  "id": "A",
+                  "label": "看看条目图，想记住这个游戏图标对应的外形",
+                  "signal": "style_director"
+                },
+                {
+                  "id": "B",
+                  "label": "先顺着名字翻，认认有哪些目录",
+                  "signal": "collector"
+                },
+                {
+                  "id": "C",
+                  "label": "只看剧本里刚见过的那一个",
+                  "signal": "quest_board"
+                }
+              ],
+              "design_purpose": "内置资料浏览器的图片和条目",
+              "interpretation_boundary": "只解释这次情境的偏好；不由效率、胜负或未体验推断能力与现实人格。",
+              "id": "COMMANDMODERNOPERATIONS201907.V1"
+            },
+            {
+              "text": "资料浏览器没关，你又点了地图上的另一个图标。你想怎么用这两个视图？",
+              "scene": "db的另一情境",
+              "question_type": "situational_action",
+              "source_ids": [
+                "CMOO_FAQ",
+                "CMOO_UI1",
+                "CMOO_UI2"
+              ],
+              "modes": [],
+              "options": [
+                {
+                  "id": "A",
+                  "label": "看右边条目照片怎样换了",
+                  "signal": "style_director"
+                },
+                {
+                  "id": "B",
+                  "label": "收起浏览器，沿着地图界面继续看",
+                  "signal": "wanderer"
+                },
+                {
+                  "id": "C",
+                  "label": "留一点位置同时对照图标和图片",
+                  "signal": "puzzle_breaker"
+                }
+              ],
+              "design_purpose": "内置资料浏览器的图片和条目",
+              "interpretation_boundary": "只解释这次情境的偏好；不由效率、胜负或未体验推断能力与现实人格。",
+              "id": "COMMANDMODERNOPERATIONS201907.ALT1"
+            },
+            {
+              "text": "资料页有张外形很特别的图，你已读过这局简报。接下来想怎样逛？",
+              "scene": "db的第三个场景",
+              "question_type": "situational_action",
+              "source_ids": [
+                "CMOO_BASE",
+                "CMOO_FAQ"
+              ],
+              "modes": [],
+              "options": [
+                {
+                  "id": "A",
+                  "label": "留在资料页，多翻几个没见过的插图",
+                  "signal": "collector"
+                },
+                {
+                  "id": "B",
+                  "label": "回剧本找另一张你认得的游戏图标",
+                  "signal": "wanderer"
+                },
+                {
+                  "id": "C",
+                  "label": "把资料关上，按简报继续这一局",
+                  "signal": "quest_board"
+                }
+              ],
+              "design_purpose": "内置资料浏览器的图片和条目",
+              "interpretation_boundary": "只解释这次情境的偏好；不由效率、胜负或未体验推断能力与现实人格。",
+              "id": "COMMANDMODERNOPERATIONS201907.ALT2"
+            }
+          ]
+        },
+        {
+          "id": "COMMANDMODERNOPERATIONS201908",
+          "number": 8,
+          "variants": [
+            {
+              "text": "回到开始页，你的旧剧本能接着玩，快捷剧本也在菜单。今晚选哪个？",
+              "scene": "entry",
+              "question_type": "situational_action",
+              "source_ids": [
+                "CMOO_START",
+                "CMOO_BASE",
+                "CMOO_UI2"
+              ],
+              "modes": [],
+              "options": [
+                {
+                  "id": "A",
+                  "label": "点快速剧本，换个陌生的小场景",
+                  "signal": "wanderer"
+                },
+                {
+                  "id": "B",
+                  "label": "打开教学，把上一局没看懂的面板再过一遍",
+                  "signal": "practice_seeker"
+                },
+                {
+                  "id": "C",
+                  "label": "从最近载入继续昨天的内容",
+                  "signal": "cozy_resident"
+                }
+              ],
+              "design_purpose": "本体快捷入口和存档的取舍",
+              "interpretation_boundary": "只解释这次情境的偏好；不由效率、胜负或未体验推断能力与现实人格。",
+              "id": "COMMANDMODERNOPERATIONS201908.V1"
+            },
+            {
+              "text": "你打算只留一份今天的进度。自动存档有了，要不要另外留一个？",
+              "scene": "entry的另一情境",
+              "question_type": "situational_action",
+              "source_ids": [
+                "CMOO_SEL",
+                "CMOO_FAQ",
+                "CMOO_UI2"
+              ],
+              "modes": [],
+              "options": [
+                {
+                  "id": "A",
+                  "label": "沿用自动存档，省得整理两份",
+                  "signal": "quest_board"
+                },
+                {
+                  "id": "B",
+                  "label": "先回主菜单看看旧档，再决定留哪份",
+                  "signal": "puzzle_breaker"
+                },
+                {
+                  "id": "C",
+                  "label": "自己命个名字留在存档栏",
+                  "signal": "systems_builder"
+                }
+              ],
+              "design_purpose": "本体快捷入口和存档的取舍",
+              "interpretation_boundary": "只解释这次情境的偏好；不由效率、胜负或未体验推断能力与现实人格。",
+              "id": "COMMANDMODERNOPERATIONS201908.ALT1"
+            },
+            {
+              "text": "快捷剧本菜单有好几个现成预设。你从哪种开始挑？",
+              "scene": "entry的第三个场景",
+              "question_type": "situational_action",
+              "source_ids": [
+                "CMOO_START",
+                "CMOO_BASE",
+                "CMOO_HIST"
+              ],
+              "modes": [],
+              "options": [
+                {
+                  "id": "A",
+                  "label": "挑标题最有意思的，先读背景",
+                  "signal": "story_keeper"
+                },
+                {
+                  "id": "B",
+                  "label": "从头翻一遍，留个下次也认得出来的",
+                  "signal": "collector"
+                },
+                {
+                  "id": "C",
+                  "label": "挑描述最短的，早点打开地图",
+                  "signal": "quest_board"
+                }
+              ],
+              "design_purpose": "本体快捷入口和存档的取舍",
+              "interpretation_boundary": "只解释这次情境的偏好；不由效率、胜负或未体验推断能力与现实人格。",
+              "id": "COMMANDMODERNOPERATIONS201908.ALT2"
+            }
+          ]
+        },
+        {
+          "id": "COMMANDMODERNOPERATIONS201909",
+          "number": 9,
+          "variants": [
+            {
+              "text": "想起 CMO 的地图，哪个改变给你留下的印象最深？",
+              "scene": "memory_map",
+              "question_type": "experience_reflection",
+              "source_ids": [
+                "CMOO_MAP",
+                "CMOO_UI1"
+              ],
+              "modes": [],
+              "options": [
+                {
+                  "id": "A",
+                  "label": "同一张图慢慢变成夜色，像真过了一天",
+                  "signal": "role_player"
+                },
+                {
+                  "id": "B",
+                  "label": "一换卫星图，海岸线就有了样子",
+                  "signal": "style_director"
+                },
+                {
+                  "id": "C",
+                  "label": "一开地名，原来没认出的地方对上了",
+                  "signal": "puzzle_breaker"
+                }
+              ],
+              "design_purpose": "地图体验回顾",
+              "interpretation_boundary": "只解释这次情境的偏好；不由效率、胜负或未体验推断能力与现实人格。",
+              "id": "COMMANDMODERNOPERATIONS201909.V1"
+            },
+            {
+              "text": "你第一次把右栏收起来时，最喜欢的是哪点？",
+              "scene": "memory_map的另一情境",
+              "question_type": "experience_reflection",
+              "source_ids": [
+                "CMOO_UI1",
+                "CMOO_UI2"
+              ],
+              "modes": [],
+              "options": [
+                {
+                  "id": "A",
+                  "label": "切到全图时，之前的缩放层次都看见了",
+                  "signal": "wanderer"
+                },
+                {
+                  "id": "B",
+                  "label": "小屏幕终于也能留一大块给地图",
+                  "signal": "style_director"
+                },
+                {
+                  "id": "C",
+                  "label": "鼠标一停就够看，不必老切窗口",
+                  "signal": "systems_builder"
+                }
+              ],
+              "design_purpose": "地图体验回顾",
+              "interpretation_boundary": "只解释这次情境的偏好；不由效率、胜负或未体验推断能力与现实人格。",
+              "id": "COMMANDMODERNOPERATIONS201909.ALT1"
+            },
+            {
+              "text": "只凭截图认出这款游戏，你会先认哪样？",
+              "scene": "memory_map的第三个场景",
+              "question_type": "experience_reflection",
+              "source_ids": [
+                "CMOO_MAP",
+                "CMOO_UI1",
+                "CMOO_UI2"
+              ],
+              "modes": [],
+              "options": [
+                {
+                  "id": "A",
+                  "label": "分组着色的日志和跳出来的气泡",
+                  "signal": "feedback_engine"
+                },
+                {
+                  "id": "B",
+                  "label": "底图上的昼夜分界和地名",
+                  "signal": "style_director"
+                },
+                {
+                  "id": "C",
+                  "label": "右边悬浮的资料框和地图图标",
+                  "signal": "puzzle_breaker"
+                }
+              ],
+              "design_purpose": "地图体验回顾",
+              "interpretation_boundary": "只解释这次情境的偏好；不由效率、胜负或未体验推断能力与现实人格。",
+              "id": "COMMANDMODERNOPERATIONS201909.ALT2"
+            }
+          ]
+        },
+        {
+          "id": "COMMANDMODERNOPERATIONS201910",
+          "number": 10,
+          "variants": [
+            {
+              "text": "有次剧本开场让你看得比预想久。通常是哪东西留住了你？",
+              "scene": "memory_read",
+              "question_type": "experience_reflection",
+              "source_ids": [
+                "CMOO_SEL",
+                "CMOO_UI1"
+              ],
+              "modes": [],
+              "options": [
+                {
+                  "id": "A",
+                  "label": "开场简报很想读完，看看接下来会怎么变",
+                  "signal": "story_keeper"
+                },
+                {
+                  "id": "B",
+                  "label": "图上的细节比介绍丰富，想再走一圈视图",
+                  "signal": "wanderer"
+                },
+                {
+                  "id": "C",
+                  "label": "想按顺序把新刷出的日志读清",
+                  "signal": "puzzle_breaker"
+                }
+              ],
+              "design_purpose": "简报和日志的回顾",
+              "interpretation_boundary": "只解释这次情境的偏好；不由效率、胜负或未体验推断能力与现实人格。",
+              "id": "COMMANDMODERNOPERATIONS201910.V1"
+            },
+            {
+              "text": "回想你看完一段 CMO 教学，哪一刻最像自己会用了？",
+              "scene": "memory_read的另一情境",
+              "question_type": "experience_reflection",
+              "source_ids": [
+                "CMOO_FAQ",
+                "CMOO_UI1",
+                "CMOO_UI2"
+              ],
+              "modes": [],
+              "options": [
+                {
+                  "id": "A",
+                  "label": "看到剧本字条就知道该从哪个窗口看起",
+                  "signal": "quest_board"
+                },
+                {
+                  "id": "B",
+                  "label": "再多的气泡和日志也不会找丢",
+                  "signal": "feedback_engine"
+                },
+                {
+                  "id": "C",
+                  "label": "一暂停就能自己把几个面板铺好",
+                  "signal": "systems_builder"
+                }
+              ],
+              "design_purpose": "简报和日志的回顾",
+              "interpretation_boundary": "只解释这次情境的偏好；不由效率、胜负或未体验推断能力与现实人格。",
+              "id": "COMMANDMODERNOPERATIONS201910.ALT1"
+            },
+            {
+              "text": "同一个剧本有两边的说明，你更享受哪种读法？",
+              "scene": "memory_read的第三个场景",
+              "question_type": "experience_reflection",
+              "source_ids": [
+                "CMOO_SEL",
+                "CMOO_FAQ",
+                "CMOO_UI1"
+              ],
+              "modes": [],
+              "options": [
+                {
+                  "id": "A",
+                  "label": "按时间顺序把看过的日志串起来",
+                  "signal": "puzzle_breaker"
+                },
+                {
+                  "id": "B",
+                  "label": "两边简报先对着读一次",
+                  "signal": "story_keeper"
+                },
+                {
+                  "id": "C",
+                  "label": "只跟住一个视角，从这方走到结算",
+                  "signal": "role_player"
+                }
+              ],
+              "design_purpose": "简报和日志的回顾",
+              "interpretation_boundary": "只解释这次情境的偏好；不由效率、胜负或未体验推断能力与现实人格。",
+              "id": "COMMANDMODERNOPERATIONS201910.ALT2"
+            }
+          ]
+        },
+        {
+          "id": "COMMANDMODERNOPERATIONS201911",
+          "number": 11,
+          "variants": [
+            {
+              "text": "哪类场合让你想起这作的时步最好用？",
+              "scene": "memory_tools",
+              "question_type": "experience_reflection",
+              "source_ids": [
+                "CMOO_UI2",
+                "CMOO_BASE"
+              ],
+              "modes": [],
+              "options": [
+                {
+                  "id": "A",
+                  "label": "找面板时把时钟停住，手上没那么忙",
+                  "signal": "systems_builder"
+                },
+                {
+                  "id": "B",
+                  "label": "想细看有意思的一段，舍不得一下过去",
+                  "signal": "feedback_engine"
+                },
+                {
+                  "id": "C",
+                  "label": "变化太多，想弄清哪条消息先出现",
+                  "signal": "puzzle_breaker"
+                }
+              ],
+              "design_purpose": "PC版独特界面工具的回顾",
+              "interpretation_boundary": "只解释这次情境的偏好；不由效率、胜负或未体验推断能力与现实人格。",
+              "id": "COMMANDMODERNOPERATIONS201911.V1"
+            },
+            {
+              "text": "回想内置档案，你为什么会在游戏里多翻几页？",
+              "scene": "memory_tools的另一情境",
+              "question_type": "experience_reflection",
+              "source_ids": [
+                "CMOO_FAQ",
+                "CMOO_BASE"
+              ],
+              "modes": [],
+              "options": [
+                {
+                  "id": "A",
+                  "label": "我想把几份相关的文字名字认熟",
+                  "signal": "collector"
+                },
+                {
+                  "id": "B",
+                  "label": "我喜欢从地图一点点顺到新的资料卡",
+                  "signal": "wanderer"
+                },
+                {
+                  "id": "C",
+                  "label": "像素图标点开居然有外形可看",
+                  "signal": "style_director"
+                }
+              ],
+              "design_purpose": "PC版独特界面工具的回顾",
+              "interpretation_boundary": "只解释这次情境的偏好；不由效率、胜负或未体验推断能力与现实人格。",
+              "id": "COMMANDMODERNOPERATIONS201911.ALT1"
+            },
+            {
+              "text": "你最靠哪个地方重新接上几天没玩的存档？",
+              "scene": "memory_tools的第三个场景",
+              "question_type": "experience_reflection",
+              "source_ids": [
+                "CMOO_SEL",
+                "CMOO_UI1",
+                "CMOO_UI2"
+              ],
+              "modes": [],
+              "options": [
+                {
+                  "id": "A",
+                  "label": "剧本简报，再读一遍背景就接上了",
+                  "signal": "story_keeper"
+                },
+                {
+                  "id": "B",
+                  "label": "消息日志，翻到自己上次看到的地方",
+                  "signal": "systems_builder"
+                },
+                {
+                  "id": "C",
+                  "label": "最近载入列表，我认得上回的那个名字",
+                  "signal": "quest_board"
+                }
+              ],
+              "design_purpose": "PC版独特界面工具的回顾",
+              "interpretation_boundary": "只解释这次情境的偏好；不由效率、胜负或未体验推断能力与现实人格。",
+              "id": "COMMANDMODERNOPERATIONS201911.ALT2"
+            }
+          ]
+        },
+        {
+          "id": "COMMANDMODERNOPERATIONS201912",
+          "number": 12,
+          "variants": [
+            {
+              "text": "有一小时想回 CMO，你最有可能为了什么开它？",
+              "scene": "memory_replay",
+              "question_type": "experience_reflection",
+              "source_ids": [
+                "CMOO_BASE",
+                "CMOO_SEL",
+                "CMOO_UI1"
+              ],
+              "modes": [],
+              "options": [
+                {
+                  "id": "A",
+                  "label": "把自己的地图、日志和信息窗布置得更顺",
+                  "signal": "systems_builder"
+                },
+                {
+                  "id": "B",
+                  "label": "看看上次读到一半的剧本后来怎样",
+                  "signal": "story_keeper"
+                },
+                {
+                  "id": "C",
+                  "label": "挑一个以前没点过的本体条目，认识不一样的图",
+                  "signal": "wanderer"
+                }
+              ],
+              "design_purpose": "回到本体的不同动机",
+              "interpretation_boundary": "只解释这次情境的偏好；不由效率、胜负或未体验推断能力与现实人格。",
+              "id": "COMMANDMODERNOPERATIONS201912.V1"
+            },
+            {
+              "text": "你玩过几种开场方式，哪种最容易留住你一晚上？",
+              "scene": "memory_replay的另一情境",
+              "question_type": "experience_reflection",
+              "source_ids": [
+                "CMOO_FAQ",
+                "CMOO_SEL",
+                "CMOO_UI2"
+              ],
+              "modes": [],
+              "options": [
+                {
+                  "id": "A",
+                  "label": "自动读档回原局，把自己留的进度接完",
+                  "signal": "quest_board"
+                },
+                {
+                  "id": "B",
+                  "label": "教程边弹文字边试，做通一节再做一节",
+                  "signal": "practice_seeker"
+                },
+                {
+                  "id": "C",
+                  "label": "从目录挑背景合眼缘的剧本",
+                  "signal": "wanderer"
+                }
+              ],
+              "design_purpose": "回到本体的不同动机",
+              "interpretation_boundary": "只解释这次情境的偏好；不由效率、胜负或未体验推断能力与现实人格。",
+              "id": "COMMANDMODERNOPERATIONS201912.ALT1"
+            },
+            {
+              "text": "如果邀请朋友看五分钟，你最想让他懂这作的哪个乐趣？",
+              "scene": "memory_replay的第三个场景",
+              "question_type": "experience_reflection",
+              "source_ids": [
+                "CMOO_MAP",
+                "CMOO_UI1",
+                "CMOO_SEL"
+              ],
+              "modes": [],
+              "options": [
+                {
+                  "id": "A",
+                  "label": "先读一份游戏简报，再看看剧本打开的第一幕",
+                  "signal": "story_keeper"
+                },
+                {
+                  "id": "B",
+                  "label": "地图从卫星图切成地形图的变化",
+                  "signal": "style_director"
+                },
+                {
+                  "id": "C",
+                  "label": "一条日志能带着视图回到当时的位置",
+                  "signal": "feedback_engine"
+                }
+              ],
+              "design_purpose": "回到本体的不同动机",
+              "interpretation_boundary": "只解释这次情境的偏好；不由效率、胜负或未体验推断能力与现实人格。",
+              "id": "COMMANDMODERNOPERATIONS201912.ALT2"
+            }
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "id": "CMOO_BASE",
+          "title": "Matrix 原生 Windows 游戏 Steam App 1076160",
+          "url": "https://store.steampowered.com/app/1076160/Command_Modern_Operations/?l=schinese",
+          "kind": "official_store",
+          "checked_at": "2026-12-01",
+          "supports": [
+            "本体地图、日志 2.0、时步、悬浮信息、最近剧本、快速剧本与 Windows 版本"
+          ],
+          "limits": "不用于证明人格信号；不采用易变价格、伤害或数量。"
+        },
+        {
+          "id": "CMOO_SEL",
+          "title": "Matrix 官方 CMO 电子版手册，选剧本",
+          "url": "https://ftp.matrixgames.com/pub/CommandModernOperations/CMO%20manual%20EBOOK.pdf#page=26",
+          "kind": "official_guide",
+          "checked_at": "2026-12-01",
+          "supports": [
+            "本体加载页三栏、难度/复杂度、时间和描述、侧别简报"
+          ],
+          "limits": "不用于证明人格信号；不采用易变价格、伤害或数量。"
+        },
+        {
+          "id": "CMOO_START",
+          "title": "Matrix 官方 CMO 电子版手册，开始界面",
+          "url": "https://ftp.matrixgames.com/pub/CommandModernOperations/CMO%20manual%20EBOOK.pdf#page=24",
+          "kind": "official_guide",
+          "checked_at": "2026-12-01",
+          "supports": [
+            "快速剧本、教程、开始菜单、剧本定义"
+          ],
+          "limits": "不用于证明人格信号；不采用易变价格、伤害或数量。"
+        },
+        {
+          "id": "CMOO_MAP",
+          "title": "Matrix CMO 官方手册，视图菜单",
+          "url": "https://command.matrixgames.com/manual/05-9-drop-down-menus/",
+          "kind": "official_guide",
+          "checked_at": "2026-12-01",
+          "supports": [
+            "卫星底图、OpenTopoMap、地名、昼夜明暗、全屏和简报"
+          ],
+          "limits": "不用于证明人格信号；不采用易变价格、伤害或数量。"
+        },
+        {
+          "id": "CMOO_UI1",
+          "title": "开发组 CMO 新界面 Part I",
+          "url": "https://command.matrixgames.com/?p=4954",
+          "kind": "official_guide",
+          "checked_at": "2026-12-01",
+          "supports": [
+            "隐藏右栏、可配置消息、日期和日志、彩色消息与小地图"
+          ],
+          "limits": "不用于证明人格信号；不采用易变价格、伤害或数量。"
+        },
+        {
+          "id": "CMOO_UI2",
+          "title": "开发组 CMO 新界面 Part II",
+          "url": "https://command.matrixgames.com/?p=4975",
+          "kind": "official_guide",
+          "checked_at": "2026-12-01",
+          "supports": [
+            "悬浮框、时步、剧本历史等新版功能"
+          ],
+          "limits": "不用于证明人格信号；不采用易变价格、伤害或数量。"
+        },
+        {
+          "id": "CMOO_FAQ",
+          "title": "CMO 开发组咨询页",
+          "url": "https://command.matrixgames.com/?page_id=2920",
+          "kind": "official_guide",
+          "checked_at": "2026-12-01",
+          "supports": [
+            "本体教程弹窗、简报、第二窗口布局重置、档案图和存档"
+          ],
+          "limits": "不用于证明人格信号；不采用易变价格、伤害或数量。"
+        },
+        {
+          "id": "CMOO_HIST",
+          "title": "CMO 官方更新记录",
+          "url": "https://command.matrixgames.com/?page_id=6041",
+          "kind": "official_release",
+          "checked_at": "2026-12-01",
+          "supports": [
+            "额外教程、图层更新、快速剧本模板和照片来源"
+          ],
+          "limits": "不用于证明人格信号；不采用易变价格、伤害或数量。"
+        },
+        {
+          "id": "CMOO_CN",
+          "title": "中文玩家的 CMO 原版主界面实录",
+          "url": "https://www.bilibili.com/video/BV1DJ411j7SJ/",
+          "kind": "firsthand_gameplay",
+          "checked_at": "2026-12-01",
+          "supports": [
+            "常用中文名「指挥现代行动」及同一 Windows 版界面"
+          ],
+          "limits": "不用于证明人格信号；不采用易变价格、伤害或数量。"
+        }
+      ],
+      "version": "0.5.0+6ee15122d2b2"
+    },
+    {
+      "id": "native.anonymous-code",
+      "title": "匿名代码",
+      "game_ids": [
+        "steam-2291020"
+      ],
+      "scope": "MAGES. 与 Spike Chunsoft 发布的《匿名代码》ANONYMOUS;CODE，Steam 独立 Windows 正式本体，2023-09-08 上线，公开构建 12151712。",
+      "author_review": "source_checked_and_editorially_revised",
+      "player_trial": "not_performed",
+      "status": "released_exploratory",
+      "editorial_notes": [
+        "Steam 官方简中标题匿名代码，原名 ANONYMOUS;CODE。高冈步论、弓川十字和桃来自商店，玩家中文攻略里通常称后者小桃。",
+        "开始章节每槽可换；更后面的圣诞、研究所、生命游戏和多个分支仅在玩家实际经历时作答。",
+        "按剧情区别玩家手动存档、系统自动存档和角色自己的虚构存档；不把早期辅助对白当作结局条件。"
+      ],
+      "modes": [
+        {
+          "id": "default",
+          "label": "MAGES. 与 Spike Chunsoft 发布的《匿名代码》ANONYMOUS;CODE，Steam 独立 Windows 正式本体，2023-09-08 上线，公开构建 12151712。",
+          "initial_variants": {}
+        }
+      ],
+      "slots": [
+        {
+          "id": "NATIVE.ANONYMOUS-CODE01",
+          "number": 1,
+          "variants": [
+            {
+              "text": "步论在约好的地方真的遇到了桃，你想先怎么看？",
+              "scene": "第一次遇到桃",
+              "question_type": "situational_action",
+              "source_ids": [
+                "ANONCODE_STORE",
+                "ANONCODE_SPIKE"
+              ],
+              "modes": [],
+              "options": [
+                {
+                  "id": "A",
+                  "label": "接着读，想知道她怎么会出现",
+                  "signal": "story_keeper"
+                },
+                {
+                  "id": "B",
+                  "label": "先留个档，等下回头看这一段",
+                  "signal": "collector"
+                }
+              ],
+              "design_purpose": "能直接从已打开的少量剧情接着读、做书签或暂时回看，不声称不同分支。",
+              "interpretation_boundary": "所有选择仅作用于视觉小说剧情、玩家存档、步论在剧中的读档和额外对白、漫画及回顾。黑客扳机是游戏内选项名。",
+              "id": "NATIVE.ANONYMOUS-CODE01.primary"
+            },
+            {
+              "text": "开篇交代哀伤之晨，你会怎么读？",
+              "scene": "第一次遇到桃",
+              "question_type": "situational_action",
+              "source_ids": [
+                "ANONCODE_STORE",
+                "ANONCODE_SPIKE"
+              ],
+              "modes": [],
+              "options": [
+                {
+                  "id": "A",
+                  "label": "先接着看中野的日常",
+                  "signal": "story_keeper"
+                },
+                {
+                  "id": "B",
+                  "label": "放慢一点，理清时间顺序",
+                  "signal": "puzzle_breaker"
+                }
+              ],
+              "design_purpose": "能直接从已打开的少量剧情接着读、做书签或暂时回看，不声称不同分支。",
+              "interpretation_boundary": "所有选择仅作用于视觉小说剧情、玩家存档、步论在剧中的读档和额外对白、漫画及回顾。黑客扳机是游戏内选项名。",
+              "id": "NATIVE.ANONYMOUS-CODE01.alt-1"
+            },
+            {
+              "text": "开头十字和步论一起出场，你先跟哪条线？",
+              "scene": "第一次遇到桃",
+              "question_type": "situational_action",
+              "source_ids": [
+                "ANONCODE_STORE",
+                "ANONCODE_SPIKE"
+              ],
+              "modes": [],
+              "options": [
+                {
+                  "id": "A",
+                  "label": "先看两个人平常是怎么搭档的",
+                  "signal": "social_spark"
+                },
+                {
+                  "id": "B",
+                  "label": "记一下他们当时在做什么",
+                  "signal": "puzzle_breaker"
+                }
+              ],
+              "design_purpose": "能直接从已打开的少量剧情接着读、做书签或暂时回看，不声称不同分支。",
+              "interpretation_boundary": "所有选择仅作用于视觉小说剧情、玩家存档、步论在剧中的读档和额外对白、漫画及回顾。黑客扳机是游戏内选项名。",
+              "id": "NATIVE.ANONYMOUS-CODE01.alt-2"
+            }
+          ]
+        },
+        {
+          "id": "NATIVE.ANONYMOUS-CODE02",
+          "number": 2,
+          "variants": [
+            {
+              "text": "工地火堆旁，步论第一次要你帮他读档。你会？",
+              "scene": "角色第一次求你读档",
+              "question_type": "situational_action",
+              "source_ids": [
+                "ANONCODE_ZH",
+                "ANONCODE_SYS"
+              ],
+              "modes": [],
+              "options": [
+                {
+                  "id": "A",
+                  "label": "先弄清这是他的档还是我的档",
+                  "signal": "puzzle_breaker"
+                },
+                {
+                  "id": "B",
+                  "label": "按游戏指示试一次，亲眼看看变化",
+                  "signal": "feedback_engine"
+                }
+              ],
+              "design_purpose": "二章早期就可体验；问题区分主线与回到火堆后的额外互动。",
+              "interpretation_boundary": "所有选择仅作用于视觉小说剧情、玩家存档、步论在剧中的读档和额外对白、漫画及回顾。黑客扳机是游戏内选项名。",
+              "id": "NATIVE.ANONYMOUS-CODE02.primary"
+            },
+            {
+              "text": "步论读档回到火堆，再向你打招呼。你要回应吗？",
+              "scene": "角色第一次求你读档",
+              "question_type": "situational_action",
+              "source_ids": [
+                "ANONCODE_ZH",
+                "ANONCODE_VN"
+              ],
+              "modes": [],
+              "options": [
+                {
+                  "id": "A",
+                  "label": "触发一次，想听他还会说什么",
+                  "signal": "social_spark"
+                },
+                {
+                  "id": "B",
+                  "label": "继续读，先看剧情接下来往哪走",
+                  "signal": "story_keeper"
+                }
+              ],
+              "design_purpose": "二章早期就可体验；问题区分主线与回到火堆后的额外互动。",
+              "interpretation_boundary": "所有选择仅作用于视觉小说剧情、玩家存档、步论在剧中的读档和额外对白、漫画及回顾。黑客扳机是游戏内选项名。",
+              "id": "NATIVE.ANONYMOUS-CODE02.alt-1"
+            },
+            {
+              "text": "读档画面上出现步论留的旧时刻，你关注哪边？",
+              "scene": "角色第一次求你读档",
+              "question_type": "situational_action",
+              "source_ids": [
+                "ANONCODE_SPIKE",
+                "ANONCODE_SYS",
+                "ANONCODE_ZH"
+              ],
+              "modes": [],
+              "options": [
+                {
+                  "id": "A",
+                  "label": "想看步论会怎么用上这个机会",
+                  "signal": "role_player"
+                },
+                {
+                  "id": "B",
+                  "label": "看返回的是哪一幕",
+                  "signal": "puzzle_breaker"
+                }
+              ],
+              "design_purpose": "二章早期就可体验；问题区分主线与回到火堆后的额外互动。",
+              "interpretation_boundary": "所有选择仅作用于视觉小说剧情、玩家存档、步论在剧中的读档和额外对白、漫画及回顾。黑客扳机是游戏内选项名。",
+              "id": "NATIVE.ANONYMOUS-CODE02.alt-2"
+            }
+          ]
+        },
+        {
+          "id": "NATIVE.ANONYMOUS-CODE03",
+          "number": 3,
+          "variants": [
+            {
+              "text": "第二章在商店街给桃买衣服，你要触发多一段吗？",
+              "scene": "不紧急时要按吗",
+              "question_type": "situational_action",
+              "source_ids": [
+                "ANONCODE_ZH",
+                "ANONCODE_EN"
+              ],
+              "modes": [],
+              "options": [
+                {
+                  "id": "A",
+                  "label": "想看，听听两人没说完的话",
+                  "signal": "social_spark"
+                },
+                {
+                  "id": "B",
+                  "label": "先往下读，别打断眼下这段",
+                  "signal": "story_keeper"
+                }
+              ],
+              "design_purpose": "三个确有额外对白的日常节点。",
+              "interpretation_boundary": "所有选择仅作用于视觉小说剧情、玩家存档、步论在剧中的读档和额外对白、漫画及回顾。黑客扳机是游戏内选项名。",
+              "id": "NATIVE.ANONYMOUS-CODE03.primary"
+            },
+            {
+              "text": "餐馆里步论后悔没点另一道菜，你会让他回去吗？",
+              "scene": "不紧急时要按吗",
+              "question_type": "situational_action",
+              "source_ids": [
+                "ANONCODE_ZH",
+                "ANONCODE_EN"
+              ],
+              "modes": [],
+              "options": [
+                {
+                  "id": "A",
+                  "label": "不按，一顿饭就顺着读下去",
+                  "signal": "story_keeper"
+                },
+                {
+                  "id": "B",
+                  "label": "会，想看看换菜后怎么聊",
+                  "signal": "play_inventor"
+                }
+              ],
+              "design_purpose": "三个确有额外对白的日常节点。",
+              "interpretation_boundary": "所有选择仅作用于视觉小说剧情、玩家存档、步论在剧中的读档和额外对白、漫画及回顾。黑客扳机是游戏内选项名。",
+              "id": "NATIVE.ANONYMOUS-CODE03.alt-1"
+            },
+            {
+              "text": "乃乃聊到便利店随机赠品时，你想补看吗？",
+              "scene": "不紧急时要按吗",
+              "question_type": "situational_action",
+              "source_ids": [
+                "ANONCODE_ZH",
+                "ANONCODE_EN"
+              ],
+              "modes": [],
+              "options": [
+                {
+                  "id": "A",
+                  "label": "触发一下，看看她怎么接话",
+                  "signal": "collector"
+                },
+                {
+                  "id": "B",
+                  "label": "先去读这一章剩下的主线",
+                  "signal": "quest_board"
+                }
+              ],
+              "design_purpose": "三个确有额外对白的日常节点。",
+              "interpretation_boundary": "所有选择仅作用于视觉小说剧情、玩家存档、步论在剧中的读档和额外对白、漫画及回顾。黑客扳机是游戏内选项名。",
+              "id": "NATIVE.ANONYMOUS-CODE03.alt-2"
+            }
+          ]
+        },
+        {
+          "id": "NATIVE.ANONYMOUS-CODE04",
+          "number": 4,
+          "variants": [
+            {
+              "text": "修车费电话一来，你想先留档吗？",
+              "scene": "自己的档和剧情档",
+              "question_type": "situational_action",
+              "source_ids": [
+                "ANONCODE_ZH",
+                "ANONCODE_EN"
+              ],
+              "modes": [],
+              "options": [
+                {
+                  "id": "A",
+                  "label": "先继续看，想知道步论怎么答",
+                  "signal": "story_keeper"
+                },
+                {
+                  "id": "B",
+                  "label": "手动存一个，方便回来比对白",
+                  "signal": "systems_builder"
+                }
+              ],
+              "design_purpose": "真实普通手动存档、自动记录、后段有配套条件。",
+              "interpretation_boundary": "所有选择仅作用于视觉小说剧情、玩家存档、步论在剧中的读档和额外对白、漫画及回顾。黑客扳机是游戏内选项名。",
+              "id": "NATIVE.ANONYMOUS-CODE04.primary"
+            },
+            {
+              "text": "机车行这段有自动存档，你会回去重看吗？",
+              "scene": "自己的档和剧情档",
+              "question_type": "situational_action",
+              "source_ids": [
+                "ANONCODE_ZH",
+                "ANONCODE_EN"
+              ],
+              "modes": [],
+              "options": [
+                {
+                  "id": "A",
+                  "label": "会，想比较按与不按的走向",
+                  "signal": "puzzle_breaker"
+                },
+                {
+                  "id": "B",
+                  "label": "先留着，等这条线走完再回",
+                  "signal": "quest_board"
+                }
+              ],
+              "design_purpose": "真实普通手动存档、自动记录、后段有配套条件。",
+              "interpretation_boundary": "所有选择仅作用于视觉小说剧情、玩家存档、步论在剧中的读档和额外对白、漫画及回顾。黑客扳机是游戏内选项名。",
+              "id": "NATIVE.ANONYMOUS-CODE04.alt-1"
+            },
+            {
+              "text": "第十章步论开始请你帮他存档，你怎么做？",
+              "scene": "自己的档和剧情档",
+              "question_type": "situational_action",
+              "source_ids": [
+                "ANONCODE_ZH",
+                "ANONCODE_SPIKE"
+              ],
+              "modes": [],
+              "options": [
+                {
+                  "id": "A",
+                  "label": "先看他怎么开口，再处理存档",
+                  "signal": "story_keeper"
+                },
+                {
+                  "id": "B",
+                  "label": "马上开自己菜单留一个",
+                  "signal": "feedback_engine"
+                }
+              ],
+              "design_purpose": "真实普通手动存档、自动记录、后段有配套条件。",
+              "interpretation_boundary": "所有选择仅作用于视觉小说剧情、玩家存档、步论在剧中的读档和额外对白、漫画及回顾。黑客扳机是游戏内选项名。",
+              "id": "NATIVE.ANONYMOUS-CODE04.alt-2"
+            }
+          ]
+        },
+        {
+          "id": "NATIVE.ANONYMOUS-CODE05",
+          "number": 5,
+          "variants": [
+            {
+              "text": "第三章倒计时刚亮，你先读哪里？",
+              "scene": "画面上开始倒数",
+              "question_type": "situational_action",
+              "source_ids": [
+                "ANONCODE_ZH",
+                "ANONCODE_VN"
+              ],
+              "modes": [],
+              "options": [
+                {
+                  "id": "A",
+                  "label": "看清步论现在要解决的事",
+                  "signal": "story_keeper"
+                },
+                {
+                  "id": "B",
+                  "label": "先注意倒计时和对白怎样同步",
+                  "signal": "puzzle_breaker"
+                }
+              ],
+              "design_purpose": "剧情倒计时与旁白的可触发都是游戏 UI。",
+              "interpretation_boundary": "所有选择仅作用于视觉小说剧情、玩家存档、步论在剧中的读档和额外对白、漫画及回顾。黑客扳机是游戏内选项名。",
+              "id": "NATIVE.ANONYMOUS-CODE05.primary"
+            },
+            {
+              "text": "步论给小津打完电话，旁白还在犹豫。你会怎么读？",
+              "scene": "画面上开始倒数",
+              "question_type": "situational_action",
+              "source_ids": [
+                "ANONCODE_ZH",
+                "ANONCODE_EN"
+              ],
+              "modes": [],
+              "options": [
+                {
+                  "id": "A",
+                  "label": "先不按，看那通电话之后发生什么",
+                  "signal": "story_keeper"
+                },
+                {
+                  "id": "B",
+                  "label": "试触发，想看还有没有新对白",
+                  "signal": "play_inventor"
+                }
+              ],
+              "design_purpose": "剧情倒计时与旁白的可触发都是游戏 UI。",
+              "interpretation_boundary": "所有选择仅作用于视觉小说剧情、玩家存档、步论在剧中的读档和额外对白、漫画及回顾。黑客扳机是游戏内选项名。",
+              "id": "NATIVE.ANONYMOUS-CODE05.alt-1"
+            },
+            {
+              "text": "跑到一个提前结束的分支，你现在读旧档吗？",
+              "scene": "画面上开始倒数",
+              "question_type": "situational_action",
+              "source_ids": [
+                "ANONCODE_ZH",
+                "ANONCODE_EN",
+                "ANONCODE_ACH"
+              ],
+              "modes": [],
+              "options": [
+                {
+                  "id": "A",
+                  "label": "回刚才的自动档，找能继续的节点",
+                  "signal": "puzzle_breaker"
+                },
+                {
+                  "id": "B",
+                  "label": "先把这条短结局读完整",
+                  "signal": "collector"
+                }
+              ],
+              "design_purpose": "剧情倒计时与旁白的可触发都是游戏 UI。",
+              "interpretation_boundary": "所有选择仅作用于视觉小说剧情、玩家存档、步论在剧中的读档和额外对白、漫画及回顾。黑客扳机是游戏内选项名。",
+              "id": "NATIVE.ANONYMOUS-CODE05.alt-2"
+            }
+          ]
+        },
+        {
+          "id": "NATIVE.ANONYMOUS-CODE06",
+          "number": 6,
+          "variants": [
+            {
+              "text": "步论在交响曲咖啡馆和十字聊，你先注意谁？",
+              "scene": "坐下来聊一聊",
+              "question_type": "situational_action",
+              "source_ids": [
+                "ANONCODE_ZH",
+                "ANONCODE_STORE"
+              ],
+              "modes": [],
+              "options": [
+                {
+                  "id": "A",
+                  "label": "先顺着步论，弄懂这一段的来龙去脉",
+                  "signal": "story_keeper"
+                },
+                {
+                  "id": "B",
+                  "label": "听十字怎么接步论的话",
+                  "signal": "social_spark"
+                }
+              ],
+              "design_purpose": "不同角色场景与具体真实的额外选项。",
+              "interpretation_boundary": "所有选择仅作用于视觉小说剧情、玩家存档、步论在剧中的读档和额外对白、漫画及回顾。黑客扳机是游戏内选项名。",
+              "id": "NATIVE.ANONYMOUS-CODE06.primary"
+            },
+            {
+              "text": "台场公园有两段对白可看，你现在按扳机吗？",
+              "scene": "坐下来聊一聊",
+              "question_type": "situational_action",
+              "source_ids": [
+                "ANONCODE_ZH",
+                "ANONCODE_EN"
+              ],
+              "modes": [],
+              "options": [
+                {
+                  "id": "A",
+                  "label": "按，想看看另一段背景和插画",
+                  "signal": "collector"
+                },
+                {
+                  "id": "B",
+                  "label": "直接读，把这次的对白当作原来的路",
+                  "signal": "role_player"
+                }
+              ],
+              "design_purpose": "不同角色场景与具体真实的额外选项。",
+              "interpretation_boundary": "所有选择仅作用于视觉小说剧情、玩家存档、步论在剧中的读档和额外对白、漫画及回顾。黑客扳机是游戏内选项名。",
+              "id": "NATIVE.ANONYMOUS-CODE06.alt-1"
+            },
+            {
+              "text": "在小津办公室，步论答错莉迪的题。要重看吗？",
+              "scene": "坐下来聊一聊",
+              "question_type": "situational_action",
+              "source_ids": [
+                "ANONCODE_ZH",
+                "ANONCODE_EN"
+              ],
+              "modes": [],
+              "options": [
+                {
+                  "id": "A",
+                  "label": "顺着错答案继续，先听她的反应",
+                  "signal": "story_keeper"
+                },
+                {
+                  "id": "B",
+                  "label": "触发一下，看看答法一换会怎样",
+                  "signal": "puzzle_breaker"
+                }
+              ],
+              "design_purpose": "不同角色场景与具体真实的额外选项。",
+              "interpretation_boundary": "所有选择仅作用于视觉小说剧情、玩家存档、步论在剧中的读档和额外对白、漫画及回顾。黑客扳机是游戏内选项名。",
+              "id": "NATIVE.ANONYMOUS-CODE06.alt-2"
+            }
+          ]
+        },
+        {
+          "id": "NATIVE.ANONYMOUS-CODE07",
+          "number": 7,
+          "variants": [
+            {
+              "text": "第一次演出切成会动的漫画，你会怎么跟？",
+              "scene": "漫画和结局",
+              "question_type": "situational_action",
+              "source_ids": [
+                "ANONCODE_SPIKE",
+                "ANONCODE_SYS"
+              ],
+              "modes": [],
+              "options": [
+                {
+                  "id": "A",
+                  "label": "先看画格之间是怎么接起来的",
+                  "signal": "style_director"
+                },
+                {
+                  "id": "B",
+                  "label": "继续跟人物动作，看故事往哪拐",
+                  "signal": "story_keeper"
+                }
+              ],
+              "design_purpose": "较早漫画、有中段插图和已开的结局支线。",
+              "interpretation_boundary": "所有选择仅作用于视觉小说剧情、玩家存档、步论在剧中的读档和额外对白、漫画及回顾。黑客扳机是游戏内选项名。",
+              "id": "NATIVE.ANONYMOUS-CODE07.primary"
+            },
+            {
+              "text": "圣诞礼物那段能多看一幕，你打算怎么读？",
+              "scene": "漫画和结局",
+              "question_type": "situational_action",
+              "source_ids": [
+                "ANONCODE_ZH",
+                "ANONCODE_EN"
+              ],
+              "modes": [],
+              "options": [
+                {
+                  "id": "A",
+                  "label": "先往主线走，回来再补片段",
+                  "signal": "quest_board"
+                },
+                {
+                  "id": "B",
+                  "label": "回去试，想看风都怎么接话",
+                  "signal": "social_spark"
+                }
+              ],
+              "design_purpose": "较早漫画、有中段插图和已开的结局支线。",
+              "interpretation_boundary": "所有选择仅作用于视觉小说剧情、玩家存档、步论在剧中的读档和额外对白、漫画及回顾。黑客扳机是游戏内选项名。",
+              "id": "NATIVE.ANONYMOUS-CODE07.alt-1"
+            },
+            {
+              "text": "图库已有新插画，你会回去找遗漏吗？",
+              "scene": "漫画和结局",
+              "question_type": "situational_action",
+              "source_ids": [
+                "ANONCODE_EN",
+                "ANONCODE_ACH"
+              ],
+              "modes": [],
+              "options": [
+                {
+                  "id": "A",
+                  "label": "挑已经看过的那一章补图",
+                  "signal": "collector"
+                },
+                {
+                  "id": "B",
+                  "label": "先把主线读到下一段新插画",
+                  "signal": "quest_board"
+                }
+              ],
+              "design_purpose": "较早漫画、有中段插图和已开的结局支线。",
+              "interpretation_boundary": "所有选择仅作用于视觉小说剧情、玩家存档、步论在剧中的读档和额外对白、漫画及回顾。黑客扳机是游戏内选项名。",
+              "id": "NATIVE.ANONYMOUS-CODE07.alt-2"
+            }
+          ]
+        },
+        {
+          "id": "NATIVE.ANONYMOUS-CODE08",
+          "number": 8,
+          "variants": [
+            {
+              "text": "刚回到游戏主界面，你想从自己哪张档继续？",
+              "scene": "从哪继续去",
+              "question_type": "situational_action",
+              "source_ids": [
+                "ANONCODE_ZH",
+                "ANONCODE_EN"
+              ],
+              "modes": [],
+              "options": [
+                {
+                  "id": "A",
+                  "label": "靠前一点，先补漏掉的对白",
+                  "signal": "puzzle_breaker"
+                },
+                {
+                  "id": "B",
+                  "label": "最近的一张，接着看新剧情",
+                  "signal": "quest_board"
+                }
+              ],
+              "design_purpose": "各为已实装的层面，普通读档可从初章答。",
+              "interpretation_boundary": "所有选择仅作用于视觉小说剧情、玩家存档、步论在剧中的读档和额外对白、漫画及回顾。黑客扳机是游戏内选项名。",
+              "id": "NATIVE.ANONYMOUS-CODE08.primary"
+            },
+            {
+              "text": "结局后出现不同的步论存档，你先看哪张？",
+              "scene": "从哪继续去",
+              "question_type": "situational_action",
+              "source_ids": [
+                "ANONCODE_ZH",
+                "ANONCODE_EN",
+                "ANONCODE_VN"
+              ],
+              "modes": [],
+              "options": [
+                {
+                  "id": "A",
+                  "label": "选我对原来版本记得最清楚的",
+                  "signal": "puzzle_breaker"
+                },
+                {
+                  "id": "B",
+                  "label": "选最想知道后来怎样的那段",
+                  "signal": "story_keeper"
+                }
+              ],
+              "design_purpose": "各为已实装的层面，普通读档可从初章答。",
+              "interpretation_boundary": "所有选择仅作用于视觉小说剧情、玩家存档、步论在剧中的读档和额外对白、漫画及回顾。黑客扳机是游戏内选项名。",
+              "id": "NATIVE.ANONYMOUS-CODE08.alt-1"
+            },
+            {
+              "text": "末段出现「生命游戏」菜单，你要看帮助吗？",
+              "scene": "从哪继续去",
+              "question_type": "situational_action",
+              "source_ids": [
+                "ANONCODE_ZH",
+                "ANONCODE_EN"
+              ],
+              "modes": [],
+              "options": [
+                {
+                  "id": "A",
+                  "label": "打开帮助，确认我有没有漏看",
+                  "signal": "feedback_engine"
+                },
+                {
+                  "id": "B",
+                  "label": "先想想前面几段话，再动手",
+                  "signal": "puzzle_breaker"
+                }
+              ],
+              "design_purpose": "各为已实装的层面，普通读档可从初章答。",
+              "interpretation_boundary": "所有选择仅作用于视觉小说剧情、玩家存档、步论在剧中的读档和额外对白、漫画及回顾。黑客扳机是游戏内选项名。",
+              "id": "NATIVE.ANONYMOUS-CODE08.alt-2"
+            }
+          ]
+        },
+        {
+          "id": "NATIVE.ANONYMOUS-CODE09",
+          "number": 9,
+          "variants": [
+            {
+              "text": "开场说起要私奔，最后却遇到桃。你记住哪点？",
+              "scene": "回想日常",
+              "question_type": "experience_reflection",
+              "source_ids": [
+                "ANONCODE_STORE",
+                "ANONCODE_SPIKE"
+              ],
+              "modes": [],
+              "options": [
+                {
+                  "id": "A",
+                  "label": "玩笑忽然变成了真约见",
+                  "signal": "story_keeper"
+                },
+                {
+                  "id": "B",
+                  "label": "桃一出现，步论的反应全变了",
+                  "signal": "social_spark"
+                }
+              ],
+              "design_purpose": "三处具体二章前后的本体体验。",
+              "interpretation_boundary": "所有选择仅作用于视觉小说剧情、玩家存档、步论在剧中的读档和额外对白、漫画及回顾。黑客扳机是游戏内选项名。",
+              "id": "NATIVE.ANONYMOUS-CODE09.primary"
+            },
+            {
+              "text": "回想买衣服那小段，你更留意什么？",
+              "scene": "回想日常",
+              "question_type": "experience_reflection",
+              "source_ids": [
+                "ANONCODE_ZH",
+                "ANONCODE_VN"
+              ],
+              "modes": [],
+              "options": [
+                {
+                  "id": "A",
+                  "label": "读档也能多看到一点平常生活",
+                  "signal": "cozy_resident"
+                },
+                {
+                  "id": "B",
+                  "label": "步论和桃说话慢慢熟络起来",
+                  "signal": "social_spark"
+                }
+              ],
+              "design_purpose": "三处具体二章前后的本体体验。",
+              "interpretation_boundary": "所有选择仅作用于视觉小说剧情、玩家存档、步论在剧中的读档和额外对白、漫画及回顾。黑客扳机是游戏内选项名。",
+              "id": "NATIVE.ANONYMOUS-CODE09.alt-1"
+            },
+            {
+              "text": "想起「交响曲」咖啡馆，你更喜欢什么？",
+              "scene": "回想日常",
+              "question_type": "experience_reflection",
+              "source_ids": [
+                "ANONCODE_ZH",
+                "ANONCODE_VN"
+              ],
+              "modes": [],
+              "options": [
+                {
+                  "id": "A",
+                  "label": "几个人坐下说话的日常感",
+                  "signal": "cozy_resident"
+                },
+                {
+                  "id": "B",
+                  "label": "小事突然接到更大事件的走向",
+                  "signal": "story_keeper"
+                }
+              ],
+              "design_purpose": "三处具体二章前后的本体体验。",
+              "interpretation_boundary": "所有选择仅作用于视觉小说剧情、玩家存档、步论在剧中的读档和额外对白、漫画及回顾。黑客扳机是游戏内选项名。",
+              "id": "NATIVE.ANONYMOUS-CODE09.alt-2"
+            }
+          ]
+        },
+        {
+          "id": "NATIVE.ANONYMOUS-CODE10",
+          "number": 10,
+          "variants": [
+            {
+              "text": "第一次看到漫画式演出，你印象最深的是？",
+              "scene": "屏幕的感觉",
+              "question_type": "experience_reflection",
+              "source_ids": [
+                "ANONCODE_SPIKE",
+                "ANONCODE_SYS"
+              ],
+              "modes": [],
+              "options": [
+                {
+                  "id": "A",
+                  "label": "剧情刚转折，演出就跟着换了",
+                  "signal": "feedback_engine"
+                },
+                {
+                  "id": "B",
+                  "label": "画格和立绘真的动了起来",
+                  "signal": "style_director"
+                }
+              ],
+              "design_purpose": "漫画、计时与配音各自真实。",
+              "interpretation_boundary": "所有选择仅作用于视觉小说剧情、玩家存档、步论在剧中的读档和额外对白、漫画及回顾。黑客扳机是游戏内选项名。",
+              "id": "NATIVE.ANONYMOUS-CODE10.primary"
+            },
+            {
+              "text": "第三章的倒数，你后来最容易想起哪一点？",
+              "scene": "屏幕的感觉",
+              "question_type": "experience_reflection",
+              "source_ids": [
+                "ANONCODE_ZH",
+                "ANONCODE_VN"
+              ],
+              "modes": [],
+              "options": [
+                {
+                  "id": "A",
+                  "label": "数字和对白一起催着往前",
+                  "signal": "feedback_engine"
+                },
+                {
+                  "id": "B",
+                  "label": "我当时一直在想该不该提醒步论",
+                  "signal": "role_player"
+                }
+              ],
+              "design_purpose": "漫画、计时与配音各自真实。",
+              "interpretation_boundary": "所有选择仅作用于视觉小说剧情、玩家存档、步论在剧中的读档和额外对白、漫画及回顾。黑客扳机是游戏内选项名。",
+              "id": "NATIVE.ANONYMOUS-CODE10.alt-1"
+            },
+            {
+              "text": "听着步论和桃的配音，哪部分最能留住你？",
+              "scene": "屏幕的感觉",
+              "question_type": "experience_reflection",
+              "source_ids": [
+                "ANONCODE_SPIKE",
+                "ANONCODE_STORE"
+              ],
+              "modes": [],
+              "options": [
+                {
+                  "id": "A",
+                  "label": "说话节奏一快，画面也变紧张",
+                  "signal": "style_director"
+                },
+                {
+                  "id": "B",
+                  "label": "安静的对话，能听出两人不熟",
+                  "signal": "social_spark"
+                }
+              ],
+              "design_purpose": "漫画、计时与配音各自真实。",
+              "interpretation_boundary": "所有选择仅作用于视觉小说剧情、玩家存档、步论在剧中的读档和额外对白、漫画及回顾。黑客扳机是游戏内选项名。",
+              "id": "NATIVE.ANONYMOUS-CODE10.alt-2"
+            }
+          ]
+        },
+        {
+          "id": "NATIVE.ANONYMOUS-CODE11",
+          "number": 11,
+          "variants": [
+            {
+              "text": "第一次发现你能让步论回去，哪个感觉更强？",
+              "scene": "我与步论",
+              "question_type": "experience_reflection",
+              "source_ids": [
+                "ANONCODE_SPIKE",
+                "ANONCODE_SYS",
+                "ANONCODE_ZH"
+              ],
+              "modes": [],
+              "options": [
+                {
+                  "id": "A",
+                  "label": "终于能亲手改动刚才看到的事",
+                  "signal": "play_inventor"
+                },
+                {
+                  "id": "B",
+                  "label": "有点像在替步论多想一步",
+                  "signal": "social_spark"
+                }
+              ],
+              "design_purpose": "第一次参与与后续现实分支都用本体熟悉情境。",
+              "interpretation_boundary": "所有选择仅作用于视觉小说剧情、玩家存档、步论在剧中的读档和额外对白、漫画及回顾。黑客扳机是游戏内选项名。",
+              "id": "NATIVE.ANONYMOUS-CODE11.primary"
+            },
+            {
+              "text": "看到一个短结局后回去，你更记得什么？",
+              "scene": "我与步论",
+              "question_type": "experience_reflection",
+              "source_ids": [
+                "ANONCODE_ZH",
+                "ANONCODE_VN",
+                "ANONCODE_EN"
+              ],
+              "modes": [],
+              "options": [
+                {
+                  "id": "A",
+                  "label": "同样的角色后来走上另一条路",
+                  "signal": "story_keeper"
+                },
+                {
+                  "id": "B",
+                  "label": "终于琢磨出分岔从哪里开始",
+                  "signal": "puzzle_breaker"
+                }
+              ],
+              "design_purpose": "第一次参与与后续现实分支都用本体熟悉情境。",
+              "interpretation_boundary": "所有选择仅作用于视觉小说剧情、玩家存档、步论在剧中的读档和额外对白、漫画及回顾。黑客扳机是游戏内选项名。",
+              "id": "NATIVE.ANONYMOUS-CODE11.alt-1"
+            },
+            {
+              "text": "看到角色把你的存档也算进故事时，你想到什么？",
+              "scene": "我与步论",
+              "question_type": "experience_reflection",
+              "source_ids": [
+                "ANONCODE_ZH",
+                "ANONCODE_EN",
+                "ANONCODE_SPIKE"
+              ],
+              "modes": [],
+              "options": [
+                {
+                  "id": "A",
+                  "label": "原来读到这里，我也算在场",
+                  "signal": "role_player"
+                },
+                {
+                  "id": "B",
+                  "label": "一下明白了前面留档的意义",
+                  "signal": "puzzle_breaker"
+                }
+              ],
+              "design_purpose": "第一次参与与后续现实分支都用本体熟悉情境。",
+              "interpretation_boundary": "所有选择仅作用于视觉小说剧情、玩家存档、步论在剧中的读档和额外对白、漫画及回顾。黑客扳机是游戏内选项名。",
+              "id": "NATIVE.ANONYMOUS-CODE11.alt-2"
+            }
+          ]
+        },
+        {
+          "id": "NATIVE.ANONYMOUS-CODE12",
+          "number": 12,
+          "variants": [
+            {
+              "text": "只重读开头十分钟，你更想补看什么？",
+              "scene": "读完还想找什么",
+              "question_type": "experience_reflection",
+              "source_ids": [
+                "ANONCODE_STORE",
+                "ANONCODE_ZH"
+              ],
+              "modes": [],
+              "options": [
+                {
+                  "id": "A",
+                  "label": "留意当时没认出的线索",
+                  "signal": "puzzle_breaker"
+                },
+                {
+                  "id": "B",
+                  "label": "步论、十字、小桃第一次说的那些话",
+                  "signal": "story_keeper"
+                }
+              ],
+              "design_purpose": "早期再读和已解锁的末章可替换。",
+              "interpretation_boundary": "所有选择仅作用于视觉小说剧情、玩家存档、步论在剧中的读档和额外对白、漫画及回顾。黑客扳机是游戏内选项名。",
+              "id": "NATIVE.ANONYMOUS-CODE12.primary"
+            },
+            {
+              "text": "看过两个台场公园版本，什么更让你回味？",
+              "scene": "读完还想找什么",
+              "question_type": "experience_reflection",
+              "source_ids": [
+                "ANONCODE_ZH",
+                "ANONCODE_EN"
+              ],
+              "modes": [],
+              "options": [
+                {
+                  "id": "A",
+                  "label": "背景讲开之后，两个人更好懂了",
+                  "signal": "social_spark"
+                },
+                {
+                  "id": "B",
+                  "label": "同一个公园多了一张插画",
+                  "signal": "style_director"
+                }
+              ],
+              "design_purpose": "早期再读和已解锁的末章可替换。",
+              "interpretation_boundary": "所有选择仅作用于视觉小说剧情、玩家存档、步论在剧中的读档和额外对白、漫画及回顾。黑客扳机是游戏内选项名。",
+              "id": "NATIVE.ANONYMOUS-CODE12.alt-1"
+            },
+            {
+              "text": "最后才发现菜单多出一栏，你更记得哪种感受？",
+              "scene": "读完还想找什么",
+              "question_type": "experience_reflection",
+              "source_ids": [
+                "ANONCODE_ZH",
+                "ANONCODE_EN"
+              ],
+              "modes": [],
+              "options": [
+                {
+                  "id": "A",
+                  "label": "回想前面，线索终于拼了起来",
+                  "signal": "puzzle_breaker"
+                },
+                {
+                  "id": "B",
+                  "label": "原来这一栏也属于剧情",
+                  "signal": "story_keeper"
+                }
+              ],
+              "design_purpose": "早期再读和已解锁的末章可替换。",
+              "interpretation_boundary": "所有选择仅作用于视觉小说剧情、玩家存档、步论在剧中的读档和额外对白、漫画及回顾。黑客扳机是游戏内选项名。",
+              "id": "NATIVE.ANONYMOUS-CODE12.alt-2"
+            }
+          ]
+        }
+      ],
+      "version": "0.5.0+256b41ed5190"
+    },
+    {
+      "id": "ceo431",
+      "title": "创业王 CEO",
+      "game_ids": [
+        "steam-2269460"
+      ],
+      "scope": "光谱资讯 Steam 2269460，2023 年 1 月 20 日 Windows 原作再发行，游戏内繁体中文。",
+      "author_review": "source_checked_and_editorially_revised",
+      "player_trial": "not_performed",
+      "status": "released_exploratory",
+      "editorial_notes": [
+        {
+          "id": "CEO431_STORE",
+          "title": "光谱资讯 Steam《创业王 CEO》本体",
+          "url": "https://store.steampowered.com/app/2269460/_CEO/?l=schinese",
+          "kind": "official_product",
+          "checked_at": "2026-12-01",
+          "supports": [
+            "2023 Windows 正式本体、研发、店与厂布局、顾客和电脑对手。"
+          ],
+          "limits": "光谱资讯 Steam 2269460，2023 年 1 月 20 日 Windows 原作再发行，游戏内繁体中文。按游戏内实际玩过的厂房、地图和菜单作答。"
+        },
+        {
+          "id": "CEO431_ACH",
+          "title": "Steam 本体成就列表",
+          "url": "https://steamcommunity.com/achievements/2269460",
+          "kind": "official_product",
+          "checked_at": "2026-12-01",
+          "supports": [
+            "二十项对应教学关卡和具体地区任务。"
+          ],
+          "limits": "光谱资讯 Steam 2269460，2023 年 1 月 20 日 Windows 原作再发行，游戏内繁体中文。按游戏内实际玩过的厂房、地图和菜单作答。"
+        },
+        {
+          "id": "CEO431_NEWS",
+          "title": "光谱资讯 Steam 成就追加公告",
+          "url": "https://steamcommunity.com/games/2269460/announcements/detail/6967672141761888991",
+          "kind": "official_product",
+          "checked_at": "2026-12-01",
+          "supports": [
+            "通任务关解锁相应成就，Steam 界面能看完成比例。"
+          ],
+          "limits": "光谱资讯 Steam 2269460，2023 年 1 月 20 日 Windows 原作再发行，游戏内繁体中文。按游戏内实际玩过的厂房、地图和菜单作答。"
+        },
+        {
+          "id": "CEO431_BASICS",
+          "title": "光谱资讯 Steam 上手教学第一至三关",
+          "url": "https://steamcommunity.com/sharedfiles/filedetails/?id=2920747636",
+          "kind": "official_product",
+          "checked_at": "2026-12-01",
+          "supports": [
+            "教学一查资源和建造，二木材与蓝帽工人，三产纸与黑帽管理员，产品加工手册。"
+          ],
+          "limits": "光谱资讯 Steam 2269460，2023 年 1 月 20 日 Windows 原作再发行，游戏内繁体中文。按游戏内实际玩过的厂房、地图和菜单作答。"
+        },
+        {
+          "id": "CEO431_LOGI",
+          "title": "光谱资讯 Steam 上手教学第四关与销售",
+          "url": "https://steamcommunity.com/sharedfiles/filedetails/?id=2920754603",
+          "kind": "official_product",
+          "checked_at": "2026-12-01",
+          "supports": [
+            "铝的品类与采购面板、进出货、产品供需地图、批售及家用品零售机。"
+          ],
+          "limits": "光谱资讯 Steam 2269460，2023 年 1 月 20 日 Windows 原作再发行，游戏内繁体中文。按游戏内实际玩过的厂房、地图和菜单作答。"
+        },
+        {
+          "id": "CEO431_OPEN",
+          "title": "光谱资讯《快速上手》·自由模式与地图",
+          "url": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/2269460/manuals/%E5%89%B5%E6%A5%AD%E7%8E%8B%E5%BF%AB%E9%80%9F%E4%B8%8A%E6%89%8B.pdf?t=1678762141#page=1",
+          "kind": "official_product",
+          "checked_at": "2026-12-01",
+          "supports": [
+            "选择日本、东亚洲、太平洋、世界，自设年代、目标、竞争对手。"
+          ],
+          "limits": "光谱资讯 Steam 2269460，2023 年 1 月 20 日 Windows 原作再发行，游戏内繁体中文。按游戏内实际玩过的厂房、地图和菜单作答。"
+        },
+        {
+          "id": "CEO431_LAND",
+          "title": "光谱资讯《快速上手》·选地与兴建页面",
+          "url": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/2269460/manuals/%E5%89%B5%E6%A5%AD%E7%8E%8B%E5%BF%AB%E9%80%9F%E4%B8%8A%E6%89%8B.pdf?t=1678762141#page=2",
+          "kind": "official_product",
+          "checked_at": "2026-12-01",
+          "supports": [
+            "地块售价、面积、水土和购买；按资源及目标选择设施；速度键和建材采购取向。"
+          ],
+          "limits": "光谱资讯 Steam 2269460，2023 年 1 月 20 日 Windows 原作再发行，游戏内繁体中文。按游戏内实际玩过的厂房、地图和菜单作答。"
+        },
+        {
+          "id": "CEO431_FLOOR",
+          "title": "光谱资讯《快速上手》·生产线起步",
+          "url": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/2269460/manuals/%E5%89%B5%E6%A5%AD%E7%8E%8B%E5%BF%AB%E9%80%9F%E4%B8%8A%E6%89%8B.pdf?t=1678762141#page=3",
+          "kind": "official_product",
+          "checked_at": "2026-12-01",
+          "supports": [
+            "纸箱加工手册和由木材反查；进出货、棧板、蓝黑帽与外务员。"
+          ],
+          "limits": "光谱资讯 Steam 2269460，2023 年 1 月 20 日 Windows 原作再发行，游戏内繁体中文。按游戏内实际玩过的厂房、地图和菜单作答。"
+        },
+        {
+          "id": "CEO431_CERAMIC",
+          "title": "光谱资讯《快速上手》·任务中的组合场和陶瓷",
+          "url": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/2269460/manuals/%E5%89%B5%E6%A5%AD%E7%8E%8B%E5%BF%AB%E9%80%9F%E4%B8%8A%E6%89%8B.pdf?t=1678762141#page=28",
+          "kind": "official_product",
+          "checked_at": "2026-12-01",
+          "supports": [
+            "组合场与人气商场、机器位置、增加零售机和仓位颜色。"
+          ],
+          "limits": "光谱资讯 Steam 2269460，2023 年 1 月 20 日 Windows 原作再发行，游戏内繁体中文。按游戏内实际玩过的厂房、地图和菜单作答。"
+        },
+        {
+          "id": "CEO431_FARM",
+          "title": "光谱资讯《创业王百科》·农产",
+          "url": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2269460/manuals/%E5%89%B5%E6%A5%AD%E7%8E%8B%E7%99%BE%E7%A7%91.pdf?t=1678762141#page=5",
+          "kind": "official_product",
+          "checked_at": "2026-12-01",
+          "supports": [
+            "蔬果与稻米可直接零售，也可入食品生产；不同农地偏好。"
+          ],
+          "limits": "光谱资讯 Steam 2269460，2023 年 1 月 20 日 Windows 原作再发行，游戏内繁体中文。按游戏内实际玩过的厂房、地图和菜单作答。"
+        },
+        {
+          "id": "CEO431_PUBLISH",
+          "title": "光谱资讯《创业王百科》·出版产品",
+          "url": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2269460/manuals/%E5%89%B5%E6%A5%AD%E7%8E%8B%E7%99%BE%E7%A7%91.pdf?t=1678762141#page=11",
+          "kind": "official_product",
+          "checked_at": "2026-12-01",
+          "supports": [
+            "纸是上游，报纸、财经/休闲杂志与教科书面向不同受众。"
+          ],
+          "limits": "光谱资讯 Steam 2269460，2023 年 1 月 20 日 Windows 原作再发行，游戏内繁体中文。按游戏内实际玩过的厂房、地图和菜单作答。"
+        },
+        {
+          "id": "CEO431_FURN",
+          "title": "光谱资讯《创业王百科》·家具产品",
+          "url": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2269460/manuals/%E5%89%B5%E6%A5%AD%E7%8E%8B%E7%99%BE%E7%A7%91.pdf?t=1678762141#page=31",
+          "kind": "official_product",
+          "checked_at": "2026-12-01",
+          "supports": [
+            "游戏内家具列含书桌、床组、橱柜和沙发组，都有木材需求。"
+          ],
+          "limits": "光谱资讯 Steam 2269460，2023 年 1 月 20 日 Windows 原作再发行，游戏内繁体中文。按游戏内实际玩过的厂房、地图和菜单作答。"
+        },
+        {
+          "id": "CEO431_TABLE",
+          "title": "光谱资讯《创业王百科》·电子与电脑产品列表",
+          "url": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2269460/manuals/%E5%89%B5%E6%A5%AD%E7%8E%8B%E7%99%BE%E7%A7%91.pdf?t=1678762141#page=32",
+          "kind": "official_product",
+          "checked_at": "2026-12-01",
+          "supports": [
+            "笔记本电脑和电视游乐器等PC游戏内商品及其游戏需求。"
+          ],
+          "limits": "光谱资讯 Steam 2269460，2023 年 1 月 20 日 Windows 原作再发行，游戏内繁体中文。按游戏内实际玩过的厂房、地图和菜单作答。"
+        },
+        {
+          "id": "CEO431_MACH",
+          "title": "光谱资讯《创业王百科》·机具类型",
+          "url": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2269460/manuals/%E5%89%B5%E6%A5%AD%E7%8E%8B%E7%99%BE%E7%A7%91.pdf?t=1678762141#page=86",
+          "kind": "official_product",
+          "checked_at": "2026-12-01",
+          "supports": [
+            "按年代可选机器，省料型、高速型、不同工时和空间。"
+          ],
+          "limits": "光谱资讯 Steam 2269460，2023 年 1 月 20 日 Windows 原作再发行，游戏内繁体中文。按游戏内实际玩过的厂房、地图和菜单作答。"
+        }
+      ],
+      "modes": [
+        {
+          "id": "default",
+          "label": "光谱资讯 Steam 2269460，2023 年 1 月 20 日 Windows 原作再发行，游戏内繁体中文。",
+          "initial_variants": {}
+        }
+      ],
+      "slots": [
+        {
+          "id": "CEO43101",
+          "number": 1,
+          "variants": [
+            {
+              "scene": "任务模式有教学，另外自由模式可以自设目标和地图",
+              "text": "新进《创业王》，你会先去教学找木材地，还是到自由模式自己挑地图？",
+              "question_type": "situational_action",
+              "source_ids": [
+                "CEO431_OPEN",
+                "CEO431_BASICS"
+              ],
+              "modes": [],
+              "options": [
+                {
+                  "id": "A",
+                  "label": "先做教学，想把第一块地怎样买下来弄清楚",
+                  "signal": "practice_seeker"
+                },
+                {
+                  "id": "B",
+                  "label": "先开自由局，想照自己选的地方开始",
+                  "signal": "play_inventor"
+                }
+              ],
+              "design_purpose": "开始一局时选择任务或自由盘。",
+              "interpretation_boundary": "按游戏内实际玩过的厂房、地图和菜单作答。",
+              "id": "CEO43101.V1"
+            },
+            {
+              "scene": "自由日本局选资产目标或调整竞争对手数量",
+              "text": "自由模式刚选了日本。你会先改获胜目标，还是先调电脑对手？",
+              "question_type": "situational_action",
+              "source_ids": [
+                "CEO431_OPEN"
+              ],
+              "modes": [],
+              "options": [
+                {
+                  "id": "A",
+                  "label": "先调对手，想看看这盘别人会怎么做生意",
+                  "signal": "rank_worker"
+                },
+                {
+                  "id": "B",
+                  "label": "先改目标，想这盘一开场就知道什么时候收尾",
+                  "signal": "quest_board"
+                }
+              ],
+              "design_purpose": "开始一局时选择任务或自由盘。",
+              "interpretation_boundary": "按游戏内实际玩过的厂房、地图和菜单作答。",
+              "id": "CEO43101.ALT1"
+            },
+            {
+              "scene": "自由局可设置游戏年代，影响机器和产品是否出现",
+              "text": "想开自由局，你会从早期做木材和纸，还是选较晚年代先试电子商品？",
+              "question_type": "situational_action",
+              "source_ids": [
+                "CEO431_OPEN",
+                "CEO431_TABLE",
+                "CEO431_STORE"
+              ],
+              "modes": [],
+              "options": [
+                {
+                  "id": "A",
+                  "label": "从早期，想亲眼看公司做起来的每一段",
+                  "signal": "growth_keeper"
+                },
+                {
+                  "id": "B",
+                  "label": "选晚年代，想试一下以前没上的那些货",
+                  "signal": "play_inventor"
+                }
+              ],
+              "design_purpose": "开始一局时选择任务或自由盘。",
+              "interpretation_boundary": "按游戏内实际玩过的厂房、地图和菜单作答。",
+              "id": "CEO43101.ALT2"
+            }
+          ]
+        },
+        {
+          "id": "CEO43102",
+          "number": 2,
+          "variants": [
+            {
+              "scene": "小地图黄点出售空地、白点资源可各刷筛选",
+              "text": "准备看地方，你会先在小地图上筛可买的空地，还是先筛这局想做的木材资源？",
+              "question_type": "situational_action",
+              "source_ids": [
+                "CEO431_OPEN",
+                "CEO431_LAND",
+                "CEO431_BASICS"
+              ],
+              "modes": [],
+              "options": [
+                {
+                  "id": "A",
+                  "label": "先看木材，想从一开始就知道工厂的货从哪来",
+                  "signal": "systems_builder"
+                },
+                {
+                  "id": "B",
+                  "label": "先看空地，能买的都扫一遍再定",
+                  "signal": "wanderer"
+                }
+              ],
+              "design_purpose": "游戏里的小地图和土地详情如何帮助开场。",
+              "interpretation_boundary": "按游戏内实际玩过的厂房、地图和菜单作答。",
+              "id": "CEO43102.V1"
+            },
+            {
+              "scene": "选地右栏显示面积、价格、水土，工农业地有不同取向",
+              "text": "要开农场，两块地都能买。你会先挑适合目标作物的水土，还是选大些的位置留扩张余地？",
+              "question_type": "situational_action",
+              "source_ids": [
+                "CEO431_LAND",
+                "CEO431_FARM"
+              ],
+              "modes": [],
+              "options": [
+                {
+                  "id": "A",
+                  "label": "挑水土，我想早些看到这块地有收成",
+                  "signal": "feedback_engine"
+                },
+                {
+                  "id": "B",
+                  "label": "挑大地块，想给以后添一条新线留位置",
+                  "signal": "growth_keeper"
+                }
+              ],
+              "design_purpose": "游戏里的小地图和土地详情如何帮助开场。",
+              "interpretation_boundary": "按游戏内实际玩过的厂房、地图和菜单作答。",
+              "id": "CEO43102.ALT1"
+            },
+            {
+              "scene": "施工速度可调整并保留查看地图",
+              "text": "第一栋厂房已经在建。你会加速看完工，还是先切回小地图认附近的店和地？",
+              "question_type": "situational_action",
+              "source_ids": [
+                "CEO431_LAND",
+                "CEO431_OPEN"
+              ],
+              "modes": [],
+              "options": [
+                {
+                  "id": "A",
+                  "label": "先认附近，正好看看哪边还有事能做",
+                  "signal": "wanderer"
+                },
+                {
+                  "id": "B",
+                  "label": "先看完工，想亲眼看第一栋楼落下来",
+                  "signal": "feedback_engine"
+                }
+              ],
+              "design_purpose": "游戏里的小地图和土地详情如何帮助开场。",
+              "interpretation_boundary": "按游戏内实际玩过的厂房、地图和菜单作答。",
+              "id": "CEO43102.ALT2"
+            }
+          ]
+        },
+        {
+          "id": "CEO43103",
+          "number": 3,
+          "variants": [
+            {
+              "scene": "教学二需布置红色棧板并分配蓝帽员工",
+              "text": "教学生产木材，你会先铺好红色栈板，还是先把蓝帽员工招来？",
+              "question_type": "situational_action",
+              "source_ids": [
+                "CEO431_BASICS"
+              ],
+              "modes": [],
+              "options": [
+                {
+                  "id": "A",
+                  "label": "先铺板，想把第一批木材放哪算清楚",
+                  "signal": "systems_builder"
+                },
+                {
+                  "id": "B",
+                  "label": "先招人，等到岗了就能按机器缺的数来分",
+                  "signal": "growth_keeper"
+                }
+              ],
+              "design_purpose": "专属生产线上的人员、颜色与空间。",
+              "interpretation_boundary": "按游戏内实际玩过的厂房、地图和菜单作答。",
+              "id": "CEO43103.V1"
+            },
+            {
+              "scene": "教学第三关纸的加工机选产品并用独立色的栈板",
+              "text": "做纸的设备刚摆好。你会先在设备面板切成纸，还是先腾出一片和木材不同颜色的栈板？",
+              "question_type": "situational_action",
+              "source_ids": [
+                "CEO431_BASICS",
+                "CEO431_FLOOR"
+              ],
+              "modes": [],
+              "options": [
+                {
+                  "id": "A",
+                  "label": "先腾地方，我想出成品时不用再挪东西",
+                  "signal": "systems_builder"
+                },
+                {
+                  "id": "B",
+                  "label": "先选产品，想从机器这头弄清接下来缺什么",
+                  "signal": "puzzle_breaker"
+                }
+              ],
+              "design_purpose": "专属生产线上的人员、颜色与空间。",
+              "interpretation_boundary": "按游戏内实际玩过的厂房、地图和菜单作答。",
+              "id": "CEO43103.ALT1"
+            },
+            {
+              "scene": "偏远厂加入宿舍完善员工供给，角色为抽象资源",
+              "text": "偏远厂里设备买了，工人还没够。你会加一间宿舍，还是先留现有的人做一条线？",
+              "question_type": "situational_action",
+              "source_ids": [
+                "CEO431_STORE",
+                "CEO431_FLOOR"
+              ],
+              "modes": [],
+              "options": [
+                {
+                  "id": "A",
+                  "label": "加宿舍，想把这片厂先布置成能一直运行的样子",
+                  "signal": "growth_keeper"
+                },
+                {
+                  "id": "B",
+                  "label": "先集中一条线，想尽快看到一批东西出来",
+                  "signal": "feedback_engine"
+                }
+              ],
+              "design_purpose": "专属生产线上的人员、颜色与空间。",
+              "interpretation_boundary": "按游戏内实际玩过的厂房、地图和菜单作答。",
+              "id": "CEO43103.ALT2"
+            }
+          ]
+        },
+        {
+          "id": "CEO43104",
+          "number": 4,
+          "variants": [
+            {
+              "scene": "正式设备面板有原料输入与成品区，厂内可调位置",
+              "text": "木材等着进纸机，出货区也很满。你会先理清原料位置，还是先把出货区腾出来？",
+              "question_type": "situational_action",
+              "source_ids": [
+                "CEO431_FLOOR",
+                "CEO431_STORE"
+              ],
+              "modes": [],
+              "options": [
+                {
+                  "id": "A",
+                  "label": "先清出货区，攒在这儿的东西先走一批",
+                  "signal": "systems_builder"
+                },
+                {
+                  "id": "B",
+                  "label": "先理原料，想弄清东西为什么没进机器",
+                  "signal": "puzzle_breaker"
+                }
+              ],
+              "design_purpose": "同一生产线卡住时如何排队。",
+              "interpretation_boundary": "按游戏内实际玩过的厂房、地图和菜单作答。",
+              "id": "CEO43104.V1"
+            },
+            {
+              "scene": "设备高速型和省料型见机具手册，有场景时都可用",
+              "text": "同一时代有高速机和省料机，手头只能换一台，你选哪个？",
+              "question_type": "situational_action",
+              "source_ids": [
+                "CEO431_MACH"
+              ],
+              "modes": [],
+              "options": [
+                {
+                  "id": "A",
+                  "label": "高速机，想早点看产量能不能追上",
+                  "signal": "feedback_engine"
+                },
+                {
+                  "id": "B",
+                  "label": "省料机，想把这盘一批货做得久一些",
+                  "signal": "systems_builder"
+                }
+              ],
+              "design_purpose": "同一生产线卡住时如何排队。",
+              "interpretation_boundary": "按游戏内实际玩过的厂房、地图和菜单作答。",
+              "id": "CEO43104.ALT1"
+            },
+            {
+              "scene": "铝采购教学可查看产品供需面板和颜色配置",
+              "text": "准备做铝的采购教学，你是先在产品供需找亮点，还是先给铝的货位安排一种颜色？",
+              "question_type": "situational_action",
+              "source_ids": [
+                "CEO431_LOGI"
+              ],
+              "modes": [],
+              "options": [
+                {
+                  "id": "A",
+                  "label": "先给货位定色，采购前把厂里都摆妥",
+                  "signal": "systems_builder"
+                },
+                {
+                  "id": "B",
+                  "label": "先看供需图，想看看地图上货源都在哪",
+                  "signal": "wanderer"
+                }
+              ],
+              "design_purpose": "同一生产线卡住时如何排队。",
+              "interpretation_boundary": "按游戏内实际玩过的厂房、地图和菜单作答。",
+              "id": "CEO43104.ALT2"
+            }
+          ]
+        },
+        {
+          "id": "CEO43105",
+          "number": 5,
+          "variants": [
+            {
+              "scene": "纸可量贩或家用品零售机出售，两种路径可行",
+              "text": "第一批纸出来了，你会先批给其他厂，还是摆上家庭用品零售机？",
+              "question_type": "situational_action",
+              "source_ids": [
+                "CEO431_LOGI"
+              ],
+              "modes": [],
+              "options": [
+                {
+                  "id": "A",
+                  "label": "批给厂，想看看能不能接起一条供货线",
+                  "signal": "systems_builder"
+                },
+                {
+                  "id": "B",
+                  "label": "给零售机，我想看顾客自己来买这批纸",
+                  "signal": "feedback_engine"
+                }
+              ],
+              "design_purpose": "产品从车间到顾客或其他厂的优先选择。",
+              "interpretation_boundary": "按游戏内实际玩过的厂房、地图和菜单作答。",
+              "id": "CEO43105.V1"
+            },
+            {
+              "scene": "农场可供蔬果稻米直接零售，亦可进加工品",
+              "text": "蔬果收上来了。你会先卖到住宅区商场，还是留给自己厂做一批加工品？",
+              "question_type": "situational_action",
+              "source_ids": [
+                "CEO431_FARM",
+                "CEO431_STORE"
+              ],
+              "modes": [],
+              "options": [
+                {
+                  "id": "A",
+                  "label": "先留一批，想让这条线再多接出一样东西",
+                  "signal": "play_inventor"
+                },
+                {
+                  "id": "B",
+                  "label": "先零售，熟悉的店里终于有自己种的货了",
+                  "signal": "cozy_resident"
+                }
+              ],
+              "design_purpose": "产品从车间到顾客或其他厂的优先选择。",
+              "interpretation_boundary": "按游戏内实际玩过的厂房、地图和菜单作答。",
+              "id": "CEO43105.ALT1"
+            },
+            {
+              "scene": "零售可调整服务人员及货品供给，玩家可改变当季货品",
+              "text": "店里的电风扇卖得慢了。你会换摆冷气机，还是少进一点，把原来的货先慢慢卖完？",
+              "question_type": "situational_action",
+              "source_ids": [
+                "CEO431_STORE"
+              ],
+              "modes": [],
+              "options": [
+                {
+                  "id": "A",
+                  "label": "换摆冷气机，想看顾客会不会跟着换",
+                  "signal": "play_inventor"
+                },
+                {
+                  "id": "B",
+                  "label": "先卖旧货，调整这家的进货量更合心意",
+                  "signal": "systems_builder"
+                }
+              ],
+              "design_purpose": "产品从车间到顾客或其他厂的优先选择。",
+              "interpretation_boundary": "按游戏内实际玩过的厂房、地图和菜单作答。",
+              "id": "CEO43105.ALT2"
+            }
+          ]
+        },
+        {
+          "id": "CEO43106",
+          "number": 6,
+          "variants": [
+            {
+              "scene": "买相邻地可延伸厂区，投资也可新开分店",
+              "text": "店旁的空地开始出售。你会买来扩这家店，还是留钱在地图另一头试一家？",
+              "question_type": "situational_action",
+              "source_ids": [
+                "CEO431_STORE",
+                "CEO431_LAND"
+              ],
+              "modes": [],
+              "options": [
+                {
+                  "id": "A",
+                  "label": "去别处试，想知道那一区的客人有什么不同",
+                  "signal": "wanderer"
+                },
+                {
+                  "id": "B",
+                  "label": "扩这家，原来的生意已经有个地方能接上",
+                  "signal": "growth_keeper"
+                }
+              ],
+              "design_purpose": "既能投入生产也能经营市场时，怎么给工厂和店配资源。",
+              "interpretation_boundary": "按游戏内实际玩过的厂房、地图和菜单作答。",
+              "id": "CEO43106.V1"
+            },
+            {
+              "scene": "材料供应可由外务员向工厂采购，也可玩家自建上游",
+              "text": "书桌一批做到一半缺木材。你会让外务员跟别家买，还是留块地以后自己供货？",
+              "question_type": "situational_action",
+              "source_ids": [
+                "CEO431_FURN",
+                "CEO431_LOGI",
+                "CEO431_STORE"
+              ],
+              "modes": [],
+              "options": [
+                {
+                  "id": "A",
+                  "label": "让外务员去买，想先让这条家具线接着干",
+                  "signal": "feedback_engine"
+                },
+                {
+                  "id": "B",
+                  "label": "自己留地，想把前后两头都放进同一家",
+                  "signal": "systems_builder"
+                }
+              ],
+              "design_purpose": "既能投入生产也能经营市场时，怎么给工厂和店配资源。",
+              "interpretation_boundary": "按游戏内实际玩过的厂房、地图和菜单作答。",
+              "id": "CEO43106.ALT1"
+            },
+            {
+              "scene": "组合场、人气商场的实际两个界面",
+              "text": "瓷器从合并场做出来。你会先加一台零售机，还是给厂房留出更多货位？",
+              "question_type": "situational_action",
+              "source_ids": [
+                "CEO431_CERAMIC"
+              ],
+              "modes": [],
+              "options": [
+                {
+                  "id": "A",
+                  "label": "留货位，现有的线先有足够地方把货放下",
+                  "signal": "systems_builder"
+                },
+                {
+                  "id": "B",
+                  "label": "加零售机，想早点看到卖场能接多少货",
+                  "signal": "feedback_engine"
+                }
+              ],
+              "design_purpose": "既能投入生产也能经营市场时，怎么给工厂和店配资源。",
+              "interpretation_boundary": "按游戏内实际玩过的厂房、地图和菜单作答。",
+              "id": "CEO43106.ALT2"
+            }
+          ]
+        },
+        {
+          "id": "CEO43107",
+          "number": 7,
+          "variants": [
+            {
+              "scene": "纸箱加工手册可按原料反查所有相关产品",
+              "text": "木材进了库。你会打开加工手册翻还能做什么，还是先照已经熟悉的办法做纸？",
+              "question_type": "situational_action",
+              "source_ids": [
+                "CEO431_FLOOR",
+                "CEO431_BASICS"
+              ],
+              "modes": [],
+              "options": [
+                {
+                  "id": "A",
+                  "label": "查新产品，想知道手里的材料还可以怎么用",
+                  "signal": "puzzle_breaker"
+                },
+                {
+                  "id": "B",
+                  "label": "接着做纸，先把跑顺的路线再做熟一点",
+                  "signal": "practice_seeker"
+                }
+              ],
+              "design_purpose": "开下一条产品线时，从加工手册或店里出发。",
+              "interpretation_boundary": "按游戏内实际玩过的厂房、地图和菜单作答。",
+              "id": "CEO43107.V1"
+            },
+            {
+              "scene": "正式出版页区分财经、休闲、教科书，受众不同",
+              "text": "纸厂想接上出版。你想先做教科书往文教区供，还是试休闲杂志？",
+              "question_type": "situational_action",
+              "source_ids": [
+                "CEO431_PUBLISH",
+                "CEO431_STORE"
+              ],
+              "modes": [],
+              "options": [
+                {
+                  "id": "A",
+                  "label": "先试休闲杂志，想养出一款跟原来不一样的商品",
+                  "signal": "play_inventor"
+                },
+                {
+                  "id": "B",
+                  "label": "先做教科书，想看文教区能不能接住订单",
+                  "signal": "systems_builder"
+                }
+              ],
+              "design_purpose": "开下一条产品线时，从加工手册或店里出发。",
+              "interpretation_boundary": "按游戏内实际玩过的厂房、地图和菜单作答。",
+              "id": "CEO43107.ALT1"
+            },
+            {
+              "scene": "组件时代多元，允许自研或购用成品组下一层",
+              "text": "手里想做一批笔记本电脑。你会先向别家买需要的部件，还是先投入自家的研发？",
+              "question_type": "situational_action",
+              "source_ids": [
+                "CEO431_TABLE",
+                "CEO431_STORE"
+              ],
+              "modes": [],
+              "options": [
+                {
+                  "id": "A",
+                  "label": "先买现成的，想尽快组出游戏里的第一批",
+                  "signal": "feedback_engine"
+                },
+                {
+                  "id": "B",
+                  "label": "先做研发，想让后来每批都能按自己的办法做",
+                  "signal": "growth_keeper"
+                }
+              ],
+              "design_purpose": "开下一条产品线时，从加工手册或店里出发。",
+              "interpretation_boundary": "按游戏内实际玩过的厂房、地图和菜单作答。",
+              "id": "CEO43107.ALT2"
+            }
+          ]
+        },
+        {
+          "id": "CEO43108",
+          "number": 8,
+          "variants": [
+            {
+              "scene": "教学用顶部问号显示目标，也可以切小地图",
+              "text": "教你建木材矿场那关，一开始你先点问号看任务，还是先放大地图看白色的地块？",
+              "question_type": "situational_action",
+              "source_ids": [
+                "CEO431_BASICS"
+              ],
+              "modes": [],
+              "options": [
+                {
+                  "id": "A",
+                  "label": "先看地块，白点在哪个角落更吸引我",
+                  "signal": "wanderer"
+                },
+                {
+                  "id": "B",
+                  "label": "先看任务，想知道这一关怎样才算过",
+                  "signal": "quest_board"
+                }
+              ],
+              "design_purpose": "任务目标和施展空间之间的铺开方式。",
+              "interpretation_boundary": "按游戏内实际玩过的厂房、地图和菜单作答。",
+              "id": "CEO43108.V1"
+            },
+            {
+              "scene": "剧情任务过关解成就；自由可自设地图与资本",
+              "text": "刚通完纸的教学。你会接着去做下一关的采购，还是在自由模式用同样的纸机开一局？",
+              "question_type": "situational_action",
+              "source_ids": [
+                "CEO431_NEWS",
+                "CEO431_LOGI",
+                "CEO431_OPEN"
+              ],
+              "modes": [],
+              "options": [
+                {
+                  "id": "A",
+                  "label": "接着学采购，想把教学这条线连起来",
+                  "signal": "quest_board"
+                },
+                {
+                  "id": "B",
+                  "label": "开自由局，想把学过的一件事换个办法试",
+                  "signal": "play_inventor"
+                }
+              ],
+              "design_purpose": "任务目标和施展空间之间的铺开方式。",
+              "interpretation_boundary": "按游戏内实际玩过的厂房、地图和菜单作答。",
+              "id": "CEO43108.ALT1"
+            },
+            {
+              "scene": "成就列表官方证实任务有日本、香港、多层次地区",
+              "text": "香港任务也已经开了。你会回日本再走一盘，还是换到香港看新的开局？",
+              "question_type": "situational_action",
+              "source_ids": [
+                "CEO431_ACH"
+              ],
+              "modes": [],
+              "options": [
+                {
+                  "id": "A",
+                  "label": "换香港，想看另一张地图开局是什么样",
+                  "signal": "wanderer"
+                },
+                {
+                  "id": "B",
+                  "label": "回日本，刚好试试上次没时间做的新布置",
+                  "signal": "practice_seeker"
+                }
+              ],
+              "design_purpose": "任务目标和施展空间之间的铺开方式。",
+              "interpretation_boundary": "按游戏内实际玩过的厂房、地图和菜单作答。",
+              "id": "CEO43108.ALT2"
+            }
+          ]
+        },
+        {
+          "id": "CEO43109",
+          "number": 9,
+          "variants": [
+            {
+              "scene": "教程区域有木材第一批，后面纸加工熟悉",
+              "text": "最初的两条线，你更记得木材头一次堆到红板上，还是纸机终于出第一箱？",
+              "question_type": "experience_reflection",
+              "source_ids": [
+                "CEO431_BASICS"
+              ],
+              "modes": [],
+              "options": [
+                {
+                  "id": "A",
+                  "label": "木材堆起来，第一次看到厂不是个空壳",
+                  "signal": "feedback_engine"
+                },
+                {
+                  "id": "B",
+                  "label": "第一箱纸，原先几个地方终于接上了",
+                  "signal": "growth_keeper"
+                }
+              ],
+              "design_purpose": "回顾第一次看见企业开始运作。",
+              "interpretation_boundary": "按游戏内实际玩过的厂房、地图和菜单作答。",
+              "id": "CEO43109.V1"
+            },
+            {
+              "scene": "厂内颜色、购买和后期用户可自由规划",
+              "text": "想起一路玩到中段，你更记得每种货各有颜色，还是第一家人气商场开出来？",
+              "question_type": "experience_reflection",
+              "source_ids": [
+                "CEO431_FLOOR",
+                "CEO431_CERAMIC"
+              ],
+              "modes": [],
+              "options": [
+                {
+                  "id": "A",
+                  "label": "商场开出来，那一片地终于看得出不同",
+                  "signal": "style_director"
+                },
+                {
+                  "id": "B",
+                  "label": "颜色分开，厂里走到哪批货我都认得",
+                  "signal": "systems_builder"
+                }
+              ],
+              "design_purpose": "回顾第一次看见企业开始运作。",
+              "interpretation_boundary": "按游戏内实际玩过的厂房、地图和菜单作答。",
+              "id": "CEO43109.ALT1"
+            },
+            {
+              "scene": "教学小地图地表筛选与正式厂内按建筑显示",
+              "text": "哪张画面最像你第一次弄懂这游戏？",
+              "question_type": "experience_reflection",
+              "source_ids": [
+                "CEO431_LAND",
+                "CEO431_BASICS"
+              ],
+              "modes": [],
+              "options": [
+                {
+                  "id": "A",
+                  "label": "知道白点是资源后，地图忽然看得明白了",
+                  "signal": "puzzle_breaker"
+                },
+                {
+                  "id": "B",
+                  "label": "蓝帽人都到岗以后，仓库开始往机器送货",
+                  "signal": "growth_keeper"
+                }
+              ],
+              "design_purpose": "回顾第一次看见企业开始运作。",
+              "interpretation_boundary": "按游戏内实际玩过的厂房、地图和菜单作答。",
+              "id": "CEO43109.ALT2"
+            }
+          ]
+        },
+        {
+          "id": "CEO43110",
+          "number": 10,
+          "variants": [
+            {
+              "scene": "外务员采购可回厂；纸零售售出可见",
+              "text": "你更记得外务员第一次带着采购的货回来，还是家用品零售机第一次卖出自家的纸？",
+              "question_type": "experience_reflection",
+              "source_ids": [
+                "CEO431_LOGI"
+              ],
+              "modes": [],
+              "options": [
+                {
+                  "id": "A",
+                  "label": "自己卖出纸，顾客接到东西那一刻我更记得",
+                  "signal": "feedback_engine"
+                },
+                {
+                  "id": "B",
+                  "label": "车带货回来，我还记得供货的位置",
+                  "signal": "systems_builder"
+                }
+              ],
+              "design_purpose": "回望首单、采购与时代感。",
+              "interpretation_boundary": "按游戏内实际玩过的厂房、地图和菜单作答。",
+              "id": "CEO43110.V1"
+            },
+            {
+              "scene": "纸和电视游乐器是不同起点年代的商品",
+              "text": "从纸做到电视游乐器后，你更喜欢回想哪一段？",
+              "question_type": "experience_reflection",
+              "source_ids": [
+                "CEO431_STORE",
+                "CEO431_TABLE"
+              ],
+              "modes": [],
+              "options": [
+                {
+                  "id": "A",
+                  "label": "刚做纸的时候，盘面小，每次添东西都看得见",
+                  "signal": "cozy_resident"
+                },
+                {
+                  "id": "B",
+                  "label": "第一批游乐器，等很久终于达到想玩的时代了",
+                  "signal": "growth_keeper"
+                }
+              ],
+              "design_purpose": "回望首单、采购与时代感。",
+              "interpretation_boundary": "按游戏内实际玩过的厂房、地图和菜单作答。",
+              "id": "CEO43110.ALT1"
+            },
+            {
+              "scene": "两个零售地区顾客不同，机具工时不同",
+              "text": "看《创业王》老存档，你会先放大商店看街上的顾客，还是打开厂房看看几台机器同跑？",
+              "question_type": "experience_reflection",
+              "source_ids": [
+                "CEO431_STORE",
+                "CEO431_MACH"
+              ],
+              "modes": [],
+              "options": [
+                {
+                  "id": "A",
+                  "label": "看机器，原来来回卡过的地方终于都能动",
+                  "signal": "systems_builder"
+                },
+                {
+                  "id": "B",
+                  "label": "看顾客，楼门口渐渐热闹起来更好看",
+                  "signal": "style_director"
+                }
+              ],
+              "design_purpose": "回望首单、采购与时代感。",
+              "interpretation_boundary": "按游戏内实际玩过的厂房、地图和菜单作答。",
+              "id": "CEO43110.ALT2"
+            }
+          ]
+        },
+        {
+          "id": "CEO43111",
+          "number": 11,
+          "variants": [
+            {
+              "scene": "正式 Steam 游戏的任务模式有区域成就，自由开局有条件",
+              "text": "教学通完再回来，你更想补没拿到的关卡成就，还是让自由局的公司慢慢长大？",
+              "question_type": "experience_reflection",
+              "source_ids": [
+                "CEO431_NEWS",
+                "CEO431_ACH",
+                "CEO431_OPEN"
+              ],
+              "modes": [],
+              "options": [
+                {
+                  "id": "A",
+                  "label": "补成就，想把还空着的地区补齐",
+                  "signal": "collector"
+                },
+                {
+                  "id": "B",
+                  "label": "回自由局，想让那几家厂再接上新的项目",
+                  "signal": "growth_keeper"
+                }
+              ],
+              "design_purpose": "从任务和自由里挑还想回看的东西。",
+              "interpretation_boundary": "按游戏内实际玩过的厂房、地图和菜单作答。",
+              "id": "CEO43111.V1"
+            },
+            {
+              "scene": "自由日本与小关教学训练目的不同",
+              "text": "想重新熟悉游戏，你更愿意回去做要买铝的教学，还是开一个没电脑对手的自由盘熟悉布局？",
+              "question_type": "experience_reflection",
+              "source_ids": [
+                "CEO431_LOGI",
+                "CEO431_OPEN"
+              ],
+              "modes": [],
+              "options": [
+                {
+                  "id": "A",
+                  "label": "开自由盘，想把机位和货位按手感摆一遍",
+                  "signal": "play_inventor"
+                },
+                {
+                  "id": "B",
+                  "label": "回教学，想把供需图这一段再摸清楚",
+                  "signal": "practice_seeker"
+                }
+              ],
+              "design_purpose": "从任务和自由里挑还想回看的东西。",
+              "interpretation_boundary": "按游戏内实际玩过的厂房、地图和菜单作答。",
+              "id": "CEO43111.ALT1"
+            },
+            {
+              "scene": "任务可达成量达成条件，成就会记相关地区",
+              "text": "回想玩得很久的一个晚上，你更记得终于达到任务目标，还是看懂一份原本陌生的供需图？",
+              "question_type": "experience_reflection",
+              "source_ids": [
+                "CEO431_ACH",
+                "CEO431_LOGI"
+              ],
+              "modes": [],
+              "options": [
+                {
+                  "id": "A",
+                  "label": "到目标，进度终于让那关有了个结尾",
+                  "signal": "quest_board"
+                },
+                {
+                  "id": "B",
+                  "label": "看懂图，以前不知道去哪找的货现在有了方向",
+                  "signal": "puzzle_breaker"
+                }
+              ],
+              "design_purpose": "从任务和自由里挑还想回看的东西。",
+              "interpretation_boundary": "按游戏内实际玩过的厂房、地图和菜单作答。",
+              "id": "CEO43111.ALT2"
+            }
+          ]
+        },
+        {
+          "id": "CEO43112",
+          "number": 12,
+          "variants": [
+            {
+              "scene": "自由允许地图范围不同；可以增加地区或回到本地机具",
+              "text": "玩过日本自由图再回来，你想开到东亚洲多看看，还是把日本地图上的老厂换一条生产线？",
+              "question_type": "experience_reflection",
+              "source_ids": [
+                "CEO431_OPEN",
+                "CEO431_STORE"
+              ],
+              "modes": [],
+              "options": [
+                {
+                  "id": "A",
+                  "label": "改老厂，想用同一片地再做出点不同的货",
+                  "signal": "play_inventor"
+                },
+                {
+                  "id": "B",
+                  "label": "走东亚洲地图，想看看更远的城市长什么样",
+                  "signal": "wanderer"
+                }
+              ],
+              "design_purpose": "记住公司往什么方向长时，哪种变化更有意思。",
+              "interpretation_boundary": "按游戏内实际玩过的厂房、地图和菜单作答。",
+              "id": "CEO43112.V1"
+            },
+            {
+              "scene": "游戏内有可延伸的单品路线和时代范围",
+              "text": "想起成长的那家店，你最想保留的是最初的电风扇货架，还是后来办公区卖新机器的一段？",
+              "question_type": "experience_reflection",
+              "source_ids": [
+                "CEO431_STORE",
+                "CEO431_TABLE"
+              ],
+              "modes": [],
+              "options": [
+                {
+                  "id": "A",
+                  "label": "最初的货架，刚摆满时一直舍不得挪走",
+                  "signal": "cozy_resident"
+                },
+                {
+                  "id": "B",
+                  "label": "后来的店，那时终于能把想做的东西摆出来",
+                  "signal": "growth_keeper"
+                }
+              ],
+              "design_purpose": "记住公司往什么方向长时，哪种变化更有意思。",
+              "interpretation_boundary": "按游戏内实际玩过的厂房、地图和菜单作答。",
+              "id": "CEO43112.ALT1"
+            },
+            {
+              "scene": "独立发展可自创城镇规模或追逐榜单记录",
+              "text": "关掉游戏前，你通常会多看一眼市镇变热闹的那一片，还是看企业记录有没有刷新最高值？",
+              "question_type": "experience_reflection",
+              "source_ids": [
+                "CEO431_STORE",
+                "CEO431_OPEN"
+              ],
+              "modes": [],
+              "options": [
+                {
+                  "id": "A",
+                  "label": "看记录，一起玩了这么久想知道走了多远",
+                  "signal": "rank_worker"
+                },
+                {
+                  "id": "B",
+                  "label": "看市镇，想记住这片地已经长成什么样",
+                  "signal": "style_director"
+                }
+              ],
+              "design_purpose": "记住公司往什么方向长时，哪种变化更有意思。",
+              "interpretation_boundary": "按游戏内实际玩过的厂房、地图和菜单作答。",
+              "id": "CEO43112.ALT2"
+            }
+          ]
+        }
+      ],
+      "version": "0.5.0+5fc2fc2a55ee"
+    },
+    {
+      "id": "renegadesteam",
+      "title": "命令与征服：变节者",
+      "game_ids": [
+        "steam-2229890"
+      ],
+      "scope": "Westwood 原版《Command & Conquer Renegade》原生 Windows 的教程和单人战役，包含 EA 2024 年同一原作的 Steam 重发行版。",
+      "author_review": "edition_verified_official_mechanics_checked_and_copy_reviewed",
+      "player_trial": "not_performed",
+      "status": "released_exploratory",
+      "editorial_notes": [
+        "原正式简中标题为《命令与征服：变节者》。Steam 简中 API 核实同一 App，部分区域的当前商店页面可见性存在差异。",
+        "任务名以游戏英文名为核对依据，题中按已发布章节的场景提问，采用官方原版资料与 PC 实录。"
+      ],
+      "modes": [
+        {
+          "id": "default",
+          "label": "命令与征服：变节者 · Steam Windows",
+          "initial_variants": {}
+        }
+      ],
+      "slots": [
+        {
+          "id": "RENEGADES01",
+          "number": 1,
+          "scene": "从单人菜单进游戏",
+          "variants": [
+            {
+              "id": "RENEGADES01.V1",
+              "scene": "单人菜单",
+              "text": "进单人菜单时还没上手，你会直接开战役吗？",
+              "question_type": "situational_action",
+              "source_ids": [
+                "RENEGADE_PLAY"
+              ],
+              "modes": [],
+              "options": [
+                {
+                  "id": "A",
+                  "label": "先走一遍教程，熟悉 EVA 跟镜头",
+                  "signal": "practice_seeker"
+                },
+                {
+                  "id": "B",
+                  "label": "直接进战役，跟着 Havoc 的剧情慢慢懂",
+                  "signal": "role_player"
+                }
+              ],
+              "design_purpose": "这一次从哪里开始",
+              "interpretation_boundary": "只问历史正式本体可体验的游戏内容，采用单人章节、EVA 界面、星级、过场、场景和视角；不涉及 Renegade X、模组、未完成续作或需要当前联机的内容。"
+            },
+            {
+              "id": "RENEGADES01.ALT1",
+              "scene": "两个档各有理由",
+              "text": "回游戏看到自动档和昨晚的手动档，你读哪个？",
+              "question_type": "situational_action",
+              "source_ids": [
+                "RENEGADE_PLAY"
+              ],
+              "modes": [],
+              "options": [
+                {
+                  "id": "A",
+                  "label": "读手动档，从记得的那处继续",
+                  "signal": "pace_flexible"
+                },
+                {
+                  "id": "B",
+                  "label": "读最新一关开头的自动档，整段接着走",
+                  "signal": "quest_board"
+                }
+              ],
+              "design_purpose": "这一次从哪里开始",
+              "interpretation_boundary": "只问历史正式本体可体验的游戏内容，采用单人章节、EVA 界面、星级、过场、场景和视角；不涉及 Renegade X、模组、未完成续作或需要当前联机的内容。"
+            },
+            {
+              "id": "RENEGADES01.ALT2",
+              "scene": "带星存档",
+              "text": "存档列表里有个打过的星标任务，你今天想玩什么？",
+              "question_type": "situational_action",
+              "source_ids": [
+                "RENEGADE_PLAY"
+              ],
+              "modes": [],
+              "options": [
+                {
+                  "id": "A",
+                  "label": "重玩星标关，这次看看评分能不能高一些",
+                  "signal": "rank_worker"
+                },
+                {
+                  "id": "B",
+                  "label": "打开战役存档，往下看没玩过的剧情",
+                  "signal": "story_keeper"
+                }
+              ],
+              "design_purpose": "这一次从哪里开始",
+              "interpretation_boundary": "只问历史正式本体可体验的游戏内容，采用单人章节、EVA 界面、星级、过场、场景和视角；不涉及 Renegade X、模组、未完成续作或需要当前联机的内容。"
+            }
+          ]
+        },
+        {
+          "id": "RENEGADES02",
+          "number": 2,
+          "scene": "选个镜头看看",
+          "variants": [
+            {
+              "id": "RENEGADES02.V1",
+              "scene": "从机舱到岩地",
+              "text": "从机舱看出去是片岩地，你用哪个镜头看？",
+              "question_type": "situational_action",
+              "source_ids": [
+                "RENEGADE_CANYON"
+              ],
+              "modes": [],
+              "options": [
+                {
+                  "id": "A",
+                  "label": "切到第三人称，看看 Havoc 在画面里的样子",
+                  "signal": "style_director"
+                },
+                {
+                  "id": "B",
+                  "label": "留第一人称，像自己刚踏进这个地方",
+                  "signal": "role_player"
+                }
+              ],
+              "design_purpose": "用不同的镜头留意角色或布景",
+              "interpretation_boundary": "只问历史正式本体可体验的游戏内容，采用单人章节、EVA 界面、星级、过场、场景和视角；不涉及 Renegade X、模组、未完成续作或需要当前联机的内容。"
+            },
+            {
+              "id": "RENEGADES02.ALT1",
+              "scene": "红黑高塔",
+              "text": "Nod 的红黑高塔出现在眼前，你会换镜头吗？",
+              "question_type": "situational_action",
+              "source_ids": [
+                "RENEGADE_TOWER"
+              ],
+              "modes": [],
+              "options": [
+                {
+                  "id": "A",
+                  "label": "留第一人称，仰头看塔有多高",
+                  "signal": "style_director"
+                },
+                {
+                  "id": "B",
+                  "label": "切第三人称，让人物和高塔一起入画",
+                  "signal": "game_recording"
+                }
+              ],
+              "design_purpose": "用不同的镜头留意角色或布景",
+              "interpretation_boundary": "只问历史正式本体可体验的游戏内容，采用单人章节、EVA 界面、星级、过场、场景和视角；不涉及 Renegade X、模组、未完成续作或需要当前联机的内容。"
+            },
+            {
+              "id": "RENEGADES02.ALT2",
+              "scene": "蓝夜小镇",
+              "text": "一抬头就是夜里的小镇，你想怎么走过这幕？",
+              "question_type": "situational_action",
+              "source_ids": [
+                "RENEGADE_CAM"
+              ],
+              "modes": [],
+              "options": [
+                {
+                  "id": "A",
+                  "label": "切第三人称，看看 Havoc 在这景里的样子",
+                  "signal": "style_director"
+                },
+                {
+                  "id": "B",
+                  "label": "从第一人称慢慢看房檐和街灯",
+                  "signal": "wanderer"
+                }
+              ],
+              "design_purpose": "用不同的镜头留意角色或布景",
+              "interpretation_boundary": "只问历史正式本体可体验的游戏内容，采用单人章节、EVA 界面、星级、过场、场景和视角；不涉及 Renegade X、模组、未完成续作或需要当前联机的内容。"
+            }
+          ]
+        },
+        {
+          "id": "RENEGADES03",
+          "number": 3,
+          "scene": "读一眼 EVA",
+          "variants": [
+            {
+              "id": "RENEGADES03.V1",
+              "scene": "谁在说话",
+              "text": "收到一段 EVA 消息却没听全，你先翻哪？",
+              "question_type": "situational_action",
+              "source_ids": [
+                "RENEGADE_EVA"
+              ],
+              "modes": [],
+              "options": [
+                {
+                  "id": "A",
+                  "label": "开 EVA 的目标页，把刚才那件事读明白",
+                  "signal": "navigation_information_review"
+                },
+                {
+                  "id": "B",
+                  "label": "先看游戏里的简短提示，边玩边跟这段",
+                  "signal": "quest_board"
+                }
+              ],
+              "design_purpose": "给游戏信息留多少时间",
+              "interpretation_boundary": "只问历史正式本体可体验的游戏内容，采用单人章节、EVA 界面、星级、过场、场景和视角；不涉及 Renegade X、模组、未完成续作或需要当前联机的内容。"
+            },
+            {
+              "id": "RENEGADES03.ALT1",
+              "scene": "人物和建筑条目",
+              "text": "EVA 新增了人物资料和建筑资料，你先读哪页？",
+              "question_type": "situational_action",
+              "source_ids": [
+                "RENEGADE_EVA"
+              ],
+              "modes": [],
+              "options": [
+                {
+                  "id": "A",
+                  "label": "翻建筑，想知道刚才认出来的东西叫什么",
+                  "signal": "collector"
+                },
+                {
+                  "id": "B",
+                  "label": "点开人物，看看他和 Havoc 什么关系",
+                  "signal": "story_keeper"
+                }
+              ],
+              "design_purpose": "给游戏信息留多少时间",
+              "interpretation_boundary": "只问历史正式本体可体验的游戏内容，采用单人章节、EVA 界面、星级、过场、场景和视角；不涉及 Renegade X、模组、未完成续作或需要当前联机的内容。"
+            },
+            {
+              "id": "RENEGADES03.ALT2",
+              "scene": "目标列表里两种颜色",
+              "text": "目标栏同时有绿标和蓝标，你先读哪条？",
+              "question_type": "situational_action",
+              "source_ids": [
+                "RENEGADE_HUD"
+              ],
+              "modes": [],
+              "options": [
+                {
+                  "id": "A",
+                  "label": "先读绿标，把当前这一章接上",
+                  "signal": "quest_board"
+                },
+                {
+                  "id": "B",
+                  "label": "先看蓝标，想知道沿途多了件什么事",
+                  "signal": "wanderer"
+                }
+              ],
+              "design_purpose": "给游戏信息留多少时间",
+              "interpretation_boundary": "只问历史正式本体可体验的游戏内容，采用单人章节、EVA 界面、星级、过场、场景和视角；不涉及 Renegade X、模组、未完成续作或需要当前联机的内容。"
+            }
+          ]
+        },
+        {
+          "id": "RENEGADES04",
+          "number": 4,
+          "scene": "给进度留个位置",
+          "variants": [
+            {
+              "id": "RENEGADES04.V1",
+              "scene": "特殊场景手动档",
+              "text": "刚看到一处喜欢的场景，怎么留下它？",
+              "question_type": "situational_action",
+              "source_ids": [
+                "RENEGADE_CAM"
+              ],
+              "modes": [],
+              "options": [
+                {
+                  "id": "A",
+                  "label": "留一张截图，继续玩这一关",
+                  "signal": "style_director"
+                },
+                {
+                  "id": "B",
+                  "label": "手动存一份，名字写成我记得的画面",
+                  "signal": "game_recording"
+                }
+              ],
+              "design_purpose": "在单机关卡里如何记住现场",
+              "interpretation_boundary": "只问历史正式本体可体验的游戏内容，采用单人章节、EVA 界面、星级、过场、场景和视角；不涉及 Renegade X、模组、未完成续作或需要当前联机的内容。"
+            },
+            {
+              "id": "RENEGADES04.ALT1",
+              "scene": "新阶段前快存",
+              "text": "事情才做了一半，马上得停。你怎么留档？",
+              "question_type": "situational_action",
+              "source_ids": [
+                "RENEGADE_PLAY"
+              ],
+              "modes": [],
+              "options": [
+                {
+                  "id": "A",
+                  "label": "用快存，回来就能接上刚才这步",
+                  "signal": "pace_flexible"
+                },
+                {
+                  "id": "B",
+                  "label": "开手动存档，给这一步写清楚名字",
+                  "signal": "game_recording"
+                }
+              ],
+              "design_purpose": "在单机关卡里如何记住现场",
+              "interpretation_boundary": "只问历史正式本体可体验的游戏内容，采用单人章节、EVA 界面、星级、过场、场景和视角；不涉及 Renegade X、模组、未完成续作或需要当前联机的内容。"
+            },
+            {
+              "id": "RENEGADES04.ALT2",
+              "scene": "入关中途想重玩",
+              "text": "打完一段才发现自己更想体验关卡开头，你怎么做？",
+              "question_type": "situational_action",
+              "source_ids": [
+                "RENEGADE_PLAY"
+              ],
+              "modes": [],
+              "options": [
+                {
+                  "id": "A",
+                  "label": "保持现在的进度，下回从自己停的地方开始",
+                  "signal": "quest_board"
+                },
+                {
+                  "id": "B",
+                  "label": "下回读那一关的入口档，把开头再看一遍",
+                  "signal": "story_keeper"
+                }
+              ],
+              "design_purpose": "在单机关卡里如何记住现场",
+              "interpretation_boundary": "只问历史正式本体可体验的游戏内容，采用单人章节、EVA 界面、星级、过场、场景和视角；不涉及 Renegade X、模组、未完成续作或需要当前联机的内容。"
+            }
+          ]
+        },
+        {
+          "id": "RENEGADES05",
+          "number": 5,
+          "scene": "留意长任务之外的小东西",
+          "variants": [
+            {
+              "id": "RENEGADES05.V1",
+              "scene": "数据盘拾起",
+              "text": "路上拿到了数据盘，接下来你会怎么做？",
+              "question_type": "situational_action",
+              "source_ids": [
+                "RENEGADE_EVA"
+              ],
+              "modes": [],
+              "options": [
+                {
+                  "id": "A",
+                  "label": "打开 EVA，看看它添了什么档案",
+                  "signal": "collector"
+                },
+                {
+                  "id": "B",
+                  "label": "继续这段任务，等停下来时再读盘",
+                  "signal": "quest_board"
+                }
+              ],
+              "design_purpose": "对额外游戏内容的先后偏好",
+              "interpretation_boundary": "只问历史正式本体可体验的游戏内容，采用单人章节、EVA 界面、星级、过场、场景和视角；不涉及 Renegade X、模组、未完成续作或需要当前联机的内容。"
+            },
+            {
+              "id": "RENEGADES05.ALT1",
+              "scene": "简图和场景",
+              "text": "在建筑旁觉得有点迷路，你会先开哪一页？",
+              "question_type": "situational_action",
+              "source_ids": [
+                "RENEGADE_EVA"
+              ],
+              "modes": [],
+              "options": [
+                {
+                  "id": "A",
+                  "label": "先读建筑档案，看看眼前是什么地方",
+                  "signal": "story_keeper"
+                },
+                {
+                  "id": "B",
+                  "label": "先看地图，确认自己在关卡哪个位置",
+                  "signal": "navigation_information_review"
+                }
+              ],
+              "design_purpose": "对额外游戏内容的先后偏好",
+              "interpretation_boundary": "只问历史正式本体可体验的游戏内容，采用单人章节、EVA 界面、星级、过场、场景和视角；不涉及 Renegade X、模组、未完成续作或需要当前联机的内容。"
+            },
+            {
+              "id": "RENEGADES05.ALT2",
+              "scene": "主次一起更新",
+              "text": "画面接连弹出两条新任务，你会怎么处理？",
+              "question_type": "situational_action",
+              "source_ids": [
+                "RENEGADE_HUD"
+              ],
+              "modes": [],
+              "options": [
+                {
+                  "id": "A",
+                  "label": "翻简表，只看还有哪些待办",
+                  "signal": "quest_board"
+                },
+                {
+                  "id": "B",
+                  "label": "开 EVA 完整列表，连已经做过的也扫一遍",
+                  "signal": "navigation_information_review"
+                }
+              ],
+              "design_purpose": "对额外游戏内容的先后偏好",
+              "interpretation_boundary": "只问历史正式本体可体验的游戏内容，采用单人章节、EVA 界面、星级、过场、场景和视角；不涉及 Renegade X、模组、未完成续作或需要当前联机的内容。"
+            }
+          ]
+        },
+        {
+          "id": "RENEGADES06",
+          "number": 6,
+          "scene": "改一条设置",
+          "variants": [
+            {
+              "id": "RENEGADES06.V1",
+              "scene": "过场听不清",
+              "text": "过场里的几句话没听清，暂停后你先怎么调？",
+              "question_type": "situational_action",
+              "source_ids": [
+                "RENEGADE_SOUND"
+              ],
+              "modes": [],
+              "options": [
+                {
+                  "id": "A",
+                  "label": "先保留声音设置，下次开局多听一遍",
+                  "signal": "practice_seeker"
+                },
+                {
+                  "id": "B",
+                  "label": "调高过场音量，下段听清对白",
+                  "signal": "story_keeper"
+                }
+              ],
+              "design_purpose": "找适合自己听和看的方式",
+              "interpretation_boundary": "只问历史正式本体可体验的游戏内容，采用单人章节、EVA 界面、星级、过场、场景和视角；不涉及 Renegade X、模组、未完成续作或需要当前联机的内容。"
+            },
+            {
+              "id": "RENEGADES06.ALT1",
+              "scene": "游戏配乐太响",
+              "text": "走在关卡里音乐比环境声响，你想怎么改？",
+              "question_type": "situational_action",
+              "source_ids": [
+                "RENEGADE_SOUND"
+              ],
+              "modes": [],
+              "options": [
+                {
+                  "id": "A",
+                  "label": "调低配乐，留着脚步和场景的声音",
+                  "signal": "cozy_resident"
+                },
+                {
+                  "id": "B",
+                  "label": "保留配乐的存在感，游戏音效再小一点",
+                  "signal": "style_director"
+                }
+              ],
+              "design_purpose": "找适合自己听和看的方式",
+              "interpretation_boundary": "只问历史正式本体可体验的游戏内容，采用单人章节、EVA 界面、星级、过场、场景和视角；不涉及 Renegade X、模组、未完成续作或需要当前联机的内容。"
+            },
+            {
+              "id": "RENEGADES06.ALT2",
+              "scene": "镜头键找不到",
+              "text": "切视角的键总按错，你会怎么解决？",
+              "question_type": "situational_action",
+              "source_ids": [
+                "RENEGADE_CAM"
+              ],
+              "modes": [],
+              "options": [
+                {
+                  "id": "A",
+                  "label": "留着原来的键，在教程里多试几次",
+                  "signal": "practice_seeker"
+                },
+                {
+                  "id": "B",
+                  "label": "到键位里换成手边好找的位置",
+                  "signal": "pace_flexible"
+                }
+              ],
+              "design_purpose": "找适合自己听和看的方式",
+              "interpretation_boundary": "只问历史正式本体可体验的游戏内容，采用单人章节、EVA 界面、星级、过场、场景和视角；不涉及 Renegade X、模组、未完成续作或需要当前联机的内容。"
+            }
+          ]
+        },
+        {
+          "id": "RENEGADES07",
+          "number": 7,
+          "scene": "打关前后定个目标",
+          "variants": [
+            {
+              "id": "RENEGADES07.V1",
+              "scene": "新建档选档位",
+              "text": "新开战役时停在 Recruit 和 Soldier 之间，你偏哪档？",
+              "question_type": "situational_action",
+              "source_ids": [
+                "RENEGADE_SCORE"
+              ],
+              "modes": [],
+              "options": [
+                {
+                  "id": "A",
+                  "label": "先用 Recruit，想早一点弄懂人物",
+                  "signal": "story_keeper"
+                },
+                {
+                  "id": "B",
+                  "label": "从 Soldier 开始，先试试自己能不能适应",
+                  "signal": "practice_seeker"
+                }
+              ],
+              "design_purpose": "在练习、推进和记录间取舍",
+              "interpretation_boundary": "只问历史正式本体可体验的游戏内容，采用单人章节、EVA 界面、星级、过场、场景和视角；不涉及 Renegade X、模组、未完成续作或需要当前联机的内容。"
+            },
+            {
+              "id": "RENEGADES07.ALT1",
+              "scene": "星数一般",
+              "text": "关卡过了，星数比想的少。你接下来做什么？",
+              "question_type": "situational_action",
+              "source_ids": [
+                "RENEGADE_SCORE"
+              ],
+              "modes": [],
+              "options": [
+                {
+                  "id": "A",
+                  "label": "先往下看剧情，这关已经够我回味了",
+                  "signal": "story_keeper"
+                },
+                {
+                  "id": "B",
+                  "label": "拿这关练一次，想刷高一颗星",
+                  "signal": "rank_worker"
+                }
+              ],
+              "design_purpose": "在练习、推进和记录间取舍",
+              "interpretation_boundary": "只问历史正式本体可体验的游戏内容，采用单人章节、EVA 界面、星级、过场、场景和视角；不涉及 Renegade X、模组、未完成续作或需要当前联机的内容。"
+            },
+            {
+              "id": "RENEGADES07.ALT2",
+              "scene": "结算两栏",
+              "text": "过关后用时和额外目标都有记录，你先看哪个？",
+              "question_type": "situational_action",
+              "source_ids": [
+                "RENEGADE_SCORE"
+              ],
+              "modes": [],
+              "options": [
+                {
+                  "id": "A",
+                  "label": "看用时，和上次的节奏比一比",
+                  "signal": "feedback_engine"
+                },
+                {
+                  "id": "B",
+                  "label": "看额外目标，找有没有漏掉游戏里的小故事",
+                  "signal": "collector"
+                }
+              ],
+              "design_purpose": "在练习、推进和记录间取舍",
+              "interpretation_boundary": "只问历史正式本体可体验的游戏内容，采用单人章节、EVA 界面、星级、过场、场景和视角；不涉及 Renegade X、模组、未完成续作或需要当前联机的内容。"
+            }
+          ]
+        },
+        {
+          "id": "RENEGADES08",
+          "number": 8,
+          "scene": "一幕结束接哪里",
+          "variants": [
+            {
+              "id": "RENEGADES08.V1",
+              "scene": "蝎猎者第一幕",
+              "text": "《The Scorpion Hunters》结束，你想先干什么？",
+              "question_type": "situational_action",
+              "source_ids": [
+                "RENEGADE_RECORD"
+              ],
+              "modes": [],
+              "options": [
+                {
+                  "id": "A",
+                  "label": "先看本关结算，记住第一次玩的结果",
+                  "signal": "feedback_engine"
+                },
+                {
+                  "id": "B",
+                  "label": "直接接下一章，看看 Havoc 会去哪里",
+                  "signal": "story_keeper"
+                }
+              ],
+              "design_purpose": "把故事和画面接下去",
+              "interpretation_boundary": "只问历史正式本体可体验的游戏内容，采用单人章节、EVA 界面、星级、过场、场景和视角；不涉及 Renegade X、模组、未完成续作或需要当前联机的内容。"
+            },
+            {
+              "id": "RENEGADES08.ALT1",
+              "scene": "谷地里看见建筑",
+              "text": "《Rescue and Retribution》里看到 Nod 之手，你先看什么？",
+              "question_type": "situational_action",
+              "source_ids": [
+                "RENEGADE_LOC"
+              ],
+              "modes": [],
+              "options": [
+                {
+                  "id": "A",
+                  "label": "多看一眼整栋楼在谷地里的样子",
+                  "signal": "style_director"
+                },
+                {
+                  "id": "B",
+                  "label": "翻 EVA 认一下这个建筑名字",
+                  "signal": "navigation_information_review"
+                }
+              ],
+              "design_purpose": "把故事和画面接下去",
+              "interpretation_boundary": "只问历史正式本体可体验的游戏内容，采用单人章节、EVA 界面、星级、过场、场景和视角；不涉及 Renegade X、模组、未完成续作或需要当前联机的内容。"
+            },
+            {
+              "id": "RENEGADES08.ALT2",
+              "scene": "船里和船外",
+              "text": "玩到《Stowaway》那段船上场景，你想先看些什么？",
+              "question_type": "situational_action",
+              "source_ids": [
+                "RENEGADE_RECORD"
+              ],
+              "modes": [],
+              "options": [
+                {
+                  "id": "A",
+                  "label": "继续下一段，我想先知道 Havoc 会遇到谁",
+                  "signal": "story_keeper"
+                },
+                {
+                  "id": "B",
+                  "label": "多看看船上房间是怎样画出来的",
+                  "signal": "wanderer"
+                }
+              ],
+              "design_purpose": "把故事和画面接下去",
+              "interpretation_boundary": "只问历史正式本体可体验的游戏内容，采用单人章节、EVA 界面、星级、过场、场景和视角；不涉及 Renegade X、模组、未完成续作或需要当前联机的内容。"
+            }
+          ]
+        },
+        {
+          "id": "RENEGADES09",
+          "number": 9,
+          "scene": "人物留下的印象",
+          "variants": [
+            {
+              "id": "RENEGADES09.V1",
+              "scene": "Havoc 怎么说话",
+              "text": "最初几段过场里，你更记得 Havoc 哪一面？",
+              "question_type": "experience_reflection",
+              "source_ids": [
+                "RENEGADE_RECORD"
+              ],
+              "modes": [],
+              "options": [
+                {
+                  "id": "A",
+                  "label": "他说话又快又冲的样子",
+                  "signal": "role_player"
+                },
+                {
+                  "id": "B",
+                  "label": "他怎么把故事从一个地点带到下一个",
+                  "signal": "story_keeper"
+                }
+              ],
+              "design_purpose": "回顾记住角色的原因",
+              "interpretation_boundary": "只问历史正式本体可体验的游戏内容，采用单人章节、EVA 界面、星级、过场、场景和视角；不涉及 Renegade X、模组、未完成续作或需要当前联机的内容。"
+            },
+            {
+              "id": "RENEGADES09.ALT1",
+              "scene": "Mobius 父女",
+              "text": "回想 Mobius 父女，你更惦记哪条线？",
+              "question_type": "experience_reflection",
+              "source_ids": [
+                "RENEGADE_CAST"
+              ],
+              "modes": [],
+              "options": [
+                {
+                  "id": "A",
+                  "label": "博士和他的家人为什么会被卷进来",
+                  "signal": "story_keeper"
+                },
+                {
+                  "id": "B",
+                  "label": "Sydney 自己在这一段里怎么面对局面",
+                  "signal": "role_player"
+                }
+              ],
+              "design_purpose": "回顾记住角色的原因",
+              "interpretation_boundary": "只问历史正式本体可体验的游戏内容，采用单人章节、EVA 界面、星级、过场、场景和视角；不涉及 Renegade X、模组、未完成续作或需要当前联机的内容。"
+            },
+            {
+              "id": "RENEGADES09.ALT2",
+              "scene": "Sakura 的独立戏",
+              "text": "想起 Sakura 出场时，你先想起什么？",
+              "question_type": "experience_reflection",
+              "source_ids": [
+                "RENEGADE_CAST"
+              ],
+              "modes": [],
+              "options": [
+                {
+                  "id": "A",
+                  "label": "她和 Havoc 之间好像没讲完的旧事",
+                  "signal": "story_keeper"
+                },
+                {
+                  "id": "B",
+                  "label": "她出场的神态和那股气场",
+                  "signal": "style_director"
+                }
+              ],
+              "design_purpose": "回顾记住角色的原因",
+              "interpretation_boundary": "只问历史正式本体可体验的游戏内容，采用单人章节、EVA 界面、星级、过场、场景和视角；不涉及 Renegade X、模组、未完成续作或需要当前联机的内容。"
+            }
+          ]
+        },
+        {
+          "id": "RENEGADES10",
+          "number": 10,
+          "scene": "什么值得留一张图",
+          "variants": [
+            {
+              "id": "RENEGADES10.V1",
+              "scene": "高塔的两种尺度",
+              "text": "那座高塔你会留哪种画面？",
+              "question_type": "experience_reflection",
+              "source_ids": [
+                "RENEGADE_TOWER"
+              ],
+              "modes": [],
+              "options": [
+                {
+                  "id": "A",
+                  "label": "从地面看小小的 Havoc 站在塔旁",
+                  "signal": "role_player"
+                },
+                {
+                  "id": "B",
+                  "label": "只看红线勾出一整座塔的黑色轮廓",
+                  "signal": "style_director"
+                }
+              ],
+              "design_purpose": "回顾能认出这作的画面",
+              "interpretation_boundary": "只问历史正式本体可体验的游戏内容，采用单人章节、EVA 界面、星级、过场、场景和视角；不涉及 Renegade X、模组、未完成续作或需要当前联机的内容。"
+            },
+            {
+              "id": "RENEGADES10.ALT1",
+              "scene": "镇上夜色",
+              "text": "小镇那一幕，你更记得什么？",
+              "question_type": "experience_reflection",
+              "source_ids": [
+                "RENEGADE_TOWN"
+              ],
+              "modes": [],
+              "options": [
+                {
+                  "id": "A",
+                  "label": "蓝黑的天和广场上的建筑",
+                  "signal": "style_director"
+                },
+                {
+                  "id": "B",
+                  "label": "自己跑过街上、看见屋檐逐个出现的感觉",
+                  "signal": "wanderer"
+                }
+              ],
+              "design_purpose": "回顾能认出这作的画面",
+              "interpretation_boundary": "只问历史正式本体可体验的游戏内容，采用单人章节、EVA 界面、星级、过场、场景和视角；不涉及 Renegade X、模组、未完成续作或需要当前联机的内容。"
+            },
+            {
+              "id": "RENEGADES10.ALT2",
+              "scene": "舱边的光",
+              "text": "回想从机舱朝外看的画面，你更喜欢哪部分？",
+              "question_type": "experience_reflection",
+              "source_ids": [
+                "RENEGADE_CANYON"
+              ],
+              "modes": [],
+              "options": [
+                {
+                  "id": "A",
+                  "label": "第三人称看过去，Havoc 显得特别小",
+                  "signal": "role_player"
+                },
+                {
+                  "id": "B",
+                  "label": "舱里暗，外头的岩地一下亮起来",
+                  "signal": "style_director"
+                }
+              ],
+              "design_purpose": "回顾能认出这作的画面",
+              "interpretation_boundary": "只问历史正式本体可体验的游戏内容，采用单人章节、EVA 界面、星级、过场、场景和视角；不涉及 Renegade X、模组、未完成续作或需要当前联机的内容。"
+            }
+          ]
+        },
+        {
+          "id": "RENEGADES11",
+          "number": 11,
+          "scene": "游戏外也会记得什么",
+          "variants": [
+            {
+              "id": "RENEGADES11.V1",
+              "scene": "EVA 的帮助",
+              "text": "回想 EVA 的作用，你最舍不得少哪一块？",
+              "question_type": "experience_reflection",
+              "source_ids": [
+                "RENEGADE_EVA"
+              ],
+              "modes": [],
+              "options": [
+                {
+                  "id": "A",
+                  "label": "能在暂停时慢慢看的世界资料",
+                  "signal": "collector"
+                },
+                {
+                  "id": "B",
+                  "label": "平时冒出来的简短提醒，知道下一段做什么",
+                  "signal": "quest_board"
+                }
+              ],
+              "design_purpose": "回想界面、声音和评分的记忆",
+              "interpretation_boundary": "只问历史正式本体可体验的游戏内容，采用单人章节、EVA 界面、星级、过场、场景和视角；不涉及 Renegade X、模组、未完成续作或需要当前联机的内容。"
+            },
+            {
+              "id": "RENEGADES11.ALT1",
+              "scene": "游戏声音",
+              "text": "重想刚开战役那阵声音，你最有印象的是？",
+              "question_type": "experience_reflection",
+              "source_ids": [
+                "RENEGADE_SOUND"
+              ],
+              "modes": [],
+              "options": [
+                {
+                  "id": "A",
+                  "label": "角色对白和屋里屋外不同的声音",
+                  "signal": "role_player"
+                },
+                {
+                  "id": "B",
+                  "label": "关卡里一直跟着画面的配乐",
+                  "signal": "style_director"
+                }
+              ],
+              "design_purpose": "回想界面、声音和评分的记忆",
+              "interpretation_boundary": "只问历史正式本体可体验的游戏内容，采用单人章节、EVA 界面、星级、过场、场景和视角；不涉及 Renegade X、模组、未完成续作或需要当前联机的内容。"
+            },
+            {
+              "id": "RENEGADES11.ALT2",
+              "scene": "给自己一次重玩",
+              "text": "想起一次重开旧任务，你爱的是哪部分？",
+              "question_type": "experience_reflection",
+              "source_ids": [
+                "RENEGADE_SCORE"
+              ],
+              "modes": [],
+              "options": [
+                {
+                  "id": "A",
+                  "label": "发现当初漏看的次要目标",
+                  "signal": "collector"
+                },
+                {
+                  "id": "B",
+                  "label": "自己越来越顺，看结算用时缩短",
+                  "signal": "practice_seeker"
+                }
+              ],
+              "design_purpose": "回想界面、声音和评分的记忆",
+              "interpretation_boundary": "只问历史正式本体可体验的游戏内容，采用单人章节、EVA 界面、星级、过场、场景和视角；不涉及 Renegade X、模组、未完成续作或需要当前联机的内容。"
+            }
+          ]
+        },
+        {
+          "id": "RENEGADES12",
+          "number": 12,
+          "scene": "把它推荐给谁",
+          "variants": [
+            {
+              "id": "RENEGADES12.V1",
+              "scene": "熟悉系列的人",
+              "text": "朋友只玩过早期 C&C，你想给他看这作哪一面？",
+              "question_type": "experience_reflection",
+              "source_ids": [
+                "RENEGADE_STORE"
+              ],
+              "modes": [],
+              "options": [
+                {
+                  "id": "A",
+                  "label": "Havoc 有自己的一条线，想给他看看那些过场",
+                  "signal": "story_keeper"
+                },
+                {
+                  "id": "B",
+                  "label": "熟悉的 Nod 地标变成能站在前面看的一栋楼",
+                  "signal": "style_director"
+                }
+              ],
+              "design_purpose": "回顾最想让别人体验的一部分",
+              "interpretation_boundary": "只问历史正式本体可体验的游戏内容，采用单人章节、EVA 界面、星级、过场、场景和视角；不涉及 Renegade X、模组、未完成续作或需要当前联机的内容。"
+            },
+            {
+              "id": "RENEGADES12.ALT1",
+              "scene": "初次玩的人",
+              "text": "朋友没玩过 C&C，你最想让他先试什么？",
+              "question_type": "experience_reflection",
+              "source_ids": [
+                "RENEGADE_CAM"
+              ],
+              "modes": [],
+              "options": [
+                {
+                  "id": "A",
+                  "label": "试试视角切换，看看两种构图喜欢哪种",
+                  "signal": "play_inventor"
+                },
+                {
+                  "id": "B",
+                  "label": "开战役，认识这个叫 Havoc 的人",
+                  "signal": "role_player"
+                }
+              ],
+              "design_purpose": "回顾最想让别人体验的一部分",
+              "interpretation_boundary": "只问历史正式本体可体验的游戏内容，采用单人章节、EVA 界面、星级、过场、场景和视角；不涉及 Renegade X、模组、未完成续作或需要当前联机的内容。"
+            },
+            {
+              "id": "RENEGADES12.ALT2",
+              "scene": "五年之后",
+              "text": "隔几年再开《变节者》，你先做哪件想做的事？",
+              "question_type": "experience_reflection",
+              "source_ids": [
+                "RENEGADE_PLAY"
+              ],
+              "modes": [],
+              "options": [
+                {
+                  "id": "A",
+                  "label": "读一个星标任务，看看老关卡还能不能顺手",
+                  "signal": "practice_seeker"
+                },
+                {
+                  "id": "B",
+                  "label": "翻 EVA，找回以前收集过的世界资料",
+                  "signal": "collector"
+                }
+              ],
+              "design_purpose": "回顾最想让别人体验的一部分",
+              "interpretation_boundary": "只问历史正式本体可体验的游戏内容，采用单人章节、EVA 界面、星级、过场、场景和视角；不涉及 Renegade X、模组、未完成续作或需要当前联机的内容。"
+            }
+          ]
+        }
+      ],
+      "version": "0.5.0+1d5dd1d2c63e"
+    }
+  ],
+  "sources": [
+    {
+      "id": "CMOO_BASE",
+      "title": "Matrix 原生 Windows 游戏 Steam App 1076160",
+      "url": "https://store.steampowered.com/app/1076160/Command_Modern_Operations/?l=schinese",
+      "kind": "official_store",
+      "checked_at": "2026-12-01",
+      "supports": [
+        "本体地图、日志 2.0、时步、悬浮信息、最近剧本、快速剧本与 Windows 版本"
+      ],
+      "limits": "不用于证明人格信号；不采用易变价格、伤害或数量。"
+    },
+    {
+      "id": "CMOO_SEL",
+      "title": "Matrix 官方 CMO 电子版手册，选剧本",
+      "url": "https://ftp.matrixgames.com/pub/CommandModernOperations/CMO%20manual%20EBOOK.pdf#page=26",
+      "kind": "official_guide",
+      "checked_at": "2026-12-01",
+      "supports": [
+        "本体加载页三栏、难度/复杂度、时间和描述、侧别简报"
+      ],
+      "limits": "不用于证明人格信号；不采用易变价格、伤害或数量。"
+    },
+    {
+      "id": "CMOO_START",
+      "title": "Matrix 官方 CMO 电子版手册，开始界面",
+      "url": "https://ftp.matrixgames.com/pub/CommandModernOperations/CMO%20manual%20EBOOK.pdf#page=24",
+      "kind": "official_guide",
+      "checked_at": "2026-12-01",
+      "supports": [
+        "快速剧本、教程、开始菜单、剧本定义"
+      ],
+      "limits": "不用于证明人格信号；不采用易变价格、伤害或数量。"
+    },
+    {
+      "id": "CMOO_MAP",
+      "title": "Matrix CMO 官方手册，视图菜单",
+      "url": "https://command.matrixgames.com/manual/05-9-drop-down-menus/",
+      "kind": "official_guide",
+      "checked_at": "2026-12-01",
+      "supports": [
+        "卫星底图、OpenTopoMap、地名、昼夜明暗、全屏和简报"
+      ],
+      "limits": "不用于证明人格信号；不采用易变价格、伤害或数量。"
+    },
+    {
+      "id": "CMOO_UI1",
+      "title": "开发组 CMO 新界面 Part I",
+      "url": "https://command.matrixgames.com/?p=4954",
+      "kind": "official_guide",
+      "checked_at": "2026-12-01",
+      "supports": [
+        "隐藏右栏、可配置消息、日期和日志、彩色消息与小地图"
+      ],
+      "limits": "不用于证明人格信号；不采用易变价格、伤害或数量。"
+    },
+    {
+      "id": "CMOO_UI2",
+      "title": "开发组 CMO 新界面 Part II",
+      "url": "https://command.matrixgames.com/?p=4975",
+      "kind": "official_guide",
+      "checked_at": "2026-12-01",
+      "supports": [
+        "悬浮框、时步、剧本历史等新版功能"
+      ],
+      "limits": "不用于证明人格信号；不采用易变价格、伤害或数量。"
+    },
+    {
+      "id": "CMOO_FAQ",
+      "title": "CMO 开发组咨询页",
+      "url": "https://command.matrixgames.com/?page_id=2920",
+      "kind": "official_guide",
+      "checked_at": "2026-12-01",
+      "supports": [
+        "本体教程弹窗、简报、第二窗口布局重置、档案图和存档"
+      ],
+      "limits": "不用于证明人格信号；不采用易变价格、伤害或数量。"
+    },
+    {
+      "id": "CMOO_HIST",
+      "title": "CMO 官方更新记录",
+      "url": "https://command.matrixgames.com/?page_id=6041",
+      "kind": "official_release",
+      "checked_at": "2026-12-01",
+      "supports": [
+        "额外教程、图层更新、快速剧本模板和照片来源"
+      ],
+      "limits": "不用于证明人格信号；不采用易变价格、伤害或数量。"
+    },
+    {
+      "id": "CMOO_CN",
+      "title": "中文玩家的 CMO 原版主界面实录",
+      "url": "https://www.bilibili.com/video/BV1DJ411j7SJ/",
+      "kind": "firsthand_gameplay",
+      "checked_at": "2026-12-01",
+      "supports": [
+        "常用中文名「指挥现代行动」及同一 Windows 版界面"
+      ],
+      "limits": "不用于证明人格信号；不采用易变价格、伤害或数量。"
+    },
+    {
+      "id": "ANONCODE_STORE",
+      "title": "Steam 官方简中 Windows 本体",
+      "url": "https://store.steampowered.com/app/2291020/?l=schinese",
+      "kind": "official_store",
+      "checked_at": "2026-12-01",
+      "supports": "2037 年中野、哀伤之晨、步论和十字、桃、存档与读档故事。",
+      "limits": "原生 PC 正式本体"
+    },
+    {
+      "id": "ANONCODE_SPIKE",
+      "title": "出品方完整角色和游戏系统",
+      "url": "https://spike-chunsoft.com/anonymouscode/",
+      "kind": "official_documentation",
+      "checked_at": "2026-12-01",
+      "supports": "Hacking Trigger、Manga Trigger、Save & Load、不同语言、2037 中野的角色和起点。",
+      "limits": "Steam 原生 Windows，英文与日文语音、简繁中界面"
+    },
+    {
+      "id": "ANONCODE_SYS",
+      "title": "Spike Chunsoft 剧情系统示范",
+      "url": "https://www.spike-chunsoft.com/news/spike-chunsoft-inc-releases-new-system-trailer-for-its-latest-installment-in-the-science-adventure-series-anonymouscode/",
+      "kind": "official_documentation",
+      "checked_at": "2026-12-01",
+      "supports": "玩家提出读档、步论自己的存档、事件分支与漫画表现。",
+      "limits": "PC 同作游戏内可用功能"
+    },
+    {
+      "id": "ANONCODE_ZH",
+      "title": "Steam 中文 Windows 实玩与分章路线",
+      "url": "https://steamcommunity.com/sharedfiles/filedetails?id=3034223010&l=schinese",
+      "kind": "firsthand_gameplay",
+      "checked_at": "2026-12-01",
+      "supports": "工地火堆、商店街买衣服、中华餐馆、机车行电话与自动存档、倒计时、小津办公室、乃乃赠品、圣诞、结局和生命游戏。",
+      "limits": "简中正版同一 App"
+    },
+    {
+      "id": "ANONCODE_EN",
+      "title": "Steam Windows 英文实玩与回看菜单",
+      "url": "https://steamcommunity.com/sharedfiles/filedetails/?id=3031935702",
+      "kind": "firsthand_gameplay",
+      "checked_at": "2026-12-01",
+      "supports": "普通读档、各分支的触发时间、图库、结局成就、结局后的读档。",
+      "limits": "同一 Windows 正式本体"
+    },
+    {
+      "id": "ANONCODE_VN",
+      "title": "Kiri Kiri Basara 分章实玩与分支说明",
+      "url": "https://www.kirikiribasara.com/2023/09/03/anonymouscode-100-guide/",
+      "kind": "firsthand_gameplay",
+      "checked_at": "2026-12-01",
+      "supports": "章节节点、角色的读档、额外对白/插画及主线/分支延续。",
+      "limits": "发行前实玩与正式 PC 同情节"
+    },
+    {
+      "id": "ANONCODE_ACH",
+      "title": "Steam 官方 Windows 结局和图库成就",
+      "url": "https://steamcommunity.com/achievements/2291020?l=schinese",
+      "kind": "official_documentation",
+      "checked_at": "2026-12-01",
+      "supports": "剧情节点、插画统计与分支体验。",
+      "limits": "Steam 正式本体"
+    },
+    {
+      "id": "ANONCODE_BUILD",
+      "title": "Steam 独立 Windows 应用实际分发",
+      "url": "https://steamdb.info/app/2291020/depots/",
+      "kind": "community_reference",
+      "checked_at": "2026-12-01",
+      "supports": "公版 12151712。",
+      "limits": "原生 PC"
+    },
+    {
+      "id": "CEO431_STORE",
+      "title": "光谱资讯 Steam《创业王 CEO》本体",
+      "url": "https://store.steampowered.com/app/2269460/_CEO/?l=schinese",
+      "kind": "official_product",
+      "checked_at": "2026-12-01",
+      "supports": [
+        "2023 Windows 正式本体、研发、店与厂布局、顾客和电脑对手。"
+      ],
+      "limits": "光谱资讯 Steam 2269460，2023 年 1 月 20 日 Windows 原作再发行，游戏内繁体中文。按游戏内实际玩过的厂房、地图和菜单作答。"
+    },
+    {
+      "id": "CEO431_ACH",
+      "title": "Steam 本体成就列表",
+      "url": "https://steamcommunity.com/achievements/2269460",
+      "kind": "official_product",
+      "checked_at": "2026-12-01",
+      "supports": [
+        "二十项对应教学关卡和具体地区任务。"
+      ],
+      "limits": "光谱资讯 Steam 2269460，2023 年 1 月 20 日 Windows 原作再发行，游戏内繁体中文。按游戏内实际玩过的厂房、地图和菜单作答。"
+    },
+    {
+      "id": "CEO431_NEWS",
+      "title": "光谱资讯 Steam 成就追加公告",
+      "url": "https://steamcommunity.com/games/2269460/announcements/detail/6967672141761888991",
+      "kind": "official_product",
+      "checked_at": "2026-12-01",
+      "supports": [
+        "通任务关解锁相应成就，Steam 界面能看完成比例。"
+      ],
+      "limits": "光谱资讯 Steam 2269460，2023 年 1 月 20 日 Windows 原作再发行，游戏内繁体中文。按游戏内实际玩过的厂房、地图和菜单作答。"
+    },
+    {
+      "id": "CEO431_BASICS",
+      "title": "光谱资讯 Steam 上手教学第一至三关",
+      "url": "https://steamcommunity.com/sharedfiles/filedetails/?id=2920747636",
+      "kind": "official_product",
+      "checked_at": "2026-12-01",
+      "supports": [
+        "教学一查资源和建造，二木材与蓝帽工人，三产纸与黑帽管理员，产品加工手册。"
+      ],
+      "limits": "光谱资讯 Steam 2269460，2023 年 1 月 20 日 Windows 原作再发行，游戏内繁体中文。按游戏内实际玩过的厂房、地图和菜单作答。"
+    },
+    {
+      "id": "CEO431_LOGI",
+      "title": "光谱资讯 Steam 上手教学第四关与销售",
+      "url": "https://steamcommunity.com/sharedfiles/filedetails/?id=2920754603",
+      "kind": "official_product",
+      "checked_at": "2026-12-01",
+      "supports": [
+        "铝的品类与采购面板、进出货、产品供需地图、批售及家用品零售机。"
+      ],
+      "limits": "光谱资讯 Steam 2269460，2023 年 1 月 20 日 Windows 原作再发行，游戏内繁体中文。按游戏内实际玩过的厂房、地图和菜单作答。"
+    },
+    {
+      "id": "CEO431_OPEN",
+      "title": "光谱资讯《快速上手》·自由模式与地图",
+      "url": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/2269460/manuals/%E5%89%B5%E6%A5%AD%E7%8E%8B%E5%BF%AB%E9%80%9F%E4%B8%8A%E6%89%8B.pdf?t=1678762141#page=1",
+      "kind": "official_product",
+      "checked_at": "2026-12-01",
+      "supports": [
+        "选择日本、东亚洲、太平洋、世界，自设年代、目标、竞争对手。"
+      ],
+      "limits": "光谱资讯 Steam 2269460，2023 年 1 月 20 日 Windows 原作再发行，游戏内繁体中文。按游戏内实际玩过的厂房、地图和菜单作答。"
+    },
+    {
+      "id": "CEO431_LAND",
+      "title": "光谱资讯《快速上手》·选地与兴建页面",
+      "url": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/2269460/manuals/%E5%89%B5%E6%A5%AD%E7%8E%8B%E5%BF%AB%E9%80%9F%E4%B8%8A%E6%89%8B.pdf?t=1678762141#page=2",
+      "kind": "official_product",
+      "checked_at": "2026-12-01",
+      "supports": [
+        "地块售价、面积、水土和购买；按资源及目标选择设施；速度键和建材采购取向。"
+      ],
+      "limits": "光谱资讯 Steam 2269460，2023 年 1 月 20 日 Windows 原作再发行，游戏内繁体中文。按游戏内实际玩过的厂房、地图和菜单作答。"
+    },
+    {
+      "id": "CEO431_FLOOR",
+      "title": "光谱资讯《快速上手》·生产线起步",
+      "url": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/2269460/manuals/%E5%89%B5%E6%A5%AD%E7%8E%8B%E5%BF%AB%E9%80%9F%E4%B8%8A%E6%89%8B.pdf?t=1678762141#page=3",
+      "kind": "official_product",
+      "checked_at": "2026-12-01",
+      "supports": [
+        "纸箱加工手册和由木材反查；进出货、棧板、蓝黑帽与外务员。"
+      ],
+      "limits": "光谱资讯 Steam 2269460，2023 年 1 月 20 日 Windows 原作再发行，游戏内繁体中文。按游戏内实际玩过的厂房、地图和菜单作答。"
+    },
+    {
+      "id": "CEO431_CERAMIC",
+      "title": "光谱资讯《快速上手》·任务中的组合场和陶瓷",
+      "url": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/2269460/manuals/%E5%89%B5%E6%A5%AD%E7%8E%8B%E5%BF%AB%E9%80%9F%E4%B8%8A%E6%89%8B.pdf?t=1678762141#page=28",
+      "kind": "official_product",
+      "checked_at": "2026-12-01",
+      "supports": [
+        "组合场与人气商场、机器位置、增加零售机和仓位颜色。"
+      ],
+      "limits": "光谱资讯 Steam 2269460，2023 年 1 月 20 日 Windows 原作再发行，游戏内繁体中文。按游戏内实际玩过的厂房、地图和菜单作答。"
+    },
+    {
+      "id": "CEO431_FARM",
+      "title": "光谱资讯《创业王百科》·农产",
+      "url": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2269460/manuals/%E5%89%B5%E6%A5%AD%E7%8E%8B%E7%99%BE%E7%A7%91.pdf?t=1678762141#page=5",
+      "kind": "official_product",
+      "checked_at": "2026-12-01",
+      "supports": [
+        "蔬果与稻米可直接零售，也可入食品生产；不同农地偏好。"
+      ],
+      "limits": "光谱资讯 Steam 2269460，2023 年 1 月 20 日 Windows 原作再发行，游戏内繁体中文。按游戏内实际玩过的厂房、地图和菜单作答。"
+    },
+    {
+      "id": "CEO431_PUBLISH",
+      "title": "光谱资讯《创业王百科》·出版产品",
+      "url": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2269460/manuals/%E5%89%B5%E6%A5%AD%E7%8E%8B%E7%99%BE%E7%A7%91.pdf?t=1678762141#page=11",
+      "kind": "official_product",
+      "checked_at": "2026-12-01",
+      "supports": [
+        "纸是上游，报纸、财经/休闲杂志与教科书面向不同受众。"
+      ],
+      "limits": "光谱资讯 Steam 2269460，2023 年 1 月 20 日 Windows 原作再发行，游戏内繁体中文。按游戏内实际玩过的厂房、地图和菜单作答。"
+    },
+    {
+      "id": "CEO431_FURN",
+      "title": "光谱资讯《创业王百科》·家具产品",
+      "url": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2269460/manuals/%E5%89%B5%E6%A5%AD%E7%8E%8B%E7%99%BE%E7%A7%91.pdf?t=1678762141#page=31",
+      "kind": "official_product",
+      "checked_at": "2026-12-01",
+      "supports": [
+        "游戏内家具列含书桌、床组、橱柜和沙发组，都有木材需求。"
+      ],
+      "limits": "光谱资讯 Steam 2269460，2023 年 1 月 20 日 Windows 原作再发行，游戏内繁体中文。按游戏内实际玩过的厂房、地图和菜单作答。"
+    },
+    {
+      "id": "CEO431_TABLE",
+      "title": "光谱资讯《创业王百科》·电子与电脑产品列表",
+      "url": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2269460/manuals/%E5%89%B5%E6%A5%AD%E7%8E%8B%E7%99%BE%E7%A7%91.pdf?t=1678762141#page=32",
+      "kind": "official_product",
+      "checked_at": "2026-12-01",
+      "supports": [
+        "笔记本电脑和电视游乐器等PC游戏内商品及其游戏需求。"
+      ],
+      "limits": "光谱资讯 Steam 2269460，2023 年 1 月 20 日 Windows 原作再发行，游戏内繁体中文。按游戏内实际玩过的厂房、地图和菜单作答。"
+    },
+    {
+      "id": "CEO431_MACH",
+      "title": "光谱资讯《创业王百科》·机具类型",
+      "url": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2269460/manuals/%E5%89%B5%E6%A5%AD%E7%8E%8B%E7%99%BE%E7%A7%91.pdf?t=1678762141#page=86",
+      "kind": "official_product",
+      "checked_at": "2026-12-01",
+      "supports": [
+        "按年代可选机器，省料型、高速型、不同工时和空间。"
+      ],
+      "limits": "光谱资讯 Steam 2269460，2023 年 1 月 20 日 Windows 原作再发行，游戏内繁体中文。按游戏内实际玩过的厂房、地图和菜单作答。"
+    },
+    {
+      "id": "RENEGADE_STORE",
+      "title": "EA 在 Steam 的正式商品页",
+      "url": "https://store.steampowered.com/app/2229890/Command__Conquer_Renegade/",
+      "supports": [
+        "Steam App 2229890 是西木原作的 Windows 发行并包含单人剧情，以 Havoc 体验 C&C 原作中的建筑与世界。"
+      ],
+      "limits": "原版游戏和再发行身份",
+      "kind": "official_product",
+      "checked_at": "2026-12-01"
+    },
+    {
+      "id": "RENEGADE_API",
+      "title": "Steam App 2229890 的简中发行元数据",
+      "url": "https://store.steampowered.com/api/appdetails?appids=2229890&l=schinese",
+      "supports": [
+        "正式简中商品名，原生 Windows 的 game 条目。"
+      ],
+      "limits": "仅取身份，不据此判断用户地区供应情况",
+      "kind": "official_product",
+      "checked_at": "2026-12-01"
+    },
+    {
+      "id": "RENEGADE_PLAY",
+      "title": "Westwood 原版 PC 手册 单人和存档",
+      "url": "https://gamepedia.cursecdn.com/cnc_gamepedia_en/c/cd/Renegade_-_English.pdf#page=5",
+      "supports": [
+        "单人菜单包括教程、战役、读档；星标为独立任务、战役自动档是最新一章开头、快速档两个、手动档可命名。"
+      ],
+      "limits": "历史单人菜单",
+      "kind": "official_product",
+      "checked_at": "2026-12-01"
+    },
+    {
+      "id": "RENEGADE_EVA",
+      "title": "Westwood 原版 PC 手册 EVA 数据链",
+      "url": "https://gamepedia.cursecdn.com/cnc_gamepedia_en/c/cd/Renegade_-_English.pdf#page=5",
+      "supports": [
+        "EVA 暂停游戏，分目标、人物、地图和建筑栏目，数据盘补充档案，简表可以看眼下的任务。"
+      ],
+      "limits": "只使用可见小说式档案与界面",
+      "kind": "official_product",
+      "checked_at": "2026-12-01"
+    },
+    {
+      "id": "RENEGADE_HUD",
+      "title": "Westwood 原版 PC 手册 HUD",
+      "url": "https://gamepedia.cursecdn.com/cnc_gamepedia_en/c/cd/Renegade_-_English.pdf#page=9",
+      "supports": [
+        "HUD 任务页绿星为主要、蓝星为次要；小图标可切换，独立的 EVA 有进度和已完成项目。"
+      ],
+      "limits": "读游戏界面，无任务的现实做法",
+      "kind": "official_product",
+      "checked_at": "2026-12-01"
+    },
+    {
+      "id": "RENEGADE_CAM",
+      "title": "Westwood 出版的 First Decade 原版说明",
+      "url": "https://manuals.plus/m/7d97edf04b04ee4ac363ca07d70afac52821b1641f94cc6b846f2268fcb843b4.pdf#page=17",
+      "supports": [
+        "可切第一和第三人称，默认支持截图和 EVA 任务帮助。"
+      ],
+      "limits": "同原作重发行的本体按键",
+      "kind": "official_product",
+      "checked_at": "2026-12-01"
+    },
+    {
+      "id": "RENEGADE_SOUND",
+      "title": "Westwood 原版 PC 手册 游戏选项",
+      "url": "https://gamepedia.cursecdn.com/cnc_gamepedia_en/c/cd/Renegade_-_English.pdf#page=7",
+      "supports": [
+        "可独立调整音效、过场和配乐音量，支持键位设定。"
+      ],
+      "limits": "只问游戏偏好",
+      "kind": "official_product",
+      "checked_at": "2026-12-01"
+    },
+    {
+      "id": "RENEGADE_SCORE",
+      "title": "EA 授权 Prima 原版手册 难度与评分",
+      "url": "https://manuals.plus/m/4d5ee08d051c8c2365b27e76336f7177538b153d1c3a761614eb2f1cbb361735.pdf#page=6",
+      "supports": [
+        "Recruit、Soldier、Commando 三档；单关评分看难度、用时、额外目标和读档。"
+      ],
+      "limits": "仅复盘用时和两个目标类型",
+      "kind": "official_product",
+      "checked_at": "2026-12-01"
+    },
+    {
+      "id": "RENEGADE_CAST",
+      "title": "EA 授权 Prima 原版手册 角色",
+      "url": "https://manuals.plus/m/4d5ee08d051c8c2365b27e76336f7177538b153d1c3a761614eb2f1cbb361735.pdf#page=41",
+      "supports": [
+        "Nick Parker 外号 Havoc，Sydney 和 Ignatio Mobius 的父女关系、Sakura 与 Havoc 的旧缘。"
+      ],
+      "limits": "角色剧情回顾",
+      "kind": "official_product",
+      "checked_at": "2026-12-01"
+    },
+    {
+      "id": "RENEGADE_LOC",
+      "title": "EA 授权 Prima 原版手册 艺术场景与早期关卡",
+      "url": "https://manuals.plus/m/4d5ee08d051c8c2365b27e76336f7177538b153d1c3a761614eb2f1cbb361735.pdf#page=88",
+      "supports": [
+        "Rescue and Retribution 有峡谷和 Hand of Nod 建筑，章节 Stowaway 有船与舱室，附原版截图。"
+      ],
+      "limits": "不使用解法或路线步骤",
+      "kind": "official_product",
+      "checked_at": "2026-12-01"
+    },
+    {
+      "id": "RENEGADE_RECORD",
+      "title": "原版 Windows PC 全章节录屏",
+      "url": "https://www.youtube.com/watch?v=adSNh8PCWxM",
+      "supports": [
+        "原版任务开头与过场，00:00 The Scorpion Hunters，08:04 Rescue and Retribution，2:56:33 Stowaway。"
+      ],
+      "limits": "证实早期和中期章节画面、演出及结算",
+      "kind": "firsthand",
+      "checked_at": "2026-12-01"
+    },
+    {
+      "id": "RENEGADE_TOWER",
+      "title": "Steam 第一张原版截图",
+      "url": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2229890/ss_e2b2dec6b7aa04dbc40d86c8aacb836e21fd3de1.1920x1080.jpg?t=1779987211",
+      "supports": [
+        "低角度可见黑塔、红色轮廓与 Nod 标记。"
+      ],
+      "limits": "对应 App 正式截图，采用可见场景的颜色、构图或角色模型",
+      "kind": "official_product",
+      "checked_at": "2026-12-01"
+    },
+    {
+      "id": "RENEGADE_CANYON",
+      "title": "Steam 第三张原版截图",
+      "url": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2229890/ss_f98f30d81aac624aaecf14d9b8dc49458ab82be7.1920x1080.jpg?t=1779987211",
+      "supports": [
+        "第三人称角色模型、岩地、机舱与室外反差。"
+      ],
+      "limits": "对应 App 正式截图，采用可见场景的颜色、构图或角色模型",
+      "kind": "official_product",
+      "checked_at": "2026-12-01"
+    },
+    {
+      "id": "RENEGADE_TOWN",
+      "title": "Steam 第四张原版截图",
+      "url": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2229890/ss_07db4092f0b50aa46fb108db57067acd6b462620.1920x1080.jpg?t=1779987211",
+      "supports": [
+        "蓝黑天空、斜顶楼房、广场和颜色鲜明的模型。"
+      ],
+      "limits": "对应 App 正式截图，采用可见场景的颜色、构图或角色模型",
+      "kind": "official_product",
+      "checked_at": "2026-12-01"
+    }
+  ],
+  "pack_history": [
+    {
+      "game_ids": [
+        "steam-1076160"
+      ],
+      "version": "0.5.0+6ee15122d2b2",
+      "path": "config/question-packs-history/commandmodernoperations2019-6ee15122d2b2.json"
+    },
+    {
+      "game_ids": [
+        "steam-2291020"
+      ],
+      "version": "0.5.0+256b41ed5190",
+      "path": "config/question-packs-history/native.anonymous-code-256b41ed5190.json"
+    },
+    {
+      "game_ids": [
+        "steam-2269460"
+      ],
+      "version": "0.5.0+5fc2fc2a55ee",
+      "path": "config/question-packs-history/ceo431-5fc2fc2a55ee.json"
+    },
+    {
+      "game_ids": [
+        "steam-2229890"
+      ],
+      "version": "0.5.0+1d5dd1d2c63e",
+      "path": "config/question-packs-history/renegadesteam-1d5dd1d2c63e.json"
+    }
+  ],
+  "modules": [
+    "question_batch438_commandmodernoperations",
+    "question_batch456_anonymouscode",
+    "question_batch431_ceo",
+    "question_batch465_renegade"
+  ]
+}

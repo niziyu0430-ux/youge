@@ -1,0 +1,1010 @@
+{
+  "id": "liveforspeedwindows",
+  "title": "速度生活",
+  "game_ids": [
+    "live-for-speed"
+  ],
+  "scope": "官方 Windows 独立版 0.7G 的训练、单机、自由计时、车库及回放。Demo/S1/S2/S3 以本人已解锁为准。",
+  "author_review": "edition_verified_official_mechanics_checked_and_copy_reviewed",
+  "player_trial": "not_performed",
+  "status": "released_exploratory",
+  "editorial_notes": [
+    "英文正式名 Live for Speed、简称 LFS；中文玩家常用《速度生活》，开发组工具提供简繁游戏语言文本。",
+    "0.7G 是官网稳定旧图形线。另有 0.8C 图形公测，题面只用稳定版明确已有的虚拟体验。",
+    "Demo 题覆盖三款车、Blackwood GP 和 Rallycross。S1 增加 South City/Fern Bay/Autocross，S2 增加京都和 Westhill，S3 增加 Rockingham 和 Layout Square。许可逐级累加。"
+  ],
+  "modes": [
+    {
+      "id": "default",
+      "label": "Live for Speed · Windows",
+      "initial_variants": {}
+    }
+  ],
+  "slots": [
+    {
+      "id": "LFSS01",
+      "number": 1,
+      "scene": "Blackwood 的演示版选择",
+      "variants": [
+        {
+          "id": "LFSS01.V1",
+          "scene": "Blackwood GP 与混合赛道",
+          "text": "只开 Blackwood。你今晚去跑 GP 公路，还是换到混合路面的 Rallycross？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "LFS_BLACKWOOD",
+            "LFS_LICENSE"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "去 GP，想把记熟的那圈再跑一遍",
+              "signal": "practice_seeker"
+            },
+            {
+              "id": "B",
+              "label": "去混合路面，想看看同一台车换场地是什么感觉",
+              "signal": "play_inventor"
+            }
+          ],
+          "design_purpose": "只用 demo 有的赛道与三台车。",
+          "interpretation_boundary": "以本人玩过的官方 Windows 独立本体、已解锁的许可和赛道版本为准。"
+        },
+        {
+          "id": "LFSS01.ALT1",
+          "scene": "Demo 两台有车顶的车",
+          "text": "演示版车库里，XF GTI 和 XR GT 都能选。你先把哪台带到 GP？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "LFS_LICENSE",
+            "LFS_BLACKWOOD",
+            "LFS_GARAGE"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "XR GT，想用这个车形看同一条路",
+              "signal": "style_director"
+            },
+            {
+              "id": "B",
+              "label": "XF GTI，想继续试熟悉的掀背车",
+              "signal": "practice_seeker"
+            }
+          ],
+          "design_purpose": "只用 demo 有的赛道与三台车。",
+          "interpretation_boundary": "以本人玩过的官方 Windows 独立本体、已解锁的许可和赛道版本为准。"
+        },
+        {
+          "id": "LFSS01.ALT2",
+          "scene": "第一次看 Formula BMW",
+          "text": "Blackwood GP 开练前，你先选 Formula BMW FB02，还是留常用的 XF GTI？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "LFS_LICENSE",
+            "LFS_BLACKWOOD",
+            "LFS_HOTLAP"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "选 FB02，好奇方程式的画面和原来差多少",
+              "signal": "play_inventor"
+            },
+            {
+              "id": "B",
+              "label": "留 GTI，想拿上次同一台车的圈时对照",
+              "signal": "game_recording"
+            }
+          ],
+          "design_purpose": "只用 demo 有的赛道与三台车。",
+          "interpretation_boundary": "以本人玩过的官方 Windows 独立本体、已解锁的许可和赛道版本为准。"
+        }
+      ]
+    },
+    {
+      "id": "LFSS02",
+      "number": 2,
+      "scene": "单机大厅按什么节奏",
+      "variants": [
+        {
+          "id": "LFSS02.V1",
+          "scene": "零圈练习和三圈赛事",
+          "text": "第一次在这条布局跑。单人大厅里你设零圈自由练习，还是开三圈电脑赛？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "LFS_LOBBY"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "三圈赛，想一开始就和电脑跑到终点",
+              "signal": "rank_worker"
+            },
+            {
+              "id": "B",
+              "label": "自由练习，这一轮只想先认地图",
+              "signal": "wanderer"
+            }
+          ],
+          "design_purpose": "圈数、排位、队列和电脑的实际取舍。",
+          "interpretation_boundary": "以本人玩过的官方 Windows 独立本体、已解锁的许可和赛道版本为准。"
+        },
+        {
+          "id": "LFSS02.ALT1",
+          "scene": "选更强电脑还是加车",
+          "text": "刚在单机跑完一局。下一场提高电脑难度，还是保留难度再多加几台？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "LFS_LOBBY"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "提高难度，想知道自己能不能跟上",
+              "signal": "practice_seeker"
+            },
+            {
+              "id": "B",
+              "label": "多加几台，想知道队列一满画面能多热闹",
+              "signal": "play_inventor"
+            }
+          ],
+          "design_purpose": "圈数、排位、队列和电脑的实际取舍。",
+          "interpretation_boundary": "以本人玩过的官方 Windows 独立本体、已解锁的许可和赛道版本为准。"
+        },
+        {
+          "id": "LFSS02.ALT2",
+          "scene": "短排位或直接开赛",
+          "text": "圈数已经定了。你加一段短排位来排起跑顺序，还是直接进正赛？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "LFS_LOBBY"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "直接开赛，今晚想多留时间跑正赛",
+              "signal": "pace_flexible"
+            },
+            {
+              "id": "B",
+              "label": "加排位，想从成绩排出来的位置开局",
+              "signal": "rank_worker"
+            }
+          ],
+          "design_purpose": "圈数、排位、队列和电脑的实际取舍。",
+          "interpretation_boundary": "以本人玩过的官方 Windows 独立本体、已解锁的许可和赛道版本为准。"
+        }
+      ]
+    },
+    {
+      "id": "LFSS03",
+      "number": 3,
+      "scene": "一圈有效之后要做什么",
+      "variants": [
+        {
+          "id": "LFSS03.V1",
+          "scene": "快了一点却掉了有效标记",
+          "text": "Hot Lapping 这圈快了一点，却被判无效。你再试同一组合，还是转去跑电脑赛？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "LFS_HOTLAP",
+            "LFS_LOBBY"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "再试，想留一圈同样快而且有效的",
+              "signal": "practice_seeker"
+            },
+            {
+              "id": "B",
+              "label": "去电脑赛，这场想跟着其他车跑完",
+              "signal": "rank_worker"
+            }
+          ],
+          "design_purpose": "单圈有效、本地存档、官方训练反馈。",
+          "interpretation_boundary": "以本人玩过的官方 Windows 独立本体、已解锁的许可和赛道版本为准。"
+        },
+        {
+          "id": "LFSS03.ALT1",
+          "scene": "个人最快回放留或再试",
+          "text": "计时刷出个人有效最快圈。你先存回放，还是马上再跑一圈？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "LFS_HOTLAP",
+            "LFS_REPLAY"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "再跑，想把刚找到的感觉接下去",
+              "signal": "practice_seeker"
+            },
+            {
+              "id": "B",
+              "label": "先存，想以后还能打开这一圈",
+              "signal": "game_recording"
+            }
+          ],
+          "design_purpose": "单圈有效、本地存档、官方训练反馈。",
+          "interpretation_boundary": "以本人玩过的官方 Windows 独立本体、已解锁的许可和赛道版本为准。"
+        },
+        {
+          "id": "LFSS03.ALT2",
+          "scene": "训练通关后重试还是下课",
+          "text": "GTI 训练刚过关，游戏给了结果。你再做一次，还是去看下一课的目标？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "LFS_TRAIN"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "再做一次，刚才有一段还想看能不能更稳",
+              "signal": "practice_seeker"
+            },
+            {
+              "id": "B",
+              "label": "去下一课，想知道游戏下次会考什么",
+              "signal": "play_inventor"
+            }
+          ],
+          "design_purpose": "单圈有效、本地存档、官方训练反馈。",
+          "interpretation_boundary": "以本人玩过的官方 Windows 独立本体、已解锁的许可和赛道版本为准。"
+        }
+      ]
+    },
+    {
+      "id": "LFSS04",
+      "number": 4,
+      "scene": "车库给熟悉的车留哪一份",
+      "variants": [
+        {
+          "id": "LFSS04.V1",
+          "scene": "新名字存副本或继续使用",
+          "text": "这套游戏配置跑顺了。要试另一份时，你先另存副本，还是先跑原来的？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "LFS_GARAGE"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "还跑原来的，今天先把同一套多跑几圈",
+              "signal": "practice_seeker"
+            },
+            {
+              "id": "B",
+              "label": "另存，想把两份分开试",
+              "signal": "build_alchemist"
+            }
+          ],
+          "design_purpose": "选择预制色、看资料、另存配置。",
+          "interpretation_boundary": "以本人玩过的官方 Windows 独立本体、已解锁的许可和赛道版本为准。"
+        },
+        {
+          "id": "LFSS04.ALT1",
+          "scene": "先看数据或预览颜色",
+          "text": "刚在车库选了 XR GT。你先翻车辆信息，还是转一圈预览挑颜色？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "LFS_GARAGE",
+            "LFS_LICENSE"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "翻信息，先知道自己选了什么",
+              "signal": "navigation_information_review"
+            },
+            {
+              "id": "B",
+              "label": "转预览，我想先看看哪种颜色贴这台车",
+              "signal": "style_director"
+            }
+          ],
+          "design_purpose": "选择预制色、看资料、另存配置。",
+          "interpretation_boundary": "以本人玩过的官方 Windows 独立本体、已解锁的许可和赛道版本为准。"
+        },
+        {
+          "id": "LFSS04.ALT2",
+          "scene": "AI 各选车或同一款",
+          "text": "Blackwood 想开混合 AI 赛。给车队都选 XF GTI，还是让 XR GT 也出场？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "LFS_LICENSE",
+            "LFS_LOBBY",
+            "LFS_BLACKWOOD"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "两种都有，喜欢一场里能认出不同的车",
+              "signal": "style_director"
+            },
+            {
+              "id": "B",
+              "label": "都用 XF GTI，想看一样的车最后会分成什么样",
+              "signal": "rank_worker"
+            }
+          ],
+          "design_purpose": "选择预制色、看资料、另存配置。",
+          "interpretation_boundary": "以本人玩过的官方 Windows 独立本体、已解锁的许可和赛道版本为准。"
+        }
+      ]
+    },
+    {
+      "id": "LFSS05",
+      "number": 5,
+      "scene": "屏幕想留下哪一层信息",
+      "variants": [
+        {
+          "id": "LFSS05.V1",
+          "scene": "固定小地图或车头朝上的地图",
+          "text": "显示设置里小地图能旋转。你让车头总朝上，还是把全图固定？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "LFS_DISPLAY"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "随车头转，想看当前面前是哪一段",
+              "signal": "navigation_information_review"
+            },
+            {
+              "id": "B",
+              "label": "全图固定，喜欢一眼看认得的线路形状",
+              "signal": "wanderer"
+            }
+          ],
+          "design_purpose": "实际 HUD、镜头和结果显示选择。",
+          "interpretation_boundary": "以本人玩过的官方 Windows 独立本体、已解锁的许可和赛道版本为准。"
+        },
+        {
+          "id": "LFSS05.ALT1",
+          "scene": "默认车内和自订镜头",
+          "text": "LFS 视角设置里，你留游戏的车内视角，还是用自己摆好的默认镜头？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "LFS_VIEW"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "自订，想让打开比赛时先看到自己选的构图",
+              "signal": "style_director"
+            },
+            {
+              "id": "B",
+              "label": "车内，喜欢每台车有不同的座舱",
+              "signal": "role_player"
+            }
+          ],
+          "design_purpose": "实际 HUD、镜头和结果显示选择。",
+          "interpretation_boundary": "以本人玩过的官方 Windows 独立本体、已解锁的许可和赛道版本为准。"
+        },
+        {
+          "id": "LFSS05.ALT2",
+          "scene": "完赛用时和相对头车",
+          "text": "赛果显示可以看每台车的总时间，也可以看落后头车多久。你先看哪种？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "LFS_DISPLAY",
+            "LFS_LOBBY"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "看总时间，想知道和上次同圈数差多少",
+              "signal": "game_recording"
+            },
+            {
+              "id": "B",
+              "label": "看差距，想看这场各个对手有多接近",
+              "signal": "rank_worker"
+            }
+          ],
+          "design_purpose": "实际 HUD、镜头和结果显示选择。",
+          "interpretation_boundary": "以本人玩过的官方 Windows 独立本体、已解锁的许可和赛道版本为准。"
+        }
+      ]
+    },
+    {
+      "id": "LFSS06",
+      "number": 6,
+      "scene": "回放要怎么留和怎么过",
+      "variants": [
+        {
+          "id": "LFSS06.V1",
+          "scene": "单人自动存或自己挑",
+          "text": "电脑赛的回放要设成自动保存，还是只手动留特别的一场？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "LFS_OPTIONS",
+            "LFS_REPLAY"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "手动留，想以后打开列表只看到记得的几场",
+              "signal": "collector"
+            },
+            {
+              "id": "B",
+              "label": "自动存，想让以前的比赛都能找回",
+              "signal": "game_recording"
+            }
+          ],
+          "design_purpose": "本机重播界面的存储、时间与镜头。",
+          "interpretation_boundary": "以本人玩过的官方 Windows 独立本体、已解锁的许可和赛道版本为准。"
+        },
+        {
+          "id": "LFSS06.ALT1",
+          "scene": "放慢关键一段或从头回放",
+          "text": "回放里看到两车交错那一段。你放慢这里，还是重播从起点看一遍？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "LFS_REPLAY"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "放慢这里，想弄清这一刻两辆车各在画面哪里",
+              "signal": "navigation_information_review"
+            },
+            {
+              "id": "B",
+              "label": "从头看，想看这场是怎么慢慢走到这里的",
+              "signal": "story_keeper"
+            }
+          ],
+          "design_purpose": "本机重播界面的存储、时间与镜头。",
+          "interpretation_boundary": "以本人玩过的官方 Windows 独立本体、已解锁的许可和赛道版本为准。"
+        },
+        {
+          "id": "LFSS06.ALT2",
+          "scene": "车内或换外部视角回看",
+          "text": "单人回放开始播了。你留车内画面，还是切外面看整串车？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "LFS_REPLAY",
+            "LFS_VIEW"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "切出去，想看几台车一起经过时的画面",
+              "signal": "style_director"
+            },
+            {
+              "id": "B",
+              "label": "车内，想重新体验当时屏幕上只看见的那部分",
+              "signal": "role_player"
+            }
+          ],
+          "design_purpose": "本机重播界面的存储、时间与镜头。",
+          "interpretation_boundary": "以本人玩过的官方 Windows 独立本体、已解锁的许可和赛道版本为准。"
+        }
+      ]
+    },
+    {
+      "id": "LFSS07",
+      "number": 7,
+      "scene": "已经解锁的场地跑哪条",
+      "variants": [
+        {
+          "id": "LFSS07.V1",
+          "scene": "S1 Fern Bay Club 或 Black",
+          "text": "S1 的 Fern Bay，你空下来的这局选短的 Club，还是长的 Black？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "LFS_LICENSE",
+            "LFS_FERN",
+            "LFS_TRACK"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "Club，想用一局多经过几次同样的地方",
+              "signal": "practice_seeker"
+            },
+            {
+              "id": "B",
+              "label": "Black，想看看绕完整个海岸主题会遇到哪些路",
+              "signal": "wanderer"
+            }
+          ],
+          "design_purpose": "S1、S2、S3 分开，覆盖不同正版赛道。",
+          "interpretation_boundary": "以本人玩过的官方 Windows 独立本体、已解锁的许可和赛道版本为准。"
+        },
+        {
+          "id": "LFSS07.ALT1",
+          "scene": "S2 Kyoto Oval 和 National",
+          "text": "S2 的 Kyoto Ring 都开了。接着跑 Oval，还是去 National 看内场？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "LFS_LICENSE",
+            "LFS_KYOTO",
+            "LFS_TRACK"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "National，想看看刚才外圈之外还有哪几段",
+              "signal": "wanderer"
+            },
+            {
+              "id": "B",
+              "label": "Oval，想看几辆车在同一环上拉开多少",
+              "signal": "rank_worker"
+            }
+          ],
+          "design_purpose": "S1、S2、S3 分开，覆盖不同正版赛道。",
+          "interpretation_boundary": "以本人玩过的官方 Windows 独立本体、已解锁的许可和赛道版本为准。"
+        },
+        {
+          "id": "LFSS07.ALT2",
+          "scene": "S3 Rockingham Lake 和 International",
+          "text": "S3 里准备第一次试 Rockingham。你先开 Lake 短布局，还是去 International？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "LFS_LICENSE",
+            "LFS_ROCKINGHAM",
+            "LFS_TRACK"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "Lake，想先短短跑完一轮认个路",
+              "signal": "pace_flexible"
+            },
+            {
+              "id": "B",
+              "label": "International，想一开始就看看完整一些的布局",
+              "signal": "wanderer"
+            }
+          ],
+          "design_purpose": "S1、S2、S3 分开，覆盖不同正版赛道。",
+          "interpretation_boundary": "以本人玩过的官方 Windows 独立本体、已解锁的许可和赛道版本为准。"
+        }
+      ]
+    },
+    {
+      "id": "LFSS08",
+      "number": 8,
+      "scene": "这份虚拟赛再多动一处",
+      "variants": [
+        {
+          "id": "LFSS08.V1",
+          "scene": "S1 布局先加检查点或锥桶",
+          "text": "S1 的 Autocross 编辑器打开了。你先摆检查点，还是先用锥桶画出一段？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "LFS_LICENSE",
+            "LFS_EDITOR"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "先摆锥桶，想边摆边看这段路长什么样",
+              "signal": "creative_edit_trial"
+            },
+            {
+              "id": "B",
+              "label": "先摆检查点，想知道自己设计的一圈在哪分段",
+              "signal": "systems_builder"
+            }
+          ],
+          "design_purpose": "原生编辑器、保存名单和非排位重开选项。",
+          "interpretation_boundary": "以本人玩过的官方 Windows 独立本体、已解锁的许可和赛道版本为准。"
+        },
+        {
+          "id": "LFSS08.ALT1",
+          "scene": "存旧电脑队列或重新搭",
+          "text": "刚刚那队电脑跑得有意思。你存好起跑名单，还是趁机搭一队新的？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "LFS_LOBBY"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "存旧名单，想过几天接着拿这一组跑",
+              "signal": "game_recording"
+            },
+            {
+              "id": "B",
+              "label": "重新搭，看看换一批车会是什么样",
+              "signal": "play_inventor"
+            }
+          ],
+          "design_purpose": "原生编辑器、保存名单和非排位重开选项。",
+          "interpretation_boundary": "以本人玩过的官方 Windows 独立本体、已解锁的许可和赛道版本为准。"
+        },
+        {
+          "id": "LFSS08.ALT2",
+          "scene": "无排位重开按完赛或倒序",
+          "text": "没有排位，单机要再开一轮。起跑用完赛顺序，还是倒过来排？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "LFS_OPTIONS",
+            "LFS_LOBBY"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "倒过来排，想让同一批电脑跑出另一种局面",
+              "signal": "play_inventor"
+            },
+            {
+              "id": "B",
+              "label": "留完赛顺序，想看上一轮的局势会不会继续",
+              "signal": "rank_worker"
+            }
+          ],
+          "design_purpose": "原生编辑器、保存名单和非排位重开选项。",
+          "interpretation_boundary": "以本人玩过的官方 Windows 独立本体、已解锁的许可和赛道版本为准。"
+        }
+      ]
+    },
+    {
+      "id": "LFSS09",
+      "number": 9,
+      "scene": "画面里记得哪一场",
+      "variants": [
+        {
+          "id": "LFSS09.V1",
+          "scene": "Blackwood 公路和混合",
+          "text": "回想初玩 Demo，先想起 Blackwood 公路的乡间景色，还是跑到混合路段的画面？",
+          "question_type": "experience_reflection",
+          "source_ids": [
+            "LFS_BLACKWOOD",
+            "LFS_LICENSE"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "公路，记得开场那圈路边的颜色",
+              "signal": "style_director"
+            },
+            {
+              "id": "B",
+              "label": "混合路段，觉得它一下就和前半圈不一样",
+              "signal": "wanderer"
+            }
+          ],
+          "design_purpose": "基础赛道、落日照明和虚拟座舱的回顾。",
+          "interpretation_boundary": "以本人玩过的官方 Windows 独立本体、已解锁的许可和赛道版本为准。"
+        },
+        {
+          "id": "LFSS09.ALT1",
+          "scene": "South City Classic 与 City Long",
+          "text": "S1 的 South City，你更记得 Classic 的熟悉街角，还是 City Long 多走过的街道？",
+          "question_type": "experience_reflection",
+          "source_ids": [
+            "LFS_SOUTH",
+            "LFS_LICENSE"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "City Long，最初还以为一转过去就回到原处",
+              "signal": "wanderer"
+            },
+            {
+              "id": "B",
+              "label": "Classic，跑多了每次到那个路口都认识",
+              "signal": "practice_seeker"
+            }
+          ],
+          "design_purpose": "基础赛道、落日照明和虚拟座舱的回顾。",
+          "interpretation_boundary": "以本人玩过的官方 Windows 独立本体、已解锁的许可和赛道版本为准。"
+        },
+        {
+          "id": "LFSS09.ALT2",
+          "scene": "同一赛道不同照明",
+          "text": "同一条赛道在旧版打过明亮和偏暗两种光。哪一种更想留在截图里？",
+          "question_type": "experience_reflection",
+          "source_ids": [
+            "LFS_TRACK",
+            "LFS_RELEASE"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "明亮，想让同屏的车和赛道细节都看得清",
+              "signal": "style_director"
+            },
+            {
+              "id": "B",
+              "label": "偏暗，光一换就觉得那是另外一场",
+              "signal": "creative_edit_trial"
+            }
+          ],
+          "design_purpose": "基础赛道、落日照明和虚拟座舱的回顾。",
+          "interpretation_boundary": "以本人玩过的官方 Windows 独立本体、已解锁的许可和赛道版本为准。"
+        }
+      ]
+    },
+    {
+      "id": "LFSS10",
+      "number": 10,
+      "scene": "哪次觉得这一圈终于熟了",
+      "variants": [
+        {
+          "id": "LFSS10.V1",
+          "scene": "训练出结果或首次完整电脑赛",
+          "text": "哪次更有“玩明白了”的感觉？GTI 训练出结果，还是第一次把三圈电脑赛跑完？",
+          "question_type": "experience_reflection",
+          "source_ids": [
+            "LFS_TRAIN",
+            "LFS_LOBBY"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "跑完三圈，第一次从开赛看到自己有完整赛果",
+              "signal": "feedback_engine"
+            },
+            {
+              "id": "B",
+              "label": "训练过关，终于认出游戏在考我哪一项",
+              "signal": "practice_seeker"
+            }
+          ],
+          "design_purpose": "练习、单圈记录和计时读法的不同回顾。",
+          "interpretation_boundary": "以本人玩过的官方 Windows 独立本体、已解锁的许可和赛道版本为准。"
+        },
+        {
+          "id": "LFSS10.ALT1",
+          "scene": "分段数字和整圈个人最好",
+          "text": "想起某次刷圈，你还记得先亮的分段时间，还是最后整圈的个人最好？",
+          "question_type": "experience_reflection",
+          "source_ids": [
+            "LFS_DISPLAY",
+            "LFS_HOTLAP"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "分段，一小段原先差多少终于能对上",
+              "signal": "game_recording"
+            },
+            {
+              "id": "B",
+              "label": "整圈，等到结算才知道这一回从头到尾都接顺了",
+              "signal": "practice_seeker"
+            }
+          ],
+          "design_purpose": "练习、单圈记录和计时读法的不同回顾。",
+          "interpretation_boundary": "以本人玩过的官方 Windows 独立本体、已解锁的许可和赛道版本为准。"
+        },
+        {
+          "id": "LFSS10.ALT2",
+          "scene": "重看快圈或第一次用新车",
+          "text": "回头看单人回放，更想放的是已经存好的有效快圈，还是刚换到 FB02 跑的第一场？",
+          "question_type": "experience_reflection",
+          "source_ids": [
+            "LFS_REPLAY",
+            "LFS_HOTLAP",
+            "LFS_LICENSE"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "FB02 第一场，车内画面一出来就有点陌生",
+              "signal": "role_player"
+            },
+            {
+              "id": "B",
+              "label": "有效快圈，想看看当时哪些地方连得特别顺",
+              "signal": "practice_seeker"
+            }
+          ],
+          "design_purpose": "练习、单圈记录和计时读法的不同回顾。",
+          "interpretation_boundary": "以本人玩过的官方 Windows 独立本体、已解锁的许可和赛道版本为准。"
+        }
+      ]
+    },
+    {
+      "id": "LFSS11",
+      "number": 11,
+      "scene": "用许可增加的内容先想起哪次",
+      "variants": [
+        {
+          "id": "LFSS11.V1",
+          "scene": "S1 场地与摆自己的线",
+          "text": "S1 最难忘的是第一次看 Fern Bay 的海岸，还是自己摆完一个 Autocross 布局？",
+          "question_type": "experience_reflection",
+          "source_ids": [
+            "LFS_LICENSE",
+            "LFS_FERN",
+            "LFS_EDITOR"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "Fern Bay，第一次知道 Blackwood 之外的赛道可以长成这样",
+              "signal": "wanderer"
+            },
+            {
+              "id": "B",
+              "label": "摆布局，最后能把自己划的路完整跑一遍",
+              "signal": "systems_builder"
+            }
+          ],
+          "design_purpose": "明确使三种许可的不同内容可追溯。",
+          "interpretation_boundary": "以本人玩过的官方 Windows 独立本体、已解锁的许可和赛道版本为准。"
+        },
+        {
+          "id": "LFSS11.ALT1",
+          "scene": "S2 京都和 Westhill",
+          "text": "玩过 S2，你先想起京都环线的三角大圈，还是 Westhill 的宽直道？",
+          "question_type": "experience_reflection",
+          "source_ids": [
+            "LFS_LICENSE",
+            "LFS_KYOTO",
+            "LFS_WESTHILL"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "Westhill，记得和电脑的车队整个铺开",
+              "signal": "rank_worker"
+            },
+            {
+              "id": "B",
+              "label": "京都环线，喜欢场地形状一眼就认得出来",
+              "signal": "style_director"
+            }
+          ],
+          "design_purpose": "明确使三种许可的不同内容可追溯。",
+          "interpretation_boundary": "以本人玩过的官方 Windows 独立本体、已解锁的许可和赛道版本为准。"
+        },
+        {
+          "id": "LFSS11.ALT2",
+          "scene": "S3 实景与更大的空场",
+          "text": "玩过 S3 后，你更记得 Rockingham 的椭圆外圈，还是 Layout Square 的空场？",
+          "question_type": "experience_reflection",
+          "source_ids": [
+            "LFS_LICENSE",
+            "LFS_ROCKINGHAM",
+            "LFS_EDITOR"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "椭圆外圈，最想再看一圈原来就存在的场地",
+              "signal": "style_director"
+            },
+            {
+              "id": "B",
+              "label": "Layout Square，想得起第一次看到那么大的地方能自己摆",
+              "signal": "systems_builder"
+            }
+          ],
+          "design_purpose": "明确使三种许可的不同内容可追溯。",
+          "interpretation_boundary": "以本人玩过的官方 Windows 独立本体、已解锁的许可和赛道版本为准。"
+        }
+      ]
+    },
+    {
+      "id": "LFSS12",
+      "number": 12,
+      "scene": "一局结束后最想留下什么",
+      "variants": [
+        {
+          "id": "LFSS12.V1",
+          "scene": "本地成绩和保存的起跑名单",
+          "text": "电脑赛打得最有意思的那回，你更想留下整场时间，还是那个起跑名单？",
+          "question_type": "experience_reflection",
+          "source_ids": [
+            "LFS_LOBBY",
+            "LFS_DISPLAY"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "起跑名单，想以后还能把同一群车叫回来",
+              "signal": "collector"
+            },
+            {
+              "id": "B",
+              "label": "整场时间，想记得几台车最后到底差多远",
+              "signal": "game_recording"
+            }
+          ],
+          "design_purpose": "该作特有的回放和车库菜单印象。",
+          "interpretation_boundary": "以本人玩过的官方 Windows 独立本体、已解锁的许可和赛道版本为准。"
+        },
+        {
+          "id": "LFSS12.ALT1",
+          "scene": "别人看得到的车形和自己看到的座舱",
+          "text": "回想最常用的车，你第一眼认出来的是车库里那身颜色，还是比赛时的车内画面？",
+          "question_type": "experience_reflection",
+          "source_ids": [
+            "LFS_GARAGE",
+            "LFS_VIEW"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "车身颜色，几台排一起也知道哪台是我选的",
+              "signal": "style_director"
+            },
+            {
+              "id": "B",
+              "label": "车内，最记得当时眼前摆着哪些东西",
+              "signal": "role_player"
+            }
+          ],
+          "design_purpose": "该作特有的回放和车库菜单印象。",
+          "interpretation_boundary": "以本人玩过的官方 Windows 独立本体、已解锁的许可和赛道版本为准。"
+        },
+        {
+          "id": "LFSS12.ALT2",
+          "scene": "少看分段还是保留小地图",
+          "text": "回想一次你主动改了显示。更管用的是关掉分段提示，还是留着固定小地图？",
+          "question_type": "experience_reflection",
+          "source_ids": [
+            "LFS_DISPLAY"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "留地图，每次回到同一个位置都能对上",
+              "signal": "navigation_information_review"
+            },
+            {
+              "id": "B",
+              "label": "关分段，终于能少惦记几次数字",
+              "signal": "pace_flexible"
+            }
+          ],
+          "design_purpose": "该作特有的回放和车库菜单印象。",
+          "interpretation_boundary": "以本人玩过的官方 Windows 独立本体、已解锁的许可和赛道版本为准。"
+        }
+      ]
+    }
+  ],
+  "version": "0.5.0+dccc451c9781"
+}

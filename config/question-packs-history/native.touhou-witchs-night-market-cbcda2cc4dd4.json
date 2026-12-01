@@ -1,0 +1,982 @@
+{
+  "id": "native.touhou-witchs-night-market",
+  "title": "东方魔女夜市",
+  "game_ids": [
+    "steam-3950050"
+  ],
+  "scope": "Meboxen Studio 2025 年正式发行的 Steam Windows 本体，简体中文，1.3.2 / 公开构建 23966006。",
+  "author_review": "source_checked_and_editorially_revised",
+  "player_trial": "not_performed",
+  "status": "released_exploratory",
+  "editorial_notes": [
+    "保留白天三个事件与夜晚结算节奏。",
+    "用展柜指针、事件和旧存档突出本作差异。",
+    "每题可换到不依赖 Extra 或沙袋的本体经历。"
+  ],
+  "modes": [
+    {
+      "id": "default",
+      "label": "Meboxen Studio 2025 年正式发行的 Steam Windows 本体，简体中文，1.3.2 / 公开构建 23966006。",
+      "initial_variants": {}
+    }
+  ],
+  "slots": [
+    {
+      "id": "NATIVE.TOUHOU-WITCHS-NIGHT-MARKET01",
+      "number": 1,
+      "variants": [
+        {
+          "text": "今天剩一个事件，你想拿物品还是学技能？",
+          "scene": "白天稀缺的三个事件",
+          "question_type": "situational_action",
+          "source_ids": [
+            "THNIGHTMKT_STORE"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "买件能立刻摆进去的道具",
+              "signal": "build_alchemist"
+            },
+            {
+              "id": "B",
+              "label": "去碰碰技能，给后几天做准备",
+              "signal": "growth_keeper"
+            }
+          ],
+          "design_purpose": "购入道具、获得技能、经验、稀有改造均为白天事件。",
+          "interpretation_boundary": "魔理沙的十日流程及正式本体免费模式。沙袋、Extra、装饰和成就仅作为适用情境，不要求玩家安装创意工坊或购买 DLC。",
+          "id": "NATIVE.TOUHOU-WITCHS-NIGHT-MARKET01.primary"
+        },
+        {
+          "text": "白天选项里出现稀有改造，你敢试吗？",
+          "scene": "白天稀缺的三个事件",
+          "question_type": "situational_action",
+          "source_ids": [
+            "THNIGHTMKT_STORE"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "先去拿经验，按原来的方向走",
+              "signal": "growth_keeper"
+            },
+            {
+              "id": "B",
+              "label": "想看看它能把旧道具改成什么样",
+              "signal": "play_inventor"
+            }
+          ],
+          "design_purpose": "购入道具、获得技能、经验、稀有改造均为白天事件。",
+          "interpretation_boundary": "魔理沙的十日流程及正式本体免费模式。沙袋、Extra、装饰和成就仅作为适用情境，不要求玩家安装创意工坊或购买 DLC。",
+          "id": "NATIVE.TOUHOU-WITCHS-NIGHT-MARKET01.alt-1"
+        },
+        {
+          "text": "遇到算术教室，你会把今天一次机会花在这儿吗？",
+          "scene": "白天稀缺的三个事件",
+          "question_type": "situational_action",
+          "source_ids": [
+            "THNIGHTMKT_PLAY",
+            "THNIGHTMKT_ACH"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "进去做题，看看这次出什么",
+              "signal": "puzzle_breaker"
+            },
+            {
+              "id": "B",
+              "label": "留给更需要的购物事件",
+              "signal": "systems_builder"
+            }
+          ],
+          "design_purpose": "购入道具、获得技能、经验、稀有改造均为白天事件。",
+          "interpretation_boundary": "魔理沙的十日流程及正式本体免费模式。沙袋、Extra、装饰和成就仅作为适用情境，不要求玩家安装创意工坊或购买 DLC。",
+          "id": "NATIVE.TOUHOU-WITCHS-NIGHT-MARKET01.alt-2"
+        }
+      ]
+    },
+    {
+      "id": "NATIVE.TOUHOU-WITCHS-NIGHT-MARKET02",
+      "number": 2,
+      "variants": [
+        {
+          "text": "展柜挤满了，商店又有喜欢的东西。买不买？",
+          "scene": "摆柜和局内预算",
+          "question_type": "situational_action",
+          "source_ids": [
+            "THNIGHTMKT_STORE",
+            "THNIGHTMKT_PLAY"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "把钱留给下一次，先用原来的",
+              "signal": "systems_builder"
+            },
+            {
+              "id": "B",
+              "label": "买了，把柜里一件先换下来",
+              "signal": "build_alchemist"
+            }
+          ],
+          "design_purpose": "摆放、上下架和品质是本体普通局。",
+          "interpretation_boundary": "魔理沙的十日流程及正式本体免费模式。沙袋、Extra、装饰和成就仅作为适用情境，不要求玩家安装创意工坊或购买 DLC。",
+          "id": "NATIVE.TOUHOU-WITCHS-NIGHT-MARKET02.primary"
+        },
+        {
+          "text": "有了姆Q魔法书，柜里格子不多。先留谁？",
+          "scene": "摆柜和局内预算",
+          "question_type": "situational_action",
+          "source_ids": [
+            "THNIGHTMKT_ITEM"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "留下能跟魔法书互相配合的",
+              "signal": "build_alchemist"
+            },
+            {
+              "id": "B",
+              "label": "保留单用也满意的东西",
+              "signal": "play_inventor"
+            }
+          ],
+          "design_purpose": "摆放、上下架和品质是本体普通局。",
+          "interpretation_boundary": "魔理沙的十日流程及正式本体免费模式。沙袋、Extra、装饰和成就仅作为适用情境，不要求玩家安装创意工坊或购买 DLC。",
+          "id": "NATIVE.TOUHOU-WITCHS-NIGHT-MARKET02.alt-1"
+        },
+        {
+          "text": "小物品商店有几样都买得起，你怎么选？",
+          "scene": "摆柜和局内预算",
+          "question_type": "situational_action",
+          "source_ids": [
+            "THNIGHTMKT_STORE",
+            "THNIGHTMKT_PLAY",
+            "THNIGHTMKT_ITEM"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "买一件没拿过的，看看能不能用",
+              "signal": "collector"
+            },
+            {
+              "id": "B",
+              "label": "挑一件能带动柜里旧东西的",
+              "signal": "build_alchemist"
+            }
+          ],
+          "design_purpose": "摆放、上下架和品质是本体普通局。",
+          "interpretation_boundary": "魔理沙的十日流程及正式本体免费模式。沙袋、Extra、装饰和成就仅作为适用情境，不要求玩家安装创意工坊或购买 DLC。",
+          "id": "NATIVE.TOUHOU-WITCHS-NIGHT-MARKET02.alt-2"
+        }
+      ]
+    },
+    {
+      "id": "NATIVE.TOUHOU-WITCHS-NIGHT-MARKET03",
+      "number": 3,
+      "variants": [
+        {
+          "text": "刚发现指针突然往右跳，你先做什么？",
+          "scene": "指针与词条",
+          "question_type": "situational_action",
+          "source_ids": [
+            "THNIGHTMKT_PLAY",
+            "THNIGHTMKT_METER"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "看公馆的充能说明",
+              "signal": "puzzle_breaker"
+            },
+            {
+              "id": "B",
+              "label": "再看一晚，盯住它从哪儿开始跳",
+              "signal": "feedback_engine"
+            }
+          ],
+          "design_purpose": "充能会改变指针，可以读公馆或图鉴验证。",
+          "interpretation_boundary": "魔理沙的十日流程及正式本体免费模式。沙袋、Extra、装饰和成就仅作为适用情境，不要求玩家安装创意工坊或购买 DLC。",
+          "id": "NATIVE.TOUHOU-WITCHS-NIGHT-MARKET03.primary"
+        },
+        {
+          "text": "灯笼摆进了展柜，你想验证什么？",
+          "scene": "指针与词条",
+          "question_type": "situational_action",
+          "source_ids": [
+            "THNIGHTMKT_ITEM",
+            "THNIGHTMKT_METER"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "看跟旁边道具同柜有啥变化",
+              "signal": "build_alchemist"
+            },
+            {
+              "id": "B",
+              "label": "看它是怎么给自己充能的",
+              "signal": "systems_builder"
+            }
+          ],
+          "design_purpose": "充能会改变指针，可以读公馆或图鉴验证。",
+          "interpretation_boundary": "魔理沙的十日流程及正式本体免费模式。沙袋、Extra、装饰和成就仅作为适用情境，不要求玩家安装创意工坊或购买 DLC。",
+          "id": "NATIVE.TOUHOU-WITCHS-NIGHT-MARKET03.alt-1"
+        },
+        {
+          "text": "公馆里有充能和暴击说明，你先查哪条？",
+          "scene": "指针与词条",
+          "question_type": "situational_action",
+          "source_ids": [
+            "THNIGHTMKT_PLAY"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "我更想懂指针怎么决定触发",
+              "signal": "puzzle_breaker"
+            },
+            {
+              "id": "B",
+              "label": "我更想懂突然跳出的高数值",
+              "signal": "feedback_engine"
+            }
+          ],
+          "design_purpose": "充能会改变指针，可以读公馆或图鉴验证。",
+          "interpretation_boundary": "魔理沙的十日流程及正式本体免费模式。沙袋、Extra、装饰和成就仅作为适用情境，不要求玩家安装创意工坊或购买 DLC。",
+          "id": "NATIVE.TOUHOU-WITCHS-NIGHT-MARKET03.alt-2"
+        }
+      ]
+    },
+    {
+      "id": "NATIVE.TOUHOU-WITCHS-NIGHT-MARKET04",
+      "number": 4,
+      "variants": [
+        {
+          "text": "连着两天都没来等的道具，你会换想法吗？",
+          "scene": "局中定方向",
+          "question_type": "situational_action",
+          "source_ids": [
+            "THNIGHTMKT_STORE"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "再多等一天，继续做原来的组合",
+              "signal": "growth_keeper"
+            },
+            {
+              "id": "B",
+              "label": "拿眼前能配的，换个方向",
+              "signal": "play_inventor"
+            }
+          ],
+          "design_purpose": "同一局里早换晚换、复现旧局和临时搭配各有不同。",
+          "interpretation_boundary": "魔理沙的十日流程及正式本体免费模式。沙袋、Extra、装饰和成就仅作为适用情境，不要求玩家安装创意工坊或购买 DLC。",
+          "id": "NATIVE.TOUHOU-WITCHS-NIGHT-MARKET04.primary"
+        },
+        {
+          "text": "新出的技能不错，可它只配柜里一件。要吗？",
+          "scene": "局中定方向",
+          "question_type": "situational_action",
+          "source_ids": [
+            "THNIGHTMKT_STORE"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "拿下，之后围着那件重摆",
+              "signal": "build_alchemist"
+            },
+            {
+              "id": "B",
+              "label": "先用现在装上就能配合的技能",
+              "signal": "systems_builder"
+            }
+          ],
+          "design_purpose": "同一局里早换晚换、复现旧局和临时搭配各有不同。",
+          "interpretation_boundary": "魔理沙的十日流程及正式本体免费模式。沙袋、Extra、装饰和成就仅作为适用情境，不要求玩家安装创意工坊或购买 DLC。",
+          "id": "NATIVE.TOUHOU-WITCHS-NIGHT-MARKET04.alt-1"
+        },
+        {
+          "text": "想重现旧局，你会复用历史里的种子吗？",
+          "scene": "局中定方向",
+          "question_type": "situational_action",
+          "source_ids": [
+            "THNIGHTMKT_PLAY"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "不开同一种子，看新一局给什么",
+              "signal": "wanderer"
+            },
+            {
+              "id": "B",
+              "label": "会，换掉自己纠结的那一步",
+              "signal": "feedback_engine"
+            }
+          ],
+          "design_purpose": "同一局里早换晚换、复现旧局和临时搭配各有不同。",
+          "interpretation_boundary": "魔理沙的十日流程及正式本体免费模式。沙袋、Extra、装饰和成就仅作为适用情境，不要求玩家安装创意工坊或购买 DLC。",
+          "id": "NATIVE.TOUHOU-WITCHS-NIGHT-MARKET04.alt-2"
+        }
+      ]
+    },
+    {
+      "id": "NATIVE.TOUHOU-WITCHS-NIGHT-MARKET05",
+      "number": 5,
+      "variants": [
+        {
+          "text": "一晚输了，第二天你会优先动哪里？",
+          "scene": "把失败变成下一步",
+          "question_type": "situational_action",
+          "source_ids": [
+            "THNIGHTMKT_STORE",
+            "THNIGHTMKT_PLAY"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "回头看看哪些道具没接起来",
+              "signal": "feedback_engine"
+            },
+            {
+              "id": "B",
+              "label": "当天先去找一件更好用的道具",
+              "signal": "build_alchemist"
+            }
+          ],
+          "design_purpose": "历史不是必需；普通夜晚选择也可答。",
+          "interpretation_boundary": "魔理沙的十日流程及正式本体免费模式。沙袋、Extra、装饰和成就仅作为适用情境，不要求玩家安装创意工坊或购买 DLC。",
+          "id": "NATIVE.TOUHOU-WITCHS-NIGHT-MARKET05.primary"
+        },
+        {
+          "text": "翻到一份打得不错的记录，你想拿它做什么？",
+          "scene": "把失败变成下一步",
+          "question_type": "situational_action",
+          "source_ids": [
+            "THNIGHTMKT_STORE",
+            "THNIGHTMKT_NEWS"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "去玩 Extra，体验当它是对手",
+              "signal": "play_inventor"
+            },
+            {
+              "id": "B",
+              "label": "放进沙袋模式，认真试一遍",
+              "signal": "practice_seeker"
+            }
+          ],
+          "design_purpose": "历史不是必需；普通夜晚选择也可答。",
+          "interpretation_boundary": "魔理沙的十日流程及正式本体免费模式。沙袋、Extra、装饰和成就仅作为适用情境，不要求玩家安装创意工坊或购买 DLC。",
+          "id": "NATIVE.TOUHOU-WITCHS-NIGHT-MARKET05.alt-1"
+        },
+        {
+          "text": "夜里能加速了，你习惯开不开？",
+          "scene": "把失败变成下一步",
+          "question_type": "situational_action",
+          "source_ids": [
+            "THNIGHTMKT_PLAY"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "先按正常速度看完触发顺序",
+              "signal": "puzzle_breaker"
+            },
+            {
+              "id": "B",
+              "label": "加快，早点看到这套的结果",
+              "signal": "feedback_engine"
+            }
+          ],
+          "design_purpose": "历史不是必需；普通夜晚选择也可答。",
+          "interpretation_boundary": "魔理沙的十日流程及正式本体免费模式。沙袋、Extra、装饰和成就仅作为适用情境，不要求玩家安装创意工坊或购买 DLC。",
+          "id": "NATIVE.TOUHOU-WITCHS-NIGHT-MARKET05.alt-2"
+        }
+      ]
+    },
+    {
+      "id": "NATIVE.TOUHOU-WITCHS-NIGHT-MARKET06",
+      "number": 6,
+      "variants": [
+        {
+          "text": "图鉴里有对手的搭法，你会照着配吗？",
+          "scene": "图鉴、记录和新局",
+          "question_type": "situational_action",
+          "source_ids": [
+            "THNIGHTMKT_PLAY"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "只借一两件，其他按自己想法来",
+              "signal": "play_inventor"
+            },
+            {
+              "id": "B",
+              "label": "先照着摆，看看为什么能连上",
+              "signal": "practice_seeker"
+            }
+          ],
+          "design_purpose": "图鉴可看对手组合，Extra 可导入朋友或旧局。",
+          "interpretation_boundary": "魔理沙的十日流程及正式本体免费模式。沙袋、Extra、装饰和成就仅作为适用情境，不要求玩家安装创意工坊或购买 DLC。",
+          "id": "NATIVE.TOUHOU-WITCHS-NIGHT-MARKET06.primary"
+        },
+        {
+          "text": "Extra 里能见到别人的旧构筑，你想先选谁？",
+          "scene": "图鉴、记录和新局",
+          "question_type": "situational_action",
+          "source_ids": [
+            "THNIGHTMKT_STORE",
+            "THNIGHTMKT_PLAY"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "挑自己的，看看现在比以前强多少",
+              "signal": "growth_keeper"
+            },
+            {
+              "id": "B",
+              "label": "挑朋友的，看看他摆得多怪",
+              "signal": "social_spark"
+            }
+          ],
+          "design_purpose": "图鉴可看对手组合，Extra 可导入朋友或旧局。",
+          "interpretation_boundary": "魔理沙的十日流程及正式本体免费模式。沙袋、Extra、装饰和成就仅作为适用情境，不要求玩家安装创意工坊或购买 DLC。",
+          "id": "NATIVE.TOUHOU-WITCHS-NIGHT-MARKET06.alt-1"
+        },
+        {
+          "text": "拿到一个没用过的白色小道具，你会留着吗？",
+          "scene": "图鉴、记录和新局",
+          "question_type": "situational_action",
+          "source_ids": [
+            "THNIGHTMKT_ITEM",
+            "THNIGHTMKT_STORE"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "暂时不用，保住现在的摆法",
+              "signal": "systems_builder"
+            },
+            {
+              "id": "B",
+              "label": "先带着它过一晚再决定",
+              "signal": "play_inventor"
+            }
+          ],
+          "design_purpose": "图鉴可看对手组合，Extra 可导入朋友或旧局。",
+          "interpretation_boundary": "魔理沙的十日流程及正式本体免费模式。沙袋、Extra、装饰和成就仅作为适用情境，不要求玩家安装创意工坊或购买 DLC。",
+          "id": "NATIVE.TOUHOU-WITCHS-NIGHT-MARKET06.alt-2"
+        }
+      ]
+    },
+    {
+      "id": "NATIVE.TOUHOU-WITCHS-NIGHT-MARKET07",
+      "number": 7,
+      "variants": [
+        {
+          "text": "魔理沙第一晚前，你先看她手上的什么？",
+          "scene": "魔理沙的桌面和故事",
+          "question_type": "situational_action",
+          "source_ids": [
+            "THNIGHTMKT_STORE"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "先算她能买什么小道具",
+              "signal": "systems_builder"
+            },
+            {
+              "id": "B",
+              "label": "想知道灵梦又说了什么",
+              "signal": "role_player"
+            }
+          ],
+          "design_purpose": "贴纸可自选，剧情有灵梦与魔理沙；没有虚构对话分支。",
+          "interpretation_boundary": "魔理沙的十日流程及正式本体免费模式。沙袋、Extra、装饰和成就仅作为适用情境，不要求玩家安装创意工坊或购买 DLC。",
+          "id": "NATIVE.TOUHOU-WITCHS-NIGHT-MARKET07.primary"
+        },
+        {
+          "text": "背景上能放贴纸，你喜欢怎么摆？",
+          "scene": "魔理沙的桌面和故事",
+          "question_type": "situational_action",
+          "source_ids": [
+            "THNIGHTMKT_STORE"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "有新贴纸就先换上看看",
+              "signal": "collector"
+            },
+            {
+              "id": "B",
+              "label": "配成一套颜色和风格",
+              "signal": "style_director"
+            }
+          ],
+          "design_purpose": "贴纸可自选，剧情有灵梦与魔理沙；没有虚构对话分支。",
+          "interpretation_boundary": "魔理沙的十日流程及正式本体免费模式。沙袋、Extra、装饰和成就仅作为适用情境，不要求玩家安装创意工坊或购买 DLC。",
+          "id": "NATIVE.TOUHOU-WITCHS-NIGHT-MARKET07.alt-1"
+        },
+        {
+          "text": "开局就看到魔理沙欠了灵梦的钱，你先定什么目标？",
+          "scene": "魔理沙的桌面和故事",
+          "question_type": "situational_action",
+          "source_ids": [
+            "THNIGHTMKT_STORE"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "就想知道她最后怎么把这事收场",
+              "signal": "story_keeper"
+            },
+            {
+              "id": "B",
+              "label": "先把这局的道具配得像个样子",
+              "signal": "build_alchemist"
+            }
+          ],
+          "design_purpose": "贴纸可自选，剧情有灵梦与魔理沙；没有虚构对话分支。",
+          "interpretation_boundary": "魔理沙的十日流程及正式本体免费模式。沙袋、Extra、装饰和成就仅作为适用情境，不要求玩家安装创意工坊或购买 DLC。",
+          "id": "NATIVE.TOUHOU-WITCHS-NIGHT-MARKET07.alt-2"
+        }
+      ]
+    },
+    {
+      "id": "NATIVE.TOUHOU-WITCHS-NIGHT-MARKET08",
+      "number": 8,
+      "variants": [
+        {
+          "text": "第一次走到第十晚，你还想多试什么？",
+          "scene": "挑战是在何时切换",
+          "question_type": "situational_action",
+          "source_ids": [
+            "THNIGHTMKT_STORE"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "整套换掉，看看还能不能走到这儿",
+              "signal": "play_inventor"
+            },
+            {
+              "id": "B",
+              "label": "拿熟悉的道具，试一局更稳的",
+              "signal": "practice_seeker"
+            }
+          ],
+          "design_purpose": "普通对局与成就、难度、沙袋中的自定义可选。",
+          "interpretation_boundary": "魔理沙的十日流程及正式本体免费模式。沙袋、Extra、装饰和成就仅作为适用情境，不要求玩家安装创意工坊或购买 DLC。",
+          "id": "NATIVE.TOUHOU-WITCHS-NIGHT-MARKET08.primary"
+        },
+        {
+          "text": "沙袋模式能另存对手，你打算留哪种配置？",
+          "scene": "挑战是在何时切换",
+          "question_type": "situational_action",
+          "source_ids": [
+            "THNIGHTMKT_NEWS"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "留一套以后一直拿来对比",
+              "signal": "systems_builder"
+            },
+            {
+              "id": "B",
+              "label": "留几套风格不同的，换着试",
+              "signal": "play_inventor"
+            }
+          ],
+          "design_purpose": "普通对局与成就、难度、沙袋中的自定义可选。",
+          "interpretation_boundary": "魔理沙的十日流程及正式本体免费模式。沙袋、Extra、装饰和成就仅作为适用情境，不要求玩家安装创意工坊或购买 DLC。",
+          "id": "NATIVE.TOUHOU-WITCHS-NIGHT-MARKET08.alt-1"
+        },
+        {
+          "text": "打过一局后想提高难度，你怎么选？",
+          "scene": "挑战是在何时切换",
+          "question_type": "situational_action",
+          "source_ids": [
+            "THNIGHTMKT_ACH",
+            "THNIGHTMKT_STORE"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "熟悉的摆法直接拿去试更难的",
+              "signal": "rank_worker"
+            },
+            {
+              "id": "B",
+              "label": "先在原难度换些不熟悉的道具",
+              "signal": "growth_keeper"
+            }
+          ],
+          "design_purpose": "普通对局与成就、难度、沙袋中的自定义可选。",
+          "interpretation_boundary": "魔理沙的十日流程及正式本体免费模式。沙袋、Extra、装饰和成就仅作为适用情境，不要求玩家安装创意工坊或购买 DLC。",
+          "id": "NATIVE.TOUHOU-WITCHS-NIGHT-MARKET08.alt-2"
+        }
+      ]
+    },
+    {
+      "id": "NATIVE.TOUHOU-WITCHS-NIGHT-MARKET09",
+      "number": 9,
+      "variants": [
+        {
+          "text": "十天里，你最容易为哪种白天事件停一下？",
+          "scene": "回想一天选哪件",
+          "question_type": "experience_reflection",
+          "source_ids": [
+            "THNIGHTMKT_STORE"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "看到一个正缺的道具",
+              "signal": "build_alchemist"
+            },
+            {
+              "id": "B",
+              "label": "看到一个没见过的怪事件",
+              "signal": "wanderer"
+            }
+          ],
+          "design_purpose": "普通事件、同类搭配和稀有改造都有独立侧重点。",
+          "interpretation_boundary": "魔理沙的十日流程及正式本体免费模式。沙袋、Extra、装饰和成就仅作为适用情境，不要求玩家安装创意工坊或购买 DLC。",
+          "id": "NATIVE.TOUHOU-WITCHS-NIGHT-MARKET09.primary"
+        },
+        {
+          "text": "一件白色道具放到最后，你更满意哪一点？",
+          "scene": "回想一天选哪件",
+          "question_type": "experience_reflection",
+          "source_ids": [
+            "THNIGHTMKT_ITEM",
+            "THNIGHTMKT_PLAY"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "这是我自己乱试才发现的",
+              "signal": "play_inventor"
+            },
+            {
+              "id": "B",
+              "label": "它虽不起眼却帮很多件转起来",
+              "signal": "systems_builder"
+            }
+          ],
+          "design_purpose": "普通事件、同类搭配和稀有改造都有独立侧重点。",
+          "interpretation_boundary": "魔理沙的十日流程及正式本体免费模式。沙袋、Extra、装饰和成就仅作为适用情境，不要求玩家安装创意工坊或购买 DLC。",
+          "id": "NATIVE.TOUHOU-WITCHS-NIGHT-MARKET09.alt-1"
+        },
+        {
+          "text": "改完一件旧物品，你最想看到什么？",
+          "scene": "回想一天选哪件",
+          "question_type": "experience_reflection",
+          "source_ids": [
+            "THNIGHTMKT_STORE"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "效果意外带出一套全新的摆法",
+              "signal": "build_alchemist"
+            },
+            {
+              "id": "B",
+              "label": "一下就显示出来的独特效果",
+              "signal": "feedback_engine"
+            }
+          ],
+          "design_purpose": "普通事件、同类搭配和稀有改造都有独立侧重点。",
+          "interpretation_boundary": "魔理沙的十日流程及正式本体免费模式。沙袋、Extra、装饰和成就仅作为适用情境，不要求玩家安装创意工坊或购买 DLC。",
+          "id": "NATIVE.TOUHOU-WITCHS-NIGHT-MARKET09.alt-2"
+        }
+      ]
+    },
+    {
+      "id": "NATIVE.TOUHOU-WITCHS-NIGHT-MARKET10",
+      "number": 10,
+      "variants": [
+        {
+          "text": "回想夜晚结算，什么最容易把你逗乐？",
+          "scene": "回想舞台与风格",
+          "question_type": "experience_reflection",
+          "source_ids": [
+            "THNIGHTMKT_STORE",
+            "THNIGHTMKT_PLAY"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "明明普通的道具出了夸张的效果",
+              "signal": "play_inventor"
+            },
+            {
+              "id": "B",
+              "label": "几根指针突然一起往前飞",
+              "signal": "feedback_engine"
+            }
+          ],
+          "design_purpose": "夜晚可看像素效果，贴纸背景只一题，故事人物是替换。",
+          "interpretation_boundary": "魔理沙的十日流程及正式本体免费模式。沙袋、Extra、装饰和成就仅作为适用情境，不要求玩家安装创意工坊或购买 DLC。",
+          "id": "NATIVE.TOUHOU-WITCHS-NIGHT-MARKET10.primary"
+        },
+        {
+          "text": "你最愿意留哪个夜市画面？",
+          "scene": "回想舞台与风格",
+          "question_type": "experience_reflection",
+          "source_ids": [
+            "THNIGHTMKT_STORE",
+            "THNIGHTMKT_PLAY"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "贴纸刚好衬得像素背景很好看",
+              "signal": "style_director"
+            },
+            {
+              "id": "B",
+              "label": "魔理沙被人说得没法接话的场面",
+              "signal": "role_player"
+            }
+          ],
+          "design_purpose": "夜晚可看像素效果，贴纸背景只一题，故事人物是替换。",
+          "interpretation_boundary": "魔理沙的十日流程及正式本体免费模式。沙袋、Extra、装饰和成就仅作为适用情境，不要求玩家安装创意工坊或购买 DLC。",
+          "id": "NATIVE.TOUHOU-WITCHS-NIGHT-MARKET10.alt-1"
+        },
+        {
+          "text": "看到不同颜色的词条，你最喜欢它帮你做什么？",
+          "scene": "回想舞台与风格",
+          "question_type": "experience_reflection",
+          "source_ids": [
+            "THNIGHTMKT_PLAY"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "分清哪些效果以前没认真看",
+              "signal": "puzzle_breaker"
+            },
+            {
+              "id": "B",
+              "label": "一眼认出这件跟哪几件能搭",
+              "signal": "build_alchemist"
+            }
+          ],
+          "design_purpose": "夜晚可看像素效果，贴纸背景只一题，故事人物是替换。",
+          "interpretation_boundary": "魔理沙的十日流程及正式本体免费模式。沙袋、Extra、装饰和成就仅作为适用情境，不要求玩家安装创意工坊或购买 DLC。",
+          "id": "NATIVE.TOUHOU-WITCHS-NIGHT-MARKET10.alt-2"
+        }
+      ]
+    },
+    {
+      "id": "NATIVE.TOUHOU-WITCHS-NIGHT-MARKET11",
+      "number": 11,
+      "variants": [
+        {
+          "text": "哪一刻最像你终于懂展柜了？",
+          "scene": "回想有投入感的时刻",
+          "question_type": "experience_reflection",
+          "source_ids": [
+            "THNIGHTMKT_STORE",
+            "THNIGHTMKT_METER"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "物品开始按我猜的顺序亮起来",
+              "signal": "systems_builder"
+            },
+            {
+              "id": "B",
+              "label": "上回总输的局面现在能过了",
+              "signal": "growth_keeper"
+            }
+          ],
+          "design_purpose": "早局改摆、支线算术和高难连胜独立。",
+          "interpretation_boundary": "魔理沙的十日流程及正式本体免费模式。沙袋、Extra、装饰和成就仅作为适用情境，不要求玩家安装创意工坊或购买 DLC。",
+          "id": "NATIVE.TOUHOU-WITCHS-NIGHT-MARKET11.primary"
+        },
+        {
+          "text": "进算术教室时，你最享受哪一段？",
+          "scene": "回想有投入感的时刻",
+          "question_type": "experience_reflection",
+          "source_ids": [
+            "THNIGHTMKT_PLAY",
+            "THNIGHTMKT_ACH"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "紧张的十日里突然玩起另一件事",
+              "signal": "play_inventor"
+            },
+            {
+              "id": "B",
+              "label": "自己很快想出来答案",
+              "signal": "puzzle_breaker"
+            }
+          ],
+          "design_purpose": "早局改摆、支线算术和高难连胜独立。",
+          "interpretation_boundary": "魔理沙的十日流程及正式本体免费模式。沙袋、Extra、装饰和成就仅作为适用情境，不要求玩家安装创意工坊或购买 DLC。",
+          "id": "NATIVE.TOUHOU-WITCHS-NIGHT-MARKET11.alt-1"
+        },
+        {
+          "text": "打高难度时，最让你愿意再开一局的是什么？",
+          "scene": "回想有投入感的时刻",
+          "question_type": "experience_reflection",
+          "source_ids": [
+            "THNIGHTMKT_ACH",
+            "THNIGHTMKT_STORE"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "离下一次连胜近了一点",
+              "signal": "rank_worker"
+            },
+            {
+              "id": "B",
+              "label": "还想把没成的组合做出来",
+              "signal": "build_alchemist"
+            }
+          ],
+          "design_purpose": "早局改摆、支线算术和高难连胜独立。",
+          "interpretation_boundary": "魔理沙的十日流程及正式本体免费模式。沙袋、Extra、装饰和成就仅作为适用情境，不要求玩家安装创意工坊或购买 DLC。",
+          "id": "NATIVE.TOUHOU-WITCHS-NIGHT-MARKET11.alt-2"
+        }
+      ]
+    },
+    {
+      "id": "NATIVE.TOUHOU-WITCHS-NIGHT-MARKET12",
+      "number": 12,
+      "variants": [
+        {
+          "text": "把旧构筑变成对手，你想看到什么？",
+          "scene": "回想何时想再来",
+          "question_type": "experience_reflection",
+          "source_ids": [
+            "THNIGHTMKT_STORE",
+            "THNIGHTMKT_PLAY"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "朋友第一次见它的反应",
+              "signal": "social_spark"
+            },
+            {
+              "id": "B",
+              "label": "旧摆法到底有多难对付",
+              "signal": "feedback_engine"
+            }
+          ],
+          "design_purpose": "Extra、常规重玩与题图装饰独立。",
+          "interpretation_boundary": "魔理沙的十日流程及正式本体免费模式。沙袋、Extra、装饰和成就仅作为适用情境，不要求玩家安装创意工坊或购买 DLC。",
+          "id": "NATIVE.TOUHOU-WITCHS-NIGHT-MARKET12.primary"
+        },
+        {
+          "text": "只抽得出十来分钟再开，你更想玩什么？",
+          "scene": "回想何时想再来",
+          "question_type": "experience_reflection",
+          "source_ids": [
+            "THNIGHTMKT_STORE",
+            "THNIGHTMKT_PLAY"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "重试一套眼看就能搭好的展柜",
+              "signal": "build_alchemist"
+            },
+            {
+              "id": "B",
+              "label": "用之前没买过的小物开始",
+              "signal": "wanderer"
+            }
+          ],
+          "design_purpose": "Extra、常规重玩与题图装饰独立。",
+          "interpretation_boundary": "魔理沙的十日流程及正式本体免费模式。沙袋、Extra、装饰和成就仅作为适用情境，不要求玩家安装创意工坊或购买 DLC。",
+          "id": "NATIVE.TOUHOU-WITCHS-NIGHT-MARKET12.alt-1"
+        },
+        {
+          "text": "回看这一局结束的样子，你更在意什么？",
+          "scene": "回想何时想再来",
+          "question_type": "experience_reflection",
+          "source_ids": [
+            "THNIGHTMKT_STORE",
+            "THNIGHTMKT_PLAY"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "魔理沙和背景看着有我的风格",
+              "signal": "style_director"
+            },
+            {
+              "id": "B",
+              "label": "柜里东西真的连成了一套",
+              "signal": "systems_builder"
+            }
+          ],
+          "design_purpose": "Extra、常规重玩与题图装饰独立。",
+          "interpretation_boundary": "魔理沙的十日流程及正式本体免费模式。沙袋、Extra、装饰和成就仅作为适用情境，不要求玩家安装创意工坊或购买 DLC。",
+          "id": "NATIVE.TOUHOU-WITCHS-NIGHT-MARKET12.alt-2"
+        }
+      ]
+    }
+  ],
+  "version": "0.5.0+cbcda2cc4dd4"
+}

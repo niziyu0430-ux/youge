@@ -1,0 +1,3505 @@
+{
+  "packs": [
+    {
+      "id": "redorblack",
+      "title": "红或黑：扑克杀",
+      "game_ids": [
+        "steam-4416760"
+      ],
+      "scope": "Steam 简中公开抢先体验，含当前章节、事件和界面更改",
+      "author_review": "source_checked_and_editorially_revised",
+      "player_trial": "not_performed",
+      "status": "released_exploratory",
+      "editorial_notes": [
+        "先出颜色、弃牌、普通妖灵、封印记录和魂晶章节均在已推出的同一 PC 应用中。"
+      ],
+      "modes": [
+        {
+          "id": "default",
+          "label": "Steam 简中公开抢先体验，含当前章节、事件和界面更改",
+          "initial_variants": {}
+        }
+      ],
+      "slots": [
+        {
+          "id": "REDORBLACK01",
+          "number": 1,
+          "variants": [
+            {
+              "text": "红黑两色都在手里，第一张你怎么挑？",
+              "scene": "color",
+              "question_type": "situational_action",
+              "source_ids": [
+                "ROB_PLAY"
+              ],
+              "modes": [],
+              "options": [
+                {
+                  "id": "A",
+                  "label": "先出牌较多的那色，留出后手",
+                  "signal": "systems_builder"
+                },
+                {
+                  "id": "B",
+                  "label": "先出最想用的那张，再顺着它的颜色",
+                  "signal": "play_inventor"
+                }
+              ],
+              "design_purpose": "第一张牌决定这回合的颜色",
+              "interpretation_boundary": "只解释这次情境的偏好；不由效率、胜负或未体验推断能力与现实人格。",
+              "id": "REDORBLACK01.V1"
+            },
+            {
+              "text": "已经先出了红牌，手里那组黑牌你想怎么留？",
+              "scene": "color的另一情境",
+              "question_type": "situational_action",
+              "source_ids": [
+                "ROB_PLAY"
+              ],
+              "modes": [],
+              "options": [
+                {
+                  "id": "A",
+                  "label": "留着下回合再试这组",
+                  "signal": "growth_keeper"
+                },
+                {
+                  "id": "B",
+                  "label": "如果牌太多，整理出眼下最想留的几张",
+                  "signal": "systems_builder"
+                }
+              ],
+              "design_purpose": "第一张牌决定这回合的颜色",
+              "interpretation_boundary": "只解释这次情境的偏好；不由效率、胜负或未体验推断能力与现实人格。",
+              "id": "REDORBLACK01.ALT1"
+            },
+            {
+              "text": "下一回合要重新选颜色，你会先看哪里？",
+              "scene": "color的第三个场景",
+              "question_type": "situational_action",
+              "source_ids": [
+                "ROB_PLAY"
+              ],
+              "modes": [],
+              "options": [
+                {
+                  "id": "A",
+                  "label": "看看哪一色能接上手里的花牌",
+                  "signal": "build_alchemist"
+                },
+                {
+                  "id": "B",
+                  "label": "先看对方的手牌显示，再定自己的第一张",
+                  "signal": "puzzle_breaker"
+                }
+              ],
+              "design_purpose": "第一张牌决定这回合的颜色",
+              "interpretation_boundary": "只解释这次情境的偏好；不由效率、胜负或未体验推断能力与现实人格。",
+              "id": "REDORBLACK01.ALT2"
+            }
+          ]
+        },
+        {
+          "id": "REDORBLACK02",
+          "number": 2,
+          "variants": [
+            {
+              "text": "对方刚出了张数字牌，你的几张牌都能挡，你选？",
+              "scene": "hand",
+              "question_type": "situational_action",
+              "source_ids": [
+                "ROB_STORE"
+              ],
+              "modes": [],
+              "options": [
+                {
+                  "id": "A",
+                  "label": "选一张更大的，利用它挡住后明置回手",
+                  "signal": "feedback_engine"
+                },
+                {
+                  "id": "B",
+                  "label": "压着点数选一张，留大牌以后用",
+                  "signal": "systems_builder"
+                }
+              ],
+              "design_purpose": "明置、弃牌和游戏中的牌组反馈",
+              "interpretation_boundary": "只解释这次情境的偏好；不由效率、胜负或未体验推断能力与现实人格。",
+              "id": "REDORBLACK02.V1"
+            },
+            {
+              "text": "你想知道还有哪些牌可能回来，你会先看什么？",
+              "scene": "hand的另一情境",
+              "question_type": "situational_action",
+              "source_ids": [
+                "ROB_UPDATE"
+              ],
+              "modes": [],
+              "options": [
+                {
+                  "id": "A",
+                  "label": "先看自己的手牌数量和颜色",
+                  "signal": "puzzle_breaker"
+                },
+                {
+                  "id": "B",
+                  "label": "打开弃牌堆，翻它的统计",
+                  "signal": "collector"
+                }
+              ],
+              "design_purpose": "明置、弃牌和游戏中的牌组反馈",
+              "interpretation_boundary": "只解释这次情境的偏好；不由效率、胜负或未体验推断能力与现实人格。",
+              "id": "REDORBLACK02.ALT1"
+            },
+            {
+              "text": "弃牌时两色的后续都可能用到，你怎么挑？",
+              "scene": "hand的第三个场景",
+              "question_type": "situational_action",
+              "source_ids": [
+                "ROB_STORE"
+              ],
+              "modes": [],
+              "options": [
+                {
+                  "id": "A",
+                  "label": "先留几个不同用途的花牌、数字和 A",
+                  "signal": "build_alchemist"
+                },
+                {
+                  "id": "B",
+                  "label": "先把能连成一片的同色牌留住",
+                  "signal": "systems_builder"
+                }
+              ],
+              "design_purpose": "明置、弃牌和游戏中的牌组反馈",
+              "interpretation_boundary": "只解释这次情境的偏好；不由效率、胜负或未体验推断能力与现实人格。",
+              "id": "REDORBLACK02.ALT2"
+            }
+          ]
+        },
+        {
+          "id": "REDORBLACK03",
+          "number": 3,
+          "variants": [
+            {
+              "text": "小狐狸和蓝色小鱼都能选，你看重什么？",
+              "scene": "starter",
+              "question_type": "situational_action",
+              "source_ids": [
+                "ROB_PLAY"
+              ],
+              "modes": [],
+              "options": [
+                {
+                  "id": "A",
+                  "label": "选小狐狸，看看妙法怎么影响手牌选择",
+                  "signal": "build_alchemist"
+                },
+                {
+                  "id": "B",
+                  "label": "选蓝色小鱼，试试没玩过的奉天",
+                  "signal": "wanderer"
+                }
+              ],
+              "design_purpose": "孟姜给的起手角色与选项",
+              "interpretation_boundary": "只解释这次情境的偏好；不由效率、胜负或未体验推断能力与现实人格。",
+              "id": "REDORBLACK03.V1"
+            },
+            {
+              "text": "新开一趟，起手有小猫咪也有没选过的妖灵，你会？",
+              "scene": "starter的另一情境",
+              "question_type": "situational_action",
+              "source_ids": [
+                "ROB_PLAY"
+              ],
+              "modes": [],
+              "options": [
+                {
+                  "id": "A",
+                  "label": "接着用熟悉的小猫咪",
+                  "signal": "practice_seeker"
+                },
+                {
+                  "id": "B",
+                  "label": "先读新妖灵的技能，再用它开局",
+                  "signal": "wanderer"
+                }
+              ],
+              "design_purpose": "孟姜给的起手角色与选项",
+              "interpretation_boundary": "只解释这次情境的偏好；不由效率、胜负或未体验推断能力与现实人格。",
+              "id": "REDORBLACK03.ALT1"
+            },
+            {
+              "text": "孟姜寄来信，只能选一种属性提升，你会？",
+              "scene": "starter的第三个场景",
+              "question_type": "situational_action",
+              "source_ids": [
+                "ROB_PLAY"
+              ],
+              "modes": [],
+              "options": [
+                {
+                  "id": "A",
+                  "label": "把目前觉得最缺的补一补",
+                  "signal": "systems_builder"
+                },
+                {
+                  "id": "B",
+                  "label": "挑手上已经用得顺的方向继续养",
+                  "signal": "growth_keeper"
+                }
+              ],
+              "design_purpose": "孟姜给的起手角色与选项",
+              "interpretation_boundary": "只解释这次情境的偏好；不由效率、胜负或未体验推断能力与现实人格。",
+              "id": "REDORBLACK03.ALT2"
+            }
+          ]
+        },
+        {
+          "id": "REDORBLACK04",
+          "number": 4,
+          "variants": [
+            {
+              "text": "角色有一排刚获得的技能，你会怎么用？",
+              "scene": "notes",
+              "question_type": "situational_action",
+              "source_ids": [
+                "ROB_UPDATE"
+              ],
+              "modes": [],
+              "options": [
+                {
+                  "id": "A",
+                  "label": "等看完提示，试试前四项的快捷键",
+                  "signal": "practice_seeker"
+                },
+                {
+                  "id": "B",
+                  "label": "先用鼠标逐张查效果",
+                  "signal": "puzzle_breaker"
+                }
+              ],
+              "design_purpose": "实际技能提示和键鼠入口",
+              "interpretation_boundary": "只解释这次情境的偏好；不由效率、胜负或未体验推断能力与现实人格。",
+              "id": "REDORBLACK04.V1"
+            },
+            {
+              "text": "刚开一轮看到技能说明，你更想先研究哪张？",
+              "scene": "notes的另一情境",
+              "question_type": "situational_action",
+              "source_ids": [
+                "ROB_UPDATE"
+              ],
+              "modes": [],
+              "options": [
+                {
+                  "id": "A",
+                  "label": "跟自己最熟的玩法差别较大的",
+                  "signal": "play_inventor"
+                },
+                {
+                  "id": "B",
+                  "label": "跟现在手牌颜色正好接得上的",
+                  "signal": "build_alchemist"
+                }
+              ],
+              "design_purpose": "实际技能提示和键鼠入口",
+              "interpretation_boundary": "只解释这次情境的偏好；不由效率、胜负或未体验推断能力与现实人格。",
+              "id": "REDORBLACK04.ALT1"
+            },
+            {
+              "text": "技能位差不多满了又出现新技能，你会？",
+              "scene": "notes的第三个场景",
+              "question_type": "situational_action",
+              "source_ids": [
+                "ROB_UPDATE"
+              ],
+              "modes": [],
+              "options": [
+                {
+                  "id": "A",
+                  "label": "少留一项过去用得少的，换新的进来",
+                  "signal": "play_inventor"
+                },
+                {
+                  "id": "B",
+                  "label": "把旧组留住，免得这一轮改乱",
+                  "signal": "growth_keeper"
+                }
+              ],
+              "design_purpose": "实际技能提示和键鼠入口",
+              "interpretation_boundary": "只解释这次情境的偏好；不由效率、胜负或未体验推断能力与现实人格。",
+              "id": "REDORBLACK04.ALT2"
+            }
+          ]
+        },
+        {
+          "id": "REDORBLACK05",
+          "number": 5,
+          "variants": [
+            {
+              "text": "进商店见到封印符，你用不用这一趟？",
+              "scene": "seal",
+              "question_type": "situational_action",
+              "source_ids": [
+                "ROB_UPDATE"
+              ],
+              "modes": [],
+              "options": [
+                {
+                  "id": "A",
+                  "label": "先买一张封印符，准备收妖灵",
+                  "signal": "growth_keeper"
+                },
+                {
+                  "id": "B",
+                  "label": "先不买，用手里的技能继续下一关",
+                  "signal": "collector"
+                }
+              ],
+              "design_purpose": "封印符、妖灵和游戏商店",
+              "interpretation_boundary": "只解释这次情境的偏好；不由效率、胜负或未体验推断能力与现实人格。",
+              "id": "REDORBLACK05.V1"
+            },
+            {
+              "text": "遇到一只妖灵已经能用封印符，你想？",
+              "scene": "seal的另一情境",
+              "question_type": "situational_action",
+              "source_ids": [
+                "ROB_STORE"
+              ],
+              "modes": [],
+              "options": [
+                {
+                  "id": "A",
+                  "label": "花一张封印符，试着和这只结契",
+                  "signal": "collector"
+                },
+                {
+                  "id": "B",
+                  "label": "把符留着，等自己更想收的妖灵",
+                  "signal": "growth_keeper"
+                }
+              ],
+              "design_purpose": "封印符、妖灵和游戏商店",
+              "interpretation_boundary": "只解释这次情境的偏好；不由效率、胜负或未体验推断能力与现实人格。",
+              "id": "REDORBLACK05.ALT1"
+            },
+            {
+              "text": "还没确定想收哪只妖灵，你会先做什么？",
+              "scene": "seal的第三个场景",
+              "question_type": "situational_action",
+              "source_ids": [
+                "ROB_UPDATE"
+              ],
+              "modes": [],
+              "options": [
+                {
+                  "id": "A",
+                  "label": "翻自己的妖灵之书看缺哪类",
+                  "signal": "collector"
+                },
+                {
+                  "id": "B",
+                  "label": "先走到下一关，看看会遇上谁",
+                  "signal": "wanderer"
+                }
+              ],
+              "design_purpose": "封印符、妖灵和游戏商店",
+              "interpretation_boundary": "只解释这次情境的偏好；不由效率、胜负或未体验推断能力与现实人格。",
+              "id": "REDORBLACK05.ALT2"
+            }
+          ]
+        },
+        {
+          "id": "REDORBLACK06",
+          "number": 6,
+          "variants": [
+            {
+              "text": "图鉴长了不少，这次你想怎么翻？",
+              "scene": "book",
+              "question_type": "situational_action",
+              "source_ids": [
+                "ROB_UPDATE"
+              ],
+              "modes": [],
+              "options": [
+                {
+                  "id": "A",
+                  "label": "先去喜欢的妖灵那页看看它的技能",
+                  "signal": "role_player"
+                },
+                {
+                  "id": "B",
+                  "label": "用排序看哪一类过去没仔细看过",
+                  "signal": "collector"
+                }
+              ],
+              "design_purpose": "妖灵之书的分类与翻页",
+              "interpretation_boundary": "只解释这次情境的偏好；不由效率、胜负或未体验推断能力与现实人格。",
+              "id": "REDORBLACK06.V1"
+            },
+            {
+              "text": "刚收下了以前没见的妖灵，你点哪儿？",
+              "scene": "book的另一情境",
+              "question_type": "situational_action",
+              "source_ids": [
+                "ROB_STORE"
+              ],
+              "modes": [],
+              "options": [
+                {
+                  "id": "A",
+                  "label": "先看新技能能不能接上手里的牌",
+                  "signal": "build_alchemist"
+                },
+                {
+                  "id": "B",
+                  "label": "翻图鉴认清它的外形和来历",
+                  "signal": "collector"
+                }
+              ],
+              "design_purpose": "妖灵之书的分类与翻页",
+              "interpretation_boundary": "只解释这次情境的偏好；不由效率、胜负或未体验推断能力与现实人格。",
+              "id": "REDORBLACK06.ALT1"
+            },
+            {
+              "text": "回到妖灵之书发现有几个熟面孔，你会？",
+              "scene": "book的第三个场景",
+              "question_type": "situational_action",
+              "source_ids": [
+                "ROB_UPDATE"
+              ],
+              "modes": [],
+              "options": [
+                {
+                  "id": "A",
+                  "label": "把已用过的几个排出来再比较",
+                  "signal": "puzzle_breaker"
+                },
+                {
+                  "id": "B",
+                  "label": "翻一翻那些还不了解的中间页",
+                  "signal": "wanderer"
+                }
+              ],
+              "design_purpose": "妖灵之书的分类与翻页",
+              "interpretation_boundary": "只解释这次情境的偏好；不由效率、胜负或未体验推断能力与现实人格。",
+              "id": "REDORBLACK06.ALT2"
+            }
+          ]
+        },
+        {
+          "id": "REDORBLACK07",
+          "number": 7,
+          "variants": [
+            {
+              "text": "走到随机事件，面板有几个新选项，你先看？",
+              "scene": "journey",
+              "question_type": "situational_action",
+              "source_ids": [
+                "ROB_UPDATE"
+              ],
+              "modes": [],
+              "options": [
+                {
+                  "id": "A",
+                  "label": "看看要消耗多少魂晶",
+                  "signal": "systems_builder"
+                },
+                {
+                  "id": "B",
+                  "label": "读一读选中的话这段故事会去哪儿",
+                  "signal": "story_keeper"
+                }
+              ],
+              "design_purpose": "随机章节、新事件和魂晶",
+              "interpretation_boundary": "只解释这次情境的偏好；不由效率、胜负或未体验推断能力与现实人格。",
+              "id": "REDORBLACK07.V1"
+            },
+            {
+              "text": "旅途还没走完，魂晶已经不多，你会？",
+              "scene": "journey的另一情境",
+              "question_type": "situational_action",
+              "source_ids": [
+                "ROB_UPDATE"
+              ],
+              "modes": [],
+              "options": [
+                {
+                  "id": "A",
+                  "label": "先把没必要的花销压住",
+                  "signal": "growth_keeper"
+                },
+                {
+                  "id": "B",
+                  "label": "碰到很想试的选项就用一次，看看结果",
+                  "signal": "play_inventor"
+                }
+              ],
+              "design_purpose": "随机章节、新事件和魂晶",
+              "interpretation_boundary": "只解释这次情境的偏好；不由效率、胜负或未体验推断能力与现实人格。",
+              "id": "REDORBLACK07.ALT1"
+            },
+            {
+              "text": "看到新增的挑战入口，你会怎么走？",
+              "scene": "journey的第三个场景",
+              "question_type": "situational_action",
+              "source_ids": [
+                "ROB_UPDATE"
+              ],
+              "modes": [],
+              "options": [
+                {
+                  "id": "A",
+                  "label": "选挑战，想看看能提前得到什么能力",
+                  "signal": "wanderer"
+                },
+                {
+                  "id": "B",
+                  "label": "沿原来的章节继续，不乱这次的节奏",
+                  "signal": "growth_keeper"
+                }
+              ],
+              "design_purpose": "随机章节、新事件和魂晶",
+              "interpretation_boundary": "只解释这次情境的偏好；不由效率、胜负或未体验推断能力与现实人格。",
+              "id": "REDORBLACK07.ALT2"
+            }
+          ]
+        },
+        {
+          "id": "REDORBLACK08",
+          "number": 8,
+          "variants": [
+            {
+              "text": "点到一张现在不能用的牌，响起提醒，你会？",
+              "scene": "voice",
+              "question_type": "situational_action",
+              "source_ids": [
+                "ROB_UPDATE"
+              ],
+              "modes": [],
+              "options": [
+                {
+                  "id": "A",
+                  "label": "换能打的牌，先把这一回合走完",
+                  "signal": "quest_board"
+                },
+                {
+                  "id": "B",
+                  "label": "先停一下看是哪条规则卡住了",
+                  "signal": "puzzle_breaker"
+                }
+              ],
+              "design_purpose": "牌面提示和妖灵的普通演出",
+              "interpretation_boundary": "只解释这次情境的偏好；不由效率、胜负或未体验推断能力与现实人格。",
+              "id": "REDORBLACK08.V1"
+            },
+            {
+              "text": "新遇到的妖灵在牌局里说话，你会先留意？",
+              "scene": "voice的另一情境",
+              "question_type": "situational_action",
+              "source_ids": [
+                "ROB_STORE"
+              ],
+              "modes": [],
+              "options": [
+                {
+                  "id": "A",
+                  "label": "看它发言时画面和文字怎么变",
+                  "signal": "style_director"
+                },
+                {
+                  "id": "B",
+                  "label": "听完它口气怎样再继续",
+                  "signal": "role_player"
+                }
+              ],
+              "design_purpose": "牌面提示和妖灵的普通演出",
+              "interpretation_boundary": "只解释这次情境的偏好；不由效率、胜负或未体验推断能力与现实人格。",
+              "id": "REDORBLACK08.ALT1"
+            },
+            {
+              "text": "看到对面妖灵身边有技能说明，你想怎么跟？",
+              "scene": "voice的第三个场景",
+              "question_type": "situational_action",
+              "source_ids": [
+                "ROB_PLAY"
+              ],
+              "modes": [],
+              "options": [
+                {
+                  "id": "A",
+                  "label": "边出牌边留意刚出现的效果",
+                  "signal": "feedback_engine"
+                },
+                {
+                  "id": "B",
+                  "label": "开头先读完，再看要留哪色",
+                  "signal": "puzzle_breaker"
+                }
+              ],
+              "design_purpose": "牌面提示和妖灵的普通演出",
+              "interpretation_boundary": "只解释这次情境的偏好；不由效率、胜负或未体验推断能力与现实人格。",
+              "id": "REDORBLACK08.ALT2"
+            }
+          ]
+        },
+        {
+          "id": "REDORBLACK09",
+          "number": 9,
+          "variants": [
+            {
+              "text": "想起刚掉进妖灵世界的那段，你先想到什么？",
+              "scene": "first-memory",
+              "question_type": "experience_reflection",
+              "source_ids": [
+                "ROB_STORE"
+              ],
+              "modes": [],
+              "options": [
+                {
+                  "id": "A",
+                  "label": "孟姜救下你以后开始教你扑克牌",
+                  "signal": "story_keeper"
+                },
+                {
+                  "id": "B",
+                  "label": "自己选到第一只妖灵时的样子",
+                  "signal": "role_player"
+                }
+              ],
+              "design_purpose": "回想孟姜和初始妖灵",
+              "interpretation_boundary": "只解释这次情境的偏好；不由效率、胜负或未体验推断能力与现实人格。",
+              "id": "REDORBLACK09.V1"
+            },
+            {
+              "text": "再次开旅程，你更想保留哪个习惯？",
+              "scene": "first-memory的另一情境",
+              "question_type": "experience_reflection",
+              "source_ids": [
+                "ROB_PLAY"
+              ],
+              "modes": [],
+              "options": [
+                {
+                  "id": "A",
+                  "label": "总用自己熟悉的那只起手",
+                  "signal": "growth_keeper"
+                },
+                {
+                  "id": "B",
+                  "label": "每次换一只，重新理解红黑规则",
+                  "signal": "play_inventor"
+                }
+              ],
+              "design_purpose": "回想孟姜和初始妖灵",
+              "interpretation_boundary": "只解释这次情境的偏好；不由效率、胜负或未体验推断能力与现实人格。",
+              "id": "REDORBLACK09.ALT1"
+            },
+            {
+              "text": "哪一种起手印象更让你注意《红或黑》？",
+              "scene": "first-memory的第三个场景",
+              "question_type": "experience_reflection",
+              "source_ids": [
+                "ROB_PLAY"
+              ],
+              "modes": [],
+              "options": [
+                {
+                  "id": "A",
+                  "label": "小狐狸的妙法带来的手牌变化",
+                  "signal": "build_alchemist"
+                },
+                {
+                  "id": "B",
+                  "label": "蓝色小鱼和其他妖灵外形的差别",
+                  "signal": "style_director"
+                }
+              ],
+              "design_purpose": "回想孟姜和初始妖灵",
+              "interpretation_boundary": "只解释这次情境的偏好；不由效率、胜负或未体验推断能力与现实人格。",
+              "id": "REDORBLACK09.ALT2"
+            }
+          ]
+        },
+        {
+          "id": "REDORBLACK10",
+          "number": 10,
+          "variants": [
+            {
+              "text": "只记一件这轮最满意的事，你会选？",
+              "scene": "collect-memory",
+              "question_type": "experience_reflection",
+              "source_ids": [
+                "ROB_STORE"
+              ],
+              "modes": [],
+              "options": [
+                {
+                  "id": "A",
+                  "label": "凑出一组自己真爱用的技能",
+                  "signal": "build_alchemist"
+                },
+                {
+                  "id": "B",
+                  "label": "封印到妖灵之书里一直没见的那只",
+                  "signal": "collector"
+                }
+              ],
+              "design_purpose": "回想图鉴和封印",
+              "interpretation_boundary": "只解释这次情境的偏好；不由效率、胜负或未体验推断能力与现实人格。",
+              "id": "REDORBLACK10.V1"
+            },
+            {
+              "text": "翻图鉴时哪种感觉更想重来？",
+              "scene": "collect-memory的另一情境",
+              "question_type": "experience_reflection",
+              "source_ids": [
+                "ROB_UPDATE"
+              ],
+              "modes": [],
+              "options": [
+                {
+                  "id": "A",
+                  "label": "从外形先认出一路跟自己来的妖灵",
+                  "signal": "role_player"
+                },
+                {
+                  "id": "B",
+                  "label": "看到几张没见过的页面陆续补上",
+                  "signal": "collector"
+                }
+              ],
+              "design_purpose": "回想图鉴和封印",
+              "interpretation_boundary": "只解释这次情境的偏好；不由效率、胜负或未体验推断能力与现实人格。",
+              "id": "REDORBLACK10.ALT1"
+            },
+            {
+              "text": "想起商店的封印符，你更喜欢什么节奏？",
+              "scene": "collect-memory的第三个场景",
+              "question_type": "experience_reflection",
+              "source_ids": [
+                "ROB_STORE"
+              ],
+              "modes": [],
+              "options": [
+                {
+                  "id": "A",
+                  "label": "看到新面孔时就愿意试一回",
+                  "signal": "wanderer"
+                },
+                {
+                  "id": "B",
+                  "label": "存一张给特别喜欢的妖灵",
+                  "signal": "growth_keeper"
+                }
+              ],
+              "design_purpose": "回想图鉴和封印",
+              "interpretation_boundary": "只解释这次情境的偏好；不由效率、胜负或未体验推断能力与现实人格。",
+              "id": "REDORBLACK10.ALT2"
+            }
+          ]
+        },
+        {
+          "id": "REDORBLACK11",
+          "number": 11,
+          "variants": [
+            {
+              "text": "哪种时刻最能让你想起自己玩过这款？",
+              "scene": "rules-memory",
+              "question_type": "experience_reflection",
+              "source_ids": [
+                "ROB_STORE"
+              ],
+              "modes": [],
+              "options": [
+                {
+                  "id": "A",
+                  "label": "第一张牌一下定住这回合的颜色",
+                  "signal": "systems_builder"
+                },
+                {
+                  "id": "B",
+                  "label": "大一点的挡牌回来变成明牌",
+                  "signal": "feedback_engine"
+                }
+              ],
+              "design_purpose": "回顾红黑与真正的牌面取舍",
+              "interpretation_boundary": "只解释这次情境的偏好；不由效率、胜负或未体验推断能力与现实人格。",
+              "id": "REDORBLACK11.V1"
+            },
+            {
+              "text": "说起最顺的一盘，你更容易回想哪一处？",
+              "scene": "rules-memory的另一情境",
+              "question_type": "experience_reflection",
+              "source_ids": [
+                "ROB_UPDATE"
+              ],
+              "modes": [],
+              "options": [
+                {
+                  "id": "A",
+                  "label": "一轮里已经能安排好同色牌的顺序",
+                  "signal": "practice_seeker"
+                },
+                {
+                  "id": "B",
+                  "label": "从弃牌统计发现还剩哪些牌",
+                  "signal": "puzzle_breaker"
+                }
+              ],
+              "design_purpose": "回顾红黑与真正的牌面取舍",
+              "interpretation_boundary": "只解释这次情境的偏好；不由效率、胜负或未体验推断能力与现实人格。",
+              "id": "REDORBLACK11.ALT1"
+            },
+            {
+              "text": "如果只回去练一种牌面经验，你想练？",
+              "scene": "rules-memory的第三个场景",
+              "question_type": "experience_reflection",
+              "source_ids": [
+                "ROB_PLAY"
+              ],
+              "modes": [],
+              "options": [
+                {
+                  "id": "A",
+                  "label": "该留哪色、什么时候换开局色",
+                  "signal": "practice_seeker"
+                },
+                {
+                  "id": "B",
+                  "label": "弃牌后能不能看懂手里还缺什么",
+                  "signal": "systems_builder"
+                }
+              ],
+              "design_purpose": "回顾红黑与真正的牌面取舍",
+              "interpretation_boundary": "只解释这次情境的偏好；不由效率、胜负或未体验推断能力与现实人格。",
+              "id": "REDORBLACK11.ALT2"
+            }
+          ]
+        },
+        {
+          "id": "REDORBLACK12",
+          "number": 12,
+          "variants": [
+            {
+              "text": "旅途更新以后，什么最容易让你再开一趟？",
+              "scene": "trip-memory",
+              "question_type": "experience_reflection",
+              "source_ids": [
+                "ROB_UPDATE"
+              ],
+              "modes": [],
+              "options": [
+                {
+                  "id": "A",
+                  "label": "试试在更少技能位里搭出一组",
+                  "signal": "build_alchemist"
+                },
+                {
+                  "id": "B",
+                  "label": "看新的章节选择还会碰到什么妖灵",
+                  "signal": "wanderer"
+                }
+              ],
+              "design_purpose": "回顾一趟旅程怎样往下走",
+              "interpretation_boundary": "只解释这次情境的偏好；不由效率、胜负或未体验推断能力与现实人格。",
+              "id": "REDORBLACK12.V1"
+            },
+            {
+              "text": "还想过一遍某段时，你更记得哪一幕？",
+              "scene": "trip-memory的另一情境",
+              "question_type": "experience_reflection",
+              "source_ids": [
+                "ROB_STORE"
+              ],
+              "modes": [],
+              "options": [
+                {
+                  "id": "A",
+                  "label": "一个妖灵的普通台词让你停了下来",
+                  "signal": "role_player"
+                },
+                {
+                  "id": "B",
+                  "label": "一场随机事件让这趟走法改了",
+                  "signal": "story_keeper"
+                }
+              ],
+              "design_purpose": "回顾一趟旅程怎样往下走",
+              "interpretation_boundary": "只解释这次情境的偏好；不由效率、胜负或未体验推断能力与现实人格。",
+              "id": "REDORBLACK12.ALT1"
+            },
+            {
+              "text": "想留住这一轮，你会更在意哪件事？",
+              "scene": "trip-memory的第三个场景",
+              "question_type": "experience_reflection",
+              "source_ids": [
+                "ROB_UPDATE"
+              ],
+              "modes": [],
+              "options": [
+                {
+                  "id": "A",
+                  "label": "妖灵之书添了几次自己想留的记录",
+                  "signal": "collector"
+                },
+                {
+                  "id": "B",
+                  "label": "魂晶没空还能走完剩下的章节",
+                  "signal": "systems_builder"
+                }
+              ],
+              "design_purpose": "回顾一趟旅程怎样往下走",
+              "interpretation_boundary": "只解释这次情境的偏好；不由效率、胜负或未体验推断能力与现实人格。",
+              "id": "REDORBLACK12.ALT2"
+            }
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "id": "ROB_STORE",
+          "title": "RedOrBlack Windows 简中 Steam 正式公开商店",
+          "url": "https://store.steampowered.com/app/4416760/Red_or_Black_Poker_Slay/?l=schinese",
+          "kind": "official_store",
+          "checked_at": "2026-12-01",
+          "supports": [
+            "版本、孟姜、红黑轮次、数字牌、封印符、妖灵之书、正常台词、随机章节。"
+          ],
+          "limits": "不用于证明人格信号；不采用易变价格、伤害或数量。"
+        },
+        {
+          "id": "ROB_PLAY",
+          "title": "Windows 同 App 实玩评测与角色选项",
+          "url": "https://store.steampowered.com/app/4416760/Red_or_Black_Poker_Slay/?curator_clanid=45063541&l=schinese",
+          "kind": "firsthand",
+          "checked_at": "2026-12-01",
+          "supports": [
+            "同款实际公开 EA 评测的起手妖灵小狐狸、蓝色小鱼、小猫咪、孟姜信件一次只选一个属性、开局技能说明与手牌面板；颜色规则与官方互证。"
+          ],
+          "limits": "不用于证明人格信号；不采用易变价格、伤害或数量。"
+        },
+        {
+          "id": "ROB_UPDATE",
+          "title": "原 Steam 开发者公开发行更新",
+          "url": "https://api.steampowered.com/ISteamNews/GetNewsForApp/v2/?appid=4416760&count=18",
+          "kind": "official_update",
+          "checked_at": "2026-12-01",
+          "supports": [
+            "1848664643344268 章节改为 13、魂晶和挑战事件、四个技能快捷键；1845383656377230 图鉴翻页、商店；1843481262696954 图鉴排序与弃牌统计；1841579228668886 不可选牌语音。"
+          ],
+          "limits": "不用于证明人格信号；不采用易变价格、伤害或数量。"
+        }
+      ],
+      "version": "0.5.0+b635c36ac1ac"
+    },
+    {
+      "id": "galaxyhunter486",
+      "title": "星河猎队",
+      "game_ids": [
+        "steam-4246520"
+      ],
+      "scope": "Starbooom Games《星河猎队》 / Galaxy Hunter，Steam Windows 与 macOS 本体 2026-09-23 正式发售。",
+      "author_review": "source_checked_and_editorially_revised",
+      "player_trial": "not_performed",
+      "status": "released_exploratory",
+      "editorial_notes": [
+        {
+          "id": "GALAXYHUNTER486_store",
+          "title": "Steam 正式条目与玩法",
+          "url": "https://store.steampowered.com/app/4246520/Galaxy_Hunter/?l=schinese",
+          "kind": "official_product",
+          "checked_at": "2026-12-01",
+          "supports": [
+            "正式 PC、不同猎人的能力、车辆、牌组、游戏内补给货币和控制器。"
+          ],
+          "limits": "Starbooom Games《星河猎队》 / Galaxy Hunter，Steam Windows 与 macOS 本体 2026-09-23 正式发售。 采用已上线的横向分支世界地图，和正式版三名猎人、战车、宠物、卡牌、商店、遗物。旧截图的关号仅为画面取证，不作为现行路线编号。"
+        },
+        {
+          "id": "GALAXYHUNTER486_newmap",
+          "title": "Starbooom Games 横向分支地图已上线",
+          "url": "https://steamcommunity.com/games/4246520/announcements/detail/717920261052041739",
+          "kind": "official_product",
+          "checked_at": "2026-12-01",
+          "supports": [
+            "已开放章节地图，存在普通、精英、特殊事件、商店等节点，进入下一章恢复。旧档可从已解锁处继续。"
+          ],
+          "limits": "Starbooom Games《星河猎队》 / Galaxy Hunter，Steam Windows 与 macOS 本体 2026-09-23 正式发售。 采用已上线的横向分支世界地图，和正式版三名猎人、战车、宠物、卡牌、商店、遗物。旧截图的关号仅为画面取证，不作为现行路线编号。"
+        },
+        {
+          "id": "GALAXYHUNTER486_elite",
+          "title": "Starbooom Games 正式服难度与遗物补丁",
+          "url": "https://steamcommunity.com/games/4246520/announcements/detail/714540024688803875",
+          "kind": "official_product",
+          "checked_at": "2026-12-01",
+          "supports": [
+            "前三章更新、精英节点通关后可获得遗物。"
+          ],
+          "limits": "Starbooom Games《星河猎队》 / Galaxy Hunter，Steam Windows 与 macOS 本体 2026-09-23 正式发售。 采用已上线的横向分支世界地图，和正式版三名猎人、战车、宠物、卡牌、商店、遗物。旧截图的关号仅为画面取证，不作为现行路线编号。"
+        },
+        {
+          "id": "GALAXYHUNTER486_controller",
+          "title": "Starbooom Games 输入与界面说明",
+          "url": "https://steamcommunity.com/games/4246520/announcements/detail/683013558653419558",
+          "kind": "official_product",
+          "checked_at": "2026-12-01",
+          "supports": [
+            "可以使用手柄浏览菜单、选卡及玩完整回合。"
+          ],
+          "limits": "Starbooom Games《星河猎队》 / Galaxy Hunter，Steam Windows 与 macOS 本体 2026-09-23 正式发售。 采用已上线的横向分支世界地图，和正式版三名猎人、战车、宠物、卡牌、商店、遗物。旧截图的关号仅为画面取证，不作为现行路线编号。"
+        },
+        {
+          "id": "GALAXYHUNTER486_ach",
+          "title": "Steam 本体简中成就表",
+          "url": "https://steamcommunity.com/achievements/4246520?l=schinese",
+          "kind": "official_product",
+          "checked_at": "2026-12-01",
+          "supports": [
+            "普通模式、铁棘履带舱、芯核、蜂闪、洛克・岩熔、利昂・齿轮、快速治疗等中文名。"
+          ],
+          "limits": "Starbooom Games《星河猎队》 / Galaxy Hunter，Steam Windows 与 macOS 本体 2026-09-23 正式发售。 采用已上线的横向分支世界地图，和正式版三名猎人、战车、宠物、卡牌、商店、遗物。旧截图的关号仅为画面取证，不作为现行路线编号。"
+        },
+        {
+          "id": "GALAXYHUNTER486_curation",
+          "title": "Steam 实际玩家与游理游据体验",
+          "url": "https://store.steampowered.com/app/4246520/Galaxy_Hunter/?curator_clanid=44110339&l=schinese",
+          "kind": "official_product",
+          "checked_at": "2026-12-01",
+          "supports": [
+            "三人一宠，战车共用生命，买遗物、商店补给、可跳过卡牌奖励、可管理牌组。"
+          ],
+          "limits": "Starbooom Games《星河猎队》 / Galaxy Hunter，Steam Windows 与 macOS 本体 2026-09-23 正式发售。 采用已上线的横向分支世界地图，和正式版三名猎人、战车、宠物、卡牌、商店、遗物。旧截图的关号仅为画面取证，不作为现行路线编号。"
+        },
+        {
+          "id": "GALAXYHUNTER486_clip",
+          "title": "开发者中文实机操作示范",
+          "url": "https://video.akamai.steamstatic.com/store_trailers/4246520/782659545/af9efc32d26e40207cfa692a3c53871de03d2af9/1789629053/hls_264_master.m3u8?t=1789630097",
+          "kind": "official_product",
+          "checked_at": "2026-12-01",
+          "supports": [
+            "卡牌手选、可见护盾、治疗、能量、提示卡及宠物图标；整个视频只取持续可见的普通游戏 UI。"
+          ],
+          "limits": "Starbooom Games《星河猎队》 / Galaxy Hunter，Steam Windows 与 macOS 本体 2026-09-23 正式发售。 采用已上线的横向分支世界地图，和正式版三名猎人、战车、宠物、卡牌、商店、遗物。旧截图的关号仅为画面取证，不作为现行路线编号。"
+        },
+        {
+          "id": "GALAXYHUNTER486_同队组合",
+          "title": "Starbooom Games 正式 PC 截图 · 同队组合",
+          "url": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4246520/8a01d88a77d6d510fc00782f998bfd3671a9a1b2/ss_8a01d88a77d6d510fc00782f998bfd3671a9a1b2.1920x1080.jpg?t=1791628836",
+          "kind": "official_product",
+          "checked_at": "2026-12-01",
+          "supports": [
+            "重装/射手/魔法分栏，三名猎人、铁棘履带舱、芯核独立换位入口，展示利昂・齿轮等级与守护牌增益。"
+          ],
+          "limits": "Starbooom Games《星河猎队》 / Galaxy Hunter，Steam Windows 与 macOS 本体 2026-09-23 正式发售。 采用已上线的横向分支世界地图，和正式版三名猎人、战车、宠物、卡牌、商店、遗物。旧截图的关号仅为画面取证，不作为现行路线编号。"
+        },
+        {
+          "id": "GALAXYHUNTER486_菇林状态浮窗",
+          "title": "Starbooom Games 正式 PC 截图 · 菇林状态浮窗",
+          "url": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4246520/4e82db7b855c8434f1233586be849f9dd49a1d1a/ss_4e82db7b855c8434f1233586be849f9dd49a1d1a.1920x1080.jpg?t=1791628836",
+          "kind": "official_product",
+          "checked_at": "2026-12-01",
+          "supports": [
+            "菇林异星画面，怪物身旁小图标，能量、状态说明、牌和结束回合同屏。"
+          ],
+          "limits": "Starbooom Games《星河猎队》 / Galaxy Hunter，Steam Windows 与 macOS 本体 2026-09-23 正式发售。 采用已上线的横向分支世界地图，和正式版三名猎人、战车、宠物、卡牌、商店、遗物。旧截图的关号仅为画面取证，不作为现行路线编号。"
+        },
+        {
+          "id": "GALAXYHUNTER486_紫色岩地牌组",
+          "title": "Starbooom Games 正式 PC 截图 · 紫色岩地牌组",
+          "url": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4246520/1acb0b32a67583385ded18e4b9f9536276275838/ss_1acb0b32a67583385ded18e4b9f9536276275838.1920x1080.jpg?t=1791628836",
+          "kind": "official_product",
+          "checked_at": "2026-12-01",
+          "supports": [
+            "紫色岩地里战车和队员、下方带费用的防御牌和其他卡，同屏结束回合。"
+          ],
+          "limits": "Starbooom Games《星河猎队》 / Galaxy Hunter，Steam Windows 与 macOS 本体 2026-09-23 正式发售。 采用已上线的横向分支世界地图，和正式版三名猎人、战车、宠物、卡牌、商店、遗物。旧截图的关号仅为画面取证，不作为现行路线编号。"
+        },
+        {
+          "id": "GALAXYHUNTER486_星异地图护罩",
+          "title": "Starbooom Games 正式 PC 截图 · 星异地图护罩",
+          "url": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4246520/39838c34df0a5c942e8b95142834ceb61a6516fa/ss_39838c34df0a5c942e8b95142834ceb61a6516fa.1920x1080.jpg?t=1791628836",
+          "kind": "official_product",
+          "checked_at": "2026-12-01",
+          "supports": [
+            "异星生物场景、车前亮蓝色效果、宠物与手牌，数值和状态图标。"
+          ],
+          "limits": "Starbooom Games《星河猎队》 / Galaxy Hunter，Steam Windows 与 macOS 本体 2026-09-23 正式发售。 采用已上线的横向分支世界地图，和正式版三名猎人、战车、宠物、卡牌、商店、遗物。旧截图的关号仅为画面取证，不作为现行路线编号。"
+        },
+        {
+          "id": "GALAXYHUNTER486_白色履足车",
+          "title": "Starbooom Games 正式 PC 截图 · 白色履足车",
+          "url": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4246520/98122009a433129b41a7a81fc727bb78de42e7d7/ss_98122009a433129b41a7a81fc727bb78de42e7d7.1920x1080.jpg?t=1791628836",
+          "kind": "official_product",
+          "checked_at": "2026-12-01",
+          "supports": [
+            "车队同屏，上方不同图标，治疗及防御牌、战车生命信息。"
+          ],
+          "limits": "Starbooom Games《星河猎队》 / Galaxy Hunter，Steam Windows 与 macOS 本体 2026-09-23 正式发售。 采用已上线的横向分支世界地图，和正式版三名猎人、战车、宠物、卡牌、商店、遗物。旧截图的关号仅为画面取证，不作为现行路线编号。"
+        }
+      ],
+      "modes": [
+        {
+          "id": "default",
+          "label": "Starbooom Games《星河猎队》 / Galaxy Hunter，Steam Windows 与 macOS 本体 2026-09-23 正式发售。",
+          "initial_variants": {}
+        }
+      ],
+      "slots": [
+        {
+          "id": "GALAXYHUNTER48601",
+          "number": 1,
+          "variants": [
+            {
+              "scene": "positions",
+              "text": "小队还差一人，你补重装，还是补魔法猎人？",
+              "question_type": "situational_action",
+              "source_ids": [
+                "GALAXYHUNTER486_同队组合"
+              ],
+              "modes": [],
+              "options": [
+                {
+                  "id": "A",
+                  "label": "补一个重装",
+                  "signal": "build_alchemist"
+                },
+                {
+                  "id": "B",
+                  "label": "补一名魔法猎人",
+                  "signal": "play_inventor"
+                }
+              ],
+              "design_purpose": "组队怎么选",
+              "interpretation_boundary": " 采用已上线的横向分支世界地图，和正式版三名猎人、战车、宠物、卡牌、商店、遗物。旧截图的关号仅为画面取证，不作为现行路线编号。",
+              "id": "GALAXYHUNTER48601.V1"
+            },
+            {
+              "scene": "vehicle",
+              "text": "猎人选好了。你保留铁棘履带舱，还是换车试？",
+              "question_type": "situational_action",
+              "source_ids": [
+                "GALAXYHUNTER486_同队组合"
+              ],
+              "modes": [],
+              "options": [
+                {
+                  "id": "A",
+                  "label": "换辆车看看新配法",
+                  "signal": "play_inventor"
+                },
+                {
+                  "id": "B",
+                  "label": "照常用铁棘履带舱",
+                  "signal": "practice_seeker"
+                }
+              ],
+              "design_purpose": "组队怎么选",
+              "interpretation_boundary": " 采用已上线的横向分支世界地图，和正式版三名猎人、战车、宠物、卡牌、商店、遗物。旧截图的关号仅为画面取证，不作为现行路线编号。",
+              "id": "GALAXYHUNTER48601.ALT1"
+            },
+            {
+              "scene": "pet",
+              "text": "利昂领队时，你用熟悉的芯核，还是换只宠物？",
+              "question_type": "situational_action",
+              "source_ids": [
+                "GALAXYHUNTER486_同队组合"
+              ],
+              "modes": [],
+              "options": [
+                {
+                  "id": "A",
+                  "label": "继续让芯核上",
+                  "signal": "practice_seeker"
+                },
+                {
+                  "id": "B",
+                  "label": "换只宠物试配合",
+                  "signal": "wanderer"
+                }
+              ],
+              "design_purpose": "组队怎么选",
+              "interpretation_boundary": " 采用已上线的横向分支世界地图，和正式版三名猎人、战车、宠物、卡牌、商店、遗物。旧截图的关号仅为画面取证，不作为现行路线编号。",
+              "id": "GALAXYHUNTER48601.ALT2"
+            }
+          ]
+        },
+        {
+          "id": "GALAXYHUNTER48602",
+          "number": 2,
+          "variants": [
+            {
+              "scene": "slots",
+              "text": "配队页同时有职业和等级。你先看哪一项？",
+              "question_type": "situational_action",
+              "source_ids": [
+                "GALAXYHUNTER486_同队组合"
+              ],
+              "modes": [],
+              "options": [
+                {
+                  "id": "A",
+                  "label": "先看谁已练出等级",
+                  "signal": "growth_keeper"
+                },
+                {
+                  "id": "B",
+                  "label": "先把三个人的分工排好",
+                  "signal": "social_spark"
+                }
+              ],
+              "design_purpose": "开一局前先看什么",
+              "interpretation_boundary": " 采用已上线的横向分支世界地图，和正式版三名猎人、战车、宠物、卡牌、商店、遗物。旧截图的关号仅为画面取证，不作为现行路线编号。",
+              "id": "GALAXYHUNTER48602.V1"
+            },
+            {
+              "scene": "rebuild",
+              "text": "下一局换队，你只换洛克，还是连战车都换？",
+              "question_type": "situational_action",
+              "source_ids": [
+                "GALAXYHUNTER486_ach"
+              ],
+              "modes": [],
+              "options": [
+                {
+                  "id": "A",
+                  "label": "只换一名猎人看看",
+                  "signal": "practice_seeker"
+                },
+                {
+                  "id": "B",
+                  "label": "战车搭配也换一下",
+                  "signal": "play_inventor"
+                }
+              ],
+              "design_purpose": "开一局前先看什么",
+              "interpretation_boundary": " 采用已上线的横向分支世界地图，和正式版三名猎人、战车、宠物、卡牌、商店、遗物。旧截图的关号仅为画面取证，不作为现行路线编号。",
+              "id": "GALAXYHUNTER48602.ALT1"
+            },
+            {
+              "scene": "input",
+              "text": "开始前挑操作方式，你用手柄选牌，还是继续用鼠标？",
+              "question_type": "situational_action",
+              "source_ids": [
+                "GALAXYHUNTER486_controller"
+              ],
+              "modes": [],
+              "options": [
+                {
+                  "id": "A",
+                  "label": "用习惯的鼠标",
+                  "signal": "practice_seeker"
+                },
+                {
+                  "id": "B",
+                  "label": "改用手柄浏览和选牌",
+                  "signal": "wanderer"
+                }
+              ],
+              "design_purpose": "开一局前先看什么",
+              "interpretation_boundary": " 采用已上线的横向分支世界地图，和正式版三名猎人、战车、宠物、卡牌、商店、遗物。旧截图的关号仅为画面取证，不作为现行路线编号。",
+              "id": "GALAXYHUNTER48602.ALT2"
+            }
+          ]
+        },
+        {
+          "id": "GALAXYHUNTER48603",
+          "number": 3,
+          "variants": [
+            {
+              "scene": "nodes",
+              "text": "岔路上有商店和特殊事件。你先去哪边？",
+              "question_type": "situational_action",
+              "source_ids": [
+                "GALAXYHUNTER486_newmap"
+              ],
+              "modes": [],
+              "options": [
+                {
+                  "id": "A",
+                  "label": "先进商店把补给补上",
+                  "signal": "practice_seeker"
+                },
+                {
+                  "id": "B",
+                  "label": "先看特殊事件是什么",
+                  "signal": "wanderer"
+                }
+              ],
+              "design_purpose": "走哪条分支",
+              "interpretation_boundary": " 采用已上线的横向分支世界地图，和正式版三名猎人、战车、宠物、卡牌、商店、遗物。旧截图的关号仅为画面取证，不作为现行路线编号。",
+              "id": "GALAXYHUNTER48603.V1"
+            },
+            {
+              "scene": "hardnode",
+              "text": "精英节点和普通节点并排，你会绕向哪边？",
+              "question_type": "situational_action",
+              "source_ids": [
+                "GALAXYHUNTER486_elite"
+              ],
+              "modes": [],
+              "options": [
+                {
+                  "id": "A",
+                  "label": "走普通路线慢慢攒资源",
+                  "signal": "practice_seeker"
+                },
+                {
+                  "id": "B",
+                  "label": "去精英节点争取遗物",
+                  "signal": "rank_worker"
+                }
+              ],
+              "design_purpose": "走哪条分支",
+              "interpretation_boundary": " 采用已上线的横向分支世界地图，和正式版三名猎人、战车、宠物、卡牌、商店、遗物。旧截图的关号仅为画面取证，不作为现行路线编号。",
+              "id": "GALAXYHUNTER48603.ALT1"
+            },
+            {
+              "scene": "margin",
+              "text": "快到下一章了，你直奔开章恢复，还是先绕商店？",
+              "question_type": "situational_action",
+              "source_ids": [
+                "GALAXYHUNTER486_newmap"
+              ],
+              "modes": [],
+              "options": [
+                {
+                  "id": "A",
+                  "label": "向章尾进发",
+                  "signal": "quest_board"
+                },
+                {
+                  "id": "B",
+                  "label": "上一趟商店再走",
+                  "signal": "build_alchemist"
+                }
+              ],
+              "design_purpose": "走哪条分支",
+              "interpretation_boundary": " 采用已上线的横向分支世界地图，和正式版三名猎人、战车、宠物、卡牌、商店、遗物。旧截图的关号仅为画面取证，不作为现行路线编号。",
+              "id": "GALAXYHUNTER48603.ALT2"
+            }
+          ]
+        },
+        {
+          "id": "GALAXYHUNTER48604",
+          "number": 4,
+          "variants": [
+            {
+              "scene": "shopcoins",
+              "text": "到了商店，你拿钱补战车生命，还是买件遗物？",
+              "question_type": "situational_action",
+              "source_ids": [
+                "GALAXYHUNTER486_curation"
+              ],
+              "modes": [],
+              "options": [
+                {
+                  "id": "A",
+                  "label": "先添一件遗物",
+                  "signal": "collector"
+                },
+                {
+                  "id": "B",
+                  "label": "先把战车的生命补回来",
+                  "signal": "practice_seeker"
+                }
+              ],
+              "design_purpose": "商店钱怎么用",
+              "interpretation_boundary": " 采用已上线的横向分支世界地图，和正式版三名猎人、战车、宠物、卡牌、商店、遗物。旧截图的关号仅为画面取证，不作为现行路线编号。",
+              "id": "GALAXYHUNTER48604.V1"
+            },
+            {
+              "scene": "trim",
+              "text": "商店里能强化也能删卡。你优先做哪个？",
+              "question_type": "situational_action",
+              "source_ids": [
+                "GALAXYHUNTER486_curation"
+              ],
+              "modes": [],
+              "options": [
+                {
+                  "id": "A",
+                  "label": "强化最常用的牌",
+                  "signal": "build_alchemist"
+                },
+                {
+                  "id": "B",
+                  "label": "把不常用的牌删掉",
+                  "signal": "quest_board"
+                }
+              ],
+              "design_purpose": "商店钱怎么用",
+              "interpretation_boundary": " 采用已上线的横向分支世界地图，和正式版三名猎人、战车、宠物、卡牌、商店、遗物。旧截图的关号仅为画面取证，不作为现行路线编号。",
+              "id": "GALAXYHUNTER48604.ALT1"
+            },
+            {
+              "scene": "shopavoid",
+              "text": "这回补给选项没看中，你会花一点，还是留钱？",
+              "question_type": "situational_action",
+              "source_ids": [
+                "GALAXYHUNTER486_store"
+              ],
+              "modes": [],
+              "options": [
+                {
+                  "id": "A",
+                  "label": "留给下次遇到的商店",
+                  "signal": "practice_seeker"
+                },
+                {
+                  "id": "B",
+                  "label": "挑一项当前有用的",
+                  "signal": "build_alchemist"
+                }
+              ],
+              "design_purpose": "商店钱怎么用",
+              "interpretation_boundary": " 采用已上线的横向分支世界地图，和正式版三名猎人、战车、宠物、卡牌、商店、遗物。旧截图的关号仅为画面取证，不作为现行路线编号。",
+              "id": "GALAXYHUNTER48604.ALT2"
+            }
+          ]
+        },
+        {
+          "id": "GALAXYHUNTER48605",
+          "number": 5,
+          "variants": [
+            {
+              "scene": "guard",
+              "text": "能量只剩一点，你打出防御牌，还是结束回合？",
+              "question_type": "situational_action",
+              "source_ids": [
+                "GALAXYHUNTER486_紫色岩地牌组"
+              ],
+              "modes": [],
+              "options": [
+                {
+                  "id": "A",
+                  "label": "拿这点能量换盾",
+                  "signal": "build_alchemist"
+                },
+                {
+                  "id": "B",
+                  "label": "先结束，等下轮再打",
+                  "signal": "practice_seeker"
+                }
+              ],
+              "design_purpose": "回合只剩一点余地",
+              "interpretation_boundary": " 采用已上线的横向分支世界地图，和正式版三名猎人、战车、宠物、卡牌、商店、遗物。旧截图的关号仅为画面取证，不作为现行路线编号。",
+              "id": "GALAXYHUNTER48605.V1"
+            },
+            {
+              "scene": "skillready",
+              "text": "宠物技能亮了，手牌也够用。你会现在点宠物吗？",
+              "question_type": "situational_action",
+              "source_ids": [
+                "GALAXYHUNTER486_clip"
+              ],
+              "modes": [],
+              "options": [
+                {
+                  "id": "A",
+                  "label": "优先用手牌，留着技能",
+                  "signal": "practice_seeker"
+                },
+                {
+                  "id": "B",
+                  "label": "先点宠物看看效果",
+                  "signal": "feedback_engine"
+                }
+              ],
+              "design_purpose": "回合只剩一点余地",
+              "interpretation_boundary": " 采用已上线的横向分支世界地图，和正式版三名猎人、战车、宠物、卡牌、商店、遗物。旧截图的关号仅为画面取证，不作为现行路线编号。",
+              "id": "GALAXYHUNTER48605.ALT1"
+            },
+            {
+              "scene": "info",
+              "text": "菇林里敌人身上冒图标，你先读提示，还是看手牌？",
+              "question_type": "situational_action",
+              "source_ids": [
+                "GALAXYHUNTER486_菇林状态浮窗"
+              ],
+              "modes": [],
+              "options": [
+                {
+                  "id": "A",
+                  "label": "先看图标代表什么",
+                  "signal": "systems_builder"
+                },
+                {
+                  "id": "B",
+                  "label": "先看手里能用的牌",
+                  "signal": "build_alchemist"
+                }
+              ],
+              "design_purpose": "回合只剩一点余地",
+              "interpretation_boundary": " 采用已上线的横向分支世界地图，和正式版三名猎人、战车、宠物、卡牌、商店、遗物。旧截图的关号仅为画面取证，不作为现行路线编号。",
+              "id": "GALAXYHUNTER48605.ALT2"
+            }
+          ]
+        },
+        {
+          "id": "GALAXYHUNTER48606",
+          "number": 6,
+          "variants": [
+            {
+              "scene": "rewardpick",
+              "text": "奖励牌不合这支队，你会收一张试试，还是跳过？",
+              "question_type": "situational_action",
+              "source_ids": [
+                "GALAXYHUNTER486_curation"
+              ],
+              "modes": [],
+              "options": [
+                {
+                  "id": "A",
+                  "label": "跳过，牌组维持原样",
+                  "signal": "quest_board"
+                },
+                {
+                  "id": "B",
+                  "label": "拿一张试个新配法",
+                  "signal": "play_inventor"
+                }
+              ],
+              "design_purpose": "把牌组收好",
+              "interpretation_boundary": " 采用已上线的横向分支世界地图，和正式版三名猎人、战车、宠物、卡牌、商店、遗物。旧截图的关号仅为画面取证，不作为现行路线编号。",
+              "id": "GALAXYHUNTER48606.V1"
+            },
+            {
+              "scene": "rewardpiece",
+              "text": "打完精英领到遗物，你会先读它，还是先看路线？",
+              "question_type": "situational_action",
+              "source_ids": [
+                "GALAXYHUNTER486_elite"
+              ],
+              "modes": [],
+              "options": [
+                {
+                  "id": "A",
+                  "label": "先看它能怎么用",
+                  "signal": "collector"
+                },
+                {
+                  "id": "B",
+                  "label": "先定接下来走哪边",
+                  "signal": "wanderer"
+                }
+              ],
+              "design_purpose": "把牌组收好",
+              "interpretation_boundary": " 采用已上线的横向分支世界地图，和正式版三名猎人、战车、宠物、卡牌、商店、遗物。旧截图的关号仅为画面取证，不作为现行路线编号。",
+              "id": "GALAXYHUNTER48606.ALT1"
+            },
+            {
+              "scene": "cardtip",
+              "text": "抽到没见过的牌，你会先细看说明，还是先打一回？",
+              "question_type": "situational_action",
+              "source_ids": [
+                "GALAXYHUNTER486_clip"
+              ],
+              "modes": [],
+              "options": [
+                {
+                  "id": "A",
+                  "label": "先用一次看反馈",
+                  "signal": "feedback_engine"
+                },
+                {
+                  "id": "B",
+                  "label": "细读这张卡的效果",
+                  "signal": "systems_builder"
+                }
+              ],
+              "design_purpose": "把牌组收好",
+              "interpretation_boundary": " 采用已上线的横向分支世界地图，和正式版三名猎人、战车、宠物、卡牌、商店、遗物。旧截图的关号仅为画面取证，不作为现行路线编号。",
+              "id": "GALAXYHUNTER48606.ALT2"
+            }
+          ]
+        },
+        {
+          "id": "GALAXYHUNTER48607",
+          "number": 7,
+          "variants": [
+            {
+              "scene": "healing",
+              "text": "战车掉了一截生命，你现在用治疗牌，还是留到下次抽到？",
+              "question_type": "situational_action",
+              "source_ids": [
+                "GALAXYHUNTER486_白色履足车"
+              ],
+              "modes": [],
+              "options": [
+                {
+                  "id": "A",
+                  "label": "把这回抽到的治疗先用掉",
+                  "signal": "practice_seeker"
+                },
+                {
+                  "id": "B",
+                  "label": "先按原来的出牌计划",
+                  "signal": "quest_board"
+                }
+              ],
+              "design_purpose": "车队状态先顾哪里",
+              "interpretation_boundary": " 采用已上线的横向分支世界地图，和正式版三名猎人、战车、宠物、卡牌、商店、遗物。旧截图的关号仅为画面取证，不作为现行路线编号。",
+              "id": "GALAXYHUNTER48607.V1"
+            },
+            {
+              "scene": "swift",
+              "text": "手里有能撑盾的牌，你先管队伍生命，还是先看牌面组合？",
+              "question_type": "situational_action",
+              "source_ids": [
+                "GALAXYHUNTER486_星异地图护罩"
+              ],
+              "modes": [],
+              "options": [
+                {
+                  "id": "A",
+                  "label": "先找手牌有没有配合",
+                  "signal": "play_inventor"
+                },
+                {
+                  "id": "B",
+                  "label": "先搞清车队撑不撑得住",
+                  "signal": "practice_seeker"
+                }
+              ],
+              "design_purpose": "车队状态先顾哪里",
+              "interpretation_boundary": " 采用已上线的横向分支世界地图，和正式版三名猎人、战车、宠物、卡牌、商店、遗物。旧截图的关号仅为画面取证，不作为现行路线编号。",
+              "id": "GALAXYHUNTER48607.ALT1"
+            },
+            {
+              "scene": "focus",
+              "text": "挑利昂・齿轮时，你先看他的守护加成，还是看全车生命？",
+              "question_type": "situational_action",
+              "source_ids": [
+                "GALAXYHUNTER486_同队组合"
+              ],
+              "modes": [],
+              "options": [
+                {
+                  "id": "A",
+                  "label": "先看守护能加多少",
+                  "signal": "build_alchemist"
+                },
+                {
+                  "id": "B",
+                  "label": "先看整队最后的生命值",
+                  "signal": "systems_builder"
+                }
+              ],
+              "design_purpose": "车队状态先顾哪里",
+              "interpretation_boundary": " 采用已上线的横向分支世界地图，和正式版三名猎人、战车、宠物、卡牌、商店、遗物。旧截图的关号仅为画面取证，不作为现行路线编号。",
+              "id": "GALAXYHUNTER48607.ALT2"
+            }
+          ]
+        },
+        {
+          "id": "GALAXYHUNTER48608",
+          "number": 8,
+          "variants": [
+            {
+              "scene": "oldsave",
+              "text": "回到更新后的地图，你续上旧队，还是开新组合？",
+              "question_type": "situational_action",
+              "source_ids": [
+                "GALAXYHUNTER486_newmap"
+              ],
+              "modes": [],
+              "options": [
+                {
+                  "id": "A",
+                  "label": "另组一队开一回",
+                  "signal": "play_inventor"
+                },
+                {
+                  "id": "B",
+                  "label": "从旧档已到的节点继续",
+                  "signal": "quest_board"
+                }
+              ],
+              "design_purpose": "决定接着去哪",
+              "interpretation_boundary": " 采用已上线的横向分支世界地图，和正式版三名猎人、战车、宠物、卡牌、商店、遗物。旧截图的关号仅为画面取证，不作为现行路线编号。",
+              "id": "GALAXYHUNTER48608.V1"
+            },
+            {
+              "scene": "nexttry",
+              "text": "换一局普通模式，你还带蜂闪，还是改带芯核？",
+              "question_type": "situational_action",
+              "source_ids": [
+                "GALAXYHUNTER486_ach"
+              ],
+              "modes": [],
+              "options": [
+                {
+                  "id": "A",
+                  "label": "保留熟悉的蜂闪",
+                  "signal": "practice_seeker"
+                },
+                {
+                  "id": "B",
+                  "label": "把芯核换进去试",
+                  "signal": "wanderer"
+                }
+              ],
+              "design_purpose": "决定接着去哪",
+              "interpretation_boundary": " 采用已上线的横向分支世界地图，和正式版三名猎人、战车、宠物、卡牌、商店、遗物。旧截图的关号仅为画面取证，不作为现行路线编号。",
+              "id": "GALAXYHUNTER48608.ALT1"
+            },
+            {
+              "scene": "endnow",
+              "text": "这回牌打得差不多了，你再检查状态，还是点结束？",
+              "question_type": "situational_action",
+              "source_ids": [
+                "GALAXYHUNTER486_菇林状态浮窗"
+              ],
+              "modes": [],
+              "options": [
+                {
+                  "id": "A",
+                  "label": "点结束，准备下一手",
+                  "signal": "feedback_engine"
+                },
+                {
+                  "id": "B",
+                  "label": "对一遍场上的状态图标",
+                  "signal": "puzzle_breaker"
+                }
+              ],
+              "design_purpose": "决定接着去哪",
+              "interpretation_boundary": " 采用已上线的横向分支世界地图，和正式版三名猎人、战车、宠物、卡牌、商店、遗物。旧截图的关号仅为画面取证，不作为现行路线编号。",
+              "id": "GALAXYHUNTER48608.ALT2"
+            }
+          ]
+        },
+        {
+          "id": "GALAXYHUNTER48609",
+          "number": 9,
+          "variants": [
+            {
+              "scene": "roles",
+              "text": "三名猎人一起上车，你最爱的是分工不同，还是卡牌能串着出？",
+              "question_type": "experience_reflection",
+              "source_ids": [
+                "GALAXYHUNTER486_store"
+              ],
+              "modes": [],
+              "options": [
+                {
+                  "id": "A",
+                  "label": "重装、射手、魔法各干各的",
+                  "signal": "social_spark"
+                },
+                {
+                  "id": "B",
+                  "label": "几个人的牌能互相配上",
+                  "signal": "play_inventor"
+                }
+              ],
+              "design_purpose": "回想这队哪里有意思",
+              "interpretation_boundary": " 采用已上线的横向分支世界地图，和正式版三名猎人、战车、宠物、卡牌、商店、遗物。旧截图的关号仅为画面取证，不作为现行路线编号。",
+              "id": "GALAXYHUNTER48609.V1"
+            },
+            {
+              "scene": "firstappearance",
+              "text": "回想第一次带芯核，你更记得它亮出技能，还是舰上造型？",
+              "question_type": "experience_reflection",
+              "source_ids": [
+                "GALAXYHUNTER486_同队组合"
+              ],
+              "modes": [],
+              "options": [
+                {
+                  "id": "A",
+                  "label": "圆脑袋的小机器人样子",
+                  "signal": "style_director"
+                },
+                {
+                  "id": "B",
+                  "label": "宠物实际帮上忙的时候",
+                  "signal": "feedback_engine"
+                }
+              ],
+              "design_purpose": "回想这队哪里有意思",
+              "interpretation_boundary": " 采用已上线的横向分支世界地图，和正式版三名猎人、战车、宠物、卡牌、商店、遗物。旧截图的关号仅为画面取证，不作为现行路线编号。",
+              "id": "GALAXYHUNTER48609.ALT1"
+            },
+            {
+              "scene": "progressbits",
+              "text": "猎人练高了，你更喜欢看新条目亮起，还是换一队重练？",
+              "question_type": "experience_reflection",
+              "source_ids": [
+                "GALAXYHUNTER486_同队组合"
+              ],
+              "modes": [],
+              "options": [
+                {
+                  "id": "A",
+                  "label": "等级旁边多了新的增益",
+                  "signal": "growth_keeper"
+                },
+                {
+                  "id": "B",
+                  "label": "再把别的猎人搭起来",
+                  "signal": "play_inventor"
+                }
+              ],
+              "design_purpose": "回想这队哪里有意思",
+              "interpretation_boundary": " 采用已上线的横向分支世界地图，和正式版三名猎人、战车、宠物、卡牌、商店、遗物。旧截图的关号仅为画面取证，不作为现行路线编号。",
+              "id": "GALAXYHUNTER48609.ALT2"
+            }
+          ]
+        },
+        {
+          "id": "GALAXYHUNTER48610",
+          "number": 10,
+          "variants": [
+            {
+              "scene": "branchfeel",
+              "text": "新版地图里，你更享受规划整条线，还是看下一个节点？",
+              "question_type": "experience_reflection",
+              "source_ids": [
+                "GALAXYHUNTER486_newmap"
+              ],
+              "modes": [],
+              "options": [
+                {
+                  "id": "A",
+                  "label": "走到岔口再做决定",
+                  "signal": "wanderer"
+                },
+                {
+                  "id": "B",
+                  "label": "每章先把大致路线定好",
+                  "signal": "practice_seeker"
+                }
+              ],
+              "design_purpose": "回想地图给了什么",
+              "interpretation_boundary": " 采用已上线的横向分支世界地图，和正式版三名猎人、战车、宠物、卡牌、商店、遗物。旧截图的关号仅为画面取证，不作为现行路线编号。",
+              "id": "GALAXYHUNTER48610.V1"
+            },
+            {
+              "scene": "pickup",
+              "text": "打过精英节点，你更在意拿到遗物，还是路线走通？",
+              "question_type": "experience_reflection",
+              "source_ids": [
+                "GALAXYHUNTER486_elite"
+              ],
+              "modes": [],
+              "options": [
+                {
+                  "id": "A",
+                  "label": "记住领到的遗物",
+                  "signal": "collector"
+                },
+                {
+                  "id": "B",
+                  "label": "记住能继续往下走",
+                  "signal": "quest_board"
+                }
+              ],
+              "design_purpose": "回想地图给了什么",
+              "interpretation_boundary": " 采用已上线的横向分支世界地图，和正式版三名猎人、战车、宠物、卡牌、商店、遗物。旧截图的关号仅为画面取证，不作为现行路线编号。",
+              "id": "GALAXYHUNTER48610.ALT1"
+            },
+            {
+              "scene": "colors",
+              "text": "回想不同星球，你先想到紫岩地，还是有大蘑菇的那片？",
+              "question_type": "experience_reflection",
+              "source_ids": [
+                "GALAXYHUNTER486_菇林状态浮窗"
+              ],
+              "modes": [],
+              "options": [
+                {
+                  "id": "A",
+                  "label": "异星大蘑菇那片",
+                  "signal": "wanderer"
+                },
+                {
+                  "id": "B",
+                  "label": "紫色石头立起的地方",
+                  "signal": "style_director"
+                }
+              ],
+              "design_purpose": "回想地图给了什么",
+              "interpretation_boundary": " 采用已上线的横向分支世界地图，和正式版三名猎人、战车、宠物、卡牌、商店、遗物。旧截图的关号仅为画面取证，不作为现行路线编号。",
+              "id": "GALAXYHUNTER48610.ALT2"
+            }
+          ]
+        },
+        {
+          "id": "GALAXYHUNTER48611",
+          "number": 11,
+          "variants": [
+            {
+              "scene": "blocknight",
+              "text": "在紫色岩地用过防御牌，你更记得护盾涨了，还是能量刚用完？",
+              "question_type": "experience_reflection",
+              "source_ids": [
+                "GALAXYHUNTER486_紫色岩地牌组"
+              ],
+              "modes": [],
+              "options": [
+                {
+                  "id": "A",
+                  "label": "有一回盾值刚好撑住",
+                  "signal": "feedback_engine"
+                },
+                {
+                  "id": "B",
+                  "label": "费用算完一丝也没剩",
+                  "signal": "practice_seeker"
+                }
+              ],
+              "design_purpose": "回想一轮打得顺",
+              "interpretation_boundary": " 采用已上线的横向分支世界地图，和正式版三名猎人、战车、宠物、卡牌、商店、遗物。旧截图的关号仅为画面取证，不作为现行路线编号。",
+              "id": "GALAXYHUNTER48611.V1"
+            },
+            {
+              "scene": "visual",
+              "text": "异星一轮结束后，你先记住蓝色效果，还是怪物的长相？",
+              "question_type": "experience_reflection",
+              "source_ids": [
+                "GALAXYHUNTER486_星异地图护罩"
+              ],
+              "modes": [],
+              "options": [
+                {
+                  "id": "A",
+                  "label": "异兽的奇怪样子",
+                  "signal": "wanderer"
+                },
+                {
+                  "id": "B",
+                  "label": "车队旁闪过的蓝光",
+                  "signal": "style_director"
+                }
+              ],
+              "design_purpose": "回想一轮打得顺",
+              "interpretation_boundary": " 采用已上线的横向分支世界地图，和正式版三名猎人、战车、宠物、卡牌、商店、遗物。旧截图的关号仅为画面取证，不作为现行路线编号。",
+              "id": "GALAXYHUNTER48611.ALT1"
+            },
+            {
+              "scene": "healfeel",
+              "text": "手牌给车辆补好生命时，你更记得是哪个角色，还是数值刚好补上？",
+              "question_type": "experience_reflection",
+              "source_ids": [
+                "GALAXYHUNTER486_白色履足车"
+              ],
+              "modes": [],
+              "options": [
+                {
+                  "id": "A",
+                  "label": "记得谁的牌补了血",
+                  "signal": "role_player"
+                },
+                {
+                  "id": "B",
+                  "label": "记得生命值正好拉起来",
+                  "signal": "feedback_engine"
+                }
+              ],
+              "design_purpose": "回想一轮打得顺",
+              "interpretation_boundary": " 采用已上线的横向分支世界地图，和正式版三名猎人、战车、宠物、卡牌、商店、遗物。旧截图的关号仅为画面取证，不作为现行路线编号。",
+              "id": "GALAXYHUNTER48611.ALT2"
+            }
+          ]
+        },
+        {
+          "id": "GALAXYHUNTER48612",
+          "number": 12,
+          "variants": [
+            {
+              "scene": "normalend",
+              "text": "第一次用铁棘履带舱过普通模式，你还想换车还是换猎人？",
+              "question_type": "experience_reflection",
+              "source_ids": [
+                "GALAXYHUNTER486_ach"
+              ],
+              "modes": [],
+              "options": [
+                {
+                  "id": "A",
+                  "label": "换一位猎人试搭配",
+                  "signal": "wanderer"
+                },
+                {
+                  "id": "B",
+                  "label": "想换车体会它的玩法",
+                  "signal": "build_alchemist"
+                }
+              ],
+              "design_purpose": "回想为什么还想开",
+              "interpretation_boundary": " 采用已上线的横向分支世界地图，和正式版三名猎人、战车、宠物、卡牌、商店、遗物。旧截图的关号仅为画面取证，不作为现行路线编号。",
+              "id": "GALAXYHUNTER48612.V1"
+            },
+            {
+              "scene": "counter",
+              "text": "回想用手柄点到好用的卡，你喜欢操作顺手，还是慢慢找牌？",
+              "question_type": "experience_reflection",
+              "source_ids": [
+                "GALAXYHUNTER486_controller"
+              ],
+              "modes": [],
+              "options": [
+                {
+                  "id": "A",
+                  "label": "手柄翻牌和确认很顺",
+                  "signal": "practice_seeker"
+                },
+                {
+                  "id": "B",
+                  "label": "停下来逐张看效果",
+                  "signal": "puzzle_breaker"
+                }
+              ],
+              "design_purpose": "回想为什么还想开",
+              "interpretation_boundary": " 采用已上线的横向分支世界地图，和正式版三名猎人、战车、宠物、卡牌、商店、遗物。旧截图的关号仅为画面取证，不作为现行路线编号。",
+              "id": "GALAXYHUNTER48612.ALT1"
+            },
+            {
+              "scene": "runhook",
+              "text": "放下这局后，你更想回来修牌组，还是接着看新星球？",
+              "question_type": "experience_reflection",
+              "source_ids": [
+                "GALAXYHUNTER486_store"
+              ],
+              "modes": [],
+              "options": [
+                {
+                  "id": "A",
+                  "label": "看看下一站是什么样",
+                  "signal": "wanderer"
+                },
+                {
+                  "id": "B",
+                  "label": "把这支小队的牌理得更顺",
+                  "signal": "build_alchemist"
+                }
+              ],
+              "design_purpose": "回想为什么还想开",
+              "interpretation_boundary": " 采用已上线的横向分支世界地图，和正式版三名猎人、战车、宠物、卡牌、商店、遗物。旧截图的关号仅为画面取证，不作为现行路线编号。",
+              "id": "GALAXYHUNTER48612.ALT2"
+            }
+          ]
+        }
+      ],
+      "version": "0.5.0+e581756e5421"
+    },
+    {
+      "id": "kantmiszero487",
+      "title": "坎特米斯-零",
+      "game_ids": [
+        "steam-4338030"
+      ],
+      "scope": "Kagawa《坎特米斯-零》（Kantmis-Zero，カンテミス-ZERO）于 2026 年 2 月 9 日发行的 Steam Windows 单人本体，App 4338030，官方简中界面。",
+      "author_review": "source_checked_and_editorially_revised",
+      "player_trial": "not_performed",
+      "status": "released_exploratory",
+      "editorial_notes": [
+        {
+          "id": "KANTMISZERO487_store",
+          "title": "Kagawa Steam 简体中文产品页",
+          "url": "https://store.steampowered.com/app/4338030/KantmisZero/?l=schinese",
+          "kind": "official_product",
+          "checked_at": "2026-12-01",
+          "supports": [
+            "坎特米斯大陆被选中的人、神的试炼、22 种技能、3 种结局、变身与 PC 发行。"
+          ],
+          "limits": "Kagawa《坎特米斯-零》（Kantmis-Zero，カンテミス-ZERO）于 2026 年 2 月 9 日发行的 Steam Windows 单人本体，App 4338030，官方简中界面。题目记录玩家在虚构试炼、画面、菜单与成就里的个人偏好。结局以 Steam 简中成就名称为准，不推定达成条件。"
+        },
+        {
+          "id": "KANTMISZERO487_access",
+          "title": "Steam 无障碍与输入支持",
+          "url": "https://store.steampowered.com/app/4338030/",
+          "kind": "official_product",
+          "checked_at": "2026-12-01",
+          "supports": [
+            "单人、可仅使用键盘、自定义音量控制、部分支持 Xbox、DUALSHOCK 和 DualSense。"
+          ],
+          "limits": "Kagawa《坎特米斯-零》（Kantmis-Zero，カンテミス-ZERO）于 2026 年 2 月 9 日发行的 Steam Windows 单人本体，App 4338030，官方简中界面。题目记录玩家在虚构试炼、画面、菜单与成就里的个人偏好。结局以 Steam 简中成就名称为准，不推定达成条件。"
+        },
+        {
+          "id": "KANTMISZERO487_ach",
+          "title": "Steam 该作的简体中文成就",
+          "url": "https://steamcommunity.com/achievements/4338030?l=schinese",
+          "kind": "official_product",
+          "checked_at": "2026-12-01",
+          "supports": [
+            "六场试炼、同场对手、训练用假人、全技能与三个编号结局的简中成就。"
+          ],
+          "limits": "Kagawa《坎特米斯-零》（Kantmis-Zero，カンテミス-ZERO）于 2026 年 2 月 9 日发行的 Steam Windows 单人本体，App 4338030，官方简中界面。题目记录玩家在虚构试炼、画面、菜单与成就里的个人偏好。结局以 Steam 简中成就名称为准，不推定达成条件。"
+        },
+        {
+          "id": "KANTMISZERO487_trailer",
+          "title": "Kagawa 实机宣传视频",
+          "url": "https://video.akamai.steamstatic.com/store_trailers/4338030/1927042121/477295b9e1d9225135439842a2acab27776cfd64/1769490837/hls_264_master.m3u8?t=1769491662",
+          "kind": "official_product",
+          "checked_at": "2026-12-01",
+          "supports": [
+            "0–7 秒为紫门金台阶、大厅文字和试炼开场，9 秒琴房，12 秒斯汀格画廊，15–23 秒莱德破窗厅，24–55 秒满月田与变身。"
+          ],
+          "limits": "Kagawa《坎特米斯-零》（Kantmis-Zero，カンテミス-ZERO）于 2026 年 2 月 9 日发行的 Steam Windows 单人本体，App 4338030，官方简中界面。题目记录玩家在虚构试炼、画面、菜单与成就里的个人偏好。结局以 Steam 简中成就名称为准，不推定达成条件。"
+        },
+        {
+          "id": "KANTMISZERO487_piano",
+          "title": "Kagawa 实机截图：钢琴与木假人",
+          "url": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4338030/65e08746ad730ef52187f1fd1d2a1ad2bf3f6f9c/ss_65e08746ad730ef52187f1fd1d2a1ad2bf3f6f9c.1920x1080.jpg?t=1771383268",
+          "kind": "official_product",
+          "checked_at": "2026-12-01",
+          "supports": [
+            "独立琴房画面有钢琴乐谱、木假人和左上角的状态显示。"
+          ],
+          "limits": "Kagawa《坎特米斯-零》（Kantmis-Zero，カンテミス-ZERO）于 2026 年 2 月 9 日发行的 Steam Windows 单人本体，App 4338030，官方简中界面。题目记录玩家在虚构试炼、画面、菜单与成就里的个人偏好。结局以 Steam 简中成就名称为准，不推定达成条件。"
+        },
+        {
+          "id": "KANTMISZERO487_ryder",
+          "title": "Kagawa 实机截图：莱德",
+          "url": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4338030/7aeb72572c1ac30422709448805976415f28e170/ss_7aeb72572c1ac30422709448805976415f28e170.1920x1080.jpg?t=1771383268",
+          "kind": "official_product",
+          "checked_at": "2026-12-01",
+          "supports": [
+            "莱德名称及底边长条，背景为夜色和带缺口的格窗。"
+          ],
+          "limits": "Kagawa《坎特米斯-零》（Kantmis-Zero，カンテミス-ZERO）于 2026 年 2 月 9 日发行的 Steam Windows 单人本体，App 4338030，官方简中界面。题目记录玩家在虚构试炼、画面、菜单与成就里的个人偏好。结局以 Steam 简中成就名称为准，不推定达成条件。"
+        },
+        {
+          "id": "KANTMISZERO487_field",
+          "title": "Kagawa 实机截图：稻草人和满月",
+          "url": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4338030/1e8e7e9655638d491d23b08559c64d445968df4f/ss_1e8e7e9655638d491d23b08559c64d445968df4f.1920x1080.jpg?t=1771383268",
+          "kind": "official_product",
+          "checked_at": "2026-12-01",
+          "supports": [
+            "稻草人高出作物，明月、两盏黄灯、地面角色及左上 HUD。"
+          ],
+          "limits": "Kagawa《坎特米斯-零》（Kantmis-Zero，カンテミス-ZERO）于 2026 年 2 月 9 日发行的 Steam Windows 单人本体，App 4338030，官方简中界面。题目记录玩家在虚构试炼、画面、菜单与成就里的个人偏好。结局以 Steam 简中成就名称为准，不推定达成条件。"
+        },
+        {
+          "id": "KANTMISZERO487_red",
+          "title": "Kagawa 实机截图：田里的红光柱",
+          "url": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4338030/50bf3679e80ae45f63c9e4489fa25c7ad72bfa7e/ss_50bf3679e80ae45f63c9e4489fa25c7ad72bfa7e.1920x1080.jpg?t=1771383268",
+          "kind": "official_product",
+          "checked_at": "2026-12-01",
+          "supports": [
+            "第五场试炼的田园布景、纵向红光、玩家人物和上方多个状态图标。"
+          ],
+          "limits": "Kagawa《坎特米斯-零》（Kantmis-Zero，カンテミス-ZERO）于 2026 年 2 月 9 日发行的 Steam Windows 单人本体，App 4338030，官方简中界面。题目记录玩家在虚构试炼、画面、菜单与成就里的个人偏好。结局以 Steam 简中成就名称为准，不推定达成条件。"
+        },
+        {
+          "id": "KANTMISZERO487_changed",
+          "title": "Kagawa 实机截图：变身后的田里",
+          "url": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4338030/9d9ef08b2cb1cd614b150e295e25a0a45f1748f6/ss_9d9ef08b2cb1cd614b150e295e25a0a45f1748f6.1920x1080.jpg?t=1771383268",
+          "kind": "official_product",
+          "checked_at": "2026-12-01",
+          "supports": [
+            "变身场景中暗红角色、左上圆形符号、稻草人和月下布景。"
+          ],
+          "limits": "Kagawa《坎特米斯-零》（Kantmis-Zero，カンテミス-ZERO）于 2026 年 2 月 9 日发行的 Steam Windows 单人本体，App 4338030，官方简中界面。题目记录玩家在虚构试炼、画面、菜单与成就里的个人偏好。结局以 Steam 简中成就名称为准，不推定达成条件。"
+        },
+        {
+          "id": "KANTMISZERO487_book",
+          "title": "Kagawa 实机截图：形之剑技能书",
+          "url": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4338030/d57ebcc1872b87b6fa8cafe733521b4457a0c347/ss_d57ebcc1872b87b6fa8cafe733521b4457a0c347.1920x1080.jpg?t=1771383268",
+          "kind": "official_product",
+          "checked_at": "2026-12-01",
+          "supports": [
+            "左边有形之剑标签、上挑、问号条目和两组键位，右边是预览和说明，底部显示翻页和关闭。"
+          ],
+          "limits": "Kagawa《坎特米斯-零》（Kantmis-Zero，カンテミス-ZERO）于 2026 年 2 月 9 日发行的 Steam Windows 单人本体，App 4338030，官方简中界面。题目记录玩家在虚构试炼、画面、菜单与成就里的个人偏好。结局以 Steam 简中成就名称为准，不推定达成条件。"
+        },
+        {
+          "id": "KANTMISZERO487_form",
+          "title": "Kagawa 商店实机片段：变身",
+          "url": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4338030/extras/7dd087fefb8669d437cb20e1bb75097f.mp4?t=1771383268",
+          "kind": "official_product",
+          "checked_at": "2026-12-01",
+          "supports": [
+            "使用已经学会的变身后，外形和玩法反馈变化。"
+          ],
+          "limits": "Kagawa《坎特米斯-零》（Kantmis-Zero，カンテミス-ZERO）于 2026 年 2 月 9 日发行的 Steam Windows 单人本体，App 4338030，官方简中界面。题目记录玩家在虚构试炼、画面、菜单与成就里的个人偏好。结局以 Steam 简中成就名称为准，不推定达成条件。"
+        }
+      ],
+      "modes": [
+        {
+          "id": "default",
+          "label": "Kagawa《坎特米斯-零》（Kantmis-Zero，カンテミス-ZERO）于 2026 年 2 月 9 日发行的 Steam Windows 单人本体，App 4338030，官方简中界面。",
+          "initial_variants": {}
+        }
+      ],
+      "slots": [
+        {
+          "id": "KANTMISZERO48701",
+          "number": 1,
+          "variants": [
+            {
+              "scene": "golden-hall",
+              "text": "进大厅看见金台阶和紫门，你先看哪边？",
+              "question_type": "situational_action",
+              "source_ids": [
+                "KANTMISZERO487_trailer"
+              ],
+              "modes": [],
+              "options": [
+                {
+                  "id": "A",
+                  "label": "往紫门那边看看",
+                  "signal": "wanderer"
+                },
+                {
+                  "id": "B",
+                  "label": "停一停，把对话框看完",
+                  "signal": "story_keeper"
+                }
+              ],
+              "design_purpose": "开启试炼前先接住哪一种信息",
+              "interpretation_boundary": "题目记录玩家在虚构试炼、画面、菜单与成就里的个人偏好。结局以 Steam 简中成就名称为准，不推定达成条件。",
+              "id": "KANTMISZERO48701.V1"
+            },
+            {
+              "scene": "audio-before-trial",
+              "text": "第一次进坎特米斯，觉得声音偏响，你会？",
+              "question_type": "situational_action",
+              "source_ids": [
+                "KANTMISZERO487_access",
+                "KANTMISZERO487_store"
+              ],
+              "modes": [],
+              "options": [
+                {
+                  "id": "A",
+                  "label": "再玩一小段，听听不同场景",
+                  "signal": "wanderer"
+                },
+                {
+                  "id": "B",
+                  "label": "先降一点音量",
+                  "signal": "cozy_resident"
+                }
+              ],
+              "design_purpose": "开启试炼前先接住哪一种信息",
+              "interpretation_boundary": "题目记录玩家在虚构试炼、画面、菜单与成就里的个人偏好。结局以 Steam 简中成就名称为准，不推定达成条件。",
+              "id": "KANTMISZERO48701.ALT1"
+            },
+            {
+              "scene": "controller-option",
+              "text": "第一场试炼前，键盘和手柄都在手边，你拿哪个？",
+              "question_type": "situational_action",
+              "source_ids": [
+                "KANTMISZERO487_access",
+                "KANTMISZERO487_ach"
+              ],
+              "modes": [],
+              "options": [
+                {
+                  "id": "A",
+                  "label": "键盘，跟着画面上的键位走",
+                  "signal": "quest_board"
+                },
+                {
+                  "id": "B",
+                  "label": "手柄，按自己熟悉的手感来",
+                  "signal": "puzzle_breaker"
+                }
+              ],
+              "design_purpose": "开启试炼前先接住哪一种信息",
+              "interpretation_boundary": "题目记录玩家在虚构试炼、画面、菜单与成就里的个人偏好。结局以 Steam 简中成就名称为准，不推定达成条件。",
+              "id": "KANTMISZERO48701.ALT2"
+            }
+          ]
+        },
+        {
+          "id": "KANTMISZERO48702",
+          "number": 2,
+          "variants": [
+            {
+              "scene": "dummy-test",
+              "text": "钢琴旁有木假人，你会再试一遍，还是接着走？",
+              "question_type": "situational_action",
+              "source_ids": [
+                "KANTMISZERO487_piano",
+                "KANTMISZERO487_ach"
+              ],
+              "modes": [],
+              "options": [
+                {
+                  "id": "A",
+                  "label": "直接去接下一场试炼",
+                  "signal": "quest_board"
+                },
+                {
+                  "id": "B",
+                  "label": "轮流试试熟悉和刚学的技能",
+                  "signal": "play_inventor"
+                }
+              ],
+              "design_purpose": "用练习空间为下一场做准备",
+              "interpretation_boundary": "题目记录玩家在虚构试炼、画面、菜单与成就里的个人偏好。结局以 Steam 简中成就名称为准，不推定达成条件。",
+              "id": "KANTMISZERO48702.V1"
+            },
+            {
+              "scene": "number-feedback",
+              "text": "木假人旁跳出数字时，你还想确认什么？",
+              "question_type": "situational_action",
+              "source_ids": [
+                "KANTMISZERO487_piano"
+              ],
+              "modes": [],
+              "options": [
+                {
+                  "id": "A",
+                  "label": "同一招再试一次，看数字是不是一样",
+                  "signal": "systems_builder"
+                },
+                {
+                  "id": "B",
+                  "label": "换个已学技能，摸摸它的手感",
+                  "signal": "puzzle_breaker"
+                }
+              ],
+              "design_purpose": "用练习空间为下一场做准备",
+              "interpretation_boundary": "题目记录玩家在虚构试炼、画面、菜单与成就里的个人偏好。结局以 Steam 简中成就名称为准，不推定达成条件。",
+              "id": "KANTMISZERO48702.ALT1"
+            },
+            {
+              "scene": "manual-or-continue",
+              "text": "练习时弄混了按键，你先翻书，还是自己再试？",
+              "question_type": "situational_action",
+              "source_ids": [
+                "KANTMISZERO487_book",
+                "KANTMISZERO487_piano"
+              ],
+              "modes": [],
+              "options": [
+                {
+                  "id": "A",
+                  "label": "留在木假人这儿试出来",
+                  "signal": "puzzle_breaker"
+                },
+                {
+                  "id": "B",
+                  "label": "打开技能书对一下键位",
+                  "signal": "systems_builder"
+                }
+              ],
+              "design_purpose": "用练习空间为下一场做准备",
+              "interpretation_boundary": "题目记录玩家在虚构试炼、画面、菜单与成就里的个人偏好。结局以 Steam 简中成就名称为准，不推定达成条件。",
+              "id": "KANTMISZERO48702.ALT2"
+            }
+          ]
+        },
+        {
+          "id": "KANTMISZERO48703",
+          "number": 3,
+          "variants": [
+            {
+              "scene": "known-and-hidden",
+              "text": "「形之剑」一页还有问号，你会怎么翻？",
+              "question_type": "situational_action",
+              "source_ids": [
+                "KANTMISZERO487_book"
+              ],
+              "modes": [],
+              "options": [
+                {
+                  "id": "A",
+                  "label": "先把已学技能的说明读完",
+                  "signal": "quest_board"
+                },
+                {
+                  "id": "B",
+                  "label": "翻翻别页，看还有什么没见过",
+                  "signal": "wanderer"
+                }
+              ],
+              "design_purpose": "在技能书里决定现在要看什么",
+              "interpretation_boundary": "题目记录玩家在虚构试炼、画面、菜单与成就里的个人偏好。结局以 Steam 简中成就名称为准，不推定达成条件。",
+              "id": "KANTMISZERO48703.V1"
+            },
+            {
+              "scene": "uppercut-entry",
+              "text": "想弄懂技能书里的「上挑」，你先看哪块？",
+              "question_type": "situational_action",
+              "source_ids": [
+                "KANTMISZERO487_book"
+              ],
+              "modes": [],
+              "options": [
+                {
+                  "id": "A",
+                  "label": "从文字和键位开始看",
+                  "signal": "systems_builder"
+                },
+                {
+                  "id": "B",
+                  "label": "先看右页的画面演示",
+                  "signal": "feedback_engine"
+                }
+              ],
+              "design_purpose": "在技能书里决定现在要看什么",
+              "interpretation_boundary": "题目记录玩家在虚构试炼、画面、菜单与成就里的个人偏好。结局以 Steam 简中成就名称为准，不推定达成条件。",
+              "id": "KANTMISZERO48703.ALT1"
+            },
+            {
+              "scene": "done-reading",
+              "text": "读完「形之剑」这一页，你会关书还是再翻一页？",
+              "question_type": "situational_action",
+              "source_ids": [
+                "KANTMISZERO487_book"
+              ],
+              "modes": [],
+              "options": [
+                {
+                  "id": "A",
+                  "label": "翻到另一个标签看看",
+                  "signal": "wanderer"
+                },
+                {
+                  "id": "B",
+                  "label": "关书，回到场景里继续玩",
+                  "signal": "quest_board"
+                }
+              ],
+              "design_purpose": "在技能书里决定现在要看什么",
+              "interpretation_boundary": "题目记录玩家在虚构试炼、画面、菜单与成就里的个人偏好。结局以 Steam 简中成就名称为准，不推定达成条件。",
+              "id": "KANTMISZERO48703.ALT2"
+            }
+          ]
+        },
+        {
+          "id": "KANTMISZERO48704",
+          "number": 4,
+          "variants": [
+            {
+              "scene": "ryder-bars",
+              "text": "莱德出现在破窗厅里，你先留意哪一处？",
+              "question_type": "situational_action",
+              "source_ids": [
+                "KANTMISZERO487_ryder"
+              ],
+              "modes": [],
+              "options": [
+                {
+                  "id": "A",
+                  "label": "看左上自己的状态显示",
+                  "signal": "build_alchemist"
+                },
+                {
+                  "id": "B",
+                  "label": "看底下写着莱德的长条",
+                  "signal": "systems_builder"
+                }
+              ],
+              "design_purpose": "选择怎样读现场的试炼反馈",
+              "interpretation_boundary": "题目记录玩家在虚构试炼、画面、菜单与成就里的个人偏好。结局以 Steam 简中成就名称为准，不推定达成条件。",
+              "id": "KANTMISZERO48704.V1"
+            },
+            {
+              "scene": "moonfield-start",
+              "text": "一进月下的田地，你会怎么认识这一关？",
+              "question_type": "situational_action",
+              "source_ids": [
+                "KANTMISZERO487_field"
+              ],
+              "modes": [],
+              "options": [
+                {
+                  "id": "A",
+                  "label": "借两盏灯认一下场景",
+                  "signal": "wanderer"
+                },
+                {
+                  "id": "B",
+                  "label": "看看底边名字，认出稻草人",
+                  "signal": "systems_builder"
+                }
+              ],
+              "design_purpose": "选择怎样读现场的试炼反馈",
+              "interpretation_boundary": "题目记录玩家在虚构试炼、画面、菜单与成就里的个人偏好。结局以 Steam 简中成就名称为准，不推定达成条件。",
+              "id": "KANTMISZERO48704.ALT1"
+            },
+            {
+              "scene": "stinger-gallery",
+              "text": "进了斯汀格的展厅，你先看画，还是找他的位置？",
+              "question_type": "situational_action",
+              "source_ids": [
+                "KANTMISZERO487_trailer",
+                "KANTMISZERO487_ach"
+              ],
+              "modes": [],
+              "options": [
+                {
+                  "id": "A",
+                  "label": "先找斯汀格在哪儿",
+                  "signal": "quest_board"
+                },
+                {
+                  "id": "B",
+                  "label": "扫一眼墙上的几幅画",
+                  "signal": "style_director"
+                }
+              ],
+              "design_purpose": "选择怎样读现场的试炼反馈",
+              "interpretation_boundary": "题目记录玩家在虚构试炼、画面、菜单与成就里的个人偏好。结局以 Steam 简中成就名称为准，不推定达成条件。",
+              "id": "KANTMISZERO48704.ALT2"
+            }
+          ]
+        },
+        {
+          "id": "KANTMISZERO48705",
+          "number": 5,
+          "variants": [
+            {
+              "scene": "first-change",
+              "text": "变身刚学会，下一回能用时，你会？",
+              "question_type": "situational_action",
+              "source_ids": [
+                "KANTMISZERO487_store",
+                "KANTMISZERO487_form"
+              ],
+              "modes": [],
+              "options": [
+                {
+                  "id": "A",
+                  "label": "当场用一次，看看和原来差多远",
+                  "signal": "play_inventor"
+                },
+                {
+                  "id": "B",
+                  "label": "先用熟悉的形态把手感稳住",
+                  "signal": "puzzle_breaker"
+                }
+              ],
+              "design_purpose": "试用技能时先观察你最在意的反馈",
+              "interpretation_boundary": "题目记录玩家在虚构试炼、画面、菜单与成就里的个人偏好。结局以 Steam 简中成就名称为准，不推定达成条件。",
+              "id": "KANTMISZERO48705.V1"
+            },
+            {
+              "scene": "shape-and-icon",
+              "text": "在月下的田里变身后，你先看角色还是左上角？",
+              "question_type": "situational_action",
+              "source_ids": [
+                "KANTMISZERO487_changed"
+              ],
+              "modes": [],
+              "options": [
+                {
+                  "id": "A",
+                  "label": "看左上状态图案换了什么",
+                  "signal": "systems_builder"
+                },
+                {
+                  "id": "B",
+                  "label": "看角色站在田里的新样子",
+                  "signal": "style_director"
+                }
+              ],
+              "design_purpose": "试用技能时先观察你最在意的反馈",
+              "interpretation_boundary": "题目记录玩家在虚构试炼、画面、菜单与成就里的个人偏好。结局以 Steam 简中成就名称为准，不推定达成条件。",
+              "id": "KANTMISZERO48705.ALT1"
+            },
+            {
+              "scene": "hud-readout",
+              "text": "稻草人那场画面一忙起来，你先看哪里？",
+              "question_type": "situational_action",
+              "source_ids": [
+                "KANTMISZERO487_red"
+              ],
+              "modes": [],
+              "options": [
+                {
+                  "id": "A",
+                  "label": "看角色附近发生了什么",
+                  "signal": "feedback_engine"
+                },
+                {
+                  "id": "B",
+                  "label": "扫一眼左上的几个小图标",
+                  "signal": "systems_builder"
+                }
+              ],
+              "design_purpose": "试用技能时先观察你最在意的反馈",
+              "interpretation_boundary": "题目记录玩家在虚构试炼、画面、菜单与成就里的个人偏好。结局以 Steam 简中成就名称为准，不推定达成条件。",
+              "id": "KANTMISZERO48705.ALT2"
+            }
+          ]
+        },
+        {
+          "id": "KANTMISZERO48706",
+          "number": 6,
+          "variants": [
+            {
+              "scene": "after-first",
+              "text": "过了斯汀格和艾克斯，你接下来想做什么？",
+              "question_type": "situational_action",
+              "source_ids": [
+                "KANTMISZERO487_ach"
+              ],
+              "modes": [],
+              "options": [
+                {
+                  "id": "A",
+                  "label": "先看看第一场的成就亮没亮",
+                  "signal": "collector"
+                },
+                {
+                  "id": "B",
+                  "label": "继续接第二场试炼",
+                  "signal": "quest_board"
+                }
+              ],
+              "design_purpose": "按自己想要的进度继续试炼",
+              "interpretation_boundary": "题目记录玩家在虚构试炼、画面、菜单与成就里的个人偏好。结局以 Steam 简中成就名称为准，不推定达成条件。",
+              "id": "KANTMISZERO48706.V1"
+            },
+            {
+              "scene": "after-hound",
+              "text": "过了哈恩德，你想很快接着玩，还是留到下次？",
+              "question_type": "situational_action",
+              "source_ids": [
+                "KANTMISZERO487_ach"
+              ],
+              "modes": [],
+              "options": [
+                {
+                  "id": "A",
+                  "label": "接着见第三场的对手",
+                  "signal": "quest_board"
+                },
+                {
+                  "id": "B",
+                  "label": "今天停在刚过这一关的时候",
+                  "signal": "cozy_resident"
+                }
+              ],
+              "design_purpose": "按自己想要的进度继续试炼",
+              "interpretation_boundary": "题目记录玩家在虚构试炼、画面、菜单与成就里的个人偏好。结局以 Steam 简中成就名称为准，不推定达成条件。",
+              "id": "KANTMISZERO48706.ALT1"
+            },
+            {
+              "scene": "after-ryder",
+              "text": "第四场过后才发现对手叫莱德，你还会去对一下成就吗？",
+              "question_type": "situational_action",
+              "source_ids": [
+                "KANTMISZERO487_ach",
+                "KANTMISZERO487_ryder"
+              ],
+              "modes": [],
+              "options": [
+                {
+                  "id": "A",
+                  "label": "名字知道就好，接着玩下一场",
+                  "signal": "quest_board"
+                },
+                {
+                  "id": "B",
+                  "label": "去对一下名字，记住这是第四场",
+                  "signal": "systems_builder"
+                }
+              ],
+              "design_purpose": "按自己想要的进度继续试炼",
+              "interpretation_boundary": "题目记录玩家在虚构试炼、画面、菜单与成就里的个人偏好。结局以 Steam 简中成就名称为准，不推定达成条件。",
+              "id": "KANTMISZERO48706.ALT2"
+            }
+          ]
+        },
+        {
+          "id": "KANTMISZERO48707",
+          "number": 7,
+          "variants": [
+            {
+              "scene": "hall-dialogue",
+              "text": "读到紫门边那段话，你会把哪边看仔细？",
+              "question_type": "situational_action",
+              "source_ids": [
+                "KANTMISZERO487_trailer"
+              ],
+              "modes": [],
+              "options": [
+                {
+                  "id": "A",
+                  "label": "把对话读完，再看门",
+                  "signal": "story_keeper"
+                },
+                {
+                  "id": "B",
+                  "label": "对话扫一眼，先看看紫门附近",
+                  "signal": "wanderer"
+                }
+              ],
+              "design_purpose": "把角色名字或场景氛围放在前面",
+              "interpretation_boundary": "题目记录玩家在虚构试炼、画面、菜单与成就里的个人偏好。结局以 Steam 简中成就名称为准，不推定达成条件。",
+              "id": "KANTMISZERO48707.V1"
+            },
+            {
+              "scene": "before-third",
+              "text": "刚到第三场，你会先认对手，还是先看场地？",
+              "question_type": "situational_action",
+              "source_ids": [
+                "KANTMISZERO487_ach"
+              ],
+              "modes": [],
+              "options": [
+                {
+                  "id": "A",
+                  "label": "先看这一场把我带到了哪儿",
+                  "signal": "wanderer"
+                },
+                {
+                  "id": "B",
+                  "label": "认认谁是 AI NO.17，谁是布莱恩",
+                  "signal": "role_player"
+                }
+              ],
+              "design_purpose": "把角色名字或场景氛围放在前面",
+              "interpretation_boundary": "题目记录玩家在虚构试炼、画面、菜单与成就里的个人偏好。结局以 Steam 简中成就名称为准，不推定达成条件。",
+              "id": "KANTMISZERO48707.ALT1"
+            },
+            {
+              "scene": "after-fifth",
+              "text": "第五场过了，你查成就还是去见李和斯芬克斯？",
+              "question_type": "situational_action",
+              "source_ids": [
+                "KANTMISZERO487_ach",
+                "KANTMISZERO487_field"
+              ],
+              "modes": [],
+              "options": [
+                {
+                  "id": "A",
+                  "label": "打开 Steam 看看第五场记下了没",
+                  "signal": "collector"
+                },
+                {
+                  "id": "B",
+                  "label": "继续去见李和斯芬克斯",
+                  "signal": "quest_board"
+                }
+              ],
+              "design_purpose": "把角色名字或场景氛围放在前面",
+              "interpretation_boundary": "题目记录玩家在虚构试炼、画面、菜单与成就里的个人偏好。结局以 Steam 简中成就名称为准，不推定达成条件。",
+              "id": "KANTMISZERO48707.ALT2"
+            }
+          ]
+        },
+        {
+          "id": "KANTMISZERO48708",
+          "number": 8,
+          "variants": [
+            {
+              "scene": "complete-the-book",
+              "text": "已学会不少技能，你现在更愿意补哪份进度？",
+              "question_type": "situational_action",
+              "source_ids": [
+                "KANTMISZERO487_book",
+                "KANTMISZERO487_ach"
+              ],
+              "modes": [],
+              "options": [
+                {
+                  "id": "A",
+                  "label": "继续推进还没打完的试炼",
+                  "signal": "quest_board"
+                },
+                {
+                  "id": "B",
+                  "label": "找剩下的技能，把书补齐",
+                  "signal": "collector"
+                }
+              ],
+              "design_purpose": "挑下一次愿意投入的游戏目标",
+              "interpretation_boundary": "题目记录玩家在虚构试炼、画面、菜单与成就里的个人偏好。结局以 Steam 简中成就名称为准，不推定达成条件。",
+              "id": "KANTMISZERO48708.V1"
+            },
+            {
+              "scene": "one-of-three",
+              "text": "第一次看到游戏结局后，你还会回来找别的结局吗？",
+              "question_type": "situational_action",
+              "source_ids": [
+                "KANTMISZERO487_store",
+                "KANTMISZERO487_ach"
+              ],
+              "modes": [],
+              "options": [
+                {
+                  "id": "A",
+                  "label": "会，想知道故事还能怎样收尾",
+                  "signal": "story_keeper"
+                },
+                {
+                  "id": "B",
+                  "label": "暂时把这次结局当作自己的收尾",
+                  "signal": "cozy_resident"
+                }
+              ],
+              "design_purpose": "挑下一次愿意投入的游戏目标",
+              "interpretation_boundary": "题目记录玩家在虚构试炼、画面、菜单与成就里的个人偏好。结局以 Steam 简中成就名称为准，不推定达成条件。",
+              "id": "KANTMISZERO48708.ALT1"
+            },
+            {
+              "scene": "dummy-achievement",
+              "text": "看见成就「我不是故意的」，你接下来会？",
+              "question_type": "situational_action",
+              "source_ids": [
+                "KANTMISZERO487_ach",
+                "KANTMISZERO487_piano"
+              ],
+              "modes": [],
+              "options": [
+                {
+                  "id": "A",
+                  "label": "把时间留给还没看过的试炼",
+                  "signal": "wanderer"
+                },
+                {
+                  "id": "B",
+                  "label": "下次到练习处，把它拿到手",
+                  "signal": "collector"
+                }
+              ],
+              "design_purpose": "挑下一次愿意投入的游戏目标",
+              "interpretation_boundary": "题目记录玩家在虚构试炼、画面、菜单与成就里的个人偏好。结局以 Steam 简中成就名称为准，不推定达成条件。",
+              "id": "KANTMISZERO48708.ALT2"
+            }
+          ]
+        },
+        {
+          "id": "KANTMISZERO48709",
+          "number": 9,
+          "variants": [
+            {
+              "scene": "gallery-memory",
+              "text": "回想遇到斯汀格的展厅，什么更鲜明？",
+              "question_type": "experience_reflection",
+              "source_ids": [
+                "KANTMISZERO487_trailer",
+                "KANTMISZERO487_ach"
+              ],
+              "modes": [],
+              "options": [
+                {
+                  "id": "A",
+                  "label": "墙上挂着的几幅画",
+                  "signal": "style_director"
+                },
+                {
+                  "id": "B",
+                  "label": "第一次见到斯汀格的那一刻",
+                  "signal": "role_player"
+                }
+              ],
+              "design_purpose": "回想首先留在脑子里的声音或画面",
+              "interpretation_boundary": "题目记录玩家在虚构试炼、画面、菜单与成就里的个人偏好。结局以 Steam 简中成就名称为准，不推定达成条件。",
+              "id": "KANTMISZERO48709.V1"
+            },
+            {
+              "scene": "piano-memory",
+              "text": "钢琴房那一段，你更记得乐谱还是假人？",
+              "question_type": "experience_reflection",
+              "source_ids": [
+                "KANTMISZERO487_piano"
+              ],
+              "modes": [],
+              "options": [
+                {
+                  "id": "A",
+                  "label": "木假人试起来是什么手感",
+                  "signal": "puzzle_breaker"
+                },
+                {
+                  "id": "B",
+                  "label": "钢琴和上面的乐谱",
+                  "signal": "style_director"
+                }
+              ],
+              "design_purpose": "回想首先留在脑子里的声音或画面",
+              "interpretation_boundary": "题目记录玩家在虚构试炼、画面、菜单与成就里的个人偏好。结局以 Steam 简中成就名称为准，不推定达成条件。",
+              "id": "KANTMISZERO48709.ALT1"
+            },
+            {
+              "scene": "broken-window-memory",
+              "text": "现在想起莱德那间屋子，你先想到什么？",
+              "question_type": "experience_reflection",
+              "source_ids": [
+                "KANTMISZERO487_ryder"
+              ],
+              "modes": [],
+              "options": [
+                {
+                  "id": "A",
+                  "label": "格窗破开后露出的夜色",
+                  "signal": "style_director"
+                },
+                {
+                  "id": "B",
+                  "label": "莱德的名字和对峙的时刻",
+                  "signal": "role_player"
+                }
+              ],
+              "design_purpose": "回想首先留在脑子里的声音或画面",
+              "interpretation_boundary": "题目记录玩家在虚构试炼、画面、菜单与成就里的个人偏好。结局以 Steam 简中成就名称为准，不推定达成条件。",
+              "id": "KANTMISZERO48709.ALT2"
+            }
+          ]
+        },
+        {
+          "id": "KANTMISZERO48710",
+          "number": 10,
+          "variants": [
+            {
+              "scene": "form-memory",
+              "text": "第一次用完变身，哪件事让你最想再试一次？",
+              "question_type": "experience_reflection",
+              "source_ids": [
+                "KANTMISZERO487_store",
+                "KANTMISZERO487_form"
+              ],
+              "modes": [],
+              "options": [
+                {
+                  "id": "A",
+                  "label": "得重新摸索它的手感",
+                  "signal": "puzzle_breaker"
+                },
+                {
+                  "id": "B",
+                  "label": "新形态和原本差得太远",
+                  "signal": "style_director"
+                }
+              ],
+              "design_purpose": "区分手感、变化和下一关的驱动力",
+              "interpretation_boundary": "题目记录玩家在虚构试炼、画面、菜单与成就里的个人偏好。结局以 Steam 简中成就名称为准，不推定达成条件。",
+              "id": "KANTMISZERO48710.V1"
+            },
+            {
+              "scene": "scroll-memory",
+              "text": "回想刚拿到技能书，你更喜欢它哪一点？",
+              "question_type": "experience_reflection",
+              "source_ids": [
+                "KANTMISZERO487_book"
+              ],
+              "modes": [],
+              "options": [
+                {
+                  "id": "A",
+                  "label": "实机预览，看一眼就能懂",
+                  "signal": "feedback_engine"
+                },
+                {
+                  "id": "B",
+                  "label": "问号留在那里，让我想慢慢补齐",
+                  "signal": "collector"
+                }
+              ],
+              "design_purpose": "区分手感、变化和下一关的驱动力",
+              "interpretation_boundary": "题目记录玩家在虚构试炼、画面、菜单与成就里的个人偏好。结局以 Steam 简中成就名称为准，不推定达成条件。",
+              "id": "KANTMISZERO48710.ALT1"
+            },
+            {
+              "scene": "world-premise",
+              "text": "想到「被神选中去试炼」，你当时最想知道什么？",
+              "question_type": "experience_reflection",
+              "source_ids": [
+                "KANTMISZERO487_store",
+                "KANTMISZERO487_trailer"
+              ],
+              "modes": [],
+              "options": [
+                {
+                  "id": "A",
+                  "label": "后面的试炼会出什么难题",
+                  "signal": "rank_worker"
+                },
+                {
+                  "id": "B",
+                  "label": "为什么偏偏选中了这个人",
+                  "signal": "story_keeper"
+                }
+              ],
+              "design_purpose": "区分手感、变化和下一关的驱动力",
+              "interpretation_boundary": "题目记录玩家在虚构试炼、画面、菜单与成就里的个人偏好。结局以 Steam 简中成就名称为准，不推定达成条件。",
+              "id": "KANTMISZERO48710.ALT2"
+            }
+          ]
+        },
+        {
+          "id": "KANTMISZERO48711",
+          "number": 11,
+          "variants": [
+            {
+              "scene": "sixth-memory",
+              "text": "李和斯芬克斯那关过后，你更在意什么？",
+              "question_type": "experience_reflection",
+              "source_ids": [
+                "KANTMISZERO487_ach"
+              ],
+              "modes": [],
+              "options": [
+                {
+                  "id": "A",
+                  "label": "总算走完了成就里列出的六场",
+                  "signal": "quest_board"
+                },
+                {
+                  "id": "B",
+                  "label": "刚才哪一段比上一场顺手",
+                  "signal": "puzzle_breaker"
+                }
+              ],
+              "design_purpose": "回想过关满足感来自哪里",
+              "interpretation_boundary": "题目记录玩家在虚构试炼、画面、菜单与成就里的个人偏好。结局以 Steam 简中成就名称为准，不推定达成条件。",
+              "id": "KANTMISZERO48711.V1"
+            },
+            {
+              "scene": "field-memory",
+              "text": "稻草人关里，你最记得满月还是那些红光？",
+              "question_type": "experience_reflection",
+              "source_ids": [
+                "KANTMISZERO487_field",
+                "KANTMISZERO487_red"
+              ],
+              "modes": [],
+              "options": [
+                {
+                  "id": "A",
+                  "label": "红光突然改变了画面节奏",
+                  "signal": "feedback_engine"
+                },
+                {
+                  "id": "B",
+                  "label": "两盏灯照着田里和满月",
+                  "signal": "style_director"
+                }
+              ],
+              "design_purpose": "回想过关满足感来自哪里",
+              "interpretation_boundary": "题目记录玩家在虚构试炼、画面、菜单与成就里的个人偏好。结局以 Steam 简中成就名称为准，不推定达成条件。",
+              "id": "KANTMISZERO48711.ALT1"
+            },
+            {
+              "scene": "completed-ach-memory",
+              "text": "看见「剑术大师」时，你觉得哪件事更值？",
+              "question_type": "experience_reflection",
+              "source_ids": [
+                "KANTMISZERO487_ach",
+                "KANTMISZERO487_store"
+              ],
+              "modes": [],
+              "options": [
+                {
+                  "id": "A",
+                  "label": "终于把 22 种技能学全了",
+                  "signal": "collector"
+                },
+                {
+                  "id": "B",
+                  "label": "练熟了几种自己真正喜欢的玩法",
+                  "signal": "puzzle_breaker"
+                }
+              ],
+              "design_purpose": "回想过关满足感来自哪里",
+              "interpretation_boundary": "题目记录玩家在虚构试炼、画面、菜单与成就里的个人偏好。结局以 Steam 简中成就名称为准，不推定达成条件。",
+              "id": "KANTMISZERO48711.ALT2"
+            }
+          ]
+        },
+        {
+          "id": "KANTMISZERO48712",
+          "number": 12,
+          "variants": [
+            {
+              "scene": "firework-memory",
+              "text": "看到结局成就「烟花」时，你更想回顾什么？",
+              "question_type": "experience_reflection",
+              "source_ids": [
+                "KANTMISZERO487_ach",
+                "KANTMISZERO487_store"
+              ],
+              "modes": [],
+              "options": [
+                {
+                  "id": "A",
+                  "label": "从第一场到最后，自己熟练了多少",
+                  "signal": "growth_keeper"
+                },
+                {
+                  "id": "B",
+                  "label": "这趟试炼是怎么走到结尾的",
+                  "signal": "story_keeper"
+                }
+              ],
+              "design_purpose": "让深度不同的玩家都能回顾停在何处",
+              "interpretation_boundary": "题目记录玩家在虚构试炼、画面、菜单与成就里的个人偏好。结局以 Steam 简中成就名称为准，不推定达成条件。",
+              "id": "KANTMISZERO48712.V1"
+            },
+            {
+              "scene": "messenger-memory",
+              "text": "回顾「神之使者」，你更在意标题还是进度？",
+              "question_type": "experience_reflection",
+              "source_ids": [
+                "KANTMISZERO487_ach",
+                "KANTMISZERO487_store"
+              ],
+              "modes": [],
+              "options": [
+                {
+                  "id": "A",
+                  "label": "标题让我重新想起开头的神谕",
+                  "signal": "story_keeper"
+                },
+                {
+                  "id": "B",
+                  "label": "三个结局又多见到了一个",
+                  "signal": "collector"
+                }
+              ],
+              "design_purpose": "让深度不同的玩家都能回顾停在何处",
+              "interpretation_boundary": "题目记录玩家在虚构试炼、画面、菜单与成就里的个人偏好。结局以 Steam 简中成就名称为准，不推定达成条件。",
+              "id": "KANTMISZERO48712.ALT1"
+            },
+            {
+              "scene": "first-threshold-memory",
+              "text": "如果只说第一场试炼，它最让你记住什么？",
+              "question_type": "experience_reflection",
+              "source_ids": [
+                "KANTMISZERO487_ach",
+                "KANTMISZERO487_trailer"
+              ],
+              "modes": [],
+              "options": [
+                {
+                  "id": "A",
+                  "label": "从神的大厅真正迈入试炼的那一步",
+                  "signal": "quest_board"
+                },
+                {
+                  "id": "B",
+                  "label": "斯汀格和艾克斯是同一场的两道考验",
+                  "signal": "role_player"
+                }
+              ],
+              "design_purpose": "让深度不同的玩家都能回顾停在何处",
+              "interpretation_boundary": "题目记录玩家在虚构试炼、画面、菜单与成就里的个人偏好。结局以 Steam 简中成就名称为准，不推定达成条件。",
+              "id": "KANTMISZERO48712.ALT2"
+            }
+          ]
+        }
+      ],
+      "version": "0.5.0+e8bdf346d4e5"
+    }
+  ],
+  "sources": [
+    {
+      "id": "ROB_STORE",
+      "title": "RedOrBlack Windows 简中 Steam 正式公开商店",
+      "url": "https://store.steampowered.com/app/4416760/Red_or_Black_Poker_Slay/?l=schinese",
+      "kind": "official_store",
+      "checked_at": "2026-12-01",
+      "supports": [
+        "版本、孟姜、红黑轮次、数字牌、封印符、妖灵之书、正常台词、随机章节。"
+      ],
+      "limits": "不用于证明人格信号；不采用易变价格、伤害或数量。"
+    },
+    {
+      "id": "ROB_PLAY",
+      "title": "Windows 同 App 实玩评测与角色选项",
+      "url": "https://store.steampowered.com/app/4416760/Red_or_Black_Poker_Slay/?curator_clanid=45063541&l=schinese",
+      "kind": "firsthand",
+      "checked_at": "2026-12-01",
+      "supports": [
+        "同款实际公开 EA 评测的起手妖灵小狐狸、蓝色小鱼、小猫咪、孟姜信件一次只选一个属性、开局技能说明与手牌面板；颜色规则与官方互证。"
+      ],
+      "limits": "不用于证明人格信号；不采用易变价格、伤害或数量。"
+    },
+    {
+      "id": "ROB_UPDATE",
+      "title": "原 Steam 开发者公开发行更新",
+      "url": "https://api.steampowered.com/ISteamNews/GetNewsForApp/v2/?appid=4416760&count=18",
+      "kind": "official_update",
+      "checked_at": "2026-12-01",
+      "supports": [
+        "1848664643344268 章节改为 13、魂晶和挑战事件、四个技能快捷键；1845383656377230 图鉴翻页、商店；1843481262696954 图鉴排序与弃牌统计；1841579228668886 不可选牌语音。"
+      ],
+      "limits": "不用于证明人格信号；不采用易变价格、伤害或数量。"
+    },
+    {
+      "id": "GALAXYHUNTER486_store",
+      "title": "Steam 正式条目与玩法",
+      "url": "https://store.steampowered.com/app/4246520/Galaxy_Hunter/?l=schinese",
+      "kind": "official_product",
+      "checked_at": "2026-12-01",
+      "supports": [
+        "正式 PC、不同猎人的能力、车辆、牌组、游戏内补给货币和控制器。"
+      ],
+      "limits": "Starbooom Games《星河猎队》 / Galaxy Hunter，Steam Windows 与 macOS 本体 2026-09-23 正式发售。 采用已上线的横向分支世界地图，和正式版三名猎人、战车、宠物、卡牌、商店、遗物。旧截图的关号仅为画面取证，不作为现行路线编号。"
+    },
+    {
+      "id": "GALAXYHUNTER486_newmap",
+      "title": "Starbooom Games 横向分支地图已上线",
+      "url": "https://steamcommunity.com/games/4246520/announcements/detail/717920261052041739",
+      "kind": "official_product",
+      "checked_at": "2026-12-01",
+      "supports": [
+        "已开放章节地图，存在普通、精英、特殊事件、商店等节点，进入下一章恢复。旧档可从已解锁处继续。"
+      ],
+      "limits": "Starbooom Games《星河猎队》 / Galaxy Hunter，Steam Windows 与 macOS 本体 2026-09-23 正式发售。 采用已上线的横向分支世界地图，和正式版三名猎人、战车、宠物、卡牌、商店、遗物。旧截图的关号仅为画面取证，不作为现行路线编号。"
+    },
+    {
+      "id": "GALAXYHUNTER486_elite",
+      "title": "Starbooom Games 正式服难度与遗物补丁",
+      "url": "https://steamcommunity.com/games/4246520/announcements/detail/714540024688803875",
+      "kind": "official_product",
+      "checked_at": "2026-12-01",
+      "supports": [
+        "前三章更新、精英节点通关后可获得遗物。"
+      ],
+      "limits": "Starbooom Games《星河猎队》 / Galaxy Hunter，Steam Windows 与 macOS 本体 2026-09-23 正式发售。 采用已上线的横向分支世界地图，和正式版三名猎人、战车、宠物、卡牌、商店、遗物。旧截图的关号仅为画面取证，不作为现行路线编号。"
+    },
+    {
+      "id": "GALAXYHUNTER486_controller",
+      "title": "Starbooom Games 输入与界面说明",
+      "url": "https://steamcommunity.com/games/4246520/announcements/detail/683013558653419558",
+      "kind": "official_product",
+      "checked_at": "2026-12-01",
+      "supports": [
+        "可以使用手柄浏览菜单、选卡及玩完整回合。"
+      ],
+      "limits": "Starbooom Games《星河猎队》 / Galaxy Hunter，Steam Windows 与 macOS 本体 2026-09-23 正式发售。 采用已上线的横向分支世界地图，和正式版三名猎人、战车、宠物、卡牌、商店、遗物。旧截图的关号仅为画面取证，不作为现行路线编号。"
+    },
+    {
+      "id": "GALAXYHUNTER486_ach",
+      "title": "Steam 本体简中成就表",
+      "url": "https://steamcommunity.com/achievements/4246520?l=schinese",
+      "kind": "official_product",
+      "checked_at": "2026-12-01",
+      "supports": [
+        "普通模式、铁棘履带舱、芯核、蜂闪、洛克・岩熔、利昂・齿轮、快速治疗等中文名。"
+      ],
+      "limits": "Starbooom Games《星河猎队》 / Galaxy Hunter，Steam Windows 与 macOS 本体 2026-09-23 正式发售。 采用已上线的横向分支世界地图，和正式版三名猎人、战车、宠物、卡牌、商店、遗物。旧截图的关号仅为画面取证，不作为现行路线编号。"
+    },
+    {
+      "id": "GALAXYHUNTER486_curation",
+      "title": "Steam 实际玩家与游理游据体验",
+      "url": "https://store.steampowered.com/app/4246520/Galaxy_Hunter/?curator_clanid=44110339&l=schinese",
+      "kind": "official_product",
+      "checked_at": "2026-12-01",
+      "supports": [
+        "三人一宠，战车共用生命，买遗物、商店补给、可跳过卡牌奖励、可管理牌组。"
+      ],
+      "limits": "Starbooom Games《星河猎队》 / Galaxy Hunter，Steam Windows 与 macOS 本体 2026-09-23 正式发售。 采用已上线的横向分支世界地图，和正式版三名猎人、战车、宠物、卡牌、商店、遗物。旧截图的关号仅为画面取证，不作为现行路线编号。"
+    },
+    {
+      "id": "GALAXYHUNTER486_clip",
+      "title": "开发者中文实机操作示范",
+      "url": "https://video.akamai.steamstatic.com/store_trailers/4246520/782659545/af9efc32d26e40207cfa692a3c53871de03d2af9/1789629053/hls_264_master.m3u8?t=1789630097",
+      "kind": "official_product",
+      "checked_at": "2026-12-01",
+      "supports": [
+        "卡牌手选、可见护盾、治疗、能量、提示卡及宠物图标；整个视频只取持续可见的普通游戏 UI。"
+      ],
+      "limits": "Starbooom Games《星河猎队》 / Galaxy Hunter，Steam Windows 与 macOS 本体 2026-09-23 正式发售。 采用已上线的横向分支世界地图，和正式版三名猎人、战车、宠物、卡牌、商店、遗物。旧截图的关号仅为画面取证，不作为现行路线编号。"
+    },
+    {
+      "id": "GALAXYHUNTER486_同队组合",
+      "title": "Starbooom Games 正式 PC 截图 · 同队组合",
+      "url": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4246520/8a01d88a77d6d510fc00782f998bfd3671a9a1b2/ss_8a01d88a77d6d510fc00782f998bfd3671a9a1b2.1920x1080.jpg?t=1791628836",
+      "kind": "official_product",
+      "checked_at": "2026-12-01",
+      "supports": [
+        "重装/射手/魔法分栏，三名猎人、铁棘履带舱、芯核独立换位入口，展示利昂・齿轮等级与守护牌增益。"
+      ],
+      "limits": "Starbooom Games《星河猎队》 / Galaxy Hunter，Steam Windows 与 macOS 本体 2026-09-23 正式发售。 采用已上线的横向分支世界地图，和正式版三名猎人、战车、宠物、卡牌、商店、遗物。旧截图的关号仅为画面取证，不作为现行路线编号。"
+    },
+    {
+      "id": "GALAXYHUNTER486_菇林状态浮窗",
+      "title": "Starbooom Games 正式 PC 截图 · 菇林状态浮窗",
+      "url": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4246520/4e82db7b855c8434f1233586be849f9dd49a1d1a/ss_4e82db7b855c8434f1233586be849f9dd49a1d1a.1920x1080.jpg?t=1791628836",
+      "kind": "official_product",
+      "checked_at": "2026-12-01",
+      "supports": [
+        "菇林异星画面，怪物身旁小图标，能量、状态说明、牌和结束回合同屏。"
+      ],
+      "limits": "Starbooom Games《星河猎队》 / Galaxy Hunter，Steam Windows 与 macOS 本体 2026-09-23 正式发售。 采用已上线的横向分支世界地图，和正式版三名猎人、战车、宠物、卡牌、商店、遗物。旧截图的关号仅为画面取证，不作为现行路线编号。"
+    },
+    {
+      "id": "GALAXYHUNTER486_紫色岩地牌组",
+      "title": "Starbooom Games 正式 PC 截图 · 紫色岩地牌组",
+      "url": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4246520/1acb0b32a67583385ded18e4b9f9536276275838/ss_1acb0b32a67583385ded18e4b9f9536276275838.1920x1080.jpg?t=1791628836",
+      "kind": "official_product",
+      "checked_at": "2026-12-01",
+      "supports": [
+        "紫色岩地里战车和队员、下方带费用的防御牌和其他卡，同屏结束回合。"
+      ],
+      "limits": "Starbooom Games《星河猎队》 / Galaxy Hunter，Steam Windows 与 macOS 本体 2026-09-23 正式发售。 采用已上线的横向分支世界地图，和正式版三名猎人、战车、宠物、卡牌、商店、遗物。旧截图的关号仅为画面取证，不作为现行路线编号。"
+    },
+    {
+      "id": "GALAXYHUNTER486_星异地图护罩",
+      "title": "Starbooom Games 正式 PC 截图 · 星异地图护罩",
+      "url": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4246520/39838c34df0a5c942e8b95142834ceb61a6516fa/ss_39838c34df0a5c942e8b95142834ceb61a6516fa.1920x1080.jpg?t=1791628836",
+      "kind": "official_product",
+      "checked_at": "2026-12-01",
+      "supports": [
+        "异星生物场景、车前亮蓝色效果、宠物与手牌，数值和状态图标。"
+      ],
+      "limits": "Starbooom Games《星河猎队》 / Galaxy Hunter，Steam Windows 与 macOS 本体 2026-09-23 正式发售。 采用已上线的横向分支世界地图，和正式版三名猎人、战车、宠物、卡牌、商店、遗物。旧截图的关号仅为画面取证，不作为现行路线编号。"
+    },
+    {
+      "id": "GALAXYHUNTER486_白色履足车",
+      "title": "Starbooom Games 正式 PC 截图 · 白色履足车",
+      "url": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4246520/98122009a433129b41a7a81fc727bb78de42e7d7/ss_98122009a433129b41a7a81fc727bb78de42e7d7.1920x1080.jpg?t=1791628836",
+      "kind": "official_product",
+      "checked_at": "2026-12-01",
+      "supports": [
+        "车队同屏，上方不同图标，治疗及防御牌、战车生命信息。"
+      ],
+      "limits": "Starbooom Games《星河猎队》 / Galaxy Hunter，Steam Windows 与 macOS 本体 2026-09-23 正式发售。 采用已上线的横向分支世界地图，和正式版三名猎人、战车、宠物、卡牌、商店、遗物。旧截图的关号仅为画面取证，不作为现行路线编号。"
+    },
+    {
+      "id": "KANTMISZERO487_store",
+      "title": "Kagawa Steam 简体中文产品页",
+      "url": "https://store.steampowered.com/app/4338030/KantmisZero/?l=schinese",
+      "kind": "official_product",
+      "checked_at": "2026-12-01",
+      "supports": [
+        "坎特米斯大陆被选中的人、神的试炼、22 种技能、3 种结局、变身与 PC 发行。"
+      ],
+      "limits": "Kagawa《坎特米斯-零》（Kantmis-Zero，カンテミス-ZERO）于 2026 年 2 月 9 日发行的 Steam Windows 单人本体，App 4338030，官方简中界面。题目记录玩家在虚构试炼、画面、菜单与成就里的个人偏好。结局以 Steam 简中成就名称为准，不推定达成条件。"
+    },
+    {
+      "id": "KANTMISZERO487_access",
+      "title": "Steam 无障碍与输入支持",
+      "url": "https://store.steampowered.com/app/4338030/",
+      "kind": "official_product",
+      "checked_at": "2026-12-01",
+      "supports": [
+        "单人、可仅使用键盘、自定义音量控制、部分支持 Xbox、DUALSHOCK 和 DualSense。"
+      ],
+      "limits": "Kagawa《坎特米斯-零》（Kantmis-Zero，カンテミス-ZERO）于 2026 年 2 月 9 日发行的 Steam Windows 单人本体，App 4338030，官方简中界面。题目记录玩家在虚构试炼、画面、菜单与成就里的个人偏好。结局以 Steam 简中成就名称为准，不推定达成条件。"
+    },
+    {
+      "id": "KANTMISZERO487_ach",
+      "title": "Steam 该作的简体中文成就",
+      "url": "https://steamcommunity.com/achievements/4338030?l=schinese",
+      "kind": "official_product",
+      "checked_at": "2026-12-01",
+      "supports": [
+        "六场试炼、同场对手、训练用假人、全技能与三个编号结局的简中成就。"
+      ],
+      "limits": "Kagawa《坎特米斯-零》（Kantmis-Zero，カンテミス-ZERO）于 2026 年 2 月 9 日发行的 Steam Windows 单人本体，App 4338030，官方简中界面。题目记录玩家在虚构试炼、画面、菜单与成就里的个人偏好。结局以 Steam 简中成就名称为准，不推定达成条件。"
+    },
+    {
+      "id": "KANTMISZERO487_trailer",
+      "title": "Kagawa 实机宣传视频",
+      "url": "https://video.akamai.steamstatic.com/store_trailers/4338030/1927042121/477295b9e1d9225135439842a2acab27776cfd64/1769490837/hls_264_master.m3u8?t=1769491662",
+      "kind": "official_product",
+      "checked_at": "2026-12-01",
+      "supports": [
+        "0–7 秒为紫门金台阶、大厅文字和试炼开场，9 秒琴房，12 秒斯汀格画廊，15–23 秒莱德破窗厅，24–55 秒满月田与变身。"
+      ],
+      "limits": "Kagawa《坎特米斯-零》（Kantmis-Zero，カンテミス-ZERO）于 2026 年 2 月 9 日发行的 Steam Windows 单人本体，App 4338030，官方简中界面。题目记录玩家在虚构试炼、画面、菜单与成就里的个人偏好。结局以 Steam 简中成就名称为准，不推定达成条件。"
+    },
+    {
+      "id": "KANTMISZERO487_piano",
+      "title": "Kagawa 实机截图：钢琴与木假人",
+      "url": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4338030/65e08746ad730ef52187f1fd1d2a1ad2bf3f6f9c/ss_65e08746ad730ef52187f1fd1d2a1ad2bf3f6f9c.1920x1080.jpg?t=1771383268",
+      "kind": "official_product",
+      "checked_at": "2026-12-01",
+      "supports": [
+        "独立琴房画面有钢琴乐谱、木假人和左上角的状态显示。"
+      ],
+      "limits": "Kagawa《坎特米斯-零》（Kantmis-Zero，カンテミス-ZERO）于 2026 年 2 月 9 日发行的 Steam Windows 单人本体，App 4338030，官方简中界面。题目记录玩家在虚构试炼、画面、菜单与成就里的个人偏好。结局以 Steam 简中成就名称为准，不推定达成条件。"
+    },
+    {
+      "id": "KANTMISZERO487_ryder",
+      "title": "Kagawa 实机截图：莱德",
+      "url": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4338030/7aeb72572c1ac30422709448805976415f28e170/ss_7aeb72572c1ac30422709448805976415f28e170.1920x1080.jpg?t=1771383268",
+      "kind": "official_product",
+      "checked_at": "2026-12-01",
+      "supports": [
+        "莱德名称及底边长条，背景为夜色和带缺口的格窗。"
+      ],
+      "limits": "Kagawa《坎特米斯-零》（Kantmis-Zero，カンテミス-ZERO）于 2026 年 2 月 9 日发行的 Steam Windows 单人本体，App 4338030，官方简中界面。题目记录玩家在虚构试炼、画面、菜单与成就里的个人偏好。结局以 Steam 简中成就名称为准，不推定达成条件。"
+    },
+    {
+      "id": "KANTMISZERO487_field",
+      "title": "Kagawa 实机截图：稻草人和满月",
+      "url": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4338030/1e8e7e9655638d491d23b08559c64d445968df4f/ss_1e8e7e9655638d491d23b08559c64d445968df4f.1920x1080.jpg?t=1771383268",
+      "kind": "official_product",
+      "checked_at": "2026-12-01",
+      "supports": [
+        "稻草人高出作物，明月、两盏黄灯、地面角色及左上 HUD。"
+      ],
+      "limits": "Kagawa《坎特米斯-零》（Kantmis-Zero，カンテミス-ZERO）于 2026 年 2 月 9 日发行的 Steam Windows 单人本体，App 4338030，官方简中界面。题目记录玩家在虚构试炼、画面、菜单与成就里的个人偏好。结局以 Steam 简中成就名称为准，不推定达成条件。"
+    },
+    {
+      "id": "KANTMISZERO487_red",
+      "title": "Kagawa 实机截图：田里的红光柱",
+      "url": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4338030/50bf3679e80ae45f63c9e4489fa25c7ad72bfa7e/ss_50bf3679e80ae45f63c9e4489fa25c7ad72bfa7e.1920x1080.jpg?t=1771383268",
+      "kind": "official_product",
+      "checked_at": "2026-12-01",
+      "supports": [
+        "第五场试炼的田园布景、纵向红光、玩家人物和上方多个状态图标。"
+      ],
+      "limits": "Kagawa《坎特米斯-零》（Kantmis-Zero，カンテミス-ZERO）于 2026 年 2 月 9 日发行的 Steam Windows 单人本体，App 4338030，官方简中界面。题目记录玩家在虚构试炼、画面、菜单与成就里的个人偏好。结局以 Steam 简中成就名称为准，不推定达成条件。"
+    },
+    {
+      "id": "KANTMISZERO487_changed",
+      "title": "Kagawa 实机截图：变身后的田里",
+      "url": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4338030/9d9ef08b2cb1cd614b150e295e25a0a45f1748f6/ss_9d9ef08b2cb1cd614b150e295e25a0a45f1748f6.1920x1080.jpg?t=1771383268",
+      "kind": "official_product",
+      "checked_at": "2026-12-01",
+      "supports": [
+        "变身场景中暗红角色、左上圆形符号、稻草人和月下布景。"
+      ],
+      "limits": "Kagawa《坎特米斯-零》（Kantmis-Zero，カンテミス-ZERO）于 2026 年 2 月 9 日发行的 Steam Windows 单人本体，App 4338030，官方简中界面。题目记录玩家在虚构试炼、画面、菜单与成就里的个人偏好。结局以 Steam 简中成就名称为准，不推定达成条件。"
+    },
+    {
+      "id": "KANTMISZERO487_book",
+      "title": "Kagawa 实机截图：形之剑技能书",
+      "url": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4338030/d57ebcc1872b87b6fa8cafe733521b4457a0c347/ss_d57ebcc1872b87b6fa8cafe733521b4457a0c347.1920x1080.jpg?t=1771383268",
+      "kind": "official_product",
+      "checked_at": "2026-12-01",
+      "supports": [
+        "左边有形之剑标签、上挑、问号条目和两组键位，右边是预览和说明，底部显示翻页和关闭。"
+      ],
+      "limits": "Kagawa《坎特米斯-零》（Kantmis-Zero，カンテミス-ZERO）于 2026 年 2 月 9 日发行的 Steam Windows 单人本体，App 4338030，官方简中界面。题目记录玩家在虚构试炼、画面、菜单与成就里的个人偏好。结局以 Steam 简中成就名称为准，不推定达成条件。"
+    },
+    {
+      "id": "KANTMISZERO487_form",
+      "title": "Kagawa 商店实机片段：变身",
+      "url": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4338030/extras/7dd087fefb8669d437cb20e1bb75097f.mp4?t=1771383268",
+      "kind": "official_product",
+      "checked_at": "2026-12-01",
+      "supports": [
+        "使用已经学会的变身后，外形和玩法反馈变化。"
+      ],
+      "limits": "Kagawa《坎特米斯-零》（Kantmis-Zero，カンテミス-ZERO）于 2026 年 2 月 9 日发行的 Steam Windows 单人本体，App 4338030，官方简中界面。题目记录玩家在虚构试炼、画面、菜单与成就里的个人偏好。结局以 Steam 简中成就名称为准，不推定达成条件。"
+    }
+  ],
+  "pack_history": [
+    {
+      "game_ids": [
+        "steam-4416760"
+      ],
+      "version": "0.5.0+b635c36ac1ac",
+      "path": "config/question-packs-history/redorblack-b635c36ac1ac.json"
+    },
+    {
+      "game_ids": [
+        "steam-4246520"
+      ],
+      "version": "0.5.0+e581756e5421",
+      "path": "config/question-packs-history/galaxyhunter486-e581756e5421.json"
+    },
+    {
+      "game_ids": [
+        "steam-4338030"
+      ],
+      "version": "0.5.0+e8bdf346d4e5",
+      "path": "config/question-packs-history/kantmiszero487-e8bdf346d4e5.json"
+    }
+  ],
+  "modules": [
+    "question_batch483_redorblack",
+    "question_batch486_galaxyhunter",
+    "question_batch487_kantmiszero"
+  ]
+}

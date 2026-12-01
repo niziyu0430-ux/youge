@@ -1,0 +1,1028 @@
+{
+  "id": "lookoutsidepc301",
+  "title": "Look Outside",
+  "game_ids": [
+    "steam-3373660"
+  ],
+  "scope": "2025 年 Steam 版与原生 2.3，覆盖 Final Vision 免费内容。英文人名和难度名供玩家对照界面。",
+  "author_review": "source_checked_and_editorially_revised",
+  "player_trial": "not_performed",
+  "status": "released_exploratory",
+  "editorial_notes": [
+    "Steam 仍以 Look Outside 为正式名，使用原版英文人名。即时存档只放在 Explorer 普通可存情境。Survivor 和 Cursed 分别依据实际危险条限制。第 15 天题不依赖停用的填字和游戏机。"
+  ],
+  "modes": [
+    {
+      "id": "default",
+      "label": "2025 年 Steam 版与原生 2.3，覆盖 Final Vision 免费内容。英文人名和难度名供玩家对照界面。",
+      "initial_variants": {}
+    }
+  ],
+  "slots": [
+    {
+      "id": "LOOKOUTSIDEPC30101",
+      "number": 1,
+      "variants": [
+        {
+          "scene": "Explorer 普通探索中刚到又一间房门前",
+          "text": "Explorer 模式进房会自动存档。开下一扇门前，你会再手动存一次，还是直接进去？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "LO301_PC",
+            "LO301_SAVE",
+            "LO301_WALK"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "单独存一份，想把自己选的这个时间点留下",
+              "signal": "systems_builder"
+            },
+            {
+              "id": "B",
+              "label": "用自动存档就行，想接着看看新房间",
+              "signal": "wanderer"
+            }
+          ],
+          "design_purpose": "比较自动与主动存档、掌握进度和探索选择。",
+          "interpretation_boundary": "以自己玩的难度、当前日期和已经出现的住户为准，可换成已体验的情境。",
+          "id": "LOOKOUTSIDEPC30101.V1"
+        },
+        {
+          "scene": "Survivor 探索到危险条第一格并可回卧室",
+          "text": "Survivor 的危险条已到第一个标记。你会回卧室找 Sybil 存档，还是继续走几间再回去？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "LO301_SAVE",
+            "LO301_WALK",
+            "LO301_UPD"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "再走一点，趁着路线还记得清楚",
+              "signal": "growth_keeper"
+            },
+            {
+              "id": "B",
+              "label": "先回去，刚拿到的进展想留稳",
+              "signal": "systems_builder"
+            }
+          ],
+          "design_purpose": "比较自动与主动存档、掌握进度和探索选择。",
+          "interpretation_boundary": "以自己玩的难度、当前日期和已经出现的住户为准，可换成已体验的情境。",
+          "id": "LOOKOUTSIDEPC30101.ALT1"
+        },
+        {
+          "scene": "Cursed 回家前危险条未够第二节点",
+          "text": "Cursed 模式的存档标记还差一点。你会再看一个新区域，还是先回 33 号公寓补给？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "LO301_SAVE",
+            "LO301_WALK",
+            "LO301_HOME"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "再看近处的新区域，想回家时能和 Sybil 存下来",
+              "signal": "growth_keeper"
+            },
+            {
+              "id": "B",
+              "label": "先回家，安排好手里的食物再决定去哪儿",
+              "signal": "cozy_resident"
+            }
+          ],
+          "design_purpose": "比较自动与主动存档、掌握进度和探索选择。",
+          "interpretation_boundary": "以自己玩的难度、当前日期和已经出现的住户为准，可换成已体验的情境。",
+          "id": "LOOKOUTSIDEPC30101.ALT2"
+        }
+      ]
+    },
+    {
+      "id": "LOOKOUTSIDEPC30102",
+      "number": 2,
+      "variants": [
+        {
+          "scene": "早上 33 号卧室同时有日历和电视菜单",
+          "text": "早上从床上起来，卧室就有日历。你先算剩几天，还是去客厅玩一会游戏？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "LO301_HOME",
+            "LO301_GAMES",
+            "LO301_UPD"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "先玩一会，想在出门前把上次那个游戏接上",
+              "signal": "cozy_resident"
+            },
+            {
+              "id": "B",
+              "label": "先看日历，想排一下今天还要做的事",
+              "signal": "systems_builder"
+            }
+          ],
+          "design_purpose": "比较看进度、照料家务与分配剩余日程。",
+          "interpretation_boundary": "以自己玩的难度、当前日期和已经出现的住户为准，可换成已体验的情境。",
+          "id": "LOOKOUTSIDEPC30102.V1"
+        },
+        {
+          "scene": "刚回 33 号而淋浴和卧室床都能用",
+          "text": "跑了一天回到 33 号，Sam 又累又脏。你会先洗个澡，还是直接去卧室睡觉？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "LO301_PC",
+            "LO301_HOME",
+            "LO301_SAVE"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "先洗澡，想把这一天的事收拾完再睡",
+              "signal": "cozy_resident"
+            },
+            {
+              "id": "B",
+              "label": "先睡，明早还有想先做的事",
+              "signal": "growth_keeper"
+            }
+          ],
+          "design_purpose": "比较看进度、照料家务与分配剩余日程。",
+          "interpretation_boundary": "以自己玩的难度、当前日期和已经出现的住户为准，可换成已体验的情境。",
+          "id": "LOOKOUTSIDEPC30102.ALT1"
+        },
+        {
+          "scene": "普通十五天结局的最后夜睡觉确认",
+          "text": "等了快十五天，睡前 Sam 问还有没有想做的事。你会说先等等，还是让他睡过去？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "LO301_END",
+            "LO301_UPD"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "睡过去，觉得这一轮已经把该做的做完了",
+              "signal": "growth_keeper"
+            },
+            {
+              "id": "B",
+              "label": "先等等，想再看看公寓里还有谁",
+              "signal": "role_player"
+            }
+          ],
+          "design_purpose": "比较看进度、照料家务与分配剩余日程。",
+          "interpretation_boundary": "以自己玩的难度、当前日期和已经出现的住户为准，可换成已体验的情境。",
+          "id": "LOOKOUTSIDEPC30102.ALT2"
+        }
+      ]
+    },
+    {
+      "id": "LOOKOUTSIDEPC30103",
+      "number": 3,
+      "variants": [
+        {
+          "scene": "已有鸡蛋、面包且可做鸡蛋沙拉三明治",
+          "text": "冰箱有蛋和面包。你现在做成鸡蛋沙拉三明治带出去，还是先留着食材等晚饭？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "LO301_MEAL",
+            "LO301_HOME"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "做三明治，出去手里有能随时吃的东西",
+              "signal": "systems_builder"
+            },
+            {
+              "id": "B",
+              "label": "留着，想晚上回来再决定怎么用",
+              "signal": "cozy_resident"
+            }
+          ],
+          "design_purpose": "比较在家恢复、料理进展和留出门用的小食。",
+          "interpretation_boundary": "以自己玩的难度、当前日期和已经出现的住户为准，可换成已体验的情境。",
+          "id": "LOOKOUTSIDEPC30103.V1"
+        },
+        {
+          "scene": "公寓住户在且有足够主料做整桌",
+          "text": "同行的人和你都累了，冰箱还够做一顿。你会做饭一起吃，还是先让 Sam 吃点便携零食？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "LO301_DEV",
+            "LO301_MEAL",
+            "LO301_HOME",
+            "LO301_WALK"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "Sam 先吃两口，想把食材留给下一次回家",
+              "signal": "systems_builder"
+            },
+            {
+              "id": "B",
+              "label": "做一顿，想让这些跟出去的人都缓口气",
+              "signal": "role_player"
+            }
+          ],
+          "design_purpose": "比较在家恢复、料理进展和留出门用的小食。",
+          "interpretation_boundary": "以自己玩的难度、当前日期和已经出现的住户为准，可换成已体验的情境。",
+          "id": "LOOKOUTSIDEPC30103.ALT1"
+        },
+        {
+          "scene": "炉灶有冷冻披萨材料，当前尚未出现来访",
+          "text": "冰箱还剩个冷冻披萨。你会在家把它烤成几片留着，还是先出门，回来再处理？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "LO301_MEAL",
+            "LO301_UPD",
+            "LO301_HOME"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "现在烤，想省下回家才开始忙的时间",
+              "signal": "systems_builder"
+            },
+            {
+              "id": "B",
+              "label": "先出门，眼下更想看看下一层",
+              "signal": "wanderer"
+            }
+          ],
+          "design_purpose": "比较在家恢复、料理进展和留出门用的小食。",
+          "interpretation_boundary": "以自己玩的难度、当前日期和已经出现的住户为准，可换成已体验的情境。",
+          "id": "LOOKOUTSIDEPC30103.ALT2"
+        }
+      ]
+    },
+    {
+      "id": "LOOKOUTSIDEPC30104",
+      "number": 4,
+      "variants": [
+        {
+          "scene": "33 号公寓门外来访尚未确认谁在敲门",
+          "text": "在 33 号做饭后突然有敲门声。你会停下来应声，还是先留在屋里？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "LO301_PC",
+            "LO301_DEV",
+            "LO301_HOME",
+            "LO301_WALK"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "继续待在屋里，想先照手头的安排做事",
+              "signal": "cozy_resident"
+            },
+            {
+              "id": "B",
+              "label": "应门，想知道是不是有人找地方待会儿",
+              "signal": "role_player"
+            }
+          ],
+          "design_purpose": "比较招呼住户、保留自己的节奏和扶人一把。",
+          "interpretation_boundary": "以自己玩的难度、当前日期和已经出现的住户为准，可换成已体验的情境。",
+          "id": "LOOKOUTSIDEPC30104.V1"
+        },
+        {
+          "scene": "普通 Sophie 首次来找栖身地点",
+          "text": "Sophie 到门口，说在找妈妈。你会邀请她先待在公寓，还是选择婉拒？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "LO301_PARTY",
+            "LO301_SOF",
+            "LO301_WALK"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "请她进来，觉得等人的时候有处坐更好",
+              "signal": "role_player"
+            },
+            {
+              "id": "B",
+              "label": "婉拒，想按自己保存物资的方式继续探索",
+              "signal": "systems_builder"
+            }
+          ],
+          "design_purpose": "比较招呼住户、保留自己的节奏和扶人一把。",
+          "interpretation_boundary": "以自己玩的难度、当前日期和已经出现的住户为准，可换成已体验的情境。",
+          "id": "LOOKOUTSIDEPC30104.ALT1"
+        },
+        {
+          "scene": "正常的 Morton 来门口索要废品",
+          "text": "Morton 又来收你从楼里带回的废品。你会这次就给他，还是先留着以后用？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "LO301_PARTY",
+            "LO301_WALK"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "先留着，暂时还没决定这些要做什么",
+              "signal": "systems_builder"
+            },
+            {
+              "id": "B",
+              "label": "给他，想看看这个总来敲门的人会不会再来",
+              "signal": "role_player"
+            }
+          ],
+          "design_purpose": "比较招呼住户、保留自己的节奏和扶人一把。",
+          "interpretation_boundary": "以自己玩的难度、当前日期和已经出现的住户为准，可换成已体验的情境。",
+          "id": "LOOKOUTSIDEPC30104.ALT2"
+        }
+      ]
+    },
+    {
+      "id": "LOOKOUTSIDEPC30105",
+      "number": 5,
+      "variants": [
+        {
+          "scene": "Hellen 的 18 号公寓植物支线已开始",
+          "text": "Hellen 的植物今天还没浇。你会先去 18 号照料，还是先下楼做自己原来想做的事？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "LO301_PLANT",
+            "LO301_WALK",
+            "LO301_PARTY"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "先去 18 号，答应她的事情想今天就做好",
+              "signal": "role_player"
+            },
+            {
+              "id": "B",
+              "label": "先下楼，想先把已经走到一半的探索接上",
+              "signal": "growth_keeper"
+            }
+          ],
+          "design_purpose": "比较继续主线、给角色留时间和照顾同伴。",
+          "interpretation_boundary": "以自己玩的难度、当前日期和已经出现的住户为准，可换成已体验的情境。",
+          "id": "LOOKOUTSIDEPC30105.V1"
+        },
+        {
+          "scene": "和普通 Harriet 重聚后可以从 22 号邀请 Sophie",
+          "text": "Sophie 和 Harriet 团聚后回住 22 号了。下一次出发，你会先去叫她，还是把这趟留给别的同伴？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "LO301_SOF",
+            "LO301_PARTY",
+            "LO301_WALK"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "这趟换人，想再听一位新同伴的路上反应",
+              "signal": "wanderer"
+            },
+            {
+              "id": "B",
+              "label": "叫 Sophie，想继续和她一路看看楼里发生什么",
+              "signal": "role_player"
+            }
+          ],
+          "design_purpose": "比较继续主线、给角色留时间和照顾同伴。",
+          "interpretation_boundary": "以自己玩的难度、当前日期和已经出现的住户为准，可换成已体验的情境。",
+          "id": "LOOKOUTSIDEPC30105.ALT1"
+        },
+        {
+          "scene": "Lyle 已在家而桌游当天可继续",
+          "text": "Lyle 今天还能接着带 Mazes & Wizards。你会开下一场，还是把这回的时间留给楼里的事？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "LO301_TABLE",
+            "LO301_UPD",
+            "LO301_WALK"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "开下一场，想听大家怎么接上昨天的故事",
+              "signal": "play_inventor"
+            },
+            {
+              "id": "B",
+              "label": "先出去，等想走的那条线查清了再回来",
+              "signal": "growth_keeper"
+            }
+          ],
+          "design_purpose": "比较继续主线、给角色留时间和照顾同伴。",
+          "interpretation_boundary": "以自己玩的难度、当前日期和已经出现的住户为准，可换成已体验的情境。",
+          "id": "LOOKOUTSIDEPC30105.ALT2"
+        }
+      ]
+    },
+    {
+      "id": "LOOKOUTSIDEPC30106",
+      "number": 6,
+      "variants": [
+        {
+          "scene": "Eugene 二楼商店所选商品今日仍可讲价",
+          "text": "在 Eugene 的店里看中一样补给，今天还有讲价机会。你会现在问价，还是直接买？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "LO301_WALK",
+            "LO301_DEV"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "直接买，正好要出发，不再为差价来回挑",
+              "signal": "growth_keeper"
+            },
+            {
+              "id": "B",
+              "label": "问问能不能便宜些，想让剩下的钱多顶一趟",
+              "signal": "systems_builder"
+            }
+          ],
+          "design_purpose": "比较复用物资、从商店买方便和为以后留钱。",
+          "interpretation_boundary": "以自己玩的难度、当前日期和已经出现的住户为准，可换成已体验的情境。",
+          "id": "LOOKOUTSIDEPC30106.V1"
+        },
+        {
+          "scene": "普通敲门商人有两件实际随机货品",
+          "text": "敲门的食品商人正好卖冷冻蔬菜和巧克力棒。钱只够一样，你会买哪种？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "LO301_WALK",
+            "LO301_MEAL"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "买蔬菜，回 33 号还能搭一顿热饭",
+              "signal": "build_alchemist"
+            },
+            {
+              "id": "B",
+              "label": "买巧克力棒，下楼路上就能补一口",
+              "signal": "growth_keeper"
+            }
+          ],
+          "design_purpose": "比较复用物资、从商店买方便和为以后留钱。",
+          "interpretation_boundary": "以自己玩的难度、当前日期和已经出现的住户为准，可换成已体验的情境。",
+          "id": "LOOKOUTSIDEPC30106.ALT1"
+        },
+        {
+          "scene": "房东开口收可支付的下一笔租金",
+          "text": "房东又问到下一笔租金。你刚好凑齐，会现在交，还是把钱留给公寓里眼下的安排？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "LO301_WALK",
+            "LO301_UPD"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "留着，店里还有更急着补的物资",
+              "signal": "systems_builder"
+            },
+            {
+              "id": "B",
+              "label": "先交，想把这段房东的事推过去",
+              "signal": "growth_keeper"
+            }
+          ],
+          "design_purpose": "比较复用物资、从商店买方便和为以后留钱。",
+          "interpretation_boundary": "以自己玩的难度、当前日期和已经出现的住户为准，可换成已体验的情境。",
+          "id": "LOOKOUTSIDEPC30106.ALT2"
+        }
+      ]
+    },
+    {
+      "id": "LOOKOUTSIDEPC30107",
+      "number": 7,
+      "variants": [
+        {
+          "scene": "家用书架上两款初始卡带在第十五天前可用",
+          "text": "电视旁有 Super Jumplad 和 Madwheels 97。你会先玩跳台，还是先上赛车？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "LO301_HOME",
+            "LO301_GAMES",
+            "LO301_WALK"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "先跳台，已经上手的几步想一次接顺",
+              "signal": "practice_seeker"
+            },
+            {
+              "id": "B",
+              "label": "先赛车，想换个节奏跑上几圈",
+              "signal": "play_inventor"
+            }
+          ],
+          "design_purpose": "比较记住老游戏、补看同伴反应与选择小游戏。",
+          "interpretation_boundary": "以自己玩的难度、当前日期和已经出现的住户为准，可换成已体验的情境。",
+          "id": "LOOKOUTSIDEPC30107.V1"
+        },
+        {
+          "scene": "拾到填字册可在家消磨时段且仍有日常可办",
+          "text": "拿回填字册后，客厅已经可以做填字。你今晚会做一轮，还是留在电视前继续熟悉的卡带？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "LO301_HOME",
+            "LO301_WALK",
+            "LO301_GAMES",
+            "LO301_UPD"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "打熟悉的卡带，想自在待一会儿",
+              "signal": "cozy_resident"
+            },
+            {
+              "id": "B",
+              "label": "做填字，想试试脑子里能不能对上它的词",
+              "signal": "puzzle_breaker"
+            }
+          ],
+          "design_purpose": "比较记住老游戏、补看同伴反应与选择小游戏。",
+          "interpretation_boundary": "以自己玩的难度、当前日期和已经出现的住户为准，可换成已体验的情境。",
+          "id": "LOOKOUTSIDEPC30107.ALT1"
+        },
+        {
+          "scene": "已收游戏藏品且 Dan 可在客厅聊时",
+          "text": "Dan 已经住进来了，你也找回了新的游戏卡带。你会先问他这套收藏怎么样，还是直接挑一盒玩？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "LO301_GAMES",
+            "LO301_WALK",
+            "LO301_PARTY"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "先找 Dan 聊聊，想听他怎么看那些游戏",
+              "signal": "role_player"
+            },
+            {
+              "id": "B",
+              "label": "先挑一盒开机，想自己试一下再说",
+              "signal": "play_inventor"
+            }
+          ],
+          "design_purpose": "比较记住老游戏、补看同伴反应与选择小游戏。",
+          "interpretation_boundary": "以自己玩的难度、当前日期和已经出现的住户为准，可换成已体验的情境。",
+          "id": "LOOKOUTSIDEPC30107.ALT2"
+        }
+      ]
+    },
+    {
+      "id": "LOOKOUTSIDEPC30108",
+      "number": 8,
+      "variants": [
+        {
+          "scene": "三楼门厅和贩卖机已有路线且有够用零钱",
+          "text": "刚从 33 号出来，楼道贩卖机就在前面。你会先买袋薯片，还是留零钱直接下楼？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "LO301_HOME",
+            "LO301_WALK",
+            "LO301_DEV"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "先下楼，想把零钱留给 Eugene 那边的补给",
+              "signal": "growth_keeper"
+            },
+            {
+              "id": "B",
+              "label": "先买，下楼走久了还可以拿出来吃",
+              "signal": "systems_builder"
+            }
+          ],
+          "design_purpose": "比较逛眼前的地方、照顾已有任务和选择下一层。",
+          "interpretation_boundary": "以自己玩的难度、当前日期和已经出现的住户为准，可换成已体验的情境。",
+          "id": "LOOKOUTSIDEPC30108.V1"
+        },
+        {
+          "scene": "二楼已探索且可以下到一楼",
+          "text": "二楼已经能逛，一楼路线也通了。你会先下去看看，还是把 Eugene 这一层没走过的地方补完？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "LO301_WALK",
+            "LO301_DEV"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "先去一楼，想知道楼梯下面是什么样",
+              "signal": "wanderer"
+            },
+            {
+              "id": "B",
+              "label": "先清一清二楼，免得有能用的物资漏了",
+              "signal": "collector"
+            }
+          ],
+          "design_purpose": "比较逛眼前的地方、照顾已有任务和选择下一层。",
+          "interpretation_boundary": "以自己玩的难度、当前日期和已经出现的住户为准，可换成已体验的情境。",
+          "id": "LOOKOUTSIDEPC30108.ALT1"
+        },
+        {
+          "scene": "游戏设置可调整动画地砖且当前在公寓过道",
+          "text": "地砖动效能单独关掉。走廊看得眼花时，你会关掉，还是留着看完整的画面？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "LO301_UPD",
+            "LO301_WALK"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "留着，走廊动起来让我更想停一下看看",
+              "signal": "style_director"
+            },
+            {
+              "id": "B",
+              "label": "关掉，想更清楚地看出路标和门",
+              "signal": "navigation_information_review"
+            }
+          ],
+          "design_purpose": "比较逛眼前的地方、照顾已有任务和选择下一层。",
+          "interpretation_boundary": "以自己玩的难度、当前日期和已经出现的住户为准，可换成已体验的情境。",
+          "id": "LOOKOUTSIDEPC30108.ALT2"
+        }
+      ]
+    },
+    {
+      "id": "LOOKOUTSIDEPC30109",
+      "number": 9,
+      "variants": [
+        {
+          "scene": "第一次走回带有熟悉门垫的 33 号",
+          "text": "第一次从走廊回到有熟悉门垫的 33 号，你先记住的是回到家的感觉，还是楼道跟家里差得多远？",
+          "question_type": "experience_reflection",
+          "source_ids": [
+            "LO301_HOME",
+            "LO301_DEV",
+            "LO301_PC"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "回到家，好像终于能把刚带的东西放一放",
+              "signal": "cozy_resident"
+            },
+            {
+              "id": "B",
+              "label": "更记得楼道和客厅的反差，短短几步像变了地方",
+              "signal": "style_director"
+            }
+          ],
+          "design_purpose": "比较居住感、场地变化和可重复的生活动作。",
+          "interpretation_boundary": "以自己玩的难度、当前日期和已经出现的住户为准，可换成已体验的情境。",
+          "id": "LOOKOUTSIDEPC30109.V1"
+        },
+        {
+          "scene": "和 Sybil 在隔墙对话再见新楼层",
+          "text": "隔着墙听 Sybil 说话的头几次，你更记得她愿意陪 Sam 聊，还是她讲的楼里新情况？",
+          "question_type": "experience_reflection",
+          "source_ids": [
+            "LO301_HOME",
+            "LO301_SAVE",
+            "LO301_UPD"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "记得她说的新情况，后来遇到时想起这句",
+              "signal": "story_keeper"
+            },
+            {
+              "id": "B",
+              "label": "记得有人还愿意说几句话，这事本身就挺重要",
+              "signal": "role_player"
+            }
+          ],
+          "design_purpose": "比较居住感、场地变化和可重复的生活动作。",
+          "interpretation_boundary": "以自己玩的难度、当前日期和已经出现的住户为准，可换成已体验的情境。",
+          "id": "LOOKOUTSIDEPC30109.ALT1"
+        },
+        {
+          "scene": "33 号冰箱前烹饪出现新的生活互动",
+          "text": "第一次给住进来的几个人做一顿饭，回想时你先记得大家坐一起，还是发现做饭真能练熟？",
+          "question_type": "experience_reflection",
+          "source_ids": [
+            "LO301_PC",
+            "LO301_MEAL",
+            "LO301_HOME",
+            "LO301_UPD"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "记得一起吃，像是 33 号真的住了一屋人",
+              "signal": "role_player"
+            },
+            {
+              "id": "B",
+              "label": "记得练熟之后，出门前的准备一下顺了",
+              "signal": "practice_seeker"
+            }
+          ],
+          "design_purpose": "比较居住感、场地变化和可重复的生活动作。",
+          "interpretation_boundary": "以自己玩的难度、当前日期和已经出现的住户为准，可换成已体验的情境。",
+          "id": "LOOKOUTSIDEPC30109.ALT2"
+        }
+      ]
+    },
+    {
+      "id": "LOOKOUTSIDEPC30110",
+      "number": 10,
+      "variants": [
+        {
+          "scene": "找到 Joel 的 Fuzzy 后有玩具熊过场",
+          "text": "看到 Joel 抱着 Fuzzy 后，你更记得这个孩子放松下来，还是没想到一只熊会改变那段对话？",
+          "question_type": "experience_reflection",
+          "source_ids": [
+            "LO301_PARTY",
+            "LO301_WALK",
+            "LO301_UPD"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "记得那个物件前后的差别，之前没觉得它会这么重要",
+              "signal": "puzzle_breaker"
+            },
+            {
+              "id": "B",
+              "label": "记得他整个人松下来，突然特别像个普通小孩",
+              "signal": "role_player"
+            }
+          ],
+          "design_purpose": "比较共同经历、人物反差和能继续帮忙的事。",
+          "interpretation_boundary": "以自己玩的难度、当前日期和已经出现的住户为准，可换成已体验的情境。",
+          "id": "LOOKOUTSIDEPC30110.V1"
+        },
+        {
+          "scene": "Sophie 住进 33 号后开始找不同的弹珠",
+          "text": "Sophie 住下后会捡来弹珠。你更记得这些弹珠，还是她刚来到公寓和后来熟起来的变化？",
+          "question_type": "experience_reflection",
+          "source_ids": [
+            "LO301_UPD",
+            "LO301_SOF",
+            "LO301_WALK"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "会，想起她从门口来的时候和后来熟起来的变化",
+              "signal": "role_player"
+            },
+            {
+              "id": "B",
+              "label": "更常想起弹珠，她拿回来时我会看看有什么新种类",
+              "signal": "collector"
+            }
+          ],
+          "design_purpose": "比较共同经历、人物反差和能继续帮忙的事。",
+          "interpretation_boundary": "以自己玩的难度、当前日期和已经出现的住户为准，可换成已体验的情境。",
+          "id": "LOOKOUTSIDEPC30110.ALT1"
+        },
+        {
+          "scene": "桌游有多位住户在后续会话中可以插话",
+          "text": "Mazes & Wizards 多玩了几晚后，你更记得 Lyle 编的故事，还是其他住户插话时大家的反应？",
+          "question_type": "experience_reflection",
+          "source_ids": [
+            "LO301_TABLE",
+            "LO301_UPD"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "最记得有人突然插一句，整个桌子都热闹了",
+              "signal": "role_player"
+            },
+            {
+              "id": "B",
+              "label": "记得 Lyle 怎么把几晚的故事连在一起",
+              "signal": "story_keeper"
+            }
+          ],
+          "design_purpose": "比较共同经历、人物反差和能继续帮忙的事。",
+          "interpretation_boundary": "以自己玩的难度、当前日期和已经出现的住户为准，可换成已体验的情境。",
+          "id": "LOOKOUTSIDEPC30110.ALT2"
+        }
+      ]
+    },
+    {
+      "id": "LOOKOUTSIDEPC30111",
+      "number": 11,
+      "variants": [
+        {
+          "scene": "回过卧室后实际照料多天的盆栽",
+          "text": "回想 33 号窗边的盆栽，你记得最多的是每天顺手照料，还是它几天后长成的样子？",
+          "question_type": "experience_reflection",
+          "source_ids": [
+            "LO301_HOME",
+            "LO301_PLANT",
+            "LO301_WALK"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "记得每天照料，有件很小的事还可以按自己的节奏做",
+              "signal": "cozy_resident"
+            },
+            {
+              "id": "B",
+              "label": "记得它后来长成什么样，外面的变化也碰到了屋里",
+              "signal": "style_director"
+            }
+          ],
+          "design_purpose": "比较小道具用途、小游戏体验和房间布置。",
+          "interpretation_boundary": "以自己玩的难度、当前日期和已经出现的住户为准，可换成已体验的情境。",
+          "id": "LOOKOUTSIDEPC30111.V1"
+        },
+        {
+          "scene": "游戏卡带能被收进家用架并打开时的画面",
+          "text": "想起捡到新卡带回家的时刻，你更喜欢把书架添满，还是第一次看到电视里的游戏画面？",
+          "question_type": "experience_reflection",
+          "source_ids": [
+            "LO301_GAMES",
+            "LO301_WALK",
+            "LO301_HOME"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "喜欢开机那一刻，不知道会玩到什么类型",
+              "signal": "play_inventor"
+            },
+            {
+              "id": "B",
+              "label": "喜欢架子上添了新东西，能一盒盒数过来",
+              "signal": "collector"
+            }
+          ],
+          "design_purpose": "比较小道具用途、小游戏体验和房间布置。",
+          "interpretation_boundary": "以自己玩的难度、当前日期和已经出现的住户为准，可换成已体验的情境。",
+          "id": "LOOKOUTSIDEPC30111.ALT1"
+        },
+        {
+          "scene": "三楼避风与较深楼层场景的像素背景对照",
+          "text": "第一回从三楼走下去，你更记得二楼的店和住户，还是那些灯光和墙面慢慢变样的走廊？",
+          "question_type": "experience_reflection",
+          "source_ids": [
+            "LO301_PC",
+            "LO301_DEV",
+            "LO301_WALK"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "记得二楼住着的人，想到他们怎么在这儿过日子",
+              "signal": "role_player"
+            },
+            {
+              "id": "B",
+              "label": "记得走廊的颜色和光，转个弯就有另一种感觉",
+              "signal": "style_director"
+            }
+          ],
+          "design_purpose": "比较小道具用途、小游戏体验和房间布置。",
+          "interpretation_boundary": "以自己玩的难度、当前日期和已经出现的住户为准，可换成已体验的情境。",
+          "id": "LOOKOUTSIDEPC30111.ALT2"
+        }
+      ]
+    },
+    {
+      "id": "LOOKOUTSIDEPC30112",
+      "number": 12,
+      "variants": [
+        {
+          "scene": "普通熬过 15 天结局前门边能稍候",
+          "text": "等满十五天，Sam 站到门边时，你更挂念门外后来会怎样，还是这扇门里一起住过的人？",
+          "question_type": "experience_reflection",
+          "source_ids": [
+            "LO301_END",
+            "LO301_UPD",
+            "LO301_DEV"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "先想的是那些一起吃饭、在门口说过话的人",
+              "signal": "role_player"
+            },
+            {
+              "id": "B",
+              "label": "想知道外面让这栋楼变成了什么样",
+              "signal": "wanderer"
+            }
+          ],
+          "design_purpose": "比较经历所有时间、看后续与选择不同流程。",
+          "interpretation_boundary": "以自己玩的难度、当前日期和已经出现的住户为准，可换成已体验的情境。",
+          "id": "LOOKOUTSIDEPC30112.V1"
+        },
+        {
+          "scene": "在任意通关后可另起 Explorer 或 Survivor",
+          "text": "走过一轮，再开新档时你更想用 Explorer 补住户故事，还是保留 Survivor 的存档限制再试一次？",
+          "question_type": "experience_reflection",
+          "source_ids": [
+            "LO301_PC",
+            "LO301_SAVE",
+            "LO301_DEV",
+            "LO301_WALK"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "选 Explorer，想把之前没来得及理的住户故事读完",
+              "signal": "story_keeper"
+            },
+            {
+              "id": "B",
+              "label": "选 Survivor，想看看重新安排出门会走到哪里",
+              "signal": "rank_worker"
+            }
+          ],
+          "design_purpose": "比较经历所有时间、看后续与选择不同流程。",
+          "interpretation_boundary": "以自己玩的难度、当前日期和已经出现的住户为准，可换成已体验的情境。",
+          "id": "LOOKOUTSIDEPC30112.ALT1"
+        },
+        {
+          "scene": "回看 33 号住户与昼夜忙碌的十五天",
+          "text": "回想桌上的日历，你更记得有一天忙得把事情都排满，还是某天只想在 33 号多待一会？",
+          "question_type": "experience_reflection",
+          "source_ids": [
+            "LO301_HOME",
+            "LO301_DEV",
+            "LO301_END"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "记得在公寓里没急着出门的那天",
+              "signal": "cozy_resident"
+            },
+            {
+              "id": "B",
+              "label": "记得排满的那天，回家才发现做了好多事",
+              "signal": "systems_builder"
+            }
+          ],
+          "design_purpose": "比较经历所有时间、看后续与选择不同流程。",
+          "interpretation_boundary": "以自己玩的难度、当前日期和已经出现的住户为准，可换成已体验的情境。",
+          "id": "LOOKOUTSIDEPC30112.ALT2"
+        }
+      ]
+    }
+  ],
+  "version": "0.5.0+218c846b5e3a"
+}

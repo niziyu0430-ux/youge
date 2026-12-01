@@ -1,0 +1,1024 @@
+{
+  "id": "liftofffpvpc",
+  "title": "Liftoff（穿越机竞速模拟器）",
+  "game_ids": [
+    "steam-410340"
+  ],
+  "scope": "Windows 正篇稳定正式版的本地地图、单人竞速、漫游、花式、虚拟赛道编辑与个人回放。",
+  "author_review": "edition_verified_official_mechanics_checked_and_copy_reviewed",
+  "player_trial": "not_performed",
+  "status": "released_exploratory",
+  "editorial_notes": [
+    "Steam 原名 Liftoff: FPV Drone Racing。题包中文括注为玩法说明，非官方译名。",
+    "只用 PC 正作的已实装内容，跳过主机版、Micro Drones、付费夜景及 2.0 试验分支。",
+    "12 道专属加 4 道跨游戏题，最多补问 2 道，每道专属题可换两次。"
+  ],
+  "modes": [
+    {
+      "id": "default",
+      "label": "Liftoff · PC 本体单人",
+      "initial_variants": {}
+    }
+  ],
+  "slots": [
+    {
+      "id": "LIFTPC01",
+      "number": 1,
+      "scene": "这次开哪个本体地图",
+      "variants": [
+        {
+          "id": "LIFTPC01.V1",
+          "scene": "Marina Bay 的水岸和屋顶",
+          "text": "第一次开 Marina Bay，你更想在漫游里看水岸和屋顶花园，还是挑一条官方赛？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "LIFT_MARINA",
+            "LIFT_EDITIONS"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "开漫游，我想先看这张图的样子",
+              "signal": "wanderer"
+            },
+            {
+              "id": "B",
+              "label": "开官方赛，想先知道游戏把比赛放在哪几块",
+              "signal": "quest_board"
+            }
+          ],
+          "design_purpose": "用实装景物和游戏菜单选现在想体验的地方。",
+          "interpretation_boundary": "采用本体 Marina Bay 白天图。"
+        },
+        {
+          "id": "LIFTPC01.ALT1",
+          "scene": "Permafrost 还是 Hangar C03",
+          "text": "今晚只够玩一张。你选刚更新过的冰海 Permafrost，还是回熟悉的 Hangar C03？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "LIFT_ICE",
+            "LIFT_MAPS",
+            "LIFT_EDITIONS"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "回机库，想在熟悉场景开一局短的",
+              "signal": "cozy_resident"
+            },
+            {
+              "id": "B",
+              "label": "选冰海，想看看免费更新加了什么",
+              "signal": "wanderer"
+            }
+          ],
+          "design_purpose": "用实装景物和游戏菜单选现在想体验的地方。",
+          "interpretation_boundary": "两处为本体场景，不使用午夜变体。"
+        },
+        {
+          "id": "LIFTPC01.ALT2",
+          "scene": "从草垛图到涂鸦区",
+          "text": "Straw Bale 刚玩完。会继续在这儿换一种模式，还是去看 Bando City 的涂鸦？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "LIFT_MAPS",
+            "LIFT_LOOK",
+            "LIFT_EDITIONS"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "还在 Straw Bale，想试同一张图的另一种玩法",
+              "signal": "compare_available_setup"
+            },
+            {
+              "id": "B",
+              "label": "去 Bando City，想先看看换了什么画面",
+              "signal": "wanderer"
+            }
+          ],
+          "design_purpose": "用实装景物和游戏菜单选现在想体验的地方。",
+          "interpretation_boundary": "两张底图均已可打开。"
+        }
+      ]
+    },
+    {
+      "id": "LIFTPC02",
+      "number": 2,
+      "scene": "同一地点要打什么模式",
+      "variants": [
+        {
+          "id": "LIFTPC02.V1",
+          "scene": "Marina Bay 有 AI 也能自己逛",
+          "text": "Marina Bay 能开有本地 AI 的官方赛，也能自由逛水岸。你先选哪边？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "LIFT_BOT",
+            "LIFT_MARINA",
+            "LIFT_REPLAY"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "先漫游，想自己决定今天看哪里",
+              "signal": "pace_flexible"
+            },
+            {
+              "id": "B",
+              "label": "开官方赛，想看看场上同时有对手是什么感觉",
+              "signal": "play_inventor"
+            }
+          ],
+          "design_purpose": "用正式游戏的自由漫游、花式和本地 AI 模式作选择。",
+          "interpretation_boundary": "仅 Windows 单人可见入口。"
+        },
+        {
+          "id": "LIFTPC02.ALT1",
+          "scene": "废弃城区选花式还是漫游",
+          "text": "Bando City 刚进选关页。你会开 Freestyle 留一笔得分，还是开 Free Flight 放松一会儿？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "LIFT_MAPS",
+            "LIFT_SCORE",
+            "LIFT_REPLAY"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "开 Freestyle，这回想给自己留一个分数",
+              "signal": "feedback_engine"
+            },
+            {
+              "id": "B",
+              "label": "开 Free Flight，只想看看这片城区",
+              "signal": "wanderer"
+            }
+          ],
+          "design_purpose": "用正式游戏的自由漫游、花式和本地 AI 模式作选择。",
+          "interpretation_boundary": "是两种独立的单人玩法，无现实操作。"
+        },
+        {
+          "id": "LIFTPC02.ALT2",
+          "scene": "冰海两条比赛名字都熟",
+          "text": "Permafrost 的 Iceberg, Right ahead! 和 Unsinkable 都亮着。你会重玩熟的一条，还是选自己少玩的一条？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "LIFT_ICE",
+            "LIFT_BOT"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "选少玩的，想看到同一张图的另一段",
+              "signal": "wanderer"
+            },
+            {
+              "id": "B",
+              "label": "选熟的，想见见自己能不能打出新的计时",
+              "signal": "practice_seeker"
+            }
+          ],
+          "design_purpose": "用正式游戏的自由漫游、花式和本地 AI 模式作选择。",
+          "interpretation_boundary": "只用两条已公开实装比赛。"
+        }
+      ]
+    },
+    {
+      "id": "LIFTPC03",
+      "number": 3,
+      "scene": "结算或暂停时要不要存",
+      "variants": [
+        {
+          "id": "LIFTPC03.V1",
+          "scene": "比赛收尾有回放按钮",
+          "text": "官方赛刚结束，结算能存回放。你会存这趟，还是直接去重开争更好的用时？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "LIFT_REPLAY",
+            "LIFT_LIBRARY"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "存下来，想看刚才哪些片段跟印象不一样",
+              "signal": "game_recording"
+            },
+            {
+              "id": "B",
+              "label": "马上再来，想留下一笔更好的用时",
+              "signal": "practice_seeker"
+            }
+          ],
+          "design_purpose": "根据内置回放保存的页面和本人记忆作选择。",
+          "interpretation_boundary": "赛后录制可由本人手动保存。"
+        },
+        {
+          "id": "LIFTPC03.ALT1",
+          "scene": "机库漫游留一段影像",
+          "text": "Hangar C03 漫游里刚看过自己喜欢的一段。暂停页已能存上一段，你会存它，还是继续逛新的地方？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "LIFT_MAPS",
+            "LIFT_REPLAY",
+            "LIFT_LIBRARY"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "继续逛，地图还有想看的角落",
+              "signal": "wanderer"
+            },
+            {
+              "id": "B",
+              "label": "存它，这段想留在本地回放里",
+              "signal": "game_recording"
+            }
+          ],
+          "design_purpose": "根据内置回放保存的页面和本人记忆作选择。",
+          "interpretation_boundary": "在暂停确有可保存的上一段时使用。"
+        },
+        {
+          "id": "LIFTPC03.ALT2",
+          "scene": "工具菜单已经有两类录像",
+          "text": "Tools 回放里既有自由漫游，也有一场竞速。只重看一段，你会点哪个？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "LIFT_REPLAY",
+            "LIFT_LIBRARY"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "点漫游，想再看看那段画面",
+              "signal": "style_director"
+            },
+            {
+              "id": "B",
+              "label": "点竞速，想回想当时个人时间怎么变",
+              "signal": "feedback_engine"
+            }
+          ],
+          "design_purpose": "根据内置回放保存的页面和本人记忆作选择。",
+          "interpretation_boundary": "两段均为本人以前在本机保存的游戏记录。"
+        }
+      ]
+    },
+    {
+      "id": "LIFTPC04",
+      "number": 4,
+      "scene": "先看栏目里的哪一个反馈",
+      "variants": [
+        {
+          "id": "LIFTPC04.V1",
+          "scene": "最佳时差提示绿了一下",
+          "text": "计时牌刚亮过绿色。你会关注它下圈怎么变，还是跑完整场只看用时？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "LIFT_HUD",
+            "LIFT_REPLAY"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "等结束，想先把这一局完整玩完",
+              "signal": "pace_flexible"
+            },
+            {
+              "id": "B",
+              "label": "看颜色，想知道相对自己最快那圈差在哪儿",
+              "signal": "feedback_engine"
+            }
+          ],
+          "design_purpose": "利用稳定本体真实的赛中和赛后显示作取舍。",
+          "interpretation_boundary": "使用本体赛车 HUD 相对个人最佳的颜色反馈。"
+        },
+        {
+          "id": "LIFTPC04.ALT1",
+          "scene": "圈数和时差都看得见",
+          "text": "HUD 同时有圈数和计时。打完大半场后，你更想确认还剩几圈，还是看看是否靠近自己最佳？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "LIFT_HUD",
+            "LIFT_REPLAY",
+            "LIFT_CLOUD"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "先看圈数，想知道这局还有多久",
+              "signal": "management_status_review"
+            },
+            {
+              "id": "B",
+              "label": "看计时，想把它和自己以前的记录放一起看",
+              "signal": "feedback_engine"
+            }
+          ],
+          "design_purpose": "利用稳定本体真实的赛中和赛后显示作取舍。",
+          "interpretation_boundary": "用 Windows 单人当前比赛内置资料。"
+        },
+        {
+          "id": "LIFTPC04.ALT2",
+          "scene": "先看自己的旧记录还是开花式",
+          "text": "单人选关页里，本人之前留的比赛时间还在。你会先翻时间，还是直接开一局花式？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "LIFT_CLOUD",
+            "LIFT_SCORE",
+            "LIFT_EDITIONS"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "开花式，今天想看看同图能不能玩出不同的东西",
+              "signal": "play_inventor"
+            },
+            {
+              "id": "B",
+              "label": "翻旧时间，想知道再打一次有什么参照",
+              "signal": "management_status_review"
+            }
+          ],
+          "design_purpose": "利用稳定本体真实的赛中和赛后显示作取舍。",
+          "interpretation_boundary": "以实际留存的当地成绩为前提。"
+        }
+      ]
+    },
+    {
+      "id": "LIFTPC05",
+      "number": 5,
+      "scene": "编辑器里先动哪块",
+      "variants": [
+        {
+          "id": "LIFTPC05.V1",
+          "scene": "已选地图还缺几扇门",
+          "text": "在自己做的赛道里，几扇检查门已经摆好。你会先测试这个场地，还是继续摆完剩下的物件？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "LIFT_EDITOR",
+            "LIFT_CLOUD"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "测试场地，想看看进地图时这些东西会不会挤",
+              "signal": "creative_option_review"
+            },
+            {
+              "id": "B",
+              "label": "先摆完，想把一整条的样子做出来再看",
+              "signal": "systems_builder"
+            }
+          ],
+          "design_purpose": "围绕游戏内既有场景道具与本地测试。",
+          "interpretation_boundary": "只涉及游戏虚构编辑器内摆放和 Test Track。"
+        },
+        {
+          "id": "LIFTPC05.ALT1",
+          "scene": "同一地图可以存成两条赛事",
+          "text": "同一张自建场地里已经做过一个赛事。你会保留设置开一个新赛事，还是继续把原来的改好？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "LIFT_EDITOR",
+            "LIFT_CLOUD"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "改原来的，前一版还有几处没处理完",
+              "signal": "creative_edit_trial"
+            },
+            {
+              "id": "B",
+              "label": "开新赛事，想让同一张地图留两种玩法",
+              "signal": "play_inventor"
+            }
+          ],
+          "design_purpose": "围绕游戏内既有场景道具与本地测试。",
+          "interpretation_boundary": "以稳定版一个 Track 中实际可以编辑多个 Race 为准。"
+        },
+        {
+          "id": "LIFTPC05.ALT2",
+          "scene": "两个预览按钮用途不同",
+          "text": "赛道和赛事都搭好了。你想先按 Test Track 看场地，还是按 Test Race 看正式开场？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "LIFT_EDITOR"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "测场地，先看看自己摆的东西在地图里什么样",
+              "signal": "creative_option_review"
+            },
+            {
+              "id": "B",
+              "label": "测赛事，想从倒计时到结算走一遍",
+              "signal": "stated_objective_progress"
+            }
+          ],
+          "design_purpose": "围绕游戏内既有场景道具与本地测试。",
+          "interpretation_boundary": "自由场地测试与已有效赛事测试为两项真实功能。"
+        }
+      ]
+    },
+    {
+      "id": "LIFTPC06",
+      "number": 6,
+      "scene": "外观只想改一处",
+      "variants": [
+        {
+          "id": "LIFTPC06.V1",
+          "scene": "两套本体皮肤一眼能分开",
+          "text": "Workbench 里同一模型有两套皮肤。你会换亮色试试看，还是留着一直认得的那套？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "LIFT_LOOK",
+            "LIFT_SKIN",
+            "LIFT_REPLAY"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "留旧的，这个样子和我用过的地图连在一起了",
+              "signal": "role_player"
+            },
+            {
+              "id": "B",
+              "label": "换亮色，想让它在回放里看起来不一样",
+              "signal": "style_director"
+            }
+          ],
+          "design_purpose": "利用 Workbench 的既有皮肤和预览选择个人风格。",
+          "interpretation_boundary": "两套外观已经在本体菜单可选，纯游戏美术。"
+        },
+        {
+          "id": "LIFTPC06.ALT1",
+          "scene": "新旧外观能直接比较",
+          "text": "Workbench 里试了一款新皮肤。你会在预览里再换着看两套，还是带现在这套进游戏看看？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "LIFT_LOOK",
+            "LIFT_SKIN",
+            "LIFT_EDITIONS"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "再看两套，想知道放一起是哪里不一样",
+              "signal": "creative_option_review"
+            },
+            {
+              "id": "B",
+              "label": "进游戏，想在场景里看一眼这套外观",
+              "signal": "available_operation_trial"
+            }
+          ],
+          "design_purpose": "利用 Workbench 的既有皮肤和预览选择个人风格。",
+          "interpretation_boundary": "只比较已有皮肤、预览和游戏内画面。"
+        },
+        {
+          "id": "LIFTPC06.ALT2",
+          "scene": "Workbench 背景的涂鸦熟悉",
+          "text": "Workbench 的涂鸦和 Bando City 都看过。现在你会先留在工作台挑外观，还是回地图找那种画面？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "LIFT_LOOK",
+            "LIFT_MAPS"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "回地图，那堆涂鸦放在场景里才有意思",
+              "signal": "wanderer"
+            },
+            {
+              "id": "B",
+              "label": "留工作台，愿意多试几个本体配色",
+              "signal": "style_director"
+            }
+          ],
+          "design_purpose": "利用 Workbench 的既有皮肤和预览选择个人风格。",
+          "interpretation_boundary": "Zoroe 涂鸦为本体实装环境素材。"
+        }
+      ]
+    },
+    {
+      "id": "LIFTPC07",
+      "number": 7,
+      "scene": "游戏镜头想先改哪一项",
+      "variants": [
+        {
+          "id": "LIFTPC07.V1",
+          "scene": "机库两种视角都试一下",
+          "text": "进 Hangar C03 漫游后，第一和第三人称都能切换。你会留在哪个视角？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "LIFT_REPLAY",
+            "LIFT_MAPS"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "第一人称，想从游戏镜头看机库的空间",
+              "signal": "role_player"
+            },
+            {
+              "id": "B",
+              "label": "第三人称，想同时看自己的模型和场景",
+              "signal": "style_director"
+            }
+          ],
+          "design_purpose": "使用实际存在的游戏显示比较视角和信息密度。",
+          "interpretation_boundary": "只是 PC 虚拟镜头，无现实设备。"
+        },
+        {
+          "id": "LIFTPC07.ALT1",
+          "scene": "自由图想收起屏幕提示",
+          "text": "Marina Bay 只想逛一会儿。你会保留屏幕提示，还是收起它们看看更干净的画面？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "LIFT_MARINA",
+            "LIFT_DISPLAY"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "收起来，今晚更想看完整的风景",
+              "signal": "style_director"
+            },
+            {
+              "id": "B",
+              "label": "留提示，想知道系统正在显示哪些事",
+              "signal": "navigation_information_review"
+            }
+          ],
+          "design_purpose": "使用实际存在的游戏显示比较视角和信息密度。",
+          "interpretation_boundary": "游戏内可切换界面显示；此为单人视觉选择。"
+        },
+        {
+          "id": "LIFTPC07.ALT2",
+          "scene": "想等到音乐换一首",
+          "text": "正在本体漫游时，音乐与画面刚好搭上。你会让这首播完，还是用游戏内置换曲听另一首？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "LIFT_REPLAY",
+            "LIFT_EDITIONS"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "让它播完，这段画面和现在的音乐很合适",
+              "signal": "cozy_resident"
+            },
+            {
+              "id": "B",
+              "label": "换曲，想给同一张地图一点不同感觉",
+              "signal": "style_director"
+            }
+          ],
+          "design_purpose": "使用实际存在的游戏显示比较视角和信息密度。",
+          "interpretation_boundary": "仅本体音乐切换，无线上曲目依赖。"
+        }
+      ]
+    },
+    {
+      "id": "LIFTPC08",
+      "number": 8,
+      "scene": "漫游有一个小发现要先看什么",
+      "variants": [
+        {
+          "id": "LIFTPC08.V1",
+          "scene": "Permafrost 更新后多了船骸",
+          "text": "Permafrost 更新后船骸和冰壁都能看到。自由漫游先把哪一个放进镜头？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "LIFT_ICE"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "冰壁，想看这张图整体的颜色",
+              "signal": "style_director"
+            },
+            {
+              "id": "B",
+              "label": "船骸，想看看新加的东西是什么样",
+              "signal": "wanderer"
+            }
+          ],
+          "design_purpose": "在确实存在的虚构景物和场景内目标间取舍。",
+          "interpretation_boundary": "取公开本体出现的两个景物，不给飞行路径。"
+        },
+        {
+          "id": "LIFTPC08.ALT1",
+          "scene": "Marina Bay 的喷泉和游船",
+          "text": "Marina Bay 漫游只剩几分钟。你更想看中岛喷泉，还是看自己刚认出来的游船？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "LIFT_MARINA"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "看喷泉，对本体这处新景还有好奇",
+              "signal": "wanderer"
+            },
+            {
+              "id": "B",
+              "label": "看游船，在水边刚好想把那段留个印象",
+              "signal": "style_director"
+            }
+          ],
+          "design_purpose": "在确实存在的虚构景物和场景内目标间取舍。",
+          "interpretation_boundary": "只问已在虚拟世界出现的点，排除真实城市飞行。"
+        },
+        {
+          "id": "LIFTPC08.ALT2",
+          "scene": "Straw Bale 完赛之后想换什么",
+          "text": "Straw Bale 已经跑完一场。下次还留这张图，你会换到漫游，还是去做一条自己搭的比赛？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "LIFT_MAPS",
+            "LIFT_EDITOR",
+            "LIFT_EDITIONS"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "做自建比赛，想给这张图一个自己安排的项目",
+              "signal": "play_inventor"
+            },
+            {
+              "id": "B",
+              "label": "开漫游，想再看看本体地图的开阔画面",
+              "signal": "cozy_resident"
+            }
+          ],
+          "design_purpose": "在确实存在的虚构景物和场景内目标间取舍。",
+          "interpretation_boundary": "选择一个既有本体地图上的两种本地模式。"
+        }
+      ]
+    },
+    {
+      "id": "LIFTPC09",
+      "number": 9,
+      "scene": "回想地图第一次进来最记得什么",
+      "variants": [
+        {
+          "id": "LIFTPC09.V1",
+          "scene": "冰海和机库的对照",
+          "text": "冰海 Permafrost 和 Hangar C03 都玩过。记忆里你更愿意回空旷的冰海，还是回四周都看得见边的机库？",
+          "question_type": "experience_reflection",
+          "source_ids": [
+            "LIFT_ICE",
+            "LIFT_MAPS"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "冰海，到现在还想知道那些新景物放在哪里",
+              "signal": "wanderer"
+            },
+            {
+              "id": "B",
+              "label": "机库，尤其记得一路画面都收得很紧的感觉",
+              "signal": "cozy_resident"
+            }
+          ],
+          "design_purpose": "比较真正玩过的赛道和视角留下的印象。",
+          "interpretation_boundary": "以本人在两个本体地图的真实体验为前提。"
+        },
+        {
+          "id": "LIFTPC09.ALT1",
+          "scene": "Marina Bay 已经留了一场结果",
+          "text": "Marina Bay 玩过漫游也打过比赛。你先记起水边的画面，还是哪次结算留下的时间？",
+          "question_type": "experience_reflection",
+          "source_ids": [
+            "LIFT_MARINA",
+            "LIFT_HUD"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "时间，记得那几次一局一局变短",
+              "signal": "feedback_engine"
+            },
+            {
+              "id": "B",
+              "label": "水边，我还想回去多看一眼",
+              "signal": "style_director"
+            }
+          ],
+          "design_purpose": "比较真正玩过的赛道和视角留下的印象。",
+          "interpretation_boundary": "使用本人实际体验过的两种本体模式。"
+        },
+        {
+          "id": "LIFTPC09.ALT2",
+          "scene": "第一次看到 Bando City 的涂鸦",
+          "text": "玩过 Bando City 后，想到这张图先浮现的是涂鸦，还是从一场自由逛临时改成比赛那回？",
+          "question_type": "experience_reflection",
+          "source_ids": [
+            "LIFT_LOOK",
+            "LIFT_MAPS",
+            "LIFT_EDITIONS"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "涂鸦，一看到那面墙就知道在哪儿了",
+              "signal": "style_director"
+            },
+            {
+              "id": "B",
+              "label": "临时改玩法，那次跟原来的打算完全不一样",
+              "signal": "play_inventor"
+            }
+          ],
+          "design_purpose": "比较真正玩过的赛道和视角留下的印象。",
+          "interpretation_boundary": "回顾真实本体地图与已经尝试过的玩法。"
+        }
+      ]
+    },
+    {
+      "id": "LIFTPC10",
+      "number": 10,
+      "scene": "回头更想打开哪段个人记录",
+      "variants": [
+        {
+          "id": "LIFTPC10.V1",
+          "scene": "本地旧录像一个熟一个陌生",
+          "text": "回放库里有最早一次 Straw Bale，也有刚跑完的 Marina Bay。你想重看哪段？",
+          "question_type": "experience_reflection",
+          "source_ids": [
+            "LIFT_LIBRARY",
+            "LIFT_REPLAY",
+            "LIFT_MAPS",
+            "LIFT_MARINA"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "Marina Bay，对最新那场的画面还特别有印象",
+              "signal": "feedback_engine"
+            },
+            {
+              "id": "B",
+              "label": "Straw Bale，想看看刚开始玩时会做哪些选择",
+              "signal": "growth_keeper"
+            }
+          ],
+          "design_purpose": "从真实存过的本地回放和结算区分兴趣。",
+          "interpretation_boundary": "两段皆为题设中本人确已保存。"
+        },
+        {
+          "id": "LIFTPC10.ALT1",
+          "scene": "看到首个花式分数和第一段回放",
+          "text": "第一次 Freestyle 后你存过回放，也看过结算分数。你先想到的是录像里的画面，还是留下的那个数字？",
+          "question_type": "experience_reflection",
+          "source_ids": [
+            "LIFT_SCORE",
+            "LIFT_REPLAY",
+            "LIFT_LIBRARY"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "录像，那回有几处画面还想再看",
+              "signal": "style_director"
+            },
+            {
+              "id": "B",
+              "label": "数字，之后一直把它当自己的起点",
+              "signal": "rank_worker"
+            }
+          ],
+          "design_purpose": "从真实存过的本地回放和结算区分兴趣。",
+          "interpretation_boundary": "仅回顾 PC 本体单局得分和自己的记录。"
+        },
+        {
+          "id": "LIFTPC10.ALT2",
+          "scene": "觉得一局值得留的时候",
+          "text": "用保存回放玩过一段时间。你更常留下做得跟预期一样的，还是出现了意外画面的那一段？",
+          "question_type": "experience_reflection",
+          "source_ids": [
+            "LIFT_LIBRARY",
+            "LIFT_REPLAY"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "留下做得合意的，想以后还能对照回来看看",
+              "signal": "game_recording"
+            },
+            {
+              "id": "B",
+              "label": "留下意外画面，那一刻只出现过一次",
+              "signal": "play_inventor"
+            }
+          ],
+          "design_purpose": "从真实存过的本地回放和结算区分兴趣。",
+          "interpretation_boundary": "采用实际可手动保存的选项，无外部分享。"
+        }
+      ]
+    },
+    {
+      "id": "LIFTPC11",
+      "number": 11,
+      "scene": "做完自己的赛道最在乎什么",
+      "variants": [
+        {
+          "id": "LIFTPC11.V1",
+          "scene": "两次测试第一次体会差别",
+          "text": "自己的赛道既用过 Test Track，也用过 Test Race。还记得的是第一次看到布局，还是第一次有倒计时？",
+          "question_type": "experience_reflection",
+          "source_ids": [
+            "LIFT_EDITOR",
+            "LIFT_CLOUD"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "布局，终于不是我摆东西时的俯视样子",
+              "signal": "style_director"
+            },
+            {
+              "id": "B",
+              "label": "倒计时，想法第一次真的变成可玩的项目",
+              "signal": "feedback_engine"
+            }
+          ],
+          "design_purpose": "从搭图、测试与计分中回忆个人创作动机。",
+          "interpretation_boundary": "已经在现有 PC 稳定版编辑器完成两类测试。"
+        },
+        {
+          "id": "LIFTPC11.ALT1",
+          "scene": "自建的比赛已经有记录",
+          "text": "自己做的比赛已有用时。更想修改几个游戏道具，还是留着原版继续重跑？",
+          "question_type": "experience_reflection",
+          "source_ids": [
+            "LIFT_EDITOR",
+            "LIFT_CLOUD",
+            "LIFT_HUD"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "留原版，想在自己布置的地图上把成绩跑稳",
+              "signal": "practice_seeker"
+            },
+            {
+              "id": "B",
+              "label": "改道具，玩过才知道有哪儿想试另一种摆法",
+              "signal": "creative_edit_trial"
+            }
+          ],
+          "design_purpose": "从搭图、测试与计分中回忆个人创作动机。",
+          "interpretation_boundary": "本体有效自建赛可重开，使用本地玩法。"
+        },
+        {
+          "id": "LIFTPC11.ALT2",
+          "scene": "同一场地有两条自建赛",
+          "text": "你已经在同一地图做了两条赛。回想起来，哪一刻最有意思，第二个点子成形，还是终于做出共同风格？",
+          "question_type": "experience_reflection",
+          "source_ids": [
+            "LIFT_EDITOR",
+            "LIFT_CLOUD"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "第二个点子能保存的时候，原场地可以继续玩",
+              "signal": "play_inventor"
+            },
+            {
+              "id": "B",
+              "label": "两条看着终于像一组的时候，布局开始有点自己的样子",
+              "signal": "style_director"
+            }
+          ],
+          "design_purpose": "从搭图、测试与计分中回忆个人创作动机。",
+          "interpretation_boundary": "真实编辑过多个游戏 Race 的玩家才需作答。"
+        }
+      ]
+    },
+    {
+      "id": "LIFTPC12",
+      "number": 12,
+      "scene": "这款游戏下一次想怎么开",
+      "variants": [
+        {
+          "id": "LIFTPC12.V1",
+          "scene": "熟悉外观效果和新场景",
+          "text": "用同一款皮肤去过好几个地方。现在更想给老场景换皮肤，还是带着旧皮肤去另一张图？",
+          "question_type": "experience_reflection",
+          "source_ids": [
+            "LIFT_SKIN",
+            "LIFT_LOOK",
+            "LIFT_MAPS"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "留皮肤去新图，想让它陪着我再多逛一处",
+              "signal": "role_player"
+            },
+            {
+              "id": "B",
+              "label": "换皮肤，想看老地图换一点样子",
+              "signal": "style_director"
+            }
+          ],
+          "design_purpose": "回顾本人确实尝试过的外观、镜头或地图。",
+          "interpretation_boundary": "用实际选用过的游戏外观。"
+        },
+        {
+          "id": "LIFTPC12.ALT1",
+          "scene": "自己看过两种游戏画面",
+          "text": "第一和第三人称都用过。你回去想留一个最顺眼的，还是逛下一张地图时再切来对照？",
+          "question_type": "experience_reflection",
+          "source_ids": [
+            "LIFT_REPLAY",
+            "LIFT_MAPS"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "留顺眼的，想把注意力放在地图里都有什么",
+              "signal": "cozy_resident"
+            },
+            {
+              "id": "B",
+              "label": "再切着看，想看看新地方换镜头差别多大",
+              "signal": "compare_available_setup"
+            }
+          ],
+          "design_purpose": "回顾本人确实尝试过的外观、镜头或地图。",
+          "interpretation_boundary": "使用本人已尝试过的 PC 游戏镜头。"
+        },
+        {
+          "id": "LIFTPC12.ALT2",
+          "scene": "一晚的单人赛和看风景",
+          "text": "Bardwell’s Yard 的单人赛和另一张图的漫游都打过。下次只够十分钟，你会选哪个？",
+          "question_type": "experience_reflection",
+          "source_ids": [
+            "LIFT_MAPS",
+            "LIFT_REPLAY",
+            "LIFT_EDITIONS"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "选漫游，我更想找一小段舒服的画面",
+              "signal": "cozy_resident"
+            },
+            {
+              "id": "B",
+              "label": "选单人赛，想再留一笔自己的计时",
+              "signal": "practice_seeker"
+            }
+          ],
+          "design_purpose": "回顾本人确实尝试过的外观、镜头或地图。",
+          "interpretation_boundary": "采用游戏中已实际可玩过的本地模式。"
+        }
+      ]
+    }
+  ],
+  "version": "0.5.0+4d46fb2beb92"
+}

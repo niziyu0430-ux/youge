@@ -1,0 +1,142 @@
+"""Wolfenstein: Youngblood, 2019 Windows standard story and free content."""
+
+from question_authoring import pack, source, three_situations
+
+SOURCES = [
+    source('WY_PC', 'Bethesda Windows 简中商品身份', 'https://store.steampowered.com/app/1056960/?l=schinese',
+           'official_product', '本体、Jess 和 Soph、巴黎、可单人与同伴游玩'),
+    source('WY_DEV', 'MachineGames 和 Arkane 故事介绍', 'https://bethesda.net/en-US/news/wolfenstein-youngblood-release-date-gameplay-trailer',
+           'official_product', '双胞胎寻找父亲、80 年代巴黎、与朋友冒险及外观'),
+    source('WY_COOP', 'Bethesda Windows 合作及离线界面',
+           'https://help.bethesda.net/app/answers/detail/a_id/47921/~/what-are-the-options-for-co-op-in-wolfenstein%3A-youngblood',
+           'official_support', '双人、本机 AI、允许朋友加入、私人、继续已存进度'),
+    source('WY_HUB', 'PC 地下墓穴与街机实玩', 'https://www.mmorpg.com/editorials/wolfenstein-youngblood-pc-review-2000108547',
+           'firsthand_gameplay', '地下墓穴生活场景、默认任务、支线人物和街机'),
+    source('WY_HUBVID', '第一回抵达地下墓穴的藏品实录', 'https://www.youtube.com/watch?v=B_sCiacQ8LE',
+           'firsthand_gameplay_video', '地下墓穴 Abby、眼镜、文字、影片封面、录音以及相应地点'),
+    source('WY_REPLAY', '在 Abby 处重开本体章节的实机', 'https://www.youtube.com/watch?v=1D2YxRqi22o',
+           'firsthand_gameplay_video', '已完成主任务可向 Abby 重开，沿用存档当前能力和收藏'),
+    source('WY_LOOK', '原版换装与头盔实玩', 'https://www.gamepressure.com/wolfenstein-youngblood/can-i-change-my-characters-appearance/z0c6be',
+           'firsthand_gameplay', '两位姐妹、可分别选衣装和头盔、原版外观界面'),
+    source('WY_EXTRA', 'MachineGames 正式 1.0.7 免费内容', 'https://bethesda.net/en-US/news/wolfenstein-youngblood-update-1-0-7',
+           'developer_patch_notes', 'Treasure Hunt 后的二十张藏宝图、任务日志、外观和艺术内容'),
+    source('WY_METRO', '区域地图和地铁已开放入口', 'https://www.gamepressure.com/wolfenstein-youngblood/how-i-can-use-the-fast-travel-option/zfc6d2',
+           'firsthand_gameplay', '本作地铁列表、在各区间转换以及回地下墓穴'),
+    source('WY_DIST', '巴黎区域名和各自藏品实玩', 'https://www.gamepressure.com/wolfenstein-youngblood/world-map/zdc730',
+           'firsthand_gameplay', 'Riverside、小柏林、胜利大道及各区景色和收集页'),
+    source('WY_JOURNAL', '虚构游戏内的收藏和外观界面实玩', 'https://gamefaqs.gamespot.com/ps4/241071-wolfenstein-youngblood/faqs/77651/how-to-play',
+           'firsthand_gameplay', '日志可读收藏页、3D 眼镜模型、概念图、录音与收藏标识；同本体 PC 功能'),
+    source('WY_ARCADE', '开发商正式更新确认地下墓穴街机',
+           'https://store.steampowered.com/oldnews/?appgroupname=Wolfenstein%3A+Youngblood&appids=1056960&feed=steam_community_announcements&headlines=0',
+           'developer_patch_notes', '巴黎地下墓穴初代风格的 Wolfstone 3D 街机；只问是否游玩或观看'),
+]
+for evidence in SOURCES:
+    evidence['checked_at'] = '2026-12-01'
+
+SCENES = [
+    ('第一回选谁，又换什么', '看角色、服装外观和对另一位角色的兴趣。', (
+        ('《新血脉》开新档要先选 Jess 或 Soph。你想用先认出的那位，还是想看看另一位开场？',
+         '选先认出来的，看她进巴黎的反应更有代入感|选另一位，想看看同样的事在她这边是什么样', 'r i', 'WY_PC WY_DEV'),
+        ('已有几套本体外观，衣装和头盔可以分别换。你先换整套的颜色，还是先用已有头盔配一身？',
+         '换整套，想看人物走过去时是不是另一种感觉|先试头盔，看看两种已经有的东西搭起来怎样', 'a i', 'WY_LOOK WY_EXTRA'),
+        ('与朋友都准备选姐妹。你们已经各玩过其中一位，这回交换，还是留着原来已经熟悉的搭配？',
+         '交换，想听听常跟在旁边那个人现在怎么说话|不换，喜欢我们俩已经用惯的队伍', 'i o', 'WY_PC WY_DEV WY_COOP'),
+    )),
+    ('继续存档要不要等朋友', '看同行、个人节奏或不同设置。', (
+        ('继续游戏的菜单能用 AI 同伴，也能设成只有朋友加入。你今晚先开哪种？',
+         '先开 AI，想按自己的速度把收集页弄清楚|和朋友一起开，想到地铁图前和他商量一下去哪', 'c o', 'WY_COOP WY_METRO WY_JOURNAL'),
+        ('以前你和朋友一起走过巴黎。这回他的时间还没定，你会先开离线自己逛，还是把那一章留到碰面？',
+         '自己先逛，想一处处看看以前走得太快的角落|留给碰面，我们一起看的章节比较记得住', 'w o', 'WY_COOP WY_DEV WY_METRO'),
+        ('已经和朋友约好开一段。他想跑下一章，你想先在地下墓穴翻刚找到的收藏。你们先做哪件？',
+         '先翻收藏，想和他把各自在巴黎捡到的东西看看|走下一章，想快点见到我们都没看过的场景', 'c s', 'WY_COOP WY_HUB WY_JOURNAL'),
+    )),
+    ('地下墓穴进门先停在哪', '看和人物接触、参与任务与认识据点。', (
+        ('第一次从 Riverside 回地下墓穴。你先去 Abby 那边，还是把地铁口到大厅的几处都走一遍？',
+         '去 Abby 那边，想先知道巴黎的抵抗组织在做什么|把大厅走一遍，想先认好这个以后常回的地方', 'r w', 'WY_HUB WY_HUBVID WY_METRO'),
+        ('回到墓穴后，任务页已有新委托，也有本体街机机台可玩。你先点哪项？',
+         '去接委托，想知道刚才见到的人还有什么要说|去看看街机，想先在据点玩一分钟以前的画面', 'q h', 'WY_HUB WY_ARCADE'),
+        ('墓穴里还有几份文字收藏没看，旁边的人也能聊。你是先把纸上的读了，还是找人说两句？',
+         '读文字，想知道早先来这儿的人留下了什么|找人聊，想看看这些人怎么在这儿一起过日子', 's r', 'WY_HUB WY_HUBVID'),
+    )),
+    ('物件收了之后先翻哪页', '看偏爱声音、设计画还是立体模型。', (
+        ('日志里刚收了一副 3D 眼镜和一盘录音。你现在哪一页先打开？',
+         '先看眼镜对应的模型，想仔细看它原本的样子|先听录音，想知道说话的人是在向谁记录', 'a s', 'WY_JOURNAL WY_HUBVID'),
+        ('小柏林还有几样东西没收齐。先补封面，再去听抵抗组织日志，还是一开始就只找录音？',
+         '补封面，想看看这套电影假想的封面画到哪些地方|找录音，那一段记录的语气更容易让我想起这区', 'c s', 'WY_DIST WY_JOURNAL'),
+        ('眼镜带回来的模型已经能查看，概念画栏目又亮了一张新的。你先看看立体细节，还是看设计稿？',
+         '看立体细节，地图上只匆匆看过这些物件|看设计稿，想知道这块地方早先被画成什么样', 'w a', 'WY_JOURNAL WY_HUBVID'),
+    )),
+    ('地铁图上想选哪个区', '看短路程安排、熟图探索与新地方。', (
+        ('地铁列表已经有小柏林和胜利大道。你下一趟更想回熟的那个找遗漏，还是向刚开放的区进？',
+         '回熟区，有一段旧路还没仔细走完|去刚开的，第一次出站时最有去新地方的感觉', 'c w', 'WY_METRO WY_DIST'),
+        ('在 Riverside 找了一阵，地铁能马上回墓穴。你先回去看 Abby 有哪些事，还是留一会儿找街上的收藏？',
+         '回去看 Abby，想先接上主线|留街上，有几间没看过的房想先转一趟', 's c', 'WY_METRO WY_HUB WY_DIST'),
+        ('下一项已经把区域写在任务页。你照标记从地铁过去，还是先挑一个自己喜欢的区再逛？',
+         '照任务走，想把这一页已经亮起来的事推进到下一步|逛喜欢的区，想看之前经过的街还有多少可以认', 'q w', 'WY_METRO WY_DIST'),
+    )),
+    ('免费寻宝展开后想先找什么', '看解图、长期收藏和继续当前任务。', (
+        ('完成藏宝委托后，任务日志多出一批地图。你先挑认得的一个位置，还是先把这堆图翻完？',
+         '先找认得的位置，想马上看看地图有没有对上|先翻完，想知道这些图是同一种看法还是各不相同', 'q p', 'WY_EXTRA WY_DIST'),
+        ('两张藏宝图都没做，一张指向去过的城区，另一张指向刚开放的地方。你先开哪张？',
+         '先找熟区，想看看以前看过的景还漏了什么|先去新区，想拿地图当理由走一回还没去过的街', 'c w', 'WY_EXTRA WY_METRO WY_DIST'),
+        ('你刚在免费寻宝里找回一件纪念品，收藏还缺以前的一段录音。下一趟先接藏宝图，还是去补声音？',
+         '接着看图，想把这一组藏宝的线索做熟|补声音，想听清以前略过的那段抵抗组织记录', 'g s', 'WY_EXTRA WY_JOURNAL'),
+    )),
+    ('找过的东西要不要在重玩时补齐', '看重看人物、完成进度和给新内容留时间。', (
+        ('Abby 的重玩页里有开场飞艇，也能回去继续当前任务。今天你点哪边？',
+         '重开飞艇，想看一眼姐妹刚到这个地方的对话|继续当前任务，还想知道手头已经走到哪', 'r q', 'WY_REPLAY WY_DEV WY_HUB'),
+        ('有一章主线以前没找齐 3D 眼镜。Abby 已经可以重开它，你先补旧章，还是去下一站找新品？',
+         '补旧章，想把收藏页那一格填上|去下一站，对那片城区的模型和音声都还不认识', 'c w', 'WY_REPLAY WY_JOURNAL WY_DIST'),
+        ('Abby 重玩页已列出好几段。你先挑以前很快略过的一章，还是从喜欢的桥段重新开始？',
+         '先补略过的一章，想看看过去漏掉的场景|先回喜欢的那段，这回想再完整听一遍人物对话', 'w s', 'WY_REPLAY WY_DEV'),
+    )),
+    ('据点里还有什么可以做一会', '看展示、小游戏和与同伴讨论。', (
+        ('墓穴里的老街机已经能开，刚才收的模型也能翻。你更想先玩机台，还是给自己看一眼收藏？',
+         '去机台，想看看本作把老游戏样子放进据点是怎样的|看收藏，地图上多走的几个地方正好能对起来', 'i c', 'WY_HUB WY_ARCADE WY_JOURNAL'),
+        ('又拿到一份巴黎的概念图。你先在墓穴打开看，还是去地铁边挑个熟区对照实际画面？',
+         '先看画，想静下来看这片街的设计细节|先去熟区，想看看记忆里的街和刚拿的图能不能对上', 'a w', 'WY_JOURNAL WY_DIST WY_METRO'),
+        ('这回两个人一起在墓穴。一个人已经找到机台，另一个在说 Abby 的新委托。你们准备把时间留给哪边？',
+         '先在机台边聊一会儿，想看看这里为什么做成这种样子|先找 Abby，想听两个人都没接过的那段', 'o s', 'WY_HUB WY_ARCADE WY_COOP'),
+    )),
+    ('两个人在巴黎哪一幕最记得', '回看姐妹、家人与共同行程。', (
+        ('回想 Jess 和 Soph 第一次一起出门，你想到先找父亲的原因，还是她们互相说话的方式？',
+         '找父亲的原因，想知道她们怎么从家里走到巴黎|相处方式，姐妹在一块的语气最容易认出来', 's r', 'WY_PC WY_DEV'),
+        ('从飞艇到巴黎据点，姐妹一直在打听下一步该找谁。你更记得她们自己商量，还是 Abby 加入后那段对话？',
+         '更记得两姐妹，想听这段最早怎么决定的|更记得 Abby，想从巴黎人的角度再看看这趟事', 'r o', 'WY_DEV WY_HUB WY_REPLAY'),
+        ('同一段你曾和 AI 姐妹走过，也曾和一个朋友走过。现在想起，是游戏人物说的那句话更深，还是朋友当场的反应？',
+         '游戏人物，那句正好能让我认出是哪对姐妹|朋友反应，我们当时一起看到画面留下印象了', 'r o', 'WY_COOP WY_DEV'),
+    )),
+    ('哪眼巴黎最有这作的样子', '回看场景和时代细节。', (
+        ('提起本作的复古巴黎，你先想起暗处很热闹的地下墓穴，还是地铁出来看见的街面？',
+         '地下墓穴，对那个地方的人和灯光印象最深|街面，地铁切出来的场景一眼就能认出是哪一作', 'h a', 'WY_DEV WY_HUB WY_METRO'),
+        ('记得小柏林和胜利大道以后，哪样更愿意留给朋友看：街上的招牌，还是那一套假想电影封面？',
+         '留招牌，巴黎的年代感在街上更容易看出|留封面，拿在手里才有空看到它对这座城的想象', 'a c', 'WY_DIST WY_JOURNAL'),
+        ('回想从 Riverside 第一次到地铁，你记得是沿途空出来的景，还是第一张地铁路线图上出现的名字？',
+         '记得景，想过好几次还会想起那一眼|记得地名，后来还想把图上这些站都走到一遍', 'a w', 'WY_METRO WY_DIST'),
+    )),
+    ('收藏中哪一个最值得回头', '回看找到、理解一个物件和追加内容。', (
+        ('找到 Abby 的那副 3D 眼镜后，你记得的是在哪儿发现它，还是后来在收藏里看到的角色模型？',
+         '记得发现的位置，那趟逛墓穴时刚好有新的收获|记得模型，站在人物旁边都没空看清的地方这时能看', 'w a', 'WY_HUBVID WY_JOURNAL'),
+        ('听过小柏林的抵抗组织录音后，最想留的是那段声音，还是把它和同区找到的文字放一块看？',
+         '留声音，听着就知道录下它的人当时的感觉|合起来看，几份资料不在同一处但能互相对得上', 'r p', 'WY_DIST WY_HUBVID WY_JOURNAL'),
+        ('藏宝玩法开放后，你最记得第一回认出地图位置，还是日志上终于挂起一批可以慢慢找的图？',
+         '认出位置，看到名字和地形对上很有趣|日志亮起来那回，后来能一张张去记都找了什么', 'p g', 'WY_EXTRA WY_METRO'),
+    )),
+    ('再回地下墓穴会先想起什么', '回看同行、界面和未做完的事。', (
+        ('剧情打完再回据点时，你更想用 Abby 的重玩菜单回第一章，还是留在墓穴看看以前没留意的陈设？',
+         '回第一章，想从已经知道结尾的角度看她们如何开始|在据点多待下，想看看角色每天走来走去的地方', 's h', 'WY_HUB WY_REPLAY'),
+        ('后来想起玩过这作两个人组队的一晚，你最想找的是那时用的角色外观，还是两个人第一次打开同一份地图？',
+         '找那档外观，颜色搭出来时还特意记过|想那张地图，两个人都停在那里商量该走哪', 'a o', 'WY_LOOK WY_COOP WY_METRO'),
+        ('如果今天只回本作一个地方，你会停在据点听一份旧录音，还是从地铁去自己最愿意再走的城区？',
+         '在据点听录音，看完了以后反而想读这些人的事情|去最想走的城区，那里的路还没在我脑子里走完', 's w', 'WY_HUB WY_JOURNAL WY_METRO'),
+    )),
+]
+
+PACKS = [pack(
+    'youngbloodpc314', '德军总部：新血脉', ['steam-1056960'],
+    'MachineGames 与 Arkane 的 2019 Windows Steam 正篇，标准本体、单人及已体验的合作，含免费寻宝更新。',
+    [three_situations(number, name, purpose, *scenarios)
+     for number, (name, purpose, scenarios) in enumerate(SCENES, 1)],
+    notes=('只使用巴黎据点、地铁、故事、虚构藏品和普通选单。多人题面根据体验或当前已有朋友处理。',
+           '本体身份与同日发布的 Cyberpilot 及《新巨像》分开。'),
+)]

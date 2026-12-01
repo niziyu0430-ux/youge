@@ -1,0 +1,1030 @@
+{
+  "id": "supermegabaseball4pc",
+  "title": "Super Mega Baseball 4",
+  "game_ids": [
+    "steam-1487210"
+  ],
+  "scope": "Steam Windows 标准版已经能进入的本地玩法。选秀、球队经营、单机表演及练习、自定义球队。",
+  "author_review": "edition_verified_official_mechanics_checked_and_copy_reviewed",
+  "player_trial": "not_performed",
+  "status": "released_exploratory",
+  "editorial_notes": [
+    "简繁 Steam 店面均保留英文原名，游戏界面支持英语和日语。简繁中文评测合计 55 篇。",
+    "题面聚焦本体内容，不要求联机、在线联赛、赛事排行或付费球场。",
+    "12 道专属题，4 道跨游戏题，最多补问 2 道，每道专属题可换两次。"
+  ],
+  "modes": [
+    {
+      "id": "default",
+      "label": "Super Mega Baseball 4 · PC 本体",
+      "initial_variants": {}
+    }
+  ],
+  "slots": [
+    {
+      "id": "SMB4PC01",
+      "number": 1,
+      "scene": "Shuffle Draft 这轮先选谁",
+      "variants": [
+        {
+          "id": "SMB4PC01.V1",
+          "scene": "还缺捕手",
+          "text": "Shuffle Draft 还缺一个捕手。这轮有个能先发的捕手，也有你很喜欢的传奇外野手。选谁？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "SMB4_LAUNCH",
+            "SMB4_DRAFT",
+            "SMB4_UPDATE"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "选捕手，先把阵容里那个空位填上",
+              "signal": "stated_objective_progress"
+            },
+            {
+              "id": "B",
+              "label": "选外野手，想用一次这张正好抽到的传奇卡",
+              "signal": "role_player"
+            }
+          ],
+          "design_purpose": "用选秀的小批候选测试位置、喜欢的球员与短期需求。",
+          "interpretation_boundary": "当前候选确有这两人，下一轮人选仍由游戏给出。"
+        },
+        {
+          "id": "SMB4PC01.ALT1",
+          "scene": "两张卡都能补牛棚",
+          "text": "选秀快结束，两名后援都能补进牛棚。一个能力值高，另一个有队里刚好能加强的特性。你拿谁？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "SMB4_DRAFT",
+            "SMB4_CHEMISTRY",
+            "SMB4_UPDATE"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "拿有配套特性的，想把这组阵容搭起来",
+              "signal": "systems_builder"
+            },
+            {
+              "id": "B",
+              "label": "拿能力好的，想先把即战力补上",
+              "signal": "stated_objective_progress"
+            }
+          ],
+          "design_purpose": "用选秀的小批候选测试位置、喜欢的球员与短期需求。",
+          "interpretation_boundary": "两名均出现在本轮包内，特性增强以预览显示为准。"
+        },
+        {
+          "id": "SMB4PC01.ALT2",
+          "scene": "电脑刚挑完这一轮",
+          "text": "Shuffle Draft 一轮结束，游戏给你看电脑选了谁。下一轮前，你先看电脑选择还是自己的预计阵容？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "SMB4_DRAFT",
+            "SMB4_UPDATE"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "看其他队，想知道名单里的熟人这回去了哪儿",
+              "signal": "wanderer"
+            },
+            {
+              "id": "B",
+              "label": "回自己的预计阵容，找找还有哪个位置缺人",
+              "signal": "management_status_review"
+            }
+          ],
+          "design_purpose": "用选秀的小批候选测试位置、喜欢的球员与短期需求。",
+          "interpretation_boundary": "离线选秀可看电脑选择和预计阵容，不假定可以改电脑结果。"
+        }
+      ]
+    },
+    {
+      "id": "SMB4PC02",
+      "number": 2,
+      "scene": "球队默契给谁发挥",
+      "variants": [
+        {
+          "id": "SMB4PC02.V1",
+          "scene": "RBI Hero 的特性亮了",
+          "text": "队里有人带着 RBI Hero。阵容页显示这项特性刚升一级。你想先看说明，还是开一局看看它亮起来？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "SMB4_CHEMISTRY",
+            "SMB4_DRAFT",
+            "SMB4_MODE"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "直接用这套阵容，想在比赛里亲眼看它生效",
+              "signal": "available_operation_trial"
+            },
+            {
+              "id": "B",
+              "label": "读特性说明，先弄懂它会遇到什么局面才亮",
+              "signal": "game_reference_first"
+            }
+          ],
+          "design_purpose": "观察明确的特性图标和全队结构，决定看什么或更换谁。",
+          "interpretation_boundary": "该阵容已组好；只有比赛确实达到条件时特性才会亮。"
+        },
+        {
+          "id": "SMB4PC02.ALT1",
+          "scene": "先发名单只差一个位置",
+          "text": "经营档里有个空位。一个自由球员能维持原来那组默契，另一个有你队里少见的特性。你想试谁？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "SMB4_CHEMISTRY",
+            "SMB4_FRANCHISE",
+            "SMB4_UPDATE"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "补同类性格，想把原来那组队友的配合留下",
+              "signal": "systems_builder"
+            },
+            {
+              "id": "B",
+              "label": "试有新特性的，想看看上场后会出现什么新提示",
+              "signal": "play_inventor"
+            }
+          ],
+          "design_purpose": "观察明确的特性图标和全队结构，决定看什么或更换谁。",
+          "interpretation_boundary": "两人是本地游戏当前可签名额，预算允许；不涉及现实合同。"
+        },
+        {
+          "id": "SMB4PC02.ALT2",
+          "scene": "Workhorse 的耐力条",
+          "text": "上一场你看过 Workhorse 特性专用的耐力条。今天两名投手都能先发，你想派谁？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "SMB4_CHEMISTRY",
+            "SMB4_UPDATE",
+            "SMB4_LAUNCH"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "派另一位，想接着用才熟悉的投手",
+              "signal": "practice_seeker"
+            },
+            {
+              "id": "B",
+              "label": "派带 Workhorse 的，想看看这场他的耐力条怎么变",
+              "signal": "puzzle_breaker"
+            }
+          ],
+          "design_purpose": "观察明确的特性图标和全队结构，决定看什么或更换谁。",
+          "interpretation_boundary": "本地赛事两名球员都能担任当前先发，不保证耐力结果。"
+        }
+      ]
+    },
+    {
+      "id": "SMB4PC03",
+      "number": 3,
+      "scene": "经理提示怎么选",
+      "variants": [
+        {
+          "id": "SMB4PC03.V1",
+          "scene": "两个队员争同一次认可",
+          "text": "经理事项要你在常用先发和替补之间选一人。你更想支持谁？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "SMB4_FRANCHISE",
+            "SMB4_UPDATE",
+            "SMB4_DRAFT"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "先发，希望这名熟面孔下季还能留下",
+              "signal": "growth_keeper"
+            },
+            {
+              "id": "B",
+              "label": "替补，希望他知道球队还看得到他",
+              "signal": "social_spark"
+            }
+          ],
+          "design_purpose": "用赛季里的经理事项、球员忠诚度和赛程安排比较取舍。",
+          "interpretation_boundary": "按当前提示确实二选一且影响忠诚度，不承诺以后一定续约。"
+        },
+        {
+          "id": "SMB4PC03.ALT1",
+          "scene": "赛历上有一场可以模拟",
+          "text": "Franchise 赛程能模拟下一场，经理事项也会交给电脑。你现在想模拟还是自己推进？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "SMB4_FRANCHISE",
+            "SMB4_UPDATE",
+            "SMB4_SEASON"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "自己推进，想在经理事项出来时亲手回答",
+              "signal": "available_operation_trial"
+            },
+            {
+              "id": "B",
+              "label": "模拟，先把时间留给下一场自己更想玩的比赛",
+              "signal": "pace_flexible"
+            }
+          ],
+          "design_purpose": "用赛季里的经理事项、球员忠诚度和赛程安排比较取舍。",
+          "interpretation_boundary": "正常赛程模拟会自动处理该场适用事项；手动也不保证一定触发。"
+        },
+        {
+          "id": "SMB4PC03.ALT2",
+          "scene": "刚做完决定去哪看",
+          "text": "经理事项选完了。球队新闻里留下了记录，球队名单也能看忠诚度。接下来点哪页？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "SMB4_FRANCHISE",
+            "SMB4_UPDATE"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "看球队新闻，想把刚才那句决定和队伍的事记住",
+              "signal": "story_keeper"
+            },
+            {
+              "id": "B",
+              "label": "看名单，确认变化落在哪名球员身上",
+              "signal": "management_status_review"
+            }
+          ],
+          "design_purpose": "用赛季里的经理事项、球员忠诚度和赛程安排比较取舍。",
+          "interpretation_boundary": "当前事件及忠诚度记录已经更新。"
+        }
+      ]
+    },
+    {
+      "id": "SMB4PC04",
+      "number": 4,
+      "scene": "这个赛季怎么接到下个赛季",
+      "variants": [
+        {
+          "id": "SMB4PC04.V1",
+          "scene": "续约页上的熟面孔",
+          "text": "休赛期，轮到那位常用捕手续约。你能按要求留住他，也可以放他离队留空位。怎么选？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "SMB4_FRANCHISE",
+            "SMB4_UPDATE"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "留出空位，下一季想试队里没用过的捕手",
+              "signal": "wanderer"
+            },
+            {
+              "id": "B",
+              "label": "按要求续约，想让原来的捕手接着打下季",
+              "signal": "growth_keeper"
+            }
+          ],
+          "design_purpose": "在球员成长、续约和新的自由球员之间选择先后。",
+          "interpretation_boundary": "本地球队有续约空间，释放可正常完成；不比较现实费用。"
+        },
+        {
+          "id": "SMB4PC04.ALT1",
+          "scene": "PDO 只打算用一次",
+          "text": "发展机会页同时有两项，一项可能给投手新球种，另一项可能让野手多守一个位置。你想用在哪？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "SMB4_FRANCHISE",
+            "SMB4_DRAFT"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "给投手，想试试球队里还不熟的球种",
+              "signal": "play_inventor"
+            },
+            {
+              "id": "B",
+              "label": "给野手，让现在的人以后有机会顶更多位置",
+              "signal": "growth_keeper"
+            }
+          ],
+          "design_purpose": "在球员成长、续约和新的自由球员之间选择先后。",
+          "interpretation_boundary": "两个 PDO 确实在当前列表，结果并非必然。"
+        },
+        {
+          "id": "SMB4PC04.ALT2",
+          "scene": "开档时选自由球员池",
+          "text": "新建自定义 Franchise，基础联盟已经挑好。自由球员能加传奇名单，也能留原池。你怎么选？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "SMB4_MODE",
+            "SMB4_FRANCHISE",
+            "SMB4_LAUNCH"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "留原池，想围着这套刚搭的联盟慢慢经营",
+              "signal": "growth_keeper"
+            },
+            {
+              "id": "B",
+              "label": "加传奇，想知道哪些熟名字以后会到自由名单",
+              "signal": "wanderer"
+            }
+          ],
+          "design_purpose": "在球员成长、续约和新的自由球员之间选择先后。",
+          "interpretation_boundary": "采用本体的本地自定义联盟设置，候选不保证出现某个人。"
+        }
+      ]
+    },
+    {
+      "id": "SMB4PC05",
+      "number": 5,
+      "scene": "当场先看哪条信息",
+      "variants": [
+        {
+          "id": "SMB4PC05.V1",
+          "scene": "上一球挥空了",
+          "text": "单人表演赛刚挥空。策略面板可以切到 Last Pitch。你先看刚才那球，还是接着等下一球？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "SMB4_LINEUP",
+            "SMB4_PLAYPC"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "看 Last Pitch，想确认游戏怎么标记刚才那次挥棒",
+              "signal": "game_reference_first"
+            },
+            {
+              "id": "B",
+              "label": "接下一球，想把这次打席连着打完",
+              "signal": "route_choice"
+            }
+          ],
+          "design_purpose": "从四代真实的比赛场景与当局选择辨认下一步。",
+          "interpretation_boundary": "上一球已结束，当前可打开本地策略面板。"
+        },
+        {
+          "id": "SMB4PC05.ALT1",
+          "scene": "鳄鱼队能投能打的先发",
+          "text": "鳄鱼队的 Norm Fenomeno 今天先发。本场开了指定打击，你还会让他上去打吗？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "SMB4_LINEUP",
+            "SMB4_TWOWAY"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "另派一名指定打击，让他专心投这场",
+              "signal": "route_choice"
+            },
+            {
+              "id": "B",
+              "label": "选「用投手打击」，想看他在同一场投球又打击",
+              "signal": "available_operation_trial"
+            }
+          ],
+          "design_purpose": "从四代真实的比赛场景与当局选择辨认下一步。",
+          "interpretation_boundary": "本体二刀流球员在赛前已选为先发，指定打击规则开启。"
+        },
+        {
+          "id": "SMB4PC05.ALT2",
+          "scene": "开赛前想看看对手吗",
+          "text": "表演赛己方阵容已排好。赛前菜单还能切到电脑那队。先开球，还是看看对手名单？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "SMB4_LINEUP",
+            "SMB4_PLAYPC"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "直接开球，想进比赛再认今天对上谁",
+              "signal": "available_operation_trial"
+            },
+            {
+              "id": "B",
+              "label": "切过去，先看看对面哪几个球员排在前面",
+              "signal": "management_status_review"
+            }
+          ],
+          "design_purpose": "从四代真实的比赛场景与当局选择辨认下一步。",
+          "interpretation_boundary": "本地表演赛可用 Change Team 查看对手阵容。"
+        }
+      ]
+    },
+    {
+      "id": "SMB4PC06",
+      "number": 6,
+      "scene": "下次是练习还是正赛",
+      "variants": [
+        {
+          "id": "SMB4PC06.V1",
+          "scene": "只想一直打一会儿",
+          "text": "表演赛设置出现 Practice Mode。你想固定打击练一会儿，还是打一场会换攻守的比赛？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "SMB4_PLAY",
+            "SMB4_LAUNCH"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "打场普通表演赛，想把攻守两边都玩一遍",
+              "signal": "available_operation_trial"
+            },
+            {
+              "id": "B",
+              "label": "开练习，用客队一直打击，把游戏提示看明白",
+              "signal": "practice_seeker"
+            }
+          ],
+          "design_purpose": "选择表演赛的练习、真实一场比赛和分项难度。",
+          "interpretation_boundary": "离线练习时客队打击，普通比赛正常交换攻守。"
+        },
+        {
+          "id": "SMB4PC06.ALT1",
+          "scene": "Ego 调一项就够吗",
+          "text": "投球已经顺手，打击还老挥空。打开 Ego 难度，你想只改打击，还是整体换个难度？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "SMB4_PLAY",
+            "SMB4_PLAYPC"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "只改打击，把顺手的其他项目留下",
+              "signal": "compare_available_setup"
+            },
+            {
+              "id": "B",
+              "label": "一起改，想用统一的新难度打一场看看",
+              "signal": "try_available_setup"
+            }
+          ],
+          "design_purpose": "选择表演赛的练习、真实一场比赛和分项难度。",
+          "interpretation_boundary": "使用本体本地的统一或分项难度菜单。"
+        },
+        {
+          "id": "SMB4PC06.ALT2",
+          "scene": "表演赛开球前有两个入口",
+          "text": "新球员卡有个缩写没认出来。想开本地比赛前，你会先翻 How To Play，还是边玩边看游戏提示？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "SMB4_PLAY",
+            "SMB4_DISPLAY"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "进练习赛，用随场出现的提示认识操作",
+              "signal": "available_operation_trial"
+            },
+            {
+              "id": "B",
+              "label": "翻术语表，先读懂自己手里的牌",
+              "signal": "game_reference_first"
+            }
+          ],
+          "design_purpose": "选择表演赛的练习、真实一场比赛和分项难度。",
+          "interpretation_boundary": "只用正式版帮助菜单和练习内提示；练习可随时结束。"
+        }
+      ]
+    },
+    {
+      "id": "SMB4PC07",
+      "number": 7,
+      "scene": "自定义队伍要先改什么",
+      "variants": [
+        {
+          "id": "SMB4PC07.V1",
+          "scene": "新队还没有固定外观",
+          "text": "自定义球队刚建好，队徽和主场球衣都能换。你下一步想先改哪个？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "SMB4_MODE",
+            "SMB4_PRESENT"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "改队徽，想让名单上一眼能认出这队",
+              "signal": "style_director"
+            },
+            {
+              "id": "B",
+              "label": "改主场球衣，想先看几个人穿在一起是什么样",
+              "signal": "creative_option_review"
+            }
+          ],
+          "design_purpose": "按本体球队和自定义联赛的界面选择球队风格。",
+          "interpretation_boundary": "只用本地的队徽和球衣编辑器。"
+        },
+        {
+          "id": "SMB4PC07.ALT1",
+          "scene": "标准队和自定义队都能开",
+          "text": "你喜欢的标准队可以改外观，自定义队还能改球员特性。今晚想动哪块？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "SMB4_MODE",
+            "SMB4_CHEMISTRY"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "去自定义队，想试自己配出的几种特性",
+              "signal": "build_alchemist"
+            },
+            {
+              "id": "B",
+              "label": "留在标准队，只想把熟悉的队做成自己喜欢的样子",
+              "signal": "style_director"
+            }
+          ],
+          "design_purpose": "按本体球队和自定义联赛的界面选择球队风格。",
+          "interpretation_boundary": "标准球队按官方限定只改外观；自定义队在本地自定义联盟内。"
+        },
+        {
+          "id": "SMB4PC07.ALT2",
+          "scene": "球队改完之后去哪里",
+          "text": "新队的球衣已经保存，菜单能查看合照，也能用它开表演赛。你先看哪边？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "SMB4_MODE",
+            "SMB4_PRESENT",
+            "SMB4_PLAYPC"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "先看全队合照，确认刚配的衣服在一起好不好看",
+              "signal": "creative_option_review"
+            },
+            {
+              "id": "B",
+              "label": "先开表演赛，想看这些人穿着它实际出场",
+              "signal": "available_operation_trial"
+            }
+          ],
+          "design_purpose": "按本体球队和自定义联赛的界面选择球队风格。",
+          "interpretation_boundary": "已建本地自定义联赛，球队可用于表演赛。"
+        }
+      ]
+    },
+    {
+      "id": "SMB4PC08",
+      "number": 8,
+      "scene": "开球前把球场和显示调好",
+      "variants": [
+        {
+          "id": "SMB4PC08.V1",
+          "scene": "球场先看尺寸还是氛围",
+          "text": "表演赛还没选球场，菜单能预览场地尺寸。你会对照预览，还是直接选熟悉的 Sakura Hills？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "SMB4_PRESENT",
+            "SMB4_SEASON",
+            "SMB4_PARKS"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "选 Sakura Hills，想用熟悉的球场开一局",
+              "signal": "cozy_resident"
+            },
+            {
+              "id": "B",
+              "label": "先对照尺寸图，想看看另外一个场地长什么样",
+              "signal": "navigation_information_review"
+            }
+          ],
+          "design_purpose": "按本体球场预览及 Windows 画面决定本场关注点。",
+          "interpretation_boundary": "Sakura Hills 为本体场地，另一候选也是已拥有的本体场地。"
+        },
+        {
+          "id": "SMB4PC08.ALT1",
+          "scene": "看台上的人可以少一点",
+          "text": "PC 版的观众密度可调。下一场你想留满一点的看台，还是先把观众调少？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "SMB4_DISPLAY",
+            "SMB4_PRESENT"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "留热闹看台，喜欢镜头扫过去还有人群",
+              "signal": "style_director"
+            },
+            {
+              "id": "B",
+              "label": "减些观众，想让自己更容易看到球场里的信息",
+              "signal": "compare_available_setup"
+            }
+          ],
+          "design_purpose": "按本体球场预览及 Windows 画面决定本场关注点。",
+          "interpretation_boundary": "只调整 PC 本体游戏画面，不假定帧率提升。"
+        },
+        {
+          "id": "SMB4PC08.ALT2",
+          "scene": "屏幕信息想占多少",
+          "text": "Windows 版可以改 HUD 大小。规则提示已经看过了，你希望下一场保留标准大小吗？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "SMB4_DISPLAY",
+            "SMB4_PLAY"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "选较小，想给场地和球员留更多画面",
+              "signal": "style_director"
+            },
+            {
+              "id": "B",
+              "label": "留标准，在打击时顺眼就能看见游戏信息",
+              "signal": "game_reference_first"
+            }
+          ],
+          "design_purpose": "按本体球场预览及 Windows 画面决定本场关注点。",
+          "interpretation_boundary": "只用 PC 正篇 Standard/Reduced 选项。"
+        }
+      ]
+    },
+    {
+      "id": "SMB4PC09",
+      "number": 9,
+      "scene": "从旧名单到自己挑的队",
+      "variants": [
+        {
+          "id": "SMB4PC09.V1",
+          "scene": "经典球员第一次进自己的队",
+          "text": "回想一次抽到传奇名单的 Shuffle Draft。你最惦记的是把熟面孔选回来，还是和虚构球队混搭？",
+          "question_type": "experience_reflection",
+          "source_ids": [
+            "SMB4_LAUNCH",
+            "SMB4_DRAFT",
+            "SMB4_CHEMISTRY"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "选熟面孔，想用一次自己知道的那名球员",
+              "signal": "role_player"
+            },
+            {
+              "id": "B",
+              "label": "混搭，想试从来没有并肩过的这套人",
+              "signal": "play_inventor"
+            }
+          ],
+          "design_purpose": "回顾最有印象的选人组合和开局体验。",
+          "interpretation_boundary": "回顾确实在曾经的选秀池出现的本体人选。"
+        },
+        {
+          "id": "SMB4PC09.ALT1",
+          "scene": "选完后的首场比赛",
+          "text": "选秀结束把队带去表演赛。你最记得的，是预计阵容终于排齐，还是第一名新队员打出安打？",
+          "question_type": "experience_reflection",
+          "source_ids": [
+            "SMB4_DRAFT",
+            "SMB4_UPDATE",
+            "SMB4_PRESENT"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "记得第一支安打，觉得名单里这些人终于成了球队",
+              "signal": "feedback_engine"
+            },
+            {
+              "id": "B",
+              "label": "记得阵容排齐，看到想凑的位置都有人",
+              "signal": "systems_builder"
+            }
+          ],
+          "design_purpose": "回顾最有印象的选人组合和开局体验。",
+          "interpretation_boundary": "已经把该次选秀队用于本地表演赛。"
+        },
+        {
+          "id": "SMB4PC09.ALT2",
+          "scene": "球员牌总要多看一眼",
+          "text": "奥齐·史密斯和杰森·詹比都在本体传奇名单里。想起选过的传奇球员，你先想到什么？",
+          "question_type": "experience_reflection",
+          "source_ids": [
+            "SMB4_LAUNCH",
+            "SMB4_DRAFT",
+            "SMB4_CHEMISTRY"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "是哪个熟悉的名字，让我愿意挑他进队",
+              "signal": "role_player"
+            },
+            {
+              "id": "B",
+              "label": "他在卡上的位置和特性，能接到哪套阵容里",
+              "signal": "management_status_review"
+            }
+          ],
+          "design_purpose": "回顾最有印象的选人组合和开局体验。",
+          "interpretation_boundary": "只用游戏内本体传奇卡，不要求某一轮同时出现这两人。"
+        }
+      ]
+    },
+    {
+      "id": "SMB4PC10",
+      "number": 10,
+      "scene": "赛季里想留的故事",
+      "variants": [
+        {
+          "id": "SMB4PC10.V1",
+          "scene": "第一次看到赛季夺冠镜头",
+          "text": "你看过赛季夺冠动画。更容易记住的是球队庆祝的镜头，还是名单里那几位一路留到最后的人？",
+          "question_type": "experience_reflection",
+          "source_ids": [
+            "SMB4_PRESENT",
+            "SMB4_FRANCHISE",
+            "SMB4_UPDATE"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "那几个人，下季还想让他们接着在一队",
+              "signal": "growth_keeper"
+            },
+            {
+              "id": "B",
+              "label": "庆祝镜头，想起比赛结束突然放松的那一刻",
+              "signal": "feedback_engine"
+            }
+          ],
+          "design_purpose": "回顾比赛场面、自家队伍和模拟赛事后的感受。",
+          "interpretation_boundary": "回顾实际见过的冠军动画与本地球队。"
+        },
+        {
+          "id": "SMB4PC10.ALT1",
+          "scene": "赛程模拟过了一串比赛",
+          "text": "你曾在 Franchise 模拟了几场。回去看时，最想知道排名变没变，还是经理事项发生了什么？",
+          "question_type": "experience_reflection",
+          "source_ids": [
+            "SMB4_SEASON",
+            "SMB4_UPDATE",
+            "SMB4_FRANCHISE"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "先看排名，想知道这几场把球队推到哪儿",
+              "signal": "rank_worker"
+            },
+            {
+              "id": "B",
+              "label": "先看新闻里的经理事项，想知道期间哪位球员有了变化",
+              "signal": "story_keeper"
+            }
+          ],
+          "design_purpose": "回顾比赛场面、自家队伍和模拟赛事后的感受。",
+          "interpretation_boundary": "曾使用本地模拟，所选赛段确实出现过可查赛事及经理新闻。"
+        },
+        {
+          "id": "SMB4PC10.ALT2",
+          "scene": "养出不同特点的一名队员",
+          "text": "回想球队经营里养过的一名球员。让你想继续他的下一季的是哪件事？",
+          "question_type": "experience_reflection",
+          "source_ids": [
+            "SMB4_FRANCHISE",
+            "SMB4_DRAFT"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "已经用他打过好多场，想看他在队里再留多久",
+              "signal": "growth_keeper"
+            },
+            {
+              "id": "B",
+              "label": "有了新的第二守位，以后换人多了一个办法",
+              "signal": "build_alchemist"
+            }
+          ],
+          "design_purpose": "回顾比赛场面、自家队伍和模拟赛事后的感受。",
+          "interpretation_boundary": "题设为确实通过本体发展获得第二守位的球员。"
+        }
+      ]
+    },
+    {
+      "id": "SMB4PC11",
+      "number": 11,
+      "scene": "一场球怎么拍得有意思",
+      "variants": [
+        {
+          "id": "SMB4PC11.V1",
+          "scene": "打者走上来以前",
+          "text": "玩过 Founder’s Field 后，再想起那场球，哪个画面先出现？",
+          "question_type": "experience_reflection",
+          "source_ids": [
+            "SMB4_PRESENT",
+            "SMB4_SEASON",
+            "SMB4_PLAYPC"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "打者走上去时的个人动作，我还记得那个人",
+              "signal": "role_player"
+            },
+            {
+              "id": "B",
+              "label": "镜头扫过球场、观众和外野的样子",
+              "signal": "style_director"
+            }
+          ],
+          "design_purpose": "从真实游戏镜头、声音与选场设置回顾体验。",
+          "interpretation_boundary": "首发本体球场与标准出场动画，不要求手动回放。"
+        },
+        {
+          "id": "SMB4PC11.ALT1",
+          "scene": "内野平飞时切了镜头",
+          "text": "有次内野飞来一颗平飞球，游戏突然换镜头。你喜欢的是紧张感，还是终于能看清球离野手多远？",
+          "question_type": "experience_reflection",
+          "source_ids": [
+            "SMB4_LINEUP",
+            "SMB4_UPDATE",
+            "SMB4_PRESENT"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "喜欢能看清球和野手的位置，好知道当时发生了什么",
+              "signal": "navigation_information_review"
+            },
+            {
+              "id": "B",
+              "label": "喜欢那一下突然近起来的紧张感",
+              "signal": "feedback_engine"
+            }
+          ],
+          "design_purpose": "从真实游戏镜头、声音与选场设置回顾体验。",
+          "interpretation_boundary": "只回顾本体实际触发的内野平飞镜头。"
+        },
+        {
+          "id": "SMB4PC11.ALT2",
+          "scene": "记得哪个声音",
+          "text": "想起一场有印象的表演赛。报出球员名字的现场播报和打中球那声，你先想到哪个？",
+          "question_type": "experience_reflection",
+          "source_ids": [
+            "SMB4_PRESENT",
+            "SMB4_DISPLAY",
+            "SMB4_PLAYPC"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "球员上场时的播报，一听就记得当时派了谁",
+              "signal": "role_player"
+            },
+            {
+              "id": "B",
+              "label": "打中球那声，短短一下就能想起这次挥棒",
+              "signal": "feedback_engine"
+            }
+          ],
+          "design_purpose": "从真实游戏镜头、声音与选场设置回顾体验。",
+          "interpretation_boundary": "限玩家听到的本地比赛音效和播报。"
+        }
+      ]
+    },
+    {
+      "id": "SMB4PC12",
+      "number": 12,
+      "scene": "想继续的下一场是什么",
+      "variants": [
+        {
+          "id": "SMB4PC12.V1",
+          "scene": "只打得起一场的时候",
+          "text": "回想想玩一小会儿的时候。哪种结束方式最让你愿意下次再来？",
+          "question_type": "experience_reflection",
+          "source_ids": [
+            "SMB4_LAUNCH",
+            "SMB4_MODE",
+            "SMB4_SEASON"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "赛季打完一场，想下次接着同一张赛程走",
+              "signal": "growth_keeper"
+            },
+            {
+              "id": "B",
+              "label": "表演赛换两支没用过的队，打完就见这场结果",
+              "signal": "wanderer"
+            }
+          ],
+          "design_purpose": "回顾表演赛、练习和较长赛季三种进度。",
+          "interpretation_boundary": "比较已经使用过的两个离线入口。"
+        },
+        {
+          "id": "SMB4PC12.ALT1",
+          "scene": "练习里的状态一直固定",
+          "text": "回想表演赛的练习设置。客队一直打击，投手不会累，你喜欢这种玩法的哪一点？",
+          "question_type": "experience_reflection",
+          "source_ids": [
+            "SMB4_PLAY",
+            "SMB4_PLAYPC"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "能一直打，慢慢摸到游戏里的挥棒手感",
+              "signal": "practice_seeker"
+            },
+            {
+              "id": "B",
+              "label": "不用担心这一局的比分，玩几次就能退出",
+              "signal": "cozy_resident"
+            }
+          ],
+          "design_purpose": "回顾表演赛、练习和较长赛季三种进度。",
+          "interpretation_boundary": "回顾本体练习模式，不存在常规正赛结果。"
+        },
+        {
+          "id": "SMB4PC12.ALT2",
+          "scene": "自定义联赛要不要打长线",
+          "text": "你用同一支自定义队打过淘汰赛和 Franchise。翻回菜单，哪种进度更让你惦记？",
+          "question_type": "experience_reflection",
+          "source_ids": [
+            "SMB4_MODE",
+            "SMB4_FRANCHISE",
+            "SMB4_SEASON"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "经营档，想知道自己这支队过两季会是什么样",
+              "signal": "growth_keeper"
+            },
+            {
+              "id": "B",
+              "label": "淘汰赛那一轮，喜欢每场结果出来就能看见下一关",
+              "signal": "rank_worker"
+            }
+          ],
+          "design_purpose": "回顾表演赛、练习和较长赛季三种进度。",
+          "interpretation_boundary": "玩家确实用过本体本地自定义联赛的两种模式。"
+        }
+      ]
+    }
+  ],
+  "version": "0.5.0+a69208cfa885"
+}

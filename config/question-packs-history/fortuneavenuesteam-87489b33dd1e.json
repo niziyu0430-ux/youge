@@ -1,0 +1,973 @@
+{
+  "id": "fortuneavenuesteam",
+  "title": "财富大道",
+  "game_ids": [
+    "steam-1810050"
+  ],
+  "scope": "Binogure Studio 原生 Windows《财富大道》正式 1.0（2026-09-18）及发布后的 1.0.4 与 1.1 规则，覆盖单人、本地和已玩过的组队桌游。",
+  "author_review": "edition_verified_official_mechanics_checked_and_copy_reviewed",
+  "player_trial": "not_performed",
+  "status": "released_exploratory",
+  "editorial_notes": [
+    "1.1 新增规则按盘面实际出现作为条件；小盘、机场、单人常规对局、主题或菜单可作无需联机的替换。",
+    "开启或关闭直升机只在创建自定义局时讨论，不假定局中能关闭。"
+  ],
+  "modes": [
+    {
+      "id": "default",
+      "label": "财富大道 · Steam Windows",
+      "initial_variants": {}
+    }
+  ],
+  "slots": [
+    {
+      "id": "FORTUNEAVENUES01",
+      "number": 1,
+      "scene": "tables",
+      "variants": [
+        {
+          "id": "FORTUNEAVENUES01.V1",
+          "scene": "boardsize",
+          "text": "只想在电脑前玩一小会。小棋盘和大棋盘怎么选？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "FORTUNEAVENUE_NEWS"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "开小棋盘，想把一局走完",
+              "signal": "pace_flexible"
+            },
+            {
+              "id": "B",
+              "label": "开大棋盘，这次先玩到能暂停的地方",
+              "signal": "wanderer"
+            }
+          ],
+          "design_purpose": "先选已经存在的开局条件",
+          "interpretation_boundary": "只核 Steam App 1810050 正式 PC 本体。以骰子改变棋位、投票和纸面游戏规则为范围；不使用真钱、现实投资、赌场概率、Switch 特有配置或未兑现路线图。"
+        },
+        {
+          "id": "FORTUNEAVENUES01.ALT1",
+          "scene": "friendorcomputer",
+          "text": "有空下棋，有人能坐过来。你想怎么玩？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "FORTUNEAVENUE_RULE"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "先自己跟电脑下几轮",
+              "signal": "practice_seeker"
+            },
+            {
+              "id": "B",
+              "label": "本地一块下，轮着拿手柄",
+              "signal": "social_spark"
+            }
+          ],
+          "design_purpose": "先选已经存在的开局条件",
+          "interpretation_boundary": "只核 Steam App 1810050 正式 PC 本体。以骰子改变棋位、投票和纸面游戏规则为范围；不使用真钱、现实投资、赌场概率、Switch 特有配置或未兑现路线图。"
+        },
+        {
+          "id": "FORTUNEAVENUES01.ALT2",
+          "scene": "hotcouch",
+          "text": "三个人本地玩，面前就一个手柄。你怎么安排？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "FORTUNEAVENUE_NEWS"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "大家轮流传这一个",
+              "signal": "social_spark"
+            },
+            {
+              "id": "B",
+              "label": "连上各自的手柄后再开",
+              "signal": "management_status_review"
+            }
+          ],
+          "design_purpose": "先选已经存在的开局条件",
+          "interpretation_boundary": "只核 Steam App 1810050 正式 PC 本体。以骰子改变棋位、投票和纸面游戏规则为范围；不使用真钱、现实投资、赌场概率、Switch 特有配置或未兑现路线图。"
+        }
+      ]
+    },
+    {
+      "id": "FORTUNEAVENUES02",
+      "number": 2,
+      "scene": "votecards",
+      "variants": [
+        {
+          "id": "FORTUNEAVENUES02.V1",
+          "scene": "oneahead",
+          "text": "投票给你下一回合前进一步或倒退一步。你挑哪张？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "FORTUNEAVENUE_VOTE"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "倒退，试一回逆着平常方向走",
+              "signal": "play_inventor"
+            },
+            {
+              "id": "B",
+              "label": "前进，看看前面那格",
+              "signal": "wanderer"
+            }
+          ],
+          "design_purpose": "出现明确的投票选项时做取舍",
+          "interpretation_boundary": "只核 Steam App 1810050 正式 PC 本体。以骰子改变棋位、投票和纸面游戏规则为范围；不使用真钱、现实投资、赌场概率、Switch 特有配置或未兑现路线图。"
+        },
+        {
+          "id": "FORTUNEAVENUES02.ALT1",
+          "scene": "carnival",
+          "text": "规则让你选办新节日，或把篷车的租金提到五星酒店那档。你选什么？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "FORTUNEAVENUE_EVENTS"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "办节日，看看这回落在哪座城",
+              "signal": "play_inventor"
+            },
+            {
+              "id": "B",
+              "label": "选篷车，试试这局的建筑分布怎么变",
+              "signal": "build_alchemist"
+            }
+          ],
+          "design_purpose": "出现明确的投票选项时做取舍",
+          "interpretation_boundary": "只核 Steam App 1810050 正式 PC 本体。以骰子改变棋位、投票和纸面游戏规则为范围；不使用真钱、现实投资、赌场概率、Switch 特有配置或未兑现路线图。"
+        },
+        {
+          "id": "FORTUNEAVENUES02.ALT2",
+          "scene": "rerollvote",
+          "text": "这一轮两条规则你都没兴趣。你打算怎么投？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "FORTUNEAVENUE_NEWS"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "在眼前两条里挑，接着走棋",
+              "signal": "quest_board"
+            },
+            {
+              "id": "B",
+              "label": "用重提功能换一对看看",
+              "signal": "play_inventor"
+            }
+          ],
+          "design_purpose": "出现明确的投票选项时做取舍",
+          "interpretation_boundary": "只核 Steam App 1810050 正式 PC 本体。以骰子改变棋位、投票和纸面游戏规则为范围；不使用真钱、现实投资、赌场概率、Switch 特有配置或未兑现路线图。"
+        }
+      ]
+    },
+    {
+      "id": "FORTUNEAVENUES03",
+      "number": 3,
+      "scene": "airplane",
+      "variants": [
+        {
+          "id": "FORTUNEAVENUES03.V1",
+          "scene": "airportpass",
+          "text": "棋子落到机场，还没决定去哪里。你怎么做？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "FORTUNEAVENUE_AIR"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "打开可选位置，飞到没去过的那边",
+              "signal": "wanderer"
+            },
+            {
+              "id": "B",
+              "label": "按拒绝，继续按步数绕棋盘",
+              "signal": "pace_flexible"
+            }
+          ],
+          "design_purpose": "在实际机场提示里决定去不去",
+          "interpretation_boundary": "只核 Steam App 1810050 正式 PC 本体。以骰子改变棋位、投票和纸面游戏规则为范围；不使用真钱、现实投资、赌场概率、Switch 特有配置或未兑现路线图。"
+        },
+        {
+          "id": "FORTUNEAVENUES03.ALT1",
+          "scene": "ticketcard",
+          "text": "机场面板出现用卡和付游戏币。手里正好有能用的卡，你会？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "FORTUNEAVENUE_AIR"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "用局里的币，把牌留给下一次",
+              "signal": "build_alchemist"
+            },
+            {
+              "id": "B",
+              "label": "这回用卡，试试机场效果",
+              "signal": "play_inventor"
+            }
+          ],
+          "design_purpose": "在实际机场提示里决定去不去",
+          "interpretation_boundary": "只核 Steam App 1810050 正式 PC 本体。以骰子改变棋位、投票和纸面游戏规则为范围；不使用真钱、现实投资、赌场概率、Switch 特有配置或未兑现路线图。"
+        },
+        {
+          "id": "FORTUNEAVENUES03.ALT2",
+          "scene": "emptyspots",
+          "text": "机场允许飞去空格，好几个地方都能选。你先找哪儿？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "FORTUNEAVENUE_RULE"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "找一块自己没走过的角落",
+              "signal": "wanderer"
+            },
+            {
+              "id": "B",
+              "label": "找一格靠近现有酒店的空位",
+              "signal": "systems_builder"
+            }
+          ],
+          "design_purpose": "在实际机场提示里决定去不去",
+          "interpretation_boundary": "只核 Steam App 1810050 正式 PC 本体。以骰子改变棋位、投票和纸面游戏规则为范围；不使用真钱、现实投资、赌场概率、Switch 特有配置或未兑现路线图。"
+        }
+      ]
+    },
+    {
+      "id": "FORTUNEAVENUES04",
+      "number": 4,
+      "scene": "hotelrow",
+      "variants": [
+        {
+          "id": "FORTUNEAVENUES04.V1",
+          "scene": "starstage",
+          "text": "一座城里的篷车还能升星。你怎么接着玩？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "FORTUNEAVENUE_HOTEL"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "关面板，把这一轮走完",
+              "signal": "quest_board"
+            },
+            {
+              "id": "B",
+              "label": "先选一档能升的，看看棋面怎么变",
+              "signal": "systems_builder"
+            }
+          ],
+          "design_purpose": "用可见的建筑面板决定要不要修",
+          "interpretation_boundary": "只核 Steam App 1810050 正式 PC 本体。以骰子改变棋位、投票和纸面游戏规则为范围；不使用真钱、现实投资、赌场概率、Switch 特有配置或未兑现路线图。"
+        },
+        {
+          "id": "FORTUNEAVENUES04.ALT1",
+          "scene": "previewtiers",
+          "text": "在 Bombay 面板看见一排星级。你先看什么？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "FORTUNEAVENUE_HOTEL"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "看自己现在有哪些档能点",
+              "signal": "management_status_review"
+            },
+            {
+              "id": "B",
+              "label": "看高星建筑最后会长什么样",
+              "signal": "style_director"
+            }
+          ],
+          "design_purpose": "用可见的建筑面板决定要不要修",
+          "interpretation_boundary": "只核 Steam App 1810050 正式 PC 本体。以骰子改变棋位、投票和纸面游戏规则为范围；不使用真钱、现实投资、赌场概率、Switch 特有配置或未兑现路线图。"
+        },
+        {
+          "id": "FORTUNEAVENUES04.ALT2",
+          "scene": "wonderroute",
+          "text": "这局还能收奇观，但手头有一座想继续升的酒店。你准备做什么？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "FORTUNEAVENUE_RULE"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "先把现在的酒店继续做起来",
+              "signal": "systems_builder"
+            },
+            {
+              "id": "B",
+              "label": "先追一项没收齐的奇观",
+              "signal": "collector"
+            }
+          ],
+          "design_purpose": "用可见的建筑面板决定要不要修",
+          "interpretation_boundary": "只核 Steam App 1810050 正式 PC 本体。以骰子改变棋位、投票和纸面游戏规则为范围；不使用真钱、现实投资、赌场概率、Switch 特有配置或未兑现路线图。"
+        }
+      ]
+    },
+    {
+      "id": "FORTUNEAVENUES05",
+      "number": 5,
+      "scene": "customtable",
+      "variants": [
+        {
+          "id": "FORTUNEAVENUES05.V1",
+          "scene": "heliset",
+          "text": "开自定义局时可以关直升机。你打算怎么设？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "FORTUNEAVENUE_NEWS"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "开着，试试有人追上来时的节奏",
+              "signal": "play_inventor"
+            },
+            {
+              "id": "B",
+              "label": "关掉，棋可以按自己的节奏走",
+              "signal": "pace_flexible"
+            }
+          ],
+          "design_purpose": "开局前先挑自己想改变的规则或样式",
+          "interpretation_boundary": "只核 Steam App 1810050 正式 PC 本体。以骰子改变棋位、投票和纸面游戏规则为范围；不使用真钱、现实投资、赌场概率、Switch 特有配置或未兑现路线图。"
+        },
+        {
+          "id": "FORTUNEAVENUES05.ALT1",
+          "scene": "travelsetup",
+          "text": "想让这盘走起来跟默认局不一样。你先改哪项？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "FORTUNEAVENUE_RULE"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "先保持规则，只换一块喜欢的棋盘",
+              "signal": "style_director"
+            },
+            {
+              "id": "B",
+              "label": "调整棋盘里坐飞机的条件",
+              "signal": "systems_builder"
+            }
+          ],
+          "design_purpose": "开局前先挑自己想改变的规则或样式",
+          "interpretation_boundary": "只核 Steam App 1810050 正式 PC 本体。以骰子改变棋位、投票和纸面游戏规则为范围；不使用真钱、现实投资、赌场概率、Switch 特有配置或未兑现路线图。"
+        },
+        {
+          "id": "FORTUNEAVENUES05.ALT2",
+          "scene": "tokenstyle",
+          "text": "准备下小盘，棋子和骰子外观都能换。你先挑哪个？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "FORTUNEAVENUE_NEWS"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "挑自己一眼能认出来的棋子",
+              "signal": "style_director"
+            },
+            {
+              "id": "B",
+              "label": "先换一副没用过的骰子",
+              "signal": "play_inventor"
+            }
+          ],
+          "design_purpose": "开局前先挑自己想改变的规则或样式",
+          "interpretation_boundary": "只核 Steam App 1810050 正式 PC 本体。以骰子改变棋位、投票和纸面游戏规则为范围；不使用真钱、现实投资、赌场概率、Switch 特有配置或未兑现路线图。"
+        }
+      ]
+    },
+    {
+      "id": "FORTUNEAVENUES06",
+      "number": 6,
+      "scene": "timedplay",
+      "variants": [
+        {
+          "id": "FORTUNEAVENUES06.V1",
+          "scene": "icevote",
+          "text": "如果投票出现「浮冰上不收租」这条，你怎么判断？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "FORTUNEAVENUE_NEWS"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "看看棋盘现在有谁停在浮冰上",
+              "signal": "navigation_information_review"
+            },
+            {
+              "id": "B",
+              "label": "读懂这条，再决定要不要投",
+              "signal": "puzzle_breaker"
+            }
+          ],
+          "design_purpose": "从新版和现有仪表决定动作先后",
+          "interpretation_boundary": "只核 Steam App 1810050 正式 PC 本体。以骰子改变棋位、投票和纸面游戏规则为范围；不使用真钱、现实投资、赌场概率、Switch 特有配置或未兑现路线图。"
+        },
+        {
+          "id": "FORTUNEAVENUES06.ALT1",
+          "scene": "cheapturn",
+          "text": "自己的一张牌可攒着等下回合。轮到你时会怎么做？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "FORTUNEAVENUE_NEWS"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "这一轮就用，看看它实际改变哪一步",
+              "signal": "feedback_engine"
+            },
+            {
+              "id": "B",
+              "label": "放在手上，再走一个普通回合",
+              "signal": "build_alchemist"
+            }
+          ],
+          "design_purpose": "从新版和现有仪表决定动作先后",
+          "interpretation_boundary": "只核 Steam App 1810050 正式 PC 本体。以骰子改变棋位、投票和纸面游戏规则为范围；不使用真钱、现实投资、赌场概率、Switch 特有配置或未兑现路线图。"
+        },
+        {
+          "id": "FORTUNEAVENUES06.ALT2",
+          "scene": "offlinepause",
+          "text": "离线大棋盘还没走完，你得离开一会儿。怎么办？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "FORTUNEAVENUE_NEWS"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "把自己眼前这一手走完再停",
+              "signal": "quest_board"
+            },
+            {
+              "id": "B",
+              "label": "现在暂停，回来接着走",
+              "signal": "pace_flexible"
+            }
+          ],
+          "design_purpose": "从新版和现有仪表决定动作先后",
+          "interpretation_boundary": "只核 Steam App 1810050 正式 PC 本体。以骰子改变棋位、投票和纸面游戏规则为范围；不使用真钱、现实投资、赌场概率、Switch 特有配置或未兑现路线图。"
+        }
+      ]
+    },
+    {
+      "id": "FORTUNEAVENUES07",
+      "number": 7,
+      "scene": "layout",
+      "variants": [
+        {
+          "id": "FORTUNEAVENUES07.V1",
+          "scene": "pumplook",
+          "text": "紫色棋盘边摆了南瓜，你下前先看哪处？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "FORTUNEAVENUE_THEME"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "先沿几个角看看这个主题的细节",
+              "signal": "style_director"
+            },
+            {
+              "id": "B",
+              "label": "先认自己棋子和酒店在哪一边",
+              "signal": "navigation_information_review"
+            }
+          ],
+          "design_purpose": "在棋盘已出现的场景决定先留意哪处",
+          "interpretation_boundary": "只核 Steam App 1810050 正式 PC 本体。以骰子改变棋位、投票和纸面游戏规则为范围；不使用真钱、现实投资、赌场概率、Switch 特有配置或未兑现路线图。"
+        },
+        {
+          "id": "FORTUNEAVENUES07.ALT1",
+          "scene": "worldcupgo",
+          "text": "能把世界杯放到自己的一座城。你怎么开始挑？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "FORTUNEAVENUE_RULE"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "先看自己哪座城已把楼建起来",
+              "signal": "systems_builder"
+            },
+            {
+              "id": "B",
+              "label": "看几个城市名字，挑喜欢的地方",
+              "signal": "role_player"
+            }
+          ],
+          "design_purpose": "在棋盘已出现的场景决定先留意哪处",
+          "interpretation_boundary": "只核 Steam App 1810050 正式 PC 本体。以骰子改变棋位、投票和纸面游戏规则为范围；不使用真钱、现实投资、赌场概率、Switch 特有配置或未兑现路线图。"
+        },
+        {
+          "id": "FORTUNEAVENUES07.ALT2",
+          "scene": "clockwise",
+          "text": "这场在 1.1 触发了改成逆时针。你的下一步是什么？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "FORTUNEAVENUE_NEWS"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "先顺着方向确认下个格子是哪儿",
+              "signal": "navigation_information_review"
+            },
+            {
+              "id": "B",
+              "label": "马上让棋子走一次，靠自己观察怎么变",
+              "signal": "feedback_engine"
+            }
+          ],
+          "design_purpose": "在棋盘已出现的场景决定先留意哪处",
+          "interpretation_boundary": "只核 Steam App 1810050 正式 PC 本体。以骰子改变棋位、投票和纸面游戏规则为范围；不使用真钱、现实投资、赌场概率、Switch 特有配置或未兑现路线图。"
+        }
+      ]
+    },
+    {
+      "id": "FORTUNEAVENUES08",
+      "number": 8,
+      "scene": "resultaim",
+      "variants": [
+        {
+          "id": "FORTUNEAVENUES08.V1",
+          "scene": "colourteams",
+          "text": "如果身边凑够四人，会怎么开下一盘？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "FORTUNEAVENUE_NEWS"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "各下各的，看看谁的棋盘走得顺",
+              "signal": "rank_worker"
+            },
+            {
+              "id": "B",
+              "label": "试 2 对 2，认着同队小旗一起下",
+              "signal": "social_spark"
+            }
+          ],
+          "design_purpose": "为后半程或下一局选一个目标",
+          "interpretation_boundary": "只核 Steam App 1810050 正式 PC 本体。以骰子改变棋位、投票和纸面游戏规则为范围；不使用真钱、现实投资、赌场概率、Switch 特有配置或未兑现路线图。"
+        },
+        {
+          "id": "FORTUNEAVENUES08.ALT1",
+          "scene": "waytowin",
+          "text": "牌局已经走了一阵。你更想继续完成哪类目标？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "FORTUNEAVENUE_RULE"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "接着收奇观，试试能不能凑齐",
+              "signal": "collector"
+            },
+            {
+              "id": "B",
+              "label": "在棋盘同一边连成完整一排",
+              "signal": "systems_builder"
+            }
+          ],
+          "design_purpose": "为后半程或下一局选一个目标",
+          "interpretation_boundary": "只核 Steam App 1810050 正式 PC 本体。以骰子改变棋位、投票和纸面游戏规则为范围；不使用真钱、现实投资、赌场概率、Switch 特有配置或未兑现路线图。"
+        },
+        {
+          "id": "FORTUNEAVENUES08.ALT2",
+          "scene": "medalsnext",
+          "text": "结算给了好几枚不同奖牌。下一局前做什么？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "FORTUNEAVENUE_RULE"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "直接开下一局，换个棋盘",
+              "signal": "wanderer"
+            },
+            {
+              "id": "B",
+              "label": "先看这局的奖牌各是谁拿的",
+              "signal": "collector"
+            }
+          ],
+          "design_purpose": "为后半程或下一局选一个目标",
+          "interpretation_boundary": "只核 Steam App 1810050 正式 PC 本体。以骰子改变棋位、投票和纸面游戏规则为范围；不使用真钱、现实投资、赌场概率、Switch 特有配置或未兑现路线图。"
+        }
+      ]
+    },
+    {
+      "id": "FORTUNEAVENUES09",
+      "number": 9,
+      "scene": "rememberoptions",
+      "variants": [
+        {
+          "id": "FORTUNEAVENUES09.V1",
+          "scene": "pumpkins",
+          "text": "想起万圣棋盘，你更容易记住什么？",
+          "question_type": "experience_reflection",
+          "source_ids": [
+            "FORTUNEAVENUE_THEME"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "棋盘外的南瓜和树枝",
+              "signal": "style_director"
+            },
+            {
+              "id": "B",
+              "label": "不同色棋子绕回起点的位置",
+              "signal": "navigation_information_review"
+            }
+          ],
+          "design_purpose": "回想开局和棋盘最喜欢的画面",
+          "interpretation_boundary": "只核 Steam App 1810050 正式 PC 本体。以骰子改变棋位、投票和纸面游戏规则为范围；不使用真钱、现实投资、赌场概率、Switch 特有配置或未兑现路线图。"
+        },
+        {
+          "id": "FORTUNEAVENUES09.ALT1",
+          "scene": "airview",
+          "text": "机场动画出现时，你印象最深的是？",
+          "question_type": "experience_reflection",
+          "source_ids": [
+            "FORTUNEAVENUE_RULE"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "一下到了没到过的角落",
+              "signal": "wanderer"
+            },
+            {
+              "id": "B",
+              "label": "从空中看到整片棋盘",
+              "signal": "style_director"
+            }
+          ],
+          "design_purpose": "回想开局和棋盘最喜欢的画面",
+          "interpretation_boundary": "只核 Steam App 1810050 正式 PC 本体。以骰子改变棋位、投票和纸面游戏规则为范围；不使用真钱、现实投资、赌场概率、Switch 特有配置或未兑现路线图。"
+        },
+        {
+          "id": "FORTUNEAVENUES09.ALT2",
+          "scene": "localmemory",
+          "text": "回想一局本地桌游，什么最好玩？",
+          "question_type": "experience_reflection",
+          "source_ids": [
+            "FORTUNEAVENUE_NEWS"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "传手柄时能听到别人吐槽投票",
+              "signal": "social_spark"
+            },
+            {
+              "id": "B",
+              "label": "大家最后一起看谁得了什么牌",
+              "signal": "rank_worker"
+            }
+          ],
+          "design_purpose": "回想开局和棋盘最喜欢的画面",
+          "interpretation_boundary": "只核 Steam App 1810050 正式 PC 本体。以骰子改变棋位、投票和纸面游戏规则为范围；不使用真钱、现实投资、赌场概率、Switch 特有配置或未兑现路线图。"
+        }
+      ]
+    },
+    {
+      "id": "FORTUNEAVENUES10",
+      "number": 10,
+      "scene": "remembervote",
+      "variants": [
+        {
+          "id": "FORTUNEAVENUES10.V1",
+          "scene": "forwardmemory",
+          "text": "回想那次前进或倒退一格的投票，你更记得什么？",
+          "question_type": "experience_reflection",
+          "source_ids": [
+            "FORTUNEAVENUE_VOTE"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "选之前能按自己的想法表态",
+              "signal": "play_inventor"
+            },
+            {
+              "id": "B",
+              "label": "自己的棋最后落在哪儿",
+              "signal": "wanderer"
+            }
+          ],
+          "design_purpose": "回想投票怎样改变了这一盘",
+          "interpretation_boundary": "只核 Steam App 1810050 正式 PC 本体。以骰子改变棋位、投票和纸面游戏规则为范围；不使用真钱、现实投资、赌场概率、Switch 特有配置或未兑现路线图。"
+        },
+        {
+          "id": "FORTUNEAVENUES10.ALT1",
+          "scene": "neverliked",
+          "text": "两条规则都想换时，什么让你更想接着下？",
+          "question_type": "experience_reflection",
+          "source_ids": [
+            "FORTUNEAVENUE_NEWS"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "发现还有新的一组规则可选",
+              "signal": "collector"
+            },
+            {
+              "id": "B",
+              "label": "不用散掉这盘，继续现在的棋面",
+              "signal": "pace_flexible"
+            }
+          ],
+          "design_purpose": "回想投票怎样改变了这一盘",
+          "interpretation_boundary": "只核 Steam App 1810050 正式 PC 本体。以骰子改变棋位、投票和纸面游戏规则为范围；不使用真钱、现实投资、赌场概率、Switch 特有配置或未兑现路线图。"
+        },
+        {
+          "id": "FORTUNEAVENUES10.ALT2",
+          "scene": "doubletheme",
+          "text": "看到城市里的节日规则开始生效，什么有意思？",
+          "question_type": "experience_reflection",
+          "source_ids": [
+            "FORTUNEAVENUE_EVENTS"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "原来一轮投票真的会改变棋盘",
+              "signal": "feedback_engine"
+            },
+            {
+              "id": "B",
+              "label": "哪一个城市出现了节日模样",
+              "signal": "style_director"
+            }
+          ],
+          "design_purpose": "回想投票怎样改变了这一盘",
+          "interpretation_boundary": "只核 Steam App 1810050 正式 PC 本体。以骰子改变棋位、投票和纸面游戏规则为范围；不使用真钱、现实投资、赌场概率、Switch 特有配置或未兑现路线图。"
+        }
+      ]
+    },
+    {
+      "id": "FORTUNEAVENUES11",
+      "number": 11,
+      "scene": "rememberbuild",
+      "variants": [
+        {
+          "id": "FORTUNEAVENUES11.V1",
+          "scene": "laststar",
+          "text": "第一次把篷车一路修到高星酒店，什么更有成就感？",
+          "question_type": "experience_reflection",
+          "source_ids": [
+            "FORTUNEAVENUE_HOTEL"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "棋盘上真多出一座高楼",
+              "signal": "systems_builder"
+            },
+            {
+              "id": "B",
+              "label": "一档档收进了自己的建筑记录",
+              "signal": "growth_keeper"
+            }
+          ],
+          "design_purpose": "回顾建筑和长局里最看重的进展",
+          "interpretation_boundary": "只核 Steam App 1810050 正式 PC 本体。以骰子改变棋位、投票和纸面游戏规则为范围；不使用真钱、现实投资、赌场概率、Switch 特有配置或未兑现路线图。"
+        },
+        {
+          "id": "FORTUNEAVENUES11.ALT1",
+          "scene": "wondermemory",
+          "text": "回想第一次追齐奇观的过程，你印象是？",
+          "question_type": "experience_reflection",
+          "source_ids": [
+            "FORTUNEAVENUE_RULE"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "找奇观时走过的一圈棋路",
+              "signal": "wanderer"
+            },
+            {
+              "id": "B",
+              "label": "手里多出的那些不同奇观",
+              "signal": "collector"
+            }
+          ],
+          "design_purpose": "回顾建筑和长局里最看重的进展",
+          "interpretation_boundary": "只核 Steam App 1810050 正式 PC 本体。以骰子改变棋位、投票和纸面游戏规则为范围；不使用真钱、现实投资、赌场概率、Switch 特有配置或未兑现路线图。"
+        },
+        {
+          "id": "FORTUNEAVENUES11.ALT2",
+          "scene": "matchlook",
+          "text": "想到这游戏大盘小盘都能玩，你更想再开哪种？",
+          "question_type": "experience_reflection",
+          "source_ids": [
+            "FORTUNEAVENUE_NEWS"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "小盘走快，很快有结果",
+              "signal": "pace_flexible"
+            },
+            {
+              "id": "B",
+              "label": "大盘能多试几次不同规则",
+              "signal": "play_inventor"
+            }
+          ],
+          "design_purpose": "回顾建筑和长局里最看重的进展",
+          "interpretation_boundary": "只核 Steam App 1810050 正式 PC 本体。以骰子改变棋位、投票和纸面游戏规则为范围；不使用真钱、现实投资、赌场概率、Switch 特有配置或未兑现路线图。"
+        }
+      ]
+    },
+    {
+      "id": "FORTUNEAVENUES12",
+      "number": 12,
+      "scene": "rememberends",
+      "variants": [
+        {
+          "id": "FORTUNEAVENUES12.V1",
+          "scene": "rankmedal",
+          "text": "结束时看到奖牌结算，你最先注意到哪部分？",
+          "question_type": "experience_reflection",
+          "source_ids": [
+            "FORTUNEAVENUE_RULE"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "谁拿到最靠前的游戏名次",
+              "signal": "rank_worker"
+            },
+            {
+              "id": "B",
+              "label": "有没有给自己一项奖牌",
+              "signal": "collector"
+            }
+          ],
+          "design_purpose": "回顾曾经完成的一局最后留住什么",
+          "interpretation_boundary": "只核 Steam App 1810050 正式 PC 本体。以骰子改变棋位、投票和纸面游戏规则为范围；不使用真钱、现实投资、赌场概率、Switch 特有配置或未兑现路线图。"
+        },
+        {
+          "id": "FORTUNEAVENUES12.ALT1",
+          "scene": "floatmemory",
+          "text": "走到浮冰那块时，什么最想得起来？",
+          "question_type": "experience_reflection",
+          "source_ids": [
+            "FORTUNEAVENUE_RULE"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "这块格子随局势变了样",
+              "signal": "style_director"
+            },
+            {
+              "id": "B",
+              "label": "投票怎么改了待在这的规则",
+              "signal": "puzzle_breaker"
+            }
+          ],
+          "design_purpose": "回顾曾经完成的一局最后留住什么",
+          "interpretation_boundary": "只核 Steam App 1810050 正式 PC 本体。以骰子改变棋位、投票和纸面游戏规则为范围；不使用真钱、现实投资、赌场概率、Switch 特有配置或未兑现路线图。"
+        },
+        {
+          "id": "FORTUNEAVENUES12.ALT2",
+          "scene": "friendmatch",
+          "text": "回想有人和你同队的一盘，什么值得再开？",
+          "question_type": "experience_reflection",
+          "source_ids": [
+            "FORTUNEAVENUE_NEWS"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "合力追一项大家说好的局内目标",
+              "signal": "systems_builder"
+            },
+            {
+              "id": "B",
+              "label": "看着小旗知道同伴是哪一方",
+              "signal": "social_spark"
+            }
+          ],
+          "design_purpose": "回顾曾经完成的一局最后留住什么",
+          "interpretation_boundary": "只核 Steam App 1810050 正式 PC 本体。以骰子改变棋位、投票和纸面游戏规则为范围；不使用真钱、现实投资、赌场概率、Switch 特有配置或未兑现路线图。"
+        }
+      ]
+    }
+  ],
+  "version": "0.5.0+87489b33dd1e"
+}

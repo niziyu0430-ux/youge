@@ -1,0 +1,1019 @@
+{
+  "id": "native.transport-fever-3",
+  "title": "狂热运输 3",
+  "game_ids": [
+    "steam-3493540"
+  ],
+  "scope": "Windows Steam 标准本体 40444（public 26643808）",
+  "author_review": "source_checked_and_editorially_revised",
+  "player_trial": "not_performed",
+  "status": "released_exploratory",
+  "editorial_notes": [
+    "原生 Windows Steam App 3493540，2026-09-29 正式发布，最新核对正式 40444／public 26643808（2026-11-19）。",
+    "简中官方正文称《狂热运输 3》，商品名 Transport Fever 3。",
+    "本体的仓储、线路、城镇模拟、补贴、财务、编辑器和战役。豪华版、预购包和模组均非题目依赖。"
+  ],
+  "modes": [
+    {
+      "id": "default",
+      "label": "Windows Steam 标准本体 40444（public 26643808）",
+      "initial_variants": {}
+    }
+  ],
+  "slots": [
+    {
+      "id": "NATIVE.TRANSPORT-FEVER-301",
+      "number": 1,
+      "variants": [
+        {
+          "text": "线路管理器有点满。你会先筛出货运线，还是先筛报错线路，把红色提示看完？",
+          "scene": "第一条线路改哪里",
+          "question_type": "situational_action",
+          "source_ids": [
+            "TF33493540_PATCH",
+            "TF33493540_LINE",
+            "TF33493540_STATS"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "先筛货运，想一条条看清手里的送货线",
+              "signal": "systems_builder"
+            },
+            {
+              "id": "B",
+              "label": "先看报错，想弄明白是哪一段出了问题",
+              "signal": "puzzle_breaker"
+            }
+          ],
+          "design_purpose": "在原生线路菜单中比较客货筛选、装卸规则和线路记录。",
+          "interpretation_boundary": "按 Windows Steam《狂热运输 3》40444 本体、当前存档和该战役目标作答。",
+          "id": "NATIVE.TRANSPORT-FEVER-301.V1"
+        },
+        {
+          "text": "同一列车挂了两种货车厢。你会让它等其中一种装满就开，还是等两种都装满？",
+          "scene": "第一条线路改哪里",
+          "question_type": "situational_action",
+          "source_ids": [
+            "TF33493540_LINE",
+            "TF33493540_CARGO"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "等两种齐了，这趟出门我想把车用足",
+              "signal": "systems_builder"
+            },
+            {
+              "id": "B",
+              "label": "一种满就走，想让这班车别被另一种货拖住",
+              "signal": "feedback_engine"
+            }
+          ],
+          "design_purpose": "在原生线路菜单中比较客货筛选、装卸规则和线路记录。",
+          "interpretation_boundary": "按 Windows Steam《狂热运输 3》40444 本体、当前存档和该战役目标作答。",
+          "id": "NATIVE.TRANSPORT-FEVER-301.ALT1"
+        },
+        {
+          "text": "两个站台都能停这条客线。你会在线路菜单加备用站台，还是先留原样，看看哪几班受影响？",
+          "scene": "第一条线路改哪里",
+          "question_type": "situational_action",
+          "source_ids": [
+            "TF33493540_PATCH",
+            "TF33493540_LINE",
+            "TF33493540_STATS"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "先设备用站台，想让线路多一个可选位置",
+              "signal": "systems_builder"
+            },
+            {
+              "id": "B",
+              "label": "先翻站点和班距的数据，弄清到底哪里在等",
+              "signal": "feedback_engine"
+            }
+          ],
+          "design_purpose": "在原生线路菜单中比较客货筛选、装卸规则和线路记录。",
+          "interpretation_boundary": "按 Windows Steam《狂热运输 3》40444 本体、当前存档和该战役目标作答。",
+          "id": "NATIVE.TRANSPORT-FEVER-301.ALT2"
+        }
+      ]
+    },
+    {
+      "id": "NATIVE.TRANSPORT-FEVER-302",
+      "number": 2,
+      "variants": [
+        {
+          "text": "中转库要同时接原油和燃油。你会先建一个通用仓，还是为两种油各留一个液体模块？",
+          "scene": "给中转货留位置",
+          "question_type": "situational_action",
+          "source_ids": [
+            "TF33493540_WH",
+            "TF33493540_LINE",
+            "TF33493540_CARGO"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "分开设液体模块，希望这类货在仓里不继续计时",
+              "signal": "systems_builder"
+            },
+            {
+              "id": "B",
+              "label": "先建通用仓，想给以后不同的货也留个位置",
+              "signal": "play_inventor"
+            }
+          ],
+          "design_purpose": "通过第三代新增仓储选择考察多货种、时限与容量。",
+          "interpretation_boundary": "按 Windows Steam《狂热运输 3》40444 本体、当前存档和该战役目标作答。",
+          "id": "NATIVE.TRANSPORT-FEVER-302.V1"
+        },
+        {
+          "text": "专用仓只打算再加一格。你会给已经堆满的货扩容量，还是给刚接进来的新货开一格？",
+          "scene": "给中转货留位置",
+          "question_type": "situational_action",
+          "source_ids": [
+            "TF33493540_WH",
+            "TF33493540_CARGO",
+            "TF33493540_STATS"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "给老货扩，先把已在运行的线路接稳",
+              "signal": "systems_builder"
+            },
+            {
+              "id": "B",
+              "label": "给新货留位置，想试试这次能接出哪条产业线",
+              "signal": "wanderer"
+            }
+          ],
+          "design_purpose": "通过第三代新增仓储选择考察多货种、时限与容量。",
+          "interpretation_boundary": "按 Windows Steam《狂热运输 3》40444 本体、当前存档和该战役目标作答。",
+          "id": "NATIVE.TRANSPORT-FEVER-302.ALT1"
+        },
+        {
+          "text": "进仓时一批货的剩余送达时间已经不多。你先看库存里的时限，还是开货物满意度看哪里变红？",
+          "scene": "给中转货留位置",
+          "question_type": "situational_action",
+          "source_ids": [
+            "TF33493540_WH",
+            "TF33493540_STATS",
+            "TF33493540_FIN"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "开地图图层，想把延时的路段找出来",
+              "signal": "puzzle_breaker"
+            },
+            {
+              "id": "B",
+              "label": "看库存，先弄清这批货还剩多少时间",
+              "signal": "systems_builder"
+            }
+          ],
+          "design_purpose": "通过第三代新增仓储选择考察多货种、时限与容量。",
+          "interpretation_boundary": "按 Windows Steam《狂热运输 3》40444 本体、当前存档和该战役目标作答。",
+          "id": "NATIVE.TRANSPORT-FEVER-302.ALT2"
+        }
+      ]
+    },
+    {
+      "id": "NATIVE.TRANSPORT-FEVER-303",
+      "number": 3,
+      "variants": [
+        {
+          "text": "城镇到 5 级，商区多了一种新需求。你这轮先接它的货，还是先补现有公交？",
+          "scene": "城市等级刚涨",
+          "question_type": "situational_action",
+          "source_ids": [
+            "TF33493540_CITY",
+            "TF33493540_STATS",
+            "TF33493540_LINE"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "先送新货，想把刚开的需求接进现有网络",
+              "signal": "systems_builder"
+            },
+            {
+              "id": "B",
+              "label": "先补公交，想继续把老城区的日常出行做顺",
+              "signal": "cozy_resident"
+            }
+          ],
+          "design_purpose": "以第三代的城镇经验、供应及居民窗口形成行动取舍。",
+          "interpretation_boundary": "按 Windows Steam《狂热运输 3》40444 本体、当前存档和该战役目标作答。",
+          "id": "NATIVE.TRANSPORT-FEVER-303.V1"
+        },
+        {
+          "text": "城镇增长放慢了，面板上噪音和交通都不理想。你先点开哪个图层查？",
+          "scene": "城市等级刚涨",
+          "question_type": "situational_action",
+          "source_ids": [
+            "TF33493540_CITY",
+            "TF33493540_STATS"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "看交通，想从地图上找出哪段路一直堵",
+              "signal": "puzzle_breaker"
+            },
+            {
+              "id": "B",
+              "label": "看噪音，想弄明白哪几栋住宅受影响",
+              "signal": "cozy_resident"
+            }
+          ],
+          "design_purpose": "以第三代的城镇经验、供应及居民窗口形成行动取舍。",
+          "interpretation_boundary": "按 Windows Steam《狂热运输 3》40444 本体、当前存档和该战役目标作答。",
+          "id": "NATIVE.TRANSPORT-FEVER-303.ALT1"
+        },
+        {
+          "text": "车站附近一位居民说等车太久。你先看他的出行记录，还是去城镇面板看大家的去向？",
+          "scene": "城市等级刚涨",
+          "question_type": "situational_action",
+          "source_ids": [
+            "TF33493540_RES",
+            "TF33493540_CITY",
+            "TF33493540_STATS"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "看这位居民，想知道他每天跑的是哪几站",
+              "signal": "social_spark"
+            },
+            {
+              "id": "B",
+              "label": "看城镇的客运供应，想先确认这样的情况有多少",
+              "signal": "systems_builder"
+            }
+          ],
+          "design_purpose": "以第三代的城镇经验、供应及居民窗口形成行动取舍。",
+          "interpretation_boundary": "按 Windows Steam《狂热运输 3》40444 本体、当前存档和该战役目标作答。",
+          "id": "NATIVE.TRANSPORT-FEVER-303.ALT2"
+        }
+      ]
+    },
+    {
+      "id": "NATIVE.TRANSPORT-FEVER-304",
+      "number": 4,
+      "variants": [
+        {
+          "text": "账上终于够提前还一笔贷款，车库也有你想买的新车。你会优先动哪笔钱？",
+          "scene": "公司账面只有一笔",
+          "question_type": "situational_action",
+          "source_ids": [
+            "TF33493540_FIN",
+            "TF33493540_SHOP"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "先买新车，最想看的那段运输终于能开起来",
+              "signal": "build_alchemist"
+            },
+            {
+              "id": "B",
+              "label": "先还贷款，想让这张账的月度开支轻一点",
+              "signal": "systems_builder"
+            }
+          ],
+          "design_purpose": "在虚拟公司账户、车辆和地标菜单中区分长期规划。",
+          "interpretation_boundary": "按 Windows Steam《狂热运输 3》40444 本体、当前存档和该战役目标作答。",
+          "id": "NATIVE.TRANSPORT-FEVER-304.V1"
+        },
+        {
+          "text": "资产页能看货种曲线，财务页能查各运输方式的开支。刚改完一条船线，你先翻哪页？",
+          "scene": "公司账面只有一笔",
+          "question_type": "situational_action",
+          "source_ids": [
+            "TF33493540_FIN",
+            "TF33493540_LINE",
+            "TF33493540_STATS"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "看货运曲线，想验证这次运量涨了没有",
+              "signal": "feedback_engine"
+            },
+            {
+              "id": "B",
+              "label": "翻财务明细，想弄清船线花的钱都在哪儿",
+              "signal": "systems_builder"
+            }
+          ],
+          "design_purpose": "在虚拟公司账户、车辆和地标菜单中区分长期规划。",
+          "interpretation_boundary": "按 Windows Steam《狂热运输 3》40444 本体、当前存档和该战役目标作答。",
+          "id": "NATIVE.TRANSPORT-FEVER-304.ALT1"
+        },
+        {
+          "text": "公司刚升到有新总部模块的等级，地图也能放一个地标。预算和货只想先投一处，你选什么？",
+          "scene": "公司账面只有一笔",
+          "question_type": "situational_action",
+          "source_ids": [
+            "TF33493540_FIN",
+            "TF33493540_CITY",
+            "TF33493540_FREE"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "先筹地标的货，想在城里留下一处看得见的变化",
+              "signal": "cozy_resident"
+            },
+            {
+              "id": "B",
+              "label": "先扩总部，喜欢看到整家公司有个新的样子",
+              "signal": "growth_keeper"
+            }
+          ],
+          "design_purpose": "在虚拟公司账户、车辆和地标菜单中区分长期规划。",
+          "interpretation_boundary": "按 Windows Steam《狂热运输 3》40444 本体、当前存档和该战役目标作答。",
+          "id": "NATIVE.TRANSPORT-FEVER-304.ALT2"
+        }
+      ]
+    },
+    {
+      "id": "NATIVE.TRANSPORT-FEVER-305",
+      "number": 5,
+      "variants": [
+        {
+          "text": "城里发来限期供货补贴。你会按期限接下，还是先把自己正在运的货稳定下来？",
+          "scene": "补贴这份要不要接",
+          "question_type": "situational_action",
+          "source_ids": [
+            "TF33493540_SUB",
+            "TF33493540_FIN",
+            "TF33493540_CITY"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "接下，当前的运力刚好能试这项期限目标",
+              "signal": "quest_board"
+            },
+            {
+              "id": "B",
+              "label": "先不接，想让原本的货线先跑顺",
+              "signal": "systems_builder"
+            }
+          ],
+          "design_purpose": "利用本体补贴的期限、目标及完整界面区分决策。",
+          "interpretation_boundary": "按 Windows Steam《狂热运输 3》40444 本体、当前存档和该战役目标作答。",
+          "id": "NATIVE.TRANSPORT-FEVER-305.V1"
+        },
+        {
+          "text": "同一天看到了城市直达客运和给工厂供货两份补贴。只接一份，你选哪张？",
+          "scene": "补贴这份要不要接",
+          "question_type": "situational_action",
+          "source_ids": [
+            "TF33493540_SUB",
+            "TF33493540_CARGO",
+            "TF33493540_CITY"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "做工厂供货，想把还没运起来的产线盘活",
+              "signal": "systems_builder"
+            },
+            {
+              "id": "B",
+              "label": "做直达客运，想让两座城里的人能直接来往",
+              "signal": "social_spark"
+            }
+          ],
+          "design_purpose": "利用本体补贴的期限、目标及完整界面区分决策。",
+          "interpretation_boundary": "按 Windows Steam《狂热运输 3》40444 本体、当前存档和该战役目标作答。",
+          "id": "NATIVE.TRANSPORT-FEVER-305.ALT1"
+        },
+        {
+          "text": "新档不想改地图，只想调整补贴设定。你会改报价出现的频率，还是改合同的风险和期限？",
+          "scene": "补贴这份要不要接",
+          "question_type": "situational_action",
+          "source_ids": [
+            "TF33493540_FREE",
+            "TF33493540_SUB"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "改出现频率，想控制平时有多少可接的事",
+              "signal": "quest_board"
+            },
+            {
+              "id": "B",
+              "label": "改风险，想在同样的路线面对更紧的时间",
+              "signal": "practice_seeker"
+            }
+          ],
+          "design_purpose": "利用本体补贴的期限、目标及完整界面区分决策。",
+          "interpretation_boundary": "按 Windows Steam《狂热运输 3》40444 本体、当前存档和该战役目标作答。",
+          "id": "NATIVE.TRANSPORT-FEVER-305.ALT2"
+        }
+      ]
+    },
+    {
+      "id": "NATIVE.TRANSPORT-FEVER-306",
+      "number": 6,
+      "variants": [
+        {
+          "text": "车店两款公交都能买。一款载客多，另一款更舒适。现有线路只换一台，你先试哪台？",
+          "scene": "车库里怎么选车",
+          "question_type": "situational_action",
+          "source_ids": [
+            "TF33493540_SHOP",
+            "TF33493540_CITY",
+            "TF33493540_STATS"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "试更舒适的，我想看看乘客对新车有什么感觉",
+              "signal": "cozy_resident"
+            },
+            {
+              "id": "B",
+              "label": "试载客多的，先看站台上还有多少人等",
+              "signal": "feedback_engine"
+            }
+          ],
+          "design_purpose": "用第三代车辆商店、维护与车站模块做可执行选择。",
+          "interpretation_boundary": "按 Windows Steam《狂热运输 3》40444 本体、当前存档和该战役目标作答。",
+          "id": "NATIVE.TRANSPORT-FEVER-306.V1"
+        },
+        {
+          "text": "老车的状态和维护历史都能点开。你会继续维护它，还是换台更低噪音的新车型？",
+          "scene": "车库里怎么选车",
+          "question_type": "situational_action",
+          "source_ids": [
+            "TF33493540_SHOP",
+            "TF33493540_DEPOT",
+            "TF33493540_CITY"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "先维护，这条线我还想保留原来的车型",
+              "signal": "role_player"
+            },
+            {
+              "id": "B",
+              "label": "换新车型，想看看住宅旁边的噪音图会不会变",
+              "signal": "feedback_engine"
+            }
+          ],
+          "design_purpose": "用第三代车辆商店、维护与车站模块做可执行选择。",
+          "interpretation_boundary": "按 Windows Steam《狂热运输 3》40444 本体、当前存档和该战役目标作答。",
+          "id": "NATIVE.TRANSPORT-FEVER-306.ALT1"
+        },
+        {
+          "text": "车站的候车区快满了，你会先加候车空间，还是先给线路里加一辆车？",
+          "scene": "车库里怎么选车",
+          "question_type": "situational_action",
+          "source_ids": [
+            "TF33493540_DEPOT",
+            "TF33493540_LINE",
+            "TF33493540_STATS"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "先加一辆车，想让人尽快坐上下一班",
+              "signal": "systems_builder"
+            },
+            {
+              "id": "B",
+              "label": "先加候车空间，想把这座站的等候条件弄好",
+              "signal": "cozy_resident"
+            }
+          ],
+          "design_purpose": "用第三代车辆商店、维护与车站模块做可执行选择。",
+          "interpretation_boundary": "按 Windows Steam《狂热运输 3》40444 本体、当前存档和该战役目标作答。",
+          "id": "NATIVE.TRANSPORT-FEVER-306.ALT2"
+        }
+      ]
+    },
+    {
+      "id": "NATIVE.TRANSPORT-FEVER-307",
+      "number": 7,
+      "variants": [
+        {
+          "text": "新自由档想换一张图。你会生成有峡湾的亚寒带，还是换到能出现小岛的热带？",
+          "scene": "自由档先设哪一项",
+          "question_type": "situational_action",
+          "source_ids": [
+            "TF33493540_FREE",
+            "TF33493540_STEAM",
+            "TF33493540_VIDEO"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "选亚寒带，想在峡湾之间找合适的城镇",
+              "signal": "wanderer"
+            },
+            {
+              "id": "B",
+              "label": "选热带，想试试几座岛上不同的运输组合",
+              "signal": "play_inventor"
+            }
+          ],
+          "design_purpose": "借助随机地图、起始年代与编辑器反映玩家的开档关注。",
+          "interpretation_boundary": "按 Windows Steam《狂热运输 3》40444 本体、当前存档和该战役目标作答。",
+          "id": "NATIVE.TRANSPORT-FEVER-307.V1"
+        },
+        {
+          "text": "同一张地图要重开。你选从 1900 年逐步等新车，还是从近年代直接挑熟悉的车型？",
+          "scene": "自由档先设哪一项",
+          "question_type": "situational_action",
+          "source_ids": [
+            "TF33493540_FREE",
+            "TF33493540_SHOP"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "从近年代开，想先把想到的线路摆出来",
+              "signal": "build_alchemist"
+            },
+            {
+              "id": "B",
+              "label": "从 1900 年来，想看一路出现了什么新车型",
+              "signal": "growth_keeper"
+            }
+          ],
+          "design_purpose": "借助随机地图、起始年代与编辑器反映玩家的开档关注。",
+          "interpretation_boundary": "按 Windows Steam《狂热运输 3》40444 本体、当前存档和该战役目标作答。",
+          "id": "NATIVE.TRANSPORT-FEVER-307.ALT1"
+        },
+        {
+          "text": "编辑器里已画好地形。你想保留城镇重排产业，还是保留产业、重新放城镇？",
+          "scene": "自由档先设哪一项",
+          "question_type": "situational_action",
+          "source_ids": [
+            "TF33493540_MAP",
+            "TF33493540_CARGO",
+            "TF33493540_CITY"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "先动产业，想在不换城市的情况下换一套供应路线",
+              "signal": "systems_builder"
+            },
+            {
+              "id": "B",
+              "label": "先动城镇，想让客运从一开始就有不同去向",
+              "signal": "play_inventor"
+            }
+          ],
+          "design_purpose": "借助随机地图、起始年代与编辑器反映玩家的开档关注。",
+          "interpretation_boundary": "按 Windows Steam《狂热运输 3》40444 本体、当前存档和该战役目标作答。",
+          "id": "NATIVE.TRANSPORT-FEVER-307.ALT2"
+        }
+      ]
+    },
+    {
+      "id": "NATIVE.TRANSPORT-FEVER-308",
+      "number": 8,
+      "variants": [
+        {
+          "text": "伍德斯托克演出已够 500 名观众。你想再等一批冲更高星，还是把目标转去找乐器？",
+          "scene": "战役页亮了两种目标",
+          "question_type": "situational_action",
+          "source_ids": [
+            "TF33493540_STORY"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "去找乐器，想把这关的额外勋章也拿到手",
+              "signal": "collector"
+            },
+            {
+              "id": "B",
+              "label": "等更多观众，想看看这一趟能拿到几颗星",
+              "signal": "rank_worker"
+            }
+          ],
+          "design_purpose": "用实际主线、小任务与可重开的勋章目标做不同选择。",
+          "interpretation_boundary": "按 Windows Steam《狂热运输 3》40444 本体、当前存档和该战役目标作答。",
+          "id": "NATIVE.TRANSPORT-FEVER-308.V1"
+        },
+        {
+          "text": "辛普朗隧道这关还有时间。你想冲 1923 年前送够 300 名乘客，还是先接送采尔马特滑雪客？",
+          "scene": "战役页亮了两种目标",
+          "question_type": "situational_action",
+          "source_ids": [
+            "TF33493540_STORY"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "先冲时限，想把上次差了一点的星数补上",
+              "signal": "practice_seeker"
+            },
+            {
+              "id": "B",
+              "label": "先接滑雪客，没走过的支线我更想看看",
+              "signal": "wanderer"
+            }
+          ],
+          "design_purpose": "用实际主线、小任务与可重开的勋章目标做不同选择。",
+          "interpretation_boundary": "按 Windows Steam《狂热运输 3》40444 本体、当前存档和该战役目标作答。",
+          "id": "NATIVE.TRANSPORT-FEVER-308.ALT1"
+        },
+        {
+          "text": "马尼拉战役的补贴已经做够五份。你会再接几张冲星，还是把时间留给额外的跨岛铁路目标？",
+          "scene": "战役页亮了两种目标",
+          "question_type": "situational_action",
+          "source_ids": [
+            "TF33493540_STORY",
+            "TF33493540_SUB"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "做跨岛铁路，想把这张地图上的专属项目补全",
+              "signal": "collector"
+            },
+            {
+              "id": "B",
+              "label": "接着做补贴，想把这关的星数再提一级",
+              "signal": "rank_worker"
+            }
+          ],
+          "design_purpose": "用实际主线、小任务与可重开的勋章目标做不同选择。",
+          "interpretation_boundary": "按 Windows Steam《狂热运输 3》40444 本体、当前存档和该战役目标作答。",
+          "id": "NATIVE.TRANSPORT-FEVER-308.ALT2"
+        }
+      ]
+    },
+    {
+      "id": "NATIVE.TRANSPORT-FEVER-309",
+      "number": 9,
+      "variants": [
+        {
+          "text": "第一次开客流图时，你更记得公共和私人交通分出颜色，还是城镇居民的具体出行线路？",
+          "scene": "第一次看懂一张图",
+          "question_type": "experience_reflection",
+          "source_ids": [
+            "TF33493540_STATS",
+            "TF33493540_RES",
+            "TF33493540_CITY"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "记得颜色，整张图的出行构成一下能读了",
+              "signal": "systems_builder"
+            },
+            {
+              "id": "B",
+              "label": "记得那个人，才知道自己铺的车真有人坐",
+              "signal": "social_spark"
+            }
+          ],
+          "design_purpose": "回忆三代地图和图表中真正影响游戏体验的反馈。",
+          "interpretation_boundary": "按 Windows Steam《狂热运输 3》40444 本体、当前存档和该战役目标作答。",
+          "id": "NATIVE.TRANSPORT-FEVER-309.V1"
+        },
+        {
+          "text": "回想第一次发现货物超时，你更记得路网被标红，还是仓库里那批货的倒计时？",
+          "scene": "第一次看懂一张图",
+          "question_type": "experience_reflection",
+          "source_ids": [
+            "TF33493540_STATS",
+            "TF33493540_WH",
+            "TF33493540_FIN"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "记得倒计时，第一次意识到货也会在仓库里等久了",
+              "signal": "feedback_engine"
+            },
+            {
+              "id": "B",
+              "label": "记得路网颜色，马上看到哪一段运得不顺",
+              "signal": "puzzle_breaker"
+            }
+          ],
+          "design_purpose": "回忆三代地图和图表中真正影响游戏体验的反馈。",
+          "interpretation_boundary": "按 Windows Steam《狂热运输 3》40444 本体、当前存档和该战役目标作答。",
+          "id": "NATIVE.TRANSPORT-FEVER-309.ALT1"
+        },
+        {
+          "text": "你给几条线换了颜色。回看更喜欢一下就能认出路线，还是看到每条线路有了自己的样子？",
+          "scene": "第一次看懂一张图",
+          "question_type": "experience_reflection",
+          "source_ids": [
+            "TF33493540_LINE",
+            "TF33493540_STATS",
+            "TF33493540_SHOP"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "喜欢好认，点表格之前就知道是哪条",
+              "signal": "systems_builder"
+            },
+            {
+              "id": "B",
+              "label": "喜欢现在的外观，原来一团线路也能配出不同颜色",
+              "signal": "style_director"
+            }
+          ],
+          "design_purpose": "回忆三代地图和图表中真正影响游戏体验的反馈。",
+          "interpretation_boundary": "按 Windows Steam《狂热运输 3》40444 本体、当前存档和该战役目标作答。",
+          "id": "NATIVE.TRANSPORT-FEVER-309.ALT2"
+        }
+      ]
+    },
+    {
+      "id": "NATIVE.TRANSPORT-FEVER-310",
+      "number": 10,
+      "variants": [
+        {
+          "text": "老城升到下一级，你最记得出现庆祝的那刻，还是点开供货面板发现新货物需求？",
+          "scene": "城市变大时记住了什么",
+          "question_type": "experience_reflection",
+          "source_ids": [
+            "TF33493540_CITY",
+            "TF33493540_STATS",
+            "TF33493540_CARGO"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "记得新需求，原来这片商区又能多接一条线",
+              "signal": "systems_builder"
+            },
+            {
+              "id": "B",
+              "label": "记得庆祝，好久没看到这座城这么热闹",
+              "signal": "cozy_resident"
+            }
+          ],
+          "design_purpose": "从真实的城市庆祝、建筑留存和片区需求回忆对网络的投入。",
+          "interpretation_boundary": "按 Windows Steam《狂热运输 3》40444 本体、当前存档和该战役目标作答。",
+          "id": "NATIVE.TRANSPORT-FEVER-310.V1"
+        },
+        {
+          "text": "城里一栋老住宅标了历史保留。你更记得它还留着旧样子，还是旁边新街和新车慢慢铺开？",
+          "scene": "城市变大时记住了什么",
+          "question_type": "experience_reflection",
+          "source_ids": [
+            "TF33493540_CITY",
+            "TF33493540_DEPOT"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "记得那栋楼，变了这么多年还认得出来",
+              "signal": "cozy_resident"
+            },
+            {
+              "id": "B",
+              "label": "记得旁边的新街，想从同一张地图看出年代变化",
+              "signal": "growth_keeper"
+            }
+          ],
+          "design_purpose": "从真实的城市庆祝、建筑留存和片区需求回忆对网络的投入。",
+          "interpretation_boundary": "按 Windows Steam《狂热运输 3》40444 本体、当前存档和该战役目标作答。",
+          "id": "NATIVE.TRANSPORT-FEVER-310.ALT1"
+        },
+        {
+          "text": "公司的等级也跟着地图人口涨。回看最想打开的是已经扩建的总部，还是统计里的城市人口曲线？",
+          "scene": "城市变大时记住了什么",
+          "question_type": "experience_reflection",
+          "source_ids": [
+            "TF33493540_FIN",
+            "TF33493540_CITY",
+            "TF33493540_STATS"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "看曲线，想找出哪一年整张地图开始长得快",
+              "signal": "feedback_engine"
+            },
+            {
+              "id": "B",
+              "label": "看总部，想看看这些升级在地图上长成什么样了",
+              "signal": "growth_keeper"
+            }
+          ],
+          "design_purpose": "从真实的城市庆祝、建筑留存和片区需求回忆对网络的投入。",
+          "interpretation_boundary": "按 Windows Steam《狂热运输 3》40444 本体、当前存档和该战役目标作答。",
+          "id": "NATIVE.TRANSPORT-FEVER-310.ALT2"
+        }
+      ]
+    },
+    {
+      "id": "NATIVE.TRANSPORT-FEVER-311",
+      "number": 11,
+      "variants": [
+        {
+          "text": "新奥尔良那关，你更记得风暴后办成的狂欢节，还是冲三星时还有哪些事没做？",
+          "scene": "真实战役留下哪一幕",
+          "question_type": "experience_reflection",
+          "source_ids": [
+            "TF33493540_STORY"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "记得狂欢节开起来，喜欢城里整个热闹回来的感觉",
+              "signal": "story_keeper"
+            },
+            {
+              "id": "B",
+              "label": "记得星级目标，想把自己那次还欠的一截补上",
+              "signal": "rank_worker"
+            }
+          ],
+          "design_purpose": "以实际地名与文案目标回忆故事、装备与指标。",
+          "interpretation_boundary": "按 Windows Steam《狂热运输 3》40444 本体、当前存档和该战役目标作答。",
+          "id": "NATIVE.TRANSPORT-FEVER-311.V1"
+        },
+        {
+          "text": "回想瓦迪拉姆的考古任务，你更记得挖出了土里的东西，还是发现零损耗也能拿更高星？",
+          "scene": "真实战役留下哪一幕",
+          "question_type": "experience_reflection",
+          "source_ids": [
+            "TF33493540_STORY"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "记得零损耗目标，总想把原来的纪录再做顺一点",
+              "signal": "practice_seeker"
+            },
+            {
+              "id": "B",
+              "label": "记得发掘，最想跟着纳斯拉把这一趟看完",
+              "signal": "story_keeper"
+            }
+          ],
+          "design_purpose": "以实际地名与文案目标回忆故事、装备与指标。",
+          "interpretation_boundary": "按 Windows Steam《狂热运输 3》40444 本体、当前存档和该战役目标作答。",
+          "id": "NATIVE.TRANSPORT-FEVER-311.ALT1"
+        },
+        {
+          "text": "阿德莱德章结束后，你更记得市长得到居民认可，还是交通、噪音等指标终于好看了？",
+          "scene": "真实战役留下哪一幕",
+          "question_type": "experience_reflection",
+          "source_ids": [
+            "TF33493540_STORY",
+            "TF33493540_CITY",
+            "TF33493540_STATS"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "记得故事的收尾，想看这座城市终于缓过来",
+              "signal": "story_keeper"
+            },
+            {
+              "id": "B",
+              "label": "记得数据变好，想拿前后的图作对照",
+              "signal": "feedback_engine"
+            }
+          ],
+          "design_purpose": "以实际地名与文案目标回忆故事、装备与指标。",
+          "interpretation_boundary": "按 Windows Steam《狂热运输 3》40444 本体、当前存档和该战役目标作答。",
+          "id": "NATIVE.TRANSPORT-FEVER-311.ALT2"
+        }
+      ]
+    },
+    {
+      "id": "NATIVE.TRANSPORT-FEVER-312",
+      "number": 12,
+      "variants": [
+        {
+          "text": "要介绍一张养了很久的自由图，你先展示从未换掉的老车，还是地图上的第一座专用仓？",
+          "scene": "翻回一家公司的旧档",
+          "question_type": "experience_reflection",
+          "source_ids": [
+            "TF33493540_SHOP",
+            "TF33493540_WH",
+            "TF33493540_FIN"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "先看仓库，这里第一次把两种交通接起来了",
+              "signal": "systems_builder"
+            },
+            {
+              "id": "B",
+              "label": "先看老车，它几乎跟这张图同岁",
+              "signal": "collector"
+            }
+          ],
+          "design_purpose": "用车库、仓库及自由游戏的积累回看重玩方向。",
+          "interpretation_boundary": "按 Windows Steam《狂热运输 3》40444 本体、当前存档和该战役目标作答。",
+          "id": "NATIVE.TRANSPORT-FEVER-312.V1"
+        },
+        {
+          "text": "公司资产页能翻到最长和最老的车。你想先去找历史最久的那台，还是看看运输量曲线爬得最快的时候？",
+          "scene": "翻回一家公司的旧档",
+          "question_type": "experience_reflection",
+          "source_ids": [
+            "TF33493540_FIN",
+            "TF33493540_SHOP",
+            "TF33493540_STATS"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "找老车，想在地图上亲眼再看一趟它的线路",
+              "signal": "collector"
+            },
+            {
+              "id": "B",
+              "label": "看曲线，想知道公司是什么时候突然变大的",
+              "signal": "feedback_engine"
+            }
+          ],
+          "design_purpose": "用车库、仓库及自由游戏的积累回看重玩方向。",
+          "interpretation_boundary": "按 Windows Steam《狂热运输 3》40444 本体、当前存档和该战役目标作答。",
+          "id": "NATIVE.TRANSPORT-FEVER-312.ALT1"
+        },
+        {
+          "text": "想重开自由档时，你更想用同一个种子改线路，还是换种气候重新选地图？",
+          "scene": "翻回一家公司的旧档",
+          "question_type": "experience_reflection",
+          "source_ids": [
+            "TF33493540_FREE",
+            "TF33493540_MAP",
+            "TF33493540_LINE"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "换气候，想先看看没有见过的地形会给什么题",
+              "signal": "wanderer"
+            },
+            {
+              "id": "B",
+              "label": "同一种子，想试试原来的城镇还可以怎样连",
+              "signal": "play_inventor"
+            }
+          ],
+          "design_purpose": "用车库、仓库及自由游戏的积累回看重玩方向。",
+          "interpretation_boundary": "按 Windows Steam《狂热运输 3》40444 本体、当前存档和该战役目标作答。",
+          "id": "NATIVE.TRANSPORT-FEVER-312.ALT2"
+        }
+      ]
+    }
+  ],
+  "version": "0.5.0+c11e415d6dca"
+}

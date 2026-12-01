@@ -1,0 +1,990 @@
+{
+  "id": "native.touhou-mini-map",
+  "title": "东方迷你乡",
+  "game_ids": [
+    "steam-2187160"
+  ],
+  "scope": "Steam Windows App 2187160，Tai Yi／Aged Immortals《东方迷你乡》本篇，正式 public Build 11340606。",
+  "author_review": "source_checked_and_editorially_revised",
+  "player_trial": "not_performed",
+  "status": "released_exploratory",
+  "editorial_notes": [
+    "Steam 前台显示 2023-05-31，SteamDB 记录正式可玩时刻为 2023-06-01 UTC。原生 Windows，简中及英文界面。",
+    "官方截图和 Steam 实玩都确认地图边缘、左右资源、地区列表、星级与小人；题目不宣称可选择任意板块或存在自由建造模式。",
+    "迷途竹林、魔法森林、命莲寺等采用通行东方式地名，具体星数不作前提。"
+  ],
+  "modes": [
+    {
+      "id": "default",
+      "label": "Steam Windows App 2187160，Tai Yi／Aged Immortals《东方迷你乡》本篇，正式 public Build 11340606。",
+      "initial_variants": {}
+    }
+  ],
+  "slots": [
+    {
+      "id": "NATIVE.TOUHOU-MINI-MAP01",
+      "number": 1,
+      "variants": [
+        {
+          "text": "开局抽到一块森林带草地，你想把它往哪边拼？",
+          "scene": "开局留往哪头",
+          "question_type": "situational_action",
+          "source_ids": [
+            "THMINIMAP_STORE"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "把林边接起来，先做成一片",
+              "signal": "systems_builder"
+            },
+            {
+              "id": "B",
+              "label": "向外伸一格，给剩下的地块留位置",
+              "signal": "wanderer"
+            }
+          ],
+          "design_purpose": "首轮可转动板块、选未开发边，选项对应不同规划。",
+          "interpretation_boundary": "以单人随机地景、转向接边、数字条件、爱心、地区与评分为准。初始拼图即可作答，部分区域需进度。",
+          "id": "NATIVE.TOUHOU-MINI-MAP01.primary"
+        },
+        {
+          "text": "第一片像样的林子旁还能接小镇。你这块先放哪边？",
+          "scene": "开局留往哪头",
+          "question_type": "situational_action",
+          "source_ids": [
+            "THMINIMAP_STORE"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "往另一侧加一块能接下去的地形",
+              "signal": "systems_builder"
+            },
+            {
+              "id": "B",
+              "label": "把小镇街区那侧接整齐",
+              "signal": "style_director"
+            }
+          ],
+          "design_purpose": "首轮可转动板块、选未开发边，选项对应不同规划。",
+          "interpretation_boundary": "以单人随机地景、转向接边、数字条件、爱心、地区与评分为准。初始拼图即可作答，部分区域需进度。",
+          "id": "NATIVE.TOUHOU-MINI-MAP01.alt-1"
+        },
+        {
+          "text": "抽到形状不太好对的地景。落块前，你会先做什么？",
+          "scene": "开局留往哪头",
+          "question_type": "situational_action",
+          "source_ids": [
+            "THMINIMAP_STORE",
+            "THMINIMAP_GUIDE"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "转几次，找能同时接通几边的方向",
+              "signal": "puzzle_breaker"
+            },
+            {
+              "id": "B",
+              "label": "选一个边缘位置，把更好的接法留给下块",
+              "signal": "systems_builder"
+            }
+          ],
+          "design_purpose": "首轮可转动板块、选未开发边，选项对应不同规划。",
+          "interpretation_boundary": "以单人随机地景、转向接边、数字条件、爱心、地区与评分为准。初始拼图即可作答，部分区域需进度。",
+          "id": "NATIVE.TOUHOU-MINI-MAP01.alt-2"
+        }
+      ]
+    },
+    {
+      "id": "NATIVE.TOUHOU-MINI-MAP02",
+      "number": 2,
+      "variants": [
+        {
+          "text": "拿到直河段，村边有两个地方能放。你先选哪里？",
+          "scene": "河流和接边",
+          "question_type": "situational_action",
+          "source_ids": [
+            "THMINIMAP_STORE",
+            "THMINIMAP_GUIDE"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "让河绕向地图的另一侧",
+              "signal": "wanderer"
+            },
+            {
+              "id": "B",
+              "label": "把河沿着已经接通的方向延长",
+              "signal": "systems_builder"
+            }
+          ],
+          "design_purpose": "画面有河道和树林，连接逻辑由实玩核证。",
+          "interpretation_boundary": "以单人随机地景、转向接边、数字条件、爱心、地区与评分为准。初始拼图即可作答，部分区域需进度。",
+          "id": "NATIVE.TOUHOU-MINI-MAP02.primary"
+        },
+        {
+          "text": "一块河岸能接到不同方向。你会让它靠林子，还是绕出村子？",
+          "scene": "河流和接边",
+          "question_type": "situational_action",
+          "source_ids": [
+            "THMINIMAP_STORE"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "靠林子，想看两种地景挨在一起",
+              "signal": "style_director"
+            },
+            {
+              "id": "B",
+              "label": "绕出去，给后面留下长河道",
+              "signal": "systems_builder"
+            }
+          ],
+          "design_purpose": "画面有河道和树林，连接逻辑由实玩核证。",
+          "interpretation_boundary": "以单人随机地景、转向接边、数字条件、爱心、地区与评分为准。初始拼图即可作答，部分区域需进度。",
+          "id": "NATIVE.TOUHOU-MINI-MAP02.alt-1"
+        },
+        {
+          "text": "两块树林挨着却没接通。再抽到一块林地，你怎么放？",
+          "scene": "河流和接边",
+          "question_type": "situational_action",
+          "source_ids": [
+            "THMINIMAP_GUIDE"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "先添到另一片林子，等更合适的转角",
+              "signal": "systems_builder"
+            },
+            {
+              "id": "B",
+              "label": "先试着把两片真正连起来",
+              "signal": "puzzle_breaker"
+            }
+          ],
+          "design_purpose": "画面有河道和树林，连接逻辑由实玩核证。",
+          "interpretation_boundary": "以单人随机地景、转向接边、数字条件、爱心、地区与评分为准。初始拼图即可作答，部分区域需进度。",
+          "id": "NATIVE.TOUHOU-MINI-MAP02.alt-2"
+        }
+      ]
+    },
+    {
+      "id": "NATIVE.TOUHOU-MINI-MAP03",
+      "number": 3,
+      "variants": [
+        {
+          "text": "一块牌上有数字，附近还有大片普通森林。下一块先接哪里？",
+          "scene": "板块上的数字",
+          "question_type": "situational_action",
+          "source_ids": [
+            "THMINIMAP_GUIDE",
+            "THMINIMAP_PLAY"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "先补数字那组，看看能不能达标",
+              "signal": "quest_board"
+            },
+            {
+              "id": "B",
+              "label": "先把广一点的普通树林连好",
+              "signal": "systems_builder"
+            }
+          ],
+          "design_purpose": "数字牌任务与普通拼接取舍相互独立。",
+          "interpretation_boundary": "以单人随机地景、转向接边、数字条件、爱心、地区与评分为准。初始拼图即可作答，部分区域需进度。",
+          "id": "NATIVE.TOUHOU-MINI-MAP03.primary"
+        },
+        {
+          "text": "数字任务只差一块，同类牌也能接另一处。你会怎么取舍？",
+          "scene": "板块上的数字",
+          "question_type": "situational_action",
+          "source_ids": [
+            "THMINIMAP_GUIDE",
+            "THMINIMAP_PLAY"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "留给更想铺开的另一片区域",
+              "signal": "style_director"
+            },
+            {
+              "id": "B",
+              "label": "把数字那组先刚好补齐",
+              "signal": "rank_worker"
+            }
+          ],
+          "design_purpose": "数字牌任务与普通拼接取舍相互独立。",
+          "interpretation_boundary": "以单人随机地景、转向接边、数字条件、爱心、地区与评分为准。初始拼图即可作答，部分区域需进度。",
+          "id": "NATIVE.TOUHOU-MINI-MAP03.alt-1"
+        },
+        {
+          "text": "数字地块放下后显示了叉号。下一次碰到数字，你先看什么？",
+          "scene": "板块上的数字",
+          "question_type": "situational_action",
+          "source_ids": [
+            "THMINIMAP_GUIDE"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "先把现有连成的一组数清楚",
+              "signal": "puzzle_breaker"
+            },
+            {
+              "id": "B",
+              "label": "不急着凑数字，先做别处的普通拼接",
+              "signal": "quest_board"
+            }
+          ],
+          "design_purpose": "数字牌任务与普通拼接取舍相互独立。",
+          "interpretation_boundary": "以单人随机地景、转向接边、数字条件、爱心、地区与评分为准。初始拼图即可作答，部分区域需进度。",
+          "id": "NATIVE.TOUHOU-MINI-MAP03.alt-2"
+        }
+      ]
+    },
+    {
+      "id": "NATIVE.TOUHOU-MINI-MAP04",
+      "number": 4,
+      "variants": [
+        {
+          "text": "可用板块快用完，爱心已经够换地块。你会现在换吗？",
+          "scene": "手里还剩几块",
+          "question_type": "situational_action",
+          "source_ids": [
+            "THMINIMAP_STORE",
+            "THMINIMAP_GUIDE",
+            "THMINIMAP_PLAY"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "先把手里这几块摆完，再决定",
+              "signal": "quest_board"
+            },
+            {
+              "id": "B",
+              "label": "换一批，想把这张图接下去",
+              "signal": "systems_builder"
+            }
+          ],
+          "design_purpose": "牌堆、爱心换地与特殊牌落点的选法区分。",
+          "interpretation_boundary": "以单人随机地景、转向接边、数字条件、爱心、地区与评分为准。初始拼图即可作答，部分区域需进度。",
+          "id": "NATIVE.TOUHOU-MINI-MAP04.primary"
+        },
+        {
+          "text": "爱心还不够补地，你只剩几块。会怎么铺？",
+          "scene": "手里还剩几块",
+          "question_type": "situational_action",
+          "source_ids": [
+            "THMINIMAP_STORE",
+            "THMINIMAP_PLAY"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "尽量完成一组赶得上的要求",
+              "signal": "rank_worker"
+            },
+            {
+              "id": "B",
+              "label": "先把最想保住的地景接完整",
+              "signal": "style_director"
+            }
+          ],
+          "design_purpose": "牌堆、爱心换地与特殊牌落点的选法区分。",
+          "interpretation_boundary": "以单人随机地景、转向接边、数字条件、爱心、地区与评分为准。初始拼图即可作答，部分区域需进度。",
+          "id": "NATIVE.TOUHOU-MINI-MAP04.alt-1"
+        },
+        {
+          "text": "右侧牌堆弹出一块带任务的新地景。你先想把它放在哪儿？",
+          "scene": "手里还剩几块",
+          "question_type": "situational_action",
+          "source_ids": [
+            "THMINIMAP_STORE",
+            "THMINIMAP_GUIDE"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "放在一片我想接成景的地方",
+              "signal": "style_director"
+            },
+            {
+              "id": "B",
+              "label": "放到周围还有好几格的边上",
+              "signal": "systems_builder"
+            }
+          ],
+          "design_purpose": "牌堆、爱心换地与特殊牌落点的选法区分。",
+          "interpretation_boundary": "以单人随机地景、转向接边、数字条件、爱心、地区与评分为准。初始拼图即可作答，部分区域需进度。",
+          "id": "NATIVE.TOUHOU-MINI-MAP04.alt-2"
+        }
+      ]
+    },
+    {
+      "id": "NATIVE.TOUHOU-MINI-MAP05",
+      "number": 5,
+      "variants": [
+        {
+          "text": "小镇外还空着一条边。抽到田地时，你想怎么接？",
+          "scene": "小镇要长成什么样",
+          "question_type": "situational_action",
+          "source_ids": [
+            "THMINIMAP_STORE"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "接到已有田地周围，做成连片",
+              "signal": "systems_builder"
+            },
+            {
+              "id": "B",
+              "label": "摆到去小镇的沿路，让路边有点变化",
+              "signal": "style_director"
+            }
+          ],
+          "design_purpose": "官方截图有红屋、田地、桃粉树林及多边缘接法。",
+          "interpretation_boundary": "以单人随机地景、转向接边、数字条件、爱心、地区与评分为准。初始拼图即可作答，部分区域需进度。",
+          "id": "NATIVE.TOUHOU-MINI-MAP05.primary"
+        },
+        {
+          "text": "抽到粉色树地，河边和村边都能摆。你会放哪边？",
+          "scene": "小镇要长成什么样",
+          "question_type": "situational_action",
+          "source_ids": [
+            "THMINIMAP_STORE"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "贴近已有的树地，把成片评分接好",
+              "signal": "rank_worker"
+            },
+            {
+              "id": "B",
+              "label": "挨着河岸，想看看颜色倒在一起",
+              "signal": "style_director"
+            }
+          ],
+          "design_purpose": "官方截图有红屋、田地、桃粉树林及多边缘接法。",
+          "interpretation_boundary": "以单人随机地景、转向接边、数字条件、爱心、地区与评分为准。初始拼图即可作答，部分区域需进度。",
+          "id": "NATIVE.TOUHOU-MINI-MAP05.alt-1"
+        },
+        {
+          "text": "地图已经铺得比较长了。再抽到地块，你往哪边接？",
+          "scene": "小镇要长成什么样",
+          "question_type": "situational_action",
+          "source_ids": [
+            "THMINIMAP_STORE"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "回头填一个内部空边",
+              "signal": "systems_builder"
+            },
+            {
+              "id": "B",
+              "label": "沿最远的边继续延伸出去",
+              "signal": "wanderer"
+            }
+          ],
+          "design_purpose": "官方截图有红屋、田地、桃粉树林及多边缘接法。",
+          "interpretation_boundary": "以单人随机地景、转向接边、数字条件、爱心、地区与评分为准。初始拼图即可作答，部分区域需进度。",
+          "id": "NATIVE.TOUHOU-MINI-MAP05.alt-2"
+        }
+      ]
+    },
+    {
+      "id": "NATIVE.TOUHOU-MINI-MAP06",
+      "number": 6,
+      "variants": [
+        {
+          "text": "分数离下一颗星很近。现在你更想完成什么？",
+          "scene": "看地图时先注意哪里",
+          "question_type": "situational_action",
+          "source_ids": [
+            "THMINIMAP_STORE",
+            "THMINIMAP_GUIDE"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "先按喜欢的形状摆，之后再补分",
+              "signal": "style_director"
+            },
+            {
+              "id": "B",
+              "label": "优先做一块明确会得分的接边",
+              "signal": "rank_worker"
+            }
+          ],
+          "design_purpose": "开评分、选图和角色碰面都是当前实机 UI。",
+          "interpretation_boundary": "以单人随机地景、转向接边、数字条件、爱心、地区与评分为准。初始拼图即可作答，部分区域需进度。",
+          "id": "NATIVE.TOUHOU-MINI-MAP06.primary"
+        },
+        {
+          "text": "刚解锁新的地图区域。你是先进去，还是把眼前这张多玩一遍？",
+          "scene": "看地图时先注意哪里",
+          "question_type": "situational_action",
+          "source_ids": [
+            "THMINIMAP_STORE",
+            "THMINIMAP_PLAY"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "去新图看看有哪类地景",
+              "signal": "wanderer"
+            },
+            {
+              "id": "B",
+              "label": "先重来这张，想把拼法做得更好",
+              "signal": "practice_seeker"
+            }
+          ],
+          "design_purpose": "开评分、选图和角色碰面都是当前实机 UI。",
+          "interpretation_boundary": "以单人随机地景、转向接边、数字条件、爱心、地区与评分为准。初始拼图即可作答，部分区域需进度。",
+          "id": "NATIVE.TOUHOU-MINI-MAP06.alt-1"
+        },
+        {
+          "text": "地图边上的角色正在走，你还有几块能拼。会先看一会吗？",
+          "scene": "看地图时先注意哪里",
+          "question_type": "situational_action",
+          "source_ids": [
+            "THMINIMAP_STORE",
+            "THMINIMAP_PLAY"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "接着放地景，把盘面铺完整",
+              "signal": "quest_board"
+            },
+            {
+              "id": "B",
+              "label": "看小人下一步会碰到谁",
+              "signal": "social_spark"
+            }
+          ],
+          "design_purpose": "开评分、选图和角色碰面都是当前实机 UI。",
+          "interpretation_boundary": "以单人随机地景、转向接边、数字条件、爱心、地区与评分为准。初始拼图即可作答，部分区域需进度。",
+          "id": "NATIVE.TOUHOU-MINI-MAP06.alt-2"
+        }
+      ]
+    },
+    {
+      "id": "NATIVE.TOUHOU-MINI-MAP07",
+      "number": 7,
+      "variants": [
+        {
+          "text": "同一块放这里更好看，换一侧分更高。你怎么选？",
+          "scene": "想要分，还是想留风景",
+          "question_type": "situational_action",
+          "source_ids": [
+            "THMINIMAP_STORE",
+            "THMINIMAP_GUIDE"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "拼成想要留住的那片风景",
+              "signal": "style_director"
+            },
+            {
+              "id": "B",
+              "label": "把能拿下的分先拿到",
+              "signal": "rank_worker"
+            }
+          ],
+          "design_purpose": "积分、地图大图、补买地块分别择一，无特殊区域要求。",
+          "interpretation_boundary": "以单人随机地景、转向接边、数字条件、爱心、地区与评分为准。初始拼图即可作答，部分区域需进度。",
+          "id": "NATIVE.TOUHOU-MINI-MAP07.primary"
+        },
+        {
+          "text": "在总图里看到新地貌和上回的星数。你会点哪一头？",
+          "scene": "想要分，还是想留风景",
+          "question_type": "situational_action",
+          "source_ids": [
+            "THMINIMAP_STORE",
+            "THMINIMAP_PLAY"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "回星数偏低的关卡再试一轮",
+              "signal": "rank_worker"
+            },
+            {
+              "id": "B",
+              "label": "点新地貌，想见新的小人和板块",
+              "signal": "wanderer"
+            }
+          ],
+          "design_purpose": "积分、地图大图、补买地块分别择一，无特殊区域要求。",
+          "interpretation_boundary": "以单人随机地景、转向接边、数字条件、爱心、地区与评分为准。初始拼图即可作答，部分区域需进度。",
+          "id": "NATIVE.TOUHOU-MINI-MAP07.alt-1"
+        },
+        {
+          "text": "左下角的爱心差一点能换板块。看到小人碰面，你会停下来等吗？",
+          "scene": "想要分，还是想留风景",
+          "question_type": "situational_action",
+          "source_ids": [
+            "THMINIMAP_STORE",
+            "THMINIMAP_GUIDE",
+            "THMINIMAP_PLAY"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "停一停，看看爱心是不是会够",
+              "signal": "cozy_resident"
+            },
+            {
+              "id": "B",
+              "label": "用现有的地块继续完成眼前布局",
+              "signal": "quest_board"
+            }
+          ],
+          "design_purpose": "积分、地图大图、补买地块分别择一，无特殊区域要求。",
+          "interpretation_boundary": "以单人随机地景、转向接边、数字条件、爱心、地区与评分为准。初始拼图即可作答，部分区域需进度。",
+          "id": "NATIVE.TOUHOU-MINI-MAP07.alt-2"
+        }
+      ]
+    },
+    {
+      "id": "NATIVE.TOUHOU-MINI-MAP08",
+      "number": 8,
+      "variants": [
+        {
+          "text": "再次打开魔法森林，起手牌和上回不一样。你怎么开？",
+          "scene": "重开时把什么改一下",
+          "question_type": "situational_action",
+          "source_ids": [
+            "THMINIMAP_STORE",
+            "THMINIMAP_ACH",
+            "THMINIMAP_PLAY"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "沿上回的大致布局，把树地接好",
+              "signal": "practice_seeker"
+            },
+            {
+              "id": "B",
+              "label": "先看看这回能不能拼出新形状",
+              "signal": "play_inventor"
+            }
+          ],
+          "design_purpose": "首关相同地图重试时随机牌堆变化，目标可选。",
+          "interpretation_boundary": "以单人随机地景、转向接边、数字条件、爱心、地区与评分为准。初始拼图即可作答，部分区域需进度。",
+          "id": "NATIVE.TOUHOU-MINI-MAP08.primary"
+        },
+        {
+          "text": "新的一局里第一块小镇出现得很早。你会怎么放？",
+          "scene": "重开时把什么改一下",
+          "question_type": "situational_action",
+          "source_ids": [
+            "THMINIMAP_STORE"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "靠近开头，早点围出一处村落",
+              "signal": "cozy_resident"
+            },
+            {
+              "id": "B",
+              "label": "摆在外侧，给后来道路留空",
+              "signal": "systems_builder"
+            }
+          ],
+          "design_purpose": "首关相同地图重试时随机牌堆变化，目标可选。",
+          "interpretation_boundary": "以单人随机地景、转向接边、数字条件、爱心、地区与评分为准。初始拼图即可作答，部分区域需进度。",
+          "id": "NATIVE.TOUHOU-MINI-MAP08.alt-1"
+        },
+        {
+          "text": "第一次看到带奖励的特殊地景。旁边还有普通空边，你先顾什么？",
+          "scene": "重开时把什么改一下",
+          "question_type": "situational_action",
+          "source_ids": [
+            "THMINIMAP_STORE",
+            "THMINIMAP_GUIDE"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "先用普通地景做底，之后再回头看",
+              "signal": "systems_builder"
+            },
+            {
+              "id": "B",
+              "label": "先想办法完成这片的条件",
+              "signal": "quest_board"
+            }
+          ],
+          "design_purpose": "首关相同地图重试时随机牌堆变化，目标可选。",
+          "interpretation_boundary": "以单人随机地景、转向接边、数字条件、爱心、地区与评分为准。初始拼图即可作答，部分区域需进度。",
+          "id": "NATIVE.TOUHOU-MINI-MAP08.alt-2"
+        }
+      ]
+    },
+    {
+      "id": "NATIVE.TOUHOU-MINI-MAP09",
+      "number": 9,
+      "variants": [
+        {
+          "text": "回想第一次拼完一片地，最先记起来的是什么？",
+          "scene": "第一次完成拼图的印象",
+          "question_type": "experience_reflection",
+          "source_ids": [
+            "THMINIMAP_STORE",
+            "THMINIMAP_PLAY"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "零散的树和河慢慢成了一个地方",
+              "signal": "growth_keeper"
+            },
+            {
+              "id": "B",
+              "label": "最后一块终于正好补上",
+              "signal": "puzzle_breaker"
+            }
+          ],
+          "design_purpose": "首张可答的版图生成、林地和小人。",
+          "interpretation_boundary": "以单人随机地景、转向接边、数字条件、爱心、地区与评分为准。初始拼图即可作答，部分区域需进度。",
+          "id": "NATIVE.TOUHOU-MINI-MAP09.primary"
+        },
+        {
+          "text": "看到灵梦沿着地景走，你更回味哪部分？",
+          "scene": "第一次完成拼图的印象",
+          "question_type": "experience_reflection",
+          "source_ids": [
+            "THMINIMAP_STORE",
+            "THMINIMAP_PLAY"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "她在图上的行走路线很有意思",
+              "signal": "social_spark"
+            },
+            {
+              "id": "B",
+              "label": "小人在自己拼好的村子里活动",
+              "signal": "cozy_resident"
+            }
+          ],
+          "design_purpose": "首张可答的版图生成、林地和小人。",
+          "interpretation_boundary": "以单人随机地景、转向接边、数字条件、爱心、地区与评分为准。初始拼图即可作答，部分区域需进度。",
+          "id": "NATIVE.TOUHOU-MINI-MAP09.alt-1"
+        },
+        {
+          "text": "第一张图里你印象最深的地方在哪儿？",
+          "scene": "第一次完成拼图的印象",
+          "question_type": "experience_reflection",
+          "source_ids": [
+            "THMINIMAP_STORE"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "安静的小镇和旁边的田",
+              "signal": "cozy_resident"
+            },
+            {
+              "id": "B",
+              "label": "沿森林伸出去的一条没走完的路",
+              "signal": "wanderer"
+            }
+          ],
+          "design_purpose": "首张可答的版图生成、林地和小人。",
+          "interpretation_boundary": "以单人随机地景、转向接边、数字条件、爱心、地区与评分为准。初始拼图即可作答，部分区域需进度。",
+          "id": "NATIVE.TOUHOU-MINI-MAP09.alt-2"
+        }
+      ]
+    },
+    {
+      "id": "NATIVE.TOUHOU-MINI-MAP10",
+      "number": 10,
+      "variants": [
+        {
+          "text": "你喜欢数字牌的哪一点？",
+          "scene": "数字要求和得分反馈",
+          "question_type": "experience_reflection",
+          "source_ids": [
+            "THMINIMAP_GUIDE",
+            "THMINIMAP_PLAY"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "完成后分数真的往上走一截",
+              "signal": "feedback_engine"
+            },
+            {
+              "id": "B",
+              "label": "能把相连的地块刚好凑到要求",
+              "signal": "puzzle_breaker"
+            }
+          ],
+          "design_purpose": "前几局即可通过得分、打叉和转向反馈回答。",
+          "interpretation_boundary": "以单人随机地景、转向接边、数字条件、爱心、地区与评分为准。初始拼图即可作答，部分区域需进度。",
+          "id": "NATIVE.TOUHOU-MINI-MAP10.primary"
+        },
+        {
+          "text": "某块地转一圈之后，终于两个方向都接上。你更喜欢什么？",
+          "scene": "数字要求和得分反馈",
+          "question_type": "experience_reflection",
+          "source_ids": [
+            "THMINIMAP_STORE",
+            "THMINIMAP_GUIDE"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "归整之后接口恰好合得上",
+              "signal": "puzzle_breaker"
+            },
+            {
+              "id": "B",
+              "label": "换了方向，景色也和刚才不一样",
+              "signal": "style_director"
+            }
+          ],
+          "design_purpose": "前几局即可通过得分、打叉和转向反馈回答。",
+          "interpretation_boundary": "以单人随机地景、转向接边、数字条件、爱心、地区与评分为准。初始拼图即可作答，部分区域需进度。",
+          "id": "NATIVE.TOUHOU-MINI-MAP10.alt-1"
+        },
+        {
+          "text": "看自己的结算时，你通常先看哪里？",
+          "scene": "数字要求和得分反馈",
+          "question_type": "experience_reflection",
+          "source_ids": [
+            "THMINIMAP_STORE",
+            "THMINIMAP_PLAY"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "拼出来这片从远处看是什么样",
+              "signal": "style_director"
+            },
+            {
+              "id": "B",
+              "label": "这一局比分到哪里了",
+              "signal": "rank_worker"
+            }
+          ],
+          "design_purpose": "前几局即可通过得分、打叉和转向反馈回答。",
+          "interpretation_boundary": "以单人随机地景、转向接边、数字条件、爱心、地区与评分为准。初始拼图即可作答，部分区域需进度。",
+          "id": "NATIVE.TOUHOU-MINI-MAP10.alt-2"
+        }
+      ]
+    },
+    {
+      "id": "NATIVE.TOUHOU-MINI-MAP11",
+      "number": 11,
+      "variants": [
+        {
+          "text": "你最想回看的是哪种《东方迷你乡》地景？",
+          "scene": "地图和地区的样子",
+          "question_type": "experience_reflection",
+          "source_ids": [
+            "THMINIMAP_STORE"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "顺着河道转出去的几段",
+              "signal": "wanderer"
+            },
+            {
+              "id": "B",
+              "label": "几块林地围起来的一片村景",
+              "signal": "cozy_resident"
+            }
+          ],
+          "design_purpose": "开局河城、已解锁地图或看总览各有真实回顾。",
+          "interpretation_boundary": "以单人随机地景、转向接边、数字条件、爱心、地区与评分为准。初始拼图即可作答，部分区域需进度。",
+          "id": "NATIVE.TOUHOU-MINI-MAP11.primary"
+        },
+        {
+          "text": "从魔法森林切到迷途竹林，你最期待什么变了？",
+          "scene": "地图和地区的样子",
+          "question_type": "experience_reflection",
+          "source_ids": [
+            "THMINIMAP_STORE",
+            "THMINIMAP_ACH",
+            "THMINIMAP_PLAY"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "看看有什么新的生态板块",
+              "signal": "collector"
+            },
+            {
+              "id": "B",
+              "label": "能拼出不同样的小路",
+              "signal": "wanderer"
+            }
+          ],
+          "design_purpose": "开局河城、已解锁地图或看总览各有真实回顾。",
+          "interpretation_boundary": "以单人随机地景、转向接边、数字条件、爱心、地区与评分为准。初始拼图即可作答，部分区域需进度。",
+          "id": "NATIVE.TOUHOU-MINI-MAP11.alt-1"
+        },
+        {
+          "text": "第一次打开整张幻想乡大图，你最留意哪里？",
+          "scene": "地图和地区的样子",
+          "question_type": "experience_reflection",
+          "source_ids": [
+            "THMINIMAP_STORE"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "自己那块地在整张图什么位置",
+              "signal": "puzzle_breaker"
+            },
+            {
+              "id": "B",
+              "label": "其他区域长什么样、还能去哪儿",
+              "signal": "wanderer"
+            }
+          ],
+          "design_purpose": "开局河城、已解锁地图或看总览各有真实回顾。",
+          "interpretation_boundary": "以单人随机地景、转向接边、数字条件、爱心、地区与评分为准。初始拼图即可作答，部分区域需进度。",
+          "id": "NATIVE.TOUHOU-MINI-MAP11.alt-2"
+        }
+      ]
+    },
+    {
+      "id": "NATIVE.TOUHOU-MINI-MAP12",
+      "number": 12,
+      "variants": [
+        {
+          "text": "再玩一次，你想把上一张里哪一点接得更好？",
+          "scene": "什么会让你再开一轮",
+          "question_type": "experience_reflection",
+          "source_ids": [
+            "THMINIMAP_STORE"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "少留几处接了却没通的边",
+              "signal": "practice_seeker"
+            },
+            {
+              "id": "B",
+              "label": "让小镇、林子和河的边界更顺眼",
+              "signal": "style_director"
+            }
+          ],
+          "design_purpose": "放地、爱心及小人成长分别可回答。",
+          "interpretation_boundary": "以单人随机地景、转向接边、数字条件、爱心、地区与评分为准。初始拼图即可作答，部分区域需进度。",
+          "id": "NATIVE.TOUHOU-MINI-MAP12.primary"
+        },
+        {
+          "text": "当爱心积够能把地景接下去，你最有感觉的是？",
+          "scene": "什么会让你再开一轮",
+          "question_type": "experience_reflection",
+          "source_ids": [
+            "THMINIMAP_STORE",
+            "THMINIMAP_GUIDE",
+            "THMINIMAP_PLAY"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "没铺完的河道可以再往前伸",
+              "signal": "wanderer"
+            },
+            {
+              "id": "B",
+              "label": "等够资源后能继续完成自己在做的图",
+              "signal": "growth_keeper"
+            }
+          ],
+          "design_purpose": "放地、爱心及小人成长分别可回答。",
+          "interpretation_boundary": "以单人随机地景、转向接边、数字条件、爱心、地区与评分为准。初始拼图即可作答，部分区域需进度。",
+          "id": "NATIVE.TOUHOU-MINI-MAP12.alt-1"
+        },
+        {
+          "text": "重开还是留在现有地图，你更愿意为什么多玩一阵？",
+          "scene": "什么会让你再开一轮",
+          "question_type": "experience_reflection",
+          "source_ids": [
+            "THMINIMAP_STORE",
+            "THMINIMAP_PLAY"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "想再看看小人在眼前的村子里走",
+              "signal": "cozy_resident"
+            },
+            {
+              "id": "B",
+              "label": "想看看另一叠随机板块会拼成什么",
+              "signal": "play_inventor"
+            }
+          ],
+          "design_purpose": "放地、爱心及小人成长分别可回答。",
+          "interpretation_boundary": "以单人随机地景、转向接边、数字条件、爱心、地区与评分为准。初始拼图即可作答，部分区域需进度。",
+          "id": "NATIVE.TOUHOU-MINI-MAP12.alt-2"
+        }
+      ]
+    }
+  ],
+  "version": "0.5.0+5d6d926a7eb6"
+}

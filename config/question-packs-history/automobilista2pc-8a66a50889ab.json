@@ -1,0 +1,1030 @@
+{
+  "id": "automobilista2pc",
+  "title": "Automobilista 2（模拟赛车）",
+  "game_ids": [
+    "steam-1066890"
+  ],
+  "scope": "Windows 普通本体，单人周末、试车日、本机可进计时、自订赛季、展厅和回放。",
+  "author_review": "edition_verified_official_mechanics_checked_and_copy_reviewed",
+  "player_trial": "not_performed",
+  "status": "released_exploratory",
+  "editorial_notes": [
+    "正式商店名 Automobilista 2，无内置简中；中文 Steam 评测已过门槛，AMS2 为常用简称。",
+    "仅采用已公开正式版本和基础内容，保留相应天气/回放按钮可用性条件，排除付费赛道、多人和职业路线图。",
+    "12 道专属加 4 道跨游戏题，最多补问 2 道，每道专属题可换两次。"
+  ],
+  "modes": [
+    {
+      "id": "default",
+      "label": "Automobilista 2 · PC 本体单人",
+      "initial_variants": {}
+    }
+  ],
+  "slots": [
+    {
+      "id": "AMS2PC01",
+      "number": 1,
+      "scene": "手头这点时间给哪种模式",
+      "variants": [
+        {
+          "id": "AMS2PC01.V1",
+          "scene": "Interlagos 的两种开场",
+          "text": "Interlagos GP 只够玩十几分钟。你会开 Test Day 自己看一圈，还是开一个短周末和 AI 比？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "AMS2_MODES",
+            "AMS2_TRACKS"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "自己试，想慢慢认一认这里",
+              "signal": "play_inventor"
+            },
+            {
+              "id": "B",
+              "label": "短周末，今天想有一张完整成绩",
+              "signal": "feedback_engine"
+            }
+          ],
+          "design_purpose": "从三个本体入口挑一次所需的体验。",
+          "interpretation_boundary": "仅指本人已打开的 Windows 本体游戏画面或已有本机记录。"
+        },
+        {
+          "id": "AMS2PC01.ALT1",
+          "scene": "伊巴拉选计时还是试车",
+          "text": "伊巴拉今天还是选 G40。你会开计时模式留下一个圈速，还是开试车日随便看看？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "AMS2_MODES",
+            "AMS2_TRACKS",
+            "AMS2_CARS"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "开试车日，先看看这一带长什么样",
+              "signal": "play_inventor"
+            },
+            {
+              "id": "B",
+              "label": "开计时，有个数字下次好对比",
+              "signal": "practice_seeker"
+            }
+          ],
+          "design_purpose": "从三个本体入口挑一次所需的体验。",
+          "interpretation_boundary": "仅指本人已打开的 Windows 本体游戏画面或已有本机记录。"
+        },
+        {
+          "id": "AMS2PC01.ALT2",
+          "scene": "维洛西塔周末的时长",
+          "text": "你套用了维洛西塔的赛事预设，今晚来不及玩原长度。你会把赛程比例调短，还是暂时只开试车日？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "AMS2_TRACKS",
+            "AMS2_MODES",
+            "AMS2_UI"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "调短，还是想走完一个赛程",
+              "signal": "feedback_engine"
+            },
+            {
+              "id": "B",
+              "label": "试车日，留着原长度下次再比",
+              "signal": "pace_flexible"
+            }
+          ],
+          "design_purpose": "从三个本体入口挑一次所需的体验。",
+          "interpretation_boundary": "仅指本人已打开的 Windows 本体游戏画面或已有本机记录。"
+        }
+      ]
+    },
+    {
+      "id": "AMS2PC02",
+      "number": 2,
+      "scene": "选车要熟悉还是有变化",
+      "variants": [
+        {
+          "id": "AMS2PC02.V1",
+          "scene": "同一游戏地点换成卡丁车",
+          "text": "昨天玩的是 Interlagos GP。今天你想保留这条赛道换 Formula Junior，还是换到 3 号布局玩四冲程卡丁车？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "AMS2_TRACKS",
+            "AMS2_CARS"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "换卡丁车，这次想连场地都换一种",
+              "signal": "play_inventor"
+            },
+            {
+              "id": "B",
+              "label": "换 Formula Junior，想在熟悉的图上认识新车",
+              "signal": "practice_seeker"
+            }
+          ],
+          "design_purpose": "把基础车型之间的差异变成一局的选择。",
+          "interpretation_boundary": "仅指本人已打开的 Windows 本体游戏画面或已有本机记录。"
+        },
+        {
+          "id": "AMS2PC02.ALT1",
+          "scene": "奥尔顿的两款车",
+          "text": "奥尔顿已经选好，Ginetta G40 和 P2 都能开。你先选这阵子最熟的 G40，还是很少碰的 P2？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "AMS2_TRACKS",
+            "AMS2_CARS"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "G40，我知道上次玩到哪儿了",
+              "signal": "practice_seeker"
+            },
+            {
+              "id": "B",
+              "label": "P2，想听听完全不同的声音",
+              "signal": "play_inventor"
+            }
+          ],
+          "design_purpose": "把基础车型之间的差异变成一局的选择。",
+          "interpretation_boundary": "仅指本人已打开的 Windows 本体游戏画面或已有本机记录。"
+        },
+        {
+          "id": "AMS2PC02.ALT2",
+          "scene": "G40 和巴西 Stock Car",
+          "text": "维洛西塔先看过 G40 的展车，旁边菜单也能选巴西 Stock Car。你会继续玩 G40，还是先逛一眼 Stock Car 的展厅？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "AMS2_TRACKS",
+            "AMS2_CARS",
+            "AMS2_STOCK",
+            "AMS2_UI"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "逛 Stock Car 展厅，想看它和 G40 的区别",
+              "signal": "style_director"
+            },
+            {
+              "id": "B",
+              "label": "玩 G40，想把刚起的兴致带到单人赛",
+              "signal": "feedback_engine"
+            }
+          ],
+          "design_purpose": "把基础车型之间的差异变成一局的选择。",
+          "interpretation_boundary": "仅指本人已打开的 Windows 本体游戏画面或已有本机记录。"
+        }
+      ]
+    },
+    {
+      "id": "AMS2PC03",
+      "number": 3,
+      "scene": "在哪个年代的画面开一局",
+      "variants": [
+        {
+          "id": "AMS2PC03.V1",
+          "scene": "伊莫拉今昔",
+          "text": "伊莫拉的现代和 1972 布局都可选。新的一场你会选熟悉的现代版，还是先看看 1972 的场地？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "AMS2_TRACKS",
+            "AMS2_MODES"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "现代版，想接着上次的节奏",
+              "signal": "practice_seeker"
+            },
+            {
+              "id": "B",
+              "label": "1972 版，想看看老布局哪里不同",
+              "signal": "play_inventor"
+            }
+          ],
+          "design_purpose": "围绕基础历史布局与现在布局的选择。",
+          "interpretation_boundary": "仅指本人已打开的 Windows 本体游戏画面或已有本机记录。"
+        },
+        {
+          "id": "AMS2PC03.ALT1",
+          "scene": "老车放进历史场地",
+          "text": "你已经选了 Formula V10 Gen2。要把它放在 1972 版伊莫拉看看画面，还是选熟悉的 Interlagos GP 开周末？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "AMS2_TRACKS",
+            "AMS2_CARS",
+            "AMS2_MODES"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "Interlagos，熟场地更容易看出这台车的特色",
+              "signal": "practice_seeker"
+            },
+            {
+              "id": "B",
+              "label": "伊莫拉，想自己拼一次平时见不到的组合",
+              "signal": "creative_edit_trial"
+            }
+          ],
+          "design_purpose": "围绕基础历史布局与现在布局的选择。",
+          "interpretation_boundary": "仅指本人已打开的 Windows 本体游戏画面或已有本机记录。"
+        },
+        {
+          "id": "AMS2PC03.ALT2",
+          "scene": "Ibarra 与巴西赛道",
+          "text": "自订赛事还有一个场地想换。你会加厄瓜多尔的伊巴拉，还是留巴西的维洛西塔当最后一站？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "AMS2_TRACKS",
+            "AMS2_CHAMP"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "加伊巴拉，想把两个地方的场景放在一季",
+              "signal": "play_inventor"
+            },
+            {
+              "id": "B",
+              "label": "留维洛西塔，想把熟悉的场地留到最后",
+              "signal": "systems_builder"
+            }
+          ],
+          "design_purpose": "围绕基础历史布局与现在布局的选择。",
+          "interpretation_boundary": "仅指本人已打开的 Windows 本体游戏画面或已有本机记录。"
+        }
+      ]
+    },
+    {
+      "id": "AMS2PC04",
+      "number": 4,
+      "scene": "怎么排自己的锦标赛",
+      "variants": [
+        {
+          "id": "AMS2PC04.V1",
+          "scene": "前八积分或既定方案",
+          "text": "给巴西 Stock Car 的自订赛季选积分方案。你会试试前八名有分的规则，还是照你常用的方案开？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "AMS2_CHAMP",
+            "AMS2_POINTS",
+            "AMS2_STOCK"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "常用方案，每一站都有旧经验可以对照",
+              "signal": "practice_seeker"
+            },
+            {
+              "id": "B",
+              "label": "前八有分，想看看这季积分表会是什么样",
+              "signal": "creative_edit_trial"
+            }
+          ],
+          "design_purpose": "围绕已支持的赛历与积分面板安排赛季。",
+          "interpretation_boundary": "仅指本人已打开的 Windows 本体游戏画面或已有本机记录。"
+        },
+        {
+          "id": "AMS2PC04.ALT1",
+          "scene": "两条赛道如何放进赛历",
+          "text": "G40 的小赛季排到了最后一站。你会用已经熟悉的奥尔顿收尾，还是选还没在正式赛里玩过的维洛西塔？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "AMS2_CHAMP",
+            "AMS2_TRACKS",
+            "AMS2_CARS"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "用奥尔顿，想把熟悉的赛道留到最后",
+              "signal": "systems_builder"
+            },
+            {
+              "id": "B",
+              "label": "用维洛西塔，想让最后一站还有新鲜感",
+              "signal": "play_inventor"
+            }
+          ],
+          "design_purpose": "围绕已支持的赛历与积分面板安排赛季。",
+          "interpretation_boundary": "仅指本人已打开的 Windows 本体游戏画面或已有本机记录。"
+        },
+        {
+          "id": "AMS2PC04.ALT2",
+          "scene": "预设入口还是自订",
+          "text": "你想体验一段巴西 Stock Car 赛季。你会先打开已经排好的锦标赛，还是只挑几站自己熟的场地另建一个？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "AMS2_STORE",
+            "AMS2_CHAMP",
+            "AMS2_STOCK"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "另建一季，想让赛历只有自己常玩的几站",
+              "signal": "creative_edit_trial"
+            },
+            {
+              "id": "B",
+              "label": "开排好的，想看游戏原本怎么组织一季",
+              "signal": "systems_builder"
+            }
+          ],
+          "design_purpose": "围绕已支持的赛历与积分面板安排赛季。",
+          "interpretation_boundary": "仅指本人已打开的 Windows 本体游戏画面或已有本机记录。"
+        }
+      ]
+    },
+    {
+      "id": "AMS2PC05",
+      "number": 5,
+      "scene": "选天气要稳定还是有变化",
+      "variants": [
+        {
+          "id": "AMS2PC05.V1",
+          "scene": "固定晴或添加阴天",
+          "text": "Interlagos 单人周末的天气菜单已经打开。你会整场留在晴天，还是加一段阴天看看前后画面？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "AMS2_TRACKS",
+            "AMS2_WEATHER",
+            "AMS2_UI"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "整场晴天，方便和之前那场比较",
+              "signal": "practice_seeker"
+            },
+            {
+              "id": "B",
+              "label": "加阴天，想从回放里看环境怎么变",
+              "signal": "style_director"
+            }
+          ],
+          "design_purpose": "只比较单人环境设置本身。",
+          "interpretation_boundary": "仅指本人已打开的 Windows 本体游戏画面或已有本机记录。"
+        },
+        {
+          "id": "AMS2PC05.ALT1",
+          "scene": "历史日期或自己排天气",
+          "text": "你选的单人赛道能读取这天的历史天气。会用现成数据，还是自己排晴、阴这两格？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "AMS2_WEATHER"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "自己排两格，这场想按自己构想的样子开",
+              "signal": "creative_edit_trial"
+            },
+            {
+              "id": "B",
+              "label": "读历史数据，想看看游戏还原出什么",
+              "signal": "play_inventor"
+            }
+          ],
+          "design_purpose": "只比较单人环境设置本身。",
+          "interpretation_boundary": "仅指本人已打开的 Windows 本体游戏画面或已有本机记录。"
+        },
+        {
+          "id": "AMS2PC05.ALT2",
+          "scene": "1972 伊莫拉的模拟起始时间",
+          "text": "在 1972 版伊莫拉开周末前，你想留游戏预设时间，还是换到傍晚看看老场地？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "AMS2_TRACKS",
+            "AMS2_WEATHER",
+            "AMS2_MODES"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "留预设，看游戏给老布局配了什么样子",
+              "signal": "navigation_information_review"
+            },
+            {
+              "id": "B",
+              "label": "开到傍晚，想多看一份光线变化",
+              "signal": "style_director"
+            }
+          ],
+          "design_purpose": "只比较单人环境设置本身。",
+          "interpretation_boundary": "仅指本人已打开的 Windows 本体游戏画面或已有本机记录。"
+        }
+      ]
+    },
+    {
+      "id": "AMS2PC06",
+      "number": 6,
+      "scene": "屏幕要留哪些东西",
+      "variants": [
+        {
+          "id": "AMS2PC06.V1",
+          "scene": "HUD 静态赛道图",
+          "text": "奥尔顿已经很熟了。你会给 HUD 留着静态赛道图，还是关掉给画面腾地方？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "AMS2_TRACKS",
+            "AMS2_UI"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "关掉，想多看一点周围的场景",
+              "signal": "style_director"
+            },
+            {
+              "id": "B",
+              "label": "留图，想随时知道游戏显示自己在哪一段",
+              "signal": "navigation_information_review"
+            }
+          ],
+          "design_purpose": "选择显示、展车浏览和赛后镜头。",
+          "interpretation_boundary": "仅指本人已打开的 Windows 本体游戏画面或已有本机记录。"
+        },
+        {
+          "id": "AMS2PC06.ALT1",
+          "scene": "Ginetta 展厅角度",
+          "text": "进展厅以后，G40 的原角度能看整车，环绕镜头还能看别的细节。只想看一会儿，你会怎么逛？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "AMS2_CARS",
+            "AMS2_UI"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "留原角度，看整体配色够不够喜欢",
+              "signal": "style_director"
+            },
+            {
+              "id": "B",
+              "label": "转一圈，想找第一眼没看到的地方",
+              "signal": "play_inventor"
+            }
+          ],
+          "design_purpose": "选择显示、展车浏览和赛后镜头。",
+          "interpretation_boundary": "仅指本人已打开的 Windows 本体游戏画面或已有本机记录。"
+        },
+        {
+          "id": "AMS2PC06.ALT2",
+          "scene": "车内或赛道回放",
+          "text": "你留了伊巴拉一场比赛的回放。现在打开它，会先看整场场地镜头，还是先换车内看看当时的画面？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "AMS2_TRACKS",
+            "AMS2_REPLAY",
+            "AMS2_UI"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "车内画面，想先找回自己当时的感受",
+              "signal": "style_director"
+            },
+            {
+              "id": "B",
+              "label": "场地镜头，想看看同一段旁观是什么样",
+              "signal": "play_inventor"
+            }
+          ],
+          "design_purpose": "选择显示、展车浏览和赛后镜头。",
+          "interpretation_boundary": "仅指本人已打开的 Windows 本体游戏画面或已有本机记录。"
+        }
+      ]
+    },
+    {
+      "id": "AMS2PC07",
+      "number": 7,
+      "scene": "一局结束后先留什么",
+      "variants": [
+        {
+          "id": "AMS2PC07.V1",
+          "scene": "赛后一份成绩或回放",
+          "text": "Interlagos 短赛已经结束，成绩和回放都可看。你想先看看排名，还是把回放留给下次？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "AMS2_TRACKS",
+            "AMS2_REPLAY",
+            "AMS2_UI"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "先看排名，想知道这场最后怎么结算",
+              "signal": "management_status_review"
+            },
+            {
+              "id": "B",
+              "label": "先存回放，想把这一场本身留下来",
+              "signal": "game_recording"
+            }
+          ],
+          "design_purpose": "选择即时查看、保存记录或开启新的模式。",
+          "interpretation_boundary": "仅指本人已打开的 Windows 本体游戏画面或已有本机记录。"
+        },
+        {
+          "id": "AMS2PC07.ALT1",
+          "scene": "旧赛季影片或下一站",
+          "text": "图库里还有上一站的回放，G40 自订赛季也能开下一站。你今天先补看，还是继续往下玩？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "AMS2_CARS",
+            "AMS2_CHAMP",
+            "AMS2_REPLAY"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "继续，今天想推进一点联赛进度",
+              "signal": "feedback_engine"
+            },
+            {
+              "id": "B",
+              "label": "补看，上一站有一段始终想重看",
+              "signal": "game_recording"
+            }
+          ],
+          "design_purpose": "选择即时查看、保存记录或开启新的模式。",
+          "interpretation_boundary": "仅指本人已打开的 Windows 本体游戏画面或已有本机记录。"
+        },
+        {
+          "id": "AMS2PC07.ALT2",
+          "scene": "计时表或周末赛",
+          "text": "在伊巴拉计时后，已经有个愿意记住的圈速。剩下的时间是再留一笔对照，还是换单人周末？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "AMS2_TRACKS",
+            "AMS2_MODES"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "再试一轮，想知道这份成绩能不能复现",
+              "signal": "practice_seeker"
+            },
+            {
+              "id": "B",
+              "label": "换周末，同个场地想体验另一种玩法",
+              "signal": "play_inventor"
+            }
+          ],
+          "design_purpose": "选择即时查看、保存记录或开启新的模式。",
+          "interpretation_boundary": "仅指本人已打开的 Windows 本体游戏画面或已有本机记录。"
+        }
+      ]
+    },
+    {
+      "id": "AMS2PC08",
+      "number": 8,
+      "scene": "排位和正赛怎么放在一起",
+      "variants": [
+        {
+          "id": "AMS2PC08.V1",
+          "scene": "奥尔顿的排位与短赛",
+          "text": "奥尔顿的单人周末还没开始。时间只够加一个环节，你会先做排位，还是直接留给正赛？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "AMS2_MODES",
+            "AMS2_TRACKS",
+            "AMS2_UI"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "正赛，今天想从发车看到最后结算",
+              "signal": "feedback_engine"
+            },
+            {
+              "id": "B",
+              "label": "排位，想看看这次大概排到哪儿",
+              "signal": "rank_worker"
+            }
+          ],
+          "design_purpose": "把单人赛事结构用作决策，不提供实际驾驶建议。",
+          "interpretation_boundary": "仅指本人已打开的 Windows 本体游戏画面或已有本机记录。"
+        },
+        {
+          "id": "AMS2PC08.ALT1",
+          "scene": "Stock Car 预设赛程",
+          "text": "巴西 Stock Car 的赛事预设选好了。你会先按原赛程玩一回，还是用时长比例做个更短的版本？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "AMS2_STOCK",
+            "AMS2_UI"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "原赛程，想体验它按怎样的节奏进行",
+              "signal": "systems_builder"
+            },
+            {
+              "id": "B",
+              "label": "调短，需要保证今晚玩得完",
+              "signal": "pace_flexible"
+            }
+          ],
+          "design_purpose": "把单人赛事结构用作决策，不提供实际驾驶建议。",
+          "interpretation_boundary": "仅指本人已打开的 Windows 本体游戏画面或已有本机记录。"
+        },
+        {
+          "id": "AMS2PC08.ALT2",
+          "scene": "选单一车类或混合",
+          "text": "你为周末赛挑了 P2，菜单也能配多组 AI。你会只留 P2，还是另外选一组，看看不同组怎么一起结算？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "AMS2_CARS",
+            "AMS2_STORE",
+            "AMS2_UI"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "再加一组，想看一场有两条成绩线的比赛",
+              "signal": "systems_builder"
+            },
+            {
+              "id": "B",
+              "label": "只留 P2，想清清楚楚比较同组成绩",
+              "signal": "practice_seeker"
+            }
+          ],
+          "design_purpose": "把单人赛事结构用作决策，不提供实际驾驶建议。",
+          "interpretation_boundary": "仅指本人已打开的 Windows 本体游戏画面或已有本机记录。"
+        }
+      ]
+    },
+    {
+      "id": "AMS2PC09",
+      "number": 9,
+      "scene": "哪个本体场地最有印象",
+      "variants": [
+        {
+          "id": "AMS2PC09.V1",
+          "scene": "伊莫拉的记忆选哪份",
+          "text": "现代和 1972 的伊莫拉都玩过。现在挑一个写进游戏日记，你会记已经熟起来的现代版，还是头一次看见的老场地？",
+          "question_type": "experience_reflection",
+          "source_ids": [
+            "AMS2_TRACKS",
+            "AMS2_MODES"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "现代版，记得自己怎样慢慢摸熟地图",
+              "signal": "practice_seeker"
+            },
+            {
+              "id": "B",
+              "label": "1972 版，记得原来老场地是这个样子",
+              "signal": "play_inventor"
+            }
+          ],
+          "design_purpose": "回顾在游戏里见过的不同布局。",
+          "interpretation_boundary": "仅指本人已打开的 Windows 本体游戏画面或已有本机记录。"
+        },
+        {
+          "id": "AMS2PC09.ALT1",
+          "scene": "Interlagos 的大赛道与小赛道",
+          "text": "Interlagos 的 GP 和卡丁车 3 号布局都试过。更想留下哪次的画面？",
+          "question_type": "experience_reflection",
+          "source_ids": [
+            "AMS2_TRACKS",
+            "AMS2_CARS"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "卡丁车，没想到同个地方能玩得这么不同",
+              "signal": "play_inventor"
+            },
+            {
+              "id": "B",
+              "label": "GP，习惯这片场地之后还想回去看看",
+              "signal": "style_director"
+            }
+          ],
+          "design_purpose": "回顾在游戏里见过的不同布局。",
+          "interpretation_boundary": "仅指本人已打开的 Windows 本体游戏画面或已有本机记录。"
+        },
+        {
+          "id": "AMS2PC09.ALT2",
+          "scene": "哪一站留下完整印象",
+          "text": "奥尔顿和维洛西塔都已玩过。最想重温的一场，是看到熟悉布局的那场，还是名次更意外的一场？",
+          "question_type": "experience_reflection",
+          "source_ids": [
+            "AMS2_TRACKS",
+            "AMS2_MODES",
+            "AMS2_REPLAY"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "布局熟的那场，记得比赛经过哪几个地方",
+              "signal": "style_director"
+            },
+            {
+              "id": "B",
+              "label": "名次意外那场，最记得结算时自己的反应",
+              "signal": "rank_worker"
+            }
+          ],
+          "design_purpose": "回顾在游戏里见过的不同布局。",
+          "interpretation_boundary": "仅指本人已打开的 Windows 本体游戏画面或已有本机记录。"
+        }
+      ]
+    },
+    {
+      "id": "AMS2PC10",
+      "number": 10,
+      "scene": "排行榜以外最想记住什么",
+      "variants": [
+        {
+          "id": "AMS2PC10.V1",
+          "scene": "巴西小赛季的两个节点",
+          "text": "给 Stock Car 自订过一季。印象更深的是第一眼看见自己排的赛历，还是最后积分表真正填满的时候？",
+          "question_type": "experience_reflection",
+          "source_ids": [
+            "AMS2_STOCK",
+            "AMS2_CHAMP",
+            "AMS2_POINTS"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "积分填满那刻，终于看得出一季做了什么",
+              "signal": "feedback_engine"
+            },
+            {
+              "id": "B",
+              "label": "赛历排好那刻，已经能想象每站是什么样",
+              "signal": "systems_builder"
+            }
+          ],
+          "design_purpose": "从个人已完成赛事或赛季回忆偏好。",
+          "interpretation_boundary": "仅指本人已打开的 Windows 本体游戏画面或已有本机记录。"
+        },
+        {
+          "id": "AMS2PC10.ALT1",
+          "scene": "第一次跨组单人比赛",
+          "text": "P2 和另外一组同场玩过。现在说起那次，更想聊同组结果，还是两组一起出现在画面的样子？",
+          "question_type": "experience_reflection",
+          "source_ids": [
+            "AMS2_CARS",
+            "AMS2_STORE",
+            "AMS2_UI"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "同组结果，想到的还是自己在一组里的位置",
+              "signal": "rank_worker"
+            },
+            {
+              "id": "B",
+              "label": "同场画面，换了形式以后看起来很新鲜",
+              "signal": "play_inventor"
+            }
+          ],
+          "design_purpose": "从个人已完成赛事或赛季回忆偏好。",
+          "interpretation_boundary": "仅指本人已打开的 Windows 本体游戏画面或已有本机记录。"
+        },
+        {
+          "id": "AMS2PC10.ALT2",
+          "scene": "短赛预设没用够的一次",
+          "text": "你把 Series Preset 缩短玩过。回想这场，最满意的是当天能完整收尾，还是第一次看清它原本由哪些环节组成？",
+          "question_type": "experience_reflection",
+          "source_ids": [
+            "AMS2_UI",
+            "AMS2_MODES"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "弄清环节，之后知道自己更喜欢哪一段",
+              "signal": "systems_builder"
+            },
+            {
+              "id": "B",
+              "label": "能收尾，那天终于在空闲里打完一场",
+              "signal": "pace_flexible"
+            }
+          ],
+          "design_purpose": "从个人已完成赛事或赛季回忆偏好。",
+          "interpretation_boundary": "仅指本人已打开的 Windows 本体游戏画面或已有本机记录。"
+        }
+      ]
+    },
+    {
+      "id": "AMS2PC11",
+      "number": 11,
+      "scene": "回放有没有给出新发现",
+      "variants": [
+        {
+          "id": "AMS2PC11.V1",
+          "scene": "同一镜头放慢或换视角",
+          "text": "回看一场有存档的比赛，你是靠换镜头看见了新东西，还是靠往回拉再看一遍才发现细节？",
+          "question_type": "experience_reflection",
+          "source_ids": [
+            "AMS2_UI",
+            "AMS2_REPLAY"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "换镜头，当时只看到自己的那一边",
+              "signal": "play_inventor"
+            },
+            {
+              "id": "B",
+              "label": "往回拉，同一个画面也值得再看一次",
+              "signal": "game_recording"
+            }
+          ],
+          "design_purpose": "回顾现有回放和展车画面，不承诺会场都能保存。",
+          "interpretation_boundary": "仅指本人已打开的 Windows 本体游戏画面或已有本机记录。"
+        },
+        {
+          "id": "AMS2PC11.ALT1",
+          "scene": "傍晚回放和展厅照片",
+          "text": "G40 的一局回放和展厅截图都还在。只能留一个画面时，你更想留下车身细节，还是它出现在比赛里时的样子？",
+          "question_type": "experience_reflection",
+          "source_ids": [
+            "AMS2_CARS",
+            "AMS2_UI",
+            "AMS2_REPLAY"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "比赛里的样子，场地也算这段记忆的一部分",
+              "signal": "game_recording"
+            },
+            {
+              "id": "B",
+              "label": "车身细节，看久了更喜欢这个造型",
+              "signal": "style_director"
+            }
+          ],
+          "design_purpose": "回顾现有回放和展车画面，不承诺会场都能保存。",
+          "interpretation_boundary": "仅指本人已打开的 Windows 本体游戏画面或已有本机记录。"
+        },
+        {
+          "id": "AMS2PC11.ALT2",
+          "scene": "伊巴拉的变天场景",
+          "text": "你确实保存过一场伊巴拉变天的回放。再打开时，更想找最明显的天气变化，还是自己当时印象最深的一圈？",
+          "question_type": "experience_reflection",
+          "source_ids": [
+            "AMS2_TRACKS",
+            "AMS2_WEATHER",
+            "AMS2_REPLAY"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "找天气变化，想看看是不是自己记得的时间",
+              "signal": "navigation_information_review"
+            },
+            {
+              "id": "B",
+              "label": "找那一圈，想看当时的感受从哪儿来",
+              "signal": "style_director"
+            }
+          ],
+          "design_purpose": "回顾现有回放和展车画面，不承诺会场都能保存。",
+          "interpretation_boundary": "仅指本人已打开的 Windows 本体游戏画面或已有本机记录。"
+        }
+      ]
+    },
+    {
+      "id": "AMS2PC12",
+      "number": 12,
+      "scene": "再开时想完成的事情",
+      "variants": [
+        {
+          "id": "AMS2PC12.V1",
+          "scene": "三种入口用过后的惯例",
+          "text": "试车日、单人周末和计时都玩过。熟悉的 Interlagos GP 再开一次，你最先想找个人成绩，还是再做个短周末？",
+          "question_type": "experience_reflection",
+          "source_ids": [
+            "AMS2_MODES",
+            "AMS2_TRACKS"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "短周末，今天想从几个环节玩到结算",
+              "signal": "feedback_engine"
+            },
+            {
+              "id": "B",
+              "label": "找成绩，想知道和自己过去相比怎么样",
+              "signal": "practice_seeker"
+            }
+          ],
+          "design_purpose": "以本人真实体验过的记录为前提。",
+          "interpretation_boundary": "仅指本人已打开的 Windows 本体游戏画面或已有本机记录。"
+        },
+        {
+          "id": "AMS2PC12.ALT1",
+          "scene": "自订第一站改变了什么",
+          "text": "自设赛季里你第一次把伊巴拉放进赛历。最想跟别人聊的是你为什么把它放在那一站，还是第一次比完的结果？",
+          "question_type": "experience_reflection",
+          "source_ids": [
+            "AMS2_TRACKS",
+            "AMS2_CHAMP"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "为什么放那儿，排赛历本身就好玩",
+              "signal": "systems_builder"
+            },
+            {
+              "id": "B",
+              "label": "第一场结果，因为比完才知道自己喜不喜欢",
+              "signal": "feedback_engine"
+            }
+          ],
+          "design_purpose": "以本人真实体验过的记录为前提。",
+          "interpretation_boundary": "仅指本人已打开的 Windows 本体游戏画面或已有本机记录。"
+        },
+        {
+          "id": "AMS2PC12.ALT2",
+          "scene": "记得换车还是换模式",
+          "text": "你有一回在伊莫拉既换了车组，又从赛周末改成试车日。回想那次，哪个变化更值得下次再试？",
+          "question_type": "experience_reflection",
+          "source_ids": [
+            "AMS2_TRACKS",
+            "AMS2_CARS",
+            "AMS2_MODES"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "换模式，发现自己有时只想随便看一会儿",
+              "signal": "pace_flexible"
+            },
+            {
+              "id": "B",
+              "label": "换车组，想在同一条图上继续看不同车型",
+              "signal": "play_inventor"
+            }
+          ],
+          "design_purpose": "以本人真实体验过的记录为前提。",
+          "interpretation_boundary": "仅指本人已打开的 Windows 本体游戏画面或已有本机记录。"
+        }
+      ]
+    }
+  ],
+  "version": "0.5.0+8a66a50889ab"
+}

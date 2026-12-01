@@ -1,0 +1,974 @@
+{
+  "id": "bravealliancesteam",
+  "title": "勇者联盟星耀传说",
+  "game_ids": [
+    "steam-2144180"
+  ],
+  "scope": "心之初开发和发行的 Steam 简体中文 Windows 单人完整本体，2022 年首次上线，采用作者后来更新完成的内容。",
+  "author_review": "edition_verified_official_mechanics_checked_and_copy_reviewed",
+  "player_trial": "not_performed",
+  "status": "released_exploratory",
+  "editorial_notes": [
+    "Steam 同页有本体购买和限古伦镇的试用。古伦镇题来自二者共享的开篇，但整份题包核的是完整 PC 线路。",
+    "有 Android 版。作者跨版本指南只佐证与同一 App 已公布系统重合的机制，不使用移动端礼包、测试、联网状态或按键。",
+    "日之都和禁地稍后的情境有古伦镇、早期巢穴、联盟支部和常用菜单作为替换。"
+  ],
+  "modes": [
+    {
+      "id": "default",
+      "label": "勇者联盟星耀传说 · Steam Windows",
+      "initial_variants": {}
+    }
+  ],
+  "slots": [
+    {
+      "id": "BRAVEALLIANCES01",
+      "number": 1,
+      "scene": "到站先做什么",
+      "variants": [
+        {
+          "id": "BRAVEALLIANCES01.V1",
+          "scene": "古伦镇初逛",
+          "text": "刚进古伦镇，你先把时间留给哪边？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "BRAVEALLIANCE_STORE"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "打开任务提示，去接古伦镇第一段正事",
+              "signal": "quest_board"
+            },
+            {
+              "id": "B",
+              "label": "先逛镇子，看看这里的勇者是谁",
+              "signal": "wanderer"
+            }
+          ],
+          "design_purpose": "问玩家在每个城镇的第一点时间给剧情还是给自己",
+          "interpretation_boundary": "只按埃隆大陆的城镇列车、角色招募、铭文物品、任务与地图体验。正式版本与古伦镇试玩单独辨识。"
+        },
+        {
+          "id": "BRAVEALLIANCES01.ALT1",
+          "scene": "列车换城",
+          "text": "坐列车到一个新城镇，你下车后先去哪儿？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "BRAVEALLIANCE_WORLD"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "先在车站附近走一走，看城镇跟上一站哪儿不一样",
+              "signal": "wanderer"
+            },
+            {
+              "id": "B",
+              "label": "找当地的联盟点，弄清眼下能接什么",
+              "signal": "quest_board"
+            }
+          ],
+          "design_purpose": "问玩家在每个城镇的第一点时间给剧情还是给自己",
+          "interpretation_boundary": "只按埃隆大陆的城镇列车、角色招募、铭文物品、任务与地图体验。正式版本与古伦镇试玩单独辨识。"
+        },
+        {
+          "id": "BRAVEALLIANCES01.ALT2",
+          "scene": "去夏尔巴镇",
+          "text": "夏尔巴镇的剧情和巢穴都已开放。现在你先做什么？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "BRAVEALLIANCE_EARLY"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "找剧情里的人，把这站的故事接起来",
+              "signal": "story_keeper"
+            },
+            {
+              "id": "B",
+              "label": "先看看镇边的巢穴，认认附近",
+              "signal": "wanderer"
+            }
+          ],
+          "design_purpose": "问玩家在每个城镇的第一点时间给剧情还是给自己",
+          "interpretation_boundary": "只按埃隆大陆的城镇列车、角色招募、铭文物品、任务与地图体验。正式版本与古伦镇试玩单独辨识。"
+        }
+      ]
+    },
+    {
+      "id": "BRAVEALLIANCES02",
+      "number": 2,
+      "scene": "月末怎么安排",
+      "variants": [
+        {
+          "id": "BRAVEALLIANCES02.V1",
+          "scene": "联盟进度条",
+          "text": "快到月底，屏幕上方的联盟进度条还差一段。你现在去哪儿？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "BRAVEALLIANCE_WORLD"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "先接着走眼下的城镇故事",
+              "signal": "story_keeper"
+            },
+            {
+              "id": "B",
+              "label": "回头交一趟联盟任务，把这一月收好尾",
+              "signal": "quest_board"
+            }
+          ],
+          "design_purpose": "问玩家看见联盟和个人目标冲突时怎么取舍",
+          "interpretation_boundary": "只按埃隆大陆的城镇列车、角色招募、铭文物品、任务与地图体验。正式版本与古伦镇试玩单独辨识。"
+        },
+        {
+          "id": "BRAVEALLIANCES02.ALT1",
+          "scene": "日之都开会",
+          "text": "到了月初，日之都能开评定会议。你这趟怎么安排？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "BRAVEALLIANCE_WORLD"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "先乘列车去看看上月统计",
+              "signal": "feedback_engine"
+            },
+            {
+              "id": "B",
+              "label": "先走眼前这段，之后再找时间回总部",
+              "signal": "pace_flexible"
+            }
+          ],
+          "design_purpose": "问玩家看见联盟和个人目标冲突时怎么取舍",
+          "interpretation_boundary": "只按埃隆大陆的城镇列车、角色招募、铭文物品、任务与地图体验。正式版本与古伦镇试玩单独辨识。"
+        },
+        {
+          "id": "BRAVEALLIANCES02.ALT2",
+          "scene": "初见重复委托",
+          "text": "刚遇到一种可重复完成的联盟任务。你怎么安排？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "BRAVEALLIANCE_STORE"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "做过一次就去找支线，看还有谁要帮忙",
+              "signal": "role_player"
+            },
+            {
+              "id": "B",
+              "label": "多做一轮，看看进度槽怎么涨",
+              "signal": "feedback_engine"
+            }
+          ],
+          "design_purpose": "问玩家看见联盟和个人目标冲突时怎么取舍",
+          "interpretation_boundary": "只按埃隆大陆的城镇列车、角色招募、铭文物品、任务与地图体验。正式版本与古伦镇试玩单独辨识。"
+        }
+      ]
+    },
+    {
+      "id": "BRAVEALLIANCES03",
+      "number": 3,
+      "scene": "人去了哪里",
+      "variants": [
+        {
+          "id": "BRAVEALLIANCES03.V1",
+          "scene": "驻守队友留在镇上",
+          "text": "城镇主线结束，驻守勇者回自己的地方了。你接下来怎么做？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "BRAVEALLIANCE_WORLD"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "去找他，按他的喜好准备再邀请",
+              "signal": "role_player"
+            },
+            {
+              "id": "B",
+              "label": "和现有同伴去下一站，之后再回来",
+              "signal": "quest_board"
+            }
+          ],
+          "design_purpose": "问玩家愿不愿为个别同伴变更路线",
+          "interpretation_boundary": "只按埃隆大陆的城镇列车、角色招募、铭文物品、任务与地图体验。正式版本与古伦镇试玩单独辨识。"
+        },
+        {
+          "id": "BRAVEALLIANCES03.ALT1",
+          "scene": "对方喜欢茶",
+          "text": "聊出来一个想邀的队员喜欢茶。你会怎样办？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "BRAVEALLIANCE_STORE"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "先继续认识其他人，下次路过再找",
+              "signal": "wanderer"
+            },
+            {
+              "id": "B",
+              "label": "到镇里找得到的茶，回来送给他",
+              "signal": "role_player"
+            }
+          ],
+          "design_purpose": "问玩家愿不愿为个别同伴变更路线",
+          "interpretation_boundary": "只按埃隆大陆的城镇列车、角色招募、铭文物品、任务与地图体验。正式版本与古伦镇试玩单独辨识。"
+        },
+        {
+          "id": "BRAVEALLIANCES03.ALT2",
+          "scene": "去学一门献艺",
+          "text": "有些勇者喜欢听曲，学院又能学献艺。你想先做什么？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "BRAVEALLIANCE_WORLD"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "去学院学会，再回来试给那位勇者听",
+              "signal": "growth_keeper"
+            },
+            {
+              "id": "B",
+              "label": "先挑镇里已有的礼物，和认识的人继续来往",
+              "signal": "role_player"
+            }
+          ],
+          "design_purpose": "问玩家愿不愿为个别同伴变更路线",
+          "interpretation_boundary": "只按埃隆大陆的城镇列车、角色招募、铭文物品、任务与地图体验。正式版本与古伦镇试玩单独辨识。"
+        }
+      ]
+    },
+    {
+      "id": "BRAVEALLIANCES04",
+      "number": 4,
+      "scene": "队伍排位置",
+      "variants": [
+        {
+          "id": "BRAVEALLIANCES04.V1",
+          "scene": "填上新的队位",
+          "text": "队里多了一位勇者，先锋位和辅助位还在调。你先看什么？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "BRAVEALLIANCE_STORE"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "先留下自己喜欢的那几位，和他们继续走",
+              "signal": "role_player"
+            },
+            {
+              "id": "B",
+              "label": "看看几个位置各需要什么，挑个合适的安排",
+              "signal": "systems_builder"
+            }
+          ],
+          "design_purpose": "问玩家如何选择队伍栏目中的试用、留任或调整",
+          "interpretation_boundary": "只按埃隆大陆的城镇列车、角色招募、铭文物品、任务与地图体验。正式版本与古伦镇试玩单独辨识。"
+        },
+        {
+          "id": "BRAVEALLIANCES04.ALT1",
+          "scene": "刚入队的炼勇",
+          "text": "一位炼勇刚进队，能用秘技做铭文。你先干什么？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "BRAVEALLIANCE_WORLD"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "看看能做什么，挑一件当场试用",
+              "signal": "build_alchemist"
+            },
+            {
+              "id": "B",
+              "label": "先把这个人编进队里，走一小段再说",
+              "signal": "role_player"
+            }
+          ],
+          "design_purpose": "问玩家如何选择队伍栏目中的试用、留任或调整",
+          "interpretation_boundary": "只按埃隆大陆的城镇列车、角色招募、铭文物品、任务与地图体验。正式版本与古伦镇试玩单独辨识。"
+        },
+        {
+          "id": "BRAVEALLIANCES04.ALT2",
+          "scene": "开放禁地前",
+          "text": "八大禁地开放，可以再叫熟悉的伙伴来。你怎么挑？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "BRAVEALLIANCE_WORLD"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "换几位没一起走过的，看看组合有什么变化",
+              "signal": "build_alchemist"
+            },
+            {
+              "id": "B",
+              "label": "把以前想一起走的人叫回来",
+              "signal": "role_player"
+            }
+          ],
+          "design_purpose": "问玩家如何选择队伍栏目中的试用、留任或调整",
+          "interpretation_boundary": "只按埃隆大陆的城镇列车、角色招募、铭文物品、任务与地图体验。正式版本与古伦镇试玩单独辨识。"
+        }
+      ]
+    },
+    {
+      "id": "BRAVEALLIANCES05",
+      "number": 5,
+      "scene": "看图签还是上路",
+      "variants": [
+        {
+          "id": "BRAVEALLIANCES05.V1",
+          "scene": "巢穴新套装",
+          "text": "刚在巢穴拿到地区套装的一件，图签还有几格空着。你怎么选？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "BRAVEALLIANCE_STORE"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "留在这一带，看看能不能凑出一套",
+              "signal": "collector"
+            },
+            {
+              "id": "B",
+              "label": "先穿现成的，等到下一站再挑装备",
+              "signal": "quest_board"
+            }
+          ],
+          "design_purpose": "问玩家出门前想先整理哪类游戏物件",
+          "interpretation_boundary": "只按埃隆大陆的城镇列车、角色招募、铭文物品、任务与地图体验。正式版本与古伦镇试玩单独辨识。"
+        },
+        {
+          "id": "BRAVEALLIANCES05.ALT1",
+          "scene": "支部的联盟装备",
+          "text": "支部有联盟装备，镇上商店也能买装备。你先看哪边？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "BRAVEALLIANCE_WORLD"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "去商店看两种差在哪，弄清再换",
+              "signal": "puzzle_breaker"
+            },
+            {
+              "id": "B",
+              "label": "先看联盟装，想知道换上后成长有何变化",
+              "signal": "growth_keeper"
+            }
+          ],
+          "design_purpose": "问玩家出门前想先整理哪类游戏物件",
+          "interpretation_boundary": "只按埃隆大陆的城镇列车、角色招募、铭文物品、任务与地图体验。正式版本与古伦镇试玩单独辨识。"
+        },
+        {
+          "id": "BRAVEALLIANCES05.ALT2",
+          "scene": "铭文留下哪枚",
+          "text": "手头有几枚铭文，要带队去新巢穴前你怎么配？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "BRAVEALLIANCE_STORE"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "先换一枚，留意游戏里的变化",
+              "signal": "build_alchemist"
+            },
+            {
+              "id": "B",
+              "label": "先留熟悉的搭配，到新地图再决定",
+              "signal": "practice_seeker"
+            }
+          ],
+          "design_purpose": "问玩家出门前想先整理哪类游戏物件",
+          "interpretation_boundary": "只按埃隆大陆的城镇列车、角色招募、铭文物品、任务与地图体验。正式版本与古伦镇试玩单独辨识。"
+        }
+      ]
+    },
+    {
+      "id": "BRAVEALLIANCES06",
+      "number": 6,
+      "scene": "要不要专门跑一趟",
+      "variants": [
+        {
+          "id": "BRAVEALLIANCES06.V1",
+          "scene": "认证人员已经能找",
+          "text": "职业等级到可认证的时候了。你会先做什么？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "BRAVEALLIANCE_WORLD"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "把当前任务收尾，再顺路去找认证人员",
+              "signal": "quest_board"
+            },
+            {
+              "id": "B",
+              "label": "先回去认证，看看新段位能做什么",
+              "signal": "growth_keeper"
+            }
+          ],
+          "design_purpose": "问玩家在职业、旅店和已有行程之间如何排先后",
+          "interpretation_boundary": "只按埃隆大陆的城镇列车、角色招募、铭文物品、任务与地图体验。正式版本与古伦镇试玩单独辨识。"
+        },
+        {
+          "id": "BRAVEALLIANCES06.ALT1",
+          "scene": "出巢穴回镇",
+          "text": "刚从一座巢穴出来，镇里的旅店和联盟点都能去。你先走哪边？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "BRAVEALLIANCE_WORLD"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "去旅店歇一下，再看其他安排",
+              "signal": "cozy_resident"
+            },
+            {
+              "id": "B",
+              "label": "拿着进度去联盟，把这趟的事交掉",
+              "signal": "quest_board"
+            }
+          ],
+          "design_purpose": "问玩家在职业、旅店和已有行程之间如何排先后",
+          "interpretation_boundary": "只按埃隆大陆的城镇列车、角色招募、铭文物品、任务与地图体验。正式版本与古伦镇试玩单独辨识。"
+        },
+        {
+          "id": "BRAVEALLIANCES06.ALT2",
+          "scene": "经验书分配",
+          "text": "评定后领到几本经验书。你先给谁？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "BRAVEALLIANCE_COMPLETE"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "先分给想带去下一站的新同伴",
+              "signal": "role_player"
+            },
+            {
+              "id": "B",
+              "label": "先给一直带队的那位，接着走自己的路线",
+              "signal": "growth_keeper"
+            }
+          ],
+          "design_purpose": "问玩家在职业、旅店和已有行程之间如何排先后",
+          "interpretation_boundary": "只按埃隆大陆的城镇列车、角色招募、铭文物品、任务与地图体验。正式版本与古伦镇试玩单独辨识。"
+        }
+      ]
+    },
+    {
+      "id": "BRAVEALLIANCES07",
+      "number": 7,
+      "scene": "用什么看任务",
+      "variants": [
+        {
+          "id": "BRAVEALLIANCES07.V1",
+          "scene": "任务追踪器",
+          "text": "屏幕上的任务追踪器能关。逛古伦镇时，你怎么用？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "BRAVEALLIANCE_COMPLETE"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "开着，随时看下一步要去哪儿",
+              "signal": "navigation_information_review"
+            },
+            {
+              "id": "B",
+              "label": "关掉一会，自己认人物和地点",
+              "signal": "wanderer"
+            }
+          ],
+          "design_purpose": "问玩家遇到同步的地图和设置时更习惯怎样用",
+          "interpretation_boundary": "只按埃隆大陆的城镇列车、角色招募、铭文物品、任务与地图体验。正式版本与古伦镇试玩单独辨识。"
+        },
+        {
+          "id": "BRAVEALLIANCES07.ALT1",
+          "scene": "两种任务都在",
+          "text": "镇里同时有个支线和一段主线。你手头只够先做一件，选什么？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "BRAVEALLIANCE_STORE"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "把下一节主线接上，看看会开哪座镇",
+              "signal": "quest_board"
+            },
+            {
+              "id": "B",
+              "label": "把支线帮完，想知道这人还有什么后续",
+              "signal": "role_player"
+            }
+          ],
+          "design_purpose": "问玩家遇到同步的地图和设置时更习惯怎样用",
+          "interpretation_boundary": "只按埃隆大陆的城镇列车、角色招募、铭文物品、任务与地图体验。正式版本与古伦镇试玩单独辨识。"
+        },
+        {
+          "id": "BRAVEALLIANCES07.ALT2",
+          "scene": "巢穴才到中段",
+          "text": "进了巢穴中段，后面还有一块新地图。你怎么走？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "BRAVEALLIANCE_WORLD"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "回看中段几个入口，把路线弄熟",
+              "signal": "puzzle_breaker"
+            },
+            {
+              "id": "B",
+              "label": "照任务提示去深处，看这一座有什么不同",
+              "signal": "quest_board"
+            }
+          ],
+          "design_purpose": "问玩家遇到同步的地图和设置时更习惯怎样用",
+          "interpretation_boundary": "只按埃隆大陆的城镇列车、角色招募、铭文物品、任务与地图体验。正式版本与古伦镇试玩单独辨识。"
+        }
+      ]
+    },
+    {
+      "id": "BRAVEALLIANCES08",
+      "number": 8,
+      "scene": "同一趟还有别的做法",
+      "variants": [
+        {
+          "id": "BRAVEALLIANCES08.V1",
+          "scene": "重复委托的模式",
+          "text": "再做一次熟悉的联盟任务，你会把游戏的自动模式怎么设？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "BRAVEALLIANCE_COMPLETE"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "试试自动模式，省出精力留给后面",
+              "signal": "pace_flexible"
+            },
+            {
+              "id": "B",
+              "label": "用原来的方式，走一遍熟手流程",
+              "signal": "practice_seeker"
+            }
+          ],
+          "design_purpose": "问玩家会怎样处理下一次出发前的位置、材料或速度",
+          "interpretation_boundary": "只按埃隆大陆的城镇列车、角色招募、铭文物品、任务与地图体验。正式版本与古伦镇试玩单独辨识。"
+        },
+        {
+          "id": "BRAVEALLIANCES08.ALT1",
+          "scene": "新队伍技能",
+          "text": "角色刚加深好感，队伍技能也会变化。你先做什么？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "BRAVEALLIANCE_WORLD"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "看清这件变化，让队伍围着新能力试一轮",
+              "signal": "systems_builder"
+            },
+            {
+              "id": "B",
+              "label": "接着和这位伙伴走下去，想听听他的事",
+              "signal": "role_player"
+            }
+          ],
+          "design_purpose": "问玩家会怎样处理下一次出发前的位置、材料或速度",
+          "interpretation_boundary": "只按埃隆大陆的城镇列车、角色招募、铭文物品、任务与地图体验。正式版本与古伦镇试玩单独辨识。"
+        },
+        {
+          "id": "BRAVEALLIANCES08.ALT2",
+          "scene": "另一站的列车",
+          "text": "回到车站，你可以走向主线那一站，也能回之前的城镇。你怎么选？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "BRAVEALLIANCE_WORLD"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "直接去下一站，把旅行接着往前走",
+              "signal": "wanderer"
+            },
+            {
+              "id": "B",
+              "label": "回去看看以前的伙伴和漏掉的委托",
+              "signal": "role_player"
+            }
+          ],
+          "design_purpose": "问玩家会怎样处理下一次出发前的位置、材料或速度",
+          "interpretation_boundary": "只按埃隆大陆的城镇列车、角色招募、铭文物品、任务与地图体验。正式版本与古伦镇试玩单独辨识。"
+        }
+      ]
+    },
+    {
+      "id": "BRAVEALLIANCES09",
+      "number": 9,
+      "scene": "人与城镇的关系",
+      "variants": [
+        {
+          "id": "BRAVEALLIANCES09.V1",
+          "scene": "初识古伦勇者",
+          "text": "想起古伦镇结识的那位勇者，什么让你最记得这人？",
+          "question_type": "experience_reflection",
+          "source_ids": [
+            "BRAVEALLIANCE_WORLD"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "他一开始就和这个镇有关系",
+              "signal": "story_keeper"
+            },
+            {
+              "id": "B",
+              "label": "加入后队伍有了不一样的技能",
+              "signal": "systems_builder"
+            }
+          ],
+          "design_purpose": "回想玩家怎样记住勇者和驻地",
+          "interpretation_boundary": "只按埃隆大陆的城镇列车、角色招募、铭文物品、任务与地图体验。正式版本与古伦镇试玩单独辨识。"
+        },
+        {
+          "id": "BRAVEALLIANCES09.ALT1",
+          "scene": "知道喜好的那回",
+          "text": "第一次聊出同伴喜欢什么，你会想起哪一点？",
+          "question_type": "experience_reflection",
+          "source_ids": [
+            "BRAVEALLIANCE_STORE"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "知道自己接下来可以在哪儿找合适的礼物",
+              "signal": "quest_board"
+            },
+            {
+              "id": "B",
+              "label": "原来爱书、爱茶的人说话也各不相同",
+              "signal": "role_player"
+            }
+          ],
+          "design_purpose": "回想玩家怎样记住勇者和驻地",
+          "interpretation_boundary": "只按埃隆大陆的城镇列车、角色招募、铭文物品、任务与地图体验。正式版本与古伦镇试玩单独辨识。"
+        },
+        {
+          "id": "BRAVEALLIANCES09.ALT2",
+          "scene": "重新相聚",
+          "text": "凭好感把曾经离队的驻守勇者叫回来，什么最让你开心？",
+          "question_type": "experience_reflection",
+          "source_ids": [
+            "BRAVEALLIANCE_WORLD"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "走了那么远，还能接着一起走",
+              "signal": "role_player"
+            },
+            {
+              "id": "B",
+              "label": "已经开了新区域，可以把原来的阵容换一换",
+              "signal": "build_alchemist"
+            }
+          ],
+          "design_purpose": "回想玩家怎样记住勇者和驻地",
+          "interpretation_boundary": "只按埃隆大陆的城镇列车、角色招募、铭文物品、任务与地图体验。正式版本与古伦镇试玩单独辨识。"
+        }
+      ]
+    },
+    {
+      "id": "BRAVEALLIANCES10",
+      "number": 10,
+      "scene": "坐列车去远处",
+      "variants": [
+        {
+          "id": "BRAVEALLIANCES10.V1",
+          "scene": "第一段离站",
+          "text": "第一次坐埃隆大陆的列车，你最想再看哪儿？",
+          "question_type": "experience_reflection",
+          "source_ids": [
+            "BRAVEALLIANCE_STORE"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "到了新镇就能去哪一片，最让我好奇",
+              "signal": "wanderer"
+            },
+            {
+              "id": "B",
+              "label": "出发和到站，像在地图上认出了两头",
+              "signal": "style_director"
+            }
+          ],
+          "design_purpose": "回想在埃隆大陆的旅行图景",
+          "interpretation_boundary": "只按埃隆大陆的城镇列车、角色招募、铭文物品、任务与地图体验。正式版本与古伦镇试玩单独辨识。"
+        },
+        {
+          "id": "BRAVEALLIANCES10.ALT1",
+          "scene": "小镇外的巢穴",
+          "text": "同一座镇外有好几处巢穴。你最享受哪点？",
+          "question_type": "experience_reflection",
+          "source_ids": [
+            "BRAVEALLIANCE_WORLD"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "从前段到深处，慢慢把地方认熟",
+              "signal": "puzzle_breaker"
+            },
+            {
+              "id": "B",
+              "label": "每走一个入口都能见到不一样的地方",
+              "signal": "wanderer"
+            }
+          ],
+          "design_purpose": "回想在埃隆大陆的旅行图景",
+          "interpretation_boundary": "只按埃隆大陆的城镇列车、角色招募、铭文物品、任务与地图体验。正式版本与古伦镇试玩单独辨识。"
+        },
+        {
+          "id": "BRAVEALLIANCES10.ALT2",
+          "scene": "第一次到星之都",
+          "text": "如果回到星之都，你最想重看什么？",
+          "question_type": "experience_reflection",
+          "source_ids": [
+            "BRAVEALLIANCE_COMPLETE"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "这条城镇剧情跟上一站怎么接",
+              "signal": "story_keeper"
+            },
+            {
+              "id": "B",
+              "label": "列车到站时看到的新城",
+              "signal": "style_director"
+            }
+          ],
+          "design_purpose": "回想在埃隆大陆的旅行图景",
+          "interpretation_boundary": "只按埃隆大陆的城镇列车、角色招募、铭文物品、任务与地图体验。正式版本与古伦镇试玩单独辨识。"
+        }
+      ]
+    },
+    {
+      "id": "BRAVEALLIANCES11",
+      "number": 11,
+      "scene": "什么进度会想继续",
+      "variants": [
+        {
+          "id": "BRAVEALLIANCES11.V1",
+          "scene": "图签填了一格",
+          "text": "第一件巢穴套装把图签补上了一格。什么最让你还想找？",
+          "question_type": "experience_reflection",
+          "source_ids": [
+            "BRAVEALLIANCE_STORE"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "想知道把一整套凑齐长什么样",
+              "signal": "collector"
+            },
+            {
+              "id": "B",
+              "label": "想看其他城镇各自还藏有什么",
+              "signal": "wanderer"
+            }
+          ],
+          "design_purpose": "回想不同游戏界面给的可见反馈",
+          "interpretation_boundary": "只按埃隆大陆的城镇列车、角色招募、铭文物品、任务与地图体验。正式版本与古伦镇试玩单独辨识。"
+        },
+        {
+          "id": "BRAVEALLIANCES11.ALT1",
+          "scene": "段位更新的那刻",
+          "text": "第一次找认证人员更新了职业段位，你最想看什么？",
+          "question_type": "experience_reflection",
+          "source_ids": [
+            "BRAVEALLIANCE_WORLD"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "新的段位下，下一次联盟进度如何变化",
+              "signal": "feedback_engine"
+            },
+            {
+              "id": "B",
+              "label": "之前积起来的等级换来了清楚的新阶段",
+              "signal": "growth_keeper"
+            }
+          ],
+          "design_purpose": "回想不同游戏界面给的可见反馈",
+          "interpretation_boundary": "只按埃隆大陆的城镇列车、角色招募、铭文物品、任务与地图体验。正式版本与古伦镇试玩单独辨识。"
+        },
+        {
+          "id": "BRAVEALLIANCES11.ALT2",
+          "scene": "任务第一次交清",
+          "text": "第一次交掉一个联盟任务，哪点让你最记得？",
+          "question_type": "experience_reflection",
+          "source_ids": [
+            "BRAVEALLIANCE_WORLD"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "一件小事做完，月底可以看得见进展",
+              "signal": "feedback_engine"
+            },
+            {
+              "id": "B",
+              "label": "这次交完就能去别的地方了",
+              "signal": "wanderer"
+            }
+          ],
+          "design_purpose": "回想不同游戏界面给的可见反馈",
+          "interpretation_boundary": "只按埃隆大陆的城镇列车、角色招募、铭文物品、任务与地图体验。正式版本与古伦镇试玩单独辨识。"
+        }
+      ]
+    },
+    {
+      "id": "BRAVEALLIANCES12",
+      "number": 12,
+      "scene": "回头看这段旅程",
+      "variants": [
+        {
+          "id": "BRAVEALLIANCES12.V1",
+          "scene": "星耀元年的故事",
+          "text": "开篇说联盟从星耀元年开始。你更想继续了解哪一点？",
+          "question_type": "experience_reflection",
+          "source_ids": [
+            "BRAVEALLIANCE_STORE"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "普通勇者后来能在这片大陆走到哪里",
+              "signal": "wanderer"
+            },
+            {
+              "id": "B",
+              "label": "当初的八位勇者给后来的人留下了什么",
+              "signal": "story_keeper"
+            }
+          ],
+          "design_purpose": "回想这份冒险让玩家想接着投入的地方",
+          "interpretation_boundary": "只按埃隆大陆的城镇列车、角色招募、铭文物品、任务与地图体验。正式版本与古伦镇试玩单独辨识。"
+        },
+        {
+          "id": "BRAVEALLIANCES12.ALT1",
+          "scene": "前排和辅助之间",
+          "text": "回想第一次把两类勇者配在一起，哪种感觉最清楚？",
+          "question_type": "experience_reflection",
+          "source_ids": [
+            "BRAVEALLIANCE_STORE"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "两个人本来各做各的，放一起却能接上",
+              "signal": "systems_builder"
+            },
+            {
+              "id": "B",
+              "label": "只因为都想带着，就慢慢找出自己的位置",
+              "signal": "role_player"
+            }
+          ],
+          "design_purpose": "回想这份冒险让玩家想接着投入的地方",
+          "interpretation_boundary": "只按埃隆大陆的城镇列车、角色招募、铭文物品、任务与地图体验。正式版本与古伦镇试玩单独辨识。"
+        },
+        {
+          "id": "BRAVEALLIANCES12.ALT2",
+          "scene": "第一次进学院",
+          "text": "第一次知道学院能学献艺，你最想多了解什么？",
+          "question_type": "experience_reflection",
+          "source_ids": [
+            "BRAVEALLIANCE_WORLD"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "镇里谁喜欢看不同的表演",
+              "signal": "role_player"
+            },
+            {
+              "id": "B",
+              "label": "有哪些可以慢慢练会的本事",
+              "signal": "growth_keeper"
+            }
+          ],
+          "design_purpose": "回想这份冒险让玩家想接着投入的地方",
+          "interpretation_boundary": "只按埃隆大陆的城镇列车、角色招募、铭文物品、任务与地图体验。正式版本与古伦镇试玩单独辨识。"
+        }
+      ]
+    }
+  ],
+  "version": "0.5.0+cd993eec9887"
+}

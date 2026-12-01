@@ -1,0 +1,988 @@
+{
+  "id": "native.siege-of-dungeon",
+  "title": "回渊迷城",
+  "game_ids": [
+    "steam-1972410"
+  ],
+  "scope": "Binary Tree Studio 与 FirePillar2、IndieArk 的 Steam Windows 独立正式游戏《回渊迷城》，V1.0 上线并含公开构建 13075952。",
+  "author_review": "source_checked_and_editorially_revised",
+  "player_trial": "not_performed",
+  "status": "released_exploratory",
+  "editorial_notes": [
+    "Steam 官方简体标题为回渊迷城，繁体标题迴淵迷城，英文 Siege of Dungeon。单人 Windows 本体于 2023-11-11 正式发布。",
+    "2023 年初的实玩只核对稳定通用机制，不引用旧版楼层数、难度曲线或早期无倍速限制。挑战模式为官方 0.6.01 后加入并保留在 1.0 版本。",
+    "商人和问号是游戏内选择，具体随机事件不保证每次遇见。每槽有常规流程或早期体验可换。"
+  ],
+  "modes": [
+    {
+      "id": "default",
+      "label": "Binary Tree Studio 与 FirePillar2、IndieArk 的 Steam Windows 独立正式游戏《回渊迷城》，V1.0 上线并含公开构建 13075952。",
+      "initial_variants": {}
+    }
+  ],
+  "slots": [
+    {
+      "id": "NATIVE.SIEGE-OF-DUNGEON01",
+      "number": 1,
+      "variants": [
+        {
+          "text": "三人队只剩一格，你想带谁？",
+          "scene": "三人出发",
+          "question_type": "situational_action",
+          "source_ids": [
+            "SIEGEDNG_STORE",
+            "SIEGEDNG_ACH"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "带神官，留一个能照应同伴的",
+              "signal": "social_spark"
+            },
+            {
+              "id": "B",
+              "label": "带法师，想玩魔力那套",
+              "signal": "build_alchemist"
+            }
+          ],
+          "design_purpose": "三人小队职业选择，各替换问不同位置或角色。",
+          "interpretation_boundary": "仅用正式本体中的三人小队、随机地城和虚构技能、商店及调查菜单。狂战士、难度挑战与深处结局按各自条件体验。",
+          "id": "NATIVE.SIEGE-OF-DUNGEON01.primary"
+        },
+        {
+          "text": "武士和弓手都熟了，新一局你先定谁？",
+          "scene": "三人出发",
+          "question_type": "situational_action",
+          "source_ids": [
+            "SIEGEDNG_ACH",
+            "SIEGEDNG_STORE"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "让弓手带队，走走不同路线",
+              "signal": "play_inventor"
+            },
+            {
+              "id": "B",
+              "label": "先把武士定下来，再补队伍",
+              "signal": "practice_seeker"
+            }
+          ],
+          "design_purpose": "三人小队职业选择，各替换问不同位置或角色。",
+          "interpretation_boundary": "仅用正式本体中的三人小队、随机地城和虚构技能、商店及调查菜单。狂战士、难度挑战与深处结局按各自条件体验。",
+          "id": "NATIVE.SIEGE-OF-DUNGEON01.alt-1"
+        },
+        {
+          "text": "狂战士出现在选人页，你会怎么排？",
+          "scene": "三人出发",
+          "question_type": "situational_action",
+          "source_ids": [
+            "SIEGEDNG_V1",
+            "SIEGEDNG_ACH"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "换他上场，看看跟老队员怎么配",
+              "signal": "play_inventor"
+            },
+            {
+              "id": "B",
+              "label": "先保留熟悉的三人，再跑一趟",
+              "signal": "feedback_engine"
+            }
+          ],
+          "design_purpose": "三人小队职业选择，各替换问不同位置或角色。",
+          "interpretation_boundary": "仅用正式本体中的三人小队、随机地城和虚构技能、商店及调查菜单。狂战士、难度挑战与深处结局按各自条件体验。",
+          "id": "NATIVE.SIEGE-OF-DUNGEON01.alt-2"
+        }
+      ]
+    },
+    {
+      "id": "NATIVE.SIEGE-OF-DUNGEON02",
+      "number": 2,
+      "variants": [
+        {
+          "text": "地城第一张图分岔，你怎么走？",
+          "scene": "地城分岔",
+          "question_type": "situational_action",
+          "source_ids": [
+            "SIEGEDNG_STORE",
+            "SIEGEDNG_FIRST"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "分头去两边，多开点地图",
+              "signal": "wanderer"
+            },
+            {
+              "id": "B",
+              "label": "三人挨着，把这一路看清",
+              "signal": "systems_builder"
+            }
+          ],
+          "design_purpose": "三人各走格子，篝火可集体休息，探索时限是虚构 UI。",
+          "interpretation_boundary": "仅用正式本体中的三人小队、随机地城和虚构技能、商店及调查菜单。狂战士、难度挑战与深处结局按各自条件体验。",
+          "id": "NATIVE.SIEGE-OF-DUNGEON02.primary"
+        },
+        {
+          "text": "队员散在几条路上，有人找到了篝火。你会？",
+          "scene": "地城分岔",
+          "question_type": "situational_action",
+          "source_ids": [
+            "SIEGEDNG_FIRST",
+            "SIEGEDNG_STORE"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "先让他们到篝火会合",
+              "signal": "social_spark"
+            },
+            {
+              "id": "B",
+              "label": "各自再走几格，等会再聚",
+              "signal": "wanderer"
+            }
+          ],
+          "design_purpose": "三人各走格子，篝火可集体休息，探索时限是虚构 UI。",
+          "interpretation_boundary": "仅用正式本体中的三人小队、随机地城和虚构技能、商店及调查菜单。狂战士、难度挑战与深处结局按各自条件体验。",
+          "id": "NATIVE.SIEGE-OF-DUNGEON02.alt-1"
+        },
+        {
+          "text": "本层剩的时间不多，还有个问号。你走哪？",
+          "scene": "地城分岔",
+          "question_type": "situational_action",
+          "source_ids": [
+            "SIEGEDNG_STORE",
+            "SIEGEDNG_FIRST"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "看看问号里是什么再走",
+              "signal": "wanderer"
+            },
+            {
+              "id": "B",
+              "label": "走去下一小层，给后面留时间",
+              "signal": "quest_board"
+            }
+          ],
+          "design_purpose": "三人各走格子，篝火可集体休息，探索时限是虚构 UI。",
+          "interpretation_boundary": "仅用正式本体中的三人小队、随机地城和虚构技能、商店及调查菜单。狂战士、难度挑战与深处结局按各自条件体验。",
+          "id": "NATIVE.SIEGE-OF-DUNGEON02.alt-2"
+        }
+      ]
+    },
+    {
+      "id": "NATIVE.SIEGE-OF-DUNGEON03",
+      "number": 3,
+      "variants": [
+        {
+          "text": "魂币只够买一个，你优先拿什么？",
+          "scene": "魂币和商店",
+          "question_type": "situational_action",
+          "source_ids": [
+            "SIEGEDNG_FIRST",
+            "SIEGEDNG_ACH"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "买能配合已有技能的遗物",
+              "signal": "build_alchemist"
+            },
+            {
+              "id": "B",
+              "label": "买一颗没用过的技能石",
+              "signal": "play_inventor"
+            }
+          ],
+          "design_purpose": "用于虚构商店的可验证互斥选择。即使没碰到罕见事件也能答。 ",
+          "interpretation_boundary": "仅用正式本体中的三人小队、随机地城和虚构技能、商店及调查菜单。狂战士、难度挑战与深处结局按各自条件体验。",
+          "id": "NATIVE.SIEGE-OF-DUNGEON03.primary"
+        },
+        {
+          "text": "背包有件没用上的遗物。到商人那儿怎么办？",
+          "scene": "魂币和商店",
+          "question_type": "situational_action",
+          "source_ids": [
+            "SIEGEDNG_FIRST"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "先留着，没准后面能搭起来",
+              "signal": "build_alchemist"
+            },
+            {
+              "id": "B",
+              "label": "卖掉补魂币，下次遇见好货能买",
+              "signal": "systems_builder"
+            }
+          ],
+          "design_purpose": "用于虚构商店的可验证互斥选择。即使没碰到罕见事件也能答。 ",
+          "interpretation_boundary": "仅用正式本体中的三人小队、随机地城和虚构技能、商店及调查菜单。狂战士、难度挑战与深处结局按各自条件体验。",
+          "id": "NATIVE.SIEGE-OF-DUNGEON03.alt-1"
+        },
+        {
+          "text": "商人摆出通用遗物和职业遗物，你先看哪边？",
+          "scene": "魂币和商店",
+          "question_type": "situational_action",
+          "source_ids": [
+            "SIEGEDNG_FIRST"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "看职业那栏，给常玩的角色挑",
+              "signal": "role_player"
+            },
+            {
+              "id": "B",
+              "label": "看通用那栏，找三个队员都能用的",
+              "signal": "systems_builder"
+            }
+          ],
+          "design_purpose": "用于虚构商店的可验证互斥选择。即使没碰到罕见事件也能答。 ",
+          "interpretation_boundary": "仅用正式本体中的三人小队、随机地城和虚构技能、商店及调查菜单。狂战士、难度挑战与深处结局按各自条件体验。",
+          "id": "NATIVE.SIEGE-OF-DUNGEON03.alt-2"
+        }
+      ]
+    },
+    {
+      "id": "NATIVE.SIEGE-OF-DUNGEON04",
+      "number": 4,
+      "variants": [
+        {
+          "text": "掉了一颗技能石，你想先给谁镶？",
+          "scene": "技能石与爆发",
+          "question_type": "situational_action",
+          "source_ids": [
+            "SIEGEDNG_FIRST",
+            "SIEGEDNG_ACH"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "给最熟的队员，试试新搭配",
+              "signal": "build_alchemist"
+            },
+            {
+              "id": "B",
+              "label": "给眼下缺新技能的队员",
+              "signal": "growth_keeper"
+            }
+          ],
+          "design_purpose": "普通 MP 和爆发 BP 是经典单机虚构数字系统。 ",
+          "interpretation_boundary": "仅用正式本体中的三人小队、随机地城和虚构技能、商店及调查菜单。狂战士、难度挑战与深处结局按各自条件体验。",
+          "id": "NATIVE.SIEGE-OF-DUNGEON04.primary"
+        },
+        {
+          "text": "这回合爆发已亮，MP 还有。你怎么用？",
+          "scene": "技能石与爆发",
+          "question_type": "situational_action",
+          "source_ids": [
+            "SIEGEDNG_STORE",
+            "SIEGEDNG_V1"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "先用普通技能，留着爆发",
+              "signal": "systems_builder"
+            },
+            {
+              "id": "B",
+              "label": "现在就用爆发，看看强化效果",
+              "signal": "feedback_engine"
+            }
+          ],
+          "design_purpose": "普通 MP 和爆发 BP 是经典单机虚构数字系统。 ",
+          "interpretation_boundary": "仅用正式本体中的三人小队、随机地城和虚构技能、商店及调查菜单。狂战士、难度挑战与深处结局按各自条件体验。",
+          "id": "NATIVE.SIEGE-OF-DUNGEON04.alt-1"
+        },
+        {
+          "text": "熟手想试试不镶技能石的成就。你接吗？",
+          "scene": "技能石与爆发",
+          "question_type": "situational_action",
+          "source_ids": [
+            "SIEGEDNG_ACH",
+            "SIEGEDNG_FIRST"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "照常镶，还是想玩新技能",
+              "signal": "build_alchemist"
+            },
+            {
+              "id": "B",
+              "label": "试一趟，看看只靠原技能能走多远",
+              "signal": "rank_worker"
+            }
+          ],
+          "design_purpose": "普通 MP 和爆发 BP 是经典单机虚构数字系统。 ",
+          "interpretation_boundary": "仅用正式本体中的三人小队、随机地城和虚构技能、商店及调查菜单。狂战士、难度挑战与深处结局按各自条件体验。",
+          "id": "NATIVE.SIEGE-OF-DUNGEON04.alt-2"
+        }
+      ]
+    },
+    {
+      "id": "NATIVE.SIEGE-OF-DUNGEON05",
+      "number": 5,
+      "variants": [
+        {
+          "text": "研究室二选一，你给队伍加什么？",
+          "scene": "问号里的奇遇",
+          "question_type": "situational_action",
+          "source_ids": [
+            "SIEGEDNG_RELIC"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "提高最大生命，行动时更安心",
+              "signal": "cozy_resident"
+            },
+            {
+              "id": "B",
+              "label": "提高最大魔力，多用几次技能",
+              "signal": "build_alchemist"
+            }
+          ],
+          "design_purpose": "遇到可选择的研究室，道具格和试炼；都在单机虚构地图。 ",
+          "interpretation_boundary": "仅用正式本体中的三人小队、随机地城和虚构技能、商店及调查菜单。狂战士、难度挑战与深处结局按各自条件体验。",
+          "id": "NATIVE.SIEGE-OF-DUNGEON05.primary"
+        },
+        {
+          "text": "问号事件在旁边，另一条路有补给。先走哪？",
+          "scene": "问号里的奇遇",
+          "question_type": "situational_action",
+          "source_ids": [
+            "SIEGEDNG_STORE",
+            "SIEGEDNG_FIRST"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "拿补给，下一段路更踏实",
+              "signal": "systems_builder"
+            },
+            {
+              "id": "B",
+              "label": "看问号，想知道会碰见什么",
+              "signal": "wanderer"
+            }
+          ],
+          "design_purpose": "遇到可选择的研究室，道具格和试炼；都在单机虚构地图。 ",
+          "interpretation_boundary": "仅用正式本体中的三人小队、随机地城和虚构技能、商店及调查菜单。狂战士、难度挑战与深处结局按各自条件体验。",
+          "id": "NATIVE.SIEGE-OF-DUNGEON05.alt-1"
+        },
+        {
+          "text": "「强者的试炼」开了，这趟你接吗？",
+          "scene": "问号里的奇遇",
+          "question_type": "situational_action",
+          "source_ids": [
+            "SIEGEDNG_ACH",
+            "SIEGEDNG_UP"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "试一下，想看这个挑战长什么样",
+              "signal": "practice_seeker"
+            },
+            {
+              "id": "B",
+              "label": "这趟先专心跑自己的目标",
+              "signal": "quest_board"
+            }
+          ],
+          "design_purpose": "遇到可选择的研究室，道具格和试炼；都在单机虚构地图。 ",
+          "interpretation_boundary": "仅用正式本体中的三人小队、随机地城和虚构技能、商店及调查菜单。狂战士、难度挑战与深处结局按各自条件体验。",
+          "id": "NATIVE.SIEGE-OF-DUNGEON05.alt-2"
+        }
+      ]
+    },
+    {
+      "id": "NATIVE.SIEGE-OF-DUNGEON06",
+      "number": 6,
+      "variants": [
+        {
+          "text": "捡到能加一小时的道具，你什么时候用？",
+          "scene": "有限时段和道具",
+          "question_type": "situational_action",
+          "source_ids": [
+            "SIEGEDNG_FIRST",
+            "SIEGEDNG_STORE"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "留一留，等地图时间更紧再用",
+              "signal": "systems_builder"
+            },
+            {
+              "id": "B",
+              "label": "现在用，多看一个岔路",
+              "signal": "wanderer"
+            }
+          ],
+          "design_purpose": "道具限在游戏内时间和行动点，效果以游戏内实际拾获为条件。 ",
+          "interpretation_boundary": "仅用正式本体中的三人小队、随机地城和虚构技能、商店及调查菜单。狂战士、难度挑战与深处结局按各自条件体验。",
+          "id": "NATIVE.SIEGE-OF-DUNGEON06.primary"
+        },
+        {
+          "text": "拿到加行动点的道具，你会怎么用？",
+          "scene": "有限时段和道具",
+          "question_type": "situational_action",
+          "source_ids": [
+            "SIEGEDNG_FIRST"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "这回合用，把眼前想去的格子走完",
+              "signal": "quest_board"
+            },
+            {
+              "id": "B",
+              "label": "先存起来，等三个人都缺步数再用",
+              "signal": "systems_builder"
+            }
+          ],
+          "design_purpose": "道具限在游戏内时间和行动点，效果以游戏内实际拾获为条件。 ",
+          "interpretation_boundary": "仅用正式本体中的三人小队、随机地城和虚构技能、商店及调查菜单。狂战士、难度挑战与深处结局按各自条件体验。",
+          "id": "NATIVE.SIEGE-OF-DUNGEON06.alt-1"
+        },
+        {
+          "text": "初见地城的暗通道，你怎么做？",
+          "scene": "有限时段和道具",
+          "question_type": "situational_action",
+          "source_ids": [
+            "SIEGEDNG_FIRST",
+            "SIEGEDNG_STORE"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "沿看得清的通道先找出口",
+              "signal": "quest_board"
+            },
+            {
+              "id": "B",
+              "label": "顺路多看几个拐角",
+              "signal": "wanderer"
+            }
+          ],
+          "design_purpose": "道具限在游戏内时间和行动点，效果以游戏内实际拾获为条件。 ",
+          "interpretation_boundary": "仅用正式本体中的三人小队、随机地城和虚构技能、商店及调查菜单。狂战士、难度挑战与深处结局按各自条件体验。",
+          "id": "NATIVE.SIEGE-OF-DUNGEON06.alt-2"
+        }
+      ]
+    },
+    {
+      "id": "NATIVE.SIEGE-OF-DUNGEON07",
+      "number": 7,
+      "variants": [
+        {
+          "text": "结算攒了调查进度，下一局你想试什么？",
+          "scene": "一局之后",
+          "question_type": "situational_action",
+          "source_ids": [
+            "SIEGEDNG_UP"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "开局看看解锁了哪些新遗物",
+              "signal": "collector"
+            },
+            {
+              "id": "B",
+              "label": "用原来那队，再往深处走一层",
+              "signal": "growth_keeper"
+            }
+          ],
+          "design_purpose": "官方持续成长、自动解锁、挑战。 ",
+          "interpretation_boundary": "仅用正式本体中的三人小队、随机地城和虚构技能、商店及调查菜单。狂战士、难度挑战与深处结局按各自条件体验。",
+          "id": "NATIVE.SIEGE-OF-DUNGEON07.primary"
+        },
+        {
+          "text": "武士有升级点，法师你还没怎么用。你先做什么？",
+          "scene": "一局之后",
+          "question_type": "situational_action",
+          "source_ids": [
+            "SIEGEDNG_UP",
+            "SIEGEDNG_ACH"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "换法师跑一趟，先摸熟他的技能",
+              "signal": "play_inventor"
+            },
+            {
+              "id": "B",
+              "label": "点武士，看看熟悉角色的下一档",
+              "signal": "growth_keeper"
+            }
+          ],
+          "design_purpose": "官方持续成长、自动解锁、挑战。 ",
+          "interpretation_boundary": "仅用正式本体中的三人小队、随机地城和虚构技能、商店及调查菜单。狂战士、难度挑战与深处结局按各自条件体验。",
+          "id": "NATIVE.SIEGE-OF-DUNGEON07.alt-1"
+        },
+        {
+          "text": "通关解锁了挑战模式，你下一趟选哪个？",
+          "scene": "一局之后",
+          "question_type": "situational_action",
+          "source_ids": [
+            "SIEGEDNG_UP",
+            "SIEGEDNG_V1"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "开挑战，试更新的一档条件",
+              "signal": "rank_worker"
+            },
+            {
+              "id": "B",
+              "label": "跑普通局，慢慢体验不同职业",
+              "signal": "role_player"
+            }
+          ],
+          "design_purpose": "官方持续成长、自动解锁、挑战。 ",
+          "interpretation_boundary": "仅用正式本体中的三人小队、随机地城和虚构技能、商店及调查菜单。狂战士、难度挑战与深处结局按各自条件体验。",
+          "id": "NATIVE.SIEGE-OF-DUNGEON07.alt-2"
+        }
+      ]
+    },
+    {
+      "id": "NATIVE.SIEGE-OF-DUNGEON08",
+      "number": 8,
+      "variants": [
+        {
+          "text": "探索笔记新增记录，你会先翻哪栏？",
+          "scene": "探索笔记与节奏",
+          "question_type": "situational_action",
+          "source_ids": [
+            "SIEGEDNG_FIRST"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "翻怪物，认一认刚见到的那只",
+              "signal": "puzzle_breaker"
+            },
+            {
+              "id": "B",
+              "label": "翻遗物，找刚用过的那件",
+              "signal": "collector"
+            }
+          ],
+          "design_purpose": "同一槽三个不同的合法下一步，笔记、地图与战斗加速；不需后期。 ",
+          "interpretation_boundary": "仅用正式本体中的三人小队、随机地城和虚构技能、商店及调查菜单。狂战士、难度挑战与深处结局按各自条件体验。",
+          "id": "NATIVE.SIEGE-OF-DUNGEON08.primary"
+        },
+        {
+          "text": "回合看熟了，正式版能加速。你切吗？",
+          "scene": "探索笔记与节奏",
+          "question_type": "situational_action",
+          "source_ids": [
+            "SIEGEDNG_V1"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "切快，想多跑两张地城图",
+              "signal": "quest_board"
+            },
+            {
+              "id": "B",
+              "label": "留原速，好看清每个效果",
+              "signal": "feedback_engine"
+            }
+          ],
+          "design_purpose": "同一槽三个不同的合法下一步，笔记、地图与战斗加速；不需后期。 ",
+          "interpretation_boundary": "仅用正式本体中的三人小队、随机地城和虚构技能、商店及调查菜单。狂战士、难度挑战与深处结局按各自条件体验。",
+          "id": "NATIVE.SIEGE-OF-DUNGEON08.alt-1"
+        },
+        {
+          "text": "篝火就在眼前，旁边还有一小块黑图。你先做什么？",
+          "scene": "探索笔记与节奏",
+          "question_type": "situational_action",
+          "source_ids": [
+            "SIEGEDNG_FIRST",
+            "SIEGEDNG_STORE"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "多走两格，把黑图开出来",
+              "signal": "wanderer"
+            },
+            {
+              "id": "B",
+              "label": "先休息，补一下队员的状态",
+              "signal": "cozy_resident"
+            }
+          ],
+          "design_purpose": "同一槽三个不同的合法下一步，笔记、地图与战斗加速；不需后期。 ",
+          "interpretation_boundary": "仅用正式本体中的三人小队、随机地城和虚构技能、商店及调查菜单。狂战士、难度挑战与深处结局按各自条件体验。",
+          "id": "NATIVE.SIEGE-OF-DUNGEON08.alt-2"
+        }
+      ]
+    },
+    {
+      "id": "NATIVE.SIEGE-OF-DUNGEON09",
+      "number": 9,
+      "variants": [
+        {
+          "text": "海上古城开篇，什么最抓你？",
+          "scene": "第一次进地城",
+          "question_type": "experience_reflection",
+          "source_ids": [
+            "SIEGEDNG_STORE"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "城堡突然回到海上的谜团",
+              "signal": "story_keeper"
+            },
+            {
+              "id": "B",
+              "label": "暗色像素城堡的第一眼",
+              "signal": "style_director"
+            }
+          ],
+          "design_purpose": "玩家只需本体开局；不同视觉和手感。 ",
+          "interpretation_boundary": "仅用正式本体中的三人小队、随机地城和虚构技能、商店及调查菜单。狂战士、难度挑战与深处结局按各自条件体验。",
+          "id": "NATIVE.SIEGE-OF-DUNGEON09.primary"
+        },
+        {
+          "text": "地城的暗色地图，你记住了哪点？",
+          "scene": "第一次进地城",
+          "question_type": "experience_reflection",
+          "source_ids": [
+            "SIEGEDNG_STORE",
+            "SIEGEDNG_FIRST"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "不同区域的配色和怪物剪影",
+              "signal": "style_director"
+            },
+            {
+              "id": "B",
+              "label": "走过的格子一点点亮起来",
+              "signal": "wanderer"
+            }
+          ],
+          "design_purpose": "玩家只需本体开局；不同视觉和手感。 ",
+          "interpretation_boundary": "仅用正式本体中的三人小队、随机地城和虚构技能、商店及调查菜单。狂战士、难度挑战与深处结局按各自条件体验。",
+          "id": "NATIVE.SIEGE-OF-DUNGEON09.alt-1"
+        },
+        {
+          "text": "第一次带三个人出发，你更留意什么？",
+          "scene": "第一次进地城",
+          "question_type": "experience_reflection",
+          "source_ids": [
+            "SIEGEDNG_ACH",
+            "SIEGEDNG_STORE"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "各职业的样子和入队组合",
+              "signal": "role_player"
+            },
+            {
+              "id": "B",
+              "label": "三个人各自有行动点的小细节",
+              "signal": "puzzle_breaker"
+            }
+          ],
+          "design_purpose": "玩家只需本体开局；不同视觉和手感。 ",
+          "interpretation_boundary": "仅用正式本体中的三人小队、随机地城和虚构技能、商店及调查菜单。狂战士、难度挑战与深处结局按各自条件体验。",
+          "id": "NATIVE.SIEGE-OF-DUNGEON09.alt-2"
+        }
+      ]
+    },
+    {
+      "id": "NATIVE.SIEGE-OF-DUNGEON10",
+      "number": 10,
+      "variants": [
+        {
+          "text": "你回想第一层，哪次发现更开心？",
+          "scene": "局内探索记忆",
+          "question_type": "experience_reflection",
+          "source_ids": [
+            "SIEGEDNG_FIRST",
+            "SIEGEDNG_STORE"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "总算找到篝火，队员能休息了",
+              "signal": "cozy_resident"
+            },
+            {
+              "id": "B",
+              "label": "拐进暗角找到了想拿的资源",
+              "signal": "wanderer"
+            }
+          ],
+          "design_purpose": "奇遇、补给、关车节奏，各自不同且含基础场景。 ",
+          "interpretation_boundary": "仅用正式本体中的三人小队、随机地城和虚构技能、商店及调查菜单。狂战士、难度挑战与深处结局按各自条件体验。",
+          "id": "NATIVE.SIEGE-OF-DUNGEON10.primary"
+        },
+        {
+          "text": "开着探索笔记回想，什么更新时最开心？",
+          "scene": "局内探索记忆",
+          "question_type": "experience_reflection",
+          "source_ids": [
+            "SIEGEDNG_FIRST"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "看到刚发现的遗物被记下",
+              "signal": "collector"
+            },
+            {
+              "id": "B",
+              "label": "认出某种怪物和之前有何不同",
+              "signal": "puzzle_breaker"
+            }
+          ],
+          "design_purpose": "奇遇、补给、关车节奏，各自不同且含基础场景。 ",
+          "interpretation_boundary": "仅用正式本体中的三人小队、随机地城和虚构技能、商店及调查菜单。狂战士、难度挑战与深处结局按各自条件体验。",
+          "id": "NATIVE.SIEGE-OF-DUNGEON10.alt-1"
+        },
+        {
+          "text": "走进新生态区时，你最先记住了什么？",
+          "scene": "局内探索记忆",
+          "question_type": "experience_reflection",
+          "source_ids": [
+            "SIEGEDNG_STORE",
+            "SIEGEDNG_FIRST"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "原来熟悉的走法要跟着变",
+              "signal": "puzzle_breaker"
+            },
+            {
+              "id": "B",
+              "label": "地形和背景的颜色都换了",
+              "signal": "style_director"
+            }
+          ],
+          "design_purpose": "奇遇、补给、关车节奏，各自不同且含基础场景。 ",
+          "interpretation_boundary": "仅用正式本体中的三人小队、随机地城和虚构技能、商店及调查菜单。狂战士、难度挑战与深处结局按各自条件体验。",
+          "id": "NATIVE.SIEGE-OF-DUNGEON10.alt-2"
+        }
+      ]
+    },
+    {
+      "id": "NATIVE.SIEGE-OF-DUNGEON11",
+      "number": 11,
+      "variants": [
+        {
+          "text": "技能石镶上之后，哪一刻更有意思？",
+          "scene": "养成反馈",
+          "question_type": "experience_reflection",
+          "source_ids": [
+            "SIEGEDNG_FIRST",
+            "SIEGEDNG_ACH"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "第一次看见这个角色用新招",
+              "signal": "feedback_engine"
+            },
+            {
+              "id": "B",
+              "label": "发现石头跟一件旧遗物搭得上",
+              "signal": "build_alchemist"
+            }
+          ],
+          "design_purpose": "限游戏内虚构成长。 ",
+          "interpretation_boundary": "仅用正式本体中的三人小队、随机地城和虚构技能、商店及调查菜单。狂战士、难度挑战与深处结局按各自条件体验。",
+          "id": "NATIVE.SIEGE-OF-DUNGEON11.primary"
+        },
+        {
+          "text": "回到角色强化页，你更期待什么？",
+          "scene": "养成反馈",
+          "question_type": "experience_reflection",
+          "source_ids": [
+            "SIEGEDNG_UP"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "现在可以换另一位试着培养",
+              "signal": "play_inventor"
+            },
+            {
+              "id": "B",
+              "label": "常玩的队员总算多了一条路",
+              "signal": "growth_keeper"
+            }
+          ],
+          "design_purpose": "限游戏内虚构成长。 ",
+          "interpretation_boundary": "仅用正式本体中的三人小队、随机地城和虚构技能、商店及调查菜单。狂战士、难度挑战与深处结局按各自条件体验。",
+          "id": "NATIVE.SIEGE-OF-DUNGEON11.alt-1"
+        },
+        {
+          "text": "一局结束结算调查进度，哪种变化更有劲？",
+          "scene": "养成反馈",
+          "question_type": "experience_reflection",
+          "source_ids": [
+            "SIEGEDNG_UP"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "新技能或遗物进了下次的奖池",
+              "signal": "collector"
+            },
+            {
+              "id": "B",
+              "label": "对比这一局比上局多走了多少",
+              "signal": "rank_worker"
+            }
+          ],
+          "design_purpose": "限游戏内虚构成长。 ",
+          "interpretation_boundary": "仅用正式本体中的三人小队、随机地城和虚构技能、商店及调查菜单。狂战士、难度挑战与深处结局按各自条件体验。",
+          "id": "NATIVE.SIEGE-OF-DUNGEON11.alt-2"
+        }
+      ]
+    },
+    {
+      "id": "NATIVE.SIEGE-OF-DUNGEON12",
+      "number": 12,
+      "variants": [
+        {
+          "text": "再想起这座地城，你最想回去看什么？",
+          "scene": "还想重回哪段",
+          "question_type": "experience_reflection",
+          "source_ids": [
+            "SIEGEDNG_STORE",
+            "SIEGEDNG_FIRST"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "还没翻全的遗物和事件",
+              "signal": "collector"
+            },
+            {
+              "id": "B",
+              "label": "那些走过一次就没有再见的岔路",
+              "signal": "wanderer"
+            }
+          ],
+          "design_purpose": "常规随机地图是基础替代；最终两条只在实际游玩后答。 ",
+          "interpretation_boundary": "仅用正式本体中的三人小队、随机地城和虚构技能、商店及调查菜单。狂战士、难度挑战与深处结局按各自条件体验。",
+          "id": "NATIVE.SIEGE-OF-DUNGEON12.primary"
+        },
+        {
+          "text": "走到地城深处时，你更在意哪件事？",
+          "scene": "还想重回哪段",
+          "question_type": "experience_reflection",
+          "source_ids": [
+            "SIEGEDNG_ACH",
+            "SIEGEDNG_STORE",
+            "SIEGEDNG_V1"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "继续走，想知道城里到底发生了什么",
+              "signal": "story_keeper"
+            },
+            {
+              "id": "B",
+              "label": "带原来的三人平安回去",
+              "signal": "social_spark"
+            }
+          ],
+          "design_purpose": "常规随机地图是基础替代；最终两条只在实际游玩后答。 ",
+          "interpretation_boundary": "仅用正式本体中的三人小队、随机地城和虚构技能、商店及调查菜单。狂战士、难度挑战与深处结局按各自条件体验。",
+          "id": "NATIVE.SIEGE-OF-DUNGEON12.alt-1"
+        },
+        {
+          "text": "见过真结局后，你还想回来做什么？",
+          "scene": "还想重回哪段",
+          "question_type": "experience_reflection",
+          "source_ids": [
+            "SIEGEDNG_V1",
+            "SIEGEDNG_UP"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "去挑战模式，看看还能走到哪",
+              "signal": "rank_worker"
+            },
+            {
+              "id": "B",
+              "label": "换队员重新看一遍到结局的过程",
+              "signal": "role_player"
+            }
+          ],
+          "design_purpose": "常规随机地图是基础替代；最终两条只在实际游玩后答。 ",
+          "interpretation_boundary": "仅用正式本体中的三人小队、随机地城和虚构技能、商店及调查菜单。狂战士、难度挑战与深处结局按各自条件体验。",
+          "id": "NATIVE.SIEGE-OF-DUNGEON12.alt-2"
+        }
+      ]
+    }
+  ],
+  "version": "0.5.0+b70b72902fb9"
+}

@@ -1,0 +1,1016 @@
+{
+  "id": "bombananapc",
+  "title": "BOMBANANA!（三人合作解谜）",
+  "game_ids": [
+    "steam-4656000"
+  ],
+  "scope": "Steam 正式 Windows/macOS 本体，三人合作、已有经典/无尽/自定义、真实大厅与轮换、场景和显示。",
+  "author_review": "edition_verified_official_mechanics_checked_and_copy_reviewed",
+  "player_trial": "not_performed",
+  "status": "released_exploratory",
+  "editorial_notes": [
+    "正式英文名称 BOMBANANA!，已实装简繁中文界面与字幕，Steam 商店例见 1543 篇简体中文评测。",
+    "游戏合作需网络；不把匹配入口当作会立即等到玩家的承诺。季节活动只问亲历。",
+    "只用三只卡通角色的信息差、体验、房间和虚拟画面，不写谜题拆解、危险物品、现实做法。",
+    "12 道专属加 4 道跨游戏题，最多补问 2 道，每道专属题可换两次。"
+  ],
+  "modes": [
+    {
+      "id": "default",
+      "label": "BOMBANANA! · Steam PC 合作",
+      "initial_variants": {}
+    }
+  ],
+  "slots": [
+    {
+      "id": "BANANAPC01",
+      "number": 1,
+      "scene": "开房先选熟身份还是试另一只猴",
+      "variants": [
+        {
+          "id": "BANANAPC01.V1",
+          "scene": "不言猴还是不听猴",
+          "text": "三个人进了房。你想当能读游戏手册的不言猴，还是当能看见动作的不听猴？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "BANANA_STORE",
+            "BANANA_ROLE"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "不言猴，想先懂规则再把信息递出去",
+              "signal": "navigation_information_review"
+            },
+            {
+              "id": "B",
+              "label": "不听猴，乐意看队友怎么比划",
+              "signal": "story_keeper"
+            }
+          ],
+          "design_purpose": "真实角色与大厅随机按钮。",
+          "interpretation_boundary": "只回答亲自玩过的 PC 三人合作游戏界面、虚构角色交流和已见过的布景。"
+        },
+        {
+          "id": "BANANAPC01.ALT1",
+          "scene": "不见猴或用随机挑角色",
+          "text": "你平时玩不见猴。开局时，你会直接选它，还是按一下大厅的随机角色？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "BANANA_ROLE",
+            "BANANA_MATCH",
+            "BANANA_MODE"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "让游戏抽，想看看这局自己会换到哪边",
+              "signal": "play_inventor"
+            },
+            {
+              "id": "B",
+              "label": "自己选，想从最熟的一种配合开始",
+              "signal": "puzzle_breaker"
+            }
+          ],
+          "design_purpose": "真实角色与大厅随机按钮。",
+          "interpretation_boundary": "只回答亲自玩过的 PC 三人合作游戏界面、虚构角色交流和已见过的布景。"
+        },
+        {
+          "id": "BANANAPC01.ALT2",
+          "scene": "继续扮演相同或主动换角",
+          "text": "上一局你一直当不言猴。新一局先继续读游戏手册，还是改当不见猴听队友说？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "BANANA_ROLE"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "续当不言猴，想把刚摸熟的配合继续下去",
+              "signal": "puzzle_breaker"
+            },
+            {
+              "id": "B",
+              "label": "换不见猴，想知道靠队友描述玩起来怎样",
+              "signal": "play_inventor"
+            }
+          ],
+          "design_purpose": "真实角色与大厅随机按钮。",
+          "interpretation_boundary": "只回答亲自玩过的 PC 三人合作游戏界面、虚构角色交流和已见过的布景。"
+        }
+      ]
+    },
+    {
+      "id": "BANANAPC02",
+      "number": 2,
+      "scene": "选经典、无尽还是自定义",
+      "variants": [
+        {
+          "id": "BANANAPC02.V1",
+          "scene": "继续下一经典关或打开无尽",
+          "text": "你们刚解锁一关经典关卡。今天三个人都在线，先过这一关，还是改去玩一轮无尽？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "BANANA_MODE",
+            "BANANA_CUSTOM"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "玩无尽，想看系统这回给出怎样的一波",
+              "signal": "play_inventor"
+            },
+            {
+              "id": "B",
+              "label": "先过关，想把最近这段进度继续留下",
+              "signal": "feedback_engine"
+            }
+          ],
+          "design_purpose": "以当前房间本体三种官方模式做明确时间和体验取舍。",
+          "interpretation_boundary": "只回答亲自玩过的 PC 三人合作游戏界面、虚构角色交流和已见过的布景。"
+        },
+        {
+          "id": "BANANAPC02.ALT1",
+          "scene": "自定义练熟一个题型或回经典",
+          "text": "几个人卡在一类游戏谜题上。下一局想用自定义只练熟悉的类型，还是回那关继续试？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "BANANA_MODE",
+            "BANANA_CUSTOM"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "先用自定义，想把界面里的这一种看明白",
+              "signal": "role_player"
+            },
+            {
+              "id": "B",
+              "label": "回经典，想按平时全队的节奏再过一遍",
+              "signal": "practice_seeker"
+            }
+          ],
+          "design_purpose": "以当前房间本体三种官方模式做明确时间和体验取舍。",
+          "interpretation_boundary": "只回答亲自玩过的 PC 三人合作游戏界面、虚构角色交流和已见过的布景。"
+        },
+        {
+          "id": "BANANAPC02.ALT2",
+          "scene": "固定关或再玩一次随机波次",
+          "text": "无尽刚玩完一轮。你想重开一局随机波次，还是换到大家已经玩过的经典关？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "BANANA_MODE",
+            "BANANA_CUSTOM"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "回经典，想在同一关比较这回配合",
+              "signal": "role_player"
+            },
+            {
+              "id": "B",
+              "label": "再玩无尽，想知道下一轮跟这次差多少",
+              "signal": "play_inventor"
+            }
+          ],
+          "design_purpose": "以当前房间本体三种官方模式做明确时间和体验取舍。",
+          "interpretation_boundary": "只回答亲自玩过的 PC 三人合作游戏界面、虚构角色交流和已见过的布景。"
+        }
+      ]
+    },
+    {
+      "id": "BANANAPC03",
+      "number": 3,
+      "scene": "三个人怎么让对方看懂",
+      "variants": [
+        {
+          "id": "BANANAPC03.V1",
+          "scene": "不言猴挥手或者从轮盘挑表情",
+          "text": "你是不言猴，队友正在看你。你会先挥手让他留意，还是先从表情轮盘找个合适的动作？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "BANANA_ROLE",
+            "BANANA_EMOTE"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "先挥手，想让他知道我这边已经准备好了",
+              "signal": "story_keeper"
+            },
+            {
+              "id": "B",
+              "label": "挑表情，想找个动作下回还能照着用",
+              "signal": "creative_edit_trial"
+            }
+          ],
+          "design_purpose": "依照游戏角色能力与表情轮盘，只问软件交流。",
+          "interpretation_boundary": "只回答亲自玩过的 PC 三人合作游戏界面、虚构角色交流和已见过的布景。"
+        },
+        {
+          "id": "BANANAPC03.ALT1",
+          "scene": "不听猴先等朋友比划或先用动作招呼",
+          "text": "你当不听猴时听不到队友。看见他刚转过来，你会等他先动，还是先用游戏动作招呼一下？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "BANANA_ROLE",
+            "BANANA_EMOTE"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "先招呼，想让他知道我已经在看了",
+              "signal": "story_keeper"
+            },
+            {
+              "id": "B",
+              "label": "等他先动，看明白了再接他的意思",
+              "signal": "navigation_information_review"
+            }
+          ],
+          "design_purpose": "依照游戏角色能力与表情轮盘，只问软件交流。",
+          "interpretation_boundary": "只回答亲自玩过的 PC 三人合作游戏界面、虚构角色交流和已见过的布景。"
+        },
+        {
+          "id": "BANANAPC03.ALT2",
+          "scene": "确认角色分工或进场再看反应",
+          "text": "大厅里刚凑齐三只猴。你会先试一轮表情互相认一下，还是先进场，让动作跟着发生的事走？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "BANANA_MODE",
+            "BANANA_EMOTE",
+            "BANANA_ROLE"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "先试一轮，希望几个人一开局就知道对方在表达什么",
+              "signal": "systems_builder"
+            },
+            {
+              "id": "B",
+              "label": "先进场，即兴理解队友的动作也有意思",
+              "signal": "pace_flexible"
+            }
+          ],
+          "design_purpose": "依照游戏角色能力与表情轮盘，只问软件交流。",
+          "interpretation_boundary": "只回答亲自玩过的 PC 三人合作游戏界面、虚构角色交流和已见过的布景。"
+        }
+      ]
+    },
+    {
+      "id": "BANANAPC04",
+      "number": 4,
+      "scene": "中途换角开关要不要开",
+      "variants": [
+        {
+          "id": "BANANAPC04.V1",
+          "scene": "想留旧分工还是开 Role Swap",
+          "text": "队友都选完角色，大厅还可以开中途换角。你会打开它，还是让大家这轮一直做同一件事？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "BANANA_SWAP",
+            "BANANA_ROLE"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "保持分工，想试一次三个人各自做顺的感觉",
+              "signal": "systems_builder"
+            },
+            {
+              "id": "B",
+              "label": "打开，想看看换到不熟的角色会怎样",
+              "signal": "play_inventor"
+            }
+          ],
+          "design_purpose": "只使用实际发布的大厅设置和软件角色置换。",
+          "interpretation_boundary": "只回答亲自玩过的 PC 三人合作游戏界面、虚构角色交流和已见过的布景。"
+        },
+        {
+          "id": "BANANAPC04.ALT1",
+          "scene": "从不听猴换到不言猴时怎么看",
+          "text": "这局开了换角，你从不听猴换到不言猴。你会先看现在能打开的手册，还是先用游戏手势让队友知道你在看？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "BANANA_SWAP",
+            "BANANA_ROLE",
+            "BANANA_EMOTE"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "先看能读的东西，把自己接到的角色认清",
+              "signal": "navigation_information_review"
+            },
+            {
+              "id": "B",
+              "label": "先做手势，想让大家知道我能接上了",
+              "signal": "story_keeper"
+            }
+          ],
+          "design_purpose": "只使用实际发布的大厅设置和软件角色置换。",
+          "interpretation_boundary": "只回答亲自玩过的 PC 三人合作游戏界面、虚构角色交流和已见过的布景。"
+        },
+        {
+          "id": "BANANAPC04.ALT2",
+          "scene": "把最后一局用在换角或稳定分工",
+          "text": "三人还够玩一场。你想开中途换角玩点新鲜的，还是让大家选回最熟的角色？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "BANANA_SWAP",
+            "BANANA_ROLE"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "选回熟角色，想收在一局熟悉的合作上",
+              "signal": "puzzle_breaker"
+            },
+            {
+              "id": "B",
+              "label": "开中途换角，这一晚想留下点没预料到的事",
+              "signal": "play_inventor"
+            }
+          ],
+          "design_purpose": "只使用实际发布的大厅设置和软件角色置换。",
+          "interpretation_boundary": "只回答亲自玩过的 PC 三人合作游戏界面、虚构角色交流和已见过的布景。"
+        }
+      ]
+    },
+    {
+      "id": "BANANAPC05",
+      "number": 5,
+      "scene": "自定义里先动哪一项",
+      "variants": [
+        {
+          "id": "BANANAPC05.V1",
+          "scene": "调整游戏时长或多一点试错",
+          "text": "自定义房只想先改一项。你会多留点游戏时间，还是多给一次试错？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "BANANA_CUSTOM"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "多点时间，想慢下来听懂每个人在表达什么",
+              "signal": "pace_flexible"
+            },
+            {
+              "id": "B",
+              "label": "多一次试错，想先把想到的做法在游戏里试一遍",
+              "signal": "creative_edit_trial"
+            }
+          ],
+          "design_purpose": "仅问游戏参数取舍，与现实倒计时无关。",
+          "interpretation_boundary": "只回答亲自玩过的 PC 三人合作游戏界面、虚构角色交流和已见过的布景。"
+        },
+        {
+          "id": "BANANAPC05.ALT1",
+          "scene": "关掉灯光效果或留原环境",
+          "text": "你们在自定义里能选环境干扰。这局是先关掉频繁变暗的效果，还是保留原场景玩一轮？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "BANANA_CUSTOM",
+            "BANANA_SCENE",
+            "BANANA_EMOTE"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "保留，想看看同一谜题在这张地图变成什么样",
+              "signal": "play_inventor"
+            },
+            {
+              "id": "B",
+              "label": "先关，想看清楚几只猴在做的动作",
+              "signal": "pace_flexible"
+            }
+          ],
+          "design_purpose": "仅问游戏参数取舍，与现实倒计时无关。",
+          "interpretation_boundary": "只回答亲自玩过的 PC 三人合作游戏界面、虚构角色交流和已见过的布景。"
+        },
+        {
+          "id": "BANANAPC05.ALT2",
+          "scene": "重练一个类型还是保留多种",
+          "text": "自定义里能换游戏谜题的类型。你会只留一类来练配合，还是保留几种让大家边玩边认？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "BANANA_CUSTOM",
+            "BANANA_ROLE"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "留一类，想先把动作和节奏对上",
+              "signal": "systems_builder"
+            },
+            {
+              "id": "B",
+              "label": "留几种，好奇这次会碰上哪类谜题",
+              "signal": "play_inventor"
+            }
+          ],
+          "design_purpose": "仅问游戏参数取舍，与现实倒计时无关。",
+          "interpretation_boundary": "只回答亲自玩过的 PC 三人合作游戏界面、虚构角色交流和已见过的布景。"
+        }
+      ]
+    },
+    {
+      "id": "BANANAPC06",
+      "number": 6,
+      "scene": "这一局先看哪个布景或画面",
+      "variants": [
+        {
+          "id": "BANANAPC06.V1",
+          "scene": "小货车或飞机关",
+          "text": "经典关里，小货车和飞机场景都能玩。只剩一局，你选哪个？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "BANANA_SCENE",
+            "BANANA_MODE"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "飞机，想看看换成机舱后画面有多不一样",
+              "signal": "play_inventor"
+            },
+            {
+              "id": "B",
+              "label": "小货车，熟悉的车厢里能更容易找到同伴",
+              "signal": "puzzle_breaker"
+            }
+          ],
+          "design_purpose": "已发布小货车、机舱、灯光和辅助显示。",
+          "interpretation_boundary": "只回答亲自玩过的 PC 三人合作游戏界面、虚构角色交流和已见过的布景。"
+        },
+        {
+          "id": "BANANAPC06.ALT1",
+          "scene": "开局前对照另一种配色",
+          "text": "你在车厢的界面里看不清几个颜色。下一局是先试游戏的色盲配色，还是先回熟图比较自己的感觉？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "BANANA_SCENE",
+            "BANANA_ROLE"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "试配色，想把注意力留给和队友沟通",
+              "signal": "pace_flexible"
+            },
+            {
+              "id": "B",
+              "label": "回熟图，想知道这次看不清的是哪些地方",
+              "signal": "role_player"
+            }
+          ],
+          "design_purpose": "已发布小货车、机舱、灯光和辅助显示。",
+          "interpretation_boundary": "只回答亲自玩过的 PC 三人合作游戏界面、虚构角色交流和已见过的布景。"
+        },
+        {
+          "id": "BANANAPC06.ALT2",
+          "scene": "万圣节装扮和默认外观",
+          "text": "以前你们在万圣节更新的大厅试过新衣服。第一局更想套上主题服装，还是用三只猴原来的样子？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "BANANA_HALLOWEEN",
+            "BANANA_STORE"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "留原样，喜欢初次见到的三只猴",
+              "signal": "style_director"
+            },
+            {
+              "id": "B",
+              "label": "换主题衣服，进关之前就想先看看大家的样子",
+              "signal": "creative_edit_trial"
+            }
+          ],
+          "design_purpose": "已发布小货车、机舱、灯光和辅助显示。",
+          "interpretation_boundary": "只回答亲自玩过的 PC 三人合作游戏界面、虚构角色交流和已见过的布景。"
+        }
+      ]
+    },
+    {
+      "id": "BANANAPC07",
+      "number": 7,
+      "scene": "大厅先找人还是选玩法",
+      "variants": [
+        {
+          "id": "BANANAPC07.V1",
+          "scene": "进游戏匹配或等熟人",
+          "text": "今晚两个好友暂时还没上线。你会先用游戏匹配，还是等他们一起用房间码开局？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "BANANA_MATCH",
+            "BANANA_MODE"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "用匹配，想看看和不认识的人会怎么合作",
+              "signal": "play_inventor"
+            },
+            {
+              "id": "B",
+              "label": "等熟人，已经知道我们平时怎么配合",
+              "signal": "story_keeper"
+            }
+          ],
+          "design_purpose": "真实房间列表、房号显示与官方匹配。",
+          "interpretation_boundary": "只回答亲自玩过的 PC 三人合作游戏界面、虚构角色交流和已见过的布景。"
+        },
+        {
+          "id": "BANANAPC07.ALT1",
+          "scene": "房间码先留屏幕或收起来",
+          "text": "三位朋友都进房了。画面还能显示房间码，你会留着，还是先点隐藏？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "BANANA_MATCH"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "隐藏，把注意力留给当前房间的选择",
+              "signal": "systems_builder"
+            },
+            {
+              "id": "B",
+              "label": "留着，知道下一次再找入口要看哪里",
+              "signal": "navigation_information_review"
+            }
+          ],
+          "design_purpose": "真实房间列表、房号显示与官方匹配。",
+          "interpretation_boundary": "只回答亲自玩过的 PC 三人合作游戏界面、虚构角色交流和已见过的布景。"
+        },
+        {
+          "id": "BANANAPC07.ALT2",
+          "scene": "看列表还是用自己开的房",
+          "text": "三个人想试一种玩法。你会先到公开列表找找，还是自己开一间用房间码集合？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "BANANA_MODE",
+            "BANANA_MATCH",
+            "BANANA_CUSTOM"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "看列表，想先看看别人正在玩什么",
+              "signal": "play_inventor"
+            },
+            {
+              "id": "B",
+              "label": "自己开房，想和队友从空房开始定规则",
+              "signal": "systems_builder"
+            }
+          ],
+          "design_purpose": "真实房间列表、房号显示与官方匹配。",
+          "interpretation_boundary": "只回答亲自玩过的 PC 三人合作游戏界面、虚构角色交流和已见过的布景。"
+        }
+      ]
+    },
+    {
+      "id": "BANANAPC08",
+      "number": 8,
+      "scene": "结果出来后这组人先做什么",
+      "variants": [
+        {
+          "id": "BANANAPC08.V1",
+          "scene": "赛后先看报告或回房间",
+          "text": "这一局结束，报告已经弹出。你想先读一眼，还是回大厅准备再来？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "BANANA_REPORT",
+            "BANANA_MODE"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "回大厅，趁大家还在继续玩下一局",
+              "signal": "story_keeper"
+            },
+            {
+              "id": "B",
+              "label": "先看报告，想记住这轮到底是怎样结束的",
+              "signal": "management_status_review"
+            }
+          ],
+          "design_purpose": "以报告、重玩、角色分配为游戏取舍。",
+          "interpretation_boundary": "只回答亲自玩过的 PC 三人合作游戏界面、虚构角色交流和已见过的布景。"
+        },
+        {
+          "id": "BANANAPC08.ALT1",
+          "scene": "重上同一张图或全队换顺序",
+          "text": "三人刚在小货车结束一轮。下回还是这张图，但你想先换初始角色，还是沿用原来的分配？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "BANANA_MATCH",
+            "BANANA_ROLE",
+            "BANANA_SCENE"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "换角色，想从另一个位置看同一段",
+              "signal": "play_inventor"
+            },
+            {
+              "id": "B",
+              "label": "沿用分配，想看看同一组人能不能配合得更顺",
+              "signal": "practice_seeker"
+            }
+          ],
+          "design_purpose": "以报告、重玩、角色分配为游戏取舍。",
+          "interpretation_boundary": "只回答亲自玩过的 PC 三人合作游戏界面、虚构角色交流和已见过的布景。"
+        },
+        {
+          "id": "BANANAPC08.ALT2",
+          "scene": "回去补经典或聊刚才的手势",
+          "text": "经典关卡过了，下一关亮了。你会马上点进去，还是先在大厅和队友回想刚才最难懂的动作？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "BANANA_MODE",
+            "BANANA_EMOTE",
+            "BANANA_ROLE"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "先聊动作，下局再见到时想让彼此都懂",
+              "signal": "story_keeper"
+            },
+            {
+              "id": "B",
+              "label": "开下一关，想接着看游戏会加什么变化",
+              "signal": "play_inventor"
+            }
+          ],
+          "design_purpose": "以报告、重玩、角色分配为游戏取舍。",
+          "interpretation_boundary": "只回答亲自玩过的 PC 三人合作游戏界面、虚构角色交流和已见过的布景。"
+        }
+      ]
+    },
+    {
+      "id": "BANANAPC09",
+      "number": 9,
+      "scene": "想起三只猴时先想起什么",
+      "variants": [
+        {
+          "id": "BANANAPC09.V1",
+          "scene": "手册角色或动作角色",
+          "text": "你当过不言猴和不听猴。哪次更能想起大家配合上了的那一刻？",
+          "question_type": "experience_reflection",
+          "source_ids": [
+            "BANANA_ROLE",
+            "BANANA_EMOTE"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "不言猴，手里的东西自己先读懂了",
+              "signal": "navigation_information_review"
+            },
+            {
+              "id": "B",
+              "label": "不听猴，最后靠看朋友的动作明白了",
+              "signal": "story_keeper"
+            }
+          ],
+          "design_purpose": "回顾亲历角色的不同信息与交流方式。",
+          "interpretation_boundary": "只回答亲自玩过的 PC 三人合作游戏界面、虚构角色交流和已见过的布景。"
+        },
+        {
+          "id": "BANANAPC09.ALT1",
+          "scene": "挥手和表情轮盘留下的记忆",
+          "text": "当时你们既用过挥手，也用过表情轮盘。哪种一想起来更像你们那组人？",
+          "question_type": "experience_reflection",
+          "source_ids": [
+            "BANANA_EMOTE"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "表情轮盘，几个人已经有常用的动作",
+              "signal": "story_keeper"
+            },
+            {
+              "id": "B",
+              "label": "挥手，现场突然比划的样子最好记",
+              "signal": "style_director"
+            }
+          ],
+          "design_purpose": "回顾亲历角色的不同信息与交流方式。",
+          "interpretation_boundary": "只回答亲自玩过的 PC 三人合作游戏界面、虚构角色交流和已见过的布景。"
+        },
+        {
+          "id": "BANANAPC09.ALT2",
+          "scene": "熟角色与换角时的记忆",
+          "text": "你玩过一直不换角的一轮，也经历过一局中突然换角色。哪回你最想再来？",
+          "question_type": "experience_reflection",
+          "source_ids": [
+            "BANANA_SWAP",
+            "BANANA_ROLE"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "不换角色，三个人终于知道该怎么接彼此的意思",
+              "signal": "story_keeper"
+            },
+            {
+              "id": "B",
+              "label": "突然换角，不知道接下来落到谁身上更好玩",
+              "signal": "play_inventor"
+            }
+          ],
+          "design_purpose": "回顾亲历角色的不同信息与交流方式。",
+          "interpretation_boundary": "只回答亲自玩过的 PC 三人合作游戏界面、虚构角色交流和已见过的布景。"
+        }
+      ]
+    },
+    {
+      "id": "BANANAPC10",
+      "number": 10,
+      "scene": "哪一类关卡更能让你回去",
+      "variants": [
+        {
+          "id": "BANANAPC10.V1",
+          "scene": "经典下一关和无尽再多一波",
+          "text": "你玩过经典解锁，也在无尽里撑过好几波。想再开时，哪种念头更容易把你拉回去？",
+          "question_type": "experience_reflection",
+          "source_ids": [
+            "BANANA_MODE",
+            "BANANA_CUSTOM"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "无尽，想看看新的波次会把大家带到哪儿",
+              "signal": "play_inventor"
+            },
+            {
+              "id": "B",
+              "label": "经典，想知道下一关能走到哪里",
+              "signal": "feedback_engine"
+            }
+          ],
+          "design_purpose": "从实际三模式回顾玩家喜欢固定进度或随机。",
+          "interpretation_boundary": "只回答亲自玩过的 PC 三人合作游戏界面、虚构角色交流和已见过的布景。"
+        },
+        {
+          "id": "BANANAPC10.ALT1",
+          "scene": "自定义尝试和经典原设",
+          "text": "自定义刚试过适合你们的时长，经典也按原规则玩过。哪一回你最想让下一组队友试试？",
+          "question_type": "experience_reflection",
+          "source_ids": [
+            "BANANA_CUSTOM",
+            "BANANA_MODE"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "自定义那回，可以留出大家都能照顾到的节奏",
+              "signal": "pace_flexible"
+            },
+            {
+              "id": "B",
+              "label": "经典那回，关卡原来排好的变化很有意思",
+              "signal": "style_director"
+            }
+          ],
+          "design_purpose": "从实际三模式回顾玩家喜欢固定进度或随机。",
+          "interpretation_boundary": "只回答亲自玩过的 PC 三人合作游戏界面、虚构角色交流和已见过的布景。"
+        },
+        {
+          "id": "BANANAPC10.ALT2",
+          "scene": "同队再挑战或换组见新表达",
+          "text": "你和熟人玩过经典，也经游戏匹配和陌生队友玩过。哪个经历更想重来？",
+          "question_type": "experience_reflection",
+          "source_ids": [
+            "BANANA_MATCH",
+            "BANANA_MODE",
+            "BANANA_ROLE"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "匹配，新的人会有以前没见过的表达方式",
+              "signal": "play_inventor"
+            },
+            {
+              "id": "B",
+              "label": "熟队，同样的关卡这次知道怎么接上了",
+              "signal": "story_keeper"
+            }
+          ],
+          "design_purpose": "从实际三模式回顾玩家喜欢固定进度或随机。",
+          "interpretation_boundary": "只回答亲自玩过的 PC 三人合作游戏界面、虚构角色交流和已见过的布景。"
+        }
+      ]
+    },
+    {
+      "id": "BANANAPC11",
+      "number": 11,
+      "scene": "真实玩过的场景和外观",
+      "variants": [
+        {
+          "id": "BANANAPC11.V1",
+          "scene": "飞机布景或小货车队伍",
+          "text": "你玩过小货车和飞机场景。闭上眼想起游戏，先出现的是飞机那回，还是大家挤在车厢的画面？",
+          "question_type": "experience_reflection",
+          "source_ids": [
+            "BANANA_SCENE",
+            "BANANA_ROLE"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "飞机，第一次换布景时印象特别深",
+              "signal": "play_inventor"
+            },
+            {
+              "id": "B",
+              "label": "小货车，看见几只猴的位置就想起那局",
+              "signal": "style_director"
+            }
+          ],
+          "design_purpose": "回顾美术、角色与辅助显示。",
+          "interpretation_boundary": "只回答亲自玩过的 PC 三人合作游戏界面、虚构角色交流和已见过的布景。"
+        },
+        {
+          "id": "BANANAPC11.ALT1",
+          "scene": "万圣主题或平时游戏美术",
+          "text": "你若玩过万圣节版本，回想这一组猴子，记得更清楚的是主题外观，还是它们平常的表情动作？",
+          "question_type": "experience_reflection",
+          "source_ids": [
+            "BANANA_HALLOWEEN",
+            "BANANA_EMOTE"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "平时动作，一次手势常能想起一整局",
+              "signal": "style_director"
+            },
+            {
+              "id": "B",
+              "label": "主题外观，三人搭起来像自己选的一套",
+              "signal": "creative_edit_trial"
+            }
+          ],
+          "design_purpose": "回顾美术、角色与辅助显示。",
+          "interpretation_boundary": "只回答亲自玩过的 PC 三人合作游戏界面、虚构角色交流和已见过的布景。"
+        },
+        {
+          "id": "BANANAPC11.ALT2",
+          "scene": "辅助配色或原来的颜色",
+          "text": "试过色盲配色，也玩过默认画面。哪次你更能记得队友怎么在同一场景里给你提示？",
+          "question_type": "experience_reflection",
+          "source_ids": [
+            "BANANA_SCENE",
+            "BANANA_ROLE",
+            "BANANA_EMOTE"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "辅助配色那次，能把他和周围的东西分清了",
+              "signal": "navigation_information_review"
+            },
+            {
+              "id": "B",
+              "label": "默认配色那次，场景原来的样子记得更清楚",
+              "signal": "style_director"
+            }
+          ],
+          "design_purpose": "回顾美术、角色与辅助显示。",
+          "interpretation_boundary": "只回答亲自玩过的 PC 三人合作游戏界面、虚构角色交流和已见过的布景。"
+        }
+      ]
+    },
+    {
+      "id": "BANANAPC12",
+      "number": 12,
+      "scene": "赛后自己会留下什么",
+      "variants": [
+        {
+          "id": "BANANAPC12.V1",
+          "scene": "赛后报告和口头复盘",
+          "text": "你既看过游戏报告，也在大厅和队友聊过刚才的一局。过几天最容易记得哪一种？",
+          "question_type": "experience_reflection",
+          "source_ids": [
+            "BANANA_REPORT",
+            "BANANA_EMOTE"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "大厅聊天，谁学了一遍刚才的手势我还记得",
+              "signal": "story_keeper"
+            },
+            {
+              "id": "B",
+              "label": "报告，能对照那一局结束时看到的东西",
+              "signal": "management_status_review"
+            }
+          ],
+          "design_purpose": "回顾报告、配合、角色切换和自设。",
+          "interpretation_boundary": "只回答亲自玩过的 PC 三人合作游戏界面、虚构角色交流和已见过的布景。"
+        },
+        {
+          "id": "BANANAPC12.ALT1",
+          "scene": "中途换角色与固定角色",
+          "text": "你当时试过大厅里开中途换角，也玩过固定分工。哪种最让你想再约那两个队友？",
+          "question_type": "experience_reflection",
+          "source_ids": [
+            "BANANA_SWAP",
+            "BANANA_ROLE"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "换角，想起我们发现突然不一样的时候",
+              "signal": "play_inventor"
+            },
+            {
+              "id": "B",
+              "label": "固定分工，喜欢几个人能把熟悉的一套配合起来",
+              "signal": "story_keeper"
+            }
+          ],
+          "design_purpose": "回顾报告、配合、角色切换和自设。",
+          "interpretation_boundary": "只回答亲自玩过的 PC 三人合作游戏界面、虚构角色交流和已见过的布景。"
+        },
+        {
+          "id": "BANANAPC12.ALT2",
+          "scene": "多试一次和放宽游戏时间",
+          "text": "自定义里你们试过多给一次试错，也试过把时间放宽。哪种调整后觉得更好玩？",
+          "question_type": "experience_reflection",
+          "source_ids": [
+            "BANANA_CUSTOM",
+            "BANANA_ROLE"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "放宽时间，终于有空看每个人在做什么",
+              "signal": "pace_flexible"
+            },
+            {
+              "id": "B",
+              "label": "允许试错，想到什么能先试了再和大家讨论",
+              "signal": "creative_edit_trial"
+            }
+          ],
+          "design_purpose": "回顾报告、配合、角色切换和自设。",
+          "interpretation_boundary": "只回答亲自玩过的 PC 三人合作游戏界面、虚构角色交流和已见过的布景。"
+        }
+      ]
+    }
+  ],
+  "version": "0.5.0+e75627ffb732"
+}

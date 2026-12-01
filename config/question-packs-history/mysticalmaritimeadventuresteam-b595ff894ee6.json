@@ -1,0 +1,996 @@
+{
+  "id": "mysticalmaritimeadventuresteam",
+  "title": "幻海奇航",
+  "game_ids": [
+    "steam-3137240"
+  ],
+  "scope": "Ze_Yu、烟熏渔的原生 Steam Windows 单人正式本体；实际船坞外观、港口、商品日志、地图、船员、岛上景物及虚构藏宝图",
+  "author_review": "edition_verified_official_mechanics_checked_and_copy_reviewed",
+  "player_trial": "not_performed",
+  "status": "released_exploratory",
+  "editorial_notes": [
+    "Steam 简中《幻海奇航》，英文 Mystical Maritime Adventure；2024-12-06 Windows 正式发行，开发组最后一条所见 Steam 版本为 2025-01-28 1.0.70。",
+    "不混同名手游活动和试玩。有关国王号或新版装饰的问题均有普通小船／港口替换。只问游戏内外观、商品与角色，无实际海战技术、战争或现实盈利机制。"
+  ],
+  "modes": [
+    {
+      "id": "default",
+      "label": "幻海奇航 · Steam Windows",
+      "initial_variants": {}
+    }
+  ],
+  "slots": [
+    {
+      "id": "MYSTMARS01",
+      "number": 1,
+      "scene": "在港先去哪",
+      "variants": [
+        {
+          "id": "MYSTMARS01.V1",
+          "scene": "白石像边",
+          "text": "到港碰见白色石像，你先去哪里？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "MYSTMAR_PORT"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "看看港镇的楼和广场",
+              "signal": "wanderer"
+            },
+            {
+              "id": "B",
+              "label": "先翻岛屿信息这栏",
+              "signal": "navigation_information_review"
+            }
+          ],
+          "design_purpose": "从实际岛镇菜单和 NPC 进入",
+          "interpretation_boundary": "只描述玩家在虚构海域中的活动和界面偏好，不讨论现实航海、施工、作战或交易方法。"
+        },
+        {
+          "id": "MYSTMARS01.ALT1",
+          "scene": "船坞还是酒馆",
+          "text": "你刚靠港，想先看看船还是人？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "MYSTMAR_DEV",
+            "MYSTMAR_PC"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "去酒馆看看有哪些水手",
+              "signal": "role_player"
+            },
+            {
+              "id": "B",
+              "label": "去船坞翻现有船的页面",
+              "signal": "build_alchemist"
+            }
+          ],
+          "design_purpose": "从实际岛镇菜单和 NPC 进入",
+          "interpretation_boundary": "只描述玩家在虚构海域中的活动和界面偏好，不讨论现实航海、施工、作战或交易方法。"
+        },
+        {
+          "id": "MYSTMARS01.ALT2",
+          "scene": "教堂开着门",
+          "text": "看见游戏教堂里亮着灯，你会？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "MYSTMAR_CHURCH",
+            "MYSTMAR_PC"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "进去看看人和陈设",
+              "signal": "wanderer"
+            },
+            {
+              "id": "B",
+              "label": "继续办这次到港想做的事",
+              "signal": "quest_board"
+            }
+          ],
+          "design_purpose": "从实际岛镇菜单和 NPC 进入",
+          "interpretation_boundary": "只描述玩家在虚构海域中的活动和界面偏好，不讨论现实航海、施工、作战或交易方法。"
+        }
+      ]
+    },
+    {
+      "id": "MYSTMARS02",
+      "number": 2,
+      "scene": "手里只有一艘小船",
+      "variants": [
+        {
+          "id": "MYSTMARS02.V1",
+          "scene": "红白帆",
+          "text": "船只改造页里是红白帆，你先看哪？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "MYSTMAR_BOAT"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "先翻自己现在能改的项目",
+              "signal": "management_status_review"
+            },
+            {
+              "id": "B",
+              "label": "看看整艘船的颜色合不合",
+              "signal": "style_director"
+            }
+          ],
+          "design_purpose": "用经过核实的选择体现独特外观和成长",
+          "interpretation_boundary": "只描述玩家在虚构海域中的活动和界面偏好，不讨论现实航海、施工、作战或交易方法。"
+        },
+        {
+          "id": "MYSTMARS02.ALT1",
+          "scene": "自己画一张帆",
+          "text": "船坞里可以换自己设计的图案，你想？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "MYSTMAR_SAILS",
+            "MYSTMAR_DEV"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "试一个没用过的图案",
+              "signal": "creative_edit_trial"
+            },
+            {
+              "id": "B",
+              "label": "先沿用已经辨得出来的样子",
+              "signal": "role_player"
+            }
+          ],
+          "design_purpose": "用经过核实的选择体现独特外观和成长",
+          "interpretation_boundary": "只描述玩家在虚构海域中的活动和界面偏好，不讨论现实航海、施工、作战或交易方法。"
+        },
+        {
+          "id": "MYSTMARS02.ALT2",
+          "scene": "国王号收进船队",
+          "text": "主线收过国王号以后，你想做什么？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "MYSTMAR_DEV"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "回看一路开惯的那艘船",
+              "signal": "role_player"
+            },
+            {
+              "id": "B",
+              "label": "去船坞看看它的外观",
+              "signal": "style_director"
+            }
+          ],
+          "design_purpose": "用经过核实的选择体现独特外观和成长",
+          "interpretation_boundary": "只描述玩家在虚构海域中的活动和界面偏好，不讨论现实航海、施工、作战或交易方法。"
+        }
+      ]
+    },
+    {
+      "id": "MYSTMARS03",
+      "number": 3,
+      "scene": "开海图时先找哪边",
+      "variants": [
+        {
+          "id": "MYSTMARS03.V1",
+          "scene": "海图冒个问号",
+          "text": "海图上有个新问号，你要？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "MYSTMAR_MAP",
+            "MYSTMAR_VER"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "去看看那里是什么",
+              "signal": "wanderer"
+            },
+            {
+              "id": "B",
+              "label": "先读自己写在旁边的航程备注",
+              "signal": "game_recording"
+            }
+          ],
+          "design_purpose": "海图、藏宝图和记录有不同用处",
+          "interpretation_boundary": "只描述玩家在虚构海域中的活动和界面偏好，不讨论现实航海、施工、作战或交易方法。"
+        },
+        {
+          "id": "MYSTMARS03.ALT1",
+          "scene": "鉴定后的线索",
+          "text": "刚在酒馆鉴定一张藏宝图，你先做？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "MYSTMAR_DEV",
+            "MYSTMAR_PC"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "沿现有旅程先看看附近岛",
+              "signal": "wanderer"
+            },
+            {
+              "id": "B",
+              "label": "把图上给的线索弄清楚",
+              "signal": "puzzle_breaker"
+            }
+          ],
+          "design_purpose": "海图、藏宝图和记录有不同用处",
+          "interpretation_boundary": "只描述玩家在虚构海域中的活动和界面偏好，不讨论现实航海、施工、作战或交易方法。"
+        },
+        {
+          "id": "MYSTMARS03.ALT2",
+          "scene": "两座岛都想去",
+          "text": "海图上看见熟港和一个还没去的岛。",
+          "question_type": "situational_action",
+          "source_ids": [
+            "MYSTMAR_MAP",
+            "MYSTMAR_PC"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "去没见过的岛上看看",
+              "signal": "wanderer"
+            },
+            {
+              "id": "B",
+              "label": "先把熟港的待办做完",
+              "signal": "quest_board"
+            }
+          ],
+          "design_purpose": "海图、藏宝图和记录有不同用处",
+          "interpretation_boundary": "只描述玩家在虚构海域中的活动和界面偏好，不讨论现实航海、施工、作战或交易方法。"
+        }
+      ]
+    },
+    {
+      "id": "MYSTMARS04",
+      "number": 4,
+      "scene": "商品页怎么读",
+      "variants": [
+        {
+          "id": "MYSTMARS04.V1",
+          "scene": "日志两页",
+          "text": "商品日志一开，你先看哪边？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "MYSTMAR_LOG",
+            "MYSTMAR_VER"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "先看某样东西在港口的记录",
+              "signal": "management_status_review"
+            },
+            {
+              "id": "B",
+              "label": "先看有哪些商品图没认过",
+              "signal": "collector"
+            }
+          ],
+          "design_purpose": "只问虚构经营菜单和图册偏好",
+          "interpretation_boundary": "只描述玩家在虚构海域中的活动和界面偏好，不讨论现实航海、施工、作战或交易方法。"
+        },
+        {
+          "id": "MYSTMARS04.ALT1",
+          "scene": "问号商品格",
+          "text": "商柜有几格显示问号，你会？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "MYSTMAR_STORE"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "留意自己还没认全的几类",
+              "signal": "collector"
+            },
+            {
+              "id": "B",
+              "label": "看看已认得的物品说明",
+              "signal": "puzzle_breaker"
+            }
+          ],
+          "design_purpose": "只问虚构经营菜单和图册偏好",
+          "interpretation_boundary": "只描述玩家在虚构海域中的活动和界面偏好，不讨论现实航海、施工、作战或交易方法。"
+        },
+        {
+          "id": "MYSTMARS04.ALT2",
+          "scene": "特产在账本",
+          "text": "登岛后特产出现在日志里，你会？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "MYSTMAR_VER",
+            "MYSTMAR_LOG"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "先接着逛港口，等会儿再翻",
+              "signal": "pace_flexible"
+            },
+            {
+              "id": "B",
+              "label": "停下来看看本地添了什么",
+              "signal": "collector"
+            }
+          ],
+          "design_purpose": "只问虚构经营菜单和图册偏好",
+          "interpretation_boundary": "只描述玩家在虚构海域中的活动和界面偏好，不讨论现实航海、施工、作战或交易方法。"
+        }
+      ]
+    },
+    {
+      "id": "MYSTMARS05",
+      "number": 5,
+      "scene": "招募和看人",
+      "variants": [
+        {
+          "id": "MYSTMARS05.V1",
+          "scene": "酒馆第一个人",
+          "text": "第一次逛酒馆招水手，你先找？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "MYSTMAR_DEV"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "看看自己船上还少哪种人",
+              "signal": "systems_builder"
+            },
+            {
+              "id": "B",
+              "label": "看看哪个人物更想认识",
+              "signal": "role_player"
+            }
+          ],
+          "design_purpose": "界面历史支持水手、筛选和不同名单",
+          "interpretation_boundary": "只描述玩家在虚构海域中的活动和界面偏好，不讨论现实航海、施工、作战或交易方法。"
+        },
+        {
+          "id": "MYSTMARS05.ALT1",
+          "scene": "船员表太长",
+          "text": "船员页能按稀有度和空闲筛选，你先用哪边？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "MYSTMAR_VER"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "按稀有度看见过的各种人",
+              "signal": "collector"
+            },
+            {
+              "id": "B",
+              "label": "先看有哪些人目前空闲",
+              "signal": "management_status_review"
+            }
+          ],
+          "design_purpose": "界面历史支持水手、筛选和不同名单",
+          "interpretation_boundary": "只描述玩家在虚构海域中的活动和界面偏好，不讨论现实航海、施工、作战或交易方法。"
+        },
+        {
+          "id": "MYSTMARS05.ALT2",
+          "scene": "又一名水手",
+          "text": "确认招进一名新水手后，你接着做什么？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "MYSTMAR_DEV",
+            "MYSTMAR_VER"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "去船员栏多看他一眼",
+              "signal": "role_player"
+            },
+            {
+              "id": "B",
+              "label": "先想队伍多一人怎么安排",
+              "signal": "systems_builder"
+            }
+          ],
+          "design_purpose": "界面历史支持水手、筛选和不同名单",
+          "interpretation_boundary": "只描述玩家在虚构海域中的活动和界面偏好，不讨论现实航海、施工、作战或交易方法。"
+        }
+      ]
+    },
+    {
+      "id": "MYSTMARS06",
+      "number": 6,
+      "scene": "选一处当作落脚",
+      "variants": [
+        {
+          "id": "MYSTMARS06.V1",
+          "scene": "岛屿资料在右栏",
+          "text": "靠近可经营的岛，页面右栏是资料。",
+          "question_type": "situational_action",
+          "source_ids": [
+            "MYSTMAR_PORT",
+            "MYSTMAR_PC"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "沿岛边看过景色就继续走",
+              "signal": "wanderer"
+            },
+            {
+              "id": "B",
+              "label": "想想把这岛当下一处落脚地",
+              "signal": "systems_builder"
+            }
+          ],
+          "design_purpose": "岛屿信息、船和休息都有对应题",
+          "interpretation_boundary": "只描述玩家在虚构海域中的活动和界面偏好，不讨论现实航海、施工、作战或交易方法。"
+        },
+        {
+          "id": "MYSTMARS06.ALT1",
+          "scene": "旅店门口",
+          "text": "进港时旅店能休息，酒馆也还没逛。",
+          "question_type": "situational_action",
+          "source_ids": [
+            "MYSTMAR_DEV"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "先进旅店，早些结束这一趟",
+              "signal": "cozy_resident"
+            },
+            {
+              "id": "B",
+              "label": "再逛一会儿酒馆看看人",
+              "signal": "role_player"
+            }
+          ],
+          "design_purpose": "岛屿信息、船和休息都有对应题",
+          "interpretation_boundary": "只描述玩家在虚构海域中的活动和界面偏好，不讨论现实航海、施工、作战或交易方法。"
+        },
+        {
+          "id": "MYSTMARS06.ALT2",
+          "scene": "教堂还有人",
+          "text": "教堂里能看到几个人在长椅边，你会？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "MYSTMAR_CHURCH"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "多看看地毯和灯的颜色",
+              "signal": "style_director"
+            },
+            {
+              "id": "B",
+              "label": "靠近看看有什么对白",
+              "signal": "story_keeper"
+            }
+          ],
+          "design_purpose": "岛屿信息、船和休息都有对应题",
+          "interpretation_boundary": "只描述玩家在虚构海域中的活动和界面偏好，不讨论现实航海、施工、作战或交易方法。"
+        }
+      ]
+    },
+    {
+      "id": "MYSTMARS07",
+      "number": 7,
+      "scene": "在船里留什么",
+      "variants": [
+        {
+          "id": "MYSTMARS07.V1",
+          "scene": "背包锁",
+          "text": "背包一件喜欢的物件出现锁定键，你会？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "MYSTMAR_VER"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "把它锁住留着",
+              "signal": "collector"
+            },
+            {
+              "id": "B",
+              "label": "先让它跟平常物件一起放",
+              "signal": "pace_flexible"
+            }
+          ],
+          "design_purpose": "游戏内收藏、装饰和空间整理",
+          "interpretation_boundary": "只描述玩家在虚构海域中的活动和界面偏好，不讨论现实航海、施工、作战或交易方法。"
+        },
+        {
+          "id": "MYSTMARS07.ALT1",
+          "scene": "灯笼和盆景",
+          "text": "如果你玩过有灯笼和盆景的版本，你先摆？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "MYSTMAR_VER"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "摆盆景，喜欢清静角落",
+              "signal": "cozy_resident"
+            },
+            {
+              "id": "B",
+              "label": "摆灯笼，喜欢亮一点",
+              "signal": "style_director"
+            }
+          ],
+          "design_purpose": "游戏内收藏、装饰和空间整理",
+          "interpretation_boundary": "只描述玩家在虚构海域中的活动和界面偏好，不讨论现实航海、施工、作战或交易方法。"
+        },
+        {
+          "id": "MYSTMARS07.ALT2",
+          "scene": "颜色条预览",
+          "text": "帆的图案定下了，旁边还有几条颜色条。",
+          "question_type": "situational_action",
+          "source_ids": [
+            "MYSTMAR_SAILS"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "再试一轮喜欢的配色",
+              "signal": "creative_edit_trial"
+            },
+            {
+              "id": "B",
+              "label": "保留这一版，回港口看全船",
+              "signal": "style_director"
+            }
+          ],
+          "design_purpose": "游戏内收藏、装饰和空间整理",
+          "interpretation_boundary": "只描述玩家在虚构海域中的活动和界面偏好，不讨论现实航海、施工、作战或交易方法。"
+        }
+      ]
+    },
+    {
+      "id": "MYSTMARS08",
+      "number": 8,
+      "scene": "决定今天玩到哪",
+      "variants": [
+        {
+          "id": "MYSTMARS08.V1",
+          "scene": "夜港还亮着",
+          "text": "海湾天黑了，镇子还有几处亮着。",
+          "question_type": "situational_action",
+          "source_ids": [
+            "MYSTMAR_NIGHT",
+            "MYSTMAR_MAP"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "按目前路线往下走",
+              "signal": "quest_board"
+            },
+            {
+              "id": "B",
+              "label": "留在湾里看看夜景",
+              "signal": "cozy_resident"
+            }
+          ],
+          "design_purpose": "普通场景风景、航海日志或虚构委托",
+          "interpretation_boundary": "只描述玩家在虚构海域中的活动和界面偏好，不讨论现实航海、施工、作战或交易方法。"
+        },
+        {
+          "id": "MYSTMARS08.ALT1",
+          "scene": "酒馆还有委托",
+          "text": "酒馆看到新的普通委托，你会？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "MYSTMAR_DEV",
+            "MYSTMAR_PC"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "先看看题头和说的是谁",
+              "signal": "story_keeper"
+            },
+            {
+              "id": "B",
+              "label": "看做完能不能顺路认个新港",
+              "signal": "wanderer"
+            }
+          ],
+          "design_purpose": "普通场景风景、航海日志或虚构委托",
+          "interpretation_boundary": "只描述玩家在虚构海域中的活动和界面偏好，不讨论现实航海、施工、作战或交易方法。"
+        },
+        {
+          "id": "MYSTMARS08.ALT2",
+          "scene": "记录留在哪里",
+          "text": "打开海图能给地图留备注，你会写什么？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "MYSTMAR_VER",
+            "MYSTMAR_MAP"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "记下这趟要接着做的事",
+              "signal": "game_recording"
+            },
+            {
+              "id": "B",
+              "label": "记住一处下次还想去的岛",
+              "signal": "wanderer"
+            }
+          ],
+          "design_purpose": "普通场景风景、航海日志或虚构委托",
+          "interpretation_boundary": "只描述玩家在虚构海域中的活动和界面偏好，不讨论现实航海、施工、作战或交易方法。"
+        }
+      ]
+    },
+    {
+      "id": "MYSTMARS09",
+      "number": 9,
+      "scene": "回想船坞一眼",
+      "variants": [
+        {
+          "id": "MYSTMARS09.V1",
+          "scene": "自己的帆样",
+          "text": "想起自己配过的船帆，哪点印象深？",
+          "question_type": "experience_reflection",
+          "source_ids": [
+            "MYSTMAR_SAILS",
+            "MYSTMAR_DEV"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "一眼能认出是我的船",
+              "signal": "role_player"
+            },
+            {
+              "id": "B",
+              "label": "配色和图案慢慢对上了",
+              "signal": "style_director"
+            }
+          ],
+          "design_purpose": "可见装饰和从小船起步的具体回忆",
+          "interpretation_boundary": "只描述玩家在虚构海域中的活动和界面偏好，不讨论现实航海、施工、作战或交易方法。"
+        },
+        {
+          "id": "MYSTMARS09.ALT1",
+          "scene": "红帆一回头",
+          "text": "回想船坞里红白的大船，你先记得？",
+          "question_type": "experience_reflection",
+          "source_ids": [
+            "MYSTMAR_BOAT"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "在面板里试过几次外观",
+              "signal": "creative_edit_trial"
+            },
+            {
+              "id": "B",
+              "label": "风帆配上岸边颜色",
+              "signal": "style_director"
+            }
+          ],
+          "design_purpose": "可见装饰和从小船起步的具体回忆",
+          "interpretation_boundary": "只描述玩家在虚构海域中的活动和界面偏好，不讨论现实航海、施工、作战或交易方法。"
+        },
+        {
+          "id": "MYSTMARS09.ALT2",
+          "scene": "第一艘小船",
+          "text": "想起开局那艘小船，你最喜欢它带来的？",
+          "question_type": "experience_reflection",
+          "source_ids": [
+            "MYSTMAR_DEV",
+            "MYSTMAR_PC"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "刚能去新海域看看的感觉",
+              "signal": "wanderer"
+            },
+            {
+              "id": "B",
+              "label": "过了几段以后船队真变了",
+              "signal": "growth_keeper"
+            }
+          ],
+          "design_purpose": "可见装饰和从小船起步的具体回忆",
+          "interpretation_boundary": "只描述玩家在虚构海域中的活动和界面偏好，不讨论现实航海、施工、作战或交易方法。"
+        }
+      ]
+    },
+    {
+      "id": "MYSTMARS10",
+      "number": 10,
+      "scene": "回想港口和人",
+      "variants": [
+        {
+          "id": "MYSTMARS10.V1",
+          "scene": "教堂这一幕",
+          "text": "想起教堂那条地毯和长椅，你更记得？",
+          "question_type": "experience_reflection",
+          "source_ids": [
+            "MYSTMAR_CHURCH"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "坐在那里或说过话的人",
+              "signal": "role_player"
+            },
+            {
+              "id": "B",
+              "label": "屋里的灯和颜色",
+              "signal": "style_director"
+            }
+          ],
+          "design_purpose": "分别回顾教堂日景、夜港与船员",
+          "interpretation_boundary": "只描述玩家在虚构海域中的活动和界面偏好，不讨论现实航海、施工、作战或交易方法。"
+        },
+        {
+          "id": "MYSTMARS10.ALT1",
+          "scene": "夜里的镇子",
+          "text": "回想港湾天黑的时候，你先想到？",
+          "question_type": "experience_reflection",
+          "source_ids": [
+            "MYSTMAR_NIGHT"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "海面和岸上的灯",
+              "signal": "style_director"
+            },
+            {
+              "id": "B",
+              "label": "那段出来说话的人",
+              "signal": "story_keeper"
+            }
+          ],
+          "design_purpose": "分别回顾教堂日景、夜港与船员",
+          "interpretation_boundary": "只描述玩家在虚构海域中的活动和界面偏好，不讨论现实航海、施工、作战或交易方法。"
+        },
+        {
+          "id": "MYSTMARS10.ALT2",
+          "scene": "酒馆选过谁",
+          "text": "想起你招进来的第一个水手，哪点最清楚？",
+          "question_type": "experience_reflection",
+          "source_ids": [
+            "MYSTMAR_DEV",
+            "MYSTMAR_VER"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "自己第一次把船员栏收拾齐",
+              "signal": "systems_builder"
+            },
+            {
+              "id": "B",
+              "label": "这个人怎样进入自己的旅程",
+              "signal": "role_player"
+            }
+          ],
+          "design_purpose": "分别回顾教堂日景、夜港与船员",
+          "interpretation_boundary": "只描述玩家在虚构海域中的活动和界面偏好，不讨论现实航海、施工、作战或交易方法。"
+        }
+      ]
+    },
+    {
+      "id": "MYSTMARS11",
+      "number": 11,
+      "scene": "回想翻过的纸页",
+      "variants": [
+        {
+          "id": "MYSTMARS11.V1",
+          "scene": "看过一次商品日志",
+          "text": "想起那个打开的商品日志，什么更有意思？",
+          "question_type": "experience_reflection",
+          "source_ids": [
+            "MYSTMAR_LOG",
+            "MYSTMAR_VER",
+            "MYSTMAR_PC"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "认出了某个岛独有的东西",
+              "signal": "collector"
+            },
+            {
+              "id": "B",
+              "label": "发现到过的港口慢慢连成线",
+              "signal": "wanderer"
+            }
+          ],
+          "design_purpose": "从已经用过的日志、海图、宝图等选动机",
+          "interpretation_boundary": "只描述玩家在虚构海域中的活动和界面偏好，不讨论现实航海、施工、作战或交易方法。"
+        },
+        {
+          "id": "MYSTMARS11.ALT1",
+          "scene": "问号后来解开",
+          "text": "当时去过海图上的问号，你更记得？",
+          "question_type": "experience_reflection",
+          "source_ids": [
+            "MYSTMAR_MAP",
+            "MYSTMAR_PC"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "看到岛突然从海上露出来",
+              "signal": "wanderer"
+            },
+            {
+              "id": "B",
+              "label": "猜到是哪类地方之后的满足",
+              "signal": "puzzle_breaker"
+            }
+          ],
+          "design_purpose": "从已经用过的日志、海图、宝图等选动机",
+          "interpretation_boundary": "只描述玩家在虚构海域中的活动和界面偏好，不讨论现实航海、施工、作战或交易方法。"
+        },
+        {
+          "id": "MYSTMARS11.ALT2",
+          "scene": "从线索到宝藏",
+          "text": "回想跟着一张藏宝图走过，你最喜欢？",
+          "question_type": "experience_reflection",
+          "source_ids": [
+            "MYSTMAR_DEV",
+            "MYSTMAR_PC"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "摸清图上提示的过程",
+              "signal": "puzzle_breaker"
+            },
+            {
+              "id": "B",
+              "label": "去了一座原来没去的岛",
+              "signal": "wanderer"
+            }
+          ],
+          "design_purpose": "从已经用过的日志、海图、宝图等选动机",
+          "interpretation_boundary": "只描述玩家在虚构海域中的活动和界面偏好，不讨论现实航海、施工、作战或交易方法。"
+        }
+      ]
+    },
+    {
+      "id": "MYSTMARS12",
+      "number": 12,
+      "scene": "回想想把什么留下",
+      "variants": [
+        {
+          "id": "MYSTMARS12.V1",
+          "scene": "哪类好看",
+          "text": "玩过船身装饰后，你最想留下哪样？",
+          "question_type": "experience_reflection",
+          "source_ids": [
+            "MYSTMAR_SAILS",
+            "MYSTMAR_DEV"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "自己试过的几种变化",
+              "signal": "creative_edit_trial"
+            },
+            {
+              "id": "B",
+              "label": "当时定下的那套活泼颜色",
+              "signal": "style_director"
+            }
+          ],
+          "design_purpose": "在不同的实际成果与自主路线中给选择",
+          "interpretation_boundary": "只描述玩家在虚构海域中的活动和界面偏好，不讨论现实航海、施工、作战或交易方法。"
+        },
+        {
+          "id": "MYSTMARS12.ALT1",
+          "scene": "想起一个港",
+          "text": "回忆最常去的港，有什么让你愿意回来？",
+          "question_type": "experience_reflection",
+          "source_ids": [
+            "MYSTMAR_PORT",
+            "MYSTMAR_PC"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "那里有自己会认的几个店",
+              "signal": "wanderer"
+            },
+            {
+              "id": "B",
+              "label": "回去能轻松看看海和城",
+              "signal": "cozy_resident"
+            }
+          ],
+          "design_purpose": "在不同的实际成果与自主路线中给选择",
+          "interpretation_boundary": "只描述玩家在虚构海域中的活动和界面偏好，不讨论现实航海、施工、作战或交易方法。"
+        },
+        {
+          "id": "MYSTMARS12.ALT2",
+          "scene": "最想续哪件事",
+          "text": "想起已玩过的那片海，你最愿意续？",
+          "question_type": "experience_reflection",
+          "source_ids": [
+            "MYSTMAR_PC",
+            "MYSTMAR_DEV"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "去找一座没见过的岛",
+              "signal": "wanderer"
+            },
+            {
+              "id": "B",
+              "label": "把剩下的船队和小岛整理好",
+              "signal": "systems_builder"
+            }
+          ],
+          "design_purpose": "在不同的实际成果与自主路线中给选择",
+          "interpretation_boundary": "只描述玩家在虚构海域中的活动和界面偏好，不讨论现实航海、施工、作战或交易方法。"
+        }
+      ]
+    }
+  ],
+  "version": "0.5.0+b595ff894ee6"
+}

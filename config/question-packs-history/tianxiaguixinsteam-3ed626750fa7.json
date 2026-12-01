@@ -1,0 +1,998 @@
+{
+  "id": "tianxiaguixinsteam",
+  "title": "三国志·天下归心",
+  "game_ids": [
+    "steam-1140050"
+  ],
+  "scope": "随浪游戏工作室 2025 年正式 Steam Windows 单机简体版。只写刘备主线、虚构支线、地图提示、城镇、操作菜单和养成。",
+  "author_review": "edition_verified_official_mechanics_checked_and_copy_reviewed",
+  "player_trial": "not_performed",
+  "status": "released_exploratory",
+  "editorial_notes": [
+    "正式标题用“三国志·天下归心”，检索支持不带符号的“三国志天下归心”和冒号写法。“三国：天下归心”是其他厂商的移动 SLG 名称。",
+    "以正式发行后的版本 1.2–1.4 公告与当前商品页为准。常规对话、早期地图、设置和装备项可换掉小沛、阴界和后段剧情题。",
+    "八门金锁阵只按游戏 UI 中可辨认的标志、提示和门口写成解谜取舍，避免任何真实战术。"
+  ],
+  "modes": [
+    {
+      "id": "default",
+      "label": "三国志·天下归心 · Steam Windows",
+      "initial_variants": {}
+    }
+  ],
+  "slots": [
+    {
+      "id": "TIANXIAGUIS01",
+      "number": 1,
+      "scene": "走到城镇先看什么",
+      "variants": [
+        {
+          "id": "TIANXIAGUIS01.V1",
+          "scene": "青州城已在大地图上",
+          "text": "大地图上看见青州城。你会进城接着办事，还是先看看周围？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "TIANXIAGUI_V14",
+            "TIANXIAGUI_PC"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "先进城，把要接的剧情接上",
+              "signal": "story_keeper"
+            },
+            {
+              "id": "B",
+              "label": "在城外绕一点，看看能走到哪儿",
+              "signal": "wanderer"
+            }
+          ],
+          "design_purpose": "比较服务、地图和当面交流",
+          "interpretation_boundary": "只解读该游戏里的偏好。故事回顾可换；不以历史知识、棋局操作或隐藏剧情的正确答案计分。"
+        },
+        {
+          "id": "TIANXIAGUIS01.ALT1",
+          "scene": "小沛的宿店",
+          "text": "路过小沛，宿店就在眼前。你愿意先做什么？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "TIANXIAGUI_V121",
+            "TIANXIAGUI_PC"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "先绕街看看，和还没聊过的人说两句",
+              "signal": "wanderer"
+            },
+            {
+              "id": "B",
+              "label": "先进宿店歇一歇，把队伍状态整理好",
+              "signal": "systems_builder"
+            }
+          ],
+          "design_purpose": "比较服务、地图和当面交流",
+          "interpretation_boundary": "只解读该游戏里的偏好。故事回顾可换；不以历史知识、棋局操作或隐藏剧情的正确答案计分。"
+        },
+        {
+          "id": "TIANXIAGUIS01.ALT2",
+          "scene": "干溪村的道童",
+          "text": "走到干溪村看到道童。你本来只是路过，会停下来吗？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "TIANXIAGUI_V12"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "停下来听道童讲他那件事",
+              "signal": "role_player"
+            },
+            {
+              "id": "B",
+              "label": "先去原本要到的地方",
+              "signal": "pace_flexible"
+            }
+          ],
+          "design_purpose": "比较服务、地图和当面交流",
+          "interpretation_boundary": "只解读该游戏里的偏好。故事回顾可换；不以历史知识、棋局操作或隐藏剧情的正确答案计分。"
+        }
+      ]
+    },
+    {
+      "id": "TIANXIAGUIS02",
+      "number": 2,
+      "scene": "分精力给哪条支线",
+      "variants": [
+        {
+          "id": "TIANXIAGUIS02.V1",
+          "scene": "许子将出题",
+          "text": "许子将出了题，选完会给一条说法。你会怎么选？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "TIANXIAGUI_PC"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "直接挑自己最好奇的一项，想看反馈",
+              "signal": "wanderer"
+            },
+            {
+              "id": "B",
+              "label": "先琢磨题干，试着答得有把握",
+              "signal": "puzzle_breaker"
+            }
+          ],
+          "design_purpose": "比较答题、提示和追踪书本等不同动力",
+          "interpretation_boundary": "只解读该游戏里的偏好。故事回顾可换；不以历史知识、棋局操作或隐藏剧情的正确答案计分。"
+        },
+        {
+          "id": "TIANXIAGUIS02.ALT1",
+          "scene": "徐庶的百花醉",
+          "text": "徐庶的百花醉支线有提示，你手上的剧情刚好也快有结果。先做哪条？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "TIANXIAGUI_V14"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "跟提示找这条支线还缺哪一步",
+              "signal": "quest_board"
+            },
+            {
+              "id": "B",
+              "label": "先把手上这段故事看完",
+              "signal": "story_keeper"
+            }
+          ],
+          "design_purpose": "比较答题、提示和追踪书本等不同动力",
+          "interpretation_boundary": "只解读该游戏里的偏好。故事回顾可换；不以历史知识、棋局操作或隐藏剧情的正确答案计分。"
+        },
+        {
+          "id": "TIANXIAGUIS02.ALT2",
+          "scene": "汉中卖三国志的人",
+          "text": "听说汉中有人卖《三国志》。你想把接下来这点时间用在哪？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "TIANXIAGUI_V14"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "先去当前主线的下一处",
+              "signal": "quest_board"
+            },
+            {
+              "id": "B",
+              "label": "先在汉中走一趟，找到那个人",
+              "signal": "collector"
+            }
+          ],
+          "design_purpose": "比较答题、提示和追踪书本等不同动力",
+          "interpretation_boundary": "只解读该游戏里的偏好。故事回顾可换；不以历史知识、棋局操作或隐藏剧情的正确答案计分。"
+        }
+      ]
+    },
+    {
+      "id": "TIANXIAGUIS03",
+      "number": 3,
+      "scene": "八门里读提示",
+      "variants": [
+        {
+          "id": "TIANXIAGUIS03.V1",
+          "scene": "第一次进八门",
+          "text": "第一次进八门金锁阵，入口和出口都有旗帜。你打算怎么走？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "TIANXIAGUI_V12",
+            "TIANXIAGUI_V121"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "先认旗，再决定下一道门",
+              "signal": "navigation_information_review"
+            },
+            {
+              "id": "B",
+              "label": "先走一扇，亲眼看看另一边是什么",
+              "signal": "wanderer"
+            }
+          ],
+          "design_purpose": "比较同一虚构谜题不同阶段的观察",
+          "interpretation_boundary": "只解读该游戏里的偏好。故事回顾可换；不以历史知识、棋局操作或隐藏剧情的正确答案计分。"
+        },
+        {
+          "id": "TIANXIAGUIS03.ALT1",
+          "scene": "八门卡住",
+          "text": "走了一圈还没解开八门。你先看解阵提示，还是再试一回？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "TIANXIAGUI_V121"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "再记一遍自己走过的门，换条没试过的",
+              "signal": "puzzle_breaker"
+            },
+            {
+              "id": "B",
+              "label": "打开提示，查是不是漏看了条件",
+              "signal": "navigation_information_review"
+            }
+          ],
+          "design_purpose": "比较同一虚构谜题不同阶段的观察",
+          "interpretation_boundary": "只解读该游戏里的偏好。故事回顾可换；不以历史知识、棋局操作或隐藏剧情的正确答案计分。"
+        },
+        {
+          "id": "TIANXIAGUIS03.ALT2",
+          "scene": "离开关卡再进之前",
+          "text": "刚到前期一处陌生地图，名字跳了出来。你会先做什么？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "TIANXIAGUI_V14",
+            "TIANXIAGUI_CLIP"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "停一下记住地图名，便于回来",
+              "signal": "game_recording"
+            },
+            {
+              "id": "B",
+              "label": "接着往里走，看第一处有什么",
+              "signal": "wanderer"
+            }
+          ],
+          "design_purpose": "比较同一虚构谜题不同阶段的观察",
+          "interpretation_boundary": "只解读该游戏里的偏好。故事回顾可换；不以历史知识、棋局操作或隐藏剧情的正确答案计分。"
+        }
+      ]
+    },
+    {
+      "id": "TIANXIAGUIS04",
+      "number": 4,
+      "scene": "速度和按键",
+      "variants": [
+        {
+          "id": "TIANXIAGUIS04.V1",
+          "scene": "切游戏速度",
+          "text": "和刘备一起走完一段，你觉得节奏有点慢。设置里有游戏速度，你会怎么用？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "TIANXIAGUI_V12",
+            "TIANXIAGUI_PC"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "保留原速，多看角色说话和动作",
+              "signal": "story_keeper"
+            },
+            {
+              "id": "B",
+              "label": "往快调一档，赶路少等一会儿",
+              "signal": "pace_flexible"
+            }
+          ],
+          "design_purpose": "区分画面节奏、操作与听感",
+          "interpretation_boundary": "只解读该游戏里的偏好。故事回顾可换；不以历史知识、棋局操作或隐藏剧情的正确答案计分。"
+        },
+        {
+          "id": "TIANXIAGUIS04.ALT1",
+          "scene": "手柄还是键盘",
+          "text": "Windows 版走剧情既可用键盘也可用手柄。现在想怎么坐下来玩？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "TIANXIAGUI_PC",
+            "TIANXIAGUI_V12"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "接手柄，方便随手用功能键",
+              "signal": "practice_seeker"
+            },
+            {
+              "id": "B",
+              "label": "用键盘，菜单按原来习惯来",
+              "signal": "pace_flexible"
+            }
+          ],
+          "design_purpose": "区分画面节奏、操作与听感",
+          "interpretation_boundary": "只解读该游戏里的偏好。故事回顾可换；不以历史知识、棋局操作或隐藏剧情的正确答案计分。"
+        },
+        {
+          "id": "TIANXIAGUIS04.ALT2",
+          "scene": "城镇的音量",
+          "text": "在城里边走边读对话，觉得游戏声稍大。你会怎么弄？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "TIANXIAGUI_V12",
+            "TIANXIAGUI_CLIP"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "保留音量，把这段镇里剧情先看完",
+              "signal": "story_keeper"
+            },
+            {
+              "id": "B",
+              "label": "在设置里调低一档，留着背景声",
+              "signal": "style_director"
+            }
+          ],
+          "design_purpose": "区分画面节奏、操作与听感",
+          "interpretation_boundary": "只解读该游戏里的偏好。故事回顾可换；不以历史知识、棋局操作或隐藏剧情的正确答案计分。"
+        }
+      ]
+    },
+    {
+      "id": "TIANXIAGUIS05",
+      "number": 5,
+      "scene": "队伍面板怎么安排",
+      "variants": [
+        {
+          "id": "TIANXIAGUIS05.V1",
+          "scene": "一键卸下旧装备",
+          "text": "常用角色要换一套装备，旧的还穿着。你想怎么整理？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "TIANXIAGUI_V12",
+            "TIANXIAGUI_PC"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "先一键卸下来，再从空位开始配",
+              "signal": "systems_builder"
+            },
+            {
+              "id": "B",
+              "label": "逐件换，留着自己已经搭顺手的几样",
+              "signal": "build_alchemist"
+            }
+          ],
+          "design_purpose": "比较给角色保留物品、尝试有意义的新效果和读说明",
+          "interpretation_boundary": "只解读该游戏里的偏好。故事回顾可换；不以历史知识、棋局操作或隐藏剧情的正确答案计分。"
+        },
+        {
+          "id": "TIANXIAGUIS05.ALT1",
+          "scene": "商店里的技能装备",
+          "text": "进武将常去的商店，看见了带技能的新装备。你更想怎么花这一笔？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "TIANXIAGUI_V14",
+            "TIANXIAGUI_PC"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "先留着，等当前角色要换的那件",
+              "signal": "growth_keeper"
+            },
+            {
+              "id": "B",
+              "label": "买件带新技能的回去试",
+              "signal": "play_inventor"
+            }
+          ],
+          "design_purpose": "比较给角色保留物品、尝试有意义的新效果和读说明",
+          "interpretation_boundary": "只解读该游戏里的偏好。故事回顾可换；不以历史知识、棋局操作或隐藏剧情的正确答案计分。"
+        },
+        {
+          "id": "TIANXIAGUIS05.ALT2",
+          "scene": "军营打造的说明",
+          "text": "打开军营打造页，几个可用的类型摆在一起。你先做什么？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "TIANXIAGUI_V12"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "逐个翻说明，看清哪些适合队里的人",
+              "signal": "management_status_review"
+            },
+            {
+              "id": "B",
+              "label": "先选自己本来就要做的那类",
+              "signal": "build_alchemist"
+            }
+          ],
+          "design_purpose": "比较给角色保留物品、尝试有意义的新效果和读说明",
+          "interpretation_boundary": "只解读该游戏里的偏好。故事回顾可换；不以历史知识、棋局操作或隐藏剧情的正确答案计分。"
+        }
+      ]
+    },
+    {
+      "id": "TIANXIAGUIS06",
+      "number": 6,
+      "scene": "下一步剧情等一下",
+      "variants": [
+        {
+          "id": "TIANXIAGUIS06.V1",
+          "scene": "刘备的早期经历",
+          "text": "刘备线刚走完开头那段，手上时间不多。你会怎么用？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "TIANXIAGUI_PC",
+            "TIANXIAGUI_STORY"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "在能自由走的时候先看看没聊过的人",
+              "signal": "wanderer"
+            },
+            {
+              "id": "B",
+              "label": "听完这次的对话，沿剧情走到下一处",
+              "signal": "story_keeper"
+            }
+          ],
+          "design_purpose": "区分任务节奏、回到过去和听人物细节",
+          "interpretation_boundary": "只解读该游戏里的偏好。故事回顾可换；不以历史知识、棋局操作或隐藏剧情的正确答案计分。"
+        },
+        {
+          "id": "TIANXIAGUIS06.ALT1",
+          "scene": "三顾茅庐",
+          "text": "走到三顾茅庐这段，你会怎么把它看过去？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "TIANXIAGUI_STORY"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "慢读刘备和其他人怎么说",
+              "signal": "role_player"
+            },
+            {
+              "id": "B",
+              "label": "沿着任务一口气看完会面那段",
+              "signal": "story_keeper"
+            }
+          ],
+          "design_purpose": "区分任务节奏、回到过去和听人物细节",
+          "interpretation_boundary": "只解读该游戏里的偏好。故事回顾可换；不以历史知识、棋局操作或隐藏剧情的正确答案计分。"
+        },
+        {
+          "id": "TIANXIAGUIS06.ALT2",
+          "scene": "襄阳密道",
+          "text": "进襄阳密道前可以停一下。你习惯怎么安排？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "TIANXIAGUI_V12",
+            "TIANXIAGUI_V121",
+            "TIANXIAGUI_STORY"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "直接沿路往下看赤壁的情节怎么接",
+              "signal": "story_keeper"
+            },
+            {
+              "id": "B",
+              "label": "另存一份，想回看这段时有地方可读",
+              "signal": "game_recording"
+            }
+          ],
+          "design_purpose": "区分任务节奏、回到过去和听人物细节",
+          "interpretation_boundary": "只解读该游戏里的偏好。故事回顾可换；不以历史知识、棋局操作或隐藏剧情的正确答案计分。"
+        }
+      ]
+    },
+    {
+      "id": "TIANXIAGUIS07",
+      "number": 7,
+      "scene": "路上的道具想不想摸",
+      "variants": [
+        {
+          "id": "TIANXIAGUIS07.V1",
+          "scene": "大地图的护身烟",
+          "text": "走大地图时包里有护身烟。路还没走完，你想怎么用？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "TIANXIAGUI_V12"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "这次先用，专心到下一处地图",
+              "signal": "systems_builder"
+            },
+            {
+              "id": "B",
+              "label": "先留着，我想多在大地图转转",
+              "signal": "wanderer"
+            }
+          ],
+          "design_purpose": "比较赶路、小路的发现和收集",
+          "interpretation_boundary": "只解读该游戏里的偏好。故事回顾可换；不以历史知识、棋局操作或隐藏剧情的正确答案计分。"
+        },
+        {
+          "id": "TIANXIAGUIS07.ALT1",
+          "scene": "长坂坡那口箱子",
+          "text": "长坂坡看到一个箱子，剧情还能往前。你想先做什么？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "TIANXIAGUI_V12",
+            "TIANXIAGUI_STORY"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "先跟当前剧情走，看角色这段怎样结束",
+              "signal": "story_keeper"
+            },
+            {
+              "id": "B",
+              "label": "绕一小段，看看箱里有没有漏下的东西",
+              "signal": "collector"
+            }
+          ],
+          "design_purpose": "比较赶路、小路的发现和收集",
+          "interpretation_boundary": "只解读该游戏里的偏好。故事回顾可换；不以历史知识、棋局操作或隐藏剧情的正确答案计分。"
+        },
+        {
+          "id": "TIANXIAGUIS07.ALT2",
+          "scene": "阴界回成都",
+          "text": "已经拿到从阴界回成都门口的道具，附近还有没去的地方。怎么选？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "TIANXIAGUI_V14"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "先用道具回城，接着办成都的事",
+              "signal": "quest_board"
+            },
+            {
+              "id": "B",
+              "label": "留着，等这边多看两处再走",
+              "signal": "wanderer"
+            }
+          ],
+          "design_purpose": "比较赶路、小路的发现和收集",
+          "interpretation_boundary": "只解读该游戏里的偏好。故事回顾可换；不以历史知识、棋局操作或隐藏剧情的正确答案计分。"
+        }
+      ]
+    },
+    {
+      "id": "TIANXIAGUIS08",
+      "number": 8,
+      "scene": "重新开始或者继续",
+      "variants": [
+        {
+          "id": "TIANXIAGUIS08.V1",
+          "scene": "新游戏选难度",
+          "text": "新档有剧情、简单、标准、困难几档。这次你想怎么开？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "TIANXIAGUI_V14"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "先试标准档，体验两边的节奏",
+              "signal": "practice_seeker"
+            },
+            {
+              "id": "B",
+              "label": "从剧情档开始，想先看刘备故事",
+              "signal": "story_keeper"
+            }
+          ],
+          "design_purpose": "比较出发预期、主线和暂时停在支线",
+          "interpretation_boundary": "只解读该游戏里的偏好。故事回顾可换；不以历史知识、棋局操作或隐藏剧情的正确答案计分。"
+        },
+        {
+          "id": "TIANXIAGUIS08.ALT1",
+          "scene": "路边的小谜题",
+          "text": "本来正在跑主线，忽然遇到有谜题的支线。你现在会怎么分时间？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "TIANXIAGUI_V121",
+            "TIANXIAGUI_PC"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "先试几次，有感觉就把它做完",
+              "signal": "puzzle_breaker"
+            },
+            {
+              "id": "B",
+              "label": "继续主线，回来再看看这条",
+              "signal": "pace_flexible"
+            }
+          ],
+          "design_purpose": "比较出发预期、主线和暂时停在支线",
+          "interpretation_boundary": "只解读该游戏里的偏好。故事回顾可换；不以历史知识、棋局操作或隐藏剧情的正确答案计分。"
+        },
+        {
+          "id": "TIANXIAGUIS08.ALT2",
+          "scene": "要不要保留一格旧档",
+          "text": "接下来要开一段新剧情，菜单里还能留存档。你想怎么存？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "TIANXIAGUI_V121",
+            "TIANXIAGUI_PC"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "沿用最近那格，保存正在玩的进度",
+              "signal": "systems_builder"
+            },
+            {
+              "id": "B",
+              "label": "单留一格，方便把前面的戏找回来",
+              "signal": "game_recording"
+            }
+          ],
+          "design_purpose": "比较出发预期、主线和暂时停在支线",
+          "interpretation_boundary": "只解读该游戏里的偏好。故事回顾可换；不以历史知识、棋局操作或隐藏剧情的正确答案计分。"
+        }
+      ]
+    },
+    {
+      "id": "TIANXIAGUIS09",
+      "number": 9,
+      "scene": "刘备线想留住的东西",
+      "variants": [
+        {
+          "id": "TIANXIAGUIS09.V1",
+          "scene": "刘备开头的心愿",
+          "text": "想起刘备开场这条路，你最想接着看哪一面？",
+          "question_type": "experience_reflection",
+          "source_ids": [
+            "TIANXIAGUI_PC",
+            "TIANXIAGUI_STORY"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "他怎么对待刚认识的这些人",
+              "signal": "role_player"
+            },
+            {
+              "id": "B",
+              "label": "他想做的事后来能走到哪一步",
+              "signal": "growth_keeper"
+            }
+          ],
+          "design_purpose": "回顾人物性格和架空故事的出发点",
+          "interpretation_boundary": "只解读该游戏里的偏好。故事回顾可换；不以历史知识、棋局操作或隐藏剧情的正确答案计分。"
+        },
+        {
+          "id": "TIANXIAGUIS09.ALT1",
+          "scene": "故事过了三顾",
+          "text": "看过三顾茅庐，你最容易再想起什么？",
+          "question_type": "experience_reflection",
+          "source_ids": [
+            "TIANXIAGUI_STORY"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "见面以后，这一队的故事换了个方向",
+              "signal": "story_keeper"
+            },
+            {
+              "id": "B",
+              "label": "刘备一遍遍回来见人的态度",
+              "signal": "role_player"
+            }
+          ],
+          "design_purpose": "回顾人物性格和架空故事的出发点",
+          "interpretation_boundary": "只解读该游戏里的偏好。故事回顾可换；不以历史知识、棋局操作或隐藏剧情的正确答案计分。"
+        },
+        {
+          "id": "TIANXIAGUIS09.ALT2",
+          "scene": "本作的假想收尾",
+          "text": "看过复兴汉室的假想收尾后，你更想回头看哪儿？",
+          "question_type": "experience_reflection",
+          "source_ids": [
+            "TIANXIAGUI_PC",
+            "TIANXIAGUI_STORY"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "刘备起初为什么把这事当目标",
+              "signal": "role_player"
+            },
+            {
+              "id": "B",
+              "label": "这条线在哪些地方开始走出不同的故事",
+              "signal": "puzzle_breaker"
+            }
+          ],
+          "design_purpose": "回顾人物性格和架空故事的出发点",
+          "interpretation_boundary": "只解读该游戏里的偏好。故事回顾可换；不以历史知识、棋局操作或隐藏剧情的正确答案计分。"
+        }
+      ]
+    },
+    {
+      "id": "TIANXIAGUIS10",
+      "number": 10,
+      "scene": "镇上和地图的画面",
+      "variants": [
+        {
+          "id": "TIANXIAGUIS10.V1",
+          "scene": "地图名第一次跳出",
+          "text": "拐进一张新地图看到地名时，你更喜欢哪种感觉？",
+          "question_type": "experience_reflection",
+          "source_ids": [
+            "TIANXIAGUI_V14",
+            "TIANXIAGUI_CLIP"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "地名和像素布景摆一起，容易记住这儿",
+              "signal": "style_director"
+            },
+            {
+              "id": "B",
+              "label": "路越走越远，新的城镇在慢慢连起来",
+              "signal": "wanderer"
+            }
+          ],
+          "design_purpose": "回顾画面带来的留恋和发现",
+          "interpretation_boundary": "只解读该游戏里的偏好。故事回顾可换；不以历史知识、棋局操作或隐藏剧情的正确答案计分。"
+        },
+        {
+          "id": "TIANXIAGUIS10.ALT1",
+          "scene": "从小沛宿店出来",
+          "text": "想起小沛，你更会记住哪一刻？",
+          "question_type": "experience_reflection",
+          "source_ids": [
+            "TIANXIAGUI_V121",
+            "TIANXIAGUI_PC"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "路上能进宿店，关掉菜单歇一阵",
+              "signal": "cozy_resident"
+            },
+            {
+              "id": "B",
+              "label": "住店出来后城里还有别的地方可以绕",
+              "signal": "wanderer"
+            }
+          ],
+          "design_purpose": "回顾画面带来的留恋和发现",
+          "interpretation_boundary": "只解读该游戏里的偏好。故事回顾可换；不以历史知识、棋局操作或隐藏剧情的正确答案计分。"
+        },
+        {
+          "id": "TIANXIAGUIS10.ALT2",
+          "scene": "长坂坡的印象",
+          "text": "回想经过长坂坡，你更容易记得什么？",
+          "question_type": "experience_reflection",
+          "source_ids": [
+            "TIANXIAGUI_V12",
+            "TIANXIAGUI_STORY",
+            "TIANXIAGUI_CLIP"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "剧情很急时，地图角落还放着小东西",
+              "signal": "collector"
+            },
+            {
+              "id": "B",
+              "label": "这段像素演出用了哪些熟悉的人物",
+              "signal": "style_director"
+            }
+          ],
+          "design_purpose": "回顾画面带来的留恋和发现",
+          "interpretation_boundary": "只解读该游戏里的偏好。故事回顾可换；不以历史知识、棋局操作或隐藏剧情的正确答案计分。"
+        }
+      ]
+    },
+    {
+      "id": "TIANXIAGUIS11",
+      "number": 11,
+      "scene": "支线问到人的记忆",
+      "variants": [
+        {
+          "id": "TIANXIAGUIS11.V1",
+          "scene": "许子将答完以后",
+          "text": "玩许子将那段问答，哪件事最让你想继续点下去？",
+          "question_type": "experience_reflection",
+          "source_ids": [
+            "TIANXIAGUI_PC"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "每个回答后还有不同的小故事",
+              "signal": "story_keeper"
+            },
+            {
+              "id": "B",
+              "label": "看看自己到底能答对几题",
+              "signal": "practice_seeker"
+            }
+          ],
+          "design_purpose": "回顾选项、搜罗和人物轶事",
+          "interpretation_boundary": "只解读该游戏里的偏好。故事回顾可换；不以历史知识、棋局操作或隐藏剧情的正确答案计分。"
+        },
+        {
+          "id": "TIANXIAGUIS11.ALT1",
+          "scene": "百花醉藏着谁",
+          "text": "看到徐庶和百花醉连在一起，你为什么愿意接着追？",
+          "question_type": "experience_reflection",
+          "source_ids": [
+            "TIANXIAGUI_V14"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "有线索还没落定，我想自己找完",
+              "signal": "puzzle_breaker"
+            },
+            {
+              "id": "B",
+              "label": "对徐庶在主线之外的事有兴趣",
+              "signal": "role_player"
+            }
+          ],
+          "design_purpose": "回顾选项、搜罗和人物轶事",
+          "interpretation_boundary": "只解读该游戏里的偏好。故事回顾可换；不以历史知识、棋局操作或隐藏剧情的正确答案计分。"
+        },
+        {
+          "id": "TIANXIAGUIS11.ALT2",
+          "scene": "干溪村留在行程里",
+          "text": "回想干溪村，你更愿意留住什么？",
+          "question_type": "experience_reflection",
+          "source_ids": [
+            "TIANXIAGUI_V12",
+            "TIANXIAGUI_PC"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "主线间还有空停下来听道童的话",
+              "signal": "cozy_resident"
+            },
+            {
+              "id": "B",
+              "label": "走过一个小村居然能碰见特别剧情",
+              "signal": "wanderer"
+            }
+          ],
+          "design_purpose": "回顾选项、搜罗和人物轶事",
+          "interpretation_boundary": "只解读该游戏里的偏好。故事回顾可换；不以历史知识、棋局操作或隐藏剧情的正确答案计分。"
+        }
+      ]
+    },
+    {
+      "id": "TIANXIAGUIS12",
+      "number": 12,
+      "scene": "通关前还能改一改什么",
+      "variants": [
+        {
+          "id": "TIANXIAGUIS12.V1",
+          "scene": "按不好功能键时",
+          "text": "玩了一会儿才顺手用上功能键，你觉得什么更有感觉？",
+          "question_type": "experience_reflection",
+          "source_ids": [
+            "TIANXIAGUI_V12"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "试了几次，自己摸熟了这个按键",
+              "signal": "practice_seeker"
+            },
+            {
+              "id": "B",
+              "label": "少翻菜单，赶路时顺手多了",
+              "signal": "systems_builder"
+            }
+          ],
+          "design_purpose": "回顾游戏品味和可重复尝试",
+          "interpretation_boundary": "只解读该游戏里的偏好。故事回顾可换；不以历史知识、棋局操作或隐藏剧情的正确答案计分。"
+        },
+        {
+          "id": "TIANXIAGUIS12.ALT1",
+          "scene": "碰上有技能的新物品",
+          "text": "试过商店里带技能的装备后，你乐的是哪一下？",
+          "question_type": "experience_reflection",
+          "source_ids": [
+            "TIANXIAGUI_V14",
+            "TIANXIAGUI_PC"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "用带新技能的东西，角色有了新用法",
+              "signal": "play_inventor"
+            },
+            {
+              "id": "B",
+              "label": "找到的东西连同旧装能配到一起",
+              "signal": "build_alchemist"
+            }
+          ],
+          "design_purpose": "回顾游戏品味和可重复尝试",
+          "interpretation_boundary": "只解读该游戏里的偏好。故事回顾可换；不以历史知识、棋局操作或隐藏剧情的正确答案计分。"
+        },
+        {
+          "id": "TIANXIAGUIS12.ALT2",
+          "scene": "八门终于认出来",
+          "text": "想起八门金锁阵，哪一点最有成就感？",
+          "question_type": "experience_reflection",
+          "source_ids": [
+            "TIANXIAGUI_V12",
+            "TIANXIAGUI_V121"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "走出去那一刻知道剧情又能接上了",
+              "signal": "story_keeper"
+            },
+            {
+              "id": "B",
+              "label": "从几扇像一样的门里看出了规律",
+              "signal": "puzzle_breaker"
+            }
+          ],
+          "design_purpose": "回顾游戏品味和可重复尝试",
+          "interpretation_boundary": "只解读该游戏里的偏好。故事回顾可换；不以历史知识、棋局操作或隐藏剧情的正确答案计分。"
+        }
+      ]
+    }
+  ],
+  "version": "0.5.0+3ed626750fa7"
+}

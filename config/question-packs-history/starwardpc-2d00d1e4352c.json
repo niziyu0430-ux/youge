@@ -1,0 +1,1007 @@
+{
+  "id": "starwardpc",
+  "title": "星之翼（Starward）",
+  "game_ids": [
+    "steam-2764370"
+  ],
+  "scope": "Steam 原生 Windows 正式游戏，采用实装的训练场、街机、1V1 和 2V2、自定义房、外观与角色资料。",
+  "author_review": "edition_verified_official_mechanics_checked_and_copy_reviewed",
+  "player_trial": "not_performed",
+  "status": "released_exploratory",
+  "editorial_notes": [
+    "Steam Windows 正式客户端独立于移动端安装，官方简中名《星之翼》。",
+    "适用已体验的匹配、回放和手柄设置。3.3 题面只采用正式公告确认的内容。",
+    "以已拥有或试用的装扮和角色为前提，题包范围为软件内体验。",
+    "12 道专属加 4 道跨游戏题，最多补问 2 道，每道专属题可换两次。"
+  ],
+  "modes": [
+    {
+      "id": "default",
+      "label": "星之翼 · Steam PC",
+      "initial_variants": {}
+    }
+  ],
+  "slots": [
+    {
+      "id": "STARWARDPC01",
+      "number": 1,
+      "scene": "训练场里先留下哪个变量",
+      "variants": [
+        {
+          "id": "STARWARDPC01.V1",
+          "scene": "自动回复或照原状",
+          "text": "用基露珀在训练场连试几次，血量一直在变。下一轮你会怎么开？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "STARWARD_TRAIN",
+            "STARWARD_CAST"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "打开自动恢复生命，专心试我想练的那一段",
+              "signal": "practice_seeker"
+            },
+            {
+              "id": "B",
+              "label": "保留现在的状态，想试试按一局的节奏打完",
+              "signal": "puzzle_breaker"
+            }
+          ],
+          "design_purpose": "用实际训练菜单看玩家愿意怎么练和做对照。",
+          "interpretation_boundary": "按自己玩过的 Windows 正式客户端、使用过的星导使和当时可用界面作答。"
+        },
+        {
+          "id": "STARWARDPC01.ALT1",
+          "scene": "夏普两档天赋",
+          "text": "训练场可以临时切换夏普的天赋。你准备怎么试？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "STARWARD_TRAIN",
+            "STARWARD_CAST",
+            "STARWARD_MODEGUIDE"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "换一个没用过的档位，看看角色手感差在哪",
+              "signal": "play_inventor"
+            },
+            {
+              "id": "B",
+              "label": "先用自己有的档位，把现在的手感打熟",
+              "signal": "puzzle_breaker"
+            }
+          ],
+          "design_purpose": "用实际训练菜单看玩家愿意怎么练和做对照。",
+          "interpretation_boundary": "按自己玩过的 Windows 正式客户端、使用过的星导使和当时可用界面作答。"
+        },
+        {
+          "id": "STARWARDPC01.ALT2",
+          "scene": "练习时使用自动觉醒回复",
+          "text": "卡捷琳娜练习里想试觉醒，但要等觉醒值。你怎么安排这一轮？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "STARWARD_TRAIN",
+            "STARWARD_CAST"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "开自动填满，把同一段连着多试几次",
+              "signal": "practice_seeker"
+            },
+            {
+              "id": "B",
+              "label": "维持正常累积，练习什么时候用更顺手",
+              "signal": "management_status_review"
+            }
+          ],
+          "design_purpose": "用实际训练菜单看玩家愿意怎么练和做对照。",
+          "interpretation_boundary": "按自己玩过的 Windows 正式客户端、使用过的星导使和当时可用界面作答。"
+        }
+      ]
+    },
+    {
+      "id": "STARWARDPC02",
+      "number": 2,
+      "scene": "单人模式先补一课还是往前打",
+      "variants": [
+        {
+          "id": "STARWARDPC02.V1",
+          "scene": "教学或模拟战",
+          "text": "小玲刚上手，基础教学和模拟战都能进。你想先做哪个？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "STARWARD_MODEGUIDE",
+            "STARWARD_CAST"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "开模拟战，看看自己实打时哪里会不顺手",
+              "signal": "play_inventor"
+            },
+            {
+              "id": "B",
+              "label": "回基础教学，先把自己容易忘的规则过一遍",
+              "signal": "navigation_information_review"
+            }
+          ],
+          "design_purpose": "使用长期入口的教学、模拟战和街机关卡少量目标。",
+          "interpretation_boundary": "按自己玩过的 Windows 正式客户端、使用过的星导使和当时可用界面作答。"
+        },
+        {
+          "id": "STARWARDPC02.ALT1",
+          "scene": "街机有额外条件",
+          "text": "街机一关已经拿到首通，还有条件没做完。下一局你去哪？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "STARWARD_MODEGUIDE"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "留在这关，试试能不能把条件补齐",
+              "signal": "feedback_engine"
+            },
+            {
+              "id": "B",
+              "label": "往下一关，想先看看还有什么场景",
+              "signal": "play_inventor"
+            }
+          ],
+          "design_purpose": "使用长期入口的教学、模拟战和街机关卡少量目标。",
+          "interpretation_boundary": "按自己玩过的 Windows 正式客户端、使用过的星导使和当时可用界面作答。"
+        },
+        {
+          "id": "STARWARDPC02.ALT2",
+          "scene": "模拟战普通或上难度",
+          "text": "同一个模拟对手的下一档难度已经开放。你下一局怎么选？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "STARWARD_MODEGUIDE"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "试下一档，看看刚会的东西还能不能做出来",
+              "signal": "play_inventor"
+            },
+            {
+              "id": "B",
+              "label": "保持刚才那档，想把自己卡住的地方再练顺",
+              "signal": "practice_seeker"
+            }
+          ],
+          "design_purpose": "使用长期入口的教学、模拟战和街机关卡少量目标。",
+          "interpretation_boundary": "按自己玩过的 Windows 正式客户端、使用过的星导使和当时可用界面作答。"
+        }
+      ]
+    },
+    {
+      "id": "STARWARDPC03",
+      "number": 3,
+      "scene": "选择适合这几局的组合",
+      "variants": [
+        {
+          "id": "STARWARDPC03.V1",
+          "scene": "好友拿高 Cost",
+          "text": "朋友的 2V2 角色已经选了 3 Cost。你准备选谁配他？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "STARWARD_RULES",
+            "STARWARD_MODEGUIDE"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "挑自己也很熟的角色，先用熟悉的手感配合",
+              "signal": "puzzle_breaker"
+            },
+            {
+              "id": "B",
+              "label": "选一位自己也会玩的低 Cost，试试另一种组合",
+              "signal": "play_inventor"
+            }
+          ],
+          "design_purpose": "以 1V1 与 2V2 的阵容选择记录体验偏好。",
+          "interpretation_boundary": "按自己玩过的 Windows 正式客户端、使用过的星导使和当时可用界面作答。"
+        },
+        {
+          "id": "STARWARDPC03.ALT1",
+          "scene": "临时搭档还是约好双排",
+          "text": "好友还没上线，你只够玩几把 2V2。你会怎么开始？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "STARWARD_RULES",
+            "STARWARD_MODEGUIDE"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "等好友，想接着磨合平时那套组合",
+              "signal": "story_keeper"
+            },
+            {
+              "id": "B",
+              "label": "先排一把，想看看遇到不同搭档会怎么配合",
+              "signal": "role_player"
+            }
+          ],
+          "design_purpose": "以 1V1 与 2V2 的阵容选择记录体验偏好。",
+          "interpretation_boundary": "按自己玩过的 Windows 正式客户端、使用过的星导使和当时可用界面作答。"
+        },
+        {
+          "id": "STARWARDPC03.ALT2",
+          "scene": "单挑阵容留一个练习位",
+          "text": "1V1 选角有三个位置。常用角色都能上，你会留一格给谁？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "STARWARD_RULES",
+            "STARWARD_MODEGUIDE"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "放最近想学的星导使，想看看正局手感",
+              "signal": "play_inventor"
+            },
+            {
+              "id": "B",
+              "label": "放一位熟悉的角色，今天想把三人搭配打顺",
+              "signal": "practice_seeker"
+            }
+          ],
+          "design_purpose": "以 1V1 与 2V2 的阵容选择记录体验偏好。",
+          "interpretation_boundary": "按自己玩过的 Windows 正式客户端、使用过的星导使和当时可用界面作答。"
+        }
+      ]
+    },
+    {
+      "id": "STARWARDPC04",
+      "number": 4,
+      "scene": "与认识的人决定房间怎么开",
+      "variants": [
+        {
+          "id": "STARWARDPC04.V1",
+          "scene": "四人都已经到场",
+          "text": "你们四个人都在线。你们有时间开两局，是开自定义房，还是两人一队各自匹配？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "STARWARD_ROOM",
+            "STARWARD_RULES",
+            "STARWARD_MODEGUIDE"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "各组一队排，想遇到些没见过的组合",
+              "signal": "play_inventor"
+            },
+            {
+              "id": "B",
+              "label": "开房，四个人可以边打边换搭档",
+              "signal": "story_keeper"
+            }
+          ],
+          "design_purpose": "用实际自定义房和匹配来选择一起玩的方式。",
+          "interpretation_boundary": "按自己玩过的 Windows 正式客户端、使用过的星导使和当时可用界面作答。"
+        },
+        {
+          "id": "STARWARDPC04.ALT1",
+          "scene": "自定义房的设置",
+          "text": "自定义房刚建好，朋友问要不要先看高级设置。你怎么接？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "STARWARD_ROOM"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "先一起确认设置，等都知道这局怎么打再开",
+              "signal": "collector"
+            },
+            {
+              "id": "B",
+              "label": "先按当前设置来一把，边玩边决定要不要改",
+              "signal": "pace_flexible"
+            }
+          ],
+          "design_purpose": "用实际自定义房和匹配来选择一起玩的方式。",
+          "interpretation_boundary": "按自己玩过的 Windows 正式客户端、使用过的星导使和当时可用界面作答。"
+        },
+        {
+          "id": "STARWARDPC04.ALT2",
+          "scene": "熟悉二人组队还是先看教程",
+          "text": "朋友第一次用 PC 版，已经能组队。你想陪他直接打一局，还是先留时间看教学？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "STARWARD_ROOM",
+            "STARWARD_RULES",
+            "STARWARD_MODEGUIDE"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "先让他挑想看的基础课，等他熟点再组",
+              "signal": "collector"
+            },
+            {
+              "id": "B",
+              "label": "直接组一局，打完再聊他哪里不顺手",
+              "signal": "story_keeper"
+            }
+          ],
+          "design_purpose": "用实际自定义房和匹配来选择一起玩的方式。",
+          "interpretation_boundary": "按自己玩过的 Windows 正式客户端、使用过的星导使和当时可用界面作答。"
+        }
+      ]
+    },
+    {
+      "id": "STARWARDPC05",
+      "number": 5,
+      "scene": "设置里先改哪个不顺手的按键",
+      "variants": [
+        {
+          "id": "STARWARDPC05.V1",
+          "scene": "键鼠改键还是留原样",
+          "text": "在 PC 训练场里总按错一个键。下一轮你是改键，还是照原来的再试？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "STARWARD_KEYS"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "换到手自然会摸到的键，再打一小段看看",
+              "signal": "creative_edit_trial"
+            },
+            {
+              "id": "B",
+              "label": "先留现有布局，想把原来这套按顺",
+              "signal": "practice_seeker"
+            }
+          ],
+          "design_purpose": "使用可核对的键鼠、手柄和正式输入设置。",
+          "interpretation_boundary": "按自己玩过的 Windows 正式客户端、使用过的星导使和当时可用界面作答。"
+        },
+        {
+          "id": "STARWARDPC05.ALT1",
+          "scene": "3.3 斜方向输入优先级",
+          "text": "3.3 新加了两种斜向输入优先选项。你打算怎么试？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "STARWARD_INPUT",
+            "STARWARD_TRAIN"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "先保留当前设置，把原手感多练几次",
+              "signal": "puzzle_breaker"
+            },
+            {
+              "id": "B",
+              "label": "换一次优先设置，马上进训练场对照",
+              "signal": "creative_edit_trial"
+            }
+          ],
+          "design_purpose": "使用可核对的键鼠、手柄和正式输入设置。",
+          "interpretation_boundary": "按自己玩过的 Windows 正式客户端、使用过的星导使和当时可用界面作答。"
+        },
+        {
+          "id": "STARWARDPC05.ALT2",
+          "scene": "PC 手柄十字键",
+          "text": "用手柄玩时经常碰到十字键，角色会多走一下。你接下来怎么调？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "STARWARD_STEAM",
+            "STARWARD_INPUT"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "把十字键的移动关掉，保留自己常用的摇杆",
+              "signal": "creative_edit_trial"
+            },
+            {
+              "id": "B",
+              "label": "先留着，两种输入平时都有用到",
+              "signal": "puzzle_breaker"
+            }
+          ],
+          "design_purpose": "使用可核对的键鼠、手柄和正式输入设置。",
+          "interpretation_boundary": "按自己玩过的 Windows 正式客户端、使用过的星导使和当时可用界面作答。"
+        }
+      ]
+    },
+    {
+      "id": "STARWARDPC06",
+      "number": 6,
+      "scene": "一局结束后怎么使用回放",
+      "variants": [
+        {
+          "id": "STARWARDPC06.V1",
+          "scene": "拿不准怎么和队友错开",
+          "text": "2V2 打完发现经常跟搭档走散。回放还在，你想先做什么？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "STARWARD_REPLAY",
+            "STARWARD_RULES"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "马上再组一局，边打边聊各自想怎么走",
+              "signal": "story_keeper"
+            },
+            {
+              "id": "B",
+              "label": "一起看那一局，确认是从哪儿分开的",
+              "signal": "game_recording"
+            }
+          ],
+          "design_purpose": "以对局记录和玩家当时可见的进度选择下一步。",
+          "interpretation_boundary": "按自己玩过的 Windows 正式客户端、使用过的星导使和当时可用界面作答。"
+        },
+        {
+          "id": "STARWARDPC06.ALT1",
+          "scene": "想给另一位角色一局",
+          "text": "1V1 输了，回放能看。你想先看一下，还是用阵容里的另一位再玩一局？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "STARWARD_REPLAY",
+            "STARWARD_MODEGUIDE"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "先看回放，想弄清刚才从哪一段开始没跟上",
+              "signal": "navigation_information_review"
+            },
+            {
+              "id": "B",
+              "label": "换人打一局，想对照一下两种手感",
+              "signal": "play_inventor"
+            }
+          ],
+          "design_purpose": "以对局记录和玩家当时可见的进度选择下一步。",
+          "interpretation_boundary": "按自己玩过的 Windows 正式客户端、使用过的星导使和当时可用界面作答。"
+        },
+        {
+          "id": "STARWARDPC06.ALT2",
+          "scene": "好局里先保留哪一件",
+          "text": "刚打到一场很合拍的 2V2。下一局开始前，你准备做什么？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "STARWARD_REPLAY",
+            "STARWARD_RULES"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "和队友立刻再排，想趁手还热继续玩",
+              "signal": "pace_flexible"
+            },
+            {
+              "id": "B",
+              "label": "回放里再看一次那段配合，想记住当时怎么接的",
+              "signal": "game_recording"
+            }
+          ],
+          "design_purpose": "以对局记录和玩家当时可见的进度选择下一步。",
+          "interpretation_boundary": "按自己玩过的 Windows 正式客户端、使用过的星导使和当时可用界面作答。"
+        }
+      ]
+    },
+    {
+      "id": "STARWARDPC07",
+      "number": 7,
+      "scene": "给自己常玩的机甲换一处外观",
+      "variants": [
+        {
+          "id": "STARWARDPC07.V1",
+          "scene": "基露珀两个配色",
+          "text": "基露珀的「火烧云」和「青玉莲」你都用过。今晚想选哪个上场？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "STARWARD_LOOK",
+            "STARWARD_CAST"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "火烧云，那套暖色我远看就认得出来",
+              "signal": "puzzle_breaker"
+            },
+            {
+              "id": "B",
+              "label": "青玉莲，想看看换个颜色上场是什么感觉",
+              "signal": "creative_edit_trial"
+            }
+          ],
+          "design_purpose": "使用已有皮肤、表情及胜利动画作独立取舍。",
+          "interpretation_boundary": "按自己玩过的 Windows 正式客户端、使用过的星导使和当时可用界面作答。"
+        },
+        {
+          "id": "STARWARDPC07.ALT1",
+          "scene": "小玲表情和胜利动画",
+          "text": "小玲有表情包，也有「热身结束」胜利动画。要设置一项，你先动哪个？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "STARWARD_LOOK"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "换胜利动画，想让结算画面有我的选法",
+              "signal": "creative_edit_trial"
+            },
+            {
+              "id": "B",
+              "label": "换表情，想用它和队友打招呼",
+              "signal": "story_keeper"
+            }
+          ],
+          "design_purpose": "使用已有皮肤、表情及胜利动画作独立取舍。",
+          "interpretation_boundary": "按自己玩过的 Windows 正式客户端、使用过的星导使和当时可用界面作答。"
+        },
+        {
+          "id": "STARWARDPC07.ALT2",
+          "scene": "喜欢的装扮或先看档案",
+          "text": "基露珀已经选好皮肤。现在是再试「使者降临」动画，还是去看她的档案？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "STARWARD_LOOK",
+            "STARWARD_CAST"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "试动画，想看看和刚刚的外观搭起来怎样",
+              "signal": "creative_edit_trial"
+            },
+            {
+              "id": "B",
+              "label": "看档案，觉得角色的来历比外观更吸引我",
+              "signal": "style_director"
+            }
+          ],
+          "design_purpose": "使用已有皮肤、表情及胜利动画作独立取舍。",
+          "interpretation_boundary": "按自己玩过的 Windows 正式客户端、使用过的星导使和当时可用界面作答。"
+        }
+      ]
+    },
+    {
+      "id": "STARWARDPC08",
+      "number": 8,
+      "scene": "从图鉴里挑一段接着看",
+      "variants": [
+        {
+          "id": "STARWARDPC08.V1",
+          "scene": "东州人物先开谁的资料",
+          "text": "图鉴里秋雨和小玲同属东州。你想先点谁的资料？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "STARWARD_CAST"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "小玲，想从追随前辈的人看这一段",
+              "signal": "play_inventor"
+            },
+            {
+              "id": "B",
+              "label": "秋雨，想先弄明白她为什么到处游历",
+              "signal": "style_director"
+            }
+          ],
+          "design_purpose": "让独立的已实装角色资料承载实际阅读偏好。",
+          "interpretation_boundary": "按自己玩过的 Windows 正式客户端、使用过的星导使和当时可用界面作答。"
+        },
+        {
+          "id": "STARWARDPC08.ALT1",
+          "scene": "遥的图书馆经历",
+          "text": "打开黄昏宵星-遥的档案。你最先留意她的图书馆经历，还是她和萨塔妮娅的关系？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "STARWARD_HARUKA"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "图书馆，喜欢看机甲角色平日做些什么",
+              "signal": "play_inventor"
+            },
+            {
+              "id": "B",
+              "label": "萨塔妮娅，想知道她们怎样从守护变成同伴",
+              "signal": "style_director"
+            }
+          ],
+          "design_purpose": "让独立的已实装角色资料承载实际阅读偏好。",
+          "interpretation_boundary": "按自己玩过的 Windows 正式客户端、使用过的星导使和当时可用界面作答。"
+        },
+        {
+          "id": "STARWARDPC08.ALT2",
+          "scene": "米丝瑞尔外观和资料",
+          "text": "点进青冰-米丝瑞尔的图鉴。立绘和资料就在面前，你会先看哪个？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "STARWARD_MITHRIL"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "先看资料，名字背后有些什么我更好奇",
+              "signal": "style_director"
+            },
+            {
+              "id": "B",
+              "label": "先看立绘，想仔细看身上那些冰色细节",
+              "signal": "creative_edit_trial"
+            }
+          ],
+          "design_purpose": "让独立的已实装角色资料承载实际阅读偏好。",
+          "interpretation_boundary": "按自己玩过的 Windows 正式客户端、使用过的星导使和当时可用界面作答。"
+        }
+      ]
+    },
+    {
+      "id": "STARWARDPC09",
+      "number": 9,
+      "scene": "回想最有印象的配合与独自游玩",
+      "variants": [
+        {
+          "id": "STARWARDPC09.V1",
+          "scene": "固定搭档或单人阵容",
+          "text": "你玩过固定搭档 2V2，也打过 1V1。哪一件更让你记得当时为什么开心？",
+          "question_type": "experience_reflection",
+          "source_ids": [
+            "STARWARD_RULES",
+            "STARWARD_MODEGUIDE"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "2V2，打完还想跟对方聊刚怎么配合的",
+              "signal": "story_keeper"
+            },
+            {
+              "id": "B",
+              "label": "1V1，我自己把选的三位角色玩出区别了",
+              "signal": "practice_seeker"
+            }
+          ],
+          "design_purpose": "通过实际组队和单人模式回顾一次游戏经历。",
+          "interpretation_boundary": "按自己玩过的 Windows 正式客户端、使用过的星导使和当时可用界面作答。"
+        },
+        {
+          "id": "STARWARDPC09.ALT1",
+          "scene": "自己练出还是一起打出来",
+          "text": "训练场那次终于把小玲玩顺，和与朋友用她打的一局，哪个更难忘？",
+          "question_type": "experience_reflection",
+          "source_ids": [
+            "STARWARD_TRAIN",
+            "STARWARD_CAST",
+            "STARWARD_RULES"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "和朋友打的一局，还记得我们聊了些什么",
+              "signal": "story_keeper"
+            },
+            {
+              "id": "B",
+              "label": "训练场，那段一直按不出来终于接上了",
+              "signal": "practice_seeker"
+            }
+          ],
+          "design_purpose": "通过实际组队和单人模式回顾一次游戏经历。",
+          "interpretation_boundary": "按自己玩过的 Windows 正式客户端、使用过的星导使和当时可用界面作答。"
+        },
+        {
+          "id": "STARWARDPC09.ALT2",
+          "scene": "自定义房和随机搭档回忆",
+          "text": "和熟人开过自定义房，也和随机搭档认真配合过。你更想再经历哪次？",
+          "question_type": "experience_reflection",
+          "source_ids": [
+            "STARWARD_ROOM",
+            "STARWARD_MODEGUIDE"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "开自定义，跟熟人试自己平时不碰的角色",
+              "signal": "role_player"
+            },
+            {
+              "id": "B",
+              "label": "随机组队，有时遇到很合拍的人挺惊喜",
+              "signal": "play_inventor"
+            }
+          ],
+          "design_purpose": "通过实际组队和单人模式回顾一次游戏经历。",
+          "interpretation_boundary": "按自己玩过的 Windows 正式客户端、使用过的星导使和当时可用界面作答。"
+        }
+      ]
+    },
+    {
+      "id": "STARWARDPC10",
+      "number": 10,
+      "scene": "回想练习究竟带来什么",
+      "variants": [
+        {
+          "id": "STARWARDPC10.V1",
+          "scene": "街机多做一项还是模拟战跨档",
+          "text": "街机全做一关的条件，和模拟战试过更高一档，你更想重来哪一件？",
+          "question_type": "experience_reflection",
+          "source_ids": [
+            "STARWARD_MODEGUIDE"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "模拟战，想看看同一角色在更难的场合能玩成怎样",
+              "signal": "practice_seeker"
+            },
+            {
+              "id": "B",
+              "label": "街机，喜欢把原来漏过的几项一点点补掉",
+              "signal": "feedback_engine"
+            }
+          ],
+          "design_purpose": "从已体验的游戏内变化回顾怎样发现自己在进步。",
+          "interpretation_boundary": "按自己玩过的 Windows 正式客户端、使用过的星导使和当时可用界面作答。"
+        },
+        {
+          "id": "STARWARDPC10.ALT1",
+          "scene": "试天赋或把旧角色练稳",
+          "text": "训练场试过不同天赋，也练熟了一套原本就会的设置。哪件事更让你想起训练场？",
+          "question_type": "experience_reflection",
+          "source_ids": [
+            "STARWARD_TRAIN",
+            "STARWARD_MODEGUIDE"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "试天赋，记得一个改动就能带来不同手感",
+              "signal": "play_inventor"
+            },
+            {
+              "id": "B",
+              "label": "原设置，记得那套动作越做越自然",
+              "signal": "practice_seeker"
+            }
+          ],
+          "design_purpose": "从已体验的游戏内变化回顾怎样发现自己在进步。",
+          "interpretation_boundary": "按自己玩过的 Windows 正式客户端、使用过的星导使和当时可用界面作答。"
+        },
+        {
+          "id": "STARWARDPC10.ALT2",
+          "scene": "调按键和正式打",
+          "text": "你曾改过 PC 按键，也用改完的设置打过对局。最有印象的是哪段？",
+          "question_type": "experience_reflection",
+          "source_ids": [
+            "STARWARD_KEYS",
+            "STARWARD_INPUT",
+            "STARWARD_RULES"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "对局里用顺了，就知道这次调整是真的适合",
+              "signal": "management_status_review"
+            },
+            {
+              "id": "B",
+              "label": "把键改顺，原来卡手的地方忽然变得自然",
+              "signal": "creative_edit_trial"
+            }
+          ],
+          "design_purpose": "从已体验的游戏内变化回顾怎样发现自己在进步。",
+          "interpretation_boundary": "按自己玩过的 Windows 正式客户端、使用过的星导使和当时可用界面作答。"
+        }
+      ]
+    },
+    {
+      "id": "STARWARDPC11",
+      "number": 11,
+      "scene": "回顾星导使的形象与身份",
+      "variants": [
+        {
+          "id": "STARWARDPC11.V1",
+          "scene": "小玲的来历与立绘",
+          "text": "提起龙拳吟-小玲，你先想到她追着前辈旅行的事，还是她在游戏里的打扮？",
+          "question_type": "experience_reflection",
+          "source_ids": [
+            "STARWARD_CAST",
+            "STARWARD_LOOK"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "旅行，觉得她总被卷进麻烦这件事很有意思",
+              "signal": "style_director"
+            },
+            {
+              "id": "B",
+              "label": "打扮，第一眼的样子留在脑子里更清楚",
+              "signal": "creative_edit_trial"
+            }
+          ],
+          "design_purpose": "用真实人物资料和游戏装扮回忆优先兴趣。",
+          "interpretation_boundary": "按自己玩过的 Windows 正式客户端、使用过的星导使和当时可用界面作答。"
+        },
+        {
+          "id": "STARWARDPC11.ALT1",
+          "scene": "秋雨和卡捷琳娜的角色位置",
+          "text": "看过两人的档案之后，秋雨和卡捷琳娜里，你更想多看谁的故事？",
+          "question_type": "experience_reflection",
+          "source_ids": [
+            "STARWARD_CAST"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "卡捷琳娜，想先知道通天塔里的人怎么看她",
+              "signal": "style_director"
+            },
+            {
+              "id": "B",
+              "label": "秋雨，想知道一个游历的人接下来会遇见谁",
+              "signal": "play_inventor"
+            }
+          ],
+          "design_purpose": "用真实人物资料和游戏装扮回忆优先兴趣。",
+          "interpretation_boundary": "按自己玩过的 Windows 正式客户端、使用过的星导使和当时可用界面作答。"
+        },
+        {
+          "id": "STARWARDPC11.ALT2",
+          "scene": "最后一幕表情或者结算",
+          "text": "打完一局后，表情和胜利动画都见过。你最容易想起哪种星导使的样子？",
+          "question_type": "experience_reflection",
+          "source_ids": [
+            "STARWARD_LOOK",
+            "STARWARD_RULES"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "表情，常和我记得的队友、那局的小事绑在一起",
+              "signal": "story_keeper"
+            },
+            {
+              "id": "B",
+              "label": "胜利动画，镜头一切过去很有角色味",
+              "signal": "style_director"
+            }
+          ],
+          "design_purpose": "用真实人物资料和游戏装扮回忆优先兴趣。",
+          "interpretation_boundary": "按自己玩过的 Windows 正式客户端、使用过的星导使和当时可用界面作答。"
+        }
+      ]
+    },
+    {
+      "id": "STARWARDPC12",
+      "number": 12,
+      "scene": "玩过以后想靠什么重新进入游戏",
+      "variants": [
+        {
+          "id": "STARWARDPC12.V1",
+          "scene": "回放一局或换角色打对局",
+          "text": "想到上一次 2V2，你更想再打开那局回放，还是换个星导使打一场新的？",
+          "question_type": "experience_reflection",
+          "source_ids": [
+            "STARWARD_REPLAY",
+            "STARWARD_RULES",
+            "STARWARD_CAST"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "打新的，想试试同一搭档换角色会怎样",
+              "signal": "play_inventor"
+            },
+            {
+              "id": "B",
+              "label": "开回放，去找那一局我和搭档玩得顺的那段",
+              "signal": "game_recording"
+            }
+          ],
+          "design_purpose": "在已见的档案、留存对局和长期模式中回顾回流目标。",
+          "interpretation_boundary": "按自己玩过的 Windows 正式客户端、使用过的星导使和当时可用界面作答。"
+        },
+        {
+          "id": "STARWARDPC12.ALT1",
+          "scene": "补一关还是读星导使图鉴",
+          "text": "街机还有一关想拿满，遥的档案也看过一半。再回来时你更惦记哪件？",
+          "question_type": "experience_reflection",
+          "source_ids": [
+            "STARWARD_MODEGUIDE",
+            "STARWARD_HARUKA"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "街机，把差的那一下补出来我就很满足",
+              "signal": "feedback_engine"
+            },
+            {
+              "id": "B",
+              "label": "档案，想知道她和萨塔妮娅后来怎么想",
+              "signal": "style_director"
+            }
+          ],
+          "design_purpose": "在已见的档案、留存对局和长期模式中回顾回流目标。",
+          "interpretation_boundary": "按自己玩过的 Windows 正式客户端、使用过的星导使和当时可用界面作答。"
+        },
+        {
+          "id": "STARWARDPC12.ALT2",
+          "scene": "显眼的装扮还是实际配合",
+          "text": "隔几天再想起《星之翼》，你更常想起自己挑的机甲外观，还是和人配好阵容的那把？",
+          "question_type": "experience_reflection",
+          "source_ids": [
+            "STARWARD_LOOK",
+            "STARWARD_RULES"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "配合，想找当时的人再把那套组合玩一次",
+              "signal": "story_keeper"
+            },
+            {
+              "id": "B",
+              "label": "外观，一想到那套配色就想打开游戏试试别的",
+              "signal": "creative_edit_trial"
+            }
+          ],
+          "design_purpose": "在已见的档案、留存对局和长期模式中回顾回流目标。",
+          "interpretation_boundary": "按自己玩过的 Windows 正式客户端、使用过的星导使和当时可用界面作答。"
+        }
+      ]
+    }
+  ],
+  "version": "0.5.0+2d00d1e4352c"
+}

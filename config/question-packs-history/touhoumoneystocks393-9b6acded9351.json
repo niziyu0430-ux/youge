@@ -1,0 +1,998 @@
+{
+  "id": "touhoumoneystocks393",
+  "title": "东方钱股票店",
+  "game_ids": [
+    "steam-1336830"
+  ],
+  "scope": "Steam Windows 原生公开抢先体验，按已经可玩的棋盘和角色。可单人作答，未玩过的联机或角色能换题。",
+  "author_review": "source_checked_and_editorially_revised",
+  "player_trial": "not_performed",
+  "status": "released_exploratory",
+  "editorial_notes": [],
+  "modes": [
+    {
+      "id": "default",
+      "label": "Steam Windows 原生公开抢先体验，按已经可玩的棋盘和角色。可单人作答，未玩过的联机或角色能换题。",
+      "initial_variants": {}
+    }
+  ],
+  "slots": [
+    {
+      "id": "TOUHOUMONEYSTOCKS39301",
+      "number": 1,
+      "variants": [
+        {
+          "scene": "内置教学和 CPU 单局均从游戏界面可进入",
+          "text": "第一次开《东方钱股票店》，你会走一遍教学，还是先跟电脑掷几轮骰子？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "TM393_CN",
+            "TM393_RULE",
+            "TM393_ACH"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "先学一遍，想弄懂神龛和标记各管什么",
+              "signal": "puzzle_breaker"
+            },
+            {
+              "id": "B",
+              "label": "先开一局，边走棋盘边明白规则",
+              "signal": "wanderer"
+            }
+          ],
+          "design_purpose": "开一盘之前选择从规则、棋盘还是角色入手。",
+          "interpretation_boundary": "只回答自己玩过的棋盘和规则；全部选项都只涉及幻想乡棋盘的虚构分数。",
+          "id": "TOUHOUMONEYSTOCKS39301.V1"
+        },
+        {
+          "scene": "可从开赛界面选守矢神社或另一张已发布棋盘",
+          "text": "你在守矢神社刚走顺，下一盘是留这张图，还是试另一张？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "TM393_CN",
+            "TM393_PATCH"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "换张图，想看看标记都摆到哪儿了",
+              "signal": "wanderer"
+            },
+            {
+              "id": "B",
+              "label": "留在守矢，想把同一条路线走得更顺",
+              "signal": "practice_seeker"
+            }
+          ],
+          "design_purpose": "开一盘之前选择从规则、棋盘还是角色入手。",
+          "interpretation_boundary": "只回答自己玩过的棋盘和规则；全部选项都只涉及幻想乡棋盘的虚构分数。",
+          "id": "TOUHOUMONEYSTOCKS39301.ALT1"
+        },
+        {
+          "scene": "开局前有实装护符列表，可查看或直接进入对局",
+          "text": "掷第一颗骰子前，你会翻开选人界面的护符列表，还是直接进棋盘？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "TM393_RULE",
+            "TM393_PATCH"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "先翻，想看手里可能出现什么牌",
+              "signal": "build_alchemist"
+            },
+            {
+              "id": "B",
+              "label": "直接走几格，碰到了再学也来得及",
+              "signal": "wanderer"
+            }
+          ],
+          "design_purpose": "开一盘之前选择从规则、棋盘还是角色入手。",
+          "interpretation_boundary": "只回答自己玩过的棋盘和规则；全部选项都只涉及幻想乡棋盘的虚构分数。",
+          "id": "TOUHOUMONEYSTOCKS39301.ALT2"
+        }
+      ]
+    },
+    {
+      "id": "TOUHOUMONEYSTOCKS39302",
+      "number": 2,
+      "variants": [
+        {
+          "scene": "各可选角色的初始被动和护符范围不同，使用同一棋盘可以换人",
+          "text": "同一张棋盘再开一局，你会留着用过的少女，还是换个人试她专有的护符？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "TM393_CN",
+            "TM393_RULE"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "换个人，想看骰子之外还有什么变化",
+              "signal": "build_alchemist"
+            },
+            {
+              "id": "B",
+              "label": "用原来的人，想把她的回合打得更顺",
+              "signal": "practice_seeker"
+            }
+          ],
+          "design_purpose": "选角色时倾向于熟悉的节奏或专有玩法。",
+          "interpretation_boundary": "只回答自己玩过的棋盘和规则；全部选项都只涉及幻想乡棋盘的虚构分数。",
+          "id": "TOUHOUMONEYSTOCKS39302.V1"
+        },
+        {
+          "scene": "蕾米莉亚从开局有蝙蝠机制；选择她不依赖解锁后期觉醒系统",
+          "text": "选人时看到蕾米莉亚和她的蝙蝠，你会主动试一局，还是用最熟的那位？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "TM393_RULE",
+            "TM393_PATCH"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "试蕾米莉亚，想看看跟着蝙蝠走是什么节奏",
+              "signal": "build_alchemist"
+            },
+            {
+              "id": "B",
+              "label": "用老角色，想把这一盘的注意力放在棋盘上",
+              "signal": "practice_seeker"
+            }
+          ],
+          "design_purpose": "选角色时倾向于熟悉的节奏或专有玩法。",
+          "interpretation_boundary": "只回答自己玩过的棋盘和规则；全部选项都只涉及幻想乡棋盘的虚构分数。",
+          "id": "TOUHOUMONEYSTOCKS39302.ALT1"
+        },
+        {
+          "scene": "1.0 之前的公开版本 0.1.1 已加入魔理沙，其实装护符组各异",
+          "text": "魔理沙进选人名单后，你愿意用她换一套护符，还是先拿手熟的角色？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "TM393_RULE",
+            "TM393_PATCH"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "先用手熟的，按自己习惯把棋走完",
+              "signal": "practice_seeker"
+            },
+            {
+              "id": "B",
+              "label": "用魔理沙，想看看她手里的牌能怎么玩",
+              "signal": "build_alchemist"
+            }
+          ],
+          "design_purpose": "选角色时倾向于熟悉的节奏或专有玩法。",
+          "interpretation_boundary": "只回答自己玩过的棋盘和规则；全部选项都只涉及幻想乡棋盘的虚构分数。",
+          "id": "TOUHOUMONEYSTOCKS39302.ALT2"
+        }
+      ]
+    },
+    {
+      "id": "TOUHOUMONEYSTOCKS39303",
+      "number": 3,
+      "variants": [
+        {
+          "scene": "五标记盘面达到领取门槛后可回金贷处，也能争取第五个标记",
+          "text": "棋盘上已经亮了四个标记，你想先回去领奖，还是绕路把第五个也点亮？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "TM393_RULE"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "先领这轮的奖，下一圈重新走",
+              "signal": "growth_keeper"
+            },
+            {
+              "id": "B",
+              "label": "再走一段，想把这圈的标记收齐",
+              "signal": "collector"
+            }
+          ],
+          "design_purpose": "绕路回看还是先完成一圈的标记收益。",
+          "interpretation_boundary": "只回答自己玩过的棋盘和规则；全部选项都只涉及幻想乡棋盘的虚构分数。",
+          "id": "TOUHOUMONEYSTOCKS39303.V1"
+        },
+        {
+          "scene": "棋子可按骰点走地图，留意临近标记格和对手店格后再掷骰",
+          "text": "骰子还没掷，眼前既有标记格也有对手的店，你会先看哪一处？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "TM393_RULE",
+            "TM393_PATCH"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "先看店的牌价，想知道着陆后会发生什么",
+              "signal": "puzzle_breaker"
+            },
+            {
+              "id": "B",
+              "label": "先看标记，脑子里一直记着这圈还有几个",
+              "signal": "quest_board"
+            }
+          ],
+          "design_purpose": "绕路回看还是先完成一圈的标记收益。",
+          "interpretation_boundary": "只回答自己玩过的棋盘和规则；全部选项都只涉及幻想乡棋盘的虚构分数。",
+          "id": "TOUHOUMONEYSTOCKS39303.ALT1"
+        },
+        {
+          "scene": "金贷处可在抵达或经过时触发区域份额窗口，玩家可跳过购买继续棋盘",
+          "text": "刚经过金贷处，你会点开棋盘份额窗口看看，还是直接走这圈的下一段？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "TM393_CN",
+            "TM393_RULE"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "点开看看，这时更关心各区差别",
+              "signal": "systems_builder"
+            },
+            {
+              "id": "B",
+              "label": "继续走，我还惦记前面的标记",
+              "signal": "quest_board"
+            }
+          ],
+          "design_purpose": "绕路回看还是先完成一圈的标记收益。",
+          "interpretation_boundary": "只回答自己玩过的棋盘和规则；全部选项都只涉及幻想乡棋盘的虚构分数。",
+          "id": "TOUHOUMONEYSTOCKS39303.ALT2"
+        }
+      ]
+    },
+    {
+      "id": "TOUHOUMONEYSTOCKS39304",
+      "number": 4,
+      "variants": [
+        {
+          "scene": "别人回合可预先设置护符或查看虚拟持有份额",
+          "text": "轮到对手走棋时，你会趁空先配好自己的护符，还是看一眼各区的份额？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "TM393_RULE",
+            "TM393_PATCH"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "先看份额，想理清棋盘这轮变了什么",
+              "signal": "systems_builder"
+            },
+            {
+              "id": "B",
+              "label": "先配符，轮到我时可以马上走",
+              "signal": "build_alchemist"
+            }
+          ],
+          "design_purpose": "掷骰前愿意做多细的手牌准备。",
+          "interpretation_boundary": "只回答自己玩过的棋盘和规则；全部选项都只涉及幻想乡棋盘的虚构分数。",
+          "id": "TOUHOUMONEYSTOCKS39304.V1"
+        },
+        {
+          "scene": "抽签使用的是掷骰前已设护符；无须每次掷骰前改动",
+          "text": "现在轮到你掷骰子，想沿用上轮那组护符，还是换进刚拿到的一张？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "TM393_RULE"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "沿用，熟悉的护符用起来更顺手",
+              "signal": "practice_seeker"
+            },
+            {
+              "id": "B",
+              "label": "换新牌，想知道它会把这步变成什么样",
+              "signal": "play_inventor"
+            }
+          ],
+          "design_purpose": "掷骰前愿意做多细的手牌准备。",
+          "interpretation_boundary": "只回答自己玩过的棋盘和规则；全部选项都只涉及幻想乡棋盘的虚构分数。",
+          "id": "TOUHOUMONEYSTOCKS39304.ALT1"
+        },
+        {
+          "scene": "翻开游戏内标记格获得的护符可在其他角色行动中预设",
+          "text": "刚在标记格拿到张新护符。别人掷骰时，你会读它的说明，还是注意对方往哪儿走？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "TM393_RULE",
+            "TM393_PATCH"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "看对方落点，想知道棋盘上的局面怎么变",
+              "signal": "feedback_engine"
+            },
+            {
+              "id": "B",
+              "label": "读说明，想知道它能不能搭进我这套牌",
+              "signal": "build_alchemist"
+            }
+          ],
+          "design_purpose": "掷骰前愿意做多细的手牌准备。",
+          "interpretation_boundary": "只回答自己玩过的棋盘和规则；全部选项都只涉及幻想乡棋盘的虚构分数。",
+          "id": "TOUHOUMONEYSTOCKS39304.ALT2"
+        }
+      ]
+    },
+    {
+      "id": "TOUHOUMONEYSTOCKS39305",
+      "number": 5,
+      "variants": [
+        {
+          "scene": "骰点落到空店可购买格子也可结束本次机会",
+          "text": "棋子第一次落在无主店格，你会买下来看看怎么经营，还是留着游戏币再走？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "TM393_CN",
+            "TM393_RULE"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "买下来，喜欢从一个铺面慢慢做起来",
+              "signal": "systems_builder"
+            },
+            {
+              "id": "B",
+              "label": "先留着，想看看后面还会落到哪一格",
+              "signal": "wanderer"
+            }
+          ],
+          "design_purpose": "排到自己的店铺回合，偏好集中经营还是把后续选择留在手里。",
+          "interpretation_boundary": "只回答自己玩过的棋盘和规则；全部选项都只涉及幻想乡棋盘的虚构分数。",
+          "id": "TOUHOUMONEYSTOCKS39305.V1"
+        },
+        {
+          "scene": "落到己方可增资商店，可以选择改动本格或略过",
+          "text": "回到自己的店格，菜单弹出增资选项。你现在添一点，还是原样过这一手？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "TM393_RULE",
+            "TM393_PATCH"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "先过，手头筹码我想留给后面几圈",
+              "signal": "growth_keeper"
+            },
+            {
+              "id": "B",
+              "label": "添一点，喜欢看自己那块棋盘长起来",
+              "signal": "systems_builder"
+            }
+          ],
+          "design_purpose": "排到自己的店铺回合，偏好集中经营还是把后续选择留在手里。",
+          "interpretation_boundary": "只回答自己玩过的棋盘和规则；全部选项都只涉及幻想乡棋盘的虚构分数。",
+          "id": "TOUHOUMONEYSTOCKS39305.ALT1"
+        },
+        {
+          "scene": "在开局地图情境中不同店格可对成片布局产生不同效果，购买可立刻选择或留待后来",
+          "text": "正缺同一区的第二间店，偏偏走到别区的空铺。你会收下它，还是留着棋盘资金等回去？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "TM393_RULE",
+            "TM393_PATCH"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "收下，眼下这个落点就能做点新安排",
+              "signal": "play_inventor"
+            },
+            {
+              "id": "B",
+              "label": "留着，我想把已经开张的那一区做完整",
+              "signal": "systems_builder"
+            }
+          ],
+          "design_purpose": "排到自己的店铺回合，偏好集中经营还是把后续选择留在手里。",
+          "interpretation_boundary": "只回答自己玩过的棋盘和规则；全部选项都只涉及幻想乡棋盘的虚构分数。",
+          "id": "TOUHOUMONEYSTOCKS39305.ALT2"
+        }
+      ]
+    },
+    {
+      "id": "TOUHOUMONEYSTOCKS39306",
+      "number": 6,
+      "variants": [
+        {
+          "scene": "其他人还在走棋时，玩家可查询份额或盯着这回合将改变的棋子落点",
+          "text": "电脑走进你的店格。你会等着看这格怎么结算，还是先打开区域份额页？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "TM393_RULE",
+            "TM393_PATCH"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "打开份额页，想先搞清这一带的数字",
+              "signal": "systems_builder"
+            },
+            {
+              "id": "B",
+              "label": "看这一格的结算，我喜欢跟着棋盘看变化",
+              "signal": "feedback_engine"
+            }
+          ],
+          "design_purpose": "棋面变化后把注意力放在回合、对手还是记录。",
+          "interpretation_boundary": "只回答自己玩过的棋盘和规则；全部选项都只涉及幻想乡棋盘的虚构分数。",
+          "id": "TOUHOUMONEYSTOCKS39306.V1"
+        },
+        {
+          "scene": "0.1.1 对局统计和战绩同一界面页签，开局可先看往绩或重新开局",
+          "text": "一盘刚输，你会翻开战绩统计看差距，还是马上再开一局？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "TM393_PATCH",
+            "TM393_ACH"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "先看统计，想弄清自己在哪段落下了",
+              "signal": "feedback_engine"
+            },
+            {
+              "id": "B",
+              "label": "再开一局，趁刚走完还记得手感",
+              "signal": "practice_seeker"
+            }
+          ],
+          "design_purpose": "棋面变化后把注意力放在回合、对手还是记录。",
+          "interpretation_boundary": "只回答自己玩过的棋盘和规则；全部选项都只涉及幻想乡棋盘的虚构分数。",
+          "id": "TOUHOUMONEYSTOCKS39306.ALT1"
+        },
+        {
+          "scene": "魔理沙持有独特护符，常规棋盘仍可用买店等机制完成本局",
+          "text": "用魔理沙走到一半，你想先把心思放在她的护符，还是照原定计划走店格？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "TM393_RULE",
+            "TM393_PATCH"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "继续走我的店格路线，想把棋盘布局做出来",
+              "signal": "systems_builder"
+            },
+            {
+              "id": "B",
+              "label": "先琢磨她那一套，想打出角色自己的味道",
+              "signal": "build_alchemist"
+            }
+          ],
+          "design_purpose": "棋面变化后把注意力放在回合、对手还是记录。",
+          "interpretation_boundary": "只回答自己玩过的棋盘和规则；全部选项都只涉及幻想乡棋盘的虚构分数。",
+          "id": "TOUHOUMONEYSTOCKS39306.ALT2"
+        }
+      ]
+    },
+    {
+      "id": "TOUHOUMONEYSTOCKS39307",
+      "number": 7,
+      "variants": [
+        {
+          "scene": "单机 CPU 对局可重复，守矢神社可以作为下一局的本体棋盘",
+          "text": "这盘在守矢神社没走顺。下一盘你会照着原来的选人再试，还是换角色走同一张图？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "TM393_CN",
+            "TM393_RULE",
+            "TM393_PATCH"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "原样再试，想知道这次能不能走得更顺",
+              "signal": "practice_seeker"
+            },
+            {
+              "id": "B",
+              "label": "换个人，让这张图从另一套护符开始",
+              "signal": "build_alchemist"
+            }
+          ],
+          "design_purpose": "决定继续练同一难点还是改变下一盘的玩法。",
+          "interpretation_boundary": "只回答自己玩过的棋盘和规则；全部选项都只涉及幻想乡棋盘的虚构分数。",
+          "id": "TOUHOUMONEYSTOCKS39307.V1"
+        },
+        {
+          "scene": "好友 P2P 可由电脑补空位，单人也能进桌",
+          "text": "朋友只来了一位，想请电脑补桌，还是先各开单人盘，改天等人齐？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "TM393_CN",
+            "TM393_RULE",
+            "TM393_PATCH"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "先单练，等大家齐了再试真人棋桌",
+              "signal": "practice_seeker"
+            },
+            {
+              "id": "B",
+              "label": "让电脑补桌，现在就能一起走一盘",
+              "signal": "social_spark"
+            }
+          ],
+          "design_purpose": "决定继续练同一难点还是改变下一盘的玩法。",
+          "interpretation_boundary": "只回答自己玩过的棋盘和规则；全部选项都只涉及幻想乡棋盘的虚构分数。",
+          "id": "TOUHOUMONEYSTOCKS39307.ALT1"
+        },
+        {
+          "scene": "棋盘内虚构资产目标与胜负分别有成就，可在对局时自选关注其中一个",
+          "text": "棋盘资产离目标还差一点，名次也咬得紧。你会先盯目标数字，还是先盯对手落点？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "TM393_RULE",
+            "TM393_ACH"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "盯目标数字，很想早点碰到终点线",
+              "signal": "growth_keeper"
+            },
+            {
+              "id": "B",
+              "label": "看对手落点，这局最有意思的是谁走在前面",
+              "signal": "rank_worker"
+            }
+          ],
+          "design_purpose": "决定继续练同一难点还是改变下一盘的玩法。",
+          "interpretation_boundary": "只回答自己玩过的棋盘和规则；全部选项都只涉及幻想乡棋盘的虚构分数。",
+          "id": "TOUHOUMONEYSTOCKS39307.ALT2"
+        }
+      ]
+    },
+    {
+      "id": "TOUHOUMONEYSTOCKS39308",
+      "number": 8,
+      "variants": [
+        {
+          "scene": "玩家路过神龛与他人店铺所得的符可在随后回合替换上阵",
+          "text": "在别人店里拿到一张新符。下一轮你想换进去看看，还是继续用今天熟悉的那套？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "TM393_RULE",
+            "TM393_PATCH"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "继续用熟的，牌少换一点我走得自在",
+              "signal": "practice_seeker"
+            },
+            {
+              "id": "B",
+              "label": "换进去，看看这张符对我的走法有什么新影响",
+              "signal": "build_alchemist"
+            }
+          ],
+          "design_purpose": "结束一圈时在接触新内容和保持自己的游玩节奏之间选。",
+          "interpretation_boundary": "只回答自己玩过的棋盘和规则；全部选项都只涉及幻想乡棋盘的虚构分数。",
+          "id": "TOUHOUMONEYSTOCKS39308.V1"
+        },
+        {
+          "scene": "玩家可按角色选择的护符预设玩古明地恋或蕾米莉亚；更新确认双方实际角色能力",
+          "text": "下一盘轮到你选人，想试古明地恋的签，还是继续玩蕾米莉亚的蝙蝠？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "TM393_RULE",
+            "TM393_PATCH"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "用古明地恋，想知道她会摸到哪些签",
+              "signal": "build_alchemist"
+            },
+            {
+              "id": "B",
+              "label": "留蕾米莉亚，我想继续把蝙蝠那套练熟",
+              "signal": "practice_seeker"
+            }
+          ],
+          "design_purpose": "结束一圈时在接触新内容和保持自己的游玩节奏之间选。",
+          "interpretation_boundary": "只回答自己玩过的棋盘和规则；全部选项都只涉及幻想乡棋盘的虚构分数。",
+          "id": "TOUHOUMONEYSTOCKS39308.ALT1"
+        },
+        {
+          "scene": "成就页同时记录单机开局、完成教学和获胜，主菜单可续开本体一般对局",
+          "text": "首盘打完，你想先打开成就看看解了什么，还是再跟电脑开一盘？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "TM393_CN",
+            "TM393_ACH",
+            "TM393_RULE"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "再开一盘，我还没玩够这一套棋",
+              "signal": "practice_seeker"
+            },
+            {
+              "id": "B",
+              "label": "先看成就，想知道本体还有哪些目标",
+              "signal": "collector"
+            }
+          ],
+          "design_purpose": "结束一圈时在接触新内容和保持自己的游玩节奏之间选。",
+          "interpretation_boundary": "只回答自己玩过的棋盘和规则；全部选项都只涉及幻想乡棋盘的虚构分数。",
+          "id": "TOUHOUMONEYSTOCKS39308.ALT2"
+        }
+      ]
+    },
+    {
+      "id": "TOUHOUMONEYSTOCKS39309",
+      "number": 9,
+      "variants": [
+        {
+          "scene": "守矢神社是首批棋盘之一，可回忆它的各类格子布局",
+          "text": "想起守矢神社这一盘，最好记的是标记所在的位置，还是自己买过的店格？",
+          "question_type": "experience_reflection",
+          "source_ids": [
+            "TM393_RULE",
+            "TM393_PATCH"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "标记位置，每圈都在想还差哪一格",
+              "signal": "quest_board"
+            },
+            {
+              "id": "B",
+              "label": "买过的店，几块铺面真能拼成自己的一片",
+              "signal": "systems_builder"
+            }
+          ],
+          "design_purpose": "回忆一圈棋盘时最在意亲身探索或完整目标。",
+          "interpretation_boundary": "只回答自己玩过的棋盘和规则；全部选项都只涉及幻想乡棋盘的虚构分数。",
+          "id": "TOUHOUMONEYSTOCKS39309.V1"
+        },
+        {
+          "scene": "盘面标记与他人店格两种落点都能给予护符",
+          "text": "在别人店格摸到护符时，你更想记住拿到了哪张，还是自己当时走到了哪儿？",
+          "question_type": "experience_reflection",
+          "source_ids": [
+            "TM393_RULE"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "记落点，我喜欢回忆这一圈怎么绕过来的",
+              "signal": "wanderer"
+            },
+            {
+              "id": "B",
+              "label": "记那张符，想之后有机会用上它",
+              "signal": "build_alchemist"
+            }
+          ],
+          "design_purpose": "回忆一圈棋盘时最在意亲身探索或完整目标。",
+          "interpretation_boundary": "只回答自己玩过的棋盘和规则；全部选项都只涉及幻想乡棋盘的虚构分数。",
+          "id": "TOUHOUMONEYSTOCKS39309.ALT1"
+        },
+        {
+          "scene": "同类空店可在多区购买，金贷处提供棋盘内区域份额页面",
+          "text": "回想这局，你更愿意讲名下那几格店，还是各区份额一直变的那一段？",
+          "question_type": "experience_reflection",
+          "source_ids": [
+            "TM393_RULE",
+            "TM393_PATCH"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "聊那几格店，我看得见它们在图上慢慢连起来",
+              "signal": "systems_builder"
+            },
+            {
+              "id": "B",
+              "label": "聊份额变化，我喜欢看盘上的数字一轮轮变",
+              "signal": "feedback_engine"
+            }
+          ],
+          "design_purpose": "回忆一圈棋盘时最在意亲身探索或完整目标。",
+          "interpretation_boundary": "只回答自己玩过的棋盘和规则；全部选项都只涉及幻想乡棋盘的虚构分数。",
+          "id": "TOUHOUMONEYSTOCKS39309.ALT2"
+        }
+      ]
+    },
+    {
+      "id": "TOUHOUMONEYSTOCKS39310",
+      "number": 10,
+      "variants": [
+        {
+          "scene": "原生一局可纯 CPU，对手自动轮流掷骰",
+          "text": "和电脑走棋时，你最喜欢猜它这把落哪格，还是看自己一圈圈走顺？",
+          "question_type": "experience_reflection",
+          "source_ids": [
+            "TM393_CN",
+            "TM393_RULE"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "看自己走顺，几盘下来终于熟悉标记了",
+              "signal": "practice_seeker"
+            },
+            {
+              "id": "B",
+              "label": "猜对方会落哪儿，猜中就觉得这一手很有趣",
+              "signal": "feedback_engine"
+            }
+          ],
+          "design_purpose": "什么样的对手回忆最容易重现。",
+          "interpretation_boundary": "只回答自己玩过的棋盘和规则；全部选项都只涉及幻想乡棋盘的虚构分数。",
+          "id": "TOUHOUMONEYSTOCKS39310.V1"
+        },
+        {
+          "scene": "已有好友 P2P 版可混合 CPU 进行棋盘多人",
+          "text": "和朋友走过一盘后，最想聊的是谁踩进了哪家店，还是大家各自选了谁？",
+          "question_type": "experience_reflection",
+          "source_ids": [
+            "TM393_CN",
+            "TM393_RULE",
+            "TM393_PATCH"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "聊落点，那时候桌上每个人都在等结果",
+              "signal": "social_spark"
+            },
+            {
+              "id": "B",
+              "label": "聊选人，有人用一套我没碰过的护符",
+              "signal": "build_alchemist"
+            }
+          ],
+          "design_purpose": "什么样的对手回忆最容易重现。",
+          "interpretation_boundary": "只回答自己玩过的棋盘和规则；全部选项都只涉及幻想乡棋盘的虚构分数。",
+          "id": "TOUHOUMONEYSTOCKS39310.ALT1"
+        },
+        {
+          "scene": "小局胜负与超出第二名一倍是不同官方记录",
+          "text": "第一次赢了之后，觉得最过瘾的是追过前面的人，还是把资产目标走完？",
+          "question_type": "experience_reflection",
+          "source_ids": [
+            "TM393_RULE",
+            "TM393_ACH"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "做完资产目标，棋盘上的任务确实有个结尾",
+              "signal": "growth_keeper"
+            },
+            {
+              "id": "B",
+              "label": "追过去，快收尾时名次终于动了",
+              "signal": "rank_worker"
+            }
+          ],
+          "design_purpose": "什么样的对手回忆最容易重现。",
+          "interpretation_boundary": "只回答自己玩过的棋盘和规则；全部选项都只涉及幻想乡棋盘的虚构分数。",
+          "id": "TOUHOUMONEYSTOCKS39310.ALT2"
+        }
+      ]
+    },
+    {
+      "id": "TOUHOUMONEYSTOCKS39311",
+      "number": 11,
+      "variants": [
+        {
+          "scene": "可在其他角色回合选择做预设，本体仍可只旁观动作",
+          "text": "最喜欢这棋桌哪点？等别人时能先配护符，还是有空看他们怎么掷骰？",
+          "question_type": "experience_reflection",
+          "source_ids": [
+            "TM393_RULE",
+            "TM393_PATCH"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "能配护符，轮到我时知道自己想做什么",
+              "signal": "build_alchemist"
+            },
+            {
+              "id": "B",
+              "label": "看他们掷骰，正在旁观也容易被那一格吸引",
+              "signal": "feedback_engine"
+            }
+          ],
+          "design_purpose": "回忆棋盘获得的是速度、节奏或角色个性。",
+          "interpretation_boundary": "只回答自己玩过的棋盘和规则；全部选项都只涉及幻想乡棋盘的虚构分数。",
+          "id": "TOUHOUMONEYSTOCKS39311.V1"
+        },
+        {
+          "scene": "公开版本更新调整了商店字样和整体护符 UI，同时保留像素画棋盘",
+          "text": "玩下来最能让你认出这款作品的，是护符上的图样，还是棋盘的像素小店？",
+          "question_type": "experience_reflection",
+          "source_ids": [
+            "TM393_CN",
+            "TM393_RULE",
+            "TM393_PATCH"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "一格格的像素图，光看小店也挺有意思",
+              "signal": "style_director"
+            },
+            {
+              "id": "B",
+              "label": "护符面板，实际走棋前后总会看一眼",
+              "signal": "build_alchemist"
+            }
+          ],
+          "design_purpose": "回忆棋盘获得的是速度、节奏或角色个性。",
+          "interpretation_boundary": "只回答自己玩过的棋盘和规则；全部选项都只涉及幻想乡棋盘的虚构分数。",
+          "id": "TOUHOUMONEYSTOCKS39311.ALT1"
+        },
+        {
+          "scene": "牌和被动由角色定，蕾米莉亚和古明地恋有确证不同特性",
+          "text": "你比较记得古明地恋手里的签，还是蕾米莉亚跟着走的蝙蝠？",
+          "question_type": "experience_reflection",
+          "source_ids": [
+            "TM393_RULE",
+            "TM393_PATCH"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "古明地恋的签，想起她就想到那把牌",
+              "signal": "build_alchemist"
+            },
+            {
+              "id": "B",
+              "label": "蝙蝠，看它在棋盘上动起来更容易记住",
+              "signal": "style_director"
+            }
+          ],
+          "design_purpose": "回忆棋盘获得的是速度、节奏或角色个性。",
+          "interpretation_boundary": "只回答自己玩过的棋盘和规则；全部选项都只涉及幻想乡棋盘的虚构分数。",
+          "id": "TOUHOUMONEYSTOCKS39311.ALT2"
+        }
+      ]
+    },
+    {
+      "id": "TOUHOUMONEYSTOCKS39312",
+      "number": 12,
+      "variants": [
+        {
+          "scene": "两张棋盘和实际多个角色提供独立的重复玩法",
+          "text": "要再玩一盘，你更想换张地图收标记，还是同一张图换个少女掷骰？",
+          "question_type": "experience_reflection",
+          "source_ids": [
+            "TM393_CN",
+            "TM393_RULE",
+            "TM393_PATCH"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "换人，想看不同护符会把熟棋盘变成什么样",
+              "signal": "build_alchemist"
+            },
+            {
+              "id": "B",
+              "label": "换图，新棋盘上的每个路口都值得认一次",
+              "signal": "wanderer"
+            }
+          ],
+          "design_purpose": "吸引自己再次开局的内容。",
+          "interpretation_boundary": "只回答自己玩过的棋盘和规则；全部选项都只涉及幻想乡棋盘的虚构分数。",
+          "id": "TOUHOUMONEYSTOCKS39312.V1"
+        },
+        {
+          "scene": "本体有单机获胜与达到目标分数、倍数获胜等追踪目标",
+          "text": "如果再挑战电脑一回，你想补一项棋盘成就，还是享受一路收店的感觉？",
+          "question_type": "experience_reflection",
+          "source_ids": [
+            "TM393_ACH",
+            "TM393_RULE"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "补成就，想给这一盘立一个明确的目标",
+              "signal": "quest_board"
+            },
+            {
+              "id": "B",
+              "label": "慢慢收店，想看几个铺子在图上连起来",
+              "signal": "systems_builder"
+            }
+          ],
+          "design_purpose": "吸引自己再次开局的内容。",
+          "interpretation_boundary": "只回答自己玩过的棋盘和规则；全部选项都只涉及幻想乡棋盘的虚构分数。",
+          "id": "TOUHOUMONEYSTOCKS39312.ALT1"
+        },
+        {
+          "scene": "本体有四或五标记回站和预设纸符两条贯穿对局的玩法",
+          "text": "上一局回想起来，你最想重玩攒齐标记回站那段，还是重新安排手里的纸符？",
+          "question_type": "experience_reflection",
+          "source_ids": [
+            "TM393_RULE",
+            "TM393_PATCH"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "重新排符，想换一套让回合有新变化",
+              "signal": "play_inventor"
+            },
+            {
+              "id": "B",
+              "label": "攒标记，每亮一个就离这一圈的奖近一步",
+              "signal": "collector"
+            }
+          ],
+          "design_purpose": "吸引自己再次开局的内容。",
+          "interpretation_boundary": "只回答自己玩过的棋盘和规则；全部选项都只涉及幻想乡棋盘的虚构分数。",
+          "id": "TOUHOUMONEYSTOCKS39312.ALT2"
+        }
+      ]
+    }
+  ],
+  "version": "0.5.0+9b6acded9351"
+}

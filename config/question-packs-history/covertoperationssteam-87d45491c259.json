@@ -1,0 +1,973 @@
+{
+  "id": "covertoperationssteam",
+  "title": "命令与征服：秘密行动",
+  "game_ids": [
+    "steam-2229830"
+  ],
+  "scope": "2024-03-07 在 EA 终极收藏中登陆 Steam 的老版 Windows《命令与征服》正传和《秘密行动》任务盘，共用 App 2229830。",
+  "author_review": "edition_verified_official_mechanics_checked_and_copy_reviewed",
+  "player_trial": "not_performed",
+  "status": "released_exploratory",
+  "editorial_notes": [
+    "简中商店名《命令与征服：秘密行动》，店内说明将同一个任务盘译作《隐秘行动》。正篇亦称 Tiberian Dawn。老版游戏内界面按英文原文核对，不采用重制版任务选择与媒体画廊。",
+    "不以历史上的多人入口或隐藏命令、社区改版为默认。"
+  ],
+  "modes": [
+    {
+      "id": "default",
+      "label": "命令与征服：秘密行动 · Steam Windows",
+      "initial_variants": {}
+    }
+  ],
+  "slots": [
+    {
+      "id": "COVERTOPERATIONSS01",
+      "number": 1,
+      "scene": "原作与资料片入口",
+      "variants": [
+        {
+          "id": "COVERTOPERATIONSS01.V1",
+          "scene": "主菜单两项都在",
+          "text": "老菜单里有开始新游戏和 New Missions。你打算先点哪一个？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "COVERTOPERATIONS_EXTRA"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "从正传开场看故事",
+              "signal": "story_keeper"
+            },
+            {
+              "id": "B",
+              "label": "选一个资料片短关试试",
+              "signal": "practice_seeker"
+            }
+          ],
+          "design_purpose": "主菜单上按现有时间选一种入口",
+          "interpretation_boundary": "一个题包覆盖 1995 正传及 1996 资料片。普通战役和菜单贯穿换题，只问虚构故事、EVA、像素地图、视听、读档、游戏资源和结算。"
+        },
+        {
+          "id": "COVERTOPERATIONSS01.ALT1",
+          "scene": "手上有一个正传旧档",
+          "text": "你看见读取旧任务，正好也想换边玩。今天怎么开始？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "COVERTOPERATIONS_WINMENU"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "新开，去看另一边的开场",
+              "signal": "play_inventor"
+            },
+            {
+              "id": "B",
+              "label": "读旧档，把这段做完",
+              "signal": "quest_board"
+            }
+          ],
+          "design_purpose": "主菜单上按现有时间选一种入口",
+          "interpretation_boundary": "一个题包覆盖 1995 正传及 1996 资料片。普通战役和菜单贯穿换题，只问虚构故事、EVA、像素地图、视听、读档、游戏资源和结算。"
+        },
+        {
+          "id": "COVERTOPERATIONSS01.ALT2",
+          "scene": "两边的新任务列表",
+          "text": "New Missions 里同时有 GDI 的 Blackout 和 Nod 的 Deceit。你先翻哪边？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "COVERTOPERATIONS_EXTRA"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "先看熟悉的 GDI 任务",
+              "signal": "practice_seeker"
+            },
+            {
+              "id": "B",
+              "label": "试一下另一边的单独任务",
+              "signal": "wanderer"
+            }
+          ],
+          "design_purpose": "主菜单上按现有时间选一种入口",
+          "interpretation_boundary": "一个题包覆盖 1995 正传及 1996 资料片。普通战役和菜单贯穿换题，只问虚构故事、EVA、像素地图、视听、读档、游戏资源和结算。"
+        }
+      ]
+    },
+    {
+      "id": "COVERTOPERATIONSS02",
+      "number": 2,
+      "scene": "画面一开始看哪里",
+      "variants": [
+        {
+          "id": "COVERTOPERATIONSS02.V1",
+          "scene": "荒漠桥出现在屏幕",
+          "text": "黑底中露出一段棕色石崖和水上桥。你想先做什么？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "COVERTOPERATIONS_SAND"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "把右侧 Sidebar 展开，看看有哪些信息",
+              "signal": "navigation_information_review"
+            },
+            {
+              "id": "B",
+              "label": "看看露出的地形能认出哪些路",
+              "signal": "wanderer"
+            }
+          ],
+          "design_purpose": "在侧栏和原景之间主动选信息",
+          "interpretation_boundary": "一个题包覆盖 1995 正传及 1996 资料片。普通战役和菜单贯穿换题，只问虚构故事、EVA、像素地图、视听、读档、游戏资源和结算。"
+        },
+        {
+          "id": "COVERTOPERATIONSS02.ALT1",
+          "scene": "右侧的雷达终于亮了",
+          "text": "右上角已经能看小地图，主画面没换。你先用哪边？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "COVERTOPERATIONS_SIDE"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "先在雷达上确认画面对应哪块",
+              "signal": "navigation_information_review"
+            },
+            {
+              "id": "B",
+              "label": "留在主画面看身边的像素细节",
+              "signal": "style_director"
+            }
+          ],
+          "design_purpose": "在侧栏和原景之间主动选信息",
+          "interpretation_boundary": "一个题包覆盖 1995 正传及 1996 资料片。普通战役和菜单贯穿换题，只问虚构故事、EVA、像素地图、视听、读档、游戏资源和结算。"
+        },
+        {
+          "id": "COVERTOPERATIONSS02.ALT2",
+          "scene": "顶部绿色数字",
+          "text": "Nod 画面右上有 Credits，右栏有建筑图。你先看？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "COVERTOPERATIONS_SIDE"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "看看新出现的建筑图标",
+              "signal": "systems_builder"
+            },
+            {
+              "id": "B",
+              "label": "看资源数，知道手头还有多少",
+              "signal": "management_status_review"
+            }
+          ],
+          "design_purpose": "在侧栏和原景之间主动选信息",
+          "interpretation_boundary": "一个题包覆盖 1995 正传及 1996 资料片。普通战役和菜单贯穿换题，只问虚构故事、EVA、像素地图、视听、读档、游戏资源和结算。"
+        }
+      ]
+    },
+    {
+      "id": "COVERTOPERATIONSS03",
+      "number": 3,
+      "scene": "要看文字还是录像",
+      "variants": [
+        {
+          "id": "COVERTOPERATIONSS03.V1",
+          "scene": "忘了简报最后一句",
+          "text": "有一关的开场说得太快。你回选项会先怎么查？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "COVERTOPERATIONS_PAUSE"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "从 Restate 看文字目标",
+              "signal": "puzzle_breaker"
+            },
+            {
+              "id": "B",
+              "label": "用 Video 重看那段任务简报",
+              "signal": "story_keeper"
+            }
+          ],
+          "design_purpose": "利用原版可复述和回看的菜单",
+          "interpretation_boundary": "一个题包覆盖 1995 正传及 1996 资料片。普通战役和菜单贯穿换题，只问虚构故事、EVA、像素地图、视听、读档、游戏资源和结算。"
+        },
+        {
+          "id": "COVERTOPERATIONSS03.ALT1",
+          "scene": "过场跑在旧电视里",
+          "text": "带扫描线的任务动画开始了，你这次更想怎么过这一段？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "COVERTOPERATIONS_FMV"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "看完要紧那段，回去读任务文字",
+              "signal": "navigation_information_review"
+            },
+            {
+              "id": "B",
+              "label": "完整看一遍，把场景变化看清",
+              "signal": "style_director"
+            }
+          ],
+          "design_purpose": "利用原版可复述和回看的菜单",
+          "interpretation_boundary": "一个题包覆盖 1995 正传及 1996 资料片。普通战役和菜单贯穿换题，只问虚构故事、EVA、像素地图、视听、读档、游戏资源和结算。"
+        },
+        {
+          "id": "COVERTOPERATIONSS03.ALT2",
+          "scene": "凯恩出来之后",
+          "text": "玩 Nod 正传时看到了凯恩。回到操作前，你更想确认哪件事？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "COVERTOPERATIONS_BASE"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "他这一次想把故事往哪里推",
+              "signal": "story_keeper"
+            },
+            {
+              "id": "B",
+              "label": "菜单里这关提示我达成什么",
+              "signal": "quest_board"
+            }
+          ],
+          "design_purpose": "利用原版可复述和回看的菜单",
+          "interpretation_boundary": "一个题包覆盖 1995 正传及 1996 资料片。普通战役和菜单贯穿换题，只问虚构故事、EVA、像素地图、视听、读档、游戏资源和结算。"
+        }
+      ]
+    },
+    {
+      "id": "COVERTOPERATIONSS04",
+      "number": 4,
+      "scene": "该调画面还是游戏节奏",
+      "variants": [
+        {
+          "id": "COVERTOPERATIONSS04.V1",
+          "scene": "滚屏太快了",
+          "text": "镜头移到画面边就滚得太快。你进设置后先调哪项？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "COVERTOPERATIONS_PAUSE"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "调低 Game Speed，给自己留出反应时间",
+              "signal": "pace_flexible"
+            },
+            {
+              "id": "B",
+              "label": "先调 Scroll Speed，慢一点看地图",
+              "signal": "navigation_information_review"
+            }
+          ],
+          "design_purpose": "在三个可调页面间选择",
+          "interpretation_boundary": "一个题包覆盖 1995 正传及 1996 资料片。普通战役和菜单贯穿换题，只问虚构故事、EVA、像素地图、视听、读档、游戏资源和结算。"
+        },
+        {
+          "id": "COVERTOPERATIONSS04.ALT1",
+          "scene": "背景音乐盖住提示",
+          "text": "想更清楚听到原版提醒，你会怎么用声音面板？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "COVERTOPERATIONS_PAUSE"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "先降音乐音量，保留提示音",
+              "signal": "management_status_review"
+            },
+            {
+              "id": "B",
+              "label": "先换个曲目，听听新搭配",
+              "signal": "style_director"
+            }
+          ],
+          "design_purpose": "在三个可调页面间选择",
+          "interpretation_boundary": "一个题包覆盖 1995 正传及 1996 资料片。普通战役和菜单贯穿换题，只问虚构故事、EVA、像素地图、视听、读档、游戏资源和结算。"
+        },
+        {
+          "id": "COVERTOPERATIONSS04.ALT2",
+          "scene": "画面和默认差太大",
+          "text": "视觉设置被自己改过，看着已经不习惯。接下来你会？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "COVERTOPERATIONS_PAUSE"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "保留设定，把感受最明显那项小调一下",
+              "signal": "play_inventor"
+            },
+            {
+              "id": "B",
+              "label": "先还原默认，再进游戏",
+              "signal": "pace_flexible"
+            }
+          ],
+          "design_purpose": "在三个可调页面间选择",
+          "interpretation_boundary": "一个题包覆盖 1995 正传及 1996 资料片。普通战役和菜单贯穿换题，只问虚构故事、EVA、像素地图、视听、读档、游戏资源和结算。"
+        }
+      ]
+    },
+    {
+      "id": "COVERTOPERATIONSS05",
+      "number": 5,
+      "scene": "存档和停一下",
+      "variants": [
+        {
+          "id": "COVERTOPERATIONSS05.V1",
+          "scene": "预留不同进展",
+          "text": "存当前任务时，列表有空位也有前一个档。你怎样存？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "COVERTOPERATIONS_PAUSE"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "另起名字，把两段都留下",
+              "signal": "game_recording"
+            },
+            {
+              "id": "B",
+              "label": "覆盖上一个档，后面接当前进度",
+              "signal": "quest_board"
+            }
+          ],
+          "design_purpose": "依据原版任务存档界面判断该如何回去",
+          "interpretation_boundary": "一个题包覆盖 1995 正传及 1996 资料片。普通战役和菜单贯穿换题，只问虚构故事、EVA、像素地图、视听、读档、游戏资源和结算。"
+        },
+        {
+          "id": "COVERTOPERATIONSS05.ALT1",
+          "scene": "刚起步还在原地",
+          "text": "第一关开场刚过去，你要离开一会儿。现在怎么做？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "COVERTOPERATIONS_WINMENU"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "回标题页，下次从新游戏来一遍",
+              "signal": "practice_seeker"
+            },
+            {
+              "id": "B",
+              "label": "先存下来，下次从这里接",
+              "signal": "game_recording"
+            }
+          ],
+          "design_purpose": "依据原版任务存档界面判断该如何回去",
+          "interpretation_boundary": "一个题包覆盖 1995 正传及 1996 资料片。普通战役和菜单贯穿换题，只问虚构故事、EVA、像素地图、视听、读档、游戏资源和结算。"
+        },
+        {
+          "id": "COVERTOPERATIONSS05.ALT2",
+          "scene": "看列表找同一个关",
+          "text": "有两个存档是同一关先后存的。你更想读哪份？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "COVERTOPERATIONS_PAUSE"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "最近那份，继续还没结束的事",
+              "signal": "quest_board"
+            },
+            {
+              "id": "B",
+              "label": "靠前那份，试一次不同的操作节奏",
+              "signal": "play_inventor"
+            }
+          ],
+          "design_purpose": "依据原版任务存档界面判断该如何回去",
+          "interpretation_boundary": "一个题包覆盖 1995 正传及 1996 资料片。普通战役和菜单贯穿换题，只问虚构故事、EVA、像素地图、视听、读档、游戏资源和结算。"
+        }
+      ]
+    },
+    {
+      "id": "COVERTOPERATIONSS06",
+      "number": 6,
+      "scene": "绿色矿与右侧资源",
+      "variants": [
+        {
+          "id": "COVERTOPERATIONSS06.V1",
+          "scene": "绿色矿点出了新画面",
+          "text": "看到一片绿色泰伯利亚，游戏资源才刚开始变动。你先盯哪儿？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "COVERTOPERATIONS_RESOURCE"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "看每次资源入账时数字怎么变",
+              "signal": "management_status_review"
+            },
+            {
+              "id": "B",
+              "label": "看绿色晶矿怎样铺开",
+              "signal": "style_director"
+            }
+          ],
+          "design_purpose": "在游戏资源、已见进度和菜单之间选",
+          "interpretation_boundary": "一个题包覆盖 1995 正传及 1996 资料片。普通战役和菜单贯穿换题，只问虚构故事、EVA、像素地图、视听、读档、游戏资源和结算。"
+        },
+        {
+          "id": "COVERTOPERATIONSS06.ALT1",
+          "scene": "电量和 Credits",
+          "text": "右边一条电量条，顶部还写了钱数。你觉得哪边得先确认？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "COVERTOPERATIONS_SIDE"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "先核一下现有东西耗电多少",
+              "signal": "systems_builder"
+            },
+            {
+              "id": "B",
+              "label": "先看看还有多少 Credits 能用",
+              "signal": "management_status_review"
+            }
+          ],
+          "design_purpose": "在游戏资源、已见进度和菜单之间选",
+          "interpretation_boundary": "一个题包覆盖 1995 正传及 1996 资料片。普通战役和菜单贯穿换题，只问虚构故事、EVA、像素地图、视听、读档、游戏资源和结算。"
+        },
+        {
+          "id": "COVERTOPERATIONSS06.ALT2",
+          "scene": "出现一个熟悉的收纳图标",
+          "text": "右栏看到泰伯利亚筒仓，菜单还有别的图标。你想先弄清哪个？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "COVERTOPERATIONS_RESOURCE"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "先看没见过的结构图和名称",
+              "signal": "wanderer"
+            },
+            {
+              "id": "B",
+              "label": "点筒仓看游戏资源怎么存",
+              "signal": "systems_builder"
+            }
+          ],
+          "design_purpose": "在游戏资源、已见进度和菜单之间选",
+          "interpretation_boundary": "一个题包覆盖 1995 正传及 1996 资料片。普通战役和菜单贯穿换题，只问虚构故事、EVA、像素地图、视听、读档、游戏资源和结算。"
+        }
+      ]
+    },
+    {
+      "id": "COVERTOPERATIONSS07",
+      "number": 7,
+      "scene": "刚通关后",
+      "variants": [
+        {
+          "id": "COVERTOPERATIONSS07.V1",
+          "scene": "游戏结算有两项",
+          "text": "结算写了用时和总分。你这次会先记哪一个？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "COVERTOPERATIONS_SCORE"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "看用时，确认比上一次快没快",
+              "signal": "practice_seeker"
+            },
+            {
+              "id": "B",
+              "label": "看总分记下这一局是什么水平",
+              "signal": "game_recording"
+            }
+          ],
+          "design_purpose": "选择故事下一步和游戏信息优先级",
+          "interpretation_boundary": "一个题包覆盖 1995 正传及 1996 资料片。普通战役和菜单贯穿换题，只问虚构故事、EVA、像素地图、视听、读档、游戏资源和结算。"
+        },
+        {
+          "id": "COVERTOPERATIONSS07.ALT1",
+          "scene": "战役地图给了不同区域",
+          "text": "正传一关结束后，地图上有几个能选的区域。怎么继续？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "COVERTOPERATIONS_MAP"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "走自己早先熟悉的战役分支",
+              "signal": "practice_seeker"
+            },
+            {
+              "id": "B",
+              "label": "进之前没走过的区域",
+              "signal": "wanderer"
+            }
+          ],
+          "design_purpose": "选择故事下一步和游戏信息优先级",
+          "interpretation_boundary": "一个题包覆盖 1995 正传及 1996 资料片。普通战役和菜单贯穿换题，只问虚构故事、EVA、像素地图、视听、读档、游戏资源和结算。"
+        },
+        {
+          "id": "COVERTOPERATIONSS07.ALT2",
+          "scene": "玩完资料片一关",
+          "text": "资料片打完一项，菜单还有原作战役。你下一步会？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "COVERTOPERATIONS_EXTRA"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "回资料片列表选未玩过的一项",
+              "signal": "collector"
+            },
+            {
+              "id": "B",
+              "label": "回正传接着看阵营故事",
+              "signal": "story_keeper"
+            }
+          ],
+          "design_purpose": "选择故事下一步和游戏信息优先级",
+          "interpretation_boundary": "一个题包覆盖 1995 正传及 1996 资料片。普通战役和菜单贯穿换题，只问虚构故事、EVA、像素地图、视听、读档、游戏资源和结算。"
+        }
+      ]
+    },
+    {
+      "id": "COVERTOPERATIONSS08",
+      "number": 8,
+      "scene": "读图和屏幕提示",
+      "variants": [
+        {
+          "id": "COVERTOPERATIONSS08.V1",
+          "scene": "还在看不见的那片地",
+          "text": "地图上有一大片纯黑，正中只露出岩地和一座桥。你这会儿想先做什么？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "COVERTOPERATIONS_SAND"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "继续，等画面展开多一些再认",
+              "signal": "wanderer"
+            },
+            {
+              "id": "B",
+              "label": "先认桥接向哪块已露出的地",
+              "signal": "puzzle_breaker"
+            }
+          ],
+          "design_purpose": "从游戏地图、卷屏、关卡目标作选择",
+          "interpretation_boundary": "一个题包覆盖 1995 正传及 1996 资料片。普通战役和菜单贯穿换题，只问虚构故事、EVA、像素地图、视听、读档、游戏资源和结算。"
+        },
+        {
+          "id": "COVERTOPERATIONSS08.ALT1",
+          "scene": "小地图和主景差别很大",
+          "text": "小地图里一片点，主景里能看出是岩石和矿。你先靠哪边认场景？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "COVERTOPERATIONS_SIDE"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "先用小地图记个大概轮廓",
+              "signal": "navigation_information_review"
+            },
+            {
+              "id": "B",
+              "label": "先认主景里最醒目的东西",
+              "signal": "style_director"
+            }
+          ],
+          "design_purpose": "从游戏地图、卷屏、关卡目标作选择",
+          "interpretation_boundary": "一个题包覆盖 1995 正传及 1996 资料片。普通战役和菜单贯穿换题，只问虚构故事、EVA、像素地图、视听、读档、游戏资源和结算。"
+        },
+        {
+          "id": "COVERTOPERATIONSS08.ALT2",
+          "scene": "资料片重翻简报",
+          "text": "点了资料片 Infiltrated! 之后，方向还不明白。你先看什么？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "COVERTOPERATIONS_EXTRA"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "继续一会儿，熟悉新地图的样子",
+              "signal": "wanderer"
+            },
+            {
+              "id": "B",
+              "label": "暂停读关卡写出来的目标",
+              "signal": "puzzle_breaker"
+            }
+          ],
+          "design_purpose": "从游戏地图、卷屏、关卡目标作选择",
+          "interpretation_boundary": "一个题包覆盖 1995 正传及 1996 资料片。普通战役和菜单贯穿换题，只问虚构故事、EVA、像素地图、视听、读档、游戏资源和结算。"
+        }
+      ]
+    },
+    {
+      "id": "COVERTOPERATIONSS09",
+      "number": 9,
+      "scene": "记得先选哪边",
+      "variants": [
+        {
+          "id": "COVERTOPERATIONSS09.V1",
+          "scene": "第一次选阵营",
+          "text": "初次选 GDI 或 Nod，你这时记住什么？",
+          "question_type": "experience_reflection",
+          "source_ids": [
+            "COVERTOPERATIONS_WINMENU"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "选中的一边开场怎样交代故事",
+              "signal": "story_keeper"
+            },
+            {
+              "id": "B",
+              "label": "两边的徽记和界面风格",
+              "signal": "style_director"
+            }
+          ],
+          "design_purpose": "分别回顾虚构人物、故事和界面",
+          "interpretation_boundary": "一个题包覆盖 1995 正传及 1996 资料片。普通战役和菜单贯穿换题，只问虚构故事、EVA、像素地图、视听、读档、游戏资源和结算。"
+        },
+        {
+          "id": "COVERTOPERATIONSS09.ALT1",
+          "scene": "凯恩的第一次出场",
+          "text": "现在回想凯恩，你最记得的是什么？",
+          "question_type": "experience_reflection",
+          "source_ids": [
+            "COVERTOPERATIONS_BASE"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "像是两边的故事终于连在一起",
+              "signal": "puzzle_breaker"
+            },
+            {
+              "id": "B",
+              "label": "他一出现就改变了对 Nod 的看法",
+              "signal": "story_keeper"
+            }
+          ],
+          "design_purpose": "分别回顾虚构人物、故事和界面",
+          "interpretation_boundary": "一个题包覆盖 1995 正传及 1996 资料片。普通战役和菜单贯穿换题，只问虚构故事、EVA、像素地图、视听、读档、游戏资源和结算。"
+        },
+        {
+          "id": "COVERTOPERATIONSS09.ALT2",
+          "scene": "像老电视的录影",
+          "text": "想起老版过场那种画面，你印象更深的是？",
+          "question_type": "experience_reflection",
+          "source_ids": [
+            "COVERTOPERATIONS_FMV"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "像隔着老屏幕看到这段历史的感觉",
+              "signal": "role_player"
+            },
+            {
+              "id": "B",
+              "label": "扫描线一条条扫过的样子",
+              "signal": "style_director"
+            }
+          ],
+          "design_purpose": "分别回顾虚构人物、故事和界面",
+          "interpretation_boundary": "一个题包覆盖 1995 正传及 1996 资料片。普通战役和菜单贯穿换题，只问虚构故事、EVA、像素地图、视听、读档、游戏资源和结算。"
+        }
+      ]
+    },
+    {
+      "id": "COVERTOPERATIONSS10",
+      "number": 10,
+      "scene": "记住的是地图还是数字",
+      "variants": [
+        {
+          "id": "COVERTOPERATIONSS10.V1",
+          "scene": "绿色晶矿第一次被认出来",
+          "text": "第一次发现地上绿色的东西是资源，你最记得哪点？",
+          "question_type": "experience_reflection",
+          "source_ids": [
+            "COVERTOPERATIONS_SIDE"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "从那时起终于认得资源数字为什么变",
+              "signal": "feedback_engine"
+            },
+            {
+              "id": "B",
+              "label": "棕色地面中那块绿色特别明显",
+              "signal": "style_director"
+            }
+          ],
+          "design_purpose": "回顾不同界面反馈与现场",
+          "interpretation_boundary": "一个题包覆盖 1995 正传及 1996 资料片。普通战役和菜单贯穿换题，只问虚构故事、EVA、像素地图、视听、读档、游戏资源和结算。"
+        },
+        {
+          "id": "COVERTOPERATIONSS10.ALT1",
+          "scene": "结算里冒出用时",
+          "text": "第一次过关在结算看见时间，你还记得什么？",
+          "question_type": "experience_reflection",
+          "source_ids": [
+            "COVERTOPERATIONS_SCORE"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "自己花多久才把这一段走完",
+              "signal": "game_recording"
+            },
+            {
+              "id": "B",
+              "label": "下一张图出来后很想继续故事",
+              "signal": "story_keeper"
+            }
+          ],
+          "design_purpose": "回顾不同界面反馈与现场",
+          "interpretation_boundary": "一个题包覆盖 1995 正传及 1996 资料片。普通战役和菜单贯穿换题，只问虚构故事、EVA、像素地图、视听、读档、游戏资源和结算。"
+        },
+        {
+          "id": "COVERTOPERATIONSS10.ALT2",
+          "scene": "地图颜色慢慢变了",
+          "text": "看着正传的选区地图前后变了，什么最让你有感觉？",
+          "question_type": "experience_reflection",
+          "source_ids": [
+            "COVERTOPERATIONS_MAP"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "想到后面还有几处没去过",
+              "signal": "wanderer"
+            },
+            {
+              "id": "B",
+              "label": "终于看到自己已经走过的范围",
+              "signal": "game_recording"
+            }
+          ],
+          "design_purpose": "回顾不同界面反馈与现场",
+          "interpretation_boundary": "一个题包覆盖 1995 正传及 1996 资料片。普通战役和菜单贯穿换题，只问虚构故事、EVA、像素地图、视听、读档、游戏资源和结算。"
+        }
+      ]
+    },
+    {
+      "id": "COVERTOPERATIONSS11",
+      "number": 11,
+      "scene": "配乐和图像回想",
+      "variants": [
+        {
+          "id": "COVERTOPERATIONSS11.V1",
+          "scene": "原版音乐列表",
+          "text": "在音效菜单换过配乐后，你愿意回味哪种体验？",
+          "question_type": "experience_reflection",
+          "source_ids": [
+            "COVERTOPERATIONS_PAUSE"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "又听到自己熟悉的旧曲子",
+              "signal": "style_director"
+            },
+            {
+              "id": "B",
+              "label": "自己挑了曲目让同一关感觉不一样",
+              "signal": "play_inventor"
+            }
+          ],
+          "design_purpose": "回顾老版视听的记忆点",
+          "interpretation_boundary": "一个题包覆盖 1995 正传及 1996 资料片。普通战役和菜单贯穿换题，只问虚构故事、EVA、像素地图、视听、读档、游戏资源和结算。"
+        },
+        {
+          "id": "COVERTOPERATIONSS11.ALT1",
+          "scene": "第一次看见 Sidebar",
+          "text": "旧侧栏的绿字、插图和小地图，你现在先想起哪样？",
+          "question_type": "experience_reflection",
+          "source_ids": [
+            "COVERTOPERATIONS_SIDE"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "自己用这一栏把信息认全的过程",
+              "signal": "navigation_information_review"
+            },
+            {
+              "id": "B",
+              "label": "一小格一小格的像素插画",
+              "signal": "style_director"
+            }
+          ],
+          "design_purpose": "回顾老版视听的记忆点",
+          "interpretation_boundary": "一个题包覆盖 1995 正传及 1996 资料片。普通战役和菜单贯穿换题，只问虚构故事、EVA、像素地图、视听、读档、游戏资源和结算。"
+        },
+        {
+          "id": "COVERTOPERATIONSS11.ALT2",
+          "scene": "灰天一段过场",
+          "text": "翻到灰色天空和队列的过场时，你最愿意多看一眼什么？",
+          "question_type": "experience_reflection",
+          "source_ids": [
+            "COVERTOPERATIONS_FLIGHT"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "这段老影像和下一段游戏接起来的感觉",
+              "signal": "story_keeper"
+            },
+            {
+              "id": "B",
+              "label": "冷灰色背景里一扫而过的机体轮廓",
+              "signal": "style_director"
+            }
+          ],
+          "design_purpose": "回顾老版视听的记忆点",
+          "interpretation_boundary": "一个题包覆盖 1995 正传及 1996 资料片。普通战役和菜单贯穿换题，只问虚构故事、EVA、像素地图、视听、读档、游戏资源和结算。"
+        }
+      ]
+    },
+    {
+      "id": "COVERTOPERATIONSS12",
+      "number": 12,
+      "scene": "什么让你再打开",
+      "variants": [
+        {
+          "id": "COVERTOPERATIONSS12.V1",
+          "scene": "第二次打开旧作",
+          "text": "如果再开一次老版，你更想续什么？",
+          "question_type": "experience_reflection",
+          "source_ids": [
+            "COVERTOPERATIONS_BASE"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "想把正玩到的一关完成",
+              "signal": "quest_board"
+            },
+            {
+              "id": "B",
+              "label": "还想看看另一个阵营会怎么讲",
+              "signal": "story_keeper"
+            }
+          ],
+          "design_purpose": "回忆已熟悉的普通开局与资料片",
+          "interpretation_boundary": "一个题包覆盖 1995 正传及 1996 资料片。普通战役和菜单贯穿换题，只问虚构故事、EVA、像素地图、视听、读档、游戏资源和结算。"
+        },
+        {
+          "id": "COVERTOPERATIONSS12.ALT1",
+          "scene": "资料片的任务名",
+          "text": "想起 New Missions 的那张表，你最想再做什么？",
+          "question_type": "experience_reflection",
+          "source_ids": [
+            "COVERTOPERATIONS_EXTRA"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "把记得的单关再试一回",
+              "signal": "practice_seeker"
+            },
+            {
+              "id": "B",
+              "label": "找一条没点过的短关",
+              "signal": "collector"
+            }
+          ],
+          "design_purpose": "回忆已熟悉的普通开局与资料片",
+          "interpretation_boundary": "一个题包覆盖 1995 正传及 1996 资料片。普通战役和菜单贯穿换题，只问虚构故事、EVA、像素地图、视听、读档、游戏资源和结算。"
+        },
+        {
+          "id": "COVERTOPERATIONSS12.ALT2",
+          "scene": "主菜单能够回看开场",
+          "text": "离开一段时间再回到主菜单，你会为什么留在这里？",
+          "question_type": "experience_reflection",
+          "source_ids": [
+            "COVERTOPERATIONS_WINMENU"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "想读出以前没走完的档继续",
+              "signal": "quest_board"
+            },
+            {
+              "id": "B",
+              "label": "想重新看看原版的开头录像",
+              "signal": "style_director"
+            }
+          ],
+          "design_purpose": "回忆已熟悉的普通开局与资料片",
+          "interpretation_boundary": "一个题包覆盖 1995 正传及 1996 资料片。普通战役和菜单贯穿换题，只问虚构故事、EVA、像素地图、视听、读档、游戏资源和结算。"
+        }
+      ]
+    }
+  ],
+  "version": "0.5.0+87d45491c259"
+}

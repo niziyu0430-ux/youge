@@ -1,0 +1,993 @@
+{
+  "id": "richardburnsrallywindows",
+  "title": "理查德·伯恩斯拉力赛",
+  "game_ids": [
+    "richard-burns-rally"
+  ],
+  "scope": "Warthog/SCi Windows 原版的森林学校、快速拉力、完整赛季、伯恩斯挑战及同机轮流。",
+  "author_review": "edition_verified_official_mechanics_checked_and_copy_reviewed",
+  "player_trial": "not_performed",
+  "status": "released_exploratory",
+  "editorial_notes": [
+    "2004 Windows 原版 Richard Burns Rally / RBR，大陆星空娱动正式简体光盘名《理查德·伯恩斯拉力赛》，2006-07-12 上市。",
+    "按当年原版玩法答题；快赛重跑不能等同赛季重跑，原版多人为 Hot-Seat 轮流，题面不要求较新系统兼容、联机或插件。",
+    "RSF/Rallysimfans、NGP、RSRBR 或其他插件赛段和浏览器网络排名不在这套题的范围。"
+  ],
+  "modes": [
+    {
+      "id": "default",
+      "label": "理查德·伯恩斯拉力赛 · 原版 Windows",
+      "initial_variants": {}
+    }
+  ],
+  "slots": [
+    {
+      "id": "RBRS01",
+      "number": 1,
+      "scene": "森林拉力学校第一件事",
+      "variants": [
+        {
+          "id": "RBRS01.V1",
+          "scene": "先上基础课或先试正式赛段",
+          "text": "第一次开 RBR，你先进森林拉力学校，还是直接用快速拉力试一段？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "RBR_SCHOOL",
+            "RBR_QUICK"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "进学校，想跟着伯恩斯把游戏弄明白",
+              "signal": "practice_seeker"
+            },
+            {
+              "id": "B",
+              "label": "去快速拉力，想先看看游戏里的整段比赛",
+              "signal": "wanderer"
+            }
+          ],
+          "design_purpose": "Richard Burns 的原版学校、下一课和进阶。",
+          "interpretation_boundary": "按 2004 Windows 原版（含大陆正版简中发行）中本人真正玩过的阶段回答。"
+        },
+        {
+          "id": "RBRS01.ALT1",
+          "scene": "基础课通完后",
+          "text": "森林学校基础课都过了。你进新开的进阶课，还是去开始第一个赛季？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "RBR_SCHOOL",
+            "RBR_SEASON"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "开赛季，想知道正式跑一季是什么样",
+              "signal": "feedback_engine"
+            },
+            {
+              "id": "B",
+              "label": "进阶课，想看学校还有什么没教到",
+              "signal": "practice_seeker"
+            }
+          ],
+          "design_purpose": "Richard Burns 的原版学校、下一课和进阶。",
+          "interpretation_boundary": "按 2004 Windows 原版（含大陆正版简中发行）中本人真正玩过的阶段回答。"
+        },
+        {
+          "id": "RBRS01.ALT2",
+          "scene": "演示结束就在学校重试",
+          "text": "看完伯恩斯的演示，你想马上再试这关，还是先去点开另一节课？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "RBR_SCHOOL",
+            "RBR_PLAY"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "再试这关，刚才有一段想看看自己能不能接起来",
+              "signal": "practice_seeker"
+            },
+            {
+              "id": "B",
+              "label": "开另一课，想先知道后面几节各在玩什么",
+              "signal": "play_inventor"
+            }
+          ],
+          "design_purpose": "Richard Burns 的原版学校、下一课和进阶。",
+          "interpretation_boundary": "按 2004 Windows 原版（含大陆正版简中发行）中本人真正玩过的阶段回答。"
+        }
+      ]
+    },
+    {
+      "id": "RBRS02",
+      "number": 2,
+      "scene": "快速拉力只开这一段",
+      "variants": [
+        {
+          "id": "RBRS02.V1",
+          "scene": "英国开林地或新的一段",
+          "text": "快速拉力选英国。你去熟悉的 Harwood Forest，还是试 Chirdonhead？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "RBR_QUICK",
+            "RBR_LAND"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "去 Chirdonhead，今晚想认一条不同的英国赛段",
+              "signal": "wanderer"
+            },
+            {
+              "id": "B",
+              "label": "去 Harwood Forest，还想把同一段跑完整",
+              "signal": "practice_seeker"
+            }
+          ],
+          "design_purpose": "国别、天气、虚拟损伤。",
+          "interpretation_boundary": "按 2004 Windows 原版（含大陆正版简中发行）中本人真正玩过的阶段回答。"
+        },
+        {
+          "id": "RBRS02.ALT1",
+          "scene": "同一段自己选天气",
+          "text": "还想玩同一段。下局留上次的天气，还是换一种再出发？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "RBR_QUICK"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "留原天气，我想把这次和旧成绩放一起看",
+              "signal": "game_recording"
+            },
+            {
+              "id": "B",
+              "label": "换天气，想看同一条路在屏幕上有何变化",
+              "signal": "play_inventor"
+            }
+          ],
+          "design_purpose": "国别、天气、虚拟损伤。",
+          "interpretation_boundary": "按 2004 Windows 原版（含大陆正版简中发行）中本人真正玩过的阶段回答。"
+        },
+        {
+          "id": "RBRS02.ALT2",
+          "scene": "简化或完整损伤",
+          "text": "想体验一个没玩过的快速赛段。车损设简化，还是开完整模拟？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "RBR_QUICK"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "完整，想保留这作原来的比赛压力",
+              "signal": "role_player"
+            },
+            {
+              "id": "B",
+              "label": "简化，先想把这条赛段从头看到尾",
+              "signal": "pace_flexible"
+            }
+          ],
+          "design_purpose": "国别、天气、虚拟损伤。",
+          "interpretation_boundary": "按 2004 Windows 原版（含大陆正版简中发行）中本人真正玩过的阶段回答。"
+        }
+      ]
+    },
+    {
+      "id": "RBRS03",
+      "number": 3,
+      "scene": "新赛季开跑前怎么选",
+      "variants": [
+        {
+          "id": "RBRS03.V1",
+          "scene": "首个赛季的级别",
+          "text": "第一个赛季能开了。你从 Rookie 开始，还是选 Professional？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "RBR_SCHOOL",
+            "RBR_SEASON"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "Rookie，一季要跑很久，想先看看各站",
+              "signal": "pace_flexible"
+            },
+            {
+              "id": "B",
+              "label": "Professional，好奇默认更难的比赛会到哪",
+              "signal": "rank_worker"
+            }
+          ],
+          "design_purpose": "原版等级、测试地点和赛季勘察。",
+          "interpretation_boundary": "按 2004 Windows 原版（含大陆正版简中发行）中本人真正玩过的阶段回答。"
+        },
+        {
+          "id": "RBRS03.ALT1",
+          "scene": "Rally Yard 或学校赛段测试",
+          "text": "开赛季前想试一下游戏车辆。你先去 Rally Yard，还是去森林学校赛段？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "RBR_TRIAL"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "去学校赛段，想在熟悉的完整环境感觉差别",
+              "signal": "game_recording"
+            },
+            {
+              "id": "B",
+              "label": "去小场地，想只试刚在游戏里改的那一项",
+              "signal": "practice_seeker"
+            }
+          ],
+          "design_purpose": "原版等级、测试地点和赛季勘察。",
+          "interpretation_boundary": "按 2004 Windows 原版（含大陆正版简中发行）中本人真正玩过的阶段回答。"
+        },
+        {
+          "id": "RBRS03.ALT2",
+          "scene": "继续赛季或先勘察",
+          "text": "新一站在赛季菜单里等着。你先进游戏勘察，还是直接选继续赛季？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "RBR_SEASON"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "勘察，想把新路线先单独看一遍",
+              "signal": "navigation_information_review"
+            },
+            {
+              "id": "B",
+              "label": "直接继续，想把第一次看到它的感受留到正赛",
+              "signal": "play_inventor"
+            }
+          ],
+          "design_purpose": "原版等级、测试地点和赛季勘察。",
+          "interpretation_boundary": "按 2004 Windows 原版（含大陆正版简中发行）中本人真正玩过的阶段回答。"
+        }
+      ]
+    },
+    {
+      "id": "RBRS04",
+      "number": 4,
+      "scene": "维修站时间花在哪",
+      "variants": [
+        {
+          "id": "RBRS04.V1",
+          "scene": "自己排还是车队经理",
+          "text": "赛季第一次进维修站。你自己排作业，还是交给车队经理安排？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "RBR_SERVICE"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "交给经理，想体验在游戏里有人替我做这部分",
+              "signal": "role_player"
+            },
+            {
+              "id": "B",
+              "label": "自己排，想看列表里的项目是怎么挤在一段时间里的",
+              "signal": "systems_builder"
+            }
+          ],
+          "design_purpose": "只在维修页看列表、时间与经理抉择。",
+          "interpretation_boundary": "按 2004 Windows 原版（含大陆正版简中发行）中本人真正玩过的阶段回答。"
+        },
+        {
+          "id": "RBRS04.ALT1",
+          "scene": "少选一项或者接受罚时",
+          "text": "维修列表再加一项就会超时。你先留在限时内，还是接受游戏罚时把它加上？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "RBR_SERVICE"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "留在限时内，想把选项压在现有的额度里",
+              "signal": "management_status_review"
+            },
+            {
+              "id": "B",
+              "label": "加上去，想用罚时换一次完整的安排",
+              "signal": "play_inventor"
+            }
+          ],
+          "design_purpose": "只在维修页看列表、时间与经理抉择。",
+          "interpretation_boundary": "按 2004 Windows 原版（含大陆正版简中发行）中本人真正玩过的阶段回答。"
+        },
+        {
+          "id": "RBRS04.ALT2",
+          "scene": "两项的合计用时与经理建议",
+          "text": "两个维修项目看起来都能选。你先查清这两项加在一起的耗时，还是打开经理建议？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "RBR_SERVICE"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "看建议，想知道游戏里的经理这回更在意什么",
+              "signal": "role_player"
+            },
+            {
+              "id": "B",
+              "label": "查耗时，想知道列表到底还留了多少余地",
+              "signal": "navigation_information_review"
+            }
+          ],
+          "design_purpose": "只在维修页看列表、时间与经理抉择。",
+          "interpretation_boundary": "按 2004 Windows 原版（含大陆正版简中发行）中本人真正玩过的阶段回答。"
+        }
+      ]
+    },
+    {
+      "id": "RBRS05",
+      "number": 5,
+      "scene": "一个挑战或同机轮流",
+      "variants": [
+        {
+          "id": "RBRS05.V1",
+          "scene": "和伯恩斯同车或常用车",
+          "text": "打开伯恩斯挑战。你选和他同款，还是继续用自己最常用的车？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "RBR_CHALLENGE"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "选同款，想把这次的时间直接放在一起看",
+              "signal": "rank_worker"
+            },
+            {
+              "id": "B",
+              "label": "用常用车，想按自己熟悉的画面跑这一轮",
+              "signal": "practice_seeker"
+            }
+          ],
+          "design_purpose": "伯恩斯挑战和 Hot-Seat 比较用范围。",
+          "interpretation_boundary": "按 2004 Windows 原版（含大陆正版简中发行）中本人真正玩过的阶段回答。"
+        },
+        {
+          "id": "RBRS05.ALT1",
+          "scene": "同机单段或整场",
+          "text": "朋友来一起玩原版 RBR。你们同机轮流比一段，还是玩完整场拉力？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "RBR_HOTSEAT"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "玩整场，想看几段加起来名次会怎么变",
+              "signal": "rank_worker"
+            },
+            {
+              "id": "B",
+              "label": "比一段，想让很快就轮到下一人",
+              "signal": "social_spark"
+            }
+          ],
+          "design_purpose": "伯恩斯挑战和 Hot-Seat 比较用范围。",
+          "interpretation_boundary": "按 2004 Windows 原版（含大陆正版简中发行）中本人真正玩过的阶段回答。"
+        },
+        {
+          "id": "RBRS05.ALT2",
+          "scene": "同机参考车开或关",
+          "text": "同机赛轮到你设置。你们开启参考车，还是各跑自己的时间？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "RBR_HOTSEAT"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "开参考车，好奇看到上一次的节奏玩起来怎样",
+              "signal": "play_inventor"
+            },
+            {
+              "id": "B",
+              "label": "关掉，想先各自跑完再揭晓成绩",
+              "signal": "social_spark"
+            }
+          ],
+          "design_purpose": "伯恩斯挑战和 Hot-Seat 比较用范围。",
+          "interpretation_boundary": "按 2004 Windows 原版（含大陆正版简中发行）中本人真正玩过的阶段回答。"
+        }
+      ]
+    },
+    {
+      "id": "RBRS06",
+      "number": 6,
+      "scene": "在这一段想看或听到什么",
+      "variants": [
+        {
+          "id": "RBRS06.V1",
+          "scene": "精简还是全数字仪表",
+          "text": "快速拉力前，数字仪表能设精简或完整。你留哪一种？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "RBR_HUD"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "完整，成绩以外也想看游戏给了哪些读数",
+              "signal": "navigation_information_review"
+            },
+            {
+              "id": "B",
+              "label": "精简，想让路和车占更多画面",
+              "signal": "style_director"
+            }
+          ],
+          "design_purpose": "同一游戏三个互不重复的可调显示选择。",
+          "interpretation_boundary": "按 2004 Windows 原版（含大陆正版简中发行）中本人真正玩过的阶段回答。"
+        },
+        {
+          "id": "RBRS06.ALT1",
+          "scene": "屏幕报路或保留语音",
+          "text": "想更专心听 Robert Reid。你保留屏幕路书图标，还是关图标只听声音？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "RBR_HUD"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "保留图标，有时喜欢把听见的和屏幕上对一下",
+              "signal": "navigation_information_review"
+            },
+            {
+              "id": "B",
+              "label": "只听声音，想体验整段都由副驾来报的感觉",
+              "signal": "role_player"
+            }
+          ],
+          "design_purpose": "同一游戏三个互不重复的可调显示选择。",
+          "interpretation_boundary": "按 2004 Windows 原版（含大陆正版简中发行）中本人真正玩过的阶段回答。"
+        },
+        {
+          "id": "RBRS06.ALT2",
+          "scene": "重播音乐保留还是调低",
+          "text": "开回放前，你把回放音乐调低，还是保留原来的音量？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "RBR_HUD",
+            "RBR_QUICK"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "保留，喜欢回放有一段配乐",
+              "signal": "role_player"
+            },
+            {
+              "id": "B",
+              "label": "调低，想听清游戏里的车声和环境",
+              "signal": "style_director"
+            }
+          ],
+          "design_purpose": "同一游戏三个互不重复的可调显示选择。",
+          "interpretation_boundary": "按 2004 Windows 原版（含大陆正版简中发行）中本人真正玩过的阶段回答。"
+        }
+      ]
+    },
+    {
+      "id": "RBRS07",
+      "number": 7,
+      "scene": "跑完一段要不要留足迹",
+      "variants": [
+        {
+          "id": "RBRS07.V1",
+          "scene": "快段完赛保存或重跑",
+          "text": "快速拉力跑完，菜单能存回放也能重来。你先存这一段，还是再跑一回？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "RBR_QUICK"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "先存，刚才有一段画面以后还想再看",
+              "signal": "game_recording"
+            },
+            {
+              "id": "B",
+              "label": "再跑，想马上试能不能把同一段接得更顺",
+              "signal": "practice_seeker"
+            }
+          ],
+          "design_purpose": "赛季数据、赛段回放及 PC 车手存档。",
+          "interpretation_boundary": "按 2004 Windows 原版（含大陆正版简中发行）中本人真正玩过的阶段回答。"
+        },
+        {
+          "id": "RBRS07.ALT1",
+          "scene": "本季数据或下一站",
+          "text": "赛季菜单里能看本季数据。你先打开它，还是继续下一站？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "RBR_SEASON"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "继续，想保住刚才一段接一段的感觉",
+              "signal": "feedback_engine"
+            },
+            {
+              "id": "B",
+              "label": "看数据，想知道自己前几站合起来怎样",
+              "signal": "game_recording"
+            }
+          ],
+          "design_purpose": "赛季数据、赛段回放及 PC 车手存档。",
+          "interpretation_boundary": "按 2004 Windows 原版（含大陆正版简中发行）中本人真正玩过的阶段回答。"
+        },
+        {
+          "id": "RBRS07.ALT2",
+          "scene": "已有车手资料或新资料",
+          "text": "想把另一套显示设置单独留着。你开新车手资料，还是继续用已有进度的存档？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "RBR_SAVE",
+            "RBR_HUD"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "开新资料，想把两套用法分开试",
+              "signal": "build_alchemist"
+            },
+            {
+              "id": "B",
+              "label": "沿用旧资料，想让现在这个赛季接下去",
+              "signal": "feedback_engine"
+            }
+          ],
+          "design_purpose": "赛季数据、赛段回放及 PC 车手存档。",
+          "interpretation_boundary": "按 2004 Windows 原版（含大陆正版简中发行）中本人真正玩过的阶段回答。"
+        }
+      ]
+    },
+    {
+      "id": "RBRS08",
+      "number": 8,
+      "scene": "这次去哪个原版赛段",
+      "variants": [
+        {
+          "id": "RBRS08.V1",
+          "scene": "初见日本两段地图",
+          "text": "选到日本，你挑名字熟的 Noiker，还是点平时没选的 Sipirkakim？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "RBR_LAND",
+            "RBR_QUICK"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "去 Sipirkakim，想看看这次会是什么景色",
+              "signal": "wanderer"
+            },
+            {
+              "id": "B",
+              "label": "选 Noiker，想完整跑完已经认得的地方",
+              "signal": "practice_seeker"
+            }
+          ],
+          "design_purpose": "各国原版进图路线。",
+          "interpretation_boundary": "按 2004 Windows 原版（含大陆正版简中发行）中本人真正玩过的阶段回答。"
+        },
+        {
+          "id": "RBRS08.ALT1",
+          "scene": "法国 Joux Verte 或 Joux Plane",
+          "text": "法国还剩时间玩一段。你留在跑过的 Joux Verte，还是切 Joux Plane？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "RBR_LAND",
+            "RBR_QUICK"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "回 Joux Verte，想多留一次同段可比的成绩",
+              "signal": "game_recording"
+            },
+            {
+              "id": "B",
+              "label": "换 Joux Plane，想接着认另一条法国赛段",
+              "signal": "wanderer"
+            }
+          ],
+          "design_purpose": "各国原版进图路线。",
+          "interpretation_boundary": "按 2004 Windows 原版（含大陆正版简中发行）中本人真正玩过的阶段回答。"
+        },
+        {
+          "id": "RBRS08.ALT2",
+          "scene": "芬兰两条雪地赛段",
+          "text": "芬兰的菜单有 Mustaselka 和 Kaihuavaara。预览后你先开哪条？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "RBR_LAND",
+            "RBR_QUICK"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "Kaihuavaara，想让今晚有个没重复过的起点",
+              "signal": "play_inventor"
+            },
+            {
+              "id": "B",
+              "label": "Mustaselka，喜欢先去认得那张场景的地方",
+              "signal": "role_player"
+            }
+          ],
+          "design_purpose": "各国原版进图路线。",
+          "interpretation_boundary": "按 2004 Windows 原版（含大陆正版简中发行）中本人真正玩过的阶段回答。"
+        }
+      ]
+    },
+    {
+      "id": "RBRS09",
+      "number": 9,
+      "scene": "回想学校过到哪一幕",
+      "variants": [
+        {
+          "id": "RBRS09.V1",
+          "scene": "伯恩斯演示或自己首次通过",
+          "text": "森林学校里你最记得哪一幕？伯恩斯的演示，还是你第一次把课程过完？",
+          "question_type": "experience_reflection",
+          "source_ids": [
+            "RBR_SCHOOL",
+            "RBR_PLAY"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "演示，一开头就觉得有个人在带我认识游戏",
+              "signal": "role_player"
+            },
+            {
+              "id": "B",
+              "label": "自己过关，前面试过几次，最后这一回终于接上",
+              "signal": "practice_seeker"
+            }
+          ],
+          "design_purpose": "原版人物、自己通过的过程和后续。",
+          "interpretation_boundary": "按 2004 Windows 原版（含大陆正版简中发行）中本人真正玩过的阶段回答。"
+        },
+        {
+          "id": "RBRS09.ALT1",
+          "scene": "出现进阶或第一次新赛季",
+          "text": "当时你更记得列表里出现进阶课，还是第一次从赛季菜单进入首站？",
+          "question_type": "experience_reflection",
+          "source_ids": [
+            "RBR_SCHOOL",
+            "RBR_SEASON"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "进首站，那一刻才觉得是自己的赛季",
+              "signal": "role_player"
+            },
+            {
+              "id": "B",
+              "label": "出现进阶，刚熟一套，发现学校又多了几项",
+              "signal": "play_inventor"
+            }
+          ],
+          "design_purpose": "原版人物、自己通过的过程和后续。",
+          "interpretation_boundary": "按 2004 Windows 原版（含大陆正版简中发行）中本人真正玩过的阶段回答。"
+        },
+        {
+          "id": "RBRS09.ALT2",
+          "scene": "挑战同款还是快速拉力的完赛",
+          "text": "第一次觉得自己和游戏的节奏对上，是用伯恩斯同款挑战，还是单段终于跑到回放页？",
+          "question_type": "experience_reflection",
+          "source_ids": [
+            "RBR_CHALLENGE",
+            "RBR_QUICK"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "挑战，喜欢和游戏里那位老师有一次直接比较",
+              "signal": "rank_worker"
+            },
+            {
+              "id": "B",
+              "label": "到了回放页，第一次能坐下来看看自己从起点到终点",
+              "signal": "game_recording"
+            }
+          ],
+          "design_purpose": "原版人物、自己通过的过程和后续。",
+          "interpretation_boundary": "按 2004 Windows 原版（含大陆正版简中发行）中本人真正玩过的阶段回答。"
+        }
+      ]
+    },
+    {
+      "id": "RBRS10",
+      "number": 10,
+      "scene": "先记得哪个原版地点",
+      "variants": [
+        {
+          "id": "RBRS10.V1",
+          "scene": "芬兰雪和英国森林",
+          "text": "只留一张原版画面，你留 Mustaselka 的雪地，还是 Harwood Forest 的树影？",
+          "question_type": "experience_reflection",
+          "source_ids": [
+            "RBR_LAND",
+            "RBR_PLAY"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "树林，喜欢从两旁都是树的画面一路跑出来",
+              "signal": "wanderer"
+            },
+            {
+              "id": "B",
+              "label": "雪地，记得整条路忽然只剩很淡的颜色",
+              "signal": "style_director"
+            }
+          ],
+          "design_purpose": "以已经体验的赛段画面表达选择。",
+          "interpretation_boundary": "按 2004 Windows 原版（含大陆正版简中发行）中本人真正玩过的阶段回答。"
+        },
+        {
+          "id": "RBRS10.ALT1",
+          "scene": "日本 Noiker 或澳洲 New Bobs",
+          "text": "你最早认得赛道名字的是日本 Noiker，还是澳洲 New Bobs？",
+          "question_type": "experience_reflection",
+          "source_ids": [
+            "RBR_LAND",
+            "RBR_QUICK"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "Noiker，看了几回赛段列表就想起对应的画面",
+              "signal": "wanderer"
+            },
+            {
+              "id": "B",
+              "label": "New Bobs，那回成绩页的名字后来一直记得",
+              "signal": "game_recording"
+            }
+          ],
+          "design_purpose": "以已经体验的赛段画面表达选择。",
+          "interpretation_boundary": "按 2004 Windows 原版（含大陆正版简中发行）中本人真正玩过的阶段回答。"
+        },
+        {
+          "id": "RBRS10.ALT2",
+          "scene": "车外风景与车内读数",
+          "text": "回忆原版的一段完整比赛，最像你记得的是窗外的景色，还是游戏仪表数字？",
+          "question_type": "experience_reflection",
+          "source_ids": [
+            "RBR_HUD",
+            "RBR_LAND"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "仪表，看到那一排就记得当时怎么读这场进度",
+              "signal": "navigation_information_review"
+            },
+            {
+              "id": "B",
+              "label": "窗外，换一个国家就感觉进入新的地方",
+              "signal": "wanderer"
+            }
+          ],
+          "design_purpose": "以已经体验的赛段画面表达选择。",
+          "interpretation_boundary": "按 2004 Windows 原版（含大陆正版简中发行）中本人真正玩过的阶段回答。"
+        }
+      ]
+    },
+    {
+      "id": "RBRS11",
+      "number": 11,
+      "scene": "轮流计时留下的体验",
+      "variants": [
+        {
+          "id": "RBRS11.V1",
+          "scene": "先跑时当纪录或等后一人",
+          "text": "同机轮流比一段，最有意思的是第一个人跑出参考成绩，还是最后一位快碰到它时？",
+          "question_type": "experience_reflection",
+          "source_ids": [
+            "RBR_HOTSEAT"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "第一个成绩，后面大家一下都有东西可比",
+              "signal": "game_recording"
+            },
+            {
+              "id": "B",
+              "label": "最后一位，旁边的人都在等他进终点",
+              "signal": "social_spark"
+            }
+          ],
+          "design_purpose": "原版同机多人和发车比较方式。",
+          "interpretation_boundary": "按 2004 Windows 原版（含大陆正版简中发行）中本人真正玩过的阶段回答。"
+        },
+        {
+          "id": "RBRS11.ALT1",
+          "scene": "参考车和赛后才看的时间",
+          "text": "和朋友轮流玩过，记得更清楚的是屏幕上有参考车，还是完赛后一起看时间？",
+          "question_type": "experience_reflection",
+          "source_ids": [
+            "RBR_HOTSEAT"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "一起看时间，最记得每个人看见结果的反应",
+              "signal": "social_spark"
+            },
+            {
+              "id": "B",
+              "label": "参考车，原来同一段能看到另一台车的节奏",
+              "signal": "play_inventor"
+            }
+          ],
+          "design_purpose": "原版同机多人和发车比较方式。",
+          "interpretation_boundary": "按 2004 Windows 原版（含大陆正版简中发行）中本人真正玩过的阶段回答。"
+        },
+        {
+          "id": "RBRS11.ALT2",
+          "scene": "同机共同决定天气或试新车",
+          "text": "同机玩那次，你还记得大家选赛段天气，还是自己挑了辆平时不选的车？",
+          "question_type": "experience_reflection",
+          "source_ids": [
+            "RBR_HOTSEAT"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "选天气，开赛前就有人在猜会是什么画面",
+              "signal": "social_spark"
+            },
+            {
+              "id": "B",
+              "label": "挑新车，在旁边看熟了才发现自己也想试它",
+              "signal": "play_inventor"
+            }
+          ],
+          "design_purpose": "原版同机多人和发车比较方式。",
+          "interpretation_boundary": "按 2004 Windows 原版（含大陆正版简中发行）中本人真正玩过的阶段回答。"
+        }
+      ]
+    },
+    {
+      "id": "RBRS12",
+      "number": 12,
+      "scene": "赛季里哪件东西最属于你",
+      "variants": [
+        {
+          "id": "RBRS12.V1",
+          "scene": "档案名字或累计数据",
+          "text": "回到当年的车手档案，你先想起自己填的名字，还是赛季数据里的成绩？",
+          "question_type": "experience_reflection",
+          "source_ids": [
+            "RBR_SAVE",
+            "RBR_SEASON"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "赛季数据，翻其中几站还能想起当时怎么一路跑来",
+              "signal": "game_recording"
+            },
+            {
+              "id": "B",
+              "label": "名字，那是我自己开始第一季时留下的",
+              "signal": "role_player"
+            }
+          ],
+          "design_purpose": "本地存档、维修选择、场间和回放回顾。",
+          "interpretation_boundary": "按 2004 Windows 原版（含大陆正版简中发行）中本人真正玩过的阶段回答。"
+        },
+        {
+          "id": "RBRS12.ALT1",
+          "scene": "修理时间或者进入新一站",
+          "text": "这个赛季最有印象的是维修站最后确认那刻，还是下一站第一次认得全条路线？",
+          "question_type": "experience_reflection",
+          "source_ids": [
+            "RBR_SERVICE",
+            "RBR_SEASON"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "确认维修，记得各个项目最后是怎么拼在一起的",
+              "signal": "systems_builder"
+            },
+            {
+              "id": "B",
+              "label": "认得新路线，那一站终于不只是菜单里的地名",
+              "signal": "wanderer"
+            }
+          ],
+          "design_purpose": "本地存档、维修选择、场间和回放回顾。",
+          "interpretation_boundary": "按 2004 Windows 原版（含大陆正版简中发行）中本人真正玩过的阶段回答。"
+        },
+        {
+          "id": "RBRS12.ALT2",
+          "scene": "完赛回放或游戏的领航声",
+          "text": "想记下一场经典 RBR，你最想留完赛后那段回放，还是当时熟悉的副驾声音？",
+          "question_type": "experience_reflection",
+          "source_ids": [
+            "RBR_QUICK",
+            "RBR_HUD"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "副驾声音，一听那个说话声就认出是这作",
+              "signal": "role_player"
+            },
+            {
+              "id": "B",
+              "label": "回放，看得见自己过去那一回留下了什么",
+              "signal": "game_recording"
+            }
+          ],
+          "design_purpose": "本地存档、维修选择、场间和回放回顾。",
+          "interpretation_boundary": "按 2004 Windows 原版（含大陆正版简中发行）中本人真正玩过的阶段回答。"
+        }
+      ]
+    }
+  ],
+  "version": "0.5.0+3686f9c5e1ed"
+}

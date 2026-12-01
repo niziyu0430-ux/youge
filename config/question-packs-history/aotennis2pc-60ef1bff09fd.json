@@ -1,0 +1,1036 @@
+{
+  "id": "aotennis2pc",
+  "title": "澳洲国际网球2",
+  "game_ids": [
+    "steam-1072500"
+  ],
+  "scope": "2020 Windows 本体已能进入的单人生涯、澳网、训练、情境和学院。",
+  "author_review": "edition_verified_official_mechanics_checked_and_copy_reviewed",
+  "player_trial": "not_performed",
+  "status": "released_exploratory",
+  "editorial_notes": [
+    "国内正规零售采用《澳洲国际网球2》，Steam 产品名称为 AO Tennis 2。",
+    "只问本体单人已体验内容，不依赖联网对战、下载或共享。Steam Deck 的兼容性资料提示单人也可能涉及联网，题包不宣称能离线启动。",
+    "12 道专属加 4 道跨游戏题，最多补问 2 道，每道专属题可换两次。"
+  ],
+  "modes": [
+    {
+      "id": "default",
+      "label": "澳洲国际网球2 · PC 本体",
+      "initial_variants": {}
+    }
+  ],
+  "slots": [
+    {
+      "id": "AOT2PC01",
+      "number": 1,
+      "scene": "这一周要做什么",
+      "variants": [
+        {
+          "id": "AOT2PC01.V1",
+          "scene": "珀斯站下一周",
+          "text": "下周能打珀斯 Futures25，也能留一周训练。你会把哪项放进日历？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "AOT2_PC",
+            "AOT2_CAL",
+            "AOT2_PLAY"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "报名珀斯，想用一场正式赛看看现在的水平",
+              "signal": "feedback_engine"
+            },
+            {
+              "id": "B",
+              "label": "安排训练，先补一项不太顺手的操作",
+              "signal": "practice_seeker"
+            }
+          ],
+          "design_purpose": "在职业日历里比较比赛、短训练和休息。",
+          "interpretation_boundary": "珀斯站为截图中的本体赛程，题设这次有资格报名。"
+        },
+        {
+          "id": "AOT2PC01.ALT1",
+          "scene": "刚排完一站再选",
+          "text": "刚连打两站，生涯页提示有旅行疲劳。下一站能报，你会去参赛，还是安排休息周？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "AOT2_DIRECT",
+            "AOT2_CAL",
+            "AOT2_PATCH"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "排休息，看角色恢复后再选下一站",
+              "signal": "management_status_review"
+            },
+            {
+              "id": "B",
+              "label": "去参赛，想趁现在手热继续打",
+              "signal": "play_inventor"
+            }
+          ],
+          "design_purpose": "在职业日历里比较比赛、短训练和休息。",
+          "interpretation_boundary": "只看存档所显示的虚拟状态。"
+        },
+        {
+          "id": "AOT2PC01.ALT2",
+          "scene": "日历跳到三周以后",
+          "text": "日历后三周有你想打的比赛。你会先把那段赛程一起排好，还是只定最近一周？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "AOT2_CAL",
+            "AOT2_PC",
+            "AOT2_DIRECT"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "等着打那一站，先把前面的训练和休息排开",
+              "signal": "systems_builder"
+            },
+            {
+              "id": "B",
+              "label": "先定这周，状态变了就留点调整空间",
+              "signal": "pace_flexible"
+            }
+          ],
+          "design_purpose": "在职业日历里比较比赛、短训练和休息。",
+          "interpretation_boundary": "玩家已在原版日历，可选项以实际资格为准。"
+        }
+      ]
+    },
+    {
+      "id": "AOT2PC02",
+      "number": 2,
+      "scene": "上场前怎么用一小段时间",
+      "variants": [
+        {
+          "id": "AOT2PC02.V1",
+          "scene": "反手训练只挑一项",
+          "text": "职业训练里，平击反手和切削反手都能选。你会练常用的，还是练还没用熟的？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "AOT2_PLAY",
+            "AOT2_PC"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "练不熟的，想在场上多一个能选的键",
+              "signal": "build_alchemist"
+            },
+            {
+              "id": "B",
+              "label": "练更常用的，想让一到比分紧时也能按准",
+              "signal": "practice_seeker"
+            }
+          ],
+          "design_purpose": "用实际短训练、对阵页或生涯签表决定先做哪件事。",
+          "interpretation_boundary": "只问游戏训练页选项，不把操作迁移到真实运动。"
+        },
+        {
+          "id": "AOT2PC02.ALT1",
+          "scene": "赛前状态和整站签表",
+          "text": "挑战赛开打前只够看一页。你会看对阵页上的疲劳和状态，还是看这一站的签表？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "AOT2_PATCH",
+            "AOT2_PC"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "看对阵页，想知道这一场两边的状态",
+              "signal": "management_status_review"
+            },
+            {
+              "id": "B",
+              "label": "看签表，想知道过了这场还可能碰上谁",
+              "signal": "navigation_information_review"
+            }
+          ],
+          "design_purpose": "用实际短训练、对阵页或生涯签表决定先做哪件事。",
+          "interpretation_boundary": "采用已装免费补丁的本体生涯，两页都可打开。"
+        },
+        {
+          "id": "AOT2PC02.ALT2",
+          "scene": "教程还剩自由发球",
+          "text": "教程里还没试自由发球，菜单也能直接进快速赛。你现在想进哪个？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "AOT2_ACH",
+            "AOT2_PLAY",
+            "AOT2_STORE"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "快速赛，先看看一整局跟练习差在哪",
+              "signal": "available_operation_trial"
+            },
+            {
+              "id": "B",
+              "label": "自由发球，多试几次时机条",
+              "signal": "practice_seeker"
+            }
+          ],
+          "design_purpose": "用实际短训练、对阵页或生涯签表决定先做哪件事。",
+          "interpretation_boundary": "从菜单可正常访问教学与单人快速赛。"
+        }
+      ]
+    },
+    {
+      "id": "AOT2PC03",
+      "number": 3,
+      "scene": "第一次生涯人物先定哪一部分",
+      "variants": [
+        {
+          "id": "AOT2PC03.V1",
+          "scene": "新人还是球星开局",
+          "text": "新建职业档时，同一个自建球员可以从新人或球星起步。你想从哪边开？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "AOT2_DIRECT",
+            "AOT2_STORE"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "新人，想一路打上来，看他会碰到谁",
+              "signal": "growth_keeper"
+            },
+            {
+              "id": "B",
+              "label": "球星，想先在排名前面碰到熟悉的名字",
+              "signal": "play_inventor"
+            }
+          ],
+          "design_purpose": "从职业起点、动作和偏好中选择自己的自建球员。",
+          "interpretation_boundary": "题设是生涯的自建角色开局，不替换授权实名球员。"
+        },
+        {
+          "id": "AOT2PC03.ALT1",
+          "scene": "先定发球动作或外观",
+          "text": "在学院捏球员，脸已经大致像了。接下来你会挑他的发球动作，还是先换上想要的衣服？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "AOT2_DIRECT",
+            "AOT2_TOOLS",
+            "AOT2_ROSTER"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "先换衣服，想把场上形象做顺眼",
+              "signal": "style_director"
+            },
+            {
+              "id": "B",
+              "label": "挑发球动作，想上场时一眼看出他怎么打",
+              "signal": "role_player"
+            }
+          ],
+          "design_purpose": "从职业起点、动作和偏好中选择自己的自建球员。",
+          "interpretation_boundary": "用本体提供的动作与自建服装，无需导入照片。"
+        },
+        {
+          "id": "AOT2PC03.ALT2",
+          "scene": "自建球员的场地偏好",
+          "text": "自建球员能选场地偏好。你会设成熟悉的红土，还是选想多玩的草地？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "AOT2_DIRECT",
+            "AOT2_ACH"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "选红土，想让角色像我平时爱打的样子",
+              "signal": "role_player"
+            },
+            {
+              "id": "B",
+              "label": "选草地，想给这个新档换种体验",
+              "signal": "wanderer"
+            }
+          ],
+          "design_purpose": "从职业起点、动作和偏好中选择自己的自建球员。",
+          "interpretation_boundary": "只讨论游戏内属性，不假定现实场地效果。"
+        }
+      ]
+    },
+    {
+      "id": "AOT2PC04",
+      "number": 4,
+      "scene": "胜负之外怎么扮演球员",
+      "variants": [
+        {
+          "id": "AOT2PC04.V1",
+          "scene": "采访追问刚才的比赛",
+          "text": "记者会问起一场打得不顺的球。眼前的回答有委婉也有直白，你更想选哪个？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "AOT2_STORY",
+            "AOT2_DIRECT",
+            "AOT2_ACH"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "选直白的，我更想看看这样说后面会怎样",
+              "signal": "play_inventor"
+            },
+            {
+              "id": "B",
+              "label": "选委婉的，让这个角色把场面稳住",
+              "signal": "role_player"
+            }
+          ],
+          "design_purpose": "使用实际新闻发布会、正负反应或生涯支持页。",
+          "interpretation_boundary": "情境只在出现两种可选语气时成立，回答为题意转述。"
+        },
+        {
+          "id": "AOT2PC04.ALT1",
+          "scene": "长回合终于结束",
+          "text": "一分打了很久，结束后还能做反应。你会按反馈动作，还是直接等下一分开始？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "AOT2_ACH",
+            "AOT2_DIRECT"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "让角色做个反应，这一分确实值得停一下",
+              "signal": "role_player"
+            },
+            {
+              "id": "B",
+              "label": "直接接下一分，想让这场的节奏接上",
+              "signal": "pace_flexible"
+            }
+          ],
+          "design_purpose": "使用实际新闻发布会、正负反应或生涯支持页。",
+          "interpretation_boundary": "只用内置游戏角色反应，不从选择推断真实情绪。"
+        },
+        {
+          "id": "AOT2PC04.ALT2",
+          "scene": "支持团队和赞助都积了好几项",
+          "text": "回到职业首页，你会先查看支持团队，还是先去看这轮有哪些赞助？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "AOT2_STORY",
+            "AOT2_ACH",
+            "AOT2_DIRECT"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "看赞助，想看看这几场打完有哪些新关注",
+              "signal": "quest_progress_review"
+            },
+            {
+              "id": "B",
+              "label": "看支持团队，想先顾好下几周的安排",
+              "signal": "management_status_review"
+            }
+          ],
+          "design_purpose": "使用实际新闻发布会、正负反应或生涯支持页。",
+          "interpretation_boundary": "两页已在档案里开放，只问查看顺序。"
+        }
+      ]
+    },
+    {
+      "id": "AOT2PC05",
+      "number": 5,
+      "scene": "情境编辑器从哪一分开始",
+      "variants": [
+        {
+          "id": "AOT2PC05.V1",
+          "scene": "一上来就是对方的发球胜赛局",
+          "text": "你要做个逆转情境。起点会放在对手发球胜赛局，还是早一点，让自己多打一段？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "AOT2_DIRECT",
+            "AOT2_ROSTER",
+            "AOT2_TOOLS"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "就从胜赛局开，进来就得面对这个比分",
+              "signal": "play_inventor"
+            },
+            {
+              "id": "B",
+              "label": "往前挪一点，想看看比赛怎样走到关口",
+              "signal": "puzzle_breaker"
+            }
+          ],
+          "design_purpose": "使用本体可设的比赛阶段与比分，选择想体验的过程。",
+          "interpretation_boundary": "在情境编辑器里可设比赛阶段；不照搬任何真人赛果。"
+        },
+        {
+          "id": "AOT2PC05.ALT1",
+          "scene": "给自己写一个抢七开局",
+          "text": "给自己设一个抢七情境。你要从平分开，还是先设成落后两分？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "AOT2_DIRECT",
+            "AOT2_TOOLS",
+            "AOT2_STORE"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "从落后开，想试能不能把它追回来",
+              "signal": "rank_worker"
+            },
+            {
+              "id": "B",
+              "label": "从平分开，同一段好拿来比较几次",
+              "signal": "practice_seeker"
+            }
+          ],
+          "design_purpose": "使用本体可设的比赛阶段与比分，选择想体验的过程。",
+          "interpretation_boundary": "只在游戏内编辑并实际能进入自建场景的能力范围。"
+        },
+        {
+          "id": "AOT2PC05.ALT2",
+          "scene": "两盘落后选谁来接手",
+          "text": "先设成两盘落后。给这个情境选人时，你会用熟悉的自建球员，还是改成平时少选的人？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "AOT2_DIRECT",
+            "AOT2_TOOLS",
+            "AOT2_ROSTER"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "用熟悉的球员，把注意力放在这个比分上",
+              "signal": "puzzle_breaker"
+            },
+            {
+              "id": "B",
+              "label": "用不常选的人，想看看他接过来是怎样的",
+              "signal": "compare_available_setup"
+            }
+          ],
+          "design_purpose": "使用本体可设的比赛阶段与比分，选择想体验的过程。",
+          "interpretation_boundary": "在可用本体名单中挑选；不需要社区导入。"
+        }
+      ]
+    },
+    {
+      "id": "AOT2PC06",
+      "number": 6,
+      "scene": "学院里怎么搭球场",
+      "variants": [
+        {
+          "id": "AOT2PC06.V1",
+          "scene": "场馆第一块放哪一类",
+          "text": "场馆还是空的。你先放主场当中心，还是先排几片外场？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "AOT2_VENUE",
+            "AOT2_TOOLS",
+            "AOT2_ROSTER"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "先排外场，我想先把整片场地的布局搭出来",
+              "signal": "systems_builder"
+            },
+            {
+              "id": "B",
+              "label": "先放主场，让这座球场先有个中心",
+              "signal": "style_director"
+            }
+          ],
+          "design_purpose": "比较原版学院的场地格局、可识别性和场馆构想。",
+          "interpretation_boundary": "原版 Windows Venue Creator 提供 Main、Outer。"
+        },
+        {
+          "id": "AOT2PC06.ALT1",
+          "scene": "主场边已经有空位",
+          "text": "主场旁边还能放一片球场。你会再放一片展示场，还是做小外场？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "AOT2_VENUE",
+            "AOT2_TOOLS"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "放展示场，想给这座场馆多一个能当主角的地方",
+              "signal": "style_director"
+            },
+            {
+              "id": "B",
+              "label": "放外场，想让它看起来像自己常去的球会",
+              "signal": "role_player"
+            }
+          ],
+          "design_purpose": "比较原版学院的场地格局、可识别性和场馆构想。",
+          "interpretation_boundary": "本体工具箱有 Show 和 Outer 两类，可用位置以当次界面为准。"
+        },
+        {
+          "id": "AOT2PC06.ALT2",
+          "scene": "自建场馆停在几片场",
+          "text": "已经搭好了几片球场。你会停下来存一版，还是继续加到七片，看看整个场馆什么样？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "AOT2_ACH",
+            "AOT2_VENUE",
+            "AOT2_TOOLS"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "凑到七片，想把这整座球会搭出来",
+              "signal": "systems_builder"
+            },
+            {
+              "id": "B",
+              "label": "先存一版，这个规模已经像我想做的球场",
+              "signal": "creative_option_review"
+            }
+          ],
+          "design_purpose": "比较原版学院的场地格局、可识别性和场馆构想。",
+          "interpretation_boundary": "原版支持多片球场及七场成就，不要求达成或上传。"
+        }
+      ]
+    },
+    {
+      "id": "AOT2PC07",
+      "number": 7,
+      "scene": "有空打一场想开哪种",
+      "variants": [
+        {
+          "id": "AOT2PC07.V1",
+          "scene": "澳网想先看哪个人",
+          "text": "澳网名单上有你常用的人，也有巴蒂。只打一场，你会用原来那位，还是试试巴蒂？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "AOT2_STORE",
+            "AOT2_ROSTER",
+            "AOT2_CASUAL"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "用原来那位，想看熟悉的手感搬到澳网是什么样",
+              "signal": "role_player"
+            },
+            {
+              "id": "B",
+              "label": "试巴蒂，想看看游戏里她打起来哪里不同",
+              "signal": "compare_available_setup"
+            }
+          ],
+          "design_purpose": "比较原版澳网赛、快速比赛、双打和单人入口。",
+          "interpretation_boundary": "从澳网模式实际可选的名册里选人。"
+        },
+        {
+          "id": "AOT2PC07.ALT1",
+          "scene": "想用纳达尔和自己的角色各打一场",
+          "text": "只来得及开一场。你想在澳网用纳达尔，还是回生涯用自己捏的球员？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "AOT2_DIRECT",
+            "AOT2_CASUAL",
+            "AOT2_STORE"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "回生涯，自己的人还有一站没打完",
+              "signal": "growth_keeper"
+            },
+            {
+              "id": "B",
+              "label": "用纳达尔，想打一回这个版本的澳网",
+              "signal": "role_player"
+            }
+          ],
+          "design_purpose": "比较原版澳网赛、快速比赛、双打和单人入口。",
+          "interpretation_boundary": "纳达尔属实际可用的本体澳网名单；生涯默认自建。"
+        },
+        {
+          "id": "AOT2PC07.ALT2",
+          "scene": "职业搭档有回复",
+          "text": "生涯里的双打邀请已被接受。下一站单打、双打都能报，你会先报哪边？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "AOT2_ACH",
+            "AOT2_CAL",
+            "AOT2_ROSTER"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "先报双打，想和这个搭档试一回",
+              "signal": "social_spark"
+            },
+            {
+              "id": "B",
+              "label": "先报单打，这一站还想自己把成绩打出来",
+              "signal": "rank_worker"
+            }
+          ],
+          "design_purpose": "比较原版澳网赛、快速比赛、双打和单人入口。",
+          "interpretation_boundary": "游戏里的生涯搭档已接受，当前两种报名入口都可选择。"
+        }
+      ]
+    },
+    {
+      "id": "AOT2PC08",
+      "number": 8,
+      "scene": "比分卡在眼前时先注意什么",
+      "variants": [
+        {
+          "id": "AOT2PC08.V1",
+          "scene": "裁判刚喊出界",
+          "text": "球擦着边线，裁判判出界，挑战按钮还亮着。你会挑战，还是接着打下一分？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "AOT2_ACH",
+            "AOT2_PLAY"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "接着打，不想让这球打断自己的节奏",
+              "signal": "pace_flexible"
+            },
+            {
+              "id": "B",
+              "label": "挑战，想亲眼看看落点落在哪边",
+              "signal": "game_reference_first"
+            }
+          ],
+          "design_purpose": "使用可挑战判定、时机反馈和统计页面作取舍。",
+          "interpretation_boundary": "有可用挑战次数时成立，不假定改判。"
+        },
+        {
+          "id": "AOT2PC08.ALT1",
+          "scene": "两次击球提示都偏晚",
+          "text": "时机条连着两次没按好。下一分你会专心看时机提示，还是把注意力放回球走的方向？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "AOT2_PLAY",
+            "AOT2_CASUAL"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "先盯时机条，想弄清刚才为什么没按准",
+              "signal": "feedback_engine"
+            },
+            {
+              "id": "B",
+              "label": "先盯球，看对面下一拍会送去哪儿",
+              "signal": "available_operation_trial"
+            }
+          ],
+          "design_purpose": "使用可挑战判定、时机反馈和统计页面作取舍。",
+          "interpretation_boundary": "以原版可见的游戏时机条为题设。"
+        },
+        {
+          "id": "AOT2PC08.ALT2",
+          "scene": "换边屏上多了局中统计",
+          "text": "换边时屏幕有局中统计。你会停一下看看比分之外的项目，还是直接接下一局？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "AOT2_PATCH",
+            "AOT2_PLAY"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "直接继续，想把现在的节奏接下去",
+              "signal": "pace_flexible"
+            },
+            {
+              "id": "B",
+              "label": "多看一眼，想知道打到现在跟刚开场差多少",
+              "signal": "management_status_review"
+            }
+          ],
+          "design_purpose": "使用可挑战判定、时机反馈和统计页面作取舍。",
+          "interpretation_boundary": "采用本体免费版更新显示的局中统计；不预测输赢。"
+        }
+      ]
+    },
+    {
+      "id": "AOT2PC09",
+      "number": 9,
+      "scene": "生涯哪段最有印象",
+      "variants": [
+        {
+          "id": "AOT2PC09.V1",
+          "scene": "真从 Futures 往上打过",
+          "text": "从 Futures 打到更大的比赛后，你记得更清楚的是最早那场赢球，还是第一次进大赛签表？",
+          "question_type": "experience_reflection",
+          "source_ids": [
+            "AOT2_PC",
+            "AOT2_CAL",
+            "AOT2_DIRECT"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "最早那场，刚开档时每多过一轮都记得",
+              "signal": "growth_keeper"
+            },
+            {
+              "id": "B",
+              "label": "进大赛签表那次，看到对手名字就知道阶段变了",
+              "signal": "stated_objective_progress"
+            }
+          ],
+          "design_purpose": "回顾原版职业进展、状态取舍及场外角色。",
+          "interpretation_boundary": "玩家已体验原版不同级别赛程。"
+        },
+        {
+          "id": "AOT2PC09.ALT1",
+          "scene": "休一周还是继续两站",
+          "text": "想起那段排得很满的日历，哪一段最有印象？",
+          "question_type": "experience_reflection",
+          "source_ids": [
+            "AOT2_DIRECT",
+            "AOT2_CAL",
+            "AOT2_PATCH"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "两站连着打的那段，当时就想看能走多远",
+              "signal": "rank_worker"
+            },
+            {
+              "id": "B",
+              "label": "主动空出的一周，回来重新选比赛时挺踏实",
+              "signal": "management_status_review"
+            }
+          ],
+          "design_purpose": "回顾原版职业进展、状态取舍及场外角色。",
+          "interpretation_boundary": "比较个人实际安排过的赛程。"
+        },
+        {
+          "id": "AOT2PC09.ALT2",
+          "scene": "镜头打到自己捏的球员",
+          "text": "你还记得职业档第一次上记者会吗？最有意思的是自己挑回答，还是看亲手捏的人被镜头拍到？",
+          "question_type": "experience_reflection",
+          "source_ids": [
+            "AOT2_STORY",
+            "AOT2_ACH",
+            "AOT2_DIRECT"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "挑回答，想看看他会被当成怎样的球员",
+              "signal": "role_player"
+            },
+            {
+              "id": "B",
+              "label": "被拍到，做完角色以后那次才觉得他真上场了",
+              "signal": "style_director"
+            }
+          ],
+          "design_purpose": "回顾原版职业进展、状态取舍及场外角色。",
+          "interpretation_boundary": "回顾原版已触发的发布会自建角色画面。"
+        }
+      ]
+    },
+    {
+      "id": "AOT2PC10",
+      "number": 10,
+      "scene": "比赛结束还会想起什么",
+      "variants": [
+        {
+          "id": "AOT2PC10.V1",
+          "scene": "第一次进罗德·拉沃尔球场",
+          "text": "第一次打进罗德·拉沃尔球场，你更记得球员入场那段，还是记分牌上第一次领先的时候？",
+          "question_type": "experience_reflection",
+          "source_ids": [
+            "AOT2_MEL",
+            "AOT2_CASUAL",
+            "AOT2_ROSTER"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "第一次领先的时候，那场的局势我现在还记得",
+              "signal": "feedback_engine"
+            },
+            {
+              "id": "B",
+              "label": "入场那段，感觉终于走到了电视里那片场地",
+              "signal": "style_director"
+            }
+          ],
+          "design_purpose": "回顾澳网场景和游戏内比赛的具体反馈。",
+          "interpretation_boundary": "题设仅给玩过该球场且曾领先的原版玩家。"
+        },
+        {
+          "id": "AOT2PC10.ALT1",
+          "scene": "挑战判定终于改了",
+          "text": "你有一次挑战真的改判了。你还记得的是回放里那个落点，还是下一分怎么打？",
+          "question_type": "experience_reflection",
+          "source_ids": [
+            "AOT2_ACH",
+            "AOT2_PLAY"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "落点，球到底压线没有当时特别想看",
+              "signal": "game_reference_first"
+            },
+            {
+              "id": "B",
+              "label": "下一分，改了判之后还能不能把节奏接上",
+              "signal": "feedback_engine"
+            }
+          ],
+          "design_purpose": "回顾澳网场景和游戏内比赛的具体反馈。",
+          "interpretation_boundary": "以本人已体验的游戏内改判为前提。"
+        },
+        {
+          "id": "AOT2PC10.ALT2",
+          "scene": "两种场地都打过",
+          "text": "草地和红土都打过后，你更愿意找一场熟悉的，还是回去重试最不习惯的那片？",
+          "question_type": "experience_reflection",
+          "source_ids": [
+            "AOT2_DIRECT",
+            "AOT2_ACH",
+            "AOT2_PATCH"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "不习惯的，想弄明白游戏里哪里变了",
+              "signal": "compare_available_setup"
+            },
+            {
+              "id": "B",
+              "label": "熟悉的，想找回那场手感来的感觉",
+              "signal": "cozy_resident"
+            }
+          ],
+          "design_purpose": "回顾澳网场景和游戏内比赛的具体反馈。",
+          "interpretation_boundary": "回顾已打过的虚拟场地，不提供线下运动指导。"
+        }
+      ]
+    },
+    {
+      "id": "AOT2PC11",
+      "number": 11,
+      "scene": "自建内容最想再做什么",
+      "variants": [
+        {
+          "id": "AOT2PC11.V1",
+          "scene": "自建球服真的上了场",
+          "text": "自己配的衣服第一次出现在比赛里。现在更想再配一套，还是穿着原来那身继续打？",
+          "question_type": "experience_reflection",
+          "source_ids": [
+            "AOT2_DIRECT",
+            "AOT2_TOOLS",
+            "AOT2_ROSTER"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "再配一套，想试另一种场上的样子",
+              "signal": "creative_edit_trial"
+            },
+            {
+              "id": "B",
+              "label": "穿原来那套，有些比赛已经和它连在一起了",
+              "signal": "role_player"
+            }
+          ],
+          "design_purpose": "从自建角色、赛点故事和场馆里找出想继续的事。",
+          "interpretation_boundary": "用实际保存并在原版比赛选过的自建服装。"
+        },
+        {
+          "id": "AOT2PC11.ALT1",
+          "scene": "可重开的情境已打过几遍",
+          "text": "自己做的落后情境打过好几次。你更想从原比分再打，还是修改起点看另一段？",
+          "question_type": "experience_reflection",
+          "source_ids": [
+            "AOT2_DIRECT",
+            "AOT2_ROSTER",
+            "AOT2_TOOLS"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "改起点，想试试对峙还没到最后时是什么样",
+              "signal": "creative_edit_trial"
+            },
+            {
+              "id": "B",
+              "label": "原比分再打，想看看这次能不能走出另一种结果",
+              "signal": "practice_seeker"
+            }
+          ],
+          "design_purpose": "从自建角色、赛点故事和场馆里找出想继续的事。",
+          "interpretation_boundary": "限定在自己能打开的本体预设或自建情境。"
+        },
+        {
+          "id": "AOT2PC11.ALT2",
+          "scene": "终于在自己搭的场地打球",
+          "text": "在自建球场打过一局。现在更想给它再添片场，还是保留原样，多到这里打几次？",
+          "question_type": "experience_reflection",
+          "source_ids": [
+            "AOT2_ROSTER",
+            "AOT2_VENUE",
+            "AOT2_TOOLS"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "再添片场，打过之后有了新的布置想法",
+              "signal": "creative_edit_trial"
+            },
+            {
+              "id": "B",
+              "label": "保留原样，这一场已经让我想把它当常用球场",
+              "signal": "cozy_resident"
+            }
+          ],
+          "design_purpose": "从自建角色、赛点故事和场馆里找出想继续的事。",
+          "interpretation_boundary": "本体学院已有自己保存并在单人比赛用过的场馆。"
+        }
+      ]
+    },
+    {
+      "id": "AOT2PC12",
+      "number": 12,
+      "scene": "这一场之后更想接着什么",
+      "variants": [
+        {
+          "id": "AOT2PC12.V1",
+          "scene": "和同一个搭档赢下过双打",
+          "text": "已经和同一个搭档赢过双打。下一站你更想找他继续，还是回自己的单打赛程？",
+          "question_type": "experience_reflection",
+          "source_ids": [
+            "AOT2_ACH",
+            "AOT2_CAL",
+            "AOT2_ROSTER"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "回单打，想知道自己的排名能走到哪儿",
+              "signal": "rank_worker"
+            },
+            {
+              "id": "B",
+              "label": "还找他，两个人已经有一场共同的成绩",
+              "signal": "social_spark"
+            }
+          ],
+          "design_purpose": "从打过的赛事、双打搭档和短练习回顾下次选择。",
+          "interpretation_boundary": "本人已经体验生涯双打，候补入口以档案为准。"
+        },
+        {
+          "id": "AOT2PC12.ALT1",
+          "scene": "角色能力练出来之后",
+          "text": "一次游戏短训练成功后，你第一次在比赛试了同一个动作。哪一段值得再来？",
+          "question_type": "experience_reflection",
+          "source_ids": [
+            "AOT2_PLAY",
+            "AOT2_ACH",
+            "AOT2_PC"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "训练那段，连续做准几次的节奏很舒服",
+              "signal": "practice_seeker"
+            },
+            {
+              "id": "B",
+              "label": "正式赛那段，比分没停下来才知道我会不会用",
+              "signal": "feedback_engine"
+            }
+          ],
+          "design_purpose": "从打过的赛事、双打搭档和短练习回顾下次选择。",
+          "interpretation_boundary": "只比较玩家先后实际做过的游戏教学和比赛情境。"
+        },
+        {
+          "id": "AOT2PC12.ALT2",
+          "scene": "澳网和普通巡回赛都打过",
+          "text": "你在本体打过澳网，也打过生涯里早期的小站。现在最想再开的是哪一场？",
+          "question_type": "experience_reflection",
+          "source_ids": [
+            "AOT2_CASUAL",
+            "AOT2_PC",
+            "AOT2_DIRECT"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "回小站，那时每一轮都不知道自己能走多远",
+              "signal": "growth_keeper"
+            },
+            {
+              "id": "B",
+              "label": "再打澳网，想回到那几个熟悉的球场",
+              "signal": "role_player"
+            }
+          ],
+          "design_purpose": "从打过的赛事、双打搭档和短练习回顾下次选择。",
+          "interpretation_boundary": "过往已体验的两类本体所选赛事。"
+        }
+      ]
+    }
+  ],
+  "version": "0.5.0+60ef1bff09fd"
+}

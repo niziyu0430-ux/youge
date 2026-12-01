@@ -1,0 +1,1024 @@
+{
+  "id": "invokyrsteam",
+  "title": "勇敢者之试炼 : Invokyr",
+  "game_ids": [
+    "steam-3883570"
+  ],
+  "scope": "Ludogram 与 Shochiku 发行的 Steam App 3883570，2026-10-08 公开、截至 2026-12-01 的 Windows 简中抢先体验本体。只采用单人已有内容及玩家已经体验的合作情境。",
+  "author_review": "edition_verified_official_mechanics_checked_and_copy_reviewed",
+  "player_trial": "not_performed",
+  "status": "released_exploratory",
+  "editorial_notes": [
+    "以首发四个棋盘主题与 0.44.17 前已公开实装为范围。独立试玩和 12 月 3 日才计划发布的 Abyss 深海新盘不入题。",
+    "自定义须过游戏主宰板。该功能、多人或后段特殊主题有不同的单人普通首棋盘、道具、字幕、商店或场景替换。"
+  ],
+  "modes": [
+    {
+      "id": "default",
+      "label": "勇敢者之试炼 : Invokyr · Steam Windows",
+      "initial_variants": {}
+    }
+  ],
+  "slots": [
+    {
+      "id": "INVOKYRS01",
+      "number": 1,
+      "scene": "开局前先认识棋盘",
+      "variants": [
+        {
+          "id": "INVOKYRS01.V1",
+          "scene": "老盒刚打开",
+          "text": "第一次站在旧棋盘盒前，白线和一颗骰都看见了。你先做什么？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "INVOKYR_TABLE",
+            "INVOKYR_START",
+            "INVOKYR_LOOP"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "先把棋子和白色路线认清",
+              "signal": "navigation_information_review"
+            },
+            {
+              "id": "B",
+              "label": "直接走这一轮，想看看老宅怎么回应",
+              "signal": "quest_board"
+            }
+          ],
+          "design_purpose": "在老宅棋桌查看棋路、规则或进流程",
+          "interpretation_boundary": "只问虚构老宅、桌上棋局、道具、氛围和当局选择。没有真实危险处理、投注、概率优化、当前区服或外挂操作。"
+        },
+        {
+          "id": "INVOKYRS01.ALT1",
+          "scene": "桌边出现新房规",
+          "text": "棋桌上的房规加了一条。你打算怎么接？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "INVOKYR_PATCH",
+            "INVOKYR_START"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "先玩一轮，等它影响到画面时再留意",
+              "signal": "feedback_engine"
+            },
+            {
+              "id": "B",
+              "label": "先把那条读完再继续",
+              "signal": "navigation_information_review"
+            }
+          ],
+          "design_purpose": "在老宅棋桌查看棋路、规则或进流程",
+          "interpretation_boundary": "只问虚构老宅、桌上棋局、道具、氛围和当局选择。没有真实危险处理、投注、概率优化、当前区服或外挂操作。"
+        },
+        {
+          "id": "INVOKYRS01.ALT2",
+          "scene": "同一桌图重新进来",
+          "text": "上次在老宅棋桌玩过一局。这次开局你先看什么？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "INVOKYR_TABLE",
+            "INVOKYR_LOOP",
+            "INVOKYR_START"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "先按习惯看棋子到了哪里",
+              "signal": "quest_board"
+            },
+            {
+              "id": "B",
+              "label": "先读这盘和前一盘哪里不一样",
+              "signal": "puzzle_breaker"
+            }
+          ],
+          "design_purpose": "在老宅棋桌查看棋路、规则或进流程",
+          "interpretation_boundary": "只问虚构老宅、桌上棋局、道具、氛围和当局选择。没有真实危险处理、投注、概率优化、当前区服或外挂操作。"
+        }
+      ]
+    },
+    {
+      "id": "INVOKYRS02",
+      "number": 2,
+      "scene": "去找这次缺的东西",
+      "variants": [
+        {
+          "id": "INVOKYRS02.V1",
+          "scene": "走廊旁有侧门",
+          "text": "回合需要找道具时，刚见到旁边有个房间。你怎么找？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "INVOKYR_LIGHT",
+            "INVOKYR_LOOP",
+            "INVOKYR_PC"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "先回桌边，确认目前还缺几件",
+              "signal": "quest_board"
+            },
+            {
+              "id": "B",
+              "label": "进侧房，用手电看看里面",
+              "signal": "wanderer"
+            }
+          ],
+          "design_purpose": "在老宅的当前探索和盒边进度中取舍",
+          "interpretation_boundary": "只问虚构老宅、桌上棋局、道具、氛围和当局选择。没有真实危险处理、投注、概率优化、当前区服或外挂操作。"
+        },
+        {
+          "id": "INVOKYRS02.ALT1",
+          "scene": "小像已经拿到",
+          "text": "刚找到能带回棋桌的小像。你先干什么？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "INVOKYR_LOOP",
+            "INVOKYR_LIGHT"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "把小像带回棋盘，先接上这步",
+              "signal": "quest_board"
+            },
+            {
+              "id": "B",
+              "label": "看清这个房间还有没有另一件东西可收",
+              "signal": "collector"
+            }
+          ],
+          "design_purpose": "在老宅的当前探索和盒边进度中取舍",
+          "interpretation_boundary": "只问虚构老宅、桌上棋局、道具、氛围和当局选择。没有真实危险处理、投注、概率优化、当前区服或外挂操作。"
+        },
+        {
+          "id": "INVOKYRS02.ALT2",
+          "scene": "走到灯亮处",
+          "text": "丛林风格的走廊前面还有灯，手上已经找到一件。你怎么走？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "INVOKYR_JUNGLE",
+            "INVOKYR_LOOP",
+            "INVOKYR_START"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "沿着灯亮处再看看老宅会变成什么样",
+              "signal": "wanderer"
+            },
+            {
+              "id": "B",
+              "label": "回棋盘先放好手里的这一件",
+              "signal": "management_status_review"
+            }
+          ],
+          "design_purpose": "在老宅的当前探索和盒边进度中取舍",
+          "interpretation_boundary": "只问虚构老宅、桌上棋局、道具、氛围和当局选择。没有真实危险处理、投注、概率优化、当前区服或外挂操作。"
+        }
+      ]
+    },
+    {
+      "id": "INVOKYRS03",
+      "number": 3,
+      "scene": "那颗骰子怎么处理",
+      "variants": [
+        {
+          "id": "INVOKYRS03.V1",
+          "scene": "桌面上的数字骰",
+          "text": "数字骰已经能在桌面上用，旁边还有路没看。你会怎么做？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "INVOKYR_PATCH",
+            "INVOKYR_TABLE",
+            "INVOKYR_LOOP"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "在桌边掷掉，接上棋盘当前一轮",
+              "signal": "quest_board"
+            },
+            {
+              "id": "B",
+              "label": "先放着，去看眼边上的房间",
+              "signal": "wanderer"
+            }
+          ],
+          "design_purpose": "一次性虚拟物件的取舍，不计算概率",
+          "interpretation_boundary": "只问虚构老宅、桌上棋局、道具、氛围和当局选择。没有真实危险处理、投注、概率优化、当前区服或外挂操作。"
+        },
+        {
+          "id": "INVOKYRS03.ALT1",
+          "scene": "拿到一颗特殊骰",
+          "text": "刚找到一颗还没见过的特殊骰。你怎么对待它？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "INVOKYR_PC",
+            "INVOKYR_START"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "试用一次，想看看特效会是什么样",
+              "signal": "play_inventor"
+            },
+            {
+              "id": "B",
+              "label": "先留着，记一下它对游戏状态有什么影响",
+              "signal": "management_status_review"
+            }
+          ],
+          "design_purpose": "一次性虚拟物件的取舍，不计算概率",
+          "interpretation_boundary": "只问虚构老宅、桌上棋局、道具、氛围和当局选择。没有真实危险处理、投注、概率优化、当前区服或外挂操作。"
+        },
+        {
+          "id": "INVOKYRS03.ALT2",
+          "scene": "新骰亮起",
+          "text": "棋桌上有一颗高阶骰带微光，普通骰也在一旁。你怎么选？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "INVOKYR_PATCH",
+            "INVOKYR_LOOP",
+            "INVOKYR_TABLE"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "先看清楚发光骰的标记和说明",
+              "signal": "navigation_information_review"
+            },
+            {
+              "id": "B",
+              "label": "用眼熟的普通骰，接着玩下去",
+              "signal": "quest_board"
+            }
+          ],
+          "design_purpose": "一次性虚拟物件的取舍，不计算概率",
+          "interpretation_boundary": "只问虚构老宅、桌上棋局、道具、氛围和当局选择。没有真实危险处理、投注、概率优化、当前区服或外挂操作。"
+        }
+      ]
+    },
+    {
+      "id": "INVOKYRS04",
+      "number": 4,
+      "scene": "结在一次棋盘之后",
+      "variants": [
+        {
+          "id": "INVOKYRS04.V1",
+          "scene": "一盘刚存下来",
+          "text": "过了一张盘，进度已经存了。你还有一点时间，怎么收尾？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "INVOKYR_SAVE",
+            "INVOKYR_START"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "现在就开下一盘，看看变成什么主题",
+              "signal": "wanderer"
+            },
+            {
+              "id": "B",
+              "label": "先退出，留下一张给下次",
+              "signal": "pace_flexible"
+            }
+          ],
+          "design_purpose": "用存档与退出提示管理游玩时段",
+          "interpretation_boundary": "只问虚构老宅、桌上棋局、道具、氛围和当局选择。没有真实危险处理、投注、概率优化、当前区服或外挂操作。"
+        },
+        {
+          "id": "INVOKYRS04.ALT1",
+          "scene": "刚过一段回商店",
+          "text": "完整过了一张盘，商店可以逛了。你先做什么？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "INVOKYR_START",
+            "INVOKYR_SAVE",
+            "INVOKYR_LIB"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "进去看看这一轮还有什么家居能选",
+              "signal": "style_director"
+            },
+            {
+              "id": "B",
+              "label": "不花分数，继续看下一张棋盘内容",
+              "signal": "quest_board"
+            }
+          ],
+          "design_purpose": "用存档与退出提示管理游玩时段",
+          "interpretation_boundary": "只问虚构老宅、桌上棋局、道具、氛围和当局选择。没有真实危险处理、投注、概率优化、当前区服或外挂操作。"
+        },
+        {
+          "id": "INVOKYRS04.ALT2",
+          "scene": "游戏结束弹确认",
+          "text": "结束页按退出后又出现确认。你当时会怎么选？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "INVOKYR_PATCH"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "关掉提示，先把这局的结果看完",
+              "signal": "feedback_engine"
+            },
+            {
+              "id": "B",
+              "label": "确认离开，换个时候再进老宅",
+              "signal": "pace_flexible"
+            }
+          ],
+          "design_purpose": "用存档与退出提示管理游玩时段",
+          "interpretation_boundary": "只问虚构老宅、桌上棋局、道具、氛围和当局选择。没有真实危险处理、投注、概率优化、当前区服或外挂操作。"
+        }
+      ]
+    },
+    {
+      "id": "INVOKYRS05",
+      "number": 5,
+      "scene": "怎么用手电和对白",
+      "variants": [
+        {
+          "id": "INVOKYRS05.V1",
+          "scene": "瓷砖房的灯太暗",
+          "text": "手电刚照到瓷砖墙，旁边有盆栽和小像。你先照哪儿？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "INVOKYR_LIGHT",
+            "INVOKYR_LOOP"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "照架子，认清上面是哪一件",
+              "signal": "collector"
+            },
+            {
+              "id": "B",
+              "label": "照完四周，想先看看房间长什么样",
+              "signal": "wanderer"
+            }
+          ],
+          "design_purpose": "字幕提示、环境与光线之间的虚拟注意选择",
+          "interpretation_boundary": "只问虚构老宅、桌上棋局、道具、氛围和当局选择。没有真实危险处理、投注、概率优化、当前区服或外挂操作。"
+        },
+        {
+          "id": "INVOKYRS05.ALT1",
+          "scene": "游戏主宰突然开口",
+          "text": "棋桌旁游戏主宰刚开始说话，你先做什么？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "INVOKYR_PC",
+            "INVOKYR_PATCH",
+            "INVOKYR_START"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "先看看棋盘上刚出现的变化",
+              "signal": "feedback_engine"
+            },
+            {
+              "id": "B",
+              "label": "先看字幕，弄清这局他在说什么",
+              "signal": "story_keeper"
+            }
+          ],
+          "design_purpose": "字幕提示、环境与光线之间的虚拟注意选择",
+          "interpretation_boundary": "只问虚构老宅、桌上棋局、道具、氛围和当局选择。没有真实危险处理、投注、概率优化、当前区服或外挂操作。"
+        },
+        {
+          "id": "INVOKYRS05.ALT2",
+          "scene": "想多听一遍语音口气",
+          "text": "主宰声响过一段，自己还没习惯。你怎么设字幕？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "INVOKYR_PATCH",
+            "INVOKYR_PC"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "用字幕把角色的话看清楚",
+              "signal": "navigation_information_review"
+            },
+            {
+              "id": "B",
+              "label": "维持之前的显示，多留意声调和背景",
+              "signal": "style_director"
+            }
+          ],
+          "design_purpose": "字幕提示、环境与光线之间的虚拟注意选择",
+          "interpretation_boundary": "只问虚构老宅、桌上棋局、道具、氛围和当局选择。没有真实危险处理、投注、概率优化、当前区服或外挂操作。"
+        }
+      ]
+    },
+    {
+      "id": "INVOKYRS06",
+      "number": 6,
+      "scene": "游戏分数怎么花",
+      "variants": [
+        {
+          "id": "INVOKYRS06.V1",
+          "scene": "橱柜旁是商店",
+          "text": "第一次进 Shop 区域，升级和家具都能看看。你去哪边？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "INVOKYR_START",
+            "INVOKYR_LIB",
+            "INVOKYR_LOOP",
+            "INVOKYR_PATCH"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "先看升级，留给后面棋局用",
+              "signal": "growth_keeper"
+            },
+            {
+              "id": "B",
+              "label": "先翻家具和墙纸，想换一下老宅样子",
+              "signal": "style_director"
+            }
+          ],
+          "design_purpose": "老宅商店选择实际的虚拟装修、升级和节省分数",
+          "interpretation_boundary": "只问虚构老宅、桌上棋局、道具、氛围和当局选择。没有真实危险处理、投注、概率优化、当前区服或外挂操作。"
+        },
+        {
+          "id": "INVOKYRS06.ALT1",
+          "scene": "分数不想花多",
+          "text": "商店分数够拿一样，你怎么选？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "INVOKYR_START",
+            "INVOKYR_LOOP"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "挑件能留着用的虚拟小道具",
+              "signal": "build_alchemist"
+            },
+            {
+              "id": "B",
+              "label": "先不花，继续下一盘看还有哪些东西",
+              "signal": "systems_builder"
+            }
+          ],
+          "design_purpose": "老宅商店选择实际的虚拟装修、升级和节省分数",
+          "interpretation_boundary": "只问虚构老宅、桌上棋局、道具、氛围和当局选择。没有真实危险处理、投注、概率优化、当前区服或外挂操作。"
+        },
+        {
+          "id": "INVOKYRS06.ALT2",
+          "scene": "墙纸菜单打开",
+          "text": "如果打开过墙纸选择，候选里有两种你喜欢的。你会怎么定？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "INVOKYR_PATCH",
+            "INVOKYR_LOOP",
+            "INVOKYR_LIB"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "换个跟上次完全不一样的试试",
+              "signal": "play_inventor"
+            },
+            {
+              "id": "B",
+              "label": "挑和眼下屋里光线最搭的",
+              "signal": "style_director"
+            }
+          ],
+          "design_purpose": "老宅商店选择实际的虚拟装修、升级和节省分数",
+          "interpretation_boundary": "只问虚构老宅、桌上棋局、道具、氛围和当局选择。没有真实危险处理、投注、概率优化、当前区服或外挂操作。"
+        }
+      ]
+    },
+    {
+      "id": "INVOKYRS07",
+      "number": 7,
+      "scene": "下一盘走熟悉还是陌生的",
+      "variants": [
+        {
+          "id": "INVOKYRS07.V1",
+          "scene": "老宅里出现新的空间",
+          "text": "见过第一张老宅棋盘，又进到和木屋不一样的新地方。你先做什么？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "INVOKYR_START",
+            "INVOKYR_JUNGLE",
+            "INVOKYR_PATCH"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "绕一眼新场景，认出与之前不同的东西",
+              "signal": "wanderer"
+            },
+            {
+              "id": "B",
+              "label": "先看现在这张盘的房规和棋局进度",
+              "signal": "quest_board"
+            }
+          ],
+          "design_purpose": "不同关卡主题及自定义偏好",
+          "interpretation_boundary": "只问虚构老宅、桌上棋局、道具、氛围和当局选择。没有真实危险处理、投注、概率优化、当前区服或外挂操作。"
+        },
+        {
+          "id": "INVOKYRS07.ALT1",
+          "scene": "自定义里的收藏架",
+          "text": "如果解锁自定义，第一次自己拼盘准备怎么选？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "INVOKYR_CUSTOM"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "把没配过的场景和小像放在一起",
+              "signal": "play_inventor"
+            },
+            {
+              "id": "B",
+              "label": "用熟悉棋盘，单换一条房规",
+              "signal": "build_alchemist"
+            }
+          ],
+          "design_purpose": "不同关卡主题及自定义偏好",
+          "interpretation_boundary": "只问虚构老宅、桌上棋局、道具、氛围和当局选择。没有真实危险处理、投注、概率优化、当前区服或外挂操作。"
+        },
+        {
+          "id": "INVOKYRS07.ALT2",
+          "scene": "终于见到大棋子",
+          "text": "进巨型棋室时，哪处先留心？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "INVOKYR_CHESS",
+            "INVOKYR_PATCH"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "先看看房间的格子和棋子都长什么样",
+              "signal": "style_director"
+            },
+            {
+              "id": "B",
+              "label": "先留意来时游戏给的当前提示",
+              "signal": "quest_board"
+            }
+          ],
+          "design_purpose": "不同关卡主题及自定义偏好",
+          "interpretation_boundary": "只问虚构老宅、桌上棋局、道具、氛围和当局选择。没有真实危险处理、投注、概率优化、当前区服或外挂操作。"
+        }
+      ]
+    },
+    {
+      "id": "INVOKYRS08",
+      "number": 8,
+      "scene": "一个人或和朋友玩",
+      "variants": [
+        {
+          "id": "INVOKYRS08.V1",
+          "scene": "回来继续一盘",
+          "text": "主菜单有棋盘存档，今天只有你自己。你准备怎么开？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "INVOKYR_PC",
+            "INVOKYR_SAVE"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "等有空能约一局，再一起玩新棋盘",
+              "signal": "social_spark"
+            },
+            {
+              "id": "B",
+              "label": "自己加载存档，接上已经玩到的进度",
+              "signal": "quest_board"
+            }
+          ],
+          "design_purpose": "讨论已体验模式与陪伴节奏",
+          "interpretation_boundary": "只问虚构老宅、桌上棋局、道具、氛围和当局选择。没有真实危险处理、投注、概率优化、当前区服或外挂操作。"
+        },
+        {
+          "id": "INVOKYRS08.ALT1",
+          "scene": "合作掷前人没到齐",
+          "text": "若这次和朋友玩，棋桌旁还有人没回来。你会怎么做？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "INVOKYR_TABLE",
+            "INVOKYR_PC",
+            "INVOKYR_LOOP"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "先等人到齐，大家都看到这次变化",
+              "signal": "social_spark"
+            },
+            {
+              "id": "B",
+              "label": "去屋里再看一处，等他们回来再走",
+              "signal": "wanderer"
+            }
+          ],
+          "design_purpose": "讨论已体验模式与陪伴节奏",
+          "interpretation_boundary": "只问虚构老宅、桌上棋局、道具、氛围和当局选择。没有真实危险处理、投注、概率优化、当前区服或外挂操作。"
+        },
+        {
+          "id": "INVOKYRS08.ALT2",
+          "scene": "队友的名字和画像",
+          "text": "又回到棋桌，头像和棋盘都看得见。你先看哪边？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "INVOKYR_TABLE",
+            "INVOKYR_PATCH"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "看棋盘现在指向哪一格",
+              "signal": "quest_board"
+            },
+            {
+              "id": "B",
+              "label": "先对一下头像，看伙伴这会儿的状态",
+              "signal": "social_spark"
+            }
+          ],
+          "design_purpose": "讨论已体验模式与陪伴节奏",
+          "interpretation_boundary": "只问虚构老宅、桌上棋局、道具、氛围和当局选择。没有真实危险处理、投注、概率优化、当前区服或外挂操作。"
+        }
+      ]
+    },
+    {
+      "id": "INVOKYRS09",
+      "number": 9,
+      "scene": "第一个房间留什么",
+      "variants": [
+        {
+          "id": "INVOKYRS09.V1",
+          "scene": "第一次开旧棋盘",
+          "text": "回想第一次打开旧棋盘盒，主要记得什么？",
+          "question_type": "experience_reflection",
+          "source_ids": [
+            "INVOKYR_PC",
+            "INVOKYR_TABLE"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "木盒、旧桌子和棋子就摆在面前",
+              "signal": "style_director"
+            },
+            {
+              "id": "B",
+              "label": "想知道游戏主宰为什么叫我们开局",
+              "signal": "story_keeper"
+            }
+          ],
+          "design_purpose": "回顾普通老宅、道具与听见的细节",
+          "interpretation_boundary": "只问虚构老宅、桌上棋局、道具、氛围和当局选择。没有真实危险处理、投注、概率优化、当前区服或外挂操作。"
+        },
+        {
+          "id": "INVOKYRS09.ALT1",
+          "scene": "暗房里被手电照亮",
+          "text": "想起手电照到那间旧屋，你先记起哪一点？",
+          "question_type": "experience_reflection",
+          "source_ids": [
+            "INVOKYR_LIGHT",
+            "INVOKYR_LOOP"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "架上发现一件能带回棋盘的东西",
+              "signal": "collector"
+            },
+            {
+              "id": "B",
+              "label": "墙上裂纹和手电光扫过去的样子",
+              "signal": "style_director"
+            }
+          ],
+          "design_purpose": "回顾普通老宅、道具与听见的细节",
+          "interpretation_boundary": "只问虚构老宅、桌上棋局、道具、氛围和当局选择。没有真实危险处理、投注、概率优化、当前区服或外挂操作。"
+        },
+        {
+          "id": "INVOKYRS09.ALT2",
+          "scene": "点点声从哪里来",
+          "text": "回想最早几轮，你喜欢哪种游戏气氛？",
+          "question_type": "experience_reflection",
+          "source_ids": [
+            "INVOKYR_PC",
+            "INVOKYR_START"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "掷骰前听到老宅的怪声",
+              "signal": "style_director"
+            },
+            {
+              "id": "B",
+              "label": "游戏主宰开口以后，像在讲一桩旧事",
+              "signal": "story_keeper"
+            }
+          ],
+          "design_purpose": "回顾普通老宅、道具与听见的细节",
+          "interpretation_boundary": "只问虚构老宅、桌上棋局、道具、氛围和当局选择。没有真实危险处理、投注、概率优化、当前区服或外挂操作。"
+        }
+      ]
+    },
+    {
+      "id": "INVOKYRS10",
+      "number": 10,
+      "scene": "掷完一轮的体验",
+      "variants": [
+        {
+          "id": "INVOKYRS10.V1",
+          "scene": "掷完回头看",
+          "text": "做过几次掷骰后，哪个变化印象深？",
+          "question_type": "experience_reflection",
+          "source_ids": [
+            "INVOKYR_START",
+            "INVOKYR_LOOP",
+            "INVOKYR_TABLE"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "房间和事件突然跟刚才不同了",
+              "signal": "wanderer"
+            },
+            {
+              "id": "B",
+              "label": "棋子又向里走了一段，顺利接上",
+              "signal": "quest_board"
+            }
+          ],
+          "design_purpose": "回看虚构棋盘、进度与新提示",
+          "interpretation_boundary": "只问虚构老宅、桌上棋局、道具、氛围和当局选择。没有真实危险处理、投注、概率优化、当前区服或外挂操作。"
+        },
+        {
+          "id": "INVOKYRS10.ALT1",
+          "scene": "换了规则才发现",
+          "text": "遇到过新房规，你怎么想这件事？",
+          "question_type": "experience_reflection",
+          "source_ids": [
+            "INVOKYR_START",
+            "INVOKYR_PATCH"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "喜欢弄明白哪条规则让这局变了",
+              "signal": "puzzle_breaker"
+            },
+            {
+              "id": "B",
+              "label": "喜欢每次进盘都有点没预料到的事",
+              "signal": "play_inventor"
+            }
+          ],
+          "design_purpose": "回看虚构棋盘、进度与新提示",
+          "interpretation_boundary": "只问虚构老宅、桌上棋局、道具、氛围和当局选择。没有真实危险处理、投注、概率优化、当前区服或外挂操作。"
+        },
+        {
+          "id": "INVOKYRS10.ALT2",
+          "scene": "终于清掉一张盘",
+          "text": "完成一张盘后，哪一点更有满足感？",
+          "question_type": "experience_reflection",
+          "source_ids": [
+            "INVOKYR_SAVE",
+            "INVOKYR_START"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "想用这轮分数把商店没看完的翻完",
+              "signal": "collector"
+            },
+            {
+              "id": "B",
+              "label": "第一次知道进度存下来，可以下回接着来",
+              "signal": "pace_flexible"
+            }
+          ],
+          "design_purpose": "回看虚构棋盘、进度与新提示",
+          "interpretation_boundary": "只问虚构老宅、桌上棋局、道具、氛围和当局选择。没有真实危险处理、投注、概率优化、当前区服或外挂操作。"
+        }
+      ]
+    },
+    {
+      "id": "INVOKYRS11",
+      "number": 11,
+      "scene": "房间美术的第一眼",
+      "variants": [
+        {
+          "id": "INVOKYRS11.V1",
+          "scene": "木屋颜色突然变了",
+          "text": "记起丛林风格的老宅，你比较喜欢什么？",
+          "question_type": "experience_reflection",
+          "source_ids": [
+            "INVOKYR_JUNGLE",
+            "INVOKYR_START"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "木墙之间长出很多叶子和藤",
+              "signal": "style_director"
+            },
+            {
+              "id": "B",
+              "label": "绕过一个角落就发现另一间能看看",
+              "signal": "wanderer"
+            }
+          ],
+          "design_purpose": "回顾易识别的棋室、丛林和玩具区",
+          "interpretation_boundary": "只问虚构老宅、桌上棋局、道具、氛围和当局选择。没有真实危险处理、投注、概率优化、当前区服或外挂操作。"
+        },
+        {
+          "id": "INVOKYRS11.ALT1",
+          "scene": "巨大棋盘格",
+          "text": "玩过巨型棋室后，更容易记住什么？",
+          "question_type": "experience_reflection",
+          "source_ids": [
+            "INVOKYR_CHESS",
+            "INVOKYR_PATCH",
+            "INVOKYR_LOOP"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "一眼就知道自己被送到独立的挑战房间",
+              "signal": "feedback_engine"
+            },
+            {
+              "id": "B",
+              "label": "棋子高得像一座小塔，棋盘还在脚下",
+              "signal": "style_director"
+            }
+          ],
+          "design_purpose": "回顾易识别的棋室、丛林和玩具区",
+          "interpretation_boundary": "只问虚构老宅、桌上棋局、道具、氛围和当局选择。没有真实危险处理、投注、概率优化、当前区服或外挂操作。"
+        },
+        {
+          "id": "INVOKYRS11.ALT2",
+          "scene": "老宅棋桌旁的木墙",
+          "text": "只回想最早那间棋桌房，什么最让你记得住？",
+          "question_type": "experience_reflection",
+          "source_ids": [
+            "INVOKYR_TABLE",
+            "INVOKYR_LOOP"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "柜子、木墙和灯光都有老宅的样子",
+              "signal": "style_director"
+            },
+            {
+              "id": "B",
+              "label": "每次从外面回来，都是这张桌子把棋局接起来",
+              "signal": "quest_board"
+            }
+          ],
+          "design_purpose": "回顾易识别的棋室、丛林和玩具区",
+          "interpretation_boundary": "只问虚构老宅、桌上棋局、道具、氛围和当局选择。没有真实危险处理、投注、概率优化、当前区服或外挂操作。"
+        }
+      ]
+    },
+    {
+      "id": "INVOKYRS12",
+      "number": 12,
+      "scene": "以后还愿意开一盘",
+      "variants": [
+        {
+          "id": "INVOKYRS12.V1",
+          "scene": "再开一盘的念头",
+          "text": "上次准备关游戏时，哪点让你下次还想开？",
+          "question_type": "experience_reflection",
+          "source_ids": [
+            "INVOKYR_PC",
+            "INVOKYR_START",
+            "INVOKYR_SAVE"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "想看看自己能不能多清完一张棋盘",
+              "signal": "quest_board"
+            },
+            {
+              "id": "B",
+              "label": "老宅还有没逛到的小房间",
+              "signal": "wanderer"
+            }
+          ],
+          "design_purpose": "回顾已实装的进度、收集与多人氛围",
+          "interpretation_boundary": "只问虚构老宅、桌上棋局、道具、氛围和当局选择。没有真实危险处理、投注、概率优化、当前区服或外挂操作。"
+        },
+        {
+          "id": "INVOKYRS12.ALT1",
+          "scene": "架上看见小像",
+          "text": "想起找过那几件小像后，哪一点想继续？",
+          "question_type": "experience_reflection",
+          "source_ids": [
+            "INVOKYR_LIGHT",
+            "INVOKYR_LOOP"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "看看还有哪些以前没见过的造型",
+              "signal": "collector"
+            },
+            {
+              "id": "B",
+              "label": "把这回找到的带回去，接上往后的棋局",
+              "signal": "quest_board"
+            }
+          ],
+          "design_purpose": "回顾已实装的进度、收集与多人氛围",
+          "interpretation_boundary": "只问虚构老宅、桌上棋局、道具、氛围和当局选择。没有真实危险处理、投注、概率优化、当前区服或外挂操作。"
+        },
+        {
+          "id": "INVOKYRS12.ALT2",
+          "scene": "一起听骰子落桌",
+          "text": "如果一起玩过，回想围在桌边的那一刻，你更记得什么？",
+          "question_type": "experience_reflection",
+          "source_ids": [
+            "INVOKYR_TABLE",
+            "INVOKYR_PC",
+            "INVOKYR_START"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "旧木盒、骰声和灯本身就挺有气氛",
+              "signal": "style_director"
+            },
+            {
+              "id": "B",
+              "label": "我们刚好一起听到了这局的新动静",
+              "signal": "social_spark"
+            }
+          ],
+          "design_purpose": "回顾已实装的进度、收集与多人氛围",
+          "interpretation_boundary": "只问虚构老宅、桌上棋局、道具、氛围和当局选择。没有真实危险处理、投注、概率优化、当前区服或外挂操作。"
+        }
+      ]
+    }
+  ],
+  "version": "0.5.0+b6e781f5d3c0"
+}

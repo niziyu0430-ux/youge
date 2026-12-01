@@ -1,0 +1,1022 @@
+{
+  "id": "burnoutparadiseremasteredpc",
+  "title": "火爆狂飙 天堂 重制版",
+  "game_ids": [
+    "steam-1238080"
+  ],
+  "scope": "Windows 重制版已可进入的单人天堂市、大冲浪岛、摩托和本地派对。",
+  "author_review": "edition_verified_official_mechanics_checked_and_copy_reviewed",
+  "player_trial": "not_performed",
+  "status": "released_exploratory",
+  "editorial_notes": [
+    "复刻版自带大冲浪岛、玩具车、摩托及本地派对。旧 2008 版与重制版是两个应用。",
+    "Steam 繁中商店名为《橫衝直撞：狂飆樂園》重製版。库内沿用简中通称《火爆狂飙 天堂 重制版》。",
+    "题目以已经进入游戏为前提，无联机任务、线上榜单或服务状态承诺。",
+    "12 道专属加 4 道跨游戏题，最多补问 2 道，每道专属题可换两次。"
+  ],
+  "modes": [
+    {
+      "id": "default",
+      "label": "火爆狂飙 天堂 重制版 · PC",
+      "initial_variants": {}
+    }
+  ],
+  "slots": [
+    {
+      "id": "BPRPC01",
+      "number": 1,
+      "scene": "地图打开先看哪一层",
+      "variants": [
+        {
+          "id": "BPRPC01.V1",
+          "scene": "赛事和服务点挤在一块",
+          "text": "Crash Nav 地图上的标记太多。你会先只看赛事，还是切到废车场等服务点？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "BPR_NAV",
+            "BPR_GARAGE"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "看赛事，想选一个附近从没打过的",
+              "signal": "quest_progress_review"
+            },
+            {
+              "id": "B",
+              "label": "看服务点，想先认清哪里能换车",
+              "signal": "navigation_information_review"
+            }
+          ],
+          "design_purpose": "用开放地图筛选决定本次的目标。",
+          "interpretation_boundary": "PC 本体地图有效筛选为 Events 或 Drive-Thrus。"
+        },
+        {
+          "id": "BPRPC01.ALT1",
+          "scene": "刚到没看过的城市街区",
+          "text": "地图上你这片还有不少空白，另一区已经刷出好几个未完成项目。今晚想去哪边？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "BPR_NAV",
+            "BPR_CITY",
+            "BPR_EVENTS"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "去另一区，想把已经找到的几项打完",
+              "signal": "quest_board"
+            },
+            {
+              "id": "B",
+              "label": "留在这一带，让地图先多记下几个新点",
+              "signal": "wanderer"
+            }
+          ],
+          "design_purpose": "用开放地图筛选决定本次的目标。",
+          "interpretation_boundary": "游戏地图以已发现事件为准，不提供现实路径。"
+        },
+        {
+          "id": "BPRPC01.ALT2",
+          "scene": "街道计时或执照",
+          "text": "刚打开 Crash Nav。你会看 Watt St 的本地计时，还是先查执照还缺几场？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "BPR_NAV",
+            "BPR_ROAD",
+            "BPR_WATT",
+            "BPR_BIKES"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "看 Watt St，想知道上次那条近了多少",
+              "signal": "feedback_engine"
+            },
+            {
+              "id": "B",
+              "label": "看执照，好选接下来有进度可拿的项目",
+              "signal": "quest_progress_review"
+            }
+          ],
+          "design_purpose": "用开放地图筛选决定本次的目标。",
+          "interpretation_boundary": "仅本体个人计时界面及当前执照记录。"
+        }
+      ]
+    },
+    {
+      "id": "BPRPC02",
+      "number": 2,
+      "scene": "收集时舍得改计划吗",
+      "variants": [
+        {
+          "id": "BPRPC02.V1",
+          "scene": "路边留下一个没标完的目标",
+          "text": "你本来在补 Burnout 广告牌，偏偏又看到个没登记的区域入口。会先去哪？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "BPR_CITY",
+            "BPR_NAV"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "先去看看新区域，我想知道它通到哪一片",
+              "signal": "wanderer"
+            },
+            {
+              "id": "B",
+              "label": "继续补这一带的广告牌，想先收完一种",
+              "signal": "collector"
+            }
+          ],
+          "design_purpose": "根据游戏发现类型和区域进度选择浏览方向。",
+          "interpretation_boundary": "当前为汽车自由漫游，使用游戏发现词条。"
+        },
+        {
+          "id": "BPRPC02.ALT1",
+          "scene": "一处街区快找齐了",
+          "text": "发现页上有一片区快齐了，大冲浪岛还空着一大片。最后十分钟去哪里？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "BPR_NAV",
+            "BPR_ISLAND",
+            "BPR_ACH"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "留下补快齐的街区，想把它填完",
+              "signal": "collector"
+            },
+            {
+              "id": "B",
+              "label": "去大冲浪岛，想先认一认那头的图",
+              "signal": "wanderer"
+            }
+          ],
+          "design_purpose": "根据游戏发现类型和区域进度选择浏览方向。",
+          "interpretation_boundary": "仅复刻版内置大冲浪岛与城市街区。"
+        },
+        {
+          "id": "BPRPC02.ALT2",
+          "scene": "岛内收集和赛事图标同时出现",
+          "text": "岛上同一片有未收的广告牌，也有个赛事标记。今晚先做哪个？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "BPR_NAV",
+            "BPR_ISLAND",
+            "BPR_EVENTS",
+            "BPR_ACH"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "先开赛事，想在这一片留一个完成记录",
+              "signal": "quest_board"
+            },
+            {
+              "id": "B",
+              "label": "先找广告牌，还想多看看岛上没到过的地方",
+              "signal": "wanderer"
+            }
+          ],
+          "design_purpose": "根据游戏发现类型和区域进度选择浏览方向。",
+          "interpretation_boundary": "就游戏内广告牌和赛事作选择，不涉及完成动作。"
+        }
+      ]
+    },
+    {
+      "id": "BPRPC03",
+      "number": 3,
+      "scene": "废车场待两分钟想看哪栏",
+      "variants": [
+        {
+          "id": "BPRPC03.V1",
+          "scene": "Cavalry 和已开放扩充车",
+          "text": "废车场里有你熟悉的 Cavalry，也有复刻版自带的新选项。打下一场前，想换还是留？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "BPR_GARAGE",
+            "BPR_STORE"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "继续用 Cavalry，我想知道这车能陪我走到哪儿",
+              "signal": "role_player"
+            },
+            {
+              "id": "B",
+              "label": "换一辆新面孔，先看看游戏里它的风格",
+              "signal": "compare_available_setup"
+            }
+          ],
+          "design_purpose": "比较复刻版废车场的车型、属性和配色。",
+          "interpretation_boundary": "两款汽车都在当前本体可选名单。"
+        },
+        {
+          "id": "BPRPC03.ALT1",
+          "scene": "车名记住了还有两块信息",
+          "text": "选车时看到车的简介和属性两块。你会先看文字介绍，还是先对照数值？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "BPR_GARAGE"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "先看数值，想弄清这两辆在游戏里有什么区别",
+              "signal": "compare_available_setup"
+            },
+            {
+              "id": "B",
+              "label": "先看介绍，想找条有意思的车库故事",
+              "signal": "story_keeper"
+            }
+          ],
+          "design_purpose": "比较复刻版废车场的车型、属性和配色。",
+          "interpretation_boundary": "只比较游戏虚构车辆选择界面。"
+        },
+        {
+          "id": "BPRPC03.ALT2",
+          "scene": "下一场前可换车漆",
+          "text": "废车场里这台车已经修好。要给它挑个新颜色，还是留着用惯的旧样子？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "BPR_GARAGE"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "挑个新颜色，这次换个场上的样子",
+              "signal": "style_director"
+            },
+            {
+              "id": "B",
+              "label": "留着旧样子，这么看才像自己那一辆",
+              "signal": "role_player"
+            }
+          ],
+          "design_purpose": "比较复刻版废车场的车型、属性和配色。",
+          "interpretation_boundary": "配色前提来自手册的游戏车况条件。"
+        }
+      ]
+    },
+    {
+      "id": "BPRPC04",
+      "number": 4,
+      "scene": "接下来是执照还是特定项目",
+      "variants": [
+        {
+          "id": "BPRPC04.V1",
+          "scene": "执照刚升一级",
+          "text": "刚升一级，原先勾过的赛事又能计入新执照。你想重打顺手的，还是先做一项没玩过的？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "BPR_BIKES",
+            "BPR_EVENTS",
+            "BPR_NAV"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "先开新项目，反正接下来都能加进度",
+              "signal": "available_operation_trial"
+            },
+            {
+              "id": "B",
+              "label": "重打一项熟的，看自己这次还能稳稳完成吗",
+              "signal": "practice_seeker"
+            }
+          ],
+          "design_purpose": "借汽车事件、执照和 Burning Route 目标作取舍。",
+          "interpretation_boundary": "只用新执照阶段刚重置的本体汽车赛事状态。"
+        },
+        {
+          "id": "BPRPC04.ALT1",
+          "scene": "路口牌子写了另一个车名",
+          "text": "Burning Route 路口点名了你车库里的另一辆车。现在会回去换，还是继续找通用赛事？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "BPR_EVENTS",
+            "BPR_GARAGE"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "回去换，想把这个指定项目接下来",
+              "signal": "quest_board"
+            },
+            {
+              "id": "B",
+              "label": "找通用赛事，今晚想继续用手上这一辆",
+              "signal": "role_player"
+            }
+          ],
+          "design_purpose": "借汽车事件、执照和 Burning Route 目标作取舍。",
+          "interpretation_boundary": "指定车已经在当前存档解锁，题目不涉及竞速步骤。"
+        },
+        {
+          "id": "BPRPC04.ALT2",
+          "scene": "指定赛奖车已经拿到",
+          "text": "刚完成一场 Burning Route。你会去废车场看看新车，还是先翻执照看看还差几项？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "BPR_EVENTS",
+            "BPR_GARAGE",
+            "BPR_NAV"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "先翻执照，想定接下来的一项",
+              "signal": "quest_progress_review"
+            },
+            {
+              "id": "B",
+              "label": "去废车场，我想立刻看看多了哪台",
+              "signal": "collector"
+            }
+          ],
+          "design_purpose": "借汽车事件、执照和 Burning Route 目标作取舍。",
+          "interpretation_boundary": "原版事件奖励在废车场领取，只有已经完成时才用题。"
+        }
+      ]
+    },
+    {
+      "id": "BPRPC05",
+      "number": 5,
+      "scene": "时间设置给什么体验",
+      "variants": [
+        {
+          "id": "BPRPC05.V1",
+          "scene": "傍晚想留住这段画面",
+          "text": "天堂市刚到傍晚。你会在时段菜单定住现在，还是让它继续往夜里变？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "BPR_NAV",
+            "BPR_CITY"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "定在傍晚，想多待一会儿看这个颜色",
+              "signal": "style_director"
+            },
+            {
+              "id": "B",
+              "label": "继续轮转，想看看入夜后的城市",
+              "signal": "wanderer"
+            }
+          ],
+          "design_purpose": "使用本体时段选项和摩托执照来控制这次游玩长度。",
+          "interpretation_boundary": "游戏时间可固定也可持续轮转。"
+        },
+        {
+          "id": "BPRPC05.ALT1",
+          "scene": "摩托那边白天和夜晚各有事",
+          "text": "用摩托打开地图，白天和夜里各有想试的赛事。你这次想先进哪类？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "BPR_BIKES",
+            "BPR_NAV"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "夜间挑战，想试试天色变了的那组项目",
+              "signal": "available_operation_trial"
+            },
+            {
+              "id": "B",
+              "label": "白天挑战，先从我看图更熟的时候开始",
+              "signal": "cozy_resident"
+            }
+          ],
+          "design_purpose": "使用本体时段选项和摩托执照来控制这次游玩长度。",
+          "interpretation_boundary": "已合法启动的游戏中可设置虚构时段，没有现实骑行建议。"
+        },
+        {
+          "id": "BPRPC05.ALT2",
+          "scene": "汽车换摩托会换一张执照",
+          "text": "汽车执照做了一半。你会去废车场换摩托开另一张执照，还是今晚上先沿着汽车那张往下打？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "BPR_BIKES",
+            "BPR_GARAGE",
+            "BPR_NAV"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "换摩托，两张执照想轮着玩",
+              "signal": "play_inventor"
+            },
+            {
+              "id": "B",
+              "label": "继续汽车，先把手上的进度推完一段",
+              "signal": "stated_objective_progress"
+            }
+          ],
+          "design_purpose": "使用本体时段选项和摩托执照来控制这次游玩长度。",
+          "interpretation_boundary": "汽车和摩托分别有执照，仍是同一游戏存档。"
+        }
+      ]
+    },
+    {
+      "id": "BPRPC06",
+      "number": 6,
+      "scene": "本地计时或自由玩选什么",
+      "variants": [
+        {
+          "id": "BPRPC06.V1",
+          "scene": "Watt St 红牌还在",
+          "text": "Watt St 的计时牌还是红的。你想再开一次本地计时，还是换条没试过的街道？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "BPR_ROAD",
+            "BPR_WATT",
+            "BPR_NAV"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "换一条，想看看没跑过的记录是什么样",
+              "signal": "wanderer"
+            },
+            {
+              "id": "B",
+              "label": "就重试 Watt St，想看原来的差距能不能变小",
+              "signal": "practice_seeker"
+            }
+          ],
+          "design_purpose": "区分单人记录、道路计时和自由漫游。",
+          "interpretation_boundary": "仅虚构城市本地计时，不涉及驾驶技术。"
+        },
+        {
+          "id": "BPRPC06.ALT1",
+          "scene": "银牌以后要不要继续",
+          "text": "有条街的路牌已经变银。你会留在道路规则地图上看别的记录，还是关掉它去自由漫游？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "BPR_ROAD",
+            "BPR_CITY",
+            "BPR_NAV"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "留在记录地图，想找还有红牌的地方",
+              "signal": "quest_progress_review"
+            },
+            {
+              "id": "B",
+              "label": "关掉记录，想不看目标去逛一会儿",
+              "signal": "cozy_resident"
+            }
+          ],
+          "design_purpose": "区分单人记录、道路计时和自由漫游。",
+          "interpretation_boundary": "游戏里满足一项道路规则即可变银，选项不涉及另一项玩法。"
+        },
+        {
+          "id": "BPRPC06.ALT2",
+          "scene": "离开本地记录去看城市状况",
+          "text": "刚破了自己的本地时间。你会打开 Records 看统计，还是去 Discovery 看这一带发现了多少？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "BPR_ROAD",
+            "BPR_NAV"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "看 Discovery，想知道附近还有什么没认出来",
+              "signal": "collector"
+            },
+            {
+              "id": "B",
+              "label": "看 Records，想和先前的记录对照",
+              "signal": "feedback_engine"
+            }
+          ],
+          "design_purpose": "区分单人记录、道路计时和自由漫游。",
+          "interpretation_boundary": "仅使用本体已打开的 Driver Details 两个页面。"
+        }
+      ]
+    },
+    {
+      "id": "BPRPC07",
+      "number": 7,
+      "scene": "开场前先定好什么",
+      "variants": [
+        {
+          "id": "BPRPC07.V1",
+          "scene": "先挑音乐还是看地图",
+          "text": "刚进天堂市，自由漫游还没选去处。你会先在 EA TRAX 里挑一首，还是先翻游戏地图？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "BPR_NAV",
+            "BPR_CITY"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "先挑歌，一想到这张图就想到某种音乐",
+              "signal": "style_director"
+            },
+            {
+              "id": "B",
+              "label": "先看地图，想知道本次从哪一片开始",
+              "signal": "navigation_information_review"
+            }
+          ],
+          "design_purpose": "用菜单选项设置这一次单人游玩的感觉。",
+          "interpretation_boundary": "PC 本体菜单可编辑 EA TRAX 或切换地图。"
+        },
+        {
+          "id": "BPRPC07.ALT1",
+          "scene": "镜头看不清自己选的车色",
+          "text": "刚给车换了颜色。自由漫游开始时，你会换一个镜头看它，还是继续用顺手的视角？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "BPR_GARAGE",
+            "BPR_CITY",
+            "BPR_NAV"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "留原视角，我更想用熟悉的画面继续跑图",
+              "signal": "cozy_resident"
+            },
+            {
+              "id": "B",
+              "label": "换镜头，想看看新车色在画面里怎么样",
+              "signal": "style_director"
+            }
+          ],
+          "design_purpose": "用菜单选项设置这一次单人游玩的感觉。",
+          "interpretation_boundary": "只使用 PC 游戏镜头切换，不涉及车辆操作。"
+        },
+        {
+          "id": "BPRPC07.ALT2",
+          "scene": "城市与大冲浪岛各有执照",
+          "text": "你在地图菜单里能查城里和岛上的进度。下一场会接近完成的那个，还是方才刚开的另一个？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "BPR_ISLAND",
+            "BPR_NAV",
+            "BPR_ACH"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "接近完成那个，今天想把它往前推一格",
+              "signal": "quest_progress_review"
+            },
+            {
+              "id": "B",
+              "label": "刚开的那个，还想多看看它独立的项目",
+              "signal": "wanderer"
+            }
+          ],
+          "design_purpose": "用菜单选项设置这一次单人游玩的感觉。",
+          "interpretation_boundary": "本体存在城市及岛屿独立记录。"
+        }
+      ]
+    },
+    {
+      "id": "BPRPC08",
+      "number": 8,
+      "scene": "同机轮流怎样安排",
+      "variants": [
+        {
+          "id": "BPRPC08.V1",
+          "scene": "朋友第一次坐下来",
+          "text": "朋友第一次来玩，主菜单能开本地派对。你会先开短轮数，还是多设几轮慢慢玩？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "BPR_PARTY",
+            "BPR_STORE"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "多设几轮，这样每个人都有时间再试一次",
+              "signal": "social_spark"
+            },
+            {
+              "id": "B",
+              "label": "先开短的，想让每个人快点轮一遍",
+              "signal": "pace_flexible"
+            }
+          ],
+          "design_purpose": "用派对的实体轮流、人数轮数和项目体验作选择。",
+          "interpretation_boundary": "使用本体 START A PARTY 菜单已可设置的轮次。"
+        },
+        {
+          "id": "BPRPC08.ALT1",
+          "scene": "本地派对结束还想来一场",
+          "text": "本地派对刚出结果，大家还想再开一局。你会按原轮数再比，还是缩短一点多换人？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "BPR_PARTY"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "原轮数再来，想用相同条件看看变化",
+              "signal": "practice_seeker"
+            },
+            {
+              "id": "B",
+              "label": "缩短一点，想让刚到的人也快点接上",
+              "signal": "social_spark"
+            }
+          ],
+          "design_purpose": "用派对的实体轮流、人数轮数和项目体验作选择。",
+          "interpretation_boundary": "只讨论本机轮数和线下参加者安排。"
+        },
+        {
+          "id": "BPRPC08.ALT2",
+          "scene": "朋友在按开始前想做别的",
+          "text": "还没按派对开始，朋友想先看一下地图。你会先进自由漫游给他看，还是直接轮流玩派对？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "BPR_PARTY",
+            "BPR_CITY",
+            "BPR_NAV"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "直接开派对，边换手边看游戏给的项目",
+              "signal": "available_operation_trial"
+            },
+            {
+              "id": "B",
+              "label": "先进自由漫游，一起先认认天堂市",
+              "signal": "social_spark"
+            }
+          ],
+          "design_purpose": "用派对的实体轮流、人数轮数和项目体验作选择。",
+          "interpretation_boundary": "两个本体主菜单入口可直接使用。"
+        }
+      ]
+    },
+    {
+      "id": "BPRPC09",
+      "number": 9,
+      "scene": "回想那几个游戏记录",
+      "variants": [
+        {
+          "id": "BPRPC09.V1",
+          "scene": "第一次把计时牌变色",
+          "text": "还记得第一次把本地计时牌变成银色吗？你先想到变色那刻，还是前面一遍遍接近时的变化？",
+          "question_type": "experience_reflection",
+          "source_ids": [
+            "BPR_ROAD",
+            "BPR_WATT"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "变色那一下，原来这段真的打过去了",
+              "signal": "feedback_engine"
+            },
+            {
+              "id": "B",
+              "label": "前面几次，差距慢慢缩小最让我上头",
+              "signal": "practice_seeker"
+            }
+          ],
+          "design_purpose": "回顾玩家见过的地图项目、计时、执照和区域统计。",
+          "interpretation_boundary": "本人经历过从红到银的单人道路计时。"
+        },
+        {
+          "id": "BPRPC09.ALT1",
+          "scene": "发现页里一片终于齐了",
+          "text": "发现页里有一片终于补齐。你更在意最后那一项的位置，还是总览上它已经收齐？",
+          "question_type": "experience_reflection",
+          "source_ids": [
+            "BPR_CITY",
+            "BPR_NAV"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "总览的完成状态，这区终于能放下了",
+              "signal": "collector"
+            },
+            {
+              "id": "B",
+              "label": "最后那一项的位置，每次经过都还认得",
+              "signal": "wanderer"
+            }
+          ],
+          "design_purpose": "回顾玩家见过的地图项目、计时、执照和区域统计。",
+          "interpretation_boundary": "回顾游戏发现进度，收集范围以当前区分组为准。"
+        },
+        {
+          "id": "BPRPC09.ALT2",
+          "scene": "岛屿和城市不是同一张进度",
+          "text": "城里和岛上都玩过一段。回想起来，哪边更想再打开？",
+          "question_type": "experience_reflection",
+          "source_ids": [
+            "BPR_ISLAND",
+            "BPR_NAV"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "城里，看到地图就会想起有几段路很熟",
+              "signal": "cozy_resident"
+            },
+            {
+              "id": "B",
+              "label": "岛上，地图少一点，刚好想把它慢慢补全",
+              "signal": "collector"
+            }
+          ],
+          "design_purpose": "回顾玩家见过的地图项目、计时、执照和区域统计。",
+          "interpretation_boundary": "回顾已进入过的两个本体区域。"
+        }
+      ]
+    },
+    {
+      "id": "BPRPC10",
+      "number": 10,
+      "scene": "回想最熟的一台虚构车",
+      "variants": [
+        {
+          "id": "BPRPC10.V1",
+          "scene": "自己的第一台不是后来用最多的",
+          "text": "Cavalry 和后来解锁的一台车都常用过。现在更愿意回废车场选哪台？",
+          "question_type": "experience_reflection",
+          "source_ids": [
+            "BPR_GARAGE",
+            "BPR_EVENTS",
+            "BPR_BIKES"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "后来那台，换它之后才找到自己喜欢的手感",
+              "signal": "feedback_engine"
+            },
+            {
+              "id": "B",
+              "label": "Cavalry，一选它就想到执照刚开始的时候",
+              "signal": "role_player"
+            }
+          ],
+          "design_purpose": "比较用过的车辆归属、配色和不同类型。",
+          "interpretation_boundary": "两辆车都实际开过，不评价现实车型。"
+        },
+        {
+          "id": "BPRPC10.ALT1",
+          "scene": "一辆车因为涂装才认得快",
+          "text": "你曾给常用车改过颜色。现在记住它的更多是当时留下的外观，还是用它完成过的那一场？",
+          "question_type": "experience_reflection",
+          "source_ids": [
+            "BPR_GARAGE",
+            "BPR_EVENTS"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "外观，看到配色就知道是哪台",
+              "signal": "style_director"
+            },
+            {
+              "id": "B",
+              "label": "那场，后来换别的颜色也不会忘",
+              "signal": "feedback_engine"
+            }
+          ],
+          "design_purpose": "比较用过的车辆归属、配色和不同类型。",
+          "interpretation_boundary": "回顾真实用过的游戏配色和赛事结果。"
+        },
+        {
+          "id": "BPRPC10.ALT2",
+          "scene": "想起玩具车第一次出现",
+          "text": "第一次在废车场选复刻版的玩具车，最难忘的是车子小小的样子，还是第一次换这种车的感觉？",
+          "question_type": "experience_reflection",
+          "source_ids": [
+            "BPR_STORE",
+            "BPR_GARAGE"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "换车后那一局，和惯用车的感受很不一样",
+              "signal": "compare_available_setup"
+            },
+            {
+              "id": "B",
+              "label": "它的样子，小小一台出现在车库挺好玩",
+              "signal": "style_director"
+            }
+          ],
+          "design_purpose": "比较用过的车辆归属、配色和不同类型。",
+          "interpretation_boundary": "复刻版自带玩具车，回顾自己实际选过的车。"
+        }
+      ]
+    },
+    {
+      "id": "BPRPC11",
+      "number": 11,
+      "scene": "天堂市哪个画面最留得住",
+      "variants": [
+        {
+          "id": "BPRPC11.V1",
+          "scene": "夜里骑行任务结束以后",
+          "text": "做完过一场午夜摩托赛事。你更记得夜里街区的颜色，还是自己把独立摩托执照往前推了一级？",
+          "question_type": "experience_reflection",
+          "source_ids": [
+            "BPR_BIKES",
+            "BPR_NAV"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "街区的颜色，白天看到同一个位置很不一样",
+              "signal": "style_director"
+            },
+            {
+              "id": "B",
+              "label": "执照变动，才发现摩托这边也能单独往下玩",
+              "signal": "stated_objective_progress"
+            }
+          ],
+          "design_purpose": "回顾实际在游戏里看过的时段、音乐与场馆。",
+          "interpretation_boundary": "以实际经历夜间赛事并升摩托执照为前提。"
+        },
+        {
+          "id": "BPRPC11.ALT1",
+          "scene": "在大冲浪岛听熟一首歌",
+          "text": "在大冲浪岛转过好多回了。现在再想起这里，先想到常听的那首歌，还是某个一眼就认得的地方？",
+          "question_type": "experience_reflection",
+          "source_ids": [
+            "BPR_ISLAND",
+            "BPR_NAV",
+            "BPR_CITY"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "某个地方。应该还能在岛图上直接指出来",
+              "signal": "wanderer"
+            },
+            {
+              "id": "B",
+              "label": "那首歌。一下就会想到当时的场景",
+              "signal": "style_director"
+            }
+          ],
+          "design_purpose": "回顾实际在游戏里看过的时段、音乐与场馆。",
+          "interpretation_boundary": "使用实际经游戏播放的音乐和岛屿画面，不引用歌词。"
+        },
+        {
+          "id": "BPRPC11.ALT2",
+          "scene": "调过时间再进同一片区",
+          "text": "你试过在游戏里固定时间。更愿意保留最喜欢的那段光，还是恢复轮转看它怎么变？",
+          "question_type": "experience_reflection",
+          "source_ids": [
+            "BPR_NAV"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "留喜欢的时段，我已经有个最顺眼的样子",
+              "signal": "style_director"
+            },
+            {
+              "id": "B",
+              "label": "恢复轮转，想等同一个地方换一副样子",
+              "signal": "wanderer"
+            }
+          ],
+          "design_purpose": "回顾实际在游戏里看过的时段、音乐与场馆。",
+          "interpretation_boundary": "以本体设置中用过的游戏时段为准。"
+        }
+      ]
+    },
+    {
+      "id": "BPRPC12",
+      "number": 12,
+      "scene": "昨晚最后一局留下什么",
+      "variants": [
+        {
+          "id": "BPRPC12.V1",
+          "scene": "一轮本地派对最有意思的片段",
+          "text": "想起上次本地派对。你记得的是结束时谁分数最高，还是大家轮着接手的那段？",
+          "question_type": "experience_reflection",
+          "source_ids": [
+            "BPR_PARTY"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "换手那段，每个人挑的尝试都不太一样",
+              "signal": "social_spark"
+            },
+            {
+              "id": "B",
+              "label": "分数，想知道再比一轮会不会换人赢",
+              "signal": "rank_worker"
+            }
+          ],
+          "design_purpose": "回顾同机派对、重办单人项目和事件记忆。",
+          "interpretation_boundary": "本人玩过完整的同机派对。"
+        },
+        {
+          "id": "BPRPC12.ALT1",
+          "scene": "同一赛事勾了不止一次",
+          "text": "升执照后又做过同一个事件。你记得最清楚的是第一次不熟悉的样子，还是后来再玩的把握？",
+          "question_type": "experience_reflection",
+          "source_ids": [
+            "BPR_EVENTS",
+            "BPR_BIKES"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "第一次。事情没办完以前一直想看会出什么",
+              "signal": "play_inventor"
+            },
+            {
+              "id": "B",
+              "label": "后面几次，重打一遍能看到当初没留意的地方",
+              "signal": "practice_seeker"
+            }
+          ],
+          "design_purpose": "回顾同机派对、重办单人项目和事件记忆。",
+          "interpretation_boundary": "包含本人经历过的新执照重置和重办事件。"
+        },
+        {
+          "id": "BPRPC12.ALT2",
+          "scene": "从派对又回个人档",
+          "text": "玩完同机派对再开个人档，你更想念的是项目一轮轮切换，还是能自己给今晚定目标？",
+          "question_type": "experience_reflection",
+          "source_ids": [
+            "BPR_PARTY",
+            "BPR_NAV"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "自己定目标，可以只做手上最想做的事",
+              "signal": "pace_flexible"
+            },
+            {
+              "id": "B",
+              "label": "一轮轮切换，一晚上能玩到好几个味道",
+              "signal": "social_spark"
+            }
+          ],
+          "design_purpose": "回顾同机派对、重办单人项目和事件记忆。",
+          "interpretation_boundary": "回顾已进入的本机两种入口。"
+        }
+      ]
+    }
+  ],
+  "version": "0.5.0+4e06535fb78e"
+}

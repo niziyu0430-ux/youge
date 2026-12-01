@@ -1,0 +1,973 @@
+{
+  "id": "starsaviorsteam",
+  "title": "StarSavior（回合制策略）",
+  "game_ids": [
+    "steam-3609080"
+  ],
+  "scope": "Steam 原生 Windows《StarSavior》，参考国际服 2026-11 正式菜单和已实装功能；官方繁中名称《星之救援者》。",
+  "author_review": "edition_verified_official_mechanics_checked_and_copy_reviewed",
+  "player_trial": "not_performed",
+  "status": "released_exploratory",
+  "editorial_notes": [
+    "Steam 页面列始发为 2025-12-10；官方国际服公告为 2026-03-19，明确 Steam PC，提供简中和繁中。Steam简中评测557，正式繁中官网可独立证明命名。",
+    "仅已解锁进阶自动旅程与高阶段玩法才有的情境都留有其他替代，排除2026-11-12移除的旧大魔女事件。"
+  ],
+  "modes": [
+    {
+      "id": "default",
+      "label": "StarSavior（回合制策略） · Steam Windows",
+      "initial_variants": {}
+    }
+  ],
+  "slots": [
+    {
+      "id": "STARSAVIORS01",
+      "number": 1,
+      "scene": "先让她练什么",
+      "variants": [
+        {
+          "id": "STARSAVIORS01.V1",
+          "scene": "晚两回合休",
+          "text": "最近两轮都练满了，旅程体力有点低。今天先继续，还是休息？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "STARSAVIOR_TW"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "先休息，把下一轮的状态养回来",
+              "signal": "growth_keeper"
+            },
+            {
+              "id": "B",
+              "label": "用这一轮补缺的训练，后面再歇",
+              "signal": "quest_board"
+            }
+          ],
+          "design_purpose": "选当前旅程的可行训练安排",
+          "interpretation_boundary": "仅本体中已有的训练、救援者故事、资料库与其他常设游戏体验。需服务器连线，但题目不要求匹配、商城、限时活动或玩家抽取，也不承诺地区服务。"
+        },
+        {
+          "id": "STARSAVIORS01.ALT1",
+          "scene": "新的两项训练",
+          "text": "普通旅程这回能练力量，也能练耐力。你习惯怎么选？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "STARSAVIOR_TRAIN"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "补一下耐力，看能不能撑稳后半趟",
+              "signal": "build_alchemist"
+            },
+            {
+              "id": "B",
+              "label": "选这趟一直在培养的力量",
+              "signal": "growth_keeper"
+            }
+          ],
+          "design_purpose": "选当前旅程的可行训练安排",
+          "interpretation_boundary": "仅本体中已有的训练、救援者故事、资料库与其他常设游戏体验。需服务器连线，但题目不要求匹配、商城、限时活动或玩家抽取，也不承诺地区服务。"
+        },
+        {
+          "id": "STARSAVIORS01.ALT2",
+          "scene": "宿舍冥想二选",
+          "text": "旅程休息页上有宿舍和冥想室，旅程币够住一回。你去哪？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "STARSAVIOR_SYSTEM"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "住宿舍，把另一部分留给后面",
+              "signal": "systems_builder"
+            },
+            {
+              "id": "B",
+              "label": "用冥想室，想把体力多补一些",
+              "signal": "growth_keeper"
+            }
+          ],
+          "design_purpose": "选当前旅程的可行训练安排",
+          "interpretation_boundary": "仅本体中已有的训练、救援者故事、资料库与其他常设游戏体验。需服务器连线，但题目不要求匹配、商城、限时活动或玩家抽取，也不承诺地区服务。"
+        }
+      ]
+    },
+    {
+      "id": "STARSAVIORS02",
+      "number": 2,
+      "scene": "阿尔克那配法",
+      "variants": [
+        {
+          "id": "STARSAVIORS02.V1",
+          "scene": "阿尔克那新档",
+          "text": "出发前，你已有一套阿尔克那预设，也有新想法。怎么配这趟？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "STARSAVIOR_NOV"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "另存一套新搭配，试试不同训练方向",
+              "signal": "build_alchemist"
+            },
+            {
+              "id": "B",
+              "label": "沿用旧预设，想比较这趟记录",
+              "signal": "feedback_engine"
+            }
+          ],
+          "design_purpose": "用游戏中已拥有的阿尔克那与档案做取舍",
+          "interpretation_boundary": "仅本体中已有的训练、救援者故事、资料库与其他常设游戏体验。需服务器连线，但题目不要求匹配、商城、限时活动或玩家抽取，也不承诺地区服务。"
+        },
+        {
+          "id": "STARSAVIORS02.ALT1",
+          "scene": "同名还是专长",
+          "text": "同一救援者能配自己同名的阿尔克那，也能配你最想训练的类型。你先试哪套？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "STARSAVIOR_SYSTEM"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "试同名搭配，看看角色和卡一起怎样",
+              "signal": "role_player"
+            },
+            {
+              "id": "B",
+              "label": "按这趟要练的能力来配卡",
+              "signal": "systems_builder"
+            }
+          ],
+          "design_purpose": "用游戏中已拥有的阿尔克那与档案做取舍",
+          "interpretation_boundary": "仅本体中已有的训练、救援者故事、资料库与其他常设游戏体验。需服务器连线，但题目不要求匹配、商城、限时活动或玩家抽取，也不承诺地区服务。"
+        },
+        {
+          "id": "STARSAVIORS02.ALT2",
+          "scene": "档案换不换",
+          "text": "救援者已经有一份常用星辰档案。拿到一份新记录，你会怎么选？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "STARSAVIOR_APR"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "先收藏新记录，暂留平时用的",
+              "signal": "collector"
+            },
+            {
+              "id": "B",
+              "label": "换成新记录，试试新潜力怎样",
+              "signal": "play_inventor"
+            }
+          ],
+          "design_purpose": "用游戏中已拥有的阿尔克那与档案做取舍",
+          "interpretation_boundary": "仅本体中已有的训练、救援者故事、资料库与其他常设游戏体验。需服务器连线，但题目不要求匹配、商城、限时活动或玩家抽取，也不承诺地区服务。"
+        }
+      ]
+    },
+    {
+      "id": "STARSAVIORS03",
+      "number": 3,
+      "scene": "离开旅程之前",
+      "variants": [
+        {
+          "id": "STARSAVIORS03.V1",
+          "scene": "两个潜力页",
+          "text": "旅程结束，潜力管理有普通一页和旅程一页。你先看哪个？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "STARSAVIOR_NOV"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "先看普通页，把缺的搭配补上",
+              "signal": "systems_builder"
+            },
+            {
+              "id": "B",
+              "label": "开旅程页，看看有什么新星光轨迹",
+              "signal": "growth_keeper"
+            }
+          ],
+          "design_purpose": "用已实装旅程结算的不同路径",
+          "interpretation_boundary": "仅本体中已有的训练、救援者故事、资料库与其他常设游戏体验。需服务器连线，但题目不要求匹配、商城、限时活动或玩家抽取，也不承诺地区服务。"
+        },
+        {
+          "id": "STARSAVIORS03.ALT1",
+          "scene": "进阶开启之后",
+          "text": "共鸣到10阶了。下趟训练，你会选进阶自动旅程吗？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "STARSAVIOR_NOV"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "手动跟完，遇到事件再亲自选",
+              "signal": "role_player"
+            },
+            {
+              "id": "B",
+              "label": "用这套自动设置，省些重复操作",
+              "signal": "pace_flexible"
+            }
+          ],
+          "design_purpose": "用已实装旅程结算的不同路径",
+          "interpretation_boundary": "仅本体中已有的训练、救援者故事、资料库与其他常设游戏体验。需服务器连线，但题目不要求匹配、商城、限时活动或玩家抽取，也不承诺地区服务。"
+        },
+        {
+          "id": "STARSAVIORS03.ALT2",
+          "scene": "丽莎训练方向",
+          "text": "困难旅程中，丽莎问你本轮的训练方向。眼下想先补哪个？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "STARSAVIOR_SYSTEM"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "加强进攻，继续做成擅长的风格",
+              "signal": "growth_keeper"
+            },
+            {
+              "id": "B",
+              "label": "多练撑住后半段的能力",
+              "signal": "systems_builder"
+            }
+          ],
+          "design_purpose": "用已实装旅程结算的不同路径",
+          "interpretation_boundary": "仅本体中已有的训练、救援者故事、资料库与其他常设游戏体验。需服务器连线，但题目不要求匹配、商城、限时活动或玩家抽取，也不承诺地区服务。"
+        }
+      ]
+    },
+    {
+      "id": "STARSAVIORS04",
+      "number": 4,
+      "scene": "资料库先看啥",
+      "variants": [
+        {
+          "id": "STARSAVIORS04.V1",
+          "scene": "已入队的人",
+          "text": "资料库刚能读这位救援者的全部故事。你会先读她的，还是接着看当前主线？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "STARSAVIOR_JULY"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "续主线，等这章读完再回来",
+              "signal": "quest_board"
+            },
+            {
+              "id": "B",
+              "label": "先读她的旅程故事，想多了解她",
+              "signal": "role_player"
+            }
+          ],
+          "design_purpose": "用真实章节和解锁入口选择",
+          "interpretation_boundary": "仅本体中已有的训练、救援者故事、资料库与其他常设游戏体验。需服务器连线，但题目不要求匹配、商城、限时活动或玩家抽取，也不承诺地区服务。"
+        },
+        {
+          "id": "STARSAVIORS04.ALT1",
+          "scene": "阿尔克那一幕",
+          "text": "刚拿到一个新阿尔克那，资料库能看它的故事。你想先做什么？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "STARSAVIOR_JULY"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "读卡对应的片段，看看画面在讲什么",
+              "signal": "story_keeper"
+            },
+            {
+              "id": "B",
+              "label": "先带进旅程，试试用起来是什么样",
+              "signal": "play_inventor"
+            }
+          ],
+          "design_purpose": "用真实章节和解锁入口选择",
+          "interpretation_boundary": "仅本体中已有的训练、救援者故事、资料库与其他常设游戏体验。需服务器连线，但题目不要求匹配、商城、限时活动或玩家抽取，也不承诺地区服务。"
+        },
+        {
+          "id": "STARSAVIORS04.ALT2",
+          "scene": "活动档案许可",
+          "text": "手里有一张活动档案阅览许可。奥米嘉篇和新年篇，你会先开哪个？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "STARSAVIOR_NOV"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "先看新年篇，想听大家怎么过节",
+              "signal": "cozy_resident"
+            },
+            {
+              "id": "B",
+              "label": "先看奥米嘉和电子朋友的那篇",
+              "signal": "puzzle_breaker"
+            }
+          ],
+          "design_purpose": "用真实章节和解锁入口选择",
+          "interpretation_boundary": "仅本体中已有的训练、救援者故事、资料库与其他常设游戏体验。需服务器连线，但题目不要求匹配、商城、限时活动或玩家抽取，也不承诺地区服务。"
+        }
+      ]
+    },
+    {
+      "id": "STARSAVIORS05",
+      "number": 5,
+      "scene": "大厅自己摆",
+      "variants": [
+        {
+          "id": "STARSAVIORS05.V1",
+          "scene": "旅行插图放大厅",
+          "text": "救援者的好感度解锁了一张旅程插图。你准备放在大厅吗？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "STARSAVIOR_SEPT"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "换成这张插图，留住最喜欢的那幕",
+              "signal": "style_director"
+            },
+            {
+              "id": "B",
+              "label": "留当前角色展示，把插图先收着",
+              "signal": "collector"
+            }
+          ],
+          "design_purpose": "从已有角色形象和背景取舍",
+          "interpretation_boundary": "仅本体中已有的训练、救援者故事、资料库与其他常设游戏体验。需服务器连线，但题目不要求匹配、商城、限时活动或玩家抽取，也不承诺地区服务。"
+        },
+        {
+          "id": "STARSAVIORS05.ALT1",
+          "scene": "大堂不同预设",
+          "text": "大厅可以保留不止一套预设。你想选什么方式换？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "STARSAVIOR_NOV"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "总用原来的搭配，看惯了更舒服",
+              "signal": "cozy_resident"
+            },
+            {
+              "id": "B",
+              "label": "再存一套新的，想换就直接切",
+              "signal": "play_inventor"
+            }
+          ],
+          "design_purpose": "从已有角色形象和背景取舍",
+          "interpretation_boundary": "仅本体中已有的训练、救援者故事、资料库与其他常设游戏体验。需服务器连线，但题目不要求匹配、商城、限时活动或玩家抽取，也不承诺地区服务。"
+        },
+        {
+          "id": "STARSAVIORS05.ALT2",
+          "scene": "个人展示架",
+          "text": "资料页展示架能放图示和边框。你想先挑哪边？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "STARSAVIOR_JULY"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "挑最喜欢角色的图示，放在显眼处",
+              "signal": "role_player"
+            },
+            {
+              "id": "B",
+              "label": "先选边框，让整页看起来更搭",
+              "signal": "style_director"
+            }
+          ],
+          "design_purpose": "从已有角色形象和背景取舍",
+          "interpretation_boundary": "仅本体中已有的训练、救援者故事、资料库与其他常设游戏体验。需服务器连线，但题目不要求匹配、商城、限时活动或玩家抽取，也不承诺地区服务。"
+        }
+      ]
+    },
+    {
+      "id": "STARSAVIORS06",
+      "number": 6,
+      "scene": "总部待办",
+      "variants": [
+        {
+          "id": "STARSAVIORS06.V1",
+          "scene": "派完再派",
+          "text": "大厅提示区域派遣已经完成。你领完之后会做什么？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "STARSAVIOR_SEPT"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "先去看救援者故事，等会儿再回来",
+              "signal": "story_keeper"
+            },
+            {
+              "id": "B",
+              "label": "当场再派下一趟，把这项安排好",
+              "signal": "systems_builder"
+            }
+          ],
+          "design_purpose": "在已实装选项间确定今天先做的一件事",
+          "interpretation_boundary": "仅本体中已有的训练、救援者故事、资料库与其他常设游戏体验。需服务器连线，但题目不要求匹配、商城、限时活动或玩家抽取，也不承诺地区服务。"
+        },
+        {
+          "id": "STARSAVIORS06.ALT1",
+          "scene": "战术分析解锁",
+          "text": "总部战术分析里，技能强化和共鸣强化都已开放。你先看哪一块？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "STARSAVIOR_SEPT"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "看技能强化，想把常用的那招练好",
+              "signal": "practice_seeker"
+            },
+            {
+              "id": "B",
+              "label": "看共鸣强化，想补上角色另一段成长",
+              "signal": "growth_keeper"
+            }
+          ],
+          "design_purpose": "在已实装选项间确定今天先做的一件事",
+          "interpretation_boundary": "仅本体中已有的训练、救援者故事、资料库与其他常设游戏体验。需服务器连线，但题目不要求匹配、商城、限时活动或玩家抽取，也不承诺地区服务。"
+        },
+        {
+          "id": "STARSAVIORS06.ALT2",
+          "scene": "工坊套装",
+          "text": "制作工坊新解锁了套装模具。你先用现有那套模具，还是换？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "STARSAVIOR_NOV"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "翻新模具，试着改一次装备搭配",
+              "signal": "build_alchemist"
+            },
+            {
+              "id": "B",
+              "label": "用旧的一套，把缺的配件做齐",
+              "signal": "collector"
+            }
+          ],
+          "design_purpose": "在已实装选项间确定今天先做的一件事",
+          "interpretation_boundary": "仅本体中已有的训练、救援者故事、资料库与其他常设游戏体验。需服务器连线，但题目不要求匹配、商城、限时活动或玩家抽取，也不承诺地区服务。"
+        }
+      ]
+    },
+    {
+      "id": "STARSAVIORS07",
+      "number": 7,
+      "scene": "来一轮怎么选",
+      "variants": [
+        {
+          "id": "STARSAVIORS07.V1",
+          "scene": "闪点页签",
+          "text": "打开闪点页，常打的首领能收藏。你这一趟选哪边？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "STARSAVIOR_JULY"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "把常打的置顶，从熟悉的开始",
+              "signal": "systems_builder"
+            },
+            {
+              "id": "B",
+              "label": "翻另一个奖励页，挑没打过的",
+              "signal": "wanderer"
+            }
+          ],
+          "design_purpose": "借助真实关卡菜单，不涉现实动作",
+          "interpretation_boundary": "仅本体中已有的训练、救援者故事、资料库与其他常设游戏体验。需服务器连线，但题目不要求匹配、商城、限时活动或玩家抽取，也不承诺地区服务。"
+        },
+        {
+          "id": "STARSAVIORS07.ALT1",
+          "scene": "星际回廊重复",
+          "text": "一关星际回廊已打过，也符合跳过条件。你今天打算怎么过？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "STARSAVIOR_NEN"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "亲自打，换一套队伍看看效果",
+              "signal": "build_alchemist"
+            },
+            {
+              "id": "B",
+              "label": "用跳过，早点去看还没玩的关",
+              "signal": "pace_flexible"
+            }
+          ],
+          "design_purpose": "借助真实关卡菜单，不涉现实动作",
+          "interpretation_boundary": "仅本体中已有的训练、救援者故事、资料库与其他常设游戏体验。需服务器连线，但题目不要求匹配、商城、限时活动或玩家抽取，也不承诺地区服务。"
+        },
+        {
+          "id": "STARSAVIORS07.ALT2",
+          "scene": "当前作战区",
+          "text": "作战区选择里，正在走的区域被排到了前面。你会点它还是回旧区？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "STARSAVIOR_NOV"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "接着现在的区域，把下一节走完",
+              "signal": "quest_board"
+            },
+            {
+              "id": "B",
+              "label": "回之前的区，看还有没有没完成的部分",
+              "signal": "collector"
+            }
+          ],
+          "design_purpose": "借助真实关卡菜单，不涉现实动作",
+          "interpretation_boundary": "仅本体中已有的训练、救援者故事、资料库与其他常设游戏体验。需服务器连线，但题目不要求匹配、商城、限时活动或玩家抽取，也不承诺地区服务。"
+        }
+      ]
+    },
+    {
+      "id": "STARSAVIORS08",
+      "number": 8,
+      "scene": "再留几分钟",
+      "variants": [
+        {
+          "id": "STARSAVIORS08.V1",
+          "scene": "自动压短旧剧情",
+          "text": "准备再跑一趟自动旅程。你会压短已经看过的剧情吗？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "STARSAVIOR_SYSTEM"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "保留，想再听熟悉角色聊天",
+              "signal": "story_keeper"
+            },
+            {
+              "id": "B",
+              "label": "压短，省时间走到这趟的新片段",
+              "signal": "pace_flexible"
+            }
+          ],
+          "design_purpose": "挑一项游戏里见得到的收尾",
+          "interpretation_boundary": "仅本体中已有的训练、救援者故事、资料库与其他常设游戏体验。需服务器连线，但题目不要求匹配、商城、限时活动或玩家抽取，也不承诺地区服务。"
+        },
+        {
+          "id": "STARSAVIORS08.ALT1",
+          "scene": "出发前看装备",
+          "text": "进入旅程前能直达救援者的物品栏。你这时会先去哪里？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "STARSAVIOR_SEPT"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "先看装备，确认这位带了想用的那件",
+              "signal": "management_status_review"
+            },
+            {
+              "id": "B",
+              "label": "直接开旅程，按原来那套继续",
+              "signal": "practice_seeker"
+            }
+          ],
+          "design_purpose": "挑一项游戏里见得到的收尾",
+          "interpretation_boundary": "仅本体中已有的训练、救援者故事、资料库与其他常设游戏体验。需服务器连线，但题目不要求匹配、商城、限时活动或玩家抽取，也不承诺地区服务。"
+        },
+        {
+          "id": "STARSAVIORS08.ALT2",
+          "scene": "已拿证物选法",
+          "text": "旅程讨伐后，奖励预览里出现一件暂时不想要的证物。你怎么处理？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "STARSAVIOR_SEPT"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "放弃这件，把注意力留给原来的训练方向",
+              "signal": "quest_board"
+            },
+            {
+              "id": "B",
+              "label": "领到手，有时能想出新用途",
+              "signal": "play_inventor"
+            }
+          ],
+          "design_purpose": "挑一项游戏里见得到的收尾",
+          "interpretation_boundary": "仅本体中已有的训练、救援者故事、资料库与其他常设游戏体验。需服务器连线，但题目不要求匹配、商城、限时活动或玩家抽取，也不承诺地区服务。"
+        }
+      ]
+    },
+    {
+      "id": "STARSAVIORS09",
+      "number": 9,
+      "scene": "回想拉维斯塔",
+      "variants": [
+        {
+          "id": "STARSAVIORS09.V1",
+          "scene": "亚瑟菈为什么去",
+          "text": "回想亚瑟菈报名，哪一点让你对她印象最深？",
+          "question_type": "experience_reflection",
+          "source_ids": [
+            "STARSAVIOR_TW"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "她一直想成为传说那样的救援者",
+              "signal": "story_keeper"
+            },
+            {
+              "id": "B",
+              "label": "她总是想到了就先行动",
+              "signal": "role_player"
+            }
+          ],
+          "design_purpose": "回顾角色、起点和主题",
+          "interpretation_boundary": "仅本体中已有的训练、救援者故事、资料库与其他常设游戏体验。需服务器连线，但题目不要求匹配、商城、限时活动或玩家抽取，也不承诺地区服务。"
+        },
+        {
+          "id": "STARSAVIORS09.ALT1",
+          "scene": "阿丽希亚一年考验",
+          "text": "阿丽希亚把旅程定成一年的试炼。你最想重温的是哪部分？",
+          "question_type": "experience_reflection",
+          "source_ids": [
+            "STARSAVIOR_TW"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "一路慢慢看到团员们本来的性格",
+              "signal": "role_player"
+            },
+            {
+              "id": "B",
+              "label": "团员渐渐变得值得托付",
+              "signal": "growth_keeper"
+            }
+          ],
+          "design_purpose": "回顾角色、起点和主题",
+          "interpretation_boundary": "仅本体中已有的训练、救援者故事、资料库与其他常设游戏体验。需服务器连线，但题目不要求匹配、商城、限时活动或玩家抽取，也不承诺地区服务。"
+        },
+        {
+          "id": "STARSAVIORS09.ALT2",
+          "scene": "西部解放者",
+          "text": "回想旅程试炼遇见西部解放者、后来在主线再见。你更在意什么？",
+          "question_type": "experience_reflection",
+          "source_ids": [
+            "STARSAVIOR_STORIES"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "旧面孔再登场时的那点熟悉感",
+              "signal": "story_keeper"
+            },
+            {
+              "id": "B",
+              "label": "才发现几个人相处起来是什么样",
+              "signal": "social_spark"
+            }
+          ],
+          "design_purpose": "回顾角色、起点和主题",
+          "interpretation_boundary": "仅本体中已有的训练、救援者故事、资料库与其他常设游戏体验。需服务器连线，但题目不要求匹配、商城、限时活动或玩家抽取，也不承诺地区服务。"
+        }
+      ]
+    },
+    {
+      "id": "STARSAVIORS10",
+      "number": 10,
+      "scene": "看得见的变化",
+      "variants": [
+        {
+          "id": "STARSAVIORS10.V1",
+          "scene": "档案前后",
+          "text": "回看一前一后两份星辰档案。哪部分最让你觉得有收获？",
+          "question_type": "experience_reflection",
+          "source_ids": [
+            "STARSAVIOR_NOV"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "能把新潜力和手上搭配试在一起",
+              "signal": "build_alchemist"
+            },
+            {
+              "id": "B",
+              "label": "旧旅程里选的训练变成了明白的记录",
+              "signal": "feedback_engine"
+            }
+          ],
+          "design_purpose": "回忆落实在界面上的具体成长",
+          "interpretation_boundary": "仅本体中已有的训练、救援者故事、资料库与其他常设游戏体验。需服务器连线，但题目不要求匹配、商城、限时活动或玩家抽取，也不承诺地区服务。"
+        },
+        {
+          "id": "STARSAVIORS10.ALT1",
+          "scene": "图示与奖励",
+          "text": "看完活动档案的一段旧故事，出来看到主题图示。哪件事对你更有吸引力？",
+          "question_type": "experience_reflection",
+          "source_ids": [
+            "STARSAVIOR_NOV"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "认出图示上画的是哪个片段",
+              "signal": "style_director"
+            },
+            {
+              "id": "B",
+              "label": "把以前错过的那件收藏补回来",
+              "signal": "collector"
+            }
+          ],
+          "design_purpose": "回忆落实在界面上的具体成长",
+          "interpretation_boundary": "仅本体中已有的训练、救援者故事、资料库与其他常设游戏体验。需服务器连线，但题目不要求匹配、商城、限时活动或玩家抽取，也不承诺地区服务。"
+        },
+        {
+          "id": "STARSAVIORS10.ALT2",
+          "scene": "好感称号",
+          "text": "好感度到最高时，收到救援者的专属称号。你为什么会想留着？",
+          "question_type": "experience_reflection",
+          "source_ids": [
+            "STARSAVIOR_SEPT"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "资料里又多了一个可以换的称号",
+              "signal": "collector"
+            },
+            {
+              "id": "B",
+              "label": "想起这一路是怎么慢慢熟起来的",
+              "signal": "social_spark"
+            }
+          ],
+          "design_purpose": "回忆落实在界面上的具体成长",
+          "interpretation_boundary": "仅本体中已有的训练、救援者故事、资料库与其他常设游戏体验。需服务器连线，但题目不要求匹配、商城、限时活动或玩家抽取，也不承诺地区服务。"
+        }
+      ]
+    },
+    {
+      "id": "STARSAVIORS11",
+      "number": 11,
+      "scene": "听起来像哪一段",
+      "variants": [
+        {
+          "id": "STARSAVIORS11.V1",
+          "scene": "以前的旅程插图",
+          "text": "回看一张熟悉救援者的旅程插图，你容易记住哪里？",
+          "question_type": "experience_reflection",
+          "source_ids": [
+            "STARSAVIOR_SEPT"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "她在画里的神情，和平常有点不一样",
+              "signal": "role_player"
+            },
+            {
+              "id": "B",
+              "label": "画里的颜色和景物，看着就认得",
+              "signal": "style_director"
+            }
+          ],
+          "design_purpose": "回顾界面、人物语音和剧情原画",
+          "interpretation_boundary": "仅本体中已有的训练、救援者故事、资料库与其他常设游戏体验。需服务器连线，但题目不要求匹配、商城、限时活动或玩家抽取，也不承诺地区服务。"
+        },
+        {
+          "id": "STARSAVIORS11.ALT1",
+          "scene": "派遣语音",
+          "text": "你在大厅听到斯嘉丽提醒派遣结束，什么最容易让你记住？",
+          "question_type": "experience_reflection",
+          "source_ids": [
+            "STARSAVIOR_NEN"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "听见就知道下一步能收结果了",
+              "signal": "feedback_engine"
+            },
+            {
+              "id": "B",
+              "label": "这句声音像角色在和自己说话",
+              "signal": "role_player"
+            }
+          ],
+          "design_purpose": "回顾界面、人物语音和剧情原画",
+          "interpretation_boundary": "仅本体中已有的训练、救援者故事、资料库与其他常设游戏体验。需服务器连线，但题目不要求匹配、商城、限时活动或玩家抽取，也不承诺地区服务。"
+        },
+        {
+          "id": "STARSAVIORS11.ALT2",
+          "scene": "兰帕迪斯日常",
+          "text": "回想《只有一个真相》的兰帕迪斯日常，你更爱回看什么？",
+          "question_type": "experience_reflection",
+          "source_ids": [
+            "STARSAVIOR_BIO"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "人物在案子之外怎么过日子",
+              "signal": "cozy_resident"
+            },
+            {
+              "id": "B",
+              "label": "话里留下了什么线索还能去想",
+              "signal": "puzzle_breaker"
+            }
+          ],
+          "design_purpose": "回顾界面、人物语音和剧情原画",
+          "interpretation_boundary": "仅本体中已有的训练、救援者故事、资料库与其他常设游戏体验。需服务器连线，但题目不要求匹配、商城、限时活动或玩家抽取，也不承诺地区服务。"
+        }
+      ]
+    },
+    {
+      "id": "STARSAVIORS12",
+      "number": 12,
+      "scene": "再跑一趟的理由",
+      "variants": [
+        {
+          "id": "STARSAVIORS12.V1",
+          "scene": "手练完一整轮",
+          "text": "回想亲自结束一次普通旅程，你对哪一点最满意？",
+          "question_type": "experience_reflection",
+          "source_ids": [
+            "STARSAVIOR_TRAIN"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "看着这趟一路遇到的对话和意外",
+              "signal": "story_keeper"
+            },
+            {
+              "id": "B",
+              "label": "从最早的选择一直把同一位练出来",
+              "signal": "growth_keeper"
+            }
+          ],
+          "design_purpose": "回顾真正存在的长线活动与喜好",
+          "interpretation_boundary": "仅本体中已有的训练、救援者故事、资料库与其他常设游戏体验。需服务器连线，但题目不要求匹配、商城、限时活动或玩家抽取，也不承诺地区服务。"
+        },
+        {
+          "id": "STARSAVIORS12.ALT1",
+          "scene": "工坊装备整理",
+          "text": "回想做齐一个工坊套装，你更在意哪个结果？",
+          "question_type": "experience_reflection",
+          "source_ids": [
+            "STARSAVIOR_NOV"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "零碎装备总算能换成一组",
+              "signal": "collector"
+            },
+            {
+              "id": "B",
+              "label": "能改成另一条培养路线",
+              "signal": "build_alchemist"
+            }
+          ],
+          "design_purpose": "回顾真正存在的长线活动与喜好",
+          "interpretation_boundary": "仅本体中已有的训练、救援者故事、资料库与其他常设游戏体验。需服务器连线，但题目不要求匹配、商城、限时活动或玩家抽取，也不承诺地区服务。"
+        },
+        {
+          "id": "STARSAVIORS12.ALT2",
+          "scene": "旧档案反复打开",
+          "text": "资料库里的旧活动档案已经开了一篇。你再打开时更想做什么？",
+          "question_type": "experience_reflection",
+          "source_ids": [
+            "STARSAVIOR_NOV"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "翻翻活动大堂和边框，重看那时的风格",
+              "signal": "style_director"
+            },
+            {
+              "id": "B",
+              "label": "回看角色说过的一段话",
+              "signal": "story_keeper"
+            }
+          ],
+          "design_purpose": "回顾真正存在的长线活动与喜好",
+          "interpretation_boundary": "仅本体中已有的训练、救援者故事、资料库与其他常设游戏体验。需服务器连线，但题目不要求匹配、商城、限时活动或玩家抽取，也不承诺地区服务。"
+        }
+      ]
+    }
+  ],
+  "version": "0.5.0+b2a9f27d0792"
+}

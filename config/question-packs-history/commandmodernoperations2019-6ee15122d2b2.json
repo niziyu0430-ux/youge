@@ -1,0 +1,1290 @@
+{
+  "id": "commandmodernoperations2019",
+  "title": "指挥现代行动",
+  "game_ids": [
+    "steam-1076160"
+  ],
+  "scope": "2019 原生 Windows 消费版 CMO，Steam 1076160；采用本体公共界面，区别 2013 CMANO、各独立付费剧本和专业版。",
+  "author_review": "source_checked_and_editorially_revised",
+  "player_trial": "not_performed",
+  "status": "released_exploratory",
+  "editorial_notes": [
+    "明确可在本体完成所有题目。B 站中文体验确认通称；资料卡只涉及图示与界面，不涉及参数解析或现实用途。"
+  ],
+  "modes": [
+    {
+      "id": "default",
+      "label": "2019 原生 Windows 消费版 CMO，Steam 1076160；采用本体公共界面，区别 2013 CMANO、各独立付费剧本和专业版。",
+      "initial_variants": {}
+    }
+  ],
+  "slots": [
+    {
+      "id": "COMMANDMODERNOPERATIONS201901",
+      "number": 1,
+      "variants": [
+        {
+          "text": "刚打开 CMO 的剧本列表，你只够玩一会儿。右边有年代、简述和复杂度，先看哪项？",
+          "scene": "select",
+          "question_type": "situational_action",
+          "source_ids": [
+            "CMOO_BASE",
+            "CMOO_SEL"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "看简述，找个自己很想继续读的设定",
+              "signal": "story_keeper"
+            },
+            {
+              "id": "B",
+              "label": "找复杂度低的剧本，尽快进图",
+              "signal": "quest_board"
+            },
+            {
+              "id": "C",
+              "label": "按年代挑，想看看和上次不一样的背景",
+              "signal": "wanderer"
+            }
+          ],
+          "design_purpose": "加载窗口的目录和剧本资料板",
+          "interpretation_boundary": "只解释这次情境的偏好；不由效率、胜负或未体验推断能力与现实人格。",
+          "id": "COMMANDMODERNOPERATIONS201901.V1"
+        },
+        {
+          "text": "选中一个剧本，右边写了地点和来龙去脉。你会做什么？",
+          "scene": "select的另一情境",
+          "question_type": "situational_action",
+          "source_ids": [
+            "CMOO_SEL"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "把简述读完，再点载入",
+              "signal": "story_keeper"
+            },
+            {
+              "id": "B",
+              "label": "先点载入，看看图上呈现什么样",
+              "signal": "feedback_engine"
+            },
+            {
+              "id": "C",
+              "label": "再翻两个简述，找想花时间看的那一个",
+              "signal": "wanderer"
+            }
+          ],
+          "design_purpose": "加载窗口的目录和剧本资料板",
+          "interpretation_boundary": "只解释这次情境的偏好；不由效率、胜负或未体验推断能力与现实人格。",
+          "id": "COMMANDMODERNOPERATIONS201901.ALT1"
+        },
+        {
+          "text": "同一天你手上已有一份存档，也看中本体目录里的新剧本。先打开哪个？",
+          "scene": "select的第三个场景",
+          "question_type": "situational_action",
+          "source_ids": [
+            "CMOO_SEL",
+            "CMOO_UI2"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "先接着旧存档把这一局看完",
+              "signal": "quest_board"
+            },
+            {
+              "id": "B",
+              "label": "开个新剧本读一遍简报",
+              "signal": "wanderer"
+            },
+            {
+              "id": "C",
+              "label": "先对比两个条目的简介再决定",
+              "signal": "puzzle_breaker"
+            }
+          ],
+          "design_purpose": "加载窗口的目录和剧本资料板",
+          "interpretation_boundary": "只解释这次情境的偏好；不由效率、胜负或未体验推断能力与现实人格。",
+          "id": "COMMANDMODERNOPERATIONS201901.ALT2"
+        }
+      ]
+    },
+    {
+      "id": "COMMANDMODERNOPERATIONS201902",
+      "number": 2,
+      "variants": [
+        {
+          "text": "你选的剧本可以换一方，简报页正好有下拉框。第一次打开你会怎样看？",
+          "scene": "brief",
+          "question_type": "situational_action",
+          "source_ids": [
+            "CMOO_SEL",
+            "CMOO_FAQ"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "把两边简报都翻一下，想看看讲法差在哪",
+              "signal": "puzzle_breaker"
+            },
+            {
+              "id": "B",
+              "label": "换到介绍里没写清的一方，想先认识它",
+              "signal": "wanderer"
+            },
+            {
+              "id": "C",
+              "label": "选原先默认的一方，读完就开局",
+              "signal": "quest_board"
+            }
+          ],
+          "design_purpose": "不同剧本的说明书和教学弹窗",
+          "interpretation_boundary": "只解释这次情境的偏好；不由效率、胜负或未体验推断能力与现实人格。",
+          "id": "COMMANDMODERNOPERATIONS201902.V1"
+        },
+        {
+          "text": "第一个教程停下来弹出一大段说明。你接着怎么学？",
+          "scene": "brief的另一情境",
+          "question_type": "situational_action",
+          "source_ids": [
+            "CMOO_FAQ",
+            "CMOO_START"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "只看这一节要求，其他进去再试",
+              "signal": "feedback_engine"
+            },
+            {
+              "id": "B",
+              "label": "回去先重新打开该剧本的短简介",
+              "signal": "quest_board"
+            },
+            {
+              "id": "C",
+              "label": "看完这段再点继续",
+              "signal": "story_keeper"
+            }
+          ],
+          "design_purpose": "不同剧本的说明书和教学弹窗",
+          "interpretation_boundary": "只解释这次情境的偏好；不由效率、胜负或未体验推断能力与现实人格。",
+          "id": "COMMANDMODERNOPERATIONS201902.ALT1"
+        },
+        {
+          "text": "同一个入门教程第二次打开，弹窗和简报都还在。你怎么用？",
+          "scene": "brief的第三个场景",
+          "question_type": "situational_action",
+          "source_ids": [
+            "CMOO_FAQ",
+            "CMOO_START"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "把简报留着对照，中间卡住再查",
+              "signal": "systems_builder"
+            },
+            {
+              "id": "B",
+              "label": "先自己把面板认熟，需要时再找提示",
+              "signal": "wanderer"
+            },
+            {
+              "id": "C",
+              "label": "按教学弹窗一小节一小节做",
+              "signal": "practice_seeker"
+            }
+          ],
+          "design_purpose": "不同剧本的说明书和教学弹窗",
+          "interpretation_boundary": "只解释这次情境的偏好；不由效率、胜负或未体验推断能力与现实人格。",
+          "id": "COMMANDMODERNOPERATIONS201902.ALT2"
+        }
+      ]
+    },
+    {
+      "id": "COMMANDMODERNOPERATIONS201903",
+      "number": 3,
+      "variants": [
+        {
+          "text": "地图上同时刷出好几条消息，你只想看清先后。游戏时钟怎么处理？",
+          "scene": "time",
+          "question_type": "situational_action",
+          "source_ids": [
+            "CMOO_UI1",
+            "CMOO_UI2",
+            "CMOO_BASE"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "留在正常速度，顺着眼前的画面看",
+              "signal": "feedback_engine"
+            },
+            {
+              "id": "B",
+              "label": "先暂停，按顺序把消息读一遍",
+              "signal": "systems_builder"
+            },
+            {
+              "id": "C",
+              "label": "开时步，一次只看一小段变化",
+              "signal": "puzzle_breaker"
+            }
+          ],
+          "design_purpose": "时步和暂停用于观察画面",
+          "interpretation_boundary": "只解释这次情境的偏好；不由效率、胜负或未体验推断能力与现实人格。",
+          "id": "COMMANDMODERNOPERATIONS201903.V1"
+        },
+        {
+          "text": "刚载入一个本体教学剧本，时钟还没走。开始前你想先做什么？",
+          "scene": "time的另一情境",
+          "question_type": "situational_action",
+          "source_ids": [
+            "CMOO_FAQ",
+            "CMOO_MAP",
+            "CMOO_UI1"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "趁停着把自己常看的面板摆好",
+              "signal": "systems_builder"
+            },
+            {
+              "id": "B",
+              "label": "试试画面缩放和几个图层",
+              "signal": "wanderer"
+            },
+            {
+              "id": "C",
+              "label": "把弹窗和剧本简报读清楚",
+              "signal": "story_keeper"
+            }
+          ],
+          "design_purpose": "时步和暂停用于观察画面",
+          "interpretation_boundary": "只解释这次情境的偏好；不由效率、胜负或未体验推断能力与现实人格。",
+          "id": "COMMANDMODERNOPERATIONS201903.ALT1"
+        },
+        {
+          "text": "你回来继续一局，地图看着有点陌生。先暂停整理，还是先让剧本走一小会儿？",
+          "scene": "time的第三个场景",
+          "question_type": "situational_action",
+          "source_ids": [
+            "CMOO_BASE",
+            "CMOO_UI1",
+            "CMOO_UI2"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "用时步走一点点，跟一下画面变化",
+              "signal": "puzzle_breaker"
+            },
+            {
+              "id": "B",
+              "label": "暂停，把日志最上面几条看清楚",
+              "signal": "story_keeper"
+            },
+            {
+              "id": "C",
+              "label": "保持普通速度，现场看变化",
+              "signal": "feedback_engine"
+            }
+          ],
+          "design_purpose": "时步和暂停用于观察画面",
+          "interpretation_boundary": "只解释这次情境的偏好；不由效率、胜负或未体验推断能力与现实人格。",
+          "id": "COMMANDMODERNOPERATIONS201903.ALT2"
+        }
+      ]
+    },
+    {
+      "id": "COMMANDMODERNOPERATIONS201904",
+      "number": 4,
+      "variants": [
+        {
+          "text": "同一片海岸看着发糊，游戏装了卫星底图和地形图。你先用哪张看？",
+          "scene": "layers",
+          "question_type": "situational_action",
+          "source_ids": [
+            "CMOO_MAP",
+            "CMOO_UI1"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "换到卫星图，找熟悉的海岸轮廓",
+              "signal": "style_director"
+            },
+            {
+              "id": "B",
+              "label": "打开地形图，看看山地标法",
+              "signal": "puzzle_breaker"
+            },
+            {
+              "id": "C",
+              "label": "先保留原图，把地名打开认位置",
+              "signal": "systems_builder"
+            }
+          ],
+          "design_purpose": "卫星图、地形图和昼夜背景",
+          "interpretation_boundary": "只解释这次情境的偏好；不由效率、胜负或未体验推断能力与现实人格。",
+          "id": "COMMANDMODERNOPERATIONS201904.V1"
+        },
+        {
+          "text": "游戏里的地图从天亮变暗，旁边还要读窗口文字。你会怎么设画面？",
+          "scene": "layers的另一情境",
+          "question_type": "situational_action",
+          "source_ids": [
+            "CMOO_MAP",
+            "CMOO_UI1"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "保留昼夜变化，觉得更像在这个时间里",
+              "signal": "role_player"
+            },
+            {
+              "id": "B",
+              "label": "关掉昼夜明暗，让底图容易看",
+              "signal": "systems_builder"
+            },
+            {
+              "id": "C",
+              "label": "收起右栏，让界面多留一点地图",
+              "signal": "style_director"
+            }
+          ],
+          "design_purpose": "卫星图、地形图和昼夜背景",
+          "interpretation_boundary": "只解释这次情境的偏好；不由效率、胜负或未体验推断能力与现实人格。",
+          "id": "COMMANDMODERNOPERATIONS201904.ALT1"
+        },
+        {
+          "text": "地图缩到能看见一大片地形，地名显得很挤。你会怎么改？",
+          "scene": "layers的第三个场景",
+          "question_type": "situational_action",
+          "source_ids": [
+            "CMOO_MAP",
+            "CMOO_UI1"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "关掉地名，只看看底图色块",
+              "signal": "style_director"
+            },
+            {
+              "id": "B",
+              "label": "把地图放大，只留想看的那一段",
+              "signal": "wanderer"
+            },
+            {
+              "id": "C",
+              "label": "换成自己习惯的地形底图，再比较",
+              "signal": "systems_builder"
+            }
+          ],
+          "design_purpose": "卫星图、地形图和昼夜背景",
+          "interpretation_boundary": "只解释这次情境的偏好；不由效率、胜负或未体验推断能力与现实人格。",
+          "id": "COMMANDMODERNOPERATIONS201904.ALT2"
+        }
+      ]
+    },
+    {
+      "id": "COMMANDMODERNOPERATIONS201905",
+      "number": 5,
+      "variants": [
+        {
+          "text": "日志里好几类消息混在一起，地图上也会冒气泡。你会怎么读？",
+          "scene": "log",
+          "question_type": "situational_action",
+          "source_ids": [
+            "CMOO_UI1",
+            "CMOO_BASE"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "看地图上的气泡，事情在哪儿一眼能认",
+              "signal": "wanderer"
+            },
+            {
+              "id": "B",
+              "label": "优先读未读消息，再决定要不要回翻",
+              "signal": "quest_board"
+            },
+            {
+              "id": "C",
+              "label": "进日志分组，一类一类过",
+              "signal": "systems_builder"
+            }
+          ],
+          "design_purpose": "消息日志 2.0 的玩家选择",
+          "interpretation_boundary": "只解释这次情境的偏好；不由效率、胜负或未体验推断能力与现实人格。",
+          "id": "COMMANDMODERNOPERATIONS201905.V1"
+        },
+        {
+          "text": "你要给旁边的人看刚才发生的一条游戏事件。你会点日志，还是让他自己找？",
+          "scene": "log的另一情境",
+          "question_type": "situational_action",
+          "source_ids": [
+            "CMOO_UI1",
+            "CMOO_BASE"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "让他从日志上下文自己找",
+              "signal": "puzzle_breaker"
+            },
+            {
+              "id": "B",
+              "label": "把游戏暂住，打开地图上那条气泡一起看",
+              "signal": "social_spark"
+            },
+            {
+              "id": "C",
+              "label": "点消息让画面移过去",
+              "signal": "feedback_engine"
+            }
+          ],
+          "design_purpose": "消息日志 2.0 的玩家选择",
+          "interpretation_boundary": "只解释这次情境的偏好；不由效率、胜负或未体验推断能力与现实人格。",
+          "id": "COMMANDMODERNOPERATIONS201905.ALT1"
+        },
+        {
+          "text": "小屏幕上日志占了地图一角。你更习惯怎么安排？",
+          "scene": "log的第三个场景",
+          "question_type": "situational_action",
+          "source_ids": [
+            "CMOO_UI1"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "让日志常开，随时接着读",
+              "signal": "quest_board"
+            },
+            {
+              "id": "B",
+              "label": "把气泡留着，先腾出看地图的地方",
+              "signal": "style_director"
+            },
+            {
+              "id": "C",
+              "label": "收起来，要回看时再打开",
+              "signal": "systems_builder"
+            }
+          ],
+          "design_purpose": "消息日志 2.0 的玩家选择",
+          "interpretation_boundary": "只解释这次情境的偏好；不由效率、胜负或未体验推断能力与现实人格。",
+          "id": "COMMANDMODERNOPERATIONS201905.ALT2"
+        }
+      ]
+    },
+    {
+      "id": "COMMANDMODERNOPERATIONS201906",
+      "number": 6,
+      "variants": [
+        {
+          "text": "右栏遮了你想看的那片地图，鼠标停上去也能弹简要信息。怎么安排？",
+          "scene": "panels",
+          "question_type": "situational_action",
+          "source_ids": [
+            "CMOO_UI1",
+            "CMOO_UI2"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "把画面再拉开一点，让两个窗口都放得下",
+              "signal": "wanderer"
+            },
+            {
+              "id": "B",
+              "label": "收起右栏，只看悬浮信息",
+              "signal": "systems_builder"
+            },
+            {
+              "id": "C",
+              "label": "让右栏一直在，省得来回切换",
+              "signal": "quest_board"
+            }
+          ],
+          "design_purpose": "右栏、悬浮摘要与小地图",
+          "interpretation_boundary": "只解释这次情境的偏好；不由效率、胜负或未体验推断能力与现实人格。",
+          "id": "COMMANDMODERNOPERATIONS201906.V1"
+        },
+        {
+          "text": "点开详情后，窗口的位置和大小和上次不一样。你会怎样处理？",
+          "scene": "panels的另一情境",
+          "question_type": "situational_action",
+          "source_ids": [
+            "CMOO_FAQ",
+            "CMOO_UI1",
+            "CMOO_UI2"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "先收掉详情，用小地图找回大方向",
+              "signal": "wanderer"
+            },
+            {
+              "id": "B",
+              "label": "先恢复默认，再看看自己记不记得",
+              "signal": "cozy_resident"
+            },
+            {
+              "id": "C",
+              "label": "把常看的窗口摆到眼熟的位置",
+              "signal": "systems_builder"
+            }
+          ],
+          "design_purpose": "右栏、悬浮摘要与小地图",
+          "interpretation_boundary": "只解释这次情境的偏好；不由效率、胜负或未体验推断能力与现实人格。",
+          "id": "COMMANDMODERNOPERATIONS201906.ALT1"
+        },
+        {
+          "text": "地图缩放到只剩局部，小地图还在。你接下来更愿意怎么找回整体？",
+          "scene": "panels的第三个场景",
+          "question_type": "situational_action",
+          "source_ids": [
+            "CMOO_BASE",
+            "CMOO_UI1"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "保留现在的比例，把窗口布局挪开一点",
+              "signal": "systems_builder"
+            },
+            {
+              "id": "B",
+              "label": "先借小地图看自己在哪一角",
+              "signal": "quest_board"
+            },
+            {
+              "id": "C",
+              "label": "把主地图一路缩小，亲眼看轮廓出现",
+              "signal": "wanderer"
+            }
+          ],
+          "design_purpose": "右栏、悬浮摘要与小地图",
+          "interpretation_boundary": "只解释这次情境的偏好；不由效率、胜负或未体验推断能力与现实人格。",
+          "id": "COMMANDMODERNOPERATIONS201906.ALT2"
+        }
+      ]
+    },
+    {
+      "id": "COMMANDMODERNOPERATIONS201907",
+      "number": 7,
+      "variants": [
+        {
+          "text": "你打开游戏资料浏览器，条目旁边还有图片。第一次看你先看哪里？",
+          "scene": "db",
+          "question_type": "situational_action",
+          "source_ids": [
+            "CMOO_FAQ",
+            "CMOO_BASE"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "看看条目图，想记住这个游戏图标对应的外形",
+              "signal": "style_director"
+            },
+            {
+              "id": "B",
+              "label": "先顺着名字翻，认认有哪些目录",
+              "signal": "collector"
+            },
+            {
+              "id": "C",
+              "label": "只看剧本里刚见过的那一个",
+              "signal": "quest_board"
+            }
+          ],
+          "design_purpose": "内置资料浏览器的图片和条目",
+          "interpretation_boundary": "只解释这次情境的偏好；不由效率、胜负或未体验推断能力与现实人格。",
+          "id": "COMMANDMODERNOPERATIONS201907.V1"
+        },
+        {
+          "text": "资料浏览器没关，你又点了地图上的另一个图标。你想怎么用这两个视图？",
+          "scene": "db的另一情境",
+          "question_type": "situational_action",
+          "source_ids": [
+            "CMOO_FAQ",
+            "CMOO_UI1",
+            "CMOO_UI2"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "看右边条目照片怎样换了",
+              "signal": "style_director"
+            },
+            {
+              "id": "B",
+              "label": "收起浏览器，沿着地图界面继续看",
+              "signal": "wanderer"
+            },
+            {
+              "id": "C",
+              "label": "留一点位置同时对照图标和图片",
+              "signal": "puzzle_breaker"
+            }
+          ],
+          "design_purpose": "内置资料浏览器的图片和条目",
+          "interpretation_boundary": "只解释这次情境的偏好；不由效率、胜负或未体验推断能力与现实人格。",
+          "id": "COMMANDMODERNOPERATIONS201907.ALT1"
+        },
+        {
+          "text": "资料页有张外形很特别的图，你已读过这局简报。接下来想怎样逛？",
+          "scene": "db的第三个场景",
+          "question_type": "situational_action",
+          "source_ids": [
+            "CMOO_BASE",
+            "CMOO_FAQ"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "留在资料页，多翻几个没见过的插图",
+              "signal": "collector"
+            },
+            {
+              "id": "B",
+              "label": "回剧本找另一张你认得的游戏图标",
+              "signal": "wanderer"
+            },
+            {
+              "id": "C",
+              "label": "把资料关上，按简报继续这一局",
+              "signal": "quest_board"
+            }
+          ],
+          "design_purpose": "内置资料浏览器的图片和条目",
+          "interpretation_boundary": "只解释这次情境的偏好；不由效率、胜负或未体验推断能力与现实人格。",
+          "id": "COMMANDMODERNOPERATIONS201907.ALT2"
+        }
+      ]
+    },
+    {
+      "id": "COMMANDMODERNOPERATIONS201908",
+      "number": 8,
+      "variants": [
+        {
+          "text": "回到开始页，你的旧剧本能接着玩，快捷剧本也在菜单。今晚选哪个？",
+          "scene": "entry",
+          "question_type": "situational_action",
+          "source_ids": [
+            "CMOO_START",
+            "CMOO_BASE",
+            "CMOO_UI2"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "点快速剧本，换个陌生的小场景",
+              "signal": "wanderer"
+            },
+            {
+              "id": "B",
+              "label": "打开教学，把上一局没看懂的面板再过一遍",
+              "signal": "practice_seeker"
+            },
+            {
+              "id": "C",
+              "label": "从最近载入继续昨天的内容",
+              "signal": "cozy_resident"
+            }
+          ],
+          "design_purpose": "本体快捷入口和存档的取舍",
+          "interpretation_boundary": "只解释这次情境的偏好；不由效率、胜负或未体验推断能力与现实人格。",
+          "id": "COMMANDMODERNOPERATIONS201908.V1"
+        },
+        {
+          "text": "你打算只留一份今天的进度。自动存档有了，要不要另外留一个？",
+          "scene": "entry的另一情境",
+          "question_type": "situational_action",
+          "source_ids": [
+            "CMOO_SEL",
+            "CMOO_FAQ",
+            "CMOO_UI2"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "沿用自动存档，省得整理两份",
+              "signal": "quest_board"
+            },
+            {
+              "id": "B",
+              "label": "先回主菜单看看旧档，再决定留哪份",
+              "signal": "puzzle_breaker"
+            },
+            {
+              "id": "C",
+              "label": "自己命个名字留在存档栏",
+              "signal": "systems_builder"
+            }
+          ],
+          "design_purpose": "本体快捷入口和存档的取舍",
+          "interpretation_boundary": "只解释这次情境的偏好；不由效率、胜负或未体验推断能力与现实人格。",
+          "id": "COMMANDMODERNOPERATIONS201908.ALT1"
+        },
+        {
+          "text": "快捷剧本菜单有好几个现成预设。你从哪种开始挑？",
+          "scene": "entry的第三个场景",
+          "question_type": "situational_action",
+          "source_ids": [
+            "CMOO_START",
+            "CMOO_BASE",
+            "CMOO_HIST"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "挑标题最有意思的，先读背景",
+              "signal": "story_keeper"
+            },
+            {
+              "id": "B",
+              "label": "从头翻一遍，留个下次也认得出来的",
+              "signal": "collector"
+            },
+            {
+              "id": "C",
+              "label": "挑描述最短的，早点打开地图",
+              "signal": "quest_board"
+            }
+          ],
+          "design_purpose": "本体快捷入口和存档的取舍",
+          "interpretation_boundary": "只解释这次情境的偏好；不由效率、胜负或未体验推断能力与现实人格。",
+          "id": "COMMANDMODERNOPERATIONS201908.ALT2"
+        }
+      ]
+    },
+    {
+      "id": "COMMANDMODERNOPERATIONS201909",
+      "number": 9,
+      "variants": [
+        {
+          "text": "想起 CMO 的地图，哪个改变给你留下的印象最深？",
+          "scene": "memory_map",
+          "question_type": "experience_reflection",
+          "source_ids": [
+            "CMOO_MAP",
+            "CMOO_UI1"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "同一张图慢慢变成夜色，像真过了一天",
+              "signal": "role_player"
+            },
+            {
+              "id": "B",
+              "label": "一换卫星图，海岸线就有了样子",
+              "signal": "style_director"
+            },
+            {
+              "id": "C",
+              "label": "一开地名，原来没认出的地方对上了",
+              "signal": "puzzle_breaker"
+            }
+          ],
+          "design_purpose": "地图体验回顾",
+          "interpretation_boundary": "只解释这次情境的偏好；不由效率、胜负或未体验推断能力与现实人格。",
+          "id": "COMMANDMODERNOPERATIONS201909.V1"
+        },
+        {
+          "text": "你第一次把右栏收起来时，最喜欢的是哪点？",
+          "scene": "memory_map的另一情境",
+          "question_type": "experience_reflection",
+          "source_ids": [
+            "CMOO_UI1",
+            "CMOO_UI2"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "切到全图时，之前的缩放层次都看见了",
+              "signal": "wanderer"
+            },
+            {
+              "id": "B",
+              "label": "小屏幕终于也能留一大块给地图",
+              "signal": "style_director"
+            },
+            {
+              "id": "C",
+              "label": "鼠标一停就够看，不必老切窗口",
+              "signal": "systems_builder"
+            }
+          ],
+          "design_purpose": "地图体验回顾",
+          "interpretation_boundary": "只解释这次情境的偏好；不由效率、胜负或未体验推断能力与现实人格。",
+          "id": "COMMANDMODERNOPERATIONS201909.ALT1"
+        },
+        {
+          "text": "只凭截图认出这款游戏，你会先认哪样？",
+          "scene": "memory_map的第三个场景",
+          "question_type": "experience_reflection",
+          "source_ids": [
+            "CMOO_MAP",
+            "CMOO_UI1",
+            "CMOO_UI2"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "分组着色的日志和跳出来的气泡",
+              "signal": "feedback_engine"
+            },
+            {
+              "id": "B",
+              "label": "底图上的昼夜分界和地名",
+              "signal": "style_director"
+            },
+            {
+              "id": "C",
+              "label": "右边悬浮的资料框和地图图标",
+              "signal": "puzzle_breaker"
+            }
+          ],
+          "design_purpose": "地图体验回顾",
+          "interpretation_boundary": "只解释这次情境的偏好；不由效率、胜负或未体验推断能力与现实人格。",
+          "id": "COMMANDMODERNOPERATIONS201909.ALT2"
+        }
+      ]
+    },
+    {
+      "id": "COMMANDMODERNOPERATIONS201910",
+      "number": 10,
+      "variants": [
+        {
+          "text": "有次剧本开场让你看得比预想久。通常是哪东西留住了你？",
+          "scene": "memory_read",
+          "question_type": "experience_reflection",
+          "source_ids": [
+            "CMOO_SEL",
+            "CMOO_UI1"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "开场简报很想读完，看看接下来会怎么变",
+              "signal": "story_keeper"
+            },
+            {
+              "id": "B",
+              "label": "图上的细节比介绍丰富，想再走一圈视图",
+              "signal": "wanderer"
+            },
+            {
+              "id": "C",
+              "label": "想按顺序把新刷出的日志读清",
+              "signal": "puzzle_breaker"
+            }
+          ],
+          "design_purpose": "简报和日志的回顾",
+          "interpretation_boundary": "只解释这次情境的偏好；不由效率、胜负或未体验推断能力与现实人格。",
+          "id": "COMMANDMODERNOPERATIONS201910.V1"
+        },
+        {
+          "text": "回想你看完一段 CMO 教学，哪一刻最像自己会用了？",
+          "scene": "memory_read的另一情境",
+          "question_type": "experience_reflection",
+          "source_ids": [
+            "CMOO_FAQ",
+            "CMOO_UI1",
+            "CMOO_UI2"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "看到剧本字条就知道该从哪个窗口看起",
+              "signal": "quest_board"
+            },
+            {
+              "id": "B",
+              "label": "再多的气泡和日志也不会找丢",
+              "signal": "feedback_engine"
+            },
+            {
+              "id": "C",
+              "label": "一暂停就能自己把几个面板铺好",
+              "signal": "systems_builder"
+            }
+          ],
+          "design_purpose": "简报和日志的回顾",
+          "interpretation_boundary": "只解释这次情境的偏好；不由效率、胜负或未体验推断能力与现实人格。",
+          "id": "COMMANDMODERNOPERATIONS201910.ALT1"
+        },
+        {
+          "text": "同一个剧本有两边的说明，你更享受哪种读法？",
+          "scene": "memory_read的第三个场景",
+          "question_type": "experience_reflection",
+          "source_ids": [
+            "CMOO_SEL",
+            "CMOO_FAQ",
+            "CMOO_UI1"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "按时间顺序把看过的日志串起来",
+              "signal": "puzzle_breaker"
+            },
+            {
+              "id": "B",
+              "label": "两边简报先对着读一次",
+              "signal": "story_keeper"
+            },
+            {
+              "id": "C",
+              "label": "只跟住一个视角，从这方走到结算",
+              "signal": "role_player"
+            }
+          ],
+          "design_purpose": "简报和日志的回顾",
+          "interpretation_boundary": "只解释这次情境的偏好；不由效率、胜负或未体验推断能力与现实人格。",
+          "id": "COMMANDMODERNOPERATIONS201910.ALT2"
+        }
+      ]
+    },
+    {
+      "id": "COMMANDMODERNOPERATIONS201911",
+      "number": 11,
+      "variants": [
+        {
+          "text": "哪类场合让你想起这作的时步最好用？",
+          "scene": "memory_tools",
+          "question_type": "experience_reflection",
+          "source_ids": [
+            "CMOO_UI2",
+            "CMOO_BASE"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "找面板时把时钟停住，手上没那么忙",
+              "signal": "systems_builder"
+            },
+            {
+              "id": "B",
+              "label": "想细看有意思的一段，舍不得一下过去",
+              "signal": "feedback_engine"
+            },
+            {
+              "id": "C",
+              "label": "变化太多，想弄清哪条消息先出现",
+              "signal": "puzzle_breaker"
+            }
+          ],
+          "design_purpose": "PC版独特界面工具的回顾",
+          "interpretation_boundary": "只解释这次情境的偏好；不由效率、胜负或未体验推断能力与现实人格。",
+          "id": "COMMANDMODERNOPERATIONS201911.V1"
+        },
+        {
+          "text": "回想内置档案，你为什么会在游戏里多翻几页？",
+          "scene": "memory_tools的另一情境",
+          "question_type": "experience_reflection",
+          "source_ids": [
+            "CMOO_FAQ",
+            "CMOO_BASE"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "我想把几份相关的文字名字认熟",
+              "signal": "collector"
+            },
+            {
+              "id": "B",
+              "label": "我喜欢从地图一点点顺到新的资料卡",
+              "signal": "wanderer"
+            },
+            {
+              "id": "C",
+              "label": "像素图标点开居然有外形可看",
+              "signal": "style_director"
+            }
+          ],
+          "design_purpose": "PC版独特界面工具的回顾",
+          "interpretation_boundary": "只解释这次情境的偏好；不由效率、胜负或未体验推断能力与现实人格。",
+          "id": "COMMANDMODERNOPERATIONS201911.ALT1"
+        },
+        {
+          "text": "你最靠哪个地方重新接上几天没玩的存档？",
+          "scene": "memory_tools的第三个场景",
+          "question_type": "experience_reflection",
+          "source_ids": [
+            "CMOO_SEL",
+            "CMOO_UI1",
+            "CMOO_UI2"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "剧本简报，再读一遍背景就接上了",
+              "signal": "story_keeper"
+            },
+            {
+              "id": "B",
+              "label": "消息日志，翻到自己上次看到的地方",
+              "signal": "systems_builder"
+            },
+            {
+              "id": "C",
+              "label": "最近载入列表，我认得上回的那个名字",
+              "signal": "quest_board"
+            }
+          ],
+          "design_purpose": "PC版独特界面工具的回顾",
+          "interpretation_boundary": "只解释这次情境的偏好；不由效率、胜负或未体验推断能力与现实人格。",
+          "id": "COMMANDMODERNOPERATIONS201911.ALT2"
+        }
+      ]
+    },
+    {
+      "id": "COMMANDMODERNOPERATIONS201912",
+      "number": 12,
+      "variants": [
+        {
+          "text": "有一小时想回 CMO，你最有可能为了什么开它？",
+          "scene": "memory_replay",
+          "question_type": "experience_reflection",
+          "source_ids": [
+            "CMOO_BASE",
+            "CMOO_SEL",
+            "CMOO_UI1"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "把自己的地图、日志和信息窗布置得更顺",
+              "signal": "systems_builder"
+            },
+            {
+              "id": "B",
+              "label": "看看上次读到一半的剧本后来怎样",
+              "signal": "story_keeper"
+            },
+            {
+              "id": "C",
+              "label": "挑一个以前没点过的本体条目，认识不一样的图",
+              "signal": "wanderer"
+            }
+          ],
+          "design_purpose": "回到本体的不同动机",
+          "interpretation_boundary": "只解释这次情境的偏好；不由效率、胜负或未体验推断能力与现实人格。",
+          "id": "COMMANDMODERNOPERATIONS201912.V1"
+        },
+        {
+          "text": "你玩过几种开场方式，哪种最容易留住你一晚上？",
+          "scene": "memory_replay的另一情境",
+          "question_type": "experience_reflection",
+          "source_ids": [
+            "CMOO_FAQ",
+            "CMOO_SEL",
+            "CMOO_UI2"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "自动读档回原局，把自己留的进度接完",
+              "signal": "quest_board"
+            },
+            {
+              "id": "B",
+              "label": "教程边弹文字边试，做通一节再做一节",
+              "signal": "practice_seeker"
+            },
+            {
+              "id": "C",
+              "label": "从目录挑背景合眼缘的剧本",
+              "signal": "wanderer"
+            }
+          ],
+          "design_purpose": "回到本体的不同动机",
+          "interpretation_boundary": "只解释这次情境的偏好；不由效率、胜负或未体验推断能力与现实人格。",
+          "id": "COMMANDMODERNOPERATIONS201912.ALT1"
+        },
+        {
+          "text": "如果邀请朋友看五分钟，你最想让他懂这作的哪个乐趣？",
+          "scene": "memory_replay的第三个场景",
+          "question_type": "experience_reflection",
+          "source_ids": [
+            "CMOO_MAP",
+            "CMOO_UI1",
+            "CMOO_SEL"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "先读一份游戏简报，再看看剧本打开的第一幕",
+              "signal": "story_keeper"
+            },
+            {
+              "id": "B",
+              "label": "地图从卫星图切成地形图的变化",
+              "signal": "style_director"
+            },
+            {
+              "id": "C",
+              "label": "一条日志能带着视图回到当时的位置",
+              "signal": "feedback_engine"
+            }
+          ],
+          "design_purpose": "回到本体的不同动机",
+          "interpretation_boundary": "只解释这次情境的偏好；不由效率、胜负或未体验推断能力与现实人格。",
+          "id": "COMMANDMODERNOPERATIONS201912.ALT2"
+        }
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "id": "CMOO_BASE",
+      "title": "Matrix 原生 Windows 游戏 Steam App 1076160",
+      "url": "https://store.steampowered.com/app/1076160/Command_Modern_Operations/?l=schinese",
+      "kind": "official_store",
+      "checked_at": "2026-12-01",
+      "supports": [
+        "本体地图、日志 2.0、时步、悬浮信息、最近剧本、快速剧本与 Windows 版本"
+      ],
+      "limits": "不用于证明人格信号；不采用易变价格、伤害或数量。"
+    },
+    {
+      "id": "CMOO_SEL",
+      "title": "Matrix 官方 CMO 电子版手册，选剧本",
+      "url": "https://ftp.matrixgames.com/pub/CommandModernOperations/CMO%20manual%20EBOOK.pdf#page=26",
+      "kind": "official_guide",
+      "checked_at": "2026-12-01",
+      "supports": [
+        "本体加载页三栏、难度/复杂度、时间和描述、侧别简报"
+      ],
+      "limits": "不用于证明人格信号；不采用易变价格、伤害或数量。"
+    },
+    {
+      "id": "CMOO_START",
+      "title": "Matrix 官方 CMO 电子版手册，开始界面",
+      "url": "https://ftp.matrixgames.com/pub/CommandModernOperations/CMO%20manual%20EBOOK.pdf#page=24",
+      "kind": "official_guide",
+      "checked_at": "2026-12-01",
+      "supports": [
+        "快速剧本、教程、开始菜单、剧本定义"
+      ],
+      "limits": "不用于证明人格信号；不采用易变价格、伤害或数量。"
+    },
+    {
+      "id": "CMOO_MAP",
+      "title": "Matrix CMO 官方手册，视图菜单",
+      "url": "https://command.matrixgames.com/manual/05-9-drop-down-menus/",
+      "kind": "official_guide",
+      "checked_at": "2026-12-01",
+      "supports": [
+        "卫星底图、OpenTopoMap、地名、昼夜明暗、全屏和简报"
+      ],
+      "limits": "不用于证明人格信号；不采用易变价格、伤害或数量。"
+    },
+    {
+      "id": "CMOO_UI1",
+      "title": "开发组 CMO 新界面 Part I",
+      "url": "https://command.matrixgames.com/?p=4954",
+      "kind": "official_guide",
+      "checked_at": "2026-12-01",
+      "supports": [
+        "隐藏右栏、可配置消息、日期和日志、彩色消息与小地图"
+      ],
+      "limits": "不用于证明人格信号；不采用易变价格、伤害或数量。"
+    },
+    {
+      "id": "CMOO_UI2",
+      "title": "开发组 CMO 新界面 Part II",
+      "url": "https://command.matrixgames.com/?p=4975",
+      "kind": "official_guide",
+      "checked_at": "2026-12-01",
+      "supports": [
+        "悬浮框、时步、剧本历史等新版功能"
+      ],
+      "limits": "不用于证明人格信号；不采用易变价格、伤害或数量。"
+    },
+    {
+      "id": "CMOO_FAQ",
+      "title": "CMO 开发组咨询页",
+      "url": "https://command.matrixgames.com/?page_id=2920",
+      "kind": "official_guide",
+      "checked_at": "2026-12-01",
+      "supports": [
+        "本体教程弹窗、简报、第二窗口布局重置、档案图和存档"
+      ],
+      "limits": "不用于证明人格信号；不采用易变价格、伤害或数量。"
+    },
+    {
+      "id": "CMOO_HIST",
+      "title": "CMO 官方更新记录",
+      "url": "https://command.matrixgames.com/?page_id=6041",
+      "kind": "official_release",
+      "checked_at": "2026-12-01",
+      "supports": [
+        "额外教程、图层更新、快速剧本模板和照片来源"
+      ],
+      "limits": "不用于证明人格信号；不采用易变价格、伤害或数量。"
+    },
+    {
+      "id": "CMOO_CN",
+      "title": "中文玩家的 CMO 原版主界面实录",
+      "url": "https://www.bilibili.com/video/BV1DJ411j7SJ/",
+      "kind": "firsthand_gameplay",
+      "checked_at": "2026-12-01",
+      "supports": [
+        "常用中文名「指挥现代行动」及同一 Windows 版界面"
+      ],
+      "limits": "不用于证明人格信号；不采用易变价格、伤害或数量。"
+    }
+  ],
+  "version": "0.5.0+6ee15122d2b2"
+}

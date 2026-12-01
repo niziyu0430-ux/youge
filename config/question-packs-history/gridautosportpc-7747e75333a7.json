@@ -1,0 +1,1025 @@
+{
+  "id": "gridautosportpc",
+  "title": "超级房车赛：汽车运动",
+  "game_ids": [
+    "steam-255220"
+  ],
+  "scope": "2014 年 Windows 标准本体，已持有用户的职业、自定义杯、同机分屏和结算回放。",
+  "author_review": "edition_verified_official_mechanics_checked_and_copy_reviewed",
+  "player_trial": "not_performed",
+  "status": "released_exploratory",
+  "editorial_notes": [
+    "中文媒体和玩家通称《超级房车赛：汽车运动》，Steam 原名 GRID Autosport；这是 2014 原版。",
+    "Steam 已下架，EA 关闭已列在线服务，题目仅使用已持有副本中可打开的本地内容。",
+    "排除付费赛道、额外规则和 RaceNet；职业中的 GRID Legends Series 系本作赛制名，题面避同名后作。",
+    "12 道专属加 4 道跨游戏题，最多补问 2 道，每道专属题可换两次。"
+  ],
+  "modes": [
+    {
+      "id": "default",
+      "label": "超级房车赛：汽车运动 · PC 本体",
+      "initial_variants": {}
+    }
+  ],
+  "slots": [
+    {
+      "id": "GASPC01",
+      "number": 1,
+      "scene": "下一季走同一项还是试另一项",
+      "variants": [
+        {
+          "id": "GASPC01.V1",
+          "scene": "房车赛季刚结束",
+          "text": "房车第一季刚结束。你会继续升房车级别，还是赴一个已经能选的耐力赛季？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "GAS_CAREER",
+            "GAS_ACH"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "继续房车，想看看这一项能打到多深",
+              "signal": "growth_keeper"
+            },
+            {
+              "id": "B",
+              "label": "试耐力，想先体验另一项的整个赛季",
+              "signal": "wanderer"
+            }
+          ],
+          "design_purpose": "选择本体职业生涯里的分类专长或综合进展。",
+          "interpretation_boundary": "两个原版赛季均在当前存档显示可选。"
+        },
+        {
+          "id": "GASPC01.ALT1",
+          "scene": "国际 GP 和国际耐力同时开",
+          "text": "国际 GP 锦标赛和国际耐力锦标赛都已解锁。下一季想签哪一项？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "GAS_CAREER",
+            "GAS_ACH",
+            "GAS_ENTRY"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "国际耐力，这次想进另一套长赛节奏",
+              "signal": "wanderer"
+            },
+            {
+              "id": "B",
+              "label": "国际 GP，想看开轮式这边再上一级是什么样",
+              "signal": "quest_board"
+            }
+          ],
+          "design_purpose": "选择本体职业生涯里的分类专长或综合进展。",
+          "interpretation_boundary": "两项均为本体已解锁的比赛，不假定默认可进。"
+        },
+        {
+          "id": "GASPC01.ALT2",
+          "scene": "五项中改装还留空",
+          "text": "你的五类比赛只剩改装赛没跑过一季。你会去补改装，还是继续熟悉的那一类？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "GAS_CAREER",
+            "GAS_ACH"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "补改装，想让五个类别都有自己的记录",
+              "signal": "collector"
+            },
+            {
+              "id": "B",
+              "label": "留在熟悉的类别，想把那边再推近一点",
+              "signal": "growth_keeper"
+            }
+          ],
+          "design_purpose": "选择本体职业生涯里的分类专长或综合进展。",
+          "interpretation_boundary": "只谈主职业的赛季履历，不使用在线等级。"
+        }
+      ]
+    },
+    {
+      "id": "GASPC02",
+      "number": 2,
+      "scene": "邀约放在眼前要选谁",
+      "variants": [
+        {
+          "id": "GASPC02.V1",
+          "scene": "KICKER 和 Ravenwest 同时发来",
+          "text": "房车赛季前，KICKER 和 Ravenwest 都发了邀约。你会先点哪封？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "GAS_TEAM",
+            "GAS_CAREER",
+            "GAS_ACH"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "点 Ravenwest，想先看看追了这么久终于给了什么",
+              "signal": "quest_board"
+            },
+            {
+              "id": "B",
+              "label": "点 KICKER，想看看这支队配给我的车和队友",
+              "signal": "management_status_review"
+            }
+          ],
+          "design_purpose": "比较本体的实名车队邀约及合同选择。",
+          "interpretation_boundary": "以两封真实邀约同在当前生涯为题设。"
+        },
+        {
+          "id": "GASPC02.ALT1",
+          "scene": "常用车还是想试新车",
+          "text": "两份合约都能签。一队配你熟悉的车，另一队的车还没用过。你会选哪份？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "GAS_CAREER",
+            "GAS_PARTNER"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "熟悉的车，想把这季的注意力放回比赛",
+              "signal": "role_player"
+            },
+            {
+              "id": "B",
+              "label": "没用过的车，想体验不同的比赛安排",
+              "signal": "compare_available_setup"
+            }
+          ],
+          "design_purpose": "比较本体的实名车队邀约及合同选择。",
+          "interpretation_boundary": "只用游戏内实际可见的车队配车。"
+        },
+        {
+          "id": "GASPC02.ALT2",
+          "scene": "Monster Energy 刚发来街头邀请",
+          "text": "Monster Energy 发了街头赛邀约，你还可以回旧队继续。你这季想去哪里？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "GAS_TEAM",
+            "GAS_CAREER",
+            "GAS_PARTNER"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "留着旧队，想把上季没办到的做完",
+              "signal": "quest_progress_review"
+            },
+            {
+              "id": "B",
+              "label": "去 Monster Energy，想看新队的目标怎么写",
+              "signal": "available_operation_trial"
+            }
+          ],
+          "design_purpose": "比较本体的实名车队邀约及合同选择。",
+          "interpretation_boundary": "题设两队都有当前比赛邀约，街头赛仅游戏菜单。"
+        }
+      ]
+    },
+    {
+      "id": "GASPC03",
+      "number": 3,
+      "scene": "开赛前只能多做一件事",
+      "variants": [
+        {
+          "id": "GASPC03.V1",
+          "scene": "哈拉马练习和排位之间",
+          "text": "到了哈拉马，赛前还有练习和排位。你只想多开一个环节，先去哪个？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "GAS_TRACK",
+            "GAS_SESSION",
+            "GAS_ACH"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "去练习，想先看看这个版本的哈拉马",
+              "signal": "practice_seeker"
+            },
+            {
+              "id": "B",
+              "label": "去排位，想给自己留个正式起跑位置",
+              "signal": "rank_worker"
+            }
+          ],
+          "design_purpose": "按本体赛前练习、排位和当前目标作时间分配。",
+          "interpretation_boundary": "以两入口在所选生涯比赛当前可用为前提。"
+        },
+        {
+          "id": "GASPC03.ALT1",
+          "scene": "雪邦熟悉但有新目标",
+          "text": "雪邦跑过几回。下一场开始前，你会先看队里这轮的目标，还是先跑一段练习？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "GAS_TRACK",
+            "GAS_CAREER",
+            "GAS_SESSION"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "先开练习，看熟悉的地方今天玩起来怎么样",
+              "signal": "practice_seeker"
+            },
+            {
+              "id": "B",
+              "label": "先翻目标，这一站有什么具体要求想记一下",
+              "signal": "objective_requirement_review"
+            }
+          ],
+          "design_purpose": "按本体赛前练习、排位和当前目标作时间分配。",
+          "interpretation_boundary": "使用已获得的队伍目标及该赛事练习。"
+        },
+        {
+          "id": "GASPC03.ALT2",
+          "scene": "分开看看排位成绩和赛季信息",
+          "text": "排位已经结束。你先想看这次的起跑位，还是算这站对赛季目标有什么关系？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "GAS_ACH",
+            "GAS_CAREER",
+            "GAS_SESSION"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "看起跑位，排的这一节现在想看结果",
+              "signal": "feedback_engine"
+            },
+            {
+              "id": "B",
+              "label": "回想赛季目标，看这场还有哪件事要办",
+              "signal": "quest_progress_review"
+            }
+          ],
+          "design_purpose": "按本体赛前练习、排位和当前目标作时间分配。",
+          "interpretation_boundary": "限原版已完成排位的赛前页面。"
+        }
+      ]
+    },
+    {
+      "id": "GASPC04",
+      "number": 4,
+      "scene": "电台先问什么",
+      "variants": [
+        {
+          "id": "GASPC04.V1",
+          "scene": "个人时间和队友名次",
+          "text": "耐力赛还在跑，电台能报分段时间或队友名次。你先问哪项？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "GAS_RADIO",
+            "GAS_HUD",
+            "GAS_SESSION"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "问队友名次，想知道他那边赛况怎么样",
+              "signal": "social_spark"
+            },
+            {
+              "id": "B",
+              "label": "问分段时间，想知道自己这一段跟前面差多少",
+              "signal": "feedback_engine"
+            }
+          ],
+          "design_purpose": "在车队电台真正可用的消息入口间选择。",
+          "interpretation_boundary": "题设生涯当前同时有两项本地队内电台。"
+        },
+        {
+          "id": "GASPC04.ALT1",
+          "scene": "对手位置和车况",
+          "text": "电台能报车况，也能报对手名次。这场你会先听哪边？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "GAS_RADIO",
+            "GAS_HUD"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "先听车况，这一场的状态刚好想弄清楚",
+              "signal": "management_status_review"
+            },
+            {
+              "id": "B",
+              "label": "先听对手名次，想知道眼下这场是谁领先",
+              "signal": "navigation_information_review"
+            }
+          ],
+          "design_purpose": "在车队电台真正可用的消息入口间选择。",
+          "interpretation_boundary": "只查看游戏数据，不据此描述现实驾驶。"
+        },
+        {
+          "id": "GASPC04.ALT2",
+          "scene": "夜间 HUD 和电台各有提示",
+          "text": "夜间耐力赛里，画面有轮胎状态，队内电台也能播车况。你先看哪条信息？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "GAS_HUD",
+            "GAS_RADIO",
+            "GAS_SESSION"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "听车队报车况，想看看它会概括哪些事",
+              "signal": "game_reference_first"
+            },
+            {
+              "id": "B",
+              "label": "看轮胎提示，想对照刚才和现在的显示",
+              "signal": "management_status_review"
+            }
+          ],
+          "design_purpose": "在车队电台真正可用的消息入口间选择。",
+          "interpretation_boundary": "轮胎显示属于耐力 HUD；两项都在当前生涯可用。"
+        }
+      ]
+    },
+    {
+      "id": "GASPC05",
+      "number": 5,
+      "scene": "自己排一份赛事菜单",
+      "variants": [
+        {
+          "id": "GASPC05.V1",
+          "scene": "这次只选一场还是做个小杯赛",
+          "text": "自定义杯能开单场，也能排几站。你今晚会先开一个赛道还是排成小杯赛？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "GAS_CUP",
+            "GAS_ACH"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "单场，想把这次的车和赛道简单试出来",
+              "signal": "pace_flexible"
+            },
+            {
+              "id": "B",
+              "label": "小杯赛，想看几条不同赛道累积出来的成绩",
+              "signal": "systems_builder"
+            }
+          ],
+          "design_purpose": "用 Custom Cup 试双赛道、赛车分类或单场与杯赛。",
+          "interpretation_boundary": "仅 Windows 本地 Custom Cup 页面。"
+        },
+        {
+          "id": "GASPC05.ALT1",
+          "scene": "本体赛道从哈拉马到旧金山",
+          "text": "自定义菜单里想换口味。你会先开哈拉马的场地项目，还是在旧金山开一场游戏里的街道赛？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "GAS_TRACK",
+            "GAS_CUP",
+            "GAS_ENTRY"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "旧金山，想看看换一座城市赛道是什么感觉",
+              "signal": "wanderer"
+            },
+            {
+              "id": "B",
+              "label": "哈拉马，想回上次跑过的那个场地",
+              "signal": "cozy_resident"
+            }
+          ],
+          "design_purpose": "用 Custom Cup 试双赛道、赛车分类或单场与杯赛。",
+          "interpretation_boundary": "只问已可用的两种本地虚构赛事配置。"
+        },
+        {
+          "id": "GASPC05.ALT2",
+          "scene": "把夜版布兰兹哈奇放在末站",
+          "text": "自定义杯要排最后一站。你会放布兰兹哈奇夜版，还是留白天版跟先前那场对照？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "GAS_TRACK",
+            "GAS_CUP"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "放夜版，最后一场想换个画面",
+              "signal": "style_director"
+            },
+            {
+              "id": "B",
+              "label": "留白天版，想对照相同地点的两场结果",
+              "signal": "practice_seeker"
+            }
+          ],
+          "design_purpose": "用 Custom Cup 试双赛道、赛车分类或单场与杯赛。",
+          "interpretation_boundary": "本体已列该赛道的昼夜配置，所选赛种同时支持两者。"
+        }
+      ]
+    },
+    {
+      "id": "GASPC06",
+      "number": 6,
+      "scene": "看见回闪和回放怎么分配",
+      "variants": [
+        {
+          "id": "GASPC06.V1",
+          "scene": "回闪图标只剩一次",
+          "text": "本地比赛中想重来刚才那一小段，画面还剩一次回闪。你会现在用，还是留到后面？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "GAS_REPLAY",
+            "GAS_HUD"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "留着，先看这场接着会变成什么样",
+              "signal": "pace_flexible"
+            },
+            {
+              "id": "B",
+              "label": "现在用，我想立刻重试刚过去的片段",
+              "signal": "practice_seeker"
+            }
+          ],
+          "design_purpose": "用本地回闪、继续或赛后回看的真实按钮作取舍。",
+          "interpretation_boundary": "回闪可用且次数当前为一，不写游戏之外的处置。"
+        },
+        {
+          "id": "GASPC06.ALT1",
+          "scene": "结果页上的回放入口仍在",
+          "text": "赛后能打开回放。你想慢放看刚才两车的位置变化，还是先读整场的结算？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "GAS_REPLAY",
+            "GAS_CAREER"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "先慢放，我想看看画面里那一下是怎么变的",
+              "signal": "feedback_engine"
+            },
+            {
+              "id": "B",
+              "label": "先读结算，想先看车队的整场结果",
+              "signal": "management_status_review"
+            }
+          ],
+          "design_purpose": "用本地回闪、继续或赛后回看的真实按钮作取舍。",
+          "interpretation_boundary": "只问本体赛后回放和结算页。"
+        },
+        {
+          "id": "GASPC06.ALT2",
+          "scene": "电影回放换一个视角",
+          "text": "车后的回放已经看过了。你会换镜头再看一处记得最清楚的片段，还是回来开下一场？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "GAS_REPLAY",
+            "GAS_CAREER"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "开下一场，刚才的过程记住就行",
+              "signal": "pace_flexible"
+            },
+            {
+              "id": "B",
+              "label": "换镜头，想换个角度看看那段场面",
+              "signal": "style_director"
+            }
+          ],
+          "design_purpose": "用本地回闪、继续或赛后回看的真实按钮作取舍。",
+          "interpretation_boundary": "本局回放尚可播放，无须上传或借助外置录像。"
+        }
+      ]
+    },
+    {
+      "id": "GASPC07",
+      "number": 7,
+      "scene": "同屏赛开几场",
+      "variants": [
+        {
+          "id": "GASPC07.V1",
+          "scene": "朋友已经坐到第二个手柄旁",
+          "text": "同机分屏马上开。你们会只安排一场，还是排五场有一个总结果？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "GAS_CUP",
+            "GAS_ACH"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "安排一场，先让两个人都试一回",
+              "signal": "pace_flexible"
+            },
+            {
+              "id": "B",
+              "label": "排五场，一晚有几个不同的场地玩",
+              "signal": "social_spark"
+            }
+          ],
+          "design_purpose": "比较 Windows 原版同机分屏安排和体验。",
+          "interpretation_boundary": "本体可做单场及五事件本地分屏。"
+        },
+        {
+          "id": "GASPC07.ALT1",
+          "scene": "换人前两位都认识奥多摩",
+          "text": "两人都认识奥多摩，旁边的选项还有雪邦。分屏这回从哪里开？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "GAS_TRACK",
+            "GAS_CUP"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "雪邦，想两个人同时试一处没怎么跑的地图",
+              "signal": "wanderer"
+            },
+            {
+              "id": "B",
+              "label": "奥多摩，想和朋友在共同熟悉的地方比",
+              "signal": "social_spark"
+            }
+          ],
+          "design_purpose": "比较 Windows 原版同机分屏安排和体验。",
+          "interpretation_boundary": "为当前分屏页可选择的两张已启用本地赛道。"
+        },
+        {
+          "id": "GASPC07.ALT2",
+          "scene": "分屏已经有共同的成绩",
+          "text": "分屏杯出结果后朋友还想继续。你会保持刚才的比赛组合重来，还是换另一类赛车？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "GAS_CUP",
+            "GAS_CAREER",
+            "GAS_ACH"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "同一套再来，想让第二次有现成的对照",
+              "signal": "practice_seeker"
+            },
+            {
+              "id": "B",
+              "label": "换赛车类别，想知道今天还能碰到什么玩法",
+              "signal": "available_operation_trial"
+            }
+          ],
+          "design_purpose": "比较 Windows 原版同机分屏安排和体验。",
+          "interpretation_boundary": "仅重设本地自定义项目类别。"
+        }
+      ]
+    },
+    {
+      "id": "GASPC08",
+      "number": 8,
+      "scene": "本体车单先选哪台",
+      "variants": [
+        {
+          "id": "GASPC08.V1",
+          "scene": "Honda Civic 还是另一台房车",
+          "text": "自定义房车赛里有 Honda Civic Touring Car，也有你惯用的那台。先拿哪辆开一局？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "GAS_VEHICLES",
+            "GAS_CUP"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "用惯用的车，想先把这场的目标做好",
+              "signal": "role_player"
+            },
+            {
+              "id": "B",
+              "label": "用 Civic，想看看熟悉赛道配新车会是什么感觉",
+              "signal": "compare_available_setup"
+            }
+          ],
+          "design_purpose": "在 2014 年原版真实车库和同类对手之间取舍。",
+          "interpretation_boundary": "两车均为赛事允许的本体选项。"
+        },
+        {
+          "id": "GASPC08.ALT1",
+          "scene": "两台耐力车分别有项目",
+          "text": "自定义里已找到 Mazda 787B 和 Lola B05/52 对应的项目。你会选有熟悉那台的，还是想试另一台？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "GAS_VEHICLES",
+            "GAS_CUP"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "选熟悉车的那一项，比较想打个已经有预期的项目",
+              "signal": "cozy_resident"
+            },
+            {
+              "id": "B",
+              "label": "换到另一台的项目，想看看两个类别感觉差在哪",
+              "signal": "compare_available_setup"
+            }
+          ],
+          "design_purpose": "在 2014 年原版真实车库和同类对手之间取舍。",
+          "interpretation_boundary": "本体两台车在各自对应的类别可用，不当成可在同一组同时选择。"
+        },
+        {
+          "id": "GASPC08.ALT2",
+          "scene": "把车带去第二个赛道",
+          "text": "已经用 McLaren P1 打过一场。同一场地能挑新车，也能换地方留这辆车。你想怎么排？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "GAS_VEHICLES",
+            "GAS_CUP",
+            "GAS_TRACK"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "留 P1 换场地，想看它去不同地方是什么感觉",
+              "signal": "wanderer"
+            },
+            {
+              "id": "B",
+              "label": "留场地换车，这样更容易记住它们差在哪儿",
+              "signal": "compare_available_setup"
+            }
+          ],
+          "design_purpose": "在 2014 年原版真实车库和同类对手之间取舍。",
+          "interpretation_boundary": "采用当前自定义本体类别允许的择车及赛道配置。"
+        }
+      ]
+    },
+    {
+      "id": "GASPC09",
+      "number": 9,
+      "scene": "职业第一件有意义的事",
+      "variants": [
+        {
+          "id": "GASPC09.V1",
+          "scene": "Ravenwest 终于签了一季",
+          "text": "已经替 Ravenwest 跑完过一季。记得更深的是收到邀约那刻，还是拿这队的车跑完全部赛事？",
+          "question_type": "experience_reflection",
+          "source_ids": [
+            "GAS_TEAM",
+            "GAS_ACH",
+            "GAS_CAREER"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "收到邀约那刻，等它在职业页出现等了好久",
+              "signal": "quest_board"
+            },
+            {
+              "id": "B",
+              "label": "跑完整季的过程，慢慢才把这支队的比赛打顺",
+              "signal": "growth_keeper"
+            }
+          ],
+          "design_purpose": "回顾第一次邀约、车队目标与赛季跨度。",
+          "interpretation_boundary": "以本人曾签过这支队且完成实际赛季为前提。"
+        },
+        {
+          "id": "GASPC09.ALT1",
+          "scene": "两个车队目标第一次完成",
+          "text": "同一季里，车队的两项目标第一次都完成了。你记得最后一场，还是目标页上两行都打勾？",
+          "question_type": "experience_reflection",
+          "source_ids": [
+            "GAS_CAREER",
+            "GAS_ACH"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "目标页两行都亮了，那时才觉得这个赛季圆满了",
+              "signal": "stated_objective_progress"
+            },
+            {
+              "id": "B",
+              "label": "最后一场，到终点时发生的事还记得",
+              "signal": "story_keeper"
+            }
+          ],
+          "design_purpose": "回顾第一次邀约、车队目标与赛季跨度。",
+          "interpretation_boundary": "用本人真实看过的赛季完成状态。"
+        },
+        {
+          "id": "GASPC09.ALT2",
+          "scene": "五类都留下过履历",
+          "text": "五类比赛都打过一季了。回想起来，你更愿意重开一路打下去的那一类，还是重试自己最少玩的那类？",
+          "question_type": "experience_reflection",
+          "source_ids": [
+            "GAS_CAREER",
+            "GAS_ACH"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "开最熟那类，想把它的比赛再往上走一步",
+              "signal": "growth_keeper"
+            },
+            {
+              "id": "B",
+              "label": "重试最少玩的，想知道那支线还有什么",
+              "signal": "wanderer"
+            }
+          ],
+          "design_purpose": "回顾第一次邀约、车队目标与赛季跨度。",
+          "interpretation_boundary": "只回顾各真实本体职业分项。"
+        }
+      ]
+    },
+    {
+      "id": "GASPC10",
+      "number": 10,
+      "scene": "回想一次耐力和一次短比赛",
+      "variants": [
+        {
+          "id": "GASPC10.V1",
+          "scene": "夜间耐力的具体印象",
+          "text": "打完过夜间耐力赛。还记得更多的是灯光照亮赛道，还是最后几圈一直看的状态栏？",
+          "question_type": "experience_reflection",
+          "source_ids": [
+            "GAS_HUD",
+            "GAS_SESSION",
+            "GAS_TRACK"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "状态栏，当时特别想看车况和分段还有什么变化",
+              "signal": "management_status_review"
+            },
+            {
+              "id": "B",
+              "label": "灯光，想起那场时先看到的是夜里的画面",
+              "signal": "style_director"
+            }
+          ],
+          "design_purpose": "回顾真正的耐力显示、分屏和单人自定义时长。",
+          "interpretation_boundary": "本人实际开过夜间耐力并看到相应画面。"
+        },
+        {
+          "id": "GASPC10.ALT1",
+          "scene": "朋友一起打过一个杯赛",
+          "text": "分屏一场和分屏小杯赛你都玩过。更想重来的是一场有输有赢，还是打几站最后算总结果？",
+          "question_type": "experience_reflection",
+          "source_ids": [
+            "GAS_CUP",
+            "GAS_ACH"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "一场，那次很快就跟朋友比出个结果",
+              "signal": "pace_flexible"
+            },
+            {
+              "id": "B",
+              "label": "几站，想看我们整晚的表现怎么变",
+              "signal": "social_spark"
+            }
+          ],
+          "design_purpose": "回顾真正的耐力显示、分屏和单人自定义时长。",
+          "interpretation_boundary": "原版同机使用，不要求增加额外参加人数。"
+        },
+        {
+          "id": "GASPC10.ALT2",
+          "scene": "布兰兹哈奇同一条跑过两种时候",
+          "text": "布兰兹哈奇的白天和夜间都玩过。你现在还会先打开哪一种？",
+          "question_type": "experience_reflection",
+          "source_ids": [
+            "GAS_TRACK",
+            "GAS_CUP"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "夜间，会想起第一次看到它换了样子的感觉",
+              "signal": "style_director"
+            },
+            {
+              "id": "B",
+              "label": "白天，想回我已经熟得能认出细节的画面",
+              "signal": "cozy_resident"
+            }
+          ],
+          "design_purpose": "回顾真正的耐力显示、分屏和单人自定义时长。",
+          "interpretation_boundary": "比较本人实际跑过的本体昼夜。"
+        }
+      ]
+    },
+    {
+      "id": "GASPC11",
+      "number": 11,
+      "scene": "常用设备和回放有什么记忆",
+      "variants": [
+        {
+          "id": "GASPC11.V1",
+          "scene": "一次回闪之后跑过终点",
+          "text": "用过一次回闪后完成那场。你更记得回去试同一段，还是几圈后终于出了一个结果？",
+          "question_type": "experience_reflection",
+          "source_ids": [
+            "GAS_REPLAY",
+            "GAS_HUD"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "回来试同一段，能立刻对照两次挺有意思",
+              "signal": "practice_seeker"
+            },
+            {
+              "id": "B",
+              "label": "最后结果，想知道重来一次对整场留下了什么",
+              "signal": "feedback_engine"
+            }
+          ],
+          "design_purpose": "比较回闪前后的经历、镜头和本体音频选项。",
+          "interpretation_boundary": "只回顾既有本地游戏记录。"
+        },
+        {
+          "id": "GASPC11.ALT1",
+          "scene": "从结果页打开过回放",
+          "text": "有场结果已经忘了，回放里换过的镜头却记得。现在再打开，你想接着换角度，还是从头顺放一次？",
+          "question_type": "experience_reflection",
+          "source_ids": [
+            "GAS_REPLAY"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "从头顺放，想看这场从开赛是怎么变的",
+              "signal": "story_keeper"
+            },
+            {
+              "id": "B",
+              "label": "换角度，想看原来没注意到的地方",
+              "signal": "style_director"
+            }
+          ],
+          "design_purpose": "比较回闪前后的经历、镜头和本体音频选项。",
+          "interpretation_boundary": "回顾当时仍能点开的本场回放。"
+        },
+        {
+          "id": "GASPC11.ALT2",
+          "scene": "耳机音效和小音箱对比",
+          "text": "你试过本体音效里的耳机和小音箱预设。你记得差别最大的是环境声还是车队电台？",
+          "question_type": "experience_reflection",
+          "source_ids": [
+            "GAS_REPLAY",
+            "GAS_RADIO"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "环境声，同一条赛道感觉离我近了些",
+              "signal": "style_director"
+            },
+            {
+              "id": "B",
+              "label": "电台，我更容易分出队友报了什么",
+              "signal": "navigation_information_review"
+            }
+          ],
+          "design_purpose": "比较回闪前后的经历、镜头和本体音频选项。",
+          "interpretation_boundary": "以游戏内实际听过的两种本体音频预设为准。"
+        }
+      ]
+    },
+    {
+      "id": "GASPC12",
+      "number": 12,
+      "scene": "最后更想回哪一场",
+      "variants": [
+        {
+          "id": "GASPC12.V1",
+          "scene": "没有得第一也完成赞助目标",
+          "text": "有场没得第一，却完成了赞助目标。你更想重打争好一点的名次，还是接着找下一项赞助目标？",
+          "question_type": "experience_reflection",
+          "source_ids": [
+            "GAS_CAREER",
+            "GAS_ACH"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "接着看目标，做这些时会找到不同的比赛安排",
+              "signal": "quest_progress_review"
+            },
+            {
+              "id": "B",
+              "label": "重打，我对那次排名还有想试的地方",
+              "signal": "rank_worker"
+            }
+          ],
+          "design_purpose": "回顾各车库项目和非联网进度来源。",
+          "interpretation_boundary": "仅比较本体确有的车队赞助条件和比赛成绩。"
+        },
+        {
+          "id": "GASPC12.ALT1",
+          "scene": "最顺的不是成绩最高的一辆车",
+          "text": "Honda Civic 和后来常用的另一台房车都开过。你更愿意找回熟悉的 Civic，还是换回给你最好名次的那台？",
+          "question_type": "experience_reflection",
+          "source_ids": [
+            "GAS_VEHICLES",
+            "GAS_CAREER",
+            "GAS_CUP"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "找 Civic，回这个游戏就想再碰到它",
+              "signal": "role_player"
+            },
+            {
+              "id": "B",
+              "label": "找成绩好的那一台，想对照自己还能不能跑成那样",
+              "signal": "practice_seeker"
+            }
+          ],
+          "design_purpose": "回顾各车库项目和非联网进度来源。",
+          "interpretation_boundary": "两辆本体车已为本人实际用过。"
+        },
+        {
+          "id": "GASPC12.ALT2",
+          "scene": "自己排的那一杯和车队一季",
+          "text": "打过自定义小杯赛，也完成过一季职业。下次最想接着打开哪边？",
+          "question_type": "experience_reflection",
+          "source_ids": [
+            "GAS_CUP",
+            "GAS_CAREER",
+            "GAS_PARTNER"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "职业档，想看看过去那季让哪些邀约出现",
+              "signal": "growth_keeper"
+            },
+            {
+              "id": "B",
+              "label": "小杯赛，我想把赛事顺序换一下再打",
+              "signal": "systems_builder"
+            }
+          ],
+          "design_purpose": "回顾各车库项目和非联网进度来源。",
+          "interpretation_boundary": "比较本地两种游戏模式。"
+        }
+      ]
+    }
+  ],
+  "version": "0.5.0+7747e75333a7"
+}

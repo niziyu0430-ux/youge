@@ -1,0 +1,996 @@
+{
+  "id": "chickenbattlefieldsteam",
+  "title": "鸡群战场",
+  "game_ids": [
+    "steam-4841480"
+  ],
+  "scope": "chickenbattlefielddevs 的 Steam Windows《鸡群战场》2026 年 7 月单人本体及官方工厂更新。",
+  "author_review": "edition_verified_official_mechanics_checked_and_copy_reviewed",
+  "player_trial": "not_performed",
+  "status": "released_exploratory",
+  "editorial_notes": [
+    "已证实有角色选择、材料经验、基地建设、短局、工业运输和关卡成就。未认证的设备按钮和具体数值不作假设。",
+    "工业版本题同槽都有早期场景可换。"
+  ],
+  "modes": [
+    {
+      "id": "default",
+      "label": "鸡群战场 · Steam Windows",
+      "initial_variants": {}
+    }
+  ],
+  "slots": [
+    {
+      "id": "CHBFS01",
+      "number": 1,
+      "scene": "进谷以后看哪",
+      "variants": [
+        {
+          "id": "CHBFS01.V1",
+          "scene": "谷地先看资源",
+          "text": "刚进克拉克谷，你先看哪儿？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "CHBF_store",
+            "CHBF_hud",
+            "CHBF_lantern"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "认顶栏上那排资源图标",
+              "signal": "management_status_review"
+            },
+            {
+              "id": "B",
+              "label": "先在画面里找到鸡舍旗子",
+              "signal": "wanderer"
+            }
+          ],
+          "design_purpose": "对照核心地图摆设和界面习惯。",
+          "interpretation_boundary": "只解读本作的角色造型、克拉克谷画面、虚构基地经营、资源反馈与短局喜好。"
+        },
+        {
+          "id": "CHBFS01.ALT1",
+          "scene": "红旗在哪儿",
+          "text": "灰石塔上挂着红旗，你会？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "CHBF_lantern"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "先弄清自己所在的那片地",
+              "signal": "navigation_information_review"
+            },
+            {
+              "id": "B",
+              "label": "先看看周围小屋的样子",
+              "signal": "style_director"
+            }
+          ],
+          "design_purpose": "对照核心地图摆设和界面习惯。",
+          "interpretation_boundary": "只解读本作的角色造型、克拉克谷画面、虚构基地经营、资源反馈与短局喜好。"
+        },
+        {
+          "id": "CHBFS01.ALT2",
+          "scene": "第一轮的颜色",
+          "text": "场上亮了几条不同颜色的栏，你先？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "CHBF_hud"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "确认哪条在变化",
+              "signal": "feedback_engine"
+            },
+            {
+              "id": "B",
+              "label": "照着这一轮继续玩",
+              "signal": "quest_board"
+            }
+          ],
+          "design_purpose": "对照核心地图摆设和界面习惯。",
+          "interpretation_boundary": "只解读本作的角色造型、克拉克谷画面、虚构基地经营、资源反馈与短局喜好。"
+        }
+      ]
+    },
+    {
+      "id": "CHBFS02",
+      "number": 2,
+      "scene": "该换只鸡吗",
+      "variants": [
+        {
+          "id": "CHBFS02.V1",
+          "scene": "开局选不同的鸡",
+          "text": "第一次摆出几个角色，你怎么选？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "CHBF_store",
+            "CHBF_hud"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "选一个想仔细了解的角色",
+              "signal": "role_player"
+            },
+            {
+              "id": "B",
+              "label": "选造型最合眼缘的",
+              "signal": "style_director"
+            }
+          ],
+          "design_purpose": "角色可选，关注第一轮或换玩法时的实际选择。",
+          "interpretation_boundary": "只解读本作的角色造型、克拉克谷画面、虚构基地经营、资源反馈与短局喜好。"
+        },
+        {
+          "id": "CHBFS02.ALT1",
+          "scene": "刚结束想换只",
+          "text": "第一轮结束，再开要不要换角色？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "CHBF_store"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "换一只还没试过的鸡",
+              "signal": "play_inventor"
+            },
+            {
+              "id": "B",
+              "label": "先把同一只玩得更熟",
+              "signal": "practice_seeker"
+            }
+          ],
+          "design_purpose": "角色可选，关注第一轮或换玩法时的实际选择。",
+          "interpretation_boundary": "只解读本作的角色造型、克拉克谷画面、虚构基地经营、资源反馈与短局喜好。"
+        },
+        {
+          "id": "CHBFS02.ALT2",
+          "scene": "新角色被看到",
+          "text": "选人时看到没见过的角色，你先干什么？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "CHBF_store"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "先看清样子再决定",
+              "signal": "style_director"
+            },
+            {
+              "id": "B",
+              "label": "直接用一次看看区别",
+              "signal": "play_inventor"
+            }
+          ],
+          "design_purpose": "角色可选，关注第一轮或换玩法时的实际选择。",
+          "interpretation_boundary": "只解读本作的角色造型、克拉克谷画面、虚构基地经营、资源反馈与短局喜好。"
+        }
+      ]
+    },
+    {
+      "id": "CHBFS03",
+      "number": 3,
+      "scene": "基地要先做什么",
+      "variants": [
+        {
+          "id": "CHBFS03.V1",
+          "scene": "材料和基地",
+          "text": "基地附近有材料，你先做什么？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "CHBF_store",
+            "CHBF_hud"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "先去攒点材料经验",
+              "signal": "growth_keeper"
+            },
+            {
+              "id": "B",
+              "label": "先想好基地要往哪儿建",
+              "signal": "systems_builder"
+            }
+          ],
+          "design_purpose": "围绕可收集材料、经验与虚构基地建设。",
+          "interpretation_boundary": "只解读本作的角色造型、克拉克谷画面、虚构基地经营、资源反馈与短局喜好。"
+        },
+        {
+          "id": "CHBFS03.ALT1",
+          "scene": "回来查建设",
+          "text": "用材料做完一次建设，你先看？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "CHBF_store",
+            "CHBF_hud"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "看看手里的材料还够什么",
+              "signal": "management_status_review"
+            },
+            {
+              "id": "B",
+              "label": "看基地新添的东西长什么样",
+              "signal": "style_director"
+            }
+          ],
+          "design_purpose": "围绕可收集材料、经验与虚构基地建设。",
+          "interpretation_boundary": "只解读本作的角色造型、克拉克谷画面、虚构基地经营、资源反馈与短局喜好。"
+        },
+        {
+          "id": "CHBFS03.ALT2",
+          "scene": "第一段经验",
+          "text": "刚靠材料拿到点经验，你会？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "CHBF_store"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "继续攒到下一个成长节点",
+              "signal": "growth_keeper"
+            },
+            {
+              "id": "B",
+              "label": "转头去看看基地周围",
+              "signal": "wanderer"
+            }
+          ],
+          "design_purpose": "围绕可收集材料、经验与虚构基地建设。",
+          "interpretation_boundary": "只解读本作的角色造型、克拉克谷画面、虚构基地经营、资源反馈与短局喜好。"
+        }
+      ]
+    },
+    {
+      "id": "CHBFS04",
+      "number": 4,
+      "scene": "工厂更新的环境",
+      "variants": [
+        {
+          "id": "CHBFS04.V1",
+          "scene": "拐弯的白盒",
+          "text": "白盒子拐进另一条传送带，你会？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "CHBF_factory",
+            "CHBF_cross",
+            "CHBF_hud"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "先去看当前的基地进度",
+              "signal": "quest_board"
+            },
+            {
+              "id": "B",
+              "label": "跟着看它会运到哪头",
+              "signal": "wanderer"
+            }
+          ],
+          "design_purpose": "以可见运输部件决定关注点，同槽也有基础场景。",
+          "interpretation_boundary": "只解读本作的角色造型、克拉克谷画面、虚构基地经营、资源反馈与短局喜好。"
+        },
+        {
+          "id": "CHBFS04.ALT1",
+          "scene": "黄机械旁箱子动",
+          "text": "木箱开始顺着黄箭头走，你先？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "CHBF_factory",
+            "CHBF_boxes"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "多看一眼传送带怎么衔接",
+              "signal": "systems_builder"
+            },
+            {
+              "id": "B",
+              "label": "直接接着走这局",
+              "signal": "pace_flexible"
+            }
+          ],
+          "design_purpose": "以可见运输部件决定关注点，同槽也有基础场景。",
+          "interpretation_boundary": "只解读本作的角色造型、克拉克谷画面、虚构基地经营、资源反馈与短局喜好。"
+        },
+        {
+          "id": "CHBFS04.ALT2",
+          "scene": "灯笼旁的圆标",
+          "text": "石塔旁边先看到一个绿圆图标，你会？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "CHBF_lantern"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "先看看旁边那排红灯笼",
+              "signal": "style_director"
+            },
+            {
+              "id": "B",
+              "label": "瞧清图标里画了什么",
+              "signal": "navigation_information_review"
+            }
+          ],
+          "design_purpose": "以可见运输部件决定关注点，同槽也有基础场景。",
+          "interpretation_boundary": "只解读本作的角色造型、克拉克谷画面、虚构基地经营、资源反馈与短局喜好。"
+        }
+      ]
+    },
+    {
+      "id": "CHBFS05",
+      "number": 5,
+      "scene": "短局怎么花",
+      "variants": [
+        {
+          "id": "CHBFS05.V1",
+          "scene": "还有十几分钟",
+          "text": "只想再玩一小段，你打算？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "CHBF_store",
+            "CHBF_ach"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "开熟悉的一关，看看节奏",
+              "signal": "practice_seeker"
+            },
+            {
+              "id": "B",
+              "label": "先试一关没见过的地形",
+              "signal": "wanderer"
+            }
+          ],
+          "design_purpose": "围绕一局时间做真选择，不锁定后期。",
+          "interpretation_boundary": "只解读本作的角色造型、克拉克谷画面、虚构基地经营、资源反馈与短局喜好。"
+        },
+        {
+          "id": "CHBFS05.ALT1",
+          "scene": "局内停一下",
+          "text": "场上几条进度栏都在变，你会？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "CHBF_hud"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "顺着眼前的节奏继续",
+              "signal": "pace_flexible"
+            },
+            {
+              "id": "B",
+              "label": "先暂停一会儿把符号认清",
+              "signal": "navigation_information_review"
+            }
+          ],
+          "design_purpose": "围绕一局时间做真选择，不锁定后期。",
+          "interpretation_boundary": "只解读本作的角色造型、克拉克谷画面、虚构基地经营、资源反馈与短局喜好。"
+        },
+        {
+          "id": "CHBFS05.ALT2",
+          "scene": "没玩到结束",
+          "text": "这一轮没撑到最后，你准备？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "CHBF_store"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "马上再开一轮熟悉节奏",
+              "signal": "practice_seeker"
+            },
+            {
+              "id": "B",
+              "label": "先停下，留到有空再试",
+              "signal": "pace_flexible"
+            }
+          ],
+          "design_purpose": "围绕一局时间做真选择，不锁定后期。",
+          "interpretation_boundary": "只解读本作的角色造型、克拉克谷画面、虚构基地经营、资源反馈与短局喜好。"
+        }
+      ]
+    },
+    {
+      "id": "CHBFS06",
+      "number": 6,
+      "scene": "走到地标旁",
+      "variants": [
+        {
+          "id": "CHBFS06.V1",
+          "scene": "竹林旁的摊",
+          "text": "走到竹林旁的红白摊，你会？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "CHBF_stall",
+            "CHBF_store"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "先继续当前关卡的进度",
+              "signal": "quest_board"
+            },
+            {
+              "id": "B",
+              "label": "看看远一点还能发现什么",
+              "signal": "wanderer"
+            }
+          ],
+          "design_purpose": "在已见俯视场景中选取探索与推进。",
+          "interpretation_boundary": "只解读本作的角色造型、克拉克谷画面、虚构基地经营、资源反馈与短局喜好。"
+        },
+        {
+          "id": "CHBFS06.ALT1",
+          "scene": "石台上的鸡像",
+          "text": "看到鸡像喷泉，你先看哪里？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "CHBF_statue"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "停一下看看雕的是哪种姿态",
+              "signal": "style_director"
+            },
+            {
+              "id": "B",
+              "label": "瞄一眼地图旁边还有什么",
+              "signal": "wanderer"
+            }
+          ],
+          "design_purpose": "在已见俯视场景中选取探索与推进。",
+          "interpretation_boundary": "只解读本作的角色造型、克拉克谷画面、虚构基地经营、资源反馈与短局喜好。"
+        },
+        {
+          "id": "CHBFS06.ALT2",
+          "scene": "一串彩球",
+          "text": "场边冒出一串彩色气球，你会？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "CHBF_trailer",
+            "CHBF_store"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "继续在原来那片收集材料",
+              "signal": "growth_keeper"
+            },
+            {
+              "id": "B",
+              "label": "绕过去看这个角落",
+              "signal": "wanderer"
+            }
+          ],
+          "design_purpose": "在已见俯视场景中选取探索与推进。",
+          "interpretation_boundary": "只解读本作的角色造型、克拉克谷画面、虚构基地经营、资源反馈与短局喜好。"
+        }
+      ]
+    },
+    {
+      "id": "CHBFS07",
+      "number": 7,
+      "scene": "这轮里试什么",
+      "variants": [
+        {
+          "id": "CHBFS07.V1",
+          "scene": "新的道具认不出",
+          "text": "局内随机给了件没见过的道具，你会？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "CHBF_store"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "先试一次看看游戏反馈",
+              "signal": "play_inventor"
+            },
+            {
+              "id": "B",
+              "label": "先按已经熟悉的节奏来",
+              "signal": "practice_seeker"
+            }
+          ],
+          "design_purpose": "随机变化、固定目标和可见资源的三类决定。",
+          "interpretation_boundary": "只解读本作的角色造型、克拉克谷画面、虚构基地经营、资源反馈与短局喜好。"
+        },
+        {
+          "id": "CHBFS07.ALT1",
+          "scene": "菜丛和工地",
+          "text": "看到红果丛与工地挨着，你注意哪里？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "CHBF_berries",
+            "CHBF_store"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "看看周围哪儿有可收集的材料",
+              "signal": "growth_keeper"
+            },
+            {
+              "id": "B",
+              "label": "先认地标，免得下回认不出",
+              "signal": "wanderer"
+            }
+          ],
+          "design_purpose": "随机变化、固定目标和可见资源的三类决定。",
+          "interpretation_boundary": "只解读本作的角色造型、克拉克谷画面、虚构基地经营、资源反馈与短局喜好。"
+        },
+        {
+          "id": "CHBFS07.ALT2",
+          "scene": "树边红货箱",
+          "text": "经过红货箱和传送带，你想？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "CHBF_delivery",
+            "CHBF_factory"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "看看两段工业画面怎么接上",
+              "signal": "systems_builder"
+            },
+            {
+              "id": "B",
+              "label": "转回去推进本局目标",
+              "signal": "quest_board"
+            }
+          ],
+          "design_purpose": "随机变化、固定目标和可见资源的三类决定。",
+          "interpretation_boundary": "只解读本作的角色造型、克拉克谷画面、虚构基地经营、资源反馈与短局喜好。"
+        }
+      ]
+    },
+    {
+      "id": "CHBFS08",
+      "number": 8,
+      "scene": "玩完该继续哪",
+      "variants": [
+        {
+          "id": "CHBFS08.V1",
+          "scene": "过了一关",
+          "text": "打完一关，接着你更想？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "CHBF_ach",
+            "CHBF_store"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "重开这关换个鸡试试",
+              "signal": "play_inventor"
+            },
+            {
+              "id": "B",
+              "label": "继续往后，凑通关成就",
+              "signal": "rank_worker"
+            }
+          ],
+          "design_purpose": "以已经证实的本体关卡与单局目标续玩。",
+          "interpretation_boundary": "只解读本作的角色造型、克拉克谷画面、虚构基地经营、资源反馈与短局喜好。"
+        },
+        {
+          "id": "CHBFS08.ALT1",
+          "scene": "谷地里没看够",
+          "text": "一轮结束了，什么值得再开？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "CHBF_store",
+            "CHBF_lantern",
+            "CHBF_hud"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "去看没逛到的那段村路",
+              "signal": "wanderer"
+            },
+            {
+              "id": "B",
+              "label": "把没完成的基地进度再推一点",
+              "signal": "systems_builder"
+            }
+          ],
+          "design_purpose": "以已经证实的本体关卡与单局目标续玩。",
+          "interpretation_boundary": "只解读本作的角色造型、克拉克谷画面、虚构基地经营、资源反馈与短局喜好。"
+        },
+        {
+          "id": "CHBFS08.ALT2",
+          "scene": "和上一轮不一样",
+          "text": "这次随机内容变了，你更想先？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "CHBF_store"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "还是先定好自己的基地目标",
+              "signal": "systems_builder"
+            },
+            {
+              "id": "B",
+              "label": "看看给了什么新东西",
+              "signal": "wanderer"
+            }
+          ],
+          "design_purpose": "以已经证实的本体关卡与单局目标续玩。",
+          "interpretation_boundary": "只解读本作的角色造型、克拉克谷画面、虚构基地经营、资源反馈与短局喜好。"
+        }
+      ]
+    },
+    {
+      "id": "CHBFS09",
+      "number": 9,
+      "scene": "谷地图案回忆",
+      "variants": [
+        {
+          "id": "CHBFS09.V1",
+          "scene": "灯笼和红旗",
+          "text": "想起红旗石塔，哪样最有印象？",
+          "question_type": "experience_reflection",
+          "source_ids": [
+            "CHBF_lantern"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "有红灯笼的石头小屋",
+              "signal": "style_director"
+            },
+            {
+              "id": "B",
+              "label": "地图里一眼能认石塔位置",
+              "signal": "feedback_engine"
+            }
+          ],
+          "design_purpose": "回忆关卡中具象的独特美术组合。",
+          "interpretation_boundary": "只解读本作的角色造型、克拉克谷画面、虚构基地经营、资源反馈与短局喜好。"
+        },
+        {
+          "id": "CHBFS09.ALT1",
+          "scene": "竹林与小摊",
+          "text": "竹林边小摊给你什么感觉？",
+          "question_type": "experience_reflection",
+          "source_ids": [
+            "CHBF_stall"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "红白篷和竹子的搭配很好记",
+              "signal": "style_director"
+            },
+            {
+              "id": "B",
+              "label": "想看看旁边有没有别的细节",
+              "signal": "wanderer"
+            }
+          ],
+          "design_purpose": "回忆关卡中具象的独特美术组合。",
+          "interpretation_boundary": "只解读本作的角色造型、克拉克谷画面、虚构基地经营、资源反馈与短局喜好。"
+        },
+        {
+          "id": "CHBFS09.ALT2",
+          "scene": "灰色机器人",
+          "text": "木地板那段出现灰色机器人，最意外的是？",
+          "question_type": "experience_reflection",
+          "source_ids": [
+            "CHBF_trailer"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "屋子不高，放了个这么大的东西",
+              "signal": "style_director"
+            },
+            {
+              "id": "B",
+              "label": "换片景就会碰到新的造型",
+              "signal": "wanderer"
+            }
+          ],
+          "design_purpose": "回忆关卡中具象的独特美术组合。",
+          "interpretation_boundary": "只解读本作的角色造型、克拉克谷画面、虚构基地经营、资源反馈与短局喜好。"
+        }
+      ]
+    },
+    {
+      "id": "CHBFS10",
+      "number": 10,
+      "scene": "工厂和养成回顾",
+      "variants": [
+        {
+          "id": "CHBFS10.V1",
+          "scene": "白盒跑过来",
+          "text": "传送带送白盒子的画面，哪里好看？",
+          "question_type": "experience_reflection",
+          "source_ids": [
+            "CHBF_factory",
+            "CHBF_cross"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "在村落画风里看到在转的设备",
+              "signal": "style_director"
+            },
+            {
+              "id": "B",
+              "label": "拐弯也会沿着黄箭头走",
+              "signal": "feedback_engine"
+            }
+          ],
+          "design_purpose": "回忆看得见的运输与资源路线。",
+          "interpretation_boundary": "只解读本作的角色造型、克拉克谷画面、虚构基地经营、资源反馈与短局喜好。"
+        },
+        {
+          "id": "CHBFS10.ALT1",
+          "scene": "吊机边一个个木箱",
+          "text": "想到工厂的木箱，你更喜欢？",
+          "question_type": "experience_reflection",
+          "source_ids": [
+            "CHBF_boxes",
+            "CHBF_yard",
+            "CHBF_factory"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "不同设备之间真的有东西传过去",
+              "signal": "systems_builder"
+            },
+            {
+              "id": "B",
+              "label": "俯视下能一眼看清每格摆件",
+              "signal": "style_director"
+            }
+          ],
+          "design_purpose": "回忆看得见的运输与资源路线。",
+          "interpretation_boundary": "只解读本作的角色造型、克拉克谷画面、虚构基地经营、资源反馈与短局喜好。"
+        },
+        {
+          "id": "CHBFS10.ALT2",
+          "scene": "捡材料变经验",
+          "text": "这作捡材料会涨经验，你喜欢哪点？",
+          "question_type": "experience_reflection",
+          "source_ids": [
+            "CHBF_store"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "看见什么就想顺路转过去",
+              "signal": "wanderer"
+            },
+            {
+              "id": "B",
+              "label": "每次捡东西都能看见进度",
+              "signal": "feedback_engine"
+            }
+          ],
+          "design_purpose": "回忆看得见的运输与资源路线。",
+          "interpretation_boundary": "只解读本作的角色造型、克拉克谷画面、虚构基地经营、资源反馈与短局喜好。"
+        }
+      ]
+    },
+    {
+      "id": "CHBFS11",
+      "number": 11,
+      "scene": "角色氛围回忆",
+      "variants": [
+        {
+          "id": "CHBFS11.V1",
+          "scene": "鸡舍堡垒",
+          "text": "想起为什么要守鸡舍，哪里打动你？",
+          "question_type": "experience_reflection",
+          "source_ids": [
+            "CHBF_store",
+            "CHBF_lantern"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "鸡群守着自己原本的小家",
+              "signal": "role_player"
+            },
+            {
+              "id": "B",
+              "label": "鸡舍和堡垒竟放一起，挺逗",
+              "signal": "play_inventor"
+            }
+          ],
+          "design_purpose": "看看主角形象与背景故事的兴趣差异。",
+          "interpretation_boundary": "只解读本作的角色造型、克拉克谷画面、虚构基地经营、资源反馈与短局喜好。"
+        },
+        {
+          "id": "CHBFS11.ALT1",
+          "scene": "看见舞龙",
+          "text": "场边那条舞龙样的造型，你记得？",
+          "question_type": "experience_reflection",
+          "source_ids": [
+            "CHBF_trailer"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "没料到会在这里看见它",
+              "signal": "wanderer"
+            },
+            {
+              "id": "B",
+              "label": "红黄配色从绿地上跳出来",
+              "signal": "style_director"
+            }
+          ],
+          "design_purpose": "看看主角形象与背景故事的兴趣差异。",
+          "interpretation_boundary": "只解读本作的角色造型、克拉克谷画面、虚构基地经营、资源反馈与短局喜好。"
+        },
+        {
+          "id": "CHBFS11.ALT2",
+          "scene": "换不同的鸡",
+          "text": "试玩过不同角色，你喜欢什么变化？",
+          "question_type": "experience_reflection",
+          "source_ids": [
+            "CHBF_store",
+            "CHBF_hud"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "每只鸡的样子和气质不同",
+              "signal": "role_player"
+            },
+            {
+              "id": "B",
+              "label": "同一关换一只又可以试新节奏",
+              "signal": "play_inventor"
+            }
+          ],
+          "design_purpose": "看看主角形象与背景故事的兴趣差异。",
+          "interpretation_boundary": "只解读本作的角色造型、克拉克谷画面、虚构基地经营、资源反馈与短局喜好。"
+        }
+      ]
+    },
+    {
+      "id": "CHBFS12",
+      "number": 12,
+      "scene": "再打一盘的原因",
+      "variants": [
+        {
+          "id": "CHBFS12.V1",
+          "scene": "一局不到半小时",
+          "text": "想再开一盘时，你最看重什么？",
+          "question_type": "experience_reflection",
+          "source_ids": [
+            "CHBF_store"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "还想再试一次随机给的东西",
+              "signal": "play_inventor"
+            },
+            {
+              "id": "B",
+              "label": "这局时间不会拖很久",
+              "signal": "pace_flexible"
+            }
+          ],
+          "design_purpose": "本作用于短局、关卡收藏和看基地的分歧。",
+          "interpretation_boundary": "只解读本作的角色造型、克拉克谷画面、虚构基地经营、资源反馈与短局喜好。"
+        },
+        {
+          "id": "CHBFS12.ALT1",
+          "scene": "还差几个关卡",
+          "text": "想到全关通关的成就，你会记挂什么？",
+          "question_type": "experience_reflection",
+          "source_ids": [
+            "CHBF_ach",
+            "CHBF_trailer"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "还有哪些关卡没打上勾",
+              "signal": "collector"
+            },
+            {
+              "id": "B",
+              "label": "想看看后面场景画成什么样",
+              "signal": "wanderer"
+            }
+          ],
+          "design_purpose": "本作用于短局、关卡收藏和看基地的分歧。",
+          "interpretation_boundary": "只解读本作的角色造型、克拉克谷画面、虚构基地经营、资源反馈与短局喜好。"
+        },
+        {
+          "id": "CHBFS12.ALT2",
+          "scene": "重新看鸡舍",
+          "text": "隔了几天想起游戏，你先想到？",
+          "question_type": "experience_reflection",
+          "source_ids": [
+            "CHBF_store",
+            "CHBF_lantern"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "想再挑一次自己喜欢的鸡",
+              "signal": "role_player"
+            },
+            {
+              "id": "B",
+              "label": "想再弄个像样的鸡舍基地",
+              "signal": "systems_builder"
+            }
+          ],
+          "design_purpose": "本作用于短局、关卡收藏和看基地的分歧。",
+          "interpretation_boundary": "只解读本作的角色造型、克拉克谷画面、虚构基地经营、资源反馈与短局喜好。"
+        }
+      ]
+    }
+  ],
+  "version": "0.5.0+8b45956dcdc9"
+}

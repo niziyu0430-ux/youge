@@ -1,0 +1,1030 @@
+{
+  "id": "sonicallstarstransformedpc",
+  "title": "索尼克全明星赛车：变形",
+  "game_ids": [
+    "steam-212480"
+  ],
+  "scope": "2013 Windows 本体已安装可开的巡回赛、杯赛、计时、单场、驾照及同屏。",
+  "author_review": "edition_verified_official_mechanics_checked_and_copy_reviewed",
+  "player_trial": "not_performed",
+  "status": "released_exploratory",
+  "editorial_notes": [
+    "采用中文社区识别名称及 Steam 英文原名，游戏官方 PC 界面无简中。",
+    "覆盖本体与 PC 预置车手，排除扩展赛道、后续作品、手机和任何联机限定玩法。",
+    "12 道专属、4 道跨游戏，最多补问 2 道，专属题各有两道替换。"
+  ],
+  "modes": [
+    {
+      "id": "default",
+      "label": "索尼克全明星赛车：变形 · PC 原版",
+      "initial_variants": {}
+    }
+  ],
+  "slots": [
+    {
+      "id": "SARTPC01",
+      "number": 1,
+      "scene": "今天想开哪种赛",
+      "variants": [
+        {
+          "id": "SARTPC01.V1",
+          "scene": "Ocean View 只想打一场",
+          "text": "今晚只够开一小局。你想单跑 Ocean View，还是开包括它在内的龙杯？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "SART_MODES",
+            "SART_CUPS",
+            "SART_TRACKS"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "单跑，想玩完这一场就收工",
+              "signal": "pace_flexible"
+            },
+            {
+              "id": "B",
+              "label": "开龙杯，想知道连打几张图最后排第几",
+              "signal": "rank_worker"
+            }
+          ],
+          "design_purpose": "选择只打一张图、打完整杯赛以及当场更换赛道。",
+          "interpretation_boundary": "已解锁的单场和龙杯均可以进入。"
+        },
+        {
+          "id": "SARTPC01.ALT1",
+          "scene": "龙杯第一张图没拿到好名次",
+          "text": "龙杯第一场不是你想要的结果。你会把杯赛打完，还是退出用单场重跑 Ocean View？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "SART_MODES",
+            "SART_CUPS",
+            "SART_TRACKS"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "回单场，想把刚才那张跑得更顺一点",
+              "signal": "practice_seeker"
+            },
+            {
+              "id": "B",
+              "label": "继续打杯赛，后面还有图想玩",
+              "signal": "growth_keeper"
+            }
+          ],
+          "design_purpose": "选择只打一张图、打完整杯赛以及当场更换赛道。",
+          "interpretation_boundary": "场景发生在已有分数且可离开杯赛时；不假定杯赛可接续。"
+        },
+        {
+          "id": "SARTPC01.ALT2",
+          "scene": "今晚再开一张不一样的图",
+          "text": "在单场连跑几次 Samba Studios。下一局继续用这张，还是换成已经开放的 Carrier Zone？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "SART_MODES",
+            "SART_TRACKS",
+            "SART_CUPS"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "继续同图，想再试一次上轮没看清的那段",
+              "signal": "practice_seeker"
+            },
+            {
+              "id": "B",
+              "label": "换场地，想看看离开舞台后会变成什么画面",
+              "signal": "wanderer"
+            }
+          ],
+          "design_purpose": "选择只打一张图、打完整杯赛以及当场更换赛道。",
+          "interpretation_boundary": "两张图均可在当前单场菜单选择。"
+        }
+      ]
+    },
+    {
+      "id": "SARTPC02",
+      "number": 2,
+      "scene": "巡回赛地图还剩几个入口",
+      "variants": [
+        {
+          "id": "SARTPC02.V1",
+          "scene": "新章节差一颗星",
+          "text": "巡回赛下一道门还差一颗星。你会回去提高旧关难度，还是找一个已经亮起的新关？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "SART_WORLD",
+            "SART_UNLOCK",
+            "SART_MOD"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "去新关，想看看另一种项目怎么比",
+              "signal": "wanderer"
+            },
+            {
+              "id": "B",
+              "label": "打旧关，目标明确，想把它的下一档拿下来",
+              "signal": "practice_seeker"
+            }
+          ],
+          "design_purpose": "用内置星星和地图回找真实的节点或继续推进。",
+          "interpretation_boundary": "旧关确有可提升的档位，新关已可打开，但本次不保证得星。"
+        },
+        {
+          "id": "SARTPC02.ALT1",
+          "scene": "Amigo 的头像已经能点",
+          "text": "巡回地图上 Amigo 的解锁条件都满足了。你会先开这个角色，还是先去打刚亮的下一场？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "SART_WORLD",
+            "SART_UNLOCK"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "先开 Amigo，想看看这次会开出什么车",
+              "signal": "role_player"
+            },
+            {
+              "id": "B",
+              "label": "先去下一场，想顺着地图多打一关",
+              "signal": "stated_objective_progress"
+            }
+          ],
+          "design_purpose": "用内置星星和地图回找真实的节点或继续推进。",
+          "interpretation_boundary": "题设为选人节点的星数条件与前置比赛都已满足。"
+        },
+        {
+          "id": "SARTPC02.ALT2",
+          "scene": "Seaside Scrap 完成之后",
+          "text": "刚打过 Seaside Scrap，还没够解锁 Shadow 的星。你会先去补星，还是留到以后？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "SART_WORLD",
+            "SART_UNLOCK"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "先打别的巡回项目，改天再回来开这个角色",
+              "signal": "pace_flexible"
+            },
+            {
+              "id": "B",
+              "label": "去补星，下一局就想试用 Shadow",
+              "signal": "self_selected_goal_progress"
+            }
+          ],
+          "design_purpose": "用内置星星和地图回找真实的节点或继续推进。",
+          "interpretation_boundary": "项目已结束，别的本地节点可用；角色本体解锁条件仍以实际界面为准。"
+        }
+      ]
+    },
+    {
+      "id": "SARTPC03",
+      "number": 3,
+      "scene": "巡回关卡想玩哪种",
+      "variants": [
+        {
+          "id": "SARTPC03.V1",
+          "scene": "海空项目还是刚打开的关",
+          "text": "Snaking Skies 是穿环关。你刚漏了几环，下一局重跑它，还是去打能选的普通赛？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "SART_EVENT",
+            "SART_WORLD",
+            "SART_MODES"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "重跑，想在同一个飞行关多穿几个环",
+              "signal": "practice_seeker"
+            },
+            {
+              "id": "B",
+              "label": "去普通赛，今天想和其他车在同一张图上跑",
+              "signal": "rank_worker"
+            }
+          ],
+          "design_purpose": "三个真关卡的时间、环和加速体验。",
+          "interpretation_boundary": "Snaking Skies 为已解锁的本地穿环关。"
+        },
+        {
+          "id": "SARTPC03.ALT1",
+          "scene": "香蕉加速关还可以重开",
+          "text": "Banana Boost 刚好过关。你会提高一档再试，还是去打这一章别的项目？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "SART_WORLD",
+            "SART_EVENT"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "换项目，想接着走本章地图",
+              "signal": "stated_objective_progress"
+            },
+            {
+              "id": "B",
+              "label": "升一档，想看看这张图还留了多少挑战",
+              "signal": "score_goal_attempt"
+            }
+          ],
+          "design_purpose": "三个真关卡的时间、环和加速体验。",
+          "interpretation_boundary": "下一难度和其他项目均已允许进入。"
+        },
+        {
+          "id": "SARTPC03.ALT2",
+          "scene": "Tricky Traffic 后的选择",
+          "text": "Tricky Traffic 倒计时结束了。你会马上再试一次，还是先去看看这章其他赛事？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "SART_WORLD",
+            "SART_EVENT"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "马上再来，想在同一局多过一个检查点",
+              "signal": "practice_seeker"
+            },
+            {
+              "id": "B",
+              "label": "先看别的，刚才一直盯着时间，想换个项目",
+              "signal": "pace_flexible"
+            }
+          ],
+          "design_purpose": "三个真关卡的时间、环和加速体验。",
+          "interpretation_boundary": "只使用架空关卡和个人计时，不谈现实道路。"
+        }
+      ]
+    },
+    {
+      "id": "SARTPC04",
+      "number": 4,
+      "scene": "单人计时看什么",
+      "variants": [
+        {
+          "id": "SARTPC04.V1",
+          "scene": "Ocean View 的开发者幽灵",
+          "text": "Ocean View 的计时里出现内置幽灵。你想再跟它跑一圈，还是回单场玩有名次的一局？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "SART_MODES",
+            "SART_GHOST",
+            "SART_TRACKS"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "去单场，想在一群车一起跑时再看看这张图",
+              "signal": "rank_worker"
+            },
+            {
+              "id": "B",
+              "label": "跟幽灵再跑，想对照它每一次领先的地方",
+              "signal": "practice_seeker"
+            }
+          ],
+          "design_purpose": "真实的开发者幽灵、同一赛道和已开放的玩法。",
+          "interpretation_boundary": "使用本体 Staff Ghost，单场有电脑对手。"
+        },
+        {
+          "id": "SARTPC04.ALT1",
+          "scene": "桑巴计时刚有新纪录",
+          "text": "Samba Studios 单机计时刚缩短了一点。你想连着再试，还是去试从没计时过的 Chilly Castle？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "SART_MODES",
+            "SART_GHOST",
+            "SART_TRACKS"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "再跑一次，想看看刚才那圈能不能重现",
+              "signal": "practice_seeker"
+            },
+            {
+              "id": "B",
+              "label": "去 Chilly Castle，想在计时里熟一张新图",
+              "signal": "wanderer"
+            }
+          ],
+          "design_purpose": "真实的开发者幽灵、同一赛道和已开放的玩法。",
+          "interpretation_boundary": "两图已解锁；只比较游戏内本人结果。"
+        },
+        {
+          "id": "SARTPC04.ALT2",
+          "scene": "龙峡谷慢了一点",
+          "text": "龙峡谷这次比自己的旧纪录慢。你会保持同一车手重跑，还是换个已解锁的车手试？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "SART_MODES",
+            "SART_TRACKS",
+            "SART_MOD"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "换车手，想看看不同的载具怎么过这段",
+              "signal": "compare_available_setup"
+            },
+            {
+              "id": "B",
+              "label": "留同一位，想用同样条件比较自己的两圈",
+              "signal": "practice_seeker"
+            }
+          ],
+          "design_purpose": "真实的开发者幽灵、同一赛道和已开放的玩法。",
+          "interpretation_boundary": "只取本体游戏的计时与选人，不需要排行榜。"
+        }
+      ]
+    },
+    {
+      "id": "SARTPC05",
+      "number": 5,
+      "scene": "选谁和带什么预设",
+      "variants": [
+        {
+          "id": "SARTPC05.V1",
+          "scene": "名单上还有塔尔斯",
+          "text": "单场赛前，索尼克和塔尔斯都能选。你会用熟悉的索尼克，还是看看塔尔斯的变形？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "SART_DETAIL",
+            "SART_TRANSFORM",
+            "SART_MODES"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "用索尼克，想接着玩熟悉的角色",
+              "signal": "role_player"
+            },
+            {
+              "id": "B",
+              "label": "换塔尔斯，好奇他的载具变成什么样",
+              "signal": "play_inventor"
+            }
+          ],
+          "design_purpose": "围绕本体车手和内置车辆预设做区分。",
+          "interpretation_boundary": "两名本体车手都在玩家已可用名单。"
+        },
+        {
+          "id": "SARTPC05.ALT1",
+          "scene": "刚升一级的车辆预设",
+          "text": "常用车手刚解锁一个内置 Mod。下一场你会试这个预设，还是留默认档？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "SART_MOD",
+            "SART_LICENCE"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "留默认，喜欢这辆车之前的感觉",
+              "signal": "cozy_resident"
+            },
+            {
+              "id": "B",
+              "label": "试新预设，想知道它和默认有什么差别",
+              "signal": "compare_available_setup"
+            }
+          ],
+          "design_purpose": "围绕本体车手和内置车辆预设做区分。",
+          "interpretation_boundary": "仅选游戏自带的已解锁 Mod。"
+        },
+        {
+          "id": "SARTPC05.ALT2",
+          "scene": "PC 足球经理客串亮了",
+          "text": "PC 选人页有《足球经理》客串。你今天想试他，还是把常用的 AiAi 带去跑？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "SART_CAST",
+            "SART_DETAIL",
+            "SART_TRACKS"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "换客串，想看看足球造型的车怎么变",
+              "signal": "play_inventor"
+            },
+            {
+              "id": "B",
+              "label": "留 AiAi，想让熟悉的那位再跑一局",
+              "signal": "growth_keeper"
+            }
+          ],
+          "design_purpose": "围绕本体车手和内置车辆预设做区分。",
+          "interpretation_boundary": "两个角色都能在当前 Windows 本体中选择。"
+        }
+      ]
+    },
+    {
+      "id": "SARTPC06",
+      "number": 6,
+      "scene": "想在同一块屏幕上怎么玩",
+      "variants": [
+        {
+          "id": "SARTPC06.V1",
+          "scene": "两个手柄接上了",
+          "text": "朋友坐在同一台电脑前。你会一进本地自定义就选熟图，还是选两个人都没玩过的？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "SART_LOCAL",
+            "SART_MODES",
+            "SART_TRACKS"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "选新图，想看看谁先认出变化",
+              "signal": "wanderer"
+            },
+            {
+              "id": "B",
+              "label": "选熟图，想从两个人都认得的地方开赛",
+              "signal": "social_spark"
+            }
+          ],
+          "design_purpose": "比较本机人数、赛道和单机模式。",
+          "interpretation_boundary": "两位都有已配置的本地输入与共同可选的图。"
+        },
+        {
+          "id": "SARTPC06.ALT1",
+          "scene": "等第三个人准备好了",
+          "text": "本地自定义现在有两个人，还有一个朋友快接好手柄。你会先开始，还是等他一起？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "SART_LOCAL"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "先打一小局，想把手柄和画面熟一下",
+              "signal": "available_operation_trial"
+            },
+            {
+              "id": "B",
+              "label": "等他，想从第一场就三个人一起玩",
+              "signal": "social_spark"
+            }
+          ],
+          "design_purpose": "比较本机人数、赛道和单机模式。",
+          "interpretation_boundary": "本体允许同一台 PC 上的 2 至 4 人，不用线上房间。"
+        },
+        {
+          "id": "SARTPC06.ALT2",
+          "scene": "本地房间赛道还没定",
+          "text": "本地房间里有人想重跑 Dream Valley，有人没见过 Chilly Castle。你会把第一场留给哪张？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "SART_LOCAL",
+            "SART_TRACKS"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "Chilly Castle，想先看看陌生的一张图",
+              "signal": "wanderer"
+            },
+            {
+              "id": "B",
+              "label": "Dream Valley，想让想重跑的人再打一场",
+              "signal": "social_spark"
+            }
+          ],
+          "design_purpose": "比较本机人数、赛道和单机模式。",
+          "interpretation_boundary": "两张赛道已经可用于当前本地赛事。"
+        }
+      ]
+    },
+    {
+      "id": "SARTPC07",
+      "number": 7,
+      "scene": "赛道以后会变成哪一段",
+      "variants": [
+        {
+          "id": "SARTPC07.V1",
+          "scene": "龙峡谷最后一圈变了",
+          "text": "Dragon Canyon 最后一圈的桥和之前不一样。赛后你想重跑看清这个变化，还是换张图？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "SART_TRACKS",
+            "SART_DETAIL",
+            "SART_TRANSFORM"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "重跑，想看清是哪一段把游戏切到了另一种形态",
+              "signal": "navigation_information_review"
+            },
+            {
+              "id": "B",
+              "label": "换图，想看看别的赛道怎么变",
+              "signal": "wanderer"
+            }
+          ],
+          "design_purpose": "用真实变路感受与下局选择，不教现实驾驶。",
+          "interpretation_boundary": "回顾本体地图上的实际桥段和环。"
+        },
+        {
+          "id": "SARTPC07.ALT1",
+          "scene": "想再看水面的桑巴舞台",
+          "text": "Samba Studios 已经玩过陆地和水面。下一场你想在这张图停留一次，还是换去空中段更多的 Dream Valley？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "SART_TRACKS",
+            "SART_THEME",
+            "SART_TRANSFORM"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "换梦之谷，想多体验游戏的飞机形态",
+              "signal": "available_operation_trial"
+            },
+            {
+              "id": "B",
+              "label": "留桑巴，喜欢水面和舞台接起来的画面",
+              "signal": "style_director"
+            }
+          ],
+          "design_purpose": "用真实变路感受与下局选择，不教现实驾驶。",
+          "interpretation_boundary": "按两处本体不同段落的录屏内容。"
+        },
+        {
+          "id": "SARTPC07.ALT2",
+          "scene": "Rogue’s Landing 改了线路",
+          "text": "在 Rogue’s Landing 见过几圈路不一样。跑完你会回到巡回图继续，还是单开它再看一遍？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "SART_TRACKS",
+            "SART_WORLD",
+            "SART_MODES"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "继续巡回，喜欢随着进度见到新关",
+              "signal": "stated_objective_progress"
+            },
+            {
+              "id": "B",
+              "label": "单开，想再看看这张图的几种样子",
+              "signal": "navigation_information_review"
+            }
+          ],
+          "design_purpose": "用真实变路感受与下局选择，不教现实驾驶。",
+          "interpretation_boundary": "玩家已开放同主题轨道的单场。"
+        }
+      ]
+    },
+    {
+      "id": "SARTPC08",
+      "number": 8,
+      "scene": "驾照和菜单看哪一面",
+      "variants": [
+        {
+          "id": "SARTPC08.V1",
+          "scene": "刚拿到一张贴纸",
+          "text": "巡回结束拿了一张贴纸。你会打开驾照看它，还是马上选下一场？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "SART_LICENCE",
+            "SART_MOD",
+            "SART_MODES"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "接下一场，想让今晚的巡回一口气往前走",
+              "signal": "stated_objective_progress"
+            },
+            {
+              "id": "B",
+              "label": "去驾照看，想知道游戏给这段体验记了什么",
+              "signal": "game_recording"
+            }
+          ],
+          "design_purpose": "用具体菜单区分关注进度、保存可见数据与直接开始。",
+          "interpretation_boundary": "获得的贴纸已显示为本地记录。"
+        },
+        {
+          "id": "SARTPC08.ALT1",
+          "scene": "驾照前后两页",
+          "text": "驾照正面已经看过，背面还有统计。你想翻过去看看，还是回主菜单玩一场？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "SART_LICENCE",
+            "SART_MODES"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "翻背面，想看看进度都记录了哪些东西",
+              "signal": "management_status_review"
+            },
+            {
+              "id": "B",
+              "label": "回菜单，想把时间留给再打一场",
+              "signal": "route_choice"
+            }
+          ],
+          "design_purpose": "用具体菜单区分关注进度、保存可见数据与直接开始。",
+          "interpretation_boundary": "仅使用本体本地驾照。"
+        },
+        {
+          "id": "SARTPC08.ALT2",
+          "scene": "音乐跟比赛声音哪边先动",
+          "text": "听过一场 Samba Studios 后，你想先改音乐音量，还是保留音量直接重开？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "SART_MODES",
+            "SART_TRACKS"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "先重开，想留着和上一局一样的声音",
+              "signal": "cozy_resident"
+            },
+            {
+              "id": "B",
+              "label": "先调音乐，想听清楚游戏里自己喜欢的那段",
+              "signal": "creative_option_review"
+            }
+          ],
+          "design_purpose": "用具体菜单区分关注进度、保存可见数据与直接开始。",
+          "interpretation_boundary": "SEGA PC 手册有独立游戏音频设置；不依赖外部播放器。"
+        }
+      ]
+    },
+    {
+      "id": "SARTPC09",
+      "number": 9,
+      "scene": "第一次看到变形",
+      "variants": [
+        {
+          "id": "SARTPC09.V1",
+          "scene": "Ocean View 从车到船",
+          "text": "想起 Ocean View 第一次变成船。你先记得蓝色大环，还是变完后眼前突然是水面？",
+          "question_type": "experience_reflection",
+          "source_ids": [
+            "SART_TRACKS",
+            "SART_TRANSFORM"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "蓝环，后来看到就知道过了会变",
+              "signal": "navigation_information_review"
+            },
+            {
+              "id": "B",
+              "label": "水面，没想到同一场突然换了种画面",
+              "signal": "feedback_engine"
+            }
+          ],
+          "design_purpose": "回顾蓝环后的形态、视觉及玩家记忆。",
+          "interpretation_boundary": "回顾确实玩到的本体蓝环和变形。"
+        },
+        {
+          "id": "SARTPC09.ALT1",
+          "scene": "Carrier Zone 的天空",
+          "text": "Carrier Zone 里上过天也回过水面。你记得的是飞出去那一下，还是赛道后来又接回来的样子？",
+          "question_type": "experience_reflection",
+          "source_ids": [
+            "SART_TRACKS",
+            "SART_TRANSFORM",
+            "SART_THEME"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "赛道接回来，几次变形合起来才像一场完整比赛",
+              "signal": "story_keeper"
+            },
+            {
+              "id": "B",
+              "label": "飞出去的一瞬间，立刻想起游戏第一次给我的感觉",
+              "signal": "feedback_engine"
+            }
+          ],
+          "design_purpose": "回顾蓝环后的形态、视觉及玩家记忆。",
+          "interpretation_boundary": "只回顾本体载具和赛道切换。"
+        },
+        {
+          "id": "SARTPC09.ALT2",
+          "scene": "梦之谷从哪一幕想起",
+          "text": "回想 Dream Valley。你更记得它像 NiGHTS 的梦境，还是那场用飞机跑完整段的体验？",
+          "question_type": "experience_reflection",
+          "source_ids": [
+            "SART_TRACKS",
+            "SART_TRANSFORM"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "记得梦境，颜色和远处的场景很难忘",
+              "signal": "style_director"
+            },
+            {
+              "id": "B",
+              "label": "记得飞机，第一次想把飞行段多玩几遍",
+              "signal": "practice_seeker"
+            }
+          ],
+          "design_purpose": "回顾蓝环后的形态、视觉及玩家记忆。",
+          "interpretation_boundary": "只回顾实际玩的本体赛段。"
+        }
+      ]
+    },
+    {
+      "id": "SARTPC10",
+      "number": 10,
+      "scene": "最让人记住的巡回奖励",
+      "variants": [
+        {
+          "id": "SARTPC10.V1",
+          "scene": "一颗星给地图开了新门",
+          "text": "想起拿到补齐门槛的最后一颗星。你更记得旧关打赢了，还是门后多出一片地图？",
+          "question_type": "experience_reflection",
+          "source_ids": [
+            "SART_WORLD",
+            "SART_UNLOCK",
+            "SART_MOD"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "门后的地图，想起又有一片可以开着看",
+              "signal": "wanderer"
+            },
+            {
+              "id": "B",
+              "label": "打赢旧关，试了好几次终于拿到那一颗",
+              "signal": "practice_seeker"
+            }
+          ],
+          "design_purpose": "回顾星门、飞机挑战与杯赛完成体验。",
+          "interpretation_boundary": "回顾实际完成过的本体星门。"
+        },
+        {
+          "id": "SARTPC10.ALT1",
+          "scene": "穿环关最喜欢哪一段",
+          "text": "你打过 Snaking Skies。你最记得时间条回了一截，还是飞机钻进下一串环时的画面？",
+          "question_type": "experience_reflection",
+          "source_ids": [
+            "SART_EVENT",
+            "SART_WORLD"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "时间条，终于赶上了这一关的节奏",
+              "signal": "score_goal_attempt"
+            },
+            {
+              "id": "B",
+              "label": "那串环，喜欢飞过去时眼前的颜色",
+              "signal": "style_director"
+            }
+          ],
+          "design_purpose": "回顾星门、飞机挑战与杯赛完成体验。",
+          "interpretation_boundary": "只回顾游戏环给出的当场反馈。"
+        },
+        {
+          "id": "SARTPC10.ALT2",
+          "scene": "完整玩过龙杯以后",
+          "text": "龙杯的四张图跑完了。你最先想到的是总榜结算，还是其中一张图让你想单开？",
+          "question_type": "experience_reflection",
+          "source_ids": [
+            "SART_CUPS",
+            "SART_MODES",
+            "SART_TRACKS"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "其中一张图，想回单场看清那段",
+              "signal": "wanderer"
+            },
+            {
+              "id": "B",
+              "label": "总榜结算，一直想看整杯最后的名次",
+              "signal": "rank_worker"
+            }
+          ],
+          "design_purpose": "回顾星门、飞机挑战与杯赛完成体验。",
+          "interpretation_boundary": "本体四场已完成，无在线积分。"
+        }
+      ]
+    },
+    {
+      "id": "SARTPC11",
+      "number": 11,
+      "scene": "为什么记住这个车手",
+      "variants": [
+        {
+          "id": "SARTPC11.V1",
+          "scene": "AiAi 其实来自另一款游戏",
+          "text": "在变形赛车里用过 AiAi。你先记得他是《超级猴子球》的那个角色，还是他开车变形时的样子？",
+          "question_type": "experience_reflection",
+          "source_ids": [
+            "SART_DETAIL",
+            "SART_TRANSFORM"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "他的来历，一看到就想起《超级猴子球》",
+              "signal": "role_player"
+            },
+            {
+              "id": "B",
+              "label": "他那辆车，每次变一下都想看看新角度",
+              "signal": "style_director"
+            }
+          ],
+          "design_purpose": "具体角色、团队来历和内置 Mod 的体验。",
+          "interpretation_boundary": "只回忆在游戏中用过的本体角色和载具。"
+        },
+        {
+          "id": "SARTPC11.ALT1",
+          "scene": "没想到名单上有足球经理",
+          "text": "用过 PC 的《足球经理》客串后，你先记得这位车手完全在意料外，还是比赛时他的载具变化？",
+          "question_type": "experience_reflection",
+          "source_ids": [
+            "SART_CAST",
+            "SART_DETAIL",
+            "SART_TRANSFORM"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "记得载具造型，玩完还想从不同形态再看一次",
+              "signal": "style_director"
+            },
+            {
+              "id": "B",
+              "label": "记得这次客串，看到名单时一时没反应过来",
+              "signal": "play_inventor"
+            }
+          ],
+          "design_purpose": "具体角色、团队来历和内置 Mod 的体验。",
+          "interpretation_boundary": "不涉及其他游戏的功能。"
+        },
+        {
+          "id": "SARTPC11.ALT2",
+          "scene": "Mod 用久了以后",
+          "text": "试过常用角色的内置预设后，最记得刚解锁它，还是有天终于用这档跑顺了一整场？",
+          "question_type": "experience_reflection",
+          "source_ids": [
+            "SART_MOD",
+            "SART_LICENCE"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "刚解锁时，觉得这位车手又多了个可以试的东西",
+              "signal": "growth_keeper"
+            },
+            {
+              "id": "B",
+              "label": "跑顺那场，觉得新预设终于玩习惯了",
+              "signal": "practice_seeker"
+            }
+          ],
+          "design_purpose": "具体角色、团队来历和内置 Mod 的体验。",
+          "interpretation_boundary": "回顾本人实际已解锁并用过的预设。"
+        }
+      ]
+    },
+    {
+      "id": "SARTPC12",
+      "number": 12,
+      "scene": "下次开游戏想做什么",
+      "variants": [
+        {
+          "id": "SARTPC12.V1",
+          "scene": "同屏玩完的那一局",
+          "text": "想起和朋友分屏跑的一场。最想再来的是两个人挑图时互相商量，还是各自在画面里追名次？",
+          "question_type": "experience_reflection",
+          "source_ids": [
+            "SART_LOCAL",
+            "SART_MODES"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "一起比名次，想再跑一局看谁先到",
+              "signal": "rank_worker"
+            },
+            {
+              "id": "B",
+              "label": "一起挑图，想再听听对方会选哪张",
+              "signal": "social_spark"
+            }
+          ],
+          "design_purpose": "单人、同屏和地图内容的长期偏好。",
+          "interpretation_boundary": "回顾同一台电脑上的对局。"
+        },
+        {
+          "id": "SARTPC12.ALT1",
+          "scene": "经典杯的旧图",
+          "text": "经典杯见过 Sunshine Tour。你最想再选这张老图，还是从本作新图里找另一个主题？",
+          "question_type": "experience_reflection",
+          "source_ids": [
+            "SART_CUPS",
+            "SART_TRACKS",
+            "SART_MODES"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "再回 Sunshine Tour，喜欢认出以前见过的地方",
+              "signal": "role_player"
+            },
+            {
+              "id": "B",
+              "label": "去新图，想看看另一个世嘉系列被做成什么样",
+              "signal": "wanderer"
+            }
+          ],
+          "design_purpose": "单人、同屏和地图内容的长期偏好。",
+          "interpretation_boundary": "以玩家确实知道经典杯和其他本地赛道为前提。"
+        },
+        {
+          "id": "SARTPC12.ALT2",
+          "scene": "下一次想要哪种结果",
+          "text": "离开游戏一阵后，你更想打开计时再比一次自己，还是回巡回图把下一关打开？",
+          "question_type": "experience_reflection",
+          "source_ids": [
+            "SART_MODES",
+            "SART_WORLD",
+            "SART_GHOST"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "回巡回，想接着把地图的下一处点开",
+              "signal": "stated_objective_progress"
+            },
+            {
+              "id": "B",
+              "label": "回计时，想看看自己熟悉的那圈还记得多少",
+              "signal": "practice_seeker"
+            }
+          ],
+          "design_purpose": "单人、同屏和地图内容的长期偏好。",
+          "interpretation_boundary": "本体个人记录和巡回进度均为当前存档可见。"
+        }
+      ]
+    }
+  ],
+  "version": "0.5.0+7242dbe2ac95"
+}

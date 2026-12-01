@@ -1,0 +1,1032 @@
+{
+  "id": "nba2kplaygrounds2pc",
+  "title": "NBA 2K 欢乐竞技场2",
+  "game_ids": [
+    "steam-726590"
+  ],
+  "scope": "Windows 已有本体的离线表演赛、三分表演赛、NBA 赛季及球场编辑，包含已实装的免费场地。",
+  "author_review": "edition_verified_official_mechanics_checked_and_copy_reviewed",
+  "player_trial": "not_performed",
+  "status": "released_exploratory",
+  "editorial_notes": [
+    "Steam 标记 2026-02-20 下架、2026-08-20 关闭正式联机。题目只用 2K 明确列出的四种离线模式。",
+    "游戏自带简体、繁体中文界面。作品的简中商店描述称《NBA 2K 欢乐竞技场2》。",
+    "12 道专属题、4 道跨游戏题，最多补问 2 道，每道专属题可换两次。"
+  ],
+  "modes": [
+    {
+      "id": "default",
+      "label": "NBA 2K 欢乐竞技场2 · PC 本地模式",
+      "initial_variants": {}
+    }
+  ],
+  "slots": [
+    {
+      "id": "NBAPG2PC01",
+      "number": 1,
+      "scene": "这局表演赛想怎么开",
+      "variants": [
+        {
+          "id": "NBAPG2PC01.V1",
+          "scene": "三分钟还是先到十五分",
+          "text": "今晚想打一小局。表演赛能设三分钟，也能选先到 15 分。你会怎么开？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "NBAPG2_PC",
+            "NBAPG2_EXHIBIT"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "三分钟，想知道这一局什么时候能收工",
+              "signal": "pace_flexible"
+            },
+            {
+              "id": "B",
+              "label": "先到 15 分，想看看谁先拿到终点分",
+              "signal": "score_goal_attempt"
+            }
+          ],
+          "design_purpose": "改变本地 2 对 2 的结束方式和电脑选项。",
+          "interpretation_boundary": "两种均是本体本地表演赛设置。"
+        },
+        {
+          "id": "NBAPG2PC01.ALT1",
+          "scene": "难度先留原样吗",
+          "text": "上一场在首尔赢得很轻松。下场还留同一球场，你会先提高电脑难度，还是留原设置？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "NBAPG2_COURTS",
+            "NBAPG2_EXHIBIT"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "留原设置，想试试换了队友会有什么变化",
+              "signal": "compare_available_setup"
+            },
+            {
+              "id": "B",
+              "label": "难度调高一档，想打一次更接近的比赛",
+              "signal": "rank_worker"
+            }
+          ],
+          "design_purpose": "改变本地 2 对 2 的结束方式和电脑选项。",
+          "interpretation_boundary": "第二项前提为已可更换己方本体球员。"
+        },
+        {
+          "id": "NBAPG2PC01.ALT2",
+          "scene": "进攻倒计时选哪档",
+          "text": "本地表演赛能改进攻倒计时。第一次和朋友搭档，你会把进攻时间调长一些吗？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "NBAPG2_PC",
+            "NBAPG2_EXHIBIT"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "多留一点，想让第一次搭档的人慢慢熟悉",
+              "signal": "pace_flexible"
+            },
+            {
+              "id": "B",
+              "label": "留原来的，想让这一局继续保持刚才的节奏",
+              "signal": "cozy_resident"
+            }
+          ],
+          "design_purpose": "改变本地 2 对 2 的结束方式和电脑选项。",
+          "interpretation_boundary": "只选择本地对局的两种可用倒计时。"
+        }
+      ]
+    },
+    {
+      "id": "NBAPG2PC02",
+      "number": 2,
+      "scene": "二对二和谁搭",
+      "variants": [
+        {
+          "id": "NBAPG2PC02.V1",
+          "scene": "朋友坐同一台电脑前",
+          "text": "两个人都接上了手柄。表演赛要同队打电脑，还是分两边打一场？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "NBAPG2_PC",
+            "NBAPG2_EXHIBIT",
+            "NBAPG2_HUD"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "分两边，想和朋友各带一组比个结果",
+              "signal": "rank_worker"
+            },
+            {
+              "id": "B",
+              "label": "同队，想看看我们会不会慢慢配合上",
+              "signal": "social_spark"
+            }
+          ],
+          "design_purpose": "同屏配队、AI 对手和虚拟球员组合。",
+          "interpretation_boundary": "先有两个可用的本地输入，按本体本地两种玩法。"
+        },
+        {
+          "id": "NBAPG2PC02.ALT1",
+          "scene": "先挑已拥有的第二人",
+          "text": "已经选了科比，只剩另一个位置。两张都能选，你更想补一个内线，还是选常玩的搭档？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "NBAPG2_LEGENDS",
+            "NBAPG2_ATTR",
+            "NBAPG2_EXHIBIT"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "补个内线，想看看两个人能不能做不同的事",
+              "signal": "systems_builder"
+            },
+            {
+              "id": "B",
+              "label": "选常用搭档，想用这对熟悉的组合再打一局",
+              "signal": "growth_keeper"
+            }
+          ],
+          "design_purpose": "同屏配队、AI 对手和虚拟球员组合。",
+          "interpretation_boundary": "表演模式按本地已有名单；不指定购买球员。"
+        },
+        {
+          "id": "NBAPG2PC02.ALT2",
+          "scene": "两个人试场地",
+          "text": "想带同一对球员去试一个新场地。你会找朋友一起打电脑，还是自己先开一局？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "NBAPG2_PC",
+            "NBAPG2_EXHIBIT",
+            "NBAPG2_COURTS"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "自己开，想随时调整这场的选择",
+              "signal": "pace_flexible"
+            },
+            {
+              "id": "B",
+              "label": "一起打，想和对方同时看看新场是什么样",
+              "signal": "social_spark"
+            }
+          ],
+          "design_purpose": "同屏配队、AI 对手和虚拟球员组合。",
+          "interpretation_boundary": "同一台 PC、两位本地玩家或单人对电脑。"
+        }
+      ]
+    },
+    {
+      "id": "NBAPG2PC03",
+      "number": 3,
+      "scene": "三分赛想比哪一种结果",
+      "variants": [
+        {
+          "id": "NBAPG2PC03.V1",
+          "scene": "只比三分或打一场二对二",
+          "text": "手边有一局的时间。你会开三分表演赛比投篮，还是正常打一场二对二？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "NBAPG2_OFF",
+            "NBAPG2_THREE",
+            "NBAPG2_PC"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "三分赛，想一局只盯着出手和得分",
+              "signal": "score_goal_attempt"
+            },
+            {
+              "id": "B",
+              "label": "二对二，想打一场有队友配合的",
+              "signal": "social_spark"
+            }
+          ],
+          "design_purpose": "真实的一对一、轮次、当场得分选择。",
+          "interpretation_boundary": "两种均为继续开放的本地模式。"
+        },
+        {
+          "id": "NBAPG2PC03.ALT1",
+          "scene": "和朋友三分赛设置轮次",
+          "text": "同屏三分赛在设置里能改轮次。你今天更想一轮定结果，还是打多轮？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "NBAPG2_THREE",
+            "NBAPG2_COUNT",
+            "NBAPG2_HUD"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "多轮，想看两边把一局打熟后会怎样",
+              "signal": "practice_seeker"
+            },
+            {
+              "id": "B",
+              "label": "一轮，想先干脆地比一次",
+              "signal": "pace_flexible"
+            }
+          ],
+          "design_purpose": "真实的一对一、轮次、当场得分选择。",
+          "interpretation_boundary": "只取本地三分表演赛设置，无榜单。"
+        },
+        {
+          "id": "NBAPG2PC03.ALT2",
+          "scene": "刚输一局三分赛",
+          "text": "刚在三分赛输给电脑。接下来想留同一个球员再来，还是换另一位的投篮条试试？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "NBAPG2_THREE",
+            "NBAPG2_HUD",
+            "NBAPG2_ATTR"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "留着，想用同一个人再和上回比分对照",
+              "signal": "practice_seeker"
+            },
+            {
+              "id": "B",
+              "label": "换人，想试试另一位出手条是什么感觉",
+              "signal": "compare_available_setup"
+            }
+          ],
+          "design_purpose": "真实的一对一、轮次、当场得分选择。",
+          "interpretation_boundary": "球员均已经可选；三分电脑对局已能打开。"
+        }
+      ]
+    },
+    {
+      "id": "NBAPG2PC04",
+      "number": 4,
+      "scene": "NBA 赛季要怎么接下去",
+      "variants": [
+        {
+          "id": "NBAPG2PC04.V1",
+          "scene": "赛季开档先选球队",
+          "text": "只打算开一个 NBA 赛季档。你会先选自己熟悉的队，还是找一支从没带过的？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "NBAPG2_SEASON",
+            "NBAPG2_SEASONUI"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "挑新队，想认识游戏里的另一组人",
+              "signal": "wanderer"
+            },
+            {
+              "id": "B",
+              "label": "带熟悉的队，想看看它能不能走到季后赛",
+              "signal": "growth_keeper"
+            }
+          ],
+          "design_purpose": "围绕队伍和常规赛进度决定今晚的比赛。",
+          "interpretation_boundary": "只从本体 NBA Season 可选球队中选。"
+        },
+        {
+          "id": "NBAPG2PC04.ALT1",
+          "scene": "常规赛后两条路",
+          "text": "赛季进了季后赛。今晚还够一场，你想接着打季后赛，还是去表演赛换一对球员？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "NBAPG2_SEASON",
+            "NBAPG2_OFF",
+            "NBAPG2_ATTR"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "接季后赛，想把这支队走到最后",
+              "signal": "growth_keeper"
+            },
+            {
+              "id": "B",
+              "label": "打表演赛，想用赛季里没机会一起选的人",
+              "signal": "wanderer"
+            }
+          ],
+          "design_purpose": "围绕队伍和常规赛进度决定今晚的比赛。",
+          "interpretation_boundary": "两种本地模式分别独立，保留实际赛季进度。"
+        },
+        {
+          "id": "NBAPG2PC04.ALT2",
+          "scene": "看一下赛季表还是开打",
+          "text": "今天继续 NBA 赛季。你会先翻排名表，还是打开下一场？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "NBAPG2_SEASON",
+            "NBAPG2_SEASONUI"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "先打下一场，想顺着上次的进度接着玩",
+              "signal": "stated_objective_progress"
+            },
+            {
+              "id": "B",
+              "label": "先看排名，想知道连赢后球队到了哪儿",
+              "signal": "management_status_review"
+            }
+          ],
+          "design_purpose": "围绕队伍和常规赛进度决定今晚的比赛。",
+          "interpretation_boundary": "赛季表与下一战均为本体已经出现的入口。"
+        }
+      ]
+    },
+    {
+      "id": "NBAPG2PC05",
+      "number": 5,
+      "scene": "选球员时先看哪里",
+      "variants": [
+        {
+          "id": "NBAPG2PC05.V1",
+          "scene": "看名字还是看三分属性",
+          "text": "三分表演赛还没确定人选。乔丹是你喜欢的，另一位的三分属性更高。你选哪个？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "NBAPG2_LEGENDS",
+            "NBAPG2_THREE",
+            "NBAPG2_ATTR"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "选乔丹，想用自己喜欢的球员比一场",
+              "signal": "role_player"
+            },
+            {
+              "id": "B",
+              "label": "选三分高的，想看看这项在游戏里有多明显",
+              "signal": "compare_available_setup"
+            }
+          ],
+          "design_purpose": "已拥有名单、球员特性及招牌动作。",
+          "interpretation_boundary": "所选的两位已经存于玩家本地可用名单。"
+        },
+        {
+          "id": "NBAPG2PC05.ALT1",
+          "scene": "加内特和塔图姆出现在名单",
+          "text": "表演赛可以选加内特和塔图姆。你会按想看的球员搭阵，还是先对比游戏的扣篮和外线属性？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "NBAPG2_LEGENDS",
+            "NBAPG2_ATTR",
+            "NBAPG2_EXHIBIT"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "先看属性，希望两个人在场上各有所长",
+              "signal": "management_status_review"
+            },
+            {
+              "id": "B",
+              "label": "按想看的球员搭，想让两个熟面孔一起上场",
+              "signal": "role_player"
+            }
+          ],
+          "design_purpose": "已拥有名单、球员特性及招牌动作。",
+          "interpretation_boundary": "表演赛本地可用球员组合，两人均已解锁。"
+        },
+        {
+          "id": "NBAPG2PC05.ALT2",
+          "scene": "场下两种出场画面",
+          "text": "给已经能用的欧文选外观。你会先保留熟悉的球衣，还是试试已有的另一件上衣？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "NBAPG2_LEGENDS",
+            "NBAPG2_PC",
+            "NBAPG2_UPDATE"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "留原球衣，看到他出场就能认出来",
+              "signal": "role_player"
+            },
+            {
+              "id": "B",
+              "label": "试另一件，想看卡通角色换上会是什么样",
+              "signal": "creative_edit_trial"
+            }
+          ],
+          "design_purpose": "已拥有名单、球员特性及招牌动作。",
+          "interpretation_boundary": "只用已经能离线选的虚拟服装。"
+        }
+      ]
+    },
+    {
+      "id": "NBAPG2PC06",
+      "number": 6,
+      "scene": "自己做一座球场",
+      "variants": [
+        {
+          "id": "NBAPG2PC06.V1",
+          "scene": "地板和篮架先改哪个",
+          "text": "球场编辑器刚开，你会先换全场地板，还是先从两边的篮架改起？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "NBAPG2_EDITOR",
+            "NBAPG2_EDITORPARTS",
+            "NBAPG2_OFF"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "换篮架，想从会反复看见的细节开始",
+              "signal": "creative_workflow_plan"
+            },
+            {
+              "id": "B",
+              "label": "换地板，想先定下整场是什么样",
+              "signal": "style_director"
+            }
+          ],
+          "design_purpose": "用离线编辑器里真实的区域选择、预览与保存。",
+          "interpretation_boundary": "只用本地已可选的场地部件。"
+        },
+        {
+          "id": "NBAPG2PC06.ALT1",
+          "scene": "三分区和线条颜色",
+          "text": "自做球场的地板选好了。你下一步要把三分区做显眼一点，还是先试整场的线条？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "NBAPG2_EDITOR",
+            "NBAPG2_EDITORPARTS"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "先做三分区，想让最喜欢的那块好认",
+              "signal": "style_director"
+            },
+            {
+              "id": "B",
+              "label": "先试线条，想看看全场的颜色搭不搭",
+              "signal": "creative_option_review"
+            }
+          ],
+          "design_purpose": "用离线编辑器里真实的区域选择、预览与保存。",
+          "interpretation_boundary": "仅使用游戏场地图案编辑。"
+        },
+        {
+          "id": "NBAPG2PC06.ALT2",
+          "scene": "改完是预览还是另做一张",
+          "text": "做完第一张球场。你会先在预览里多看一遍，还是去空槽做另一种风格？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "NBAPG2_EDITOR",
+            "NBAPG2_EDITORPARTS"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "去空槽，想把第二种配色也做出来",
+              "signal": "creative_edit_trial"
+            },
+            {
+              "id": "B",
+              "label": "先预览，想检查篮架和横幅放在一起是什么样",
+              "signal": "scene_inspection"
+            }
+          ],
+          "design_purpose": "用离线编辑器里真实的区域选择、预览与保存。",
+          "interpretation_boundary": "已有第一张存档且确实留有一个空槽。"
+        }
+      ]
+    },
+    {
+      "id": "NBAPG2PC07",
+      "number": 7,
+      "scene": "今晚想在哪块地板上打",
+      "variants": [
+        {
+          "id": "NBAPG2PC07.V1",
+          "scene": "地铁和火星都亮了",
+          "text": "纽约地铁和火星都能开表演赛。今天你想在哪儿打？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "NBAPG2_UPDATE",
+            "NBAPG2_EXHIBIT",
+            "NBAPG2_OFF"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "去地铁，想在一眼就能认出来的城市场景里玩",
+              "signal": "role_player"
+            },
+            {
+              "id": "B",
+              "label": "去火星，想看二对二放进奇怪的背景是什么样",
+              "signal": "play_inventor"
+            }
+          ],
+          "design_purpose": "只比较已证实的本体或免费更新场地。",
+          "interpretation_boundary": "两张官方免费更新场地均已本地可选。"
+        },
+        {
+          "id": "NBAPG2PC07.ALT1",
+          "scene": "首尔球场和刚做的新场",
+          "text": "首尔球场是你常玩的。球场编辑器里也刚做完一张，今晚要用哪一张？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "NBAPG2_COURTS",
+            "NBAPG2_EDITOR",
+            "NBAPG2_EDITORPARTS",
+            "NBAPG2_EXHIBIT"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "选自己的，想看看刚做的设计进比赛是什么样",
+              "signal": "available_operation_trial"
+            },
+            {
+              "id": "B",
+              "label": "选首尔，想在熟悉的画面里把这一局打完",
+              "signal": "cozy_resident"
+            }
+          ],
+          "design_purpose": "只比较已证实的本体或免费更新场地。",
+          "interpretation_boundary": "自建球场已保存并在当前本地表演赛可用。"
+        },
+        {
+          "id": "NBAPG2PC07.ALT2",
+          "scene": "夏洛特全明星还是华盛顿",
+          "text": "表演赛选场时，夏洛特全明星和华盛顿特区都能点。你会先去哪里？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "NBAPG2_UPDATE",
+            "NBAPG2_COURTS",
+            "NBAPG2_EXHIBIT"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "夏洛特，想看看游戏怎么摆全明星的场子",
+              "signal": "style_director"
+            },
+            {
+              "id": "B",
+              "label": "华盛顿，想回到更熟的街球场景",
+              "signal": "role_player"
+            }
+          ],
+          "design_purpose": "只比较已证实的本体或免费更新场地。",
+          "interpretation_boundary": "只用当时已经可选择的正式场地。"
+        }
+      ]
+    },
+    {
+      "id": "NBAPG2PC08",
+      "number": 8,
+      "scene": "对局里先看哪一条",
+      "variants": [
+        {
+          "id": "NBAPG2PC08.V1",
+          "scene": "结算页有好几栏",
+          "text": "表演赛打完，结算页把单项最好的人标黄。你先看总分，还是找自己亮了哪一项？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "NBAPG2_HUD",
+            "NBAPG2_EXHIBIT"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "先找标黄项，想看看自己这场做成了什么",
+              "signal": "management_status_review"
+            },
+            {
+              "id": "B",
+              "label": "先看总分，想先知道两边差多少",
+              "signal": "score_goal_attempt"
+            }
+          ],
+          "design_purpose": "真实可见的出手、计分和赛后标记。",
+          "interpretation_boundary": "以 PC 本体真实结算为准。"
+        },
+        {
+          "id": "NBAPG2PC08.ALT1",
+          "scene": "两个画面来回看",
+          "text": "同一场里已经见过动态机位。你更想用现在这个跟球的画面，还是切另一个看看？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "NBAPG2_EXHIBIT",
+            "NBAPG2_VIDEO"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "保持现在的，想跟着持球那个人看完整轮",
+              "signal": "cozy_resident"
+            },
+            {
+              "id": "B",
+              "label": "切一个，想看看没有拿球的人在画面哪里",
+              "signal": "navigation_information_review"
+            }
+          ],
+          "design_purpose": "真实可见的出手、计分和赛后标记。",
+          "interpretation_boundary": "只用已可切换的游戏机位，无系统外操作。"
+        },
+        {
+          "id": "NBAPG2PC08.ALT2",
+          "scene": "换了球员投篮条不一样",
+          "text": "刚换了一名已可用的球员，投篮条看着不一样。你会留他再打一场，还是回选人页看看属性？",
+          "question_type": "situational_action",
+          "source_ids": [
+            "NBAPG2_HUD",
+            "NBAPG2_ATTR",
+            "NBAPG2_EXHIBIT"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "看属性，想对照屏幕上显示的差异",
+              "signal": "game_reference_first"
+            },
+            {
+              "id": "B",
+              "label": "留着打一场，想从这一局熟悉他",
+              "signal": "practice_seeker"
+            }
+          ],
+          "design_purpose": "真实可见的出手、计分和赛后标记。",
+          "interpretation_boundary": "只讨论游戏的出手条与角色属性。"
+        }
+      ]
+    },
+    {
+      "id": "NBAPG2PC09",
+      "number": 9,
+      "scene": "记得哪一种同屏",
+      "variants": [
+        {
+          "id": "NBAPG2PC09.V1",
+          "scene": "第一次同队打电脑",
+          "text": "和朋友打过同屏二对二。你先记得互相传球的那几次，还是最后比分？",
+          "question_type": "experience_reflection",
+          "source_ids": [
+            "NBAPG2_PC",
+            "NBAPG2_EXHIBIT"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "互相传球，记得我们终于接上了",
+              "signal": "social_spark"
+            },
+            {
+              "id": "B",
+              "label": "最后比分，差一点赢的那局记到现在",
+              "signal": "rank_worker"
+            }
+          ],
+          "design_purpose": "回顾实际参加过的本地模式和同屏选择。",
+          "interpretation_boundary": "回顾玩家实际打过的本地双人对电脑。"
+        },
+        {
+          "id": "NBAPG2PC09.ALT1",
+          "scene": "两边分开后的最后一投",
+          "text": "你和朋友分两边打过。想重玩是因为那次最后一投挺有意思，还是想用两组新球员再试？",
+          "question_type": "experience_reflection",
+          "source_ids": [
+            "NBAPG2_EXHIBIT",
+            "NBAPG2_ATTR"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "换人再打，想看看新角色搭起来怎样",
+              "signal": "wanderer"
+            },
+            {
+              "id": "B",
+              "label": "最后一投，想再找一局那种紧张感",
+              "signal": "feedback_engine"
+            }
+          ],
+          "design_purpose": "回顾实际参加过的本地模式和同屏选择。",
+          "interpretation_boundary": "只回顾个人实际同屏比赛。"
+        },
+        {
+          "id": "NBAPG2PC09.ALT2",
+          "scene": "同屏三分的计分牌",
+          "text": "和朋友比过三分球后，你更容易想起最后一轮比分，还是你们选了同一个喜欢的明星？",
+          "question_type": "experience_reflection",
+          "source_ids": [
+            "NBAPG2_THREE",
+            "NBAPG2_LEGENDS"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "最后一轮比分，记得我们就差一点",
+              "signal": "rank_worker"
+            },
+            {
+              "id": "B",
+              "label": "选的明星，名字一出来我们就都想用",
+              "signal": "role_player"
+            }
+          ],
+          "design_purpose": "回顾实际参加过的本地模式和同屏选择。",
+          "interpretation_boundary": "两人实际选过可用的本地球员，若无相同喜好可换题。"
+        }
+      ]
+    },
+    {
+      "id": "NBAPG2PC10",
+      "number": 10,
+      "scene": "记得哪座球场",
+      "variants": [
+        {
+          "id": "NBAPG2PC10.V1",
+          "scene": "火星球场开过一场",
+          "text": "玩过火星球场。你回头最想看的是场边的火星画面，还是队里那位球员在那里出场？",
+          "question_type": "experience_reflection",
+          "source_ids": [
+            "NBAPG2_UPDATE",
+            "NBAPG2_LEGENDS",
+            "NBAPG2_EXHIBIT"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "那位球员，想到他站在这个地方就觉得好玩",
+              "signal": "role_player"
+            },
+            {
+              "id": "B",
+              "label": "火星画面，想不到会在这种背景下打球",
+              "signal": "style_director"
+            }
+          ],
+          "design_purpose": "从官方街场和自己的设计寻找难忘的画面。",
+          "interpretation_boundary": "仅回顾已体验的正式免费场地。"
+        },
+        {
+          "id": "NBAPG2PC10.ALT1",
+          "scene": "地铁和首尔留下不同印象",
+          "text": "见过纽约地铁和首尔。你更记得前者的场景，还是在首尔那一场发生的事？",
+          "question_type": "experience_reflection",
+          "source_ids": [
+            "NBAPG2_COURTS",
+            "NBAPG2_UPDATE",
+            "NBAPG2_EXHIBIT"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "纽约地铁，看到场景就知道是哪张图",
+              "signal": "style_director"
+            },
+            {
+              "id": "B",
+              "label": "首尔那场，景色会把那局比分和队友一起想起来",
+              "signal": "story_keeper"
+            }
+          ],
+          "design_purpose": "从官方街场和自己的设计寻找难忘的画面。",
+          "interpretation_boundary": "两场都是玩家实际曾进入的本地场地。"
+        },
+        {
+          "id": "NBAPG2PC10.ALT2",
+          "scene": "编辑器出来以后头一局",
+          "text": "你用过自己做的场。哪一刻最有意思，预览里看到做完的地板，还是两边球员真的站上去？",
+          "question_type": "experience_reflection",
+          "source_ids": [
+            "NBAPG2_EDITOR",
+            "NBAPG2_EDITORPARTS",
+            "NBAPG2_EXHIBIT"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "实际开局，自己的球场第一次有人在上面打",
+              "signal": "feedback_engine"
+            },
+            {
+              "id": "B",
+              "label": "预览里看见地板，那时图案才终于配好了",
+              "signal": "creative_option_review"
+            }
+          ],
+          "design_purpose": "从官方街场和自己的设计寻找难忘的画面。",
+          "interpretation_boundary": "本地已有球场在表演赛成功使用。"
+        }
+      ]
+    },
+    {
+      "id": "NBAPG2PC11",
+      "number": 11,
+      "scene": "经典球员留下的瞬间",
+      "variants": [
+        {
+          "id": "NBAPG2PC11.V1",
+          "scene": "过目不忘的乔丹招牌动画",
+          "text": "见过乔丹的罚球线扣篮之后，你记得更清楚的是那个动画，还是他进球后的分差？",
+          "question_type": "experience_reflection",
+          "source_ids": [
+            "NBAPG2_LEGENDS",
+            "NBAPG2_HUD"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "那个动作，认得出来只看背影也知道是谁",
+              "signal": "style_director"
+            },
+            {
+              "id": "B",
+              "label": "分差，记得它正好把这局拉近了",
+              "signal": "rank_worker"
+            }
+          ],
+          "design_purpose": "回顾本体卡通外观、招牌动作和名单体验。",
+          "interpretation_boundary": "回顾实际见过的游戏动作，不涉及模仿或键位。"
+        },
+        {
+          "id": "NBAPG2PC11.ALT1",
+          "scene": "以前的球员和现在的队友",
+          "text": "本地表演赛里配过两代 NBA 球员。更难忘的是看到阵容组合那刻，还是两个人第一次合力得分？",
+          "question_type": "experience_reflection",
+          "source_ids": [
+            "NBAPG2_LEGENDS",
+            "NBAPG2_PC",
+            "NBAPG2_EXHIBIT"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "合力得分，打起来以后才觉得这组搭得上",
+              "signal": "social_spark"
+            },
+            {
+              "id": "B",
+              "label": "看到阵容，真人时代不同，游戏里终于能一起打",
+              "signal": "role_player"
+            }
+          ],
+          "design_purpose": "回顾本体卡通外观、招牌动作和名单体验。",
+          "interpretation_boundary": "描述实际选出并使用的游戏球员。"
+        },
+        {
+          "id": "NBAPG2PC11.ALT2",
+          "scene": "记住球员的方式",
+          "text": "回想一个经常选的球员。更记得的是他在卡通出场时的外形，还是结算页常亮起哪一项？",
+          "question_type": "experience_reflection",
+          "source_ids": [
+            "NBAPG2_LEGENDS",
+            "NBAPG2_HUD",
+            "NBAPG2_VIDEO"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "出场外形，一眼就认得出来",
+              "signal": "style_director"
+            },
+            {
+              "id": "B",
+              "label": "结算那一项，看到那栏就会想到他",
+              "signal": "management_status_review"
+            }
+          ],
+          "design_purpose": "回顾本体卡通外观、招牌动作和名单体验。",
+          "interpretation_boundary": "只取本体球员与本人曾见过的结果。"
+        }
+      ]
+    },
+    {
+      "id": "NBAPG2PC12",
+      "number": 12,
+      "scene": "为什么再开一局",
+      "variants": [
+        {
+          "id": "NBAPG2PC12.V1",
+          "scene": "NBA 赛季打到了季后赛",
+          "text": "带一队打进季后赛时，更让你想接着玩的，是已经熟悉的搭档，还是遇到另一组对手？",
+          "question_type": "experience_reflection",
+          "source_ids": [
+            "NBAPG2_SEASON",
+            "NBAPG2_SEASONUI"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "新的对手，想知道下一轮会打成什么样",
+              "signal": "wanderer"
+            },
+            {
+              "id": "B",
+              "label": "熟悉的搭档，想看看这对能打到哪里",
+              "signal": "growth_keeper"
+            }
+          ],
+          "design_purpose": "回顾 NBA 赛季、表演赛和本地三分的不同动机。",
+          "interpretation_boundary": "玩家确实进入过本体 NBA 季后赛。"
+        },
+        {
+          "id": "NBAPG2PC12.ALT1",
+          "scene": "从快结束一局到再打一局",
+          "text": "试过计时局也试过先到指定分数的表演赛。哪个更让你愿意接着再开？",
+          "question_type": "experience_reflection",
+          "source_ids": [
+            "NBAPG2_EXHIBIT",
+            "NBAPG2_PC"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "计时局，知道能留出一小段时间再玩",
+              "signal": "pace_flexible"
+            },
+            {
+              "id": "B",
+              "label": "目标分，喜欢越接近结束分越紧张",
+              "signal": "feedback_engine"
+            }
+          ],
+          "design_purpose": "回顾 NBA 赛季、表演赛和本地三分的不同动机。",
+          "interpretation_boundary": "回顾自己实际试过的本地赛事配置。"
+        },
+        {
+          "id": "NBAPG2PC12.ALT2",
+          "scene": "三分和赛季之间选一个晚上",
+          "text": "过了一阵再回游戏。更想重开的，是三分快速比一轮，还是 NBA 赛季的下一场？",
+          "question_type": "experience_reflection",
+          "source_ids": [
+            "NBAPG2_OFF",
+            "NBAPG2_THREE",
+            "NBAPG2_SEASON"
+          ],
+          "modes": [],
+          "options": [
+            {
+              "id": "A",
+              "label": "赛季，想接着打那支已经熟悉的队",
+              "signal": "growth_keeper"
+            },
+            {
+              "id": "B",
+              "label": "三分，想看今天出手的得分",
+              "signal": "score_goal_attempt"
+            }
+          ],
+          "design_purpose": "回顾 NBA 赛季、表演赛和本地三分的不同动机。",
+          "interpretation_boundary": "以本地已可开的三分和已有赛季存档为准。"
+        }
+      ]
+    }
+  ],
+  "version": "0.5.0+f9f931514bc1"
+}
